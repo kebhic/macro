@@ -26,7 +26,7 @@ SER = {"mesurer": ("Mesurer", '<path d="M4 26h24M7 26V15h4v11M14 26V9h4v17M21 26
        "algerie": ("Économie algérienne", '<path d="M16 29s9-8.500 9-16a9 9 0 0 0-18 0c0 7.500 9 16 9 16z"/><circle cx="16" cy="13" r="3.200"/>'),
        "exercices": ("Exercices", '<path d="M5 27l1.500-6L22 5.500l4.500 4.500L11 25.500zM18.500 9l4.500 4.500"/>')}
 ico = lambda s: f'<svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{SER[s][1]}</svg>'
-NAV = [("volumes.html", "Volumes"), ("parcours.html", "Parcours"), ("modeles.html", "Modèles"), ("histoire.html", "Chronologie"), ("codes.html", "R et Python"), ("references.html", "Références"), ("projet.html", "Le projet")]
+NAV = [("volumes.html", "Volumes"), ("parcours.html", "Parcours"), ("modeles.html", "Modèles"), ("histoire.html", "Chronologie"), ("en-classe.html", "En classe"), ("codes.html", "R et Python"), ("references.html", "Références"), ("projet.html", "Le projet")]
 ETAT = {"projet": "au programme", "redaction": "en rédaction", "ligne": "en ligne"}
 
 
@@ -142,6 +142,15 @@ page("index.html", "Bibliothèque de macroéconomie", "Des manuels, des modèles
 <section class="pli"><div class="cadre"><h2>Huit modèles à manipuler</h2><p>Un problème, les équations, le calcul à la main, puis les curseurs. Le code R et Python vient en dernier.</p>{galerie(MOD)}</div></section>
 <section class="bande"><div class="cadre"><h2>Dernières nouveautés</h2>{jl}</div></section>""", ("machine.js",))
 
+# ---------------------------------------------------------------- en classe
+DIA = yaml.safe_load((R / "donnees/diaporamas.yml").read_text(encoding="utf-8"))
+def exposes(d, h):
+    p = lambda x, m: f'{h}pdf/diaporamas/{x["id"]}-{m}.pdf'
+    return '<ul class="exposes">' + "".join(f'<li><a href="{p(x, "clair")}"><img src="{h}assets/vignettes/{x["id"]}.webp" width="693" height="388" alt="" loading="lazy"><b>{e(x["titre"])}</b></a><p>{e(x["texte"])}</p><p class="note">{x["pages"]} diapositives. Projeter en <a href="{p(x, "clair")}">clair</a> ou en <a href="{p(x, "sombre")}">sombre</a>, ou <a href="{p(x, "imprimer")}">imprimer</a>.</p></li>' for x in d["exposes"]) + "</ul>"
+page("en-classe.html", "En classe", "Les diaporamas de cours de macroéconomie, en version claire, sombre et à imprimer.", '<div class="cadre page"><h1>En classe</h1><p class="chapo">Chaque chapitre est découpé en exposés courts, de moins de quinze minutes. Le calcul se fait au tableau, le code vient à la fin.</p>'
+     + "".join(f'<h2>{e(V[d["volume"]]["titre"].split(" : ")[0])}, chapitre {d["chapitre"]} : {e(d["titre"])}</h2>{exposes(d, "")}<div class="boutons"><a class="btn plein" href="{d["lire"]}">Lire le chapitre</a><a class="btn" href="telechargements/{d["sources"]}">Sources des diaporamas (.zip)</a></div>' for d in DIA)
+     + '<h2>Projeter ou imprimer</h2><p>Les versions claire et sombre avancent étape par étape. La claire convient à une salle éclairée, la sombre à une salle obscure. La version à imprimer tient chaque diapositive sur une seule page.</p></div>')
+
 # ---------------------------------------------------------------- volumes
 rang = lambda v: "Cours général" if v["code"][0] == "G" else HOR[v["horizon"]][0] if v.get("horizon") else SER[v["serie"]][0]
 lig = "".join(f'<tr data-filtre><td><a href="{v["url"]}">{e(v["titre"])}</a></td><td>{rang(v)}</td><td>{v["niveau"]}</td><td>{e(v["question"])}</td><td>{ETAT[v.get("etat", "projet")]}</td></tr>' for v in V.values())
@@ -159,9 +168,11 @@ for c, v in V.items():
     if v.get("sources"): b += f'<a class="btn" href="../telechargements/{v["sources"]}">Sources Quarto (.zip)</a>'
     if b: b = f'<p>{e(v["resume"])}</p><div class="boutons">{b}</div>'
     mm = galerie([mod[i] for i in v["mod"]], "../") if v["mod"] else ""
+    dd = "".join(f'<h3>Chapitre {d["chapitre"]} : {e(d["titre"])}</h3>{exposes(d, "../")}' for d in DIA if d["volume"] == c)
+    if dd: dd = "<h2>En classe</h2>" + dd
     page(v["url"], v["titre"], v["question"], f"""<div class="cadre page"><p class="fil"><a href="../volumes.html">Tous les volumes</a></p><div class="fiche {v.get("horizon", "")}"><div><h1>{e(v["titre"])}</h1><p class="chapo">{e(v["question"])}</p>{b}
 <h2>Plan prévu</h2><ol class="plan-ch">{pl}</ol><p class="note">Plan provisoire. Le plan détaillé de chaque chapitre est arrêté avant sa rédaction.</p>
-{"<h2>Déjà en ligne pour ce volume</h2>" + mm if mm else ""}</div>
+{dd}{"<h2>Déjà en ligne pour ce volume</h2>" + mm if mm else ""}</div>
 <div><div class="cote-page"><dl><dt>État</dt><dd>{ETAT[v.get("etat", "projet")]}</dd><dt>Domaine</dt><dd>{rang(v)}</dd><dt>Niveau</dt><dd>{NOMNIV.get(v["niveau"], v["niveau"])}</dd><dt>À lire avant</dt><dd>{"".join(map(lien, v["pre"])) or "aucun volume"}</dd><dt>Ouvre sur</dt><dd>{"".join(map(lien, suite)) or "aucun autre volume"}</dd></dl>
 <p style="margin:1.1rem 0 .3rem"><a class="btn" href="../parcours.html#{c}">Voir le parcours</a></p></div></div></div></div>""", actif="volumes.html")
 
@@ -254,7 +265,7 @@ page("projet.html", "Le projet", "Méthode, règles, architecture et feuille de 
 <h2>Une économie de référence</h2><p>Dans les cours de licence, les exemples de court terme partent de la même économie fictive : un revenu de 400, une consommation de 260, un investissement de 40, des dépenses publiques de 100, un taux d'intérêt de 4 %. Le circuit et IS-LM l'utilisent déjà. Le lecteur voit ainsi ce que chaque hypothèse nouvelle change au même résultat.</p>
 <h2>Une bibliothèque parmi quatre</h2><p>La macroéconomie s'appuie sur les bibliothèques sœurs et ne réécrit pas leurs livres.</p>
 <div class="defile"><table><thead><tr><th>Bibliothèque</th><th>Ce que la macroéconomie y prend</th></tr></thead><tbody><tr><td>Mathématiques</td><td>Algèbre linéaire, dont les valeurs propres</td></tr><tr><td>Microéconomie</td><td>Analyse, optimisation, choix du consommateur et du producteur</td></tr><tr><td>Économétrie</td><td>Séries temporelles, VAR, estimation</td></tr></tbody></table></div>
-<h2>Feuille de route</h2><ol class="etapes"><li>Le site, son programme et ses premiers modèles. En ligne.</li><li>Un chapitre pilote de Macroéconomie 1, « Le multiplicateur », pour fixer la forme. En ligne, en relecture.</li><li>Macroéconomie 1 et Comptes nationaux, chapitre par chapitre.</li><li>Macroéconomie 2, Mathématiques du temps, puis Macroéconomie 3.</li><li>Les volumes de master et la série sur l'économie algérienne.</li><li>Les volumes de doctorat.</li></ol>
+<h2>Feuille de route</h2><ol class="etapes"><li>Le site, son programme et ses premiers modèles. En ligne.</li><li>Un chapitre pilote de Macroéconomie 1, « Le multiplicateur », pour fixer la forme, avec ses trois diaporamas. En ligne.</li><li>Macroéconomie 1 et Comptes nationaux, chapitre par chapitre.</li><li>Macroéconomie 2, Mathématiques du temps, puis Macroéconomie 3.</li><li>Les volumes de master et la série sur l'économie algérienne.</li><li>Les volumes de doctorat.</li></ol>
 <h2>Les règles</h2><ul class="etapes"><li>Une référence entre dans la liste après contrôle de sa notice.</li><li>Les nombres d'un exemple sont fictifs. Une donnée observée porte sa source.</li><li>Un code est exécuté avant d'être publié, et sa sortie est celle qui s'affiche.</li><li>Une théorie contestée est présentée avec ses critiques.</li><li>Un plan de chapitre est arrêté avant la rédaction.</li></ul>
 <h2>L'auteur</h2><p>Hicham Kebieche est professeur et chercheur en économie quantitative à l'Université Abderrahmane Mira de Béjaïa.</p><h2>Toutes les nouveautés</h2>{jl}</div>""")
 print(len(V), "volumes ;", len(MOD), "modèles ;", len(REFS), "références ;", len(F), "dans la chronologie")

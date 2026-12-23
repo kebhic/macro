@@ -1,0 +1,14 @@
+# Diaporamas de la Bibliothèque de macroéconomie
+
+- `_ch07-A.qmd`, `_ch07-B.qmd`, `_ch07-C.qmd` : le contenu des trois exposés du chapitre 7. **C'est ici que l'on modifie.**
+- `ch07-A-clair.qmd`, `ch07-A-sombre.qmd`, etc. : les fichiers à compiler. Ils ne contiennent que l'en-tête.
+- `theme.tex` : couleurs, polices, couverture et cadres. `mode-clair.tex` et `mode-sombre.tex` choisissent la version.
+- `polices/` : Besley et Cabin (licence OFL), lues dans ce dossier. Rien à installer.
+
+Compiler dans RStudio avec le bouton *Render*, ou dans un terminal (Quarto et LuaLaTeX ; R et Python ne sont pas appelés) :
+
+    quarto render ch07-A-clair.qmd
+    quarto render ch07-A-sombre.qmd
+    quarto render ch07-A-clair.qmd -M handout:true -o ch07-A-imprimer.pdf
+
+Les deux premières commandes donnent la version à projeter, par étapes. La troisième donne une page par diapositive.

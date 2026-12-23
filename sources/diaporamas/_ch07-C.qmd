@@ -1,0 +1,390 @@
+## {.plain}
+
+```{=latex}
+\couverture{.9}{Le multiplicateur, exposé 3 sur 3}
+```
+
+## Peut-on annoncer « deux et demi » ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Dans notre économie, le multiplicateur est 2,5. Un ministre peut-il promettre : « un dinar dépensé donne deux dinars et demi » ?
+
+\onslide<2->
+
+Avant de répondre, il faut poser quatre questions.
+
+- Quand l'effet arrive-t-il ?
+- Y a-t-il de la place pour produire plus ?
+- Dans quelle branche dépense-t-on ?
+- Que disent les vraies données ?
+:::
+::: {.column width="44%"}
+```{=latex}
+\onslide<1->\centering\vspace{6mm}
+\begin{tikzpicture}
+  \node[draw=eau,line width=1.6pt,circle,minimum size=19mm,font=\bfseries\fontsize{20}{22}\selectfont,text=eau] (k) at (0,0) {2,5};
+  \onslide<2->{\foreach \a/\n in {135/le temps,45/la place,225/la branche,315/les données} {\node[bte=laiton,minimum width=21mm,minimum height=8mm] (n\a) at (\a:2.55) {\n}; \draw[laiton,line width=1pt] (n\a)--(k);}}
+\end{tikzpicture}
+```
+:::
+::::
+
+## Le temps : combien de tours faut-il ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Après $N$ tours, la part de l'effet déjà obtenue est
+
+```{=latex}
+\formule{1 - e^{N}}
+```
+
+\onslide<2->
+
+On veut 90 % de l'effet, avec $e = 0{,}6$. On cherche $N$ :
+$$0{,}6^N \leq 0{,}1 \quad\text{donc}\quad N \geq \frac{\ln 0{,}1}{\ln 0{,}6} = 4{,}5.$$
+
+Il faut \cle{5 tours}.
+
+\onslide<3->
+
+Avec $e = 0{,}9$, il en faut 22. Un grand multiplicateur est aussi un multiplicateur lent.
+:::
+::: {.column width="44%"}
+```{=latex}
+\onslide<1->\centering
+\begin{tikzpicture}[x=2.35mm,y=.42mm]
+  \draw[axe] (0,0)--(25,0) node[et,anchor=north east,yshift=-3mm]{tours}; \draw[axe] (0,0)--(0,112) node[right,et]{part obtenue (\%)};
+  \draw[cZ] plot[domain=0:24,samples=49,variable=\t] ({\t},{100*(1-pow(.6,\t))}); \node[etg,text=eau] at (4.8,103){$e = 0{,}6$};
+  \onslide<2->{\draw[rep] (0,90) node[left,et]{90}--(24,90); \draw[rep] (5,0) node[below,et]{5}--(5,92.2); \node[eq] at (5,92.2){};}
+  \onslide<3->{\draw[line width=1.8pt,laiton] plot[domain=0:24,samples=49,variable=\t] ({\t},{100*(1-pow(.9,\t))}); \node[etg,text=laiton] at (15.5,64){$e = 0{,}9$}; \draw[rep] (22,0) node[below,et]{22}--(22,90.1); \node[eq] at (22,90.1){};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## Une fois, ou toujours ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+\cle{Dépense durable.} L'État dépense 20 de plus à chaque période. Le revenu monte vers 450. Il y reste.
+
+\onslide<2->
+
+\cle{Dépense unique.} L'État dépense 20 une seule fois. Le revenu monte à 420. Puis il redescend vers 400.
+
+\onslide<3->
+
+```{=latex}
+\resultat{Le nombre 50 a donc deux sens. C'est le gain de chaque période, ou bien le gain total, en une seule fois.}
+```
+
+Si la relance s'arrête, le revenu ne reste pas plus haut.
+:::
+::: {.column width="48%"}
+```{=latex}
+\onslide<1->\centering
+\begin{tikzpicture}[x=6.2mm,y=.8mm]
+  \draw[axe] (0,-4)--(10.8,-4) node[et,anchor=north east,yshift=-3mm]{période}; \draw[axe] (0,-4)--(0,58) node[right,et]{revenu};
+  \foreach \v/\l in {0/400,20/420,50/450} \node[left,et] at (0,\v){\l};
+  \draw[rep] (0,50)--(10.4,50); \draw[rep] (0,0)--(10.4,0);
+  \draw[cZ] (0,0) \foreach \t in {1,...,10} {--(\t,{50*(1-pow(.6,\t))})}; \node[etg,text=eau] at (6.6,41){durable};
+  \onslide<2->{\draw[line width=1.8pt,laiton] (0,0) \foreach \t in {1,...,10} {--(\t,{20*pow(.6,\t-1)})}; \node[etg,text=laiton] at (4.6,12){unique};}
+  \foreach \t in {2,4,6,8} \node[below,et] at (\t,-4){\t};
+\end{tikzpicture}
+```
+:::
+::::
+
+## La place : peut-on produire plus ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le modèle suppose des ouvriers sans travail, et des machines arrêtées.
+
+Supposons que le pays ne peut pas dépasser 430. C'est sa \cle{capacité} (le maximum possible).
+
+\onslide<2->
+
+L'État dépense 20. Le revenu devrait monter à 450. Il s'arrête à 430.
+
+\onslide<3->
+
+À ce niveau, les acheteurs demandent
+$$180 + 0{,}6 \times 430 = 438.$$
+
+Il manque 8. Les \cle{prix} montent.
+:::
+::: {.column width="46%"}
+```{=latex}
+\onslide<1->\centering
+\begin{tikzpicture}[x=1.75mm,y=.7mm]
+  \draw[axe] (0,0)--(32,0) node[et,anchor=north east,yshift=-3mm]{dépense nouvelle}; \draw[axe] (0,0)--(0,60) node[right,et]{revenu gagné};
+  \draw[cZ] (0,0)--(12,30)--(30,30); \draw[rep] (0,30) node[left,et]{30}--(12,30)--(12,0) node[below,et]{12};
+  \onslide<2->{\draw[line width=1pt,gris,dashed] (12,30)--(22,55); \draw[rep] (20,0) node[below,et]{20}--(20,50)--(0,50) node[left,et]{50}; \node[eq] at (20,30){};}
+  \onslide<3->{\node[etg,text=laiton,anchor=north west,align=left] at (20.6,28.5){les prix\\ montent};}
+\end{tikzpicture}
+```
+\onslide<3->{\legende{Avec 12 dinars, on obtenait déjà le maximum.}}
+:::
+::::
+
+## La branche : trois secteurs qui s'achètent des biens
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Nous coupons l'économie en trois branches : agriculture, industrie, services.
+
+Chacun dépense un peu dans chaque branche. On range ces parts dans une \cle{matrice} (un tableau de nombres).
+
+```{=latex}
+\formule{E = \begin{pmatrix} 0{,}2 & 0{,}1 & 0{,}1\\ 0{,}2 & 0{,}3 & 0{,}2\\ 0{,}2 & 0{,}2 & 0{,}3\end{pmatrix}}
+```
+
+\onslide<2->
+
+La première colonne est l'agriculture. Un agriculteur gagne 1 dinar. Il dépense 0,2 dans chaque branche. Le total est 0,6.
+:::
+::: {.column width="44%"}
+```{=latex}
+\onslide<1->\centering\vspace{2mm}
+\begin{tikzpicture}[scale=.93]
+  \node[bte=bati,minimum width=20mm] (a) at (0,0) {agriculture}; \node[bte=eau,minimum width=20mm] (i) at (4.1,0) {industrie}; \node[bte=laiton,minimum width=20mm] (s) at (2.05,-3) {services};
+  \draw[->,line width=1.5pt,bati] (a.12)--node[above,etg]{0,2}(i.168); \draw[->,line width=.9pt,eau] (i.192)--node[below,etg]{0,1}(a.348);
+  \draw[->,line width=1.5pt,bati] (a.290)--node[right,etg]{0,2}(s.115); \draw[->,line width=.9pt,laiton] (s.155)--node[left,etg]{0,1}(a.235);
+  \draw[->,line width=1.5pt,eau] (i.305)--node[right,etg]{0,2}(s.25); \draw[->,line width=1.5pt,laiton] (s.65)--node[left,etg]{0,2}(i.250);
+\end{tikzpicture}
+
+\onslide<2->{\legende{Une flèche dit où part l'argent gagné. Chaque branche dépense aussi chez elle : 0,2, puis 0,3 et 0,3.}}
+```
+:::
+::::
+
+## La même équation, en plus grand
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Avec un seul secteur, nous avions $Y = A + e\,Y$.
+
+Avec trois secteurs, nous avons
+
+```{=latex}
+\formule{\dep{y = a + E\,y} \quad\text{donc}\quad y = (I - E)^{-1}\,a}
+```
+
+\onslide<2->
+
+```{=latex}
+\enonce{\cle{Théorème.} Si chaque colonne de $E$ a une somme plus petite que 1, la matrice $I - E$ a un inverse, et
+\[(I-E)^{-1} = I + E + E^2 + E^3 + \cdots\]}
+```
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+\cle{L'idée de la preuve.} À chaque tour, la dépense totale est multipliée par 0,6 au plus. Les tours deviennent donc très petits. La somme s'arrête.
+
+\onslide<4->
+
+On multiplie par $I - E$. Comme avant, les termes du milieu s'annulent. Il reste $I$. $\blacksquare$
+
+```{=latex}
+\resultat{Chaque puissance de $E$ est un tour de dépense. C'est le même mécanisme.}
+```
+:::
+::::
+
+## L'inverse, à la main
+
+:::: {.columns .onlytextwidth}
+::: {.column width="56%"}
+```{=latex}
+\vspace{-1mm}\[I - E = \begin{pmatrix} 0{,}8 & -0{,}1 & -0{,}1\\ -0{,}2 & 0{,}7 & -0{,}2\\ -0{,}2 & -0{,}2 & 0{,}7\end{pmatrix}\]
+```
+
+\onslide<2->
+
+Le déterminant est
+$$0{,}8 \times 0{,}45 - 0{,}1 \times 0{,}18 - 0{,}1 \times 0{,}18 = 0{,}324.$$
+
+\onslide<3->
+
+```{=latex}
+\[(I-E)^{-1} = \frac{1}{0{,}324}\begin{pmatrix} 0{,}45 & 0{,}09 & 0{,}09\\ 0{,}18 & 0{,}54 & 0{,}18\\ 0{,}18 & 0{,}18 & 0{,}54\end{pmatrix}\]
+```
+:::
+::: {.column width="40%"}
+\onslide<4->
+
+En divisant, on trouve
+
+```{=latex}
+\formule{\begin{pmatrix} \dep{1{,}39} & 0{,}28 & 0{,}28\\ \dep{0{,}56} & 1{,}67 & 0{,}56\\ \dep{0{,}56} & 0{,}56 & 1{,}67\end{pmatrix}}
+```
+
+\onslide<5->
+
+Lisons la première colonne. Un dinar dépensé dans l'agriculture donne 1,39 à l'agriculture, et 0,56 à chacune des autres.
+
+```{=latex}
+\resultat{\centering $1{,}39 + 0{,}56 + 0{,}56 = 2{,}5$\\ (aux arrondis près)}
+```
+:::
+::::
+
+## Même total, pas les mêmes gagnants
+
+:::: {.columns .onlytextwidth}
+::: {.column width="46%"}
+L'État dépense 20. Dans l'agriculture, ou dans l'industrie ?
+
+\onslide<2->
+
+Le total est \cle{50} dans les deux cas. Mais le partage change beaucoup.
+
+\onslide<3->
+
+Le total est le même parce que chaque branche dépense 60 % de son revenu.
+
+\onslide<4->
+
+Si les branches dépensent 40 %, 60 % et 80 %, les multiplicateurs peuvent être 2,06, puis 2,65 et 3,24.
+
+Il n'y a plus \emph{un} multiplicateur. Il y en a trois.
+:::
+::: {.column width="50%"}
+```{=latex}
+\onslide<1->\centering
+\begin{tikzpicture}[y=.86mm]
+  \draw[encre,line width=.7pt] (-.2,0)--(5.6,0);
+  \fill[bati] (.2,0) rectangle (1.7,27.8); \fill[eau] (.2,27.8) rectangle (1.7,38.9); \fill[laiton] (.2,38.9) rectangle (1.7,50);
+  \node[etg,text=fond] at (.95,14){27,8}; \node[etg,text=fond] at (.95,33.3){11,1}; \node[etg,text=fond] at (.95,44.4){11,1}; \node[et,below,align=center] at (.95,0){20 dans\\ l'agriculture};
+  \onslide<2->{\fill[bati] (2.5,0) rectangle (4,5.6); \fill[eau] (2.5,5.6) rectangle (4,38.9); \fill[laiton] (2.5,38.9) rectangle (4,50);
+  \node[etg,text=fond] at (3.25,2.8){5,6}; \node[etg,text=fond] at (3.25,22){33,3}; \node[etg,text=fond] at (3.25,44.4){11,1}; \node[et,below,align=center] at (3.25,0){20 dans\\ l'industrie};
+  \node[et,right] at (4.1,2.8){agriculture}; \node[et,right] at (4.1,22){industrie}; \node[et,right] at (4.1,44.4){services};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## Que disent les études ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Des chercheurs ont mesuré le multiplicateur sur de vraies données.
+
+\onslide<2->
+
+En 2019, Valerie Ramey a relu dix ans de travaux. Pour la dépense publique, la plupart des résultats sont entre \cle{0,6 et 1}.
+
+\onslide<3->
+
+Ilzetzki, Mendoza et Végh ont comparé 44 pays. L'effet est plus faible dans les pays en développement. Il est plus faible aussi dans les économies ouvertes.
+:::
+::: {.column width="44%"}
+```{=latex}
+\onslide<2->\centering\vspace{4mm}
+\begin{tikzpicture}[x=2.1cm]
+  \draw[axe] (0,0)--(2.85,0); \foreach \v/\l in {0/0,1/1,2/2} {\draw[gris] (\v,-.1)--(\v,.1); \node[et,below] at (\v,-.1){\l};}
+  \fill[bati] (.6,.25) rectangle (1,.75); \node[et,above,align=center] at (.8,.8){études :\\ 0,6 à 1};
+  \node[circle,fill=eau,inner sep=2.6pt] at (2.5,.5){}; \node[et,above,align=center] at (2.5,.8){notre modèle :\\ 2,5};
+\end{tikzpicture}
+```
+
+\onslide<4->
+
+```{=latex}
+\vspace{2mm}\resultat{Dans la réalité, les prix bougent, les taux d'intérêt aussi, et l'on n'est pas toujours en crise.}
+\vspace{1mm}\legende{Ramey (2019), \emph{Journal of Economic Perspectives}. Ilzetzki, Mendoza et Végh (2013), \emph{Journal of Monetary Economics}.}
+```
+:::
+::::
+
+## Un piège, avec les comptes de l'Algérie
+
+```{=latex}
+{\fontsize{9}{13}\selectfont\begin{tabular}{@{}lrrr@{}}\toprule
+milliards de dinars, prix courants & 2023 & 2024 & hausse\\ \midrule
+Produit intérieur brut (PIB) & 33 678,7 & 36 103,5 & 2 424,8\\
+Investissement (capital fixe) & 11 020,5 & 12 707,7 & 1 687,2\\ \bottomrule
+\end{tabular}\par}
+\vspace{1mm}\legende{Source : Office national des statistiques, publication n° 1067. Hausses calculées par nous.}
+```
+
+On divise les deux hausses : $2\,424{,}8 / 1\,687{,}2 = 1{,}44$. Est-ce le multiplicateur ? \cle{Non.}
+
+\onslide<2->
+
+- \cle{Les prix ont monté.} Le PIB gagne 7,2 % en valeur, mais environ 3,7 % en quantité.
+- \cle{D'autres choses ont changé} la même année : le pétrole, les récoltes, la dépense publique.
+- \cle{Le sens est double.} L'investissement fait monter l'activité. L'activité fait aussi monter l'investissement.
+
+\onslide<3->
+
+```{=latex}
+\resultat{Un rapport entre deux hausses n'est pas une cause. Pour mesurer, il faut l'économétrie.}
+```
+
+## Le calcul est fait : l'ordinateur vérifie
+
+On calcule l'inverse. Puis on additionne chaque colonne.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+E <- matrix(c(0.2, 0.1, 0.1,
+              0.2, 0.3, 0.2,
+              0.2, 0.2, 0.3),
+            3, byrow = TRUE)
+L <- solve(diag(3) - E)
+round(L, 2)
+colSums(L)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+import numpy as np
+E = np.array([[0.2, 0.1, 0.1],
+              [0.2, 0.3, 0.2],
+              [0.2, 0.2, 0.3]])
+L = np.linalg.inv(np.eye(3) - E)
+print(L.round(2))
+print(L.sum(axis=0))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}\resultat{Les trois colonnes donnent \textbf{2,5}. C'est le multiplicateur du premier exposé.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="54%"}
+Le ministre ne peut pas promettre 2,5. Il peut dire de quoi ce nombre dépend.
+
+- \cle{Du temps.} L'effet arrive tour après tour. Une dépense unique s'éteint.
+- \cle{De la place.} Sans machines libres, ce sont les prix qui montent.
+- \cle{De la branche.} Le total et les gagnants peuvent changer.
+- \cle{Des données.} Il faut une vraie mesure, pas une simple division.
+:::
+::: {.column width="42%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Le pays peut produire 440 au plus. Il produit 400. L'État dépense 30, et $e = 0{,}6$. De combien monte la production ?
+\onslide<2->{\par\ruban{Réponse}
+Sans limite, le revenu monterait de 75. Il monte de 40 seulement. Il manque $30 - 0{,}4 \times 40 = 14$.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 1}, chapitre 7.}}
+```
+:::
+::::

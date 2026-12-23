@@ -1,0 +1,425 @@
+## {.plain}
+
+```{=latex}
+\couverture{.35}{Le multiplicateur, exposé 1 sur 3}
+```
+
+## Une route, et une question
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+L'État dépense 20 dinars de plus. Il construit une route.
+
+L'entreprise reçoit 20. Elle paie ses ouvriers. Les ouvriers achètent du pain. Le boulanger reçoit de l'argent à son tour.
+
+\onslide<2->
+
+De combien le revenu de tout le pays augmente-t-il ? On entend trois réponses.
+
+- \cle{Vingt}, car on a dépensé vingt.
+- \cle{Rien}, car l'argent vient d'ailleurs.
+- \cle{Plus de vingt}, car la dépense circule.
+:::
+::: {.column width="46%"}
+```{=latex}
+\onslide<1->\centering\vspace{5mm}
+\begin{tikzpicture}
+  \node[bte=eau] (e) at (0,3.1) {l'État};
+  \node[bte=bati] (r) at (3.45,3.1) {l'entreprise};
+  \node[bte=bati] (o) at (3.45,.3) {les ouvriers};
+  \node[bte=bati] (b) at (0,.3) {le boulanger};
+  \draw[flux=2.6pt] (e)--node[above,etg]{20} (r);
+  \draw[flux=2pt] (r)--(o);
+  \draw[flux=1.4pt] (o)--(b);
+  \draw[flux=.9pt] (b) to[bend left=38] node[left,et,align=right]{et ainsi\\ de suite} (e.south west);
+\end{tikzpicture}
+```
+:::
+::::
+
+## L'économie de référence
+
+:::: {.columns .onlytextwidth}
+::: {.column width="46%"}
+Nous suivons toujours la même économie. Les nombres sont inventés, pour calculer de tête.
+
+Le revenu du pays est \cle{400}. Qui achète cette production ?
+
+- Les familles : 260.
+- Les entreprises : 40. C'est l'\cle{investissement} (les machines).
+- L'État : 100.
+
+\onslide<2->
+
+Le total est bien 400. Mais pourquoi 400, et pas 350 ou 450 ?
+:::
+::: {.column width="50%"}
+```{=latex}
+\onslide<1->\centering\vspace{3mm}
+\begin{tikzpicture}[y=.0115cm]
+  \fill[bati] (0,0) rectangle (1.7,400);
+  \fill[eau] (3,0) rectangle (4.7,260); \fill[eau!65!fond] (3,260) rectangle (4.7,300); \fill[eau!35!fond] (3,300) rectangle (4.7,400);
+  \draw[encre,line width=.7pt] (-.4,0)--(5.1,0);
+  \node[etg,text=fond] at (.85,200){400};
+  \node[etg,text=fond] at (3.85,130){260}; \node[etg] at (3.85,280){40}; \node[etg] at (3.85,350){100};
+  \node[et,right] at (4.8,130){familles}; \node[et,right] at (4.8,280){entreprises}; \node[et,right] at (4.8,350){État};
+  \node[et,below] at (.85,-6){production}; \node[et,below] at (3.85,-6){dépense};
+  \draw[rep] (1.7,400)--(3,400);
+\end{tikzpicture}
+```
+:::
+::::
+
+## Ce que l'on prévoit de dépenser
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Une partie de la dépense ne dépend pas du revenu. Elle vaut ici 160. C'est la \cle{dépense autonome} (la dépense de départ).
+
+L'autre partie suit le revenu. Si je gagne 1 dinar de plus, je dépense 60 centimes.
+
+\onslide<2->
+
+```{=latex}
+\formule{\dep{Z(Y) = 160 + 0{,}6\,Y}}
+```
+
+$Y$ est le revenu. $Z(Y)$ est la dépense prévue.
+
+Le nombre 0,6 s'appelle la \cle{propension à dépenser}. On la note $e$.
+:::
+::: {.column width="46%"}
+```{=latex}
+\onslide<1->\centering
+\begin{tikzpicture}[x=.105mm,y=.086mm]
+  \draw[axe] (0,0)--(560,0) node[et,anchor=south east]{revenu $Y$};
+  \draw[axe] (0,0)--(0,560) node[right,et]{dépense};
+  \draw[cZ] (0,160)--(520,472) node[etg,text=eau,above left]{$Z(Y)$};
+  \node[left,et] at (0,160){160};
+  \onslide<2->{\draw[rep] (200,280)--(300,280)--(300,340); \node[et,below] at (250,280){$+100$}; \node[et,right] at (300,310){$+60$};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## Produire trop, ou trop peu
+
+:::: {.columns .onlytextwidth}
+::: {.column width="46%"}
+Les entreprises produisent 450. Combien peut-on vendre ?
+$$160 + 0{,}6 \times 450 = 430.$$
+
+Il reste 20 dans les \cle{stocks} (les invendus). Le mois suivant, on produit moins.
+
+\onslide<2->
+
+Elles produisent 350. On veut acheter 370. Il manque 20. On produit plus.
+
+\onslide<3->
+
+```{=latex}
+\resultat{Les stocks disent aux entreprises dans quel sens aller. Elles s'arrêtent quand production et dépense sont égales.}
+```
+:::
+::: {.column width="50%"}
+```{=latex}
+\onslide<1->\centering
+\begin{tikzpicture}[x=.112mm,y=.087mm]
+  \draw[axe] (0,0)--(560,0) node[et,anchor=south east]{production $Y$};
+  \draw[axe] (0,0)--(0,540) node[right,et]{dépense};
+  \draw[cY] (0,0)--(520,520); \draw[cZ] (0,160)--(520,472) node[etg,text=eau,below right,xshift=-5mm,yshift=-1mm]{$Z$};
+  \draw[rep] (450,0) node[below,et,xshift=2mm]{450}--(450,430); \draw[line width=2.6pt,laiton] (450,430)--(450,450);
+  \draw[gris,line width=.4pt] (453,441)--(480,330) node[below,et]{reste 20};
+  \onslide<2->{\draw[rep] (350,0) node[below,et,xshift=-2mm]{350}--(350,350); \draw[line width=2.6pt,bati] (350,350)--(350,370); \draw[gris,line width=.4pt] (347,361)--(270,440) node[above,et]{manque 20};}
+  \onslide<3->{\node[eq] at (400,400){}; \draw[rep] (400,0) node[below,etg]{400}--(400,395);}
+\end{tikzpicture}
+```
+:::
+::::
+
+## L'équilibre, à la main
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+On écrit que la production est égale à la dépense prévue.
+
+```{=latex}
+\vspace{-4mm}\begin{align*}
+\pro{Y} &= \dep{160 + 0{,}6\,Y}\\
+\onslide<2->{Y - 0{,}6\,Y &= 160\\}
+\onslide<3->{0{,}4\,Y &= 160\\}
+\onslide<4->{Y^* &= \frac{160}{0{,}4} = 400}
+\end{align*}
+```
+:::
+::: {.column width="44%"}
+\onslide<5->
+
+\vspace{2mm}
+
+\cle{Une vérification.} Les familles dépensent
+$$20 + 0{,}6 \times 400 = 260.$$
+
+On ajoute 40 et 100. Le total est 400. Le calcul est juste.
+
+```{=latex}
+\resultat{\centering Le revenu de 400 n'est pas un hasard.\\ C'est l'\cle{équilibre} de cette économie.}
+```
+:::
+::::
+
+## Existe-t-il toujours un équilibre ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="54%"}
+```{=latex}
+\enonce{\cle{Théorème.} Soit $Z(Y) = A + e\,Y$, avec $A > 0$. Si $0 \leq e < 1$, il y a un équilibre, et un seul : $Y^* = A / (1-e)$. Si $e \geq 1$, il n'y en a pas.}
+```
+
+\onslide<2->
+
+\cle{La preuve.} L'égalité $Y = A + e\,Y$ s'écrit $(1-e)\,Y = A$.
+
+Si $e$ est plus petit que 1, on divise par $1 - e$. On trouve une seule réponse.
+
+\onslide<3->
+
+Si $e$ vaut 1 ou plus, la dépense dépasse toujours la production, d'au moins $A$. Les deux ne se rencontrent jamais. $\blacksquare$
+:::
+::: {.column width="42%"}
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=.7mm,y=.62mm]
+  \draw[axe] (0,0)--(68,0) node[et,anchor=south east]{$Y$}; \draw[axe] (0,0)--(0,82) node[right,et]{dépense};
+  \draw[cY] (0,0)--(64,64);
+  \draw[cZ] (0,18)--(64,50) node[etg,text=eau,below,yshift=-1mm]{$e < 1$}; \node[eq] at (36,36){};
+  \onslide<3->{\draw[line width=1.8pt,laiton] (0,14)--(62,76) node[etg,text=laiton,left,xshift=-1mm]{$e = 1$};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## La route de vingt dinars
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+L'État dépense 20 de plus. La dépense de départ passe de 160 à 180.
+$$Y^* = \frac{180}{0{,}4} = 450.$$
+
+\onslide<2->
+
+Le revenu passe de 400 à 450. Il gagne \cle{50}, et non 20.
+
+\onslide<3->
+
+Dans ces 50, il y a 20 de route, et 30 d'achats nouveaux des familles.
+
+```{=latex}
+\resultat{Un dinar dépensé donne ici 2,5 dinars de revenu. Ce nombre est le \cle{multiplicateur}.}
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\onslide<1->\centering
+\begin{tikzpicture}[x=.38mm,y=.285mm,shift={(-320,-320)}]
+  \draw[axe] (320,320)--(486,320) node[et,anchor=south east]{$Y$}; \draw[axe] (320,320)--(320,486) node[right,et]{dépense};
+  \draw[cY] (320,320)--(478,478);
+  \draw[cZv] (320,352)--(478,446.8); \draw[cZ] (320,372)--(478,466.8);
+  \draw[rep] (400,320) node[below,et]{400}--(400,400); \node[eq] at (400,400){};
+  \draw[<->,encre,line width=.8pt] (336,361.6)--(336,381.6); \node[etg,above] at (336,383){$+20$};
+  \onslide<2->{\draw[rep] (450,320) node[below,et]{450}--(450,450); \node[eq] at (450,450){}; \draw[<->,encre,line width=.8pt] (400,335)--(450,335); \node[etg,above] at (425,335){$+50$};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## La formule du multiplicateur
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+```{=latex}
+\enonce{\cle{Théorème.} Si $0 \leq e < 1$, une dépense de départ plus grande de $\Delta A$ augmente le revenu de
+\[\Delta Y = k \times \Delta A,\qquad \dep{k = \frac{1}{1-e}}.\]}
+```
+
+\onslide<2->
+
+\cle{La preuve.} On retranche l'ancien équilibre du nouveau :
+$$\frac{A + \Delta A}{1 - e} - \frac{A}{1-e} = \frac{\Delta A}{1-e}. \quad\blacksquare$$
+
+\onslide<3->
+
+$1 - e$ est \fui{ce qui fuit} : la part qui n'est pas dépensée de nouveau. Moins il y a de fuites, plus $k$ est grand.
+:::
+::: {.column width="44%"}
+```{=latex}
+\onslide<1->\centering
+\begin{tikzpicture}[x=55mm,y=4.7mm]
+  \draw[axe] (0,0)--(1.08,0) node[et,anchor=south east]{$e$}; \draw[axe] (0,0)--(0,11) node[right,et]{$k$};
+  \draw[cZ] plot[domain=0:.905,samples=70,variable=\t] ({\t},{1/(1-\t)});
+  \foreach \x/\y/\a/\b in {.6/2.5/{0,6}/{2,5},.8/5/{0,8}/5,.9/10/{0,9}/10} {\draw[rep] (\x,0) node[below,et]{\a}--(\x,\y)--(0,\y) node[left,et]{\b}; \node[eq] at (\x,\y){};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## Suivre l'argent, tour après tour
+
+:::: {.columns .onlytextwidth}
+::: {.column width="46%"}
+Le premier tour, c'est la route : 20.
+
+Au tour suivant, on dépense 60 % de cette somme : 12. Puis 60 % de 12 : 7,2.
+
+\onslide<2->
+
+Chaque tour est plus petit que le précédent.
+
+```{=latex}
+\formule{20 + 12 + 7{,}2 + 4{,}32 + \cdots}
+```
+
+\onslide<3->
+
+Il y a une infinité de tours. Et pourtant, la somme s'arrête à 50. Pourquoi ?
+:::
+::: {.column width="50%"}
+```{=latex}
+\onslide<1->\centering
+\begin{tikzpicture}[x=7.9mm,y=.8mm]
+  \draw[axe] (-.1,0)--(7.6,0) node[et,anchor=north east,yshift=-3mm]{tour}; \draw[axe] (-.1,0)--(-.1,56) node[right,et]{total};
+  \fill[eau] (.1,0) rectangle (.9,20); \node[et,below] at (.5,0){0}; \node[etg,text=fond] at (.5,10){20};
+  \fill[eau!30!fond] (1.1,0) rectangle (1.9,20); \fill[eau] (1.1,20) rectangle (1.9,32); \node[et,below] at (1.5,0){1}; \node[etg,text=fond] at (1.5,26){12};
+  \onslide<2->{\foreach \n/\a/\b in {2/32/39.2,3/39.2/43.52,4/43.52/46.11,5/46.11/47.67,6/47.67/48.6} {\fill[eau!30!fond] (\n+.1,0) rectangle (\n+.9,\a); \fill[eau] (\n+.1,\a) rectangle (\n+.9,\b); \node[et,below] at (\n+.5,0){\n};}}
+  \onslide<3->{\draw[laiton,line width=1.2pt,dashed] (-.1,50)--(7.4,50); \node[etg,text=laiton,above] at (6.8,50){50};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## Pourquoi la somme s'arrête
+
+:::: {.columns .onlytextwidth}
+::: {.column width="54%"}
+On note la somme des premiers tours
+$$s = 1 + e + e^2 + \cdots + e^n.$$
+
+\onslide<2->
+
+On la multiplie par $e$ :
+$$e\,s = e + e^2 + \cdots + e^{n+1}.$$
+
+\onslide<3->
+
+On fait la différence. Presque tout s'annule :
+$$s - e\,s = 1 - e^{n+1}, \quad\text{donc}\quad s = \frac{1 - e^{n+1}}{1-e}.$$
+:::
+::: {.column width="42%"}
+\onslide<4->
+
+Quand $n$ devient très grand, $e^{n+1}$ devient presque zéro. Il reste
+
+```{=latex}
+\formule{\dep{s = \frac{1}{1-e}}. \quad\blacksquare}
+\vspace{2mm}
+\resultat{C'est la même formule. L'équilibre et les tours racontent la même histoire. Pour la route : $20 \times 2{,}5 = 50$.}
+```
+:::
+::::
+
+## Il joue aussi dans l'autre sens
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Les entreprises ont peur. Elles investissent 30 au lieu de 40.
+
+La dépense de départ baisse de 10. Le revenu baisse de
+$$2{,}5 \times 10 = 25.$$
+
+Il tombe à 375.
+
+\onslide<2->
+
+```{=latex}
+\resultat{Le multiplicateur grandit les bonnes nouvelles. Il grandit aussi les mauvaises.}
+```
+
+\onslide<3->
+
+Pour revenir à 400, l'État doit dépenser 10 de plus, et non 25.
+:::
+::: {.column width="46%"}
+```{=latex}
+\onslide<1->\centering\vspace{3mm}
+\begin{tikzpicture}[x=.86cm,y=.62mm]
+  \draw[gris,line width=.8pt] (-.4,0)--(6.4,0); \node[et,left] at (-.4,0){400};
+  \fill[laiton] (.2,0) rectangle (1.4,-10); \fill[laiton] (1.7,0) rectangle (2.9,-25);
+  \node[etg,below] at (.8,-10){$-10$}; \node[etg,below] at (2.3,-25){$-25$};
+  \node[et,above,align=center] at (.8,1){entreprises}; \node[et,above] at (2.3,1){revenu};
+  \onslide<3->{\fill[eau] (3.7,0) rectangle (4.9,10); \fill[eau] (5.1,0) rectangle (6.3,25); \node[etg,above] at (4.3,10){$+10$}; \node[etg,above] at (5.7,25){$+25$}; \node[et,below] at (4.3,-1){État}; \node[et,below] at (5.7,-1){revenu};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+On demande à l'ordinateur l'équilibre, puis la somme des vingt premiers tours.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+revenu <- function(A, e = 0.6) {
+  A / (1 - e)
+}
+revenu(180) - revenu(160)
+
+sum(20 * 0.6^(0:19))
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+def revenu(A, e=0.6):
+    return A / (1 - e)
+
+print(revenu(180) - revenu(160))
+
+print(sum(20 * 0.6**n
+          for n in range(20)))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}\resultat{L'équilibre donne \textbf{50}. Vingt tours donnent \textbf{49,998}. Les deux méthodes sont d'accord.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Le revenu s'arrête quand la production est égale à la dépense prévue.
+- Une dépense devient un revenu. Une partie est dépensée de nouveau.
+- Le \cle{multiplicateur} est l'inverse de ce qui fuit.
+- Il suppose des prix fixes, et des ouvriers sans travail.
+
+Qui paie la route ? C'est la question du prochain exposé.
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+La dépense prévue est $Z(Y) = 100 + 0{,}75\,Y$. Trouvez l'équilibre. Puis ajoutez 10 à la dépense de départ.
+\onslide<2->{\par\ruban{Réponse}
+$Y^* = 100 / 0{,}25 = 400$. Le multiplicateur est 4. Le revenu monte de 40.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 1}, chapitre 7.}}
+```
+:::
+::::

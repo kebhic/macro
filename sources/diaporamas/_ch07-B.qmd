@@ -1,0 +1,392 @@
+## {.plain}
+
+```{=latex}
+\couverture{.6}{Le multiplicateur, exposé 2 sur 3}
+```
+
+## La même route, trois façons de payer
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+L'État construit une route de 20 dinars. Dans le premier exposé, le revenu montait de 50.
+
+Mais nous n'avons pas dit qui paie.
+
+\onslide<2->
+
+- L'État emprunte. C'est le \cle{déficit} (il dépense plus qu'il ne reçoit).
+- L'État augmente l'impôt.
+- L'entreprise achète ses machines à l'étranger.
+
+\onslide<3->
+
+Le résultat est-il le même ? Non. Nous allons le calculer.
+:::
+::: {.column width="46%"}
+```{=latex}
+\onslide<2->\centering\vspace{4mm}
+\begin{tikzpicture}
+  \node[bte=eau,minimum width=26mm] (r) at (0,0) {une route : 20};
+  \node[bte=laiton] (a) at (-1.9,1.75) {emprunt}; \node[bte=laiton] (b) at (1.9,1.75) {impôt};
+  \node[bte=laiton] (c) at (0,-1.75) {étranger};
+  \draw[flux=1.8pt] (a)--(r); \draw[flux=1.8pt] (b)--(r); \draw[flux=1.8pt] (r)--node[right,et]{machines} (c);
+\end{tikzpicture}
+```
+:::
+::::
+
+## Où part un dinar de plus ?
+
+Une famille gagne 1 dinar de plus. L'impôt prend 25 centimes. Il reste 75 centimes.
+
+Elle dépense 80 % de ce reste : 60 centimes. Elle garde 15 centimes. C'est l'\cle{épargne} (l'argent gardé).
+
+```{=latex}
+\begin{center}\begin{tikzpicture}[x=1mm,y=12mm]
+  \dinar{125}{.25}{.15}{0}
+  \node[etg,text=fond] at (37.5,.5){dépensé : 0,60}; \node[etg,text=fond] at (90.6,.5){impôt : 0,25}; \node[etg,text=encre] at (115.6,.5){0,15};
+  \node[et] at (115.6,1.2){épargne};
+  \onslide<2->{\draw[decorate,decoration={brace,mirror,amplitude=4pt},draw=encre] (75,-.1)--(125,-.1) node[midway,below=5pt,etg]{ce qui fuit : 0,40};}
+\end{tikzpicture}\end{center}
+```
+
+\onslide<3->
+
+```{=latex}
+\resultat{Seule la partie rose devient le revenu d'un autre. Elle vaut \dep{$e = 0{,}8 \times 0{,}75 = 0{,}6$}. Le multiplicateur est $1 / 0{,}4 = 2{,}5$.}
+```
+
+## La formule avec l'impôt
+
+:::: {.columns .onlytextwidth}
+::: {.column width="54%"}
+L'impôt est une part $t$ du revenu. Les familles dépensent une part $c$ de ce qui reste.
+$$C = C_0 + c\,(1-t)\,Y.$$
+
+\onslide<2->
+
+La propension à dépenser est donc $e = c\,(1-t)$.
+
+```{=latex}
+\enonce{\cle{Théorème.} Le multiplicateur de la dépense publique est
+\[\dep{k_G = \frac{1}{1 - c\,(1-t)}}.\]}
+```
+:::
+::: {.column width="42%"}
+\onslide<3->
+
+\cle{La preuve.} La dépense prévue s'écrit $A + e\,Y$, avec $e = c(1-t)$.
+
+Comme $c$ est plus petit que 1, $e$ aussi. On applique le théorème du premier exposé. $\blacksquare$
+
+\onslide<4->
+
+```{=latex}
+\resultat{Avec $c = 0{,}8$ et $t = 0{,}25$ :
+\[k_G = \frac{1}{1 - 0{,}6} = 2{,}5.\]}
+```
+:::
+::::
+
+## Construire, ou donner ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+L'État a 20 dinars. Il peut construire une route. Il peut aussi donner cet argent aux familles.
+
+\onslide<2->
+
+\cle{La route.} Les 20 sont dépensés tout de suite.
+$$2{,}5 \times 20 = 50.$$
+
+\onslide<3->
+
+\cle{Le don.} Les familles en dépensent 80 % : 16. Le reste est gardé.
+$$2{,}5 \times 16 = 40.$$
+
+\onslide<4->
+
+La différence se fait au premier tour.
+:::
+::: {.column width="46%"}
+```{=latex}
+\onslide<2->\centering\vspace{2mm}
+\begin{tikzpicture}[y=.82mm]
+  \draw[encre,line width=.7pt] (-.3,0)--(5.4,0);
+  \fill[eau] (0,0) rectangle (1,20); \fill[eau!40!fond] (0,20) rectangle (1,50);
+  \node[etg,text=fond] at (.5,10){20}; \node[etg,above] at (.5,50){50}; \node[et,below] at (.5,0){route};
+  \onslide<3->{\fill[eau] (2.6,0) rectangle (3.6,16); \fill[eau!40!fond] (2.6,16) rectangle (3.6,40);
+  \node[etg,text=fond] at (3.1,8){16}; \node[etg,above] at (3.1,40){40}; \node[et,below] at (3.1,0){don};}
+  \node[et,right,align=left] at (3.8,8){premier\\ tour}; \node[et,right,align=left] at (3.8,28){tours\\ suivants};
+\end{tikzpicture}
+```
+:::
+::::
+
+## L'impôt amortit les chocs
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Les entreprises investissent 10 de moins. Comparons deux pays.
+
+\cle{Sans impôt sur le revenu.} Le multiplicateur est $1/0{,}2 = 5$. Le revenu perd 50.
+
+\onslide<2->
+
+\cle{Avec un impôt de 25 \%.} Le multiplicateur est 2,5. Le revenu perd 25.
+
+\onslide<3->
+
+Quand le revenu baisse, l'impôt baisse aussi. Personne n'a rien décidé. C'est un \cle{stabilisateur automatique} (un frein qui agit seul).
+:::
+::: {.column width="46%"}
+```{=latex}
+\onslide<1->\centering\vspace{4mm}
+\begin{tikzpicture}[y=.72mm]
+  \draw[gris,line width=.8pt] (-.2,0)--(5,0); \node[et,left] at (-.2,0){400};
+  \fill[laiton] (.3,0) rectangle (1.7,-50); \node[etg,text=fond] at (1,-25){$-50$}; \node[et,above] at (1,1){sans impôt};
+  \onslide<2->{\fill[laiton!60!fond] (3,0) rectangle (4.4,-25); \node[etg] at (3.7,-12.5){$-25$}; \node[et,above] at (3.7,1){impôt de 25 \%};}
+\end{tikzpicture}
+```
+\onslide<3->{\legende{Le même frein ralentit aussi les relances.}}
+:::
+::::
+
+## La route se paie-t-elle toute seule ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Le revenu monte de 50. L'impôt rapporte donc plus :
+$$0{,}25 \times 50 = 12{,}5.$$
+
+L'État a dépensé 20. Il récupère 12,5. Le déficit est de 7,5.
+
+\onslide<2->
+
+La formule générale est
+
+```{=latex}
+\formule{\text{déficit} = \frac{(1-c)(1-t)}{1 - c(1-t)} \times \Delta G}
+```
+
+Elle n'est jamais nulle si $c < 1$ et $t < 1$.
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+\vspace{1mm}
+
+\cle{Où passent les 7,5 ?} Regardons l'épargne des familles :
+$$0{,}15 \times 50 = 7{,}5.$$
+
+```{=latex}
+\resultat{Ce que l'État emprunte, les familles l'ont épargné. La route coûte moins que son prix. Mais elle n'est pas gratuite.}
+```
+:::
+::::
+
+## Et si l'impôt paie tout ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+L'État refuse le déficit. Il dépense 20, et il prend 20 d'impôt en plus. On dit souvent : l'effet est nul. Est-ce vrai ?
+
+\onslide<2->
+
+```{=latex}
+\enonce{\cle{Théorème de Haavelmo.} Dans une économie fermée, si la dépense et l'impôt montent tous deux de $b$, le revenu monte de $b$ exactement.}
+```
+
+\onslide<3->
+
+\cle{La preuve.} Le revenu change de
+$$\Delta Y = c\,(\Delta Y - b) + b.$$
+Donc $(1-c)\,\Delta Y = (1-c)\,b$, et $\Delta Y = b$. $\blacksquare$
+:::
+::: {.column width="44%"}
+\onslide<4->
+
+\vspace{1mm}
+
+\cle{Pourquoi ?} L'État dépense tout ce qu'il prend. Les familles, elles, en auraient gardé une partie.
+
+L'impôt transforme de l'épargne en dépense.
+
+```{=latex}
+\resultat{Le multiplicateur vaut \cle{1}. Il ne dépend pas de $c$.}
+```
+:::
+::::
+
+## Vérifions, à la main
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le nouveau revenu est $400 + 20 = 420$.
+
+- L'impôt était 100. Il est maintenant 120.
+- Il reste aux familles $420 - 120 = 300$.
+- C'est le même reste qu'avant.
+
+\onslide<2->
+
+Leurs achats ne changent donc pas : 260.
+$$260 + 40 + 120 = 420.$$
+
+Le compte est bon.
+:::
+::: {.column width="46%"}
+```{=latex}
+\onslide<3->\centering\vspace{3mm}
+\begin{tikzpicture}[y=.72mm]
+  \draw[encre,line width=.7pt] (-.3,0)--(5.2,0);
+  \fill[eau] (.2,0) rectangle (1.8,50); \node[etg,text=fond] at (1,25){$+50$}; \node[et,below,align=center] at (1,0){payée par\\ l'emprunt};
+  \fill[eau!55!fond] (3,0) rectangle (4.6,20); \node[etg] at (3.8,10){$+20$}; \node[et,below,align=center] at (3.8,0){payée par\\ l'impôt};
+\end{tikzpicture}
+```
+\onslide<3->{\legende{La même route de 20 dinars, dans la même économie.}}
+:::
+::::
+
+## La frontière s'ouvre
+
+Les familles achètent aussi des produits étrangers. Sur 1 dinar de plus, 10 centimes partent à l'étranger. C'est la \cle{propension à importer}. On la note $m$.
+
+```{=latex}
+\begin{center}\begin{tikzpicture}[x=1mm,y=12mm]
+  \dinar{125}{.25}{.15}{.10}
+  \node[etg,text=fond] at (31,.5){dépensé dans le pays : 0,50}; \node[etg,text=fond] at (78,.5){impôt : 0,25}; \node[etg] at (103,.5){0,15}; \node[etg] at (118.7,.5){0,10};
+  \node[et] at (103,1.2){épargne}; \node[et] at (118.7,1.2){étranger};
+  \onslide<2->{\draw[decorate,decoration={brace,mirror,amplitude=4pt},draw=encre] (62.5,-.1)--(125,-.1) node[midway,below=5pt,etg]{ce qui fuit : 0,50};}
+\end{tikzpicture}\end{center}
+```
+
+\onslide<3->
+
+```{=latex}
+\formule{\dep{k = \frac{1}{\text{impôt} + \text{épargne} + \text{importations}} = \frac{1}{0{,}25 + 0{,}15 + 0{,}10} = 2}}
+```
+
+La route ne donne plus 50, mais 40.
+
+## Une règle pour toutes les économies
+
+:::: {.columns .onlytextwidth}
+::: {.column width="56%"}
+```{=latex}
+\onslide<1->\vspace{2mm}{\fontsize{9}{14}\selectfont
+\begin{tabular}{@{}llcc@{}}\toprule
+économie & ce qui fuit & $k$ & route de 20\\ \midrule
+fermée, sans impôt & 0,20 & 5 & 100\\
+fermée, avec impôt & 0,25 + 0,15 & 2,5 & 50\\
+ouverte & 0,25 + 0,15 + 0,10 & 2 & 40\\
+très ouverte & 0,25 + 0,15 + 0,35 & 1,33 & 26,7\\ \bottomrule
+\end{tabular}}
+```
+
+\onslide<2->
+
+Chaque fuite nouvelle réduit le multiplicateur.
+:::
+::: {.column width="40%"}
+\onslide<3->
+
+\cle{Attention au premier tour.} Si la route demande des machines étrangères, une partie des 20 dinars sort tout de suite.
+
+Avec 90 % de machines importées, il reste 2 dinars dans le pays. L'effet est
+$$2 \times 2 = 4.$$
+
+C'est dix fois moins que 40.
+:::
+::::
+
+## Le théorème a ses limites
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Haavelmo suppose une économie \cle{fermée}. Que devient son résultat quand la frontière est ouverte ?
+
+```{=latex}
+\formule{\Delta Y = \frac{1-c}{1-c+m} \times b}
+```
+
+\onslide<2->
+
+Avec $c = 0{,}8$, $m = 0{,}1$ et $b = 20$ :
+$$\Delta Y = \frac{0{,}2}{0{,}3} \times 20 = 13{,}3.$$
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+```{=latex}
+\resultat{Le résultat n'est plus 20. Avant de citer un théorème, il faut lire ses hypothèses.}
+```
+
+\onslide<4->
+
+\cle{Une autre hypothèse cachée.} Toutes les familles dépensent la même part de leur revenu.
+
+Si l'on prend à ceux qui épargnent beaucoup, et si l'on donne à ceux qui dépensent presque tout, le revenu monte. Qui paie et qui reçoit, cela compte.
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+On écrit une seule fonction. Elle contient les trois fuites.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+k <- function(c = 0.8, t = 0, m = 0) {
+  1 / (1 - c * (1 - t) + m)
+}
+20 * c(k(), k(t = 0.25),
+       k(t = 0.25, m = 0.10),
+       k(t = 0.25, m = 0.35))
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+def k(c=0.8, t=0, m=0):
+    return 1 / (1 - c * (1 - t) + m)
+
+for t, m in [(0, 0), (.25, 0),
+             (.25, .10), (.25, .35)]:
+    print(round(20 * k(t=t, m=m), 1))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}\resultat{On retrouve \textbf{100}, \textbf{50}, \textbf{40} et \textbf{26,7}, comme dans le tableau.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Le multiplicateur est l'inverse des fuites : impôt, épargne, importations.
+- Construire a plus d'effet que donner, car tout est dépensé au premier tour.
+- Payée par l'impôt, la route donne encore 20. Ce n'est pas zéro.
+- Ces résultats supposent des prix fixes.
+
+Peut-on alors annoncer un chiffre pour un vrai pays ? C'est le troisième exposé.
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+On a $c = 0{,}75$, $t = 0{,}2$ et $m = 0{,}1$. Trouvez le multiplicateur. Puis l'effet de 30 dinars de dépense.
+\onslide<2->{\par\ruban{Réponse}
+$1 - 0{,}75 \times 0{,}8 + 0{,}1 = 0{,}5$. Donc $k = 2$. Le revenu monte de 60.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 1}, chapitre 7.}}
+```
+:::
+::::

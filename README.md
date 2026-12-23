@@ -13,7 +13,7 @@ Le programme compte 39 volumes, de la licence au doctorat, rangés par horizon (
 | `donnees/` | ce qui décrit la collection : volumes, modèles, références, nouveautés. **C'est ici que l'on modifie.** |
 | `codes/` | un fichier R et un fichier Python par modèle |
 | `assets/` | style, scripts, polices et MathJax, tous hébergés ici |
-| `sources/` | sources Quarto des manuels |
+| `sources/` | sources Quarto des manuels et des diaporamas |
 | `livres/` | manuels en version web, **générés** par `outils/livre_web.py` |
 | `pdf/`, `telechargements/` | PDF et archives des sources |
 | `outils/construire.py` | fabrique toutes les pages du portail |
@@ -31,6 +31,12 @@ Le programme compte 39 volumes, de la licence au doctorat, rangés par horizon (
 2. Copier le PDF dans `pdf/` et l'archive des sources dans `telechargements/`.
 3. Déclarer le chapitre dans `sources/macro1/programme.yml` (`fichier:`) et dans `donnees/volumes.yml` (`ecrits:`).
 4. Refaire la version web, `python outils/livre_web.py macro1`, puis le portail, `python outils/construire.py`.
+
+### Ajouter un exposé
+
+1. Écrire dans `sources/diaporamas/` ; `LISEZMOI.md` y donne les commandes de compilation.
+2. Copier les trois PDF (`-clair`, `-sombre`, `-imprimer`) dans `pdf/diaporamas/` et la vignette dans `assets/vignettes/`.
+3. Déclarer l'exposé dans `donnees/diaporamas.yml`, puis lancer `python outils/construire.py`.
 
 Un volume change d'état avec `etat: redaction` puis `etat: ligne` dans `donnees/volumes.yml`.
 

@@ -1,0 +1,112 @@
+% ===== Diaporamas de la Bibliothèque de macroéconomie =====
+% Un seul thème, deux versions : \modesombre vaut 0 (clair) ou 1 (sombre).
+% Rose : la dépense. Laiton : ce qui fuit. Vert : la production et les titres.
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{booktabs,etoolbox}
+\providecommand{\modesombre}{0}
+\ifnum\modesombre=1
+  \definecolor{fond}{HTML}{0D2A21}\definecolor{encre}{HTML}{EDF5F0}
+  \definecolor{bati}{HTML}{9ADBB9}\definecolor{eau}{HTML}{F58BAA}
+  \definecolor{laiton}{HTML}{E8BD5C}\definecolor{gris}{HTML}{A9C2B6}
+  \definecolor{filet}{HTML}{3B6353}\definecolor{plexi}{HTML}{173C30}
+  \definecolor{rosee}{HTML}{4A2534}\definecolor{tuyau}{HTML}{06170F}
+\else
+  \definecolor{fond}{HTML}{FBFDFB}\definecolor{encre}{HTML}{163027}
+  \definecolor{bati}{HTML}{0F4736}\definecolor{eau}{HTML}{B3224F}
+  \definecolor{laiton}{HTML}{8A6410}\definecolor{gris}{HTML}{4B6158}
+  \definecolor{filet}{HTML}{B9C9C0}\definecolor{plexi}{HTML}{E3EBE6}
+  \definecolor{rosee}{HTML}{F9E3EA}\definecolor{tuyau}{HTML}{FFFFFF}
+\fi
+\definecolor{vertfonce}{HTML}{0F4736}\definecolor{rosevif}{HTML}{E4577F}\definecolor{orvif}{HTML}{E8C55A}
+
+\setmainfont{Cabin}[Path=polices/,Extension=.ttf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setsansfont{Cabin}[Path=polices/,Extension=.ttf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\newfontfamily\titrefont{Besley-Titre}[Path=polices/,Extension=.ttf,Ligatures=TeX]
+\setmonofont{Latin Modern Mono}[Scale=0.93]
+\setmathfont{latinmodern-math.otf}
+
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=fond}
+\setbeamercolor{normal text}{fg=encre,bg=fond}
+\setbeamercolor{structure}{fg=bati}
+\setbeamersize{text margin left=11mm,text margin right=11mm}
+\makeatletter\def\@minipagerestore{\setlength{\parskip}{5pt}}\makeatother
+\setlength{\parskip}{5pt}\linespread{1.07}
+\AtBeginDocument{\usebeamercolor[fg]{normal text}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}}
+\newcommand{\exposetitre}{}\newcommand{\exposesoustitre}{}\newcommand{\exposepied}{}
+
+\setbeamertemplate{frametitle}{\vspace{6mm}{\titrefont\fontsize{16.5}{20}\selectfont\color{bati}\insertframetitle\par}\vspace{2mm}}
+% Pied de page : un tuyau qui se remplit à mesure que l'exposé avance
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \pgfmathsetmacro{\part}{\insertframenumber/max(1,\inserttotalframenumber)}
+    \draw[filet,line width=5pt] ([shift={(11mm,8mm)}]current page.south west)--([shift={(-11mm,8mm)}]current page.south east);
+    \draw[tuyau,line width=3.4pt] ([shift={(11mm,8mm)}]current page.south west)--([shift={(-11mm,8mm)}]current page.south east);
+    \draw[rosevif,line width=3.4pt] ([shift={(11mm,8mm)}]current page.south west)--($([shift={(11mm,8mm)}]current page.south west)!\part!([shift={(-11mm,8mm)}]current page.south east)$);
+    \node[anchor=west,font=\fontsize{7}{8}\selectfont,text=gris,inner sep=0] at ([shift={(11mm,4mm)}]current page.south west) {\exposepied};
+    \node[anchor=east,font=\bfseries\fontsize{7}{8}\selectfont,text=encre,inner sep=0] at ([shift={(-11mm,4mm)}]current page.south east) {\insertframenumber{} sur \inserttotalframenumber};
+  \end{tikzpicture}}
+\setbeamertemplate{itemize item}{\color{eau}\raisebox{.25ex}{\tikz\fill (0,0) circle (.42ex);}}
+\setlength{\leftmargini}{4.5mm}
+\AtBeginEnvironment{column}{\raggedright}
+\AtBeginEnvironment{itemize}{\setlength{\itemsep}{4pt}}
+
+% --- écriture
+\newcommand{\cle}[1]{{\bfseries #1}}
+\newcommand{\dep}[1]{\textcolor{eau}{#1}}
+\newcommand{\fui}[1]{\textcolor{laiton}{#1}}
+\newcommand{\pro}[1]{\textcolor{bati}{#1}}
+% formule principale ; résultat à retenir ; énoncé d'un théorème
+\newcommand{\cadre}[3]{\par\noindent\begingroup\setlength{\fboxsep}{0pt}\colorbox{#1}{\hspace{3mm}\parbox{\dimexpr\linewidth-6mm}{\setlength{\parskip}{3pt}\raggedright\vspace{1.9mm}#2#3\vspace{1.9mm}}\hspace{3mm}}\endgroup\par}
+\newcommand{\formule}[1]{\cadre{plexi}{\centering}{$\displaystyle #1$}}
+\newcommand{\resultat}[1]{\cadre{rosee}{}{#1}}
+\newcommand{\enonce}[1]{\cadre{plexi}{}{#1}}
+\newcommand{\legende}[1]{{\fontsize{8}{10}\selectfont\color{gris}#1\par}}
+\newcommand{\ruban}[1]{{\bfseries\fontsize{8.5}{10}\selectfont\color{gris}#1\par}}
+
+\tikzset{>={Stealth[length=2mm]},
+  axe/.style={->,line width=.6pt,draw=gris},
+  cZ/.style={line width=1.8pt,draw=eau}, cZv/.style={line width=1.1pt,draw=eau!55!fond},
+  cY/.style={line width=1pt,draw=gris}, cB/.style={line width=1.8pt,draw=bati},
+  rep/.style={dashed,line width=.5pt,draw=gris},
+  et/.style={font=\fontsize{8}{9}\selectfont,text=encre},
+  etg/.style={font=\bfseries\fontsize{9}{10.5}\selectfont,text=encre},
+  eq/.style={circle,fill=laiton,draw=fond,line width=.8pt,inner sep=2.1pt},
+  bte/.style={draw=#1,line width=1.1pt,fill=plexi,text=encre,font=\bfseries\fontsize{9}{11}\selectfont,align=center,minimum height=10mm,minimum width=24mm},
+  flux/.style={->,line width=#1,draw=eau}}
+
+% --- le partage d'un dinar : \dinar{largeur en mm}{part nationale}{impôt}{épargne}{importations}
+\newcommand{\dinar}[4]{%
+  \pgfmathsetmacro{\pn}{1-#2-#3-#4}
+  \fill[eau] (0,0) rectangle (#1*\pn,1);
+  \fill[laiton] (#1*\pn,0) rectangle ({#1*(\pn+#2)},1);
+  \fill[laiton!65!fond] ({#1*(\pn+#2)},0) rectangle ({#1*(\pn+#2+#3)},1);
+  \fill[laiton!35!fond] ({#1*(\pn+#2+#3)},0) rectangle (#1,1);
+  \draw[encre,line width=.6pt] (0,0) rectangle (#1,1);}
+
+% --- couverture : \couverture{niveau du bassin, de 0 à 1}{surtitre}
+\newcommand{\couverture}[2]{%
+\begin{tikzpicture}[remember picture,overlay]
+  \ifnum\modesombre=1 \fill[tuyau] (current page.south west) rectangle (current page.north east);\colorlet{cvb}{bati}\colorlet{cvt}{encre}\colorlet{cvp}{plexi}\colorlet{cvs}{orvif}
+  \else \fill[plexi] (current page.south west) rectangle (current page.north east);\colorlet{cvb}{vertfonce}\colorlet{cvt}{vertfonce}\colorlet{cvp}{white}\colorlet{cvs}{eau}\fi
+  \begin{scope}[shift={($(current page.south east)+(-62mm,0)$)}]
+    \draw[cvb,line width=16.4mm] (22mm,92mm)--(22mm,50mm); \draw[cvp,line width=14.8mm] (22mm,92mm)--(22mm,48mm);
+    \draw[cvb,line width=7.4mm] (22mm,68mm)--(52mm,68mm)--(52mm,48mm); \draw[cvp,line width=5.8mm] (22mm,68mm)--(52mm,68mm)--(52mm,46mm);
+    \fill[rosevif] (17mm,92mm) rectangle (27mm,14mm); \fill[rosevif] (22mm,66.3mm) rectangle (53.7mm,69.7mm); \fill[rosevif] (50.3mm,69.7mm) rectangle (53.7mm,14mm);
+    \fill[cvp] (4mm,10mm) rectangle (60mm,48mm);
+    \fill[rosevif] (17mm,49mm) rectangle (27mm,20mm); \fill[rosevif] (50.3mm,49mm) rectangle (53.7mm,20mm);
+    \fill[rosevif] (4mm,10mm) rectangle (60mm,{10mm+#1*34mm});
+    \draw[cvb,line width=.8mm] (4mm,48mm)--(4mm,10mm)--(60mm,10mm)--(60mm,48mm);
+    \foreach \k in {1,2,3,4} \draw[cvb,line width=.4mm] (4mm,{10mm+\k*7.6mm})--++(3mm,0);
+    \fill[orvif,draw=cvb,line width=.5mm] (38mm,68mm) circle (2.6mm); \draw[cvb,line width=1mm] (33.6mm,68mm)--(42.4mm,68mm);
+  \end{scope}
+  \node[anchor=west,font=\bfseries\fontsize{9}{11}\selectfont,text=cvs,inner sep=0] at ([shift={(11mm,-15mm)}]current page.north west) {#2};
+  \node[anchor=west,align=left,font=\titrefont\fontsize{26}{31}\selectfont,text=cvt,inner sep=0] at ([shift={(11mm,9mm)}]current page.west) {\exposetitre};
+  \node[anchor=north west,align=left,text width=76mm,font=\raggedright\fontsize{12}{16}\selectfont,text=cvt,inner sep=0] at ([shift={(11mm,-7mm)}]current page.west) {\exposesoustitre};
+  \node[anchor=south west,align=left,font=\fontsize{8}{11}\selectfont,text=cvt,inner sep=0] at ([shift={(11mm,9mm)}]current page.south west) {\textbf{Hicham Kebieche}\\ Université Abderrahmane Mira de Béjaïa};
+\end{tikzpicture}}
