@@ -1,0 +1,387 @@
+## {.plain}
+
+```{=latex}
+\couverture{.3}{Le circuit et ses fuites, exposé 1 sur 3}
+```
+
+## Un dinar en voyage
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Nadia reçoit un dinar.
+
+- L'État prend 25 centimes.
+- Elle met 15 centimes à la banque.
+- Elle dépense 60 centimes chez l'épicier.
+
+\onslide<2->
+
+L'épicier reçoit 60 centimes. C'est son revenu. Lui aussi, il paie l'impôt. Il épargne. Il dépense.
+
+\onslide<3->
+
+Et ainsi de suite. À la fin, \cle{où est passé le dinar ?}
+:::
+::: {.column width="46%"}
+```{=latex}
+\onslide<1->\centering\vspace{6mm}
+\begin{tikzpicture}
+  \node[bte=bati,minimum width=17mm] (n) at (0,2) {Nadia\\ 1}; \node[bte=bati,minimum width=17mm] (e) at (3,2) {épicier\\ 0,60};
+  \node[bte=laiton,minimum width=17mm] (t) at (-1.05,0) {État\\ 0,25}; \node[bte=laiton,minimum width=17mm] (s) at (1.05,0) {banque\\ 0,15};
+  \draw[flux=2.2pt] (n)--(e); \draw[flux=1.2pt,draw=laiton] (n)--(t); \draw[flux=1pt,draw=laiton] (n)--(s);
+  \onslide<3->{\draw[flux=1.6pt] (e)--++(1.55,0) node[right,etg]{?};}
+\end{tikzpicture}
+```
+\legende{Les nombres sont inventés.}
+:::
+::::
+
+## Trois mots pour commencer
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+- Une \cle{fuite} est une part du revenu qui n'est pas dépensée dans le pays par celui qui la reçoit.
+- L'\cle{impôt} est une fuite. L'\cle{épargne} aussi.
+- Ce qui reste \cle{en route} devient le revenu d'un autre.
+
+\onslide<2->
+
+```{=latex}
+\formule{0{,}25 + 0{,}15 + \dep{0{,}60} = 1}
+```
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+```{=latex}
+\resultat{Une fuite n'est pas une perte. L'impôt paie une école. L'épargne est prêtée à une entreprise.}
+```
+
+\onslide<4->
+
+\vspace{2mm}
+
+\cle{Une hypothèse.} Tout le monde fait comme Nadia. C'est simple. Ce n'est pas la réalité.
+
+Nous verrons à la fin ce que cela change.
+:::
+::::
+
+## Comptons les premiers tours
+
+:::: {.columns .onlytextwidth}
+::: {.column width="54%"}
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{15}\selectfont\begin{tabular}{@{}crrrr@{}}\toprule
+tour & arrive & impôt & épargne & repart\\ \midrule
+1 & 1 & 0,25 & 0,15 & 0,60\\
+2 & 0,60 & 0,15 & 0,09 & 0,36\\
+3 & 0,36 & 0,09 & 0,054 & 0,216\\
+4 & 0,216 & 0,054 & 0,032 & 0,130\\ \midrule
+total & & \textbf{0,544} & \textbf{0,326} & \dep{\textbf{0,130}}\\ \bottomrule
+\end{tabular}\par}
+```
+:::
+::: {.column width="42%"}
+\onslide<2->
+
+À chaque tour, on multiplie par 0,6.
+
+\onslide<3->
+
+Après quatre tours, il reste seulement 13 centimes en route.
+
+\onslide<4->
+
+La dernière ligne fait 1. Rien n'est perdu.
+
+```{=latex}
+\resultat{Le dinar ne disparaît pas. Il s'arrête quelque part.}
+```
+:::
+::::
+
+## La règle générale
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+```{=latex}
+\enonce{\cle{Théorème.} À chaque tour, la fuite $j$ prend la part $\theta_j$, et une part $e<1$ continue. À la fin, la fuite $j$ a recueilli
+\[\dep{\frac{\theta_j}{\theta_1+\theta_2+\cdots+\theta_k}}\]
+du dinar.}
+```
+:::
+::: {.column width="46%"}
+\onslide<2->
+
+\cle{La preuve.} Au premier tour, elle prend $\theta_j$. Puis $\theta_j e$. Puis $\theta_j e^2$. On additionne :
+
+```{=latex}
+\[\theta_j\,(1+e+e^2+\cdots) = \frac{\theta_j}{1-e}.\]
+```
+
+\onslide<3->
+
+Or tout ce qui ne continue pas est une fuite. Donc $1-e$ est la somme des $\theta$. $\blacksquare$
+:::
+::::
+
+## La réponse
+
+:::: {.columns .onlytextwidth}
+::: {.column width="42%"}
+Les fuites font $0{,}25 + 0{,}15 = 0{,}40$.
+
+```{=latex}
+\formule{\begin{aligned} \text{État} &: 0{,}25/0{,}40 = \dep{62{,}5\,\%}\\ \text{épargne} &: 0{,}15/0{,}40 = \dep{37{,}5\,\%}\end{aligned}}
+```
+
+\onslide<2->
+
+Nadia a payé 25 centimes d'impôt. Mais l'État en reçoit 62,5.
+
+\onslide<3->
+
+Pourquoi ? Il a prélevé aussi chez l'épicier, puis chez le boulanger, puis chez tous les autres.
+:::
+::: {.column width="54%"}
+```{=latex}
+\onslide<1->\centering\vspace{2mm}
+\begin{tikzpicture}[x=6.6mm,y=33mm]
+  \foreach \n in {0,...,8} {\pgfmathsetmacro{\r}{0.6^\n}\pgfmathsetmacro{\t}{0.625*(1-\r)}
+    \fill[bati] (\n+.1,0) rectangle (\n+.85,\t); \fill[laiton] (\n+.1,\t) rectangle (\n+.85,1-\r); \fill[eau] (\n+.1,1-\r) rectangle (\n+.85,1); \node[et,below] at (\n+.47,0){\n};}
+  \node[etg,right,text=bati] at (9,.31){impôt}; \node[etg,right,text=laiton] at (9,.8){épargne}; \node[etg,right,text=eau] at (9,1){en route};
+\end{tikzpicture}
+```
+\legende{Le dinar de Nadia, tour après tour.}
+:::
+::::
+
+## La même chose avec une matrice
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Le dinar est dans une de trois cases : en route, à l'État, en épargne. On range les parts dans une \cle{matrice} (un tableau de nombres).
+
+```{=latex}
+\[\begin{pmatrix} 0{,}60 & 0 & 0\\ 0{,}25 & 1 & 0\\ 0{,}15 & 0 & 1\end{pmatrix}\begin{pmatrix} 0{,}60\\ 0{,}25\\ 0{,}15\end{pmatrix} = \begin{pmatrix} \dep{0{,}36}\\ \dep{0{,}40}\\ \dep{0{,}24}\end{pmatrix}\]
+```
+
+C'est le deuxième tour.
+:::
+::: {.column width="44%"}
+\onslide<2->
+
+\cle{Le calcul de la ligne de l'État :}
+
+```{=latex}
+\formule{0{,}25 \times 0{,}60 + 0{,}25 = \dep{0{,}40}}
+```
+
+\onslide<3->
+
+Le 1 veut dire : ce qui est arrivé là ne bouge plus.
+
+\onslide<4->
+
+Chaque colonne a pour somme 1. Rien ne disparaît.
+:::
+::::
+
+## Combien de revenus avec un dinar ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le même dinar a été le revenu de Nadia, puis de l'épicier, puis du boulanger.
+
+```{=latex}
+\enonce{\cle{Proposition.} En moyenne, un dinar devient un revenu
+\[\dep{\frac{1}{1-e}}\text{ fois}.\]}
+```
+
+\onslide<2->
+
+\cle{La preuve.} Il est reçu une fois. Puis une part $e$ recommence : $d = 1 + e\,d$. $\blacksquare$
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+\cle{Ici :}
+
+```{=latex}
+\formule{1/0{,}4 = \dep{2{,}5}}
+```
+
+\onslide<4->
+
+Un dinar entre dans le circuit. Il crée deux dinars et demi de revenu.
+
+```{=latex}
+\resultat{Retenez ce nombre. C'est le multiplicateur. Le chapitre 7 dira quand il est vrai, et quand il est faux.}
+```
+:::
+::::
+
+## Et si l'on achète à l'étranger ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+Maintenant, 10 centimes partent chaque fois à l'étranger. C'est une fuite de plus.
+
+```{=latex}
+\onslide<2->{\fontsize{9.5}{15}\selectfont\begin{tabular}{@{}lrr@{}}\toprule
+part finale & avant & après\\ \midrule
+État & 62,5~\% & \textbf{50~\%}\\
+Épargne & 37,5~\% & \textbf{30~\%}\\
+Étranger & 0 & \textbf{20~\%}\\ \midrule
+Revenus créés & 2,5 & \dep{\textbf{2}}\\ \bottomrule
+\end{tabular}\par}
+```
+:::
+::: {.column width="48%"}
+\onslide<3->
+
+L'étranger prend 10 centimes à chaque tour. À la fin, il a un cinquième du dinar.
+
+\onslide<4->
+
+Le taux d'impôt n'a pas changé. Pourtant, l'État reçoit moins.
+
+```{=latex}
+\resultat{Quand le dinar sort du pays, il ne peut plus être taxé dans le pays.}
+```
+:::
+::::
+
+## Pourquoi le circuit ne s'arrête-t-il pas ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+Le voyage a une fin. Mais le pays continue l'année suivante. Pourquoi ?
+
+\onslide<2->
+
+- L'État dépense l'impôt : il paie une route.
+- La banque prête l'épargne : une entreprise achète une machine.
+
+\onslide<3->
+
+Alors, tout revient :
+
+```{=latex}
+\formule{0{,}60 + 0{,}25 + 0{,}15 = \dep{1}}
+```
+:::
+::: {.column width="48%"}
+\onslide<4->
+
+```{=latex}
+\enonce{\cle{L'idée.} Le circuit continue parce que des \cle{injections} (des dépenses qui entrent) remplacent les fuites.}
+```
+
+\onslide<5->
+
+\vspace{1mm}
+
+Mais rien n'est automatique. Si les entreprises ont peur, elles n'empruntent pas. L'épargne ne revient pas.
+
+Alors le circuit ralentit.
+:::
+::::
+
+## Un médecin, il y a longtemps
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+En 1758, François Quesnay est médecin à Versailles. Il dessine toute l'économie d'un royaume, en zigzag.
+
+\onslide<2->
+
+Les propriétaires dépensent 600 livres : 300 chez les agriculteurs, 300 chez les artisans.
+
+Puis chaque groupe dépense chez l'autre la moitié de ce qu'il reçoit.
+:::
+::: {.column width="48%"}
+\onslide<3->
+
+Combien chaque groupe reçoit-il ?
+
+```{=latex}
+\formule{300 + 150 + 75 + \cdots = \frac{300}{1-0{,}5} = \dep{600}}
+```
+
+\onslide<4->
+
+C'est le même calcul que pour notre dinar.
+
+```{=latex}
+\resultat{Il croyait que seule la terre crée un surplus. Cette idée est partie. Le dessin est resté.}
+```
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+On multiplie par la matrice, quatre fois. Puis on regarde le partage final.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+M <- rbind(c(.60, 0, 0),
+           c(.25, 1, 0),
+           c(.15, 0, 1))
+x <- c(1, 0, 0)
+for (t in 1:4) x <- drop(M %*% x)
+round(x, 4)
+c(.25, .15) / .40
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+import numpy as np
+M = np.array([[.60, 0, 0],
+              [.25, 1, 0],
+              [.15, 0, 1]])
+x = np.array([1, 0, 0])
+for t in range(4): x = M @ x
+print(x.round(4))
+print(np.array([.25, .15]) / .40)
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}\resultat{Après quatre tours : \textbf{0,1296}, \textbf{0,544} et \textbf{0,3264}. À la fin : \textbf{0,625} et \textbf{0,375}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- À chaque tour, une part du dinar sort.
+- À la fin, chaque fuite a une part qui dépend de sa taille.
+- Une fuite n'est pas une perte.
+- Le circuit continue si des injections remplacent les fuites.
+
+Ici, tout le monde dépense 60 centimes. Dans la vie, une famille pauvre dépense plus. C'est le chapitre 5.
+
+Mais d'abord, une question : peut-on prouver que rien ne disparaît ? C'est le deuxième exposé.
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Impôt : 0,20. Épargne : 0,10. Importations : 0,20. Où finit le dinar ? Combien de revenus crée-t-il ?
+\onslide<2->{\par\ruban{Réponse}
+Les fuites font 0,50. État : 40~\%. Épargne : 20~\%. Étranger : 40~\%. Et $1/0{,}5 = 2$ revenus.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 1}, chapitre 4.}}
+```
+:::
+::::
