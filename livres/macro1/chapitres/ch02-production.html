@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -188,8 +272,62 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-pi" id="toc-ouverture-pi" class="nav-link active" data-scroll-target="#ouverture-pi">Le problème : combien vaut un pain ?</a></li>
+  <li><a href="#sec-pi-va" id="toc-sec-pi-va" class="nav-link" data-scroll-target="#sec-pi-va"><span class="header-section-number">2.1</span> Compter une seule fois</a>
+  <ul class="collapse">
+  <li><a href="#ce-qui-se-détruit-et-ce-qui-sajoute" id="toc-ce-qui-se-détruit-et-ce-qui-sajoute" class="nav-link" data-scroll-target="#ce-qui-se-détruit-et-ce-qui-sajoute"><span class="header-section-number">2.1.1</span> Ce qui se détruit et ce qui s’ajoute</a></li>
+  <li><a href="#deux-épreuves" id="toc-deux-épreuves" class="nav-link" data-scroll-target="#deux-épreuves"><span class="header-section-number">2.1.2</span> Deux épreuves</a></li>
+  </ul></li>
+  <li><a href="#sec-pi-tes" id="toc-sec-pi-tes" class="nav-link" data-scroll-target="#sec-pi-tes"><span class="header-section-number">2.2</span> Le tableau des branches</a>
+  <ul class="collapse">
+  <li><a href="#lire-en-ligne-lire-en-colonne" id="toc-lire-en-ligne-lire-en-colonne" class="nav-link" data-scroll-target="#lire-en-ligne-lire-en-colonne"><span class="header-section-number">2.2.1</span> Lire en ligne, lire en colonne</a></li>
+  <li><a href="#lécriture-avec-des-matrices" id="toc-lécriture-avec-des-matrices" class="nav-link" data-scroll-target="#lécriture-avec-des-matrices"><span class="header-section-number">2.2.2</span> L’écriture avec des matrices</a></li>
+  </ul></li>
+  <li><a href="#sec-pi-trois" id="toc-sec-pi-trois" class="nav-link" data-scroll-target="#sec-pi-trois"><span class="header-section-number">2.3</span> Trois chemins, un seul nombre</a>
+  <ul class="collapse">
+  <li><a href="#produire-dépenser-gagner" id="toc-produire-dépenser-gagner" class="nav-link" data-scroll-target="#produire-dépenser-gagner"><span class="header-section-number">2.3.1</span> Produire, dépenser, gagner</a></li>
+  </ul></li>
+  <li><a href="#sec-pi-frontiere" id="toc-sec-pi-frontiere" class="nav-link" data-scroll-target="#sec-pi-frontiere"><span class="header-section-number">2.4</span> Où s’arrête le pays ?</a></li>
+  <li><a href="#sec-pi-volume" id="toc-sec-pi-volume" class="nav-link" data-scroll-target="#sec-pi-volume"><span class="header-section-number">2.5</span> Plus de pain, ou du pain plus cher ?</a>
+  <ul class="collapse">
+  <li><a href="#deux-années-deux-biens" id="toc-deux-années-deux-biens" class="nav-link" data-scroll-target="#deux-années-deux-biens"><span class="header-section-number">2.5.1</span> Deux années, deux biens</a></li>
+  </ul></li>
+  <li><a href="#sec-pi-indices" id="toc-sec-pi-indices" class="nav-link" data-scroll-target="#sec-pi-indices"><span class="header-section-number">2.6</span> Quel prix choisir ?</a>
+  <ul class="collapse">
+  <li><a href="#deux-réponses-honnêtes" id="toc-deux-réponses-honnêtes" class="nav-link" data-scroll-target="#deux-réponses-honnêtes"><span class="header-section-number">2.6.1</span> Deux réponses honnêtes</a></li>
+  <li><a href="#pourquoi-lun-est-plus-grand-que-lautre" id="toc-pourquoi-lun-est-plus-grand-que-lautre" class="nav-link" data-scroll-target="#pourquoi-lun-est-plus-grand-que-lautre"><span class="header-section-number">2.6.2</span> Pourquoi l’un est plus grand que l’autre</a></li>
+  <li><a href="#changer-de-prix-chaque-année" id="toc-changer-de-prix-chaque-année" class="nav-link" data-scroll-target="#changer-de-prix-chaque-année"><span class="header-section-number">2.6.3</span> Changer de prix chaque année</a></li>
+  </ul></li>
+  <li><a href="#sec-pi-contributions" id="toc-sec-pi-contributions" class="nav-link" data-scroll-target="#sec-pi-contributions"><span class="header-section-number">2.7</span> Qui a fait la croissance ?</a></li>
+  <li><a href="#sec-pi-limites" id="toc-sec-pi-limites" class="nav-link" data-scroll-target="#sec-pi-limites"><span class="header-section-number">2.8</span> Ce que le PIB ne voit pas</a></li>
+  <li><a href="#sec-pi-algerie" id="toc-sec-pi-algerie" class="nav-link" data-scroll-target="#sec-pi-algerie"><span class="header-section-number">2.9</span> Application : les comptes de l’Algérie, de 2021 à 2024</a>
+  <ul class="collapse">
+  <li><a href="#trois-chemins-le-même-nombre" id="toc-trois-chemins-le-même-nombre" class="nav-link" data-scroll-target="#trois-chemins-le-même-nombre"><span class="header-section-number">2.9.1</span> Trois chemins, le même nombre</a></li>
+  <li><a href="#qui-a-fait-la-croissance" id="toc-qui-a-fait-la-croissance" class="nav-link" data-scroll-target="#qui-a-fait-la-croissance"><span class="header-section-number">2.9.2</span> 2024 : qui a fait la croissance ?</a></li>
+  <li><a href="#vingt-sept-pour-cent-vraiment" id="toc-vingt-sept-pour-cent-vraiment" class="nav-link" data-scroll-target="#vingt-sept-pour-cent-vraiment"><span class="header-section-number">2.9.3</span> 2022 : vingt-sept pour cent, vraiment ?</a></li>
+  <li><a href="#quatre-années-dun-coup-dœil" id="toc-quatre-années-dun-coup-dœil" class="nav-link" data-scroll-target="#quatre-années-dun-coup-dœil"><span class="header-section-number">2.9.4</span> Quatre années d’un coup d’œil</a></li>
+  <li><a href="#du-pib-au-revenu-et-à-lépargne" id="toc-du-pib-au-revenu-et-à-lépargne" class="nav-link" data-scroll-target="#du-pib-au-revenu-et-à-lépargne"><span class="header-section-number">2.9.5</span> Du PIB au revenu, et à l’épargne</a></li>
+  </ul></li>
+  <li><a href="#sec-pi-code" id="toc-sec-pi-code" class="nav-link" data-scroll-target="#sec-pi-code"><span class="header-section-number">2.10</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">2.10.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">2.10.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-pi-synthese" id="toc-sec-pi-synthese" class="nav-link" data-scroll-target="#sec-pi-synthese"><span class="header-section-number">2.11</span> Synthèse</a></li>
+  <li><a href="#sec-pi-questions" id="toc-sec-pi-questions" class="nav-link" data-scroll-target="#sec-pi-questions"><span class="header-section-number">2.12</span> Questions de compréhension</a></li>
+  <li><a href="#sec-pi-exercices" id="toc-sec-pi-exercices" class="nav-link" data-scroll-target="#sec-pi-exercices"><span class="header-section-number">2.13</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">2.13.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">2.13.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">2.13.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -201,7 +339,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mesurer la production</span></h1>
+<h1 class="title"><span id="sec-pi" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Mesurer la production</span></span></h1>
 </div>
 
 
@@ -218,10 +356,1318 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Que compte-t-on dans le PIB, et que laisse-t-on de côté ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« On ne peut guère déduire le bien-être d’une nation de la seule mesure de son revenu national. »</p>
+<p>D’après S. Kuznets, <em>National Income, 1929–1932</em> (1934) ; reformulation libre</p>
+</div>
+<section id="ouverture-pi" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-pi">Le problème : combien vaut un pain ?</h2>
+<p>Un agriculteur récolte du blé et le vend <span class="math inline">\(100\)</span> dinars au meunier. Le meunier en fait de la farine et la vend <span class="math inline">\(160\)</span> au boulanger. Le boulanger en fait du pain et le vend <span class="math inline">\(220\)</span> aux familles.</p>
+<p>Le statisticien passe. Il demande à chacun : « Combien avez-vous vendu ? » Il additionne : <span class="math inline">\(100 + 160 + 220 = 480\)</span>. Puis il regarde ce que les familles ont sur leur table. Il y a pour <span class="math inline">\(220\)</span> dinars de pain, et rien d’autre.</p>
+<blockquote class="blockquote">
+<p><strong>Le pays a-t-il produit <span class="math inline">\(480\)</span> ou <span class="math inline">\(220\)</span> ?</strong></p>
+</blockquote>
+<p>Personne n’a menti. Mais le blé a été compté trois fois : dans le blé, dans la farine et dans le pain. Le chapitre cherche une manière de compter où chaque chose n’est comptée qu’une fois. Puis il pose une question plus difficile : si l’an prochain on trouve <span class="math inline">\(240\)</span>, y aura-t-il plus de pain, ou du pain plus cher ?</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge : l’économie de référence, vue de l’intérieur
+</div>
+<p>Le chapitre 1 a présenté une économie dont le revenu est <span class="math inline">\(Y = 400\)</span>, avec <span class="math inline">\(C = 260\)</span>, <span class="math inline">\(I = 40\)</span> et <span class="math inline">\(G = 100\)</span>. On ouvre maintenant la boîte. On y trouve trois branches : l’agriculture, l’industrie et les services. Elles produisent en tout pour <span class="math inline">\(700\)</span> dinars. On va voir où sont passés les <span class="math inline">\(300\)</span> autres.</p>
+<p>Tous ces nombres sont <strong>fictifs</strong>. La <a href="#sec-pi-algerie" class="quarto-xref"><span>section 2.9</span></a> emploie les comptes publiés par l’Office national des statistiques.</p>
+</div>
+<p><strong>Les moyens du chapitre.</strong> Des additions rangées dans des tableaux, des pourcentages et des moyennes pondérées. Une preuve, à la <a href="#sec-pi-indices" class="quarto-xref"><span>section 2.6</span></a>, est facultative.</p>
+<p><strong>Statut des résultats.</strong> Tous les énoncés sont démontrés. Les définitions suivent le <em>Système de comptabilité nationale 2008</em>, la norme internationale <span class="citation" data-cites="SCN2008">(<a href="../references.html#ref-SCN2008" role="doc-biblioref">Nations unies et al., 2009</a>)</span>, en les simplifiant. Chaque simplification est signalée.</p>
+<p>La <a href="#fig-pi-carte" class="quarto-xref">figure&nbsp;<span>2.1</span></a> donne le plan.</p>
+<div id="fig-pi-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pi-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/01b10a8f11.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pi-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: Carte du chapitre. La première ligne apprend à compter une année ; la seconde, à comparer deux années.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1871</span> <span class="lieu">Leipzig</span>
+</div>
+<p>Drobisch publie deux formules d’indice des prix : l’une garde les quantités de l’année de départ, l’autre celles de l’année d’arrivée. Il les écarte toutes les deux <span class="citation" data-cites="vonAuer2010">(<a href="../references.html#ref-vonAuer2010" role="doc-biblioref">von Auer, 2010</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1874</span> <span class="lieu">Allemagne</span>
+</div>
+<p>Paasche défend la seconde formule, trois ans après que Laspeyres a défendu la première. Elles portent aujourd’hui leurs noms <span class="citation" data-cites="Laspeyres1871 Paasche1874">(<a href="../references.html#ref-Laspeyres1871" role="doc-biblioref">Laspeyres, 1871</a>; <a href="../references.html#ref-Paasche1874" role="doc-biblioref">Paasche, 1874</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1934</span> <span class="lieu">Washington</span>
+</div>
+<p>Kuznets remet au Sénat des États-Unis une mesure du revenu national, et met en garde contre son mauvais usage <span class="citation" data-cites="Kuznets1934">(<a href="../references.html#ref-Kuznets1934" role="doc-biblioref">Kuznets, 1934</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1936</span> <span class="lieu">Harvard</span>
+</div>
+<p>Leontief publie un tableau des échanges entre les branches de l’économie des États-Unis <span class="citation" data-cites="Leontief1936">(<a href="../references.html#ref-Leontief1936" role="doc-biblioref">Leontief, 1936</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2025</span> <span class="lieu">Alger</span>
+</div>
+<p>L’Office national des statistiques publie les comptes de l’Algérie de 2021 à 2024, selon la norme de 2008 <span class="citation" data-cites="ONS1067">(<a href="../references.html#ref-ONS1067" role="doc-biblioref">Office national des statistiques, 2025</a>)</span>.</p>
+</div>
+<div class="sources">
+<em>Sources</em>
+<p>Sur l’origine des indices, <span class="citation" data-cites="vonAuer2010">von Auer (<a href="../references.html#ref-vonAuer2010" role="doc-biblioref">2010</a>)</span>. Sur Kuznets, la notice de la Fondation Nobel <span class="citation" data-cites="NobelKuznets">(<a href="../references.html#ref-NobelKuznets" role="doc-biblioref">Fondation Nobel, 1971</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-pi-va" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-pi-va"><span class="header-section-number">2.1</span> Compter une seule fois</h2>
+<section id="ce-qui-se-détruit-et-ce-qui-sajoute" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="ce-qui-se-détruit-et-ce-qui-sajoute"><span class="header-section-number">2.1.1</span> Ce qui se détruit et ce qui s’ajoute</h3>
+<div id="def-pi-va" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 2.1 (Consommation intermédiaire et valeur ajoutée)</strong></span> La <strong>production</strong> <span class="math inline">\(P\)</span> d’une entreprise est la valeur de ce qu’elle fabrique pendant l’année. Sa <strong>consommation intermédiaire</strong> <span class="math inline">\(CI\)</span> est la valeur des biens et services qu’elle achète à d’autres et qui <strong>disparaissent</strong> dans la fabrication. Sa <strong>valeur ajoutée</strong> est la différence : <span class="math display">\[VA = P - CI .\]</span></p>
+</div>
+<div id="tbl-pi-pain" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pi-pain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.1: Du blé au pain
+</figcaption>
+<div aria-describedby="tbl-pi-pain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Production <span class="math inline">\(P\)</span></th>
+<th style="text-align: right;">Consommation intermédiaire <span class="math inline">\(CI\)</span></th>
+<th style="text-align: right;">Valeur ajoutée</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Agriculteur</td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Meunier</td>
+<td style="text-align: right;"><span class="math inline">\(160\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Boulanger</td>
+<td style="text-align: right;"><span class="math inline">\(220\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(160\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{480}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{260}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{220}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La somme des valeurs ajoutées est <span class="math inline">\(220\)</span> : exactement le pain qui est sur la table (<a href="#fig-pi-pain" class="quarto-xref">figure&nbsp;<span>2.2</span></a>).</p>
+<div id="fig-pi-pain" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pi-pain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/fbd9aadd42.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pi-pain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.2: En couleur, ce que chacun ajoute. En gris, ce qu’il a acheté aux autres. Le pain contient les trois valeurs ajoutées, une fois chacune.
+</figcaption>
+</figure>
+</div>
+<div id="def-pi-final" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 2.2 (Emploi final)</strong></span> Un bien a un <strong>emploi final</strong> quand il n’est pas détruit dans la production d’une autre entreprise du pays pendant l’année. C’est le cas s’il est consommé par un ménage ou par une administration, investi, mis en stock ou exporté.</p>
+</div>
+<div id="thm-pi-va" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 2.1 (La somme des valeurs ajoutées est la valeur des emplois finals)</strong></span> Dans une économie sans importations, on numérote les entreprises de <span class="math inline">\(1\)</span> à <span class="math inline">\(n\)</span>. On note <span class="math inline">\(z_{ij}\)</span> ce que l’entreprise <span class="math inline">\(j\)</span> achète à l’entreprise <span class="math inline">\(i\)</span> comme consommation intermédiaire, et <span class="math inline">\(f_i\)</span> l’emploi final de la production de <span class="math inline">\(i\)</span>. Alors <span class="math display">\[VA_1 + \dots + VA_n = f_1 + \dots + f_n .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>La production de <span class="math inline">\(i\)</span> est vendue à d’autres entreprises ou va à un emploi final : <span class="math inline">\(P_i = (z_{i1} + \dots + z_{in}) + f_i\)</span>. La valeur ajoutée de <span class="math inline">\(j\)</span> est <span class="math inline">\(VA_j = P_j - (z_{1j} + \dots + z_{nj})\)</span>.</p>
+<p>On additionne sur toutes les entreprises. Du premier côté, <span class="math inline">\(\sum P_i - \sum f_i\)</span> est la somme de tous les <span class="math inline">\(z_{ij}\)</span>. Du second, <span class="math inline">\(\sum P_j - \sum VA_j\)</span> est la même somme. Donc <span class="math inline">\(\sum VA_j = \sum f_i\)</span>.</p>
+</div>
+<p><strong>Lecture.</strong> C’est encore l’idée du <a href="ch01-macroeconomie.html#sec-ma-soldes" class="quarto-xref"><span>section 1.2</span></a> : chaque <span class="math inline">\(z_{ij}\)</span> est une vente pour l’un et un achat pour l’autre. En passant à la valeur ajoutée, il s’annule.</p>
+<div id="def-pi-pib" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 2.3 (Produit intérieur brut)</strong></span> Le <strong>produit intérieur brut</strong> (PIB) d’un pays est la valeur ajoutée totale de ce qui est produit sur son territoire pendant une période. Quand il existe des impôts sur les produits, on les ajoute (<a href="#sec-pi-trois" class="quarto-xref"><span>section 2.3</span></a>).</p>
+</div>
+<ul>
+<li><strong>Produit</strong> : on compte ce qui est produit cette année. La vente d’une vieille voiture n’est pas une production.</li>
+<li><strong>Intérieur</strong> : on compte ce qui est produit <strong>ici</strong>, par des entreprises du pays ou d’ailleurs.</li>
+<li><strong>Brut</strong> : on n’a pas retiré l’usure des machines.</li>
+</ul>
+</section>
+<section id="deux-épreuves" class="level3" data-number="2.1.2">
+<h3 data-number="2.1.2" class="anchored" data-anchor-id="deux-épreuves"><span class="header-section-number">2.1.2</span> Deux épreuves</h3>
+<div id="prp-pi-fusion" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.1 (La fusion ne change rien)</strong></span> Si deux entreprises fusionnent sans changer leur façon de produire, la valeur ajoutée de la nouvelle entreprise est la somme des deux anciennes. Le PIB ne change pas.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Soient <span class="math inline">\(1\)</span> et <span class="math inline">\(2\)</span> les deux entreprises. Avant, <span class="math inline">\(VA_1 + VA_2 = P_1 + P_2 - CI_1 - CI_2\)</span>. Après, les ventes de l’une à l’autre, <span class="math inline">\(z_{12} + z_{21}\)</span>, ne sont plus ni une vente ni un achat. On les retire de la production <strong>et</strong> des consommations intermédiaires. La différence est la même.</p>
+</div>
+<div id="exm-pi-fusion" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.1 (Le meunier achète la boulangerie)</strong></span> Calculer le total des ventes et le PIB si le meunier et le boulanger fusionnent.</p>
+</div>
+<p><strong>Résolution.</strong> La nouvelle entreprise vend <span class="math inline">\(220\)</span> de pain et achète <span class="math inline">\(100\)</span> de blé. Sa valeur ajoutée est <span class="math inline">\(120 = 60 + 60\)</span>. Le total des ventes est <span class="math inline">\(100 + 220 = 320\)</span>. Le PIB est <span class="math inline">\(100 + 120 = 220\)</span>.</p>
+<p><strong>Résultat.</strong> Le total des ventes est tombé de <span class="math inline">\(480\)</span> à <span class="math inline">\(320\)</span>, alors que l’on fabrique le même pain. Une mesure qui dépend du nombre d’entreprises n’est pas une mesure de la production. Le PIB passe cette épreuve ; le total des ventes échoue.</p>
+<div id="exm-pi-stock" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.2 (Contre-exemple : le blé qui reste au grenier)</strong></span> L’agriculteur récolte <span class="math inline">\(100\)</span> de blé, mais n’en vend que <span class="math inline">\(70\)</span> au meunier. Le reste va au grenier. Le meunier vend sa farine <span class="math inline">\(130\)</span>, le boulanger vend son pain <span class="math inline">\(190\)</span>. Un étudiant dit : « Il y a <span class="math inline">\(190\)</span> de pain, donc le PIB est <span class="math inline">\(190\)</span>. » A-t-il raison ?</p>
+</div>
+<p><strong>Résolution.</strong> Valeurs ajoutées : <span class="math inline">\(100\)</span>, <span class="math inline">\(130 - 70 = 60\)</span>, <span class="math inline">\(190 - 130 = 60\)</span>. Le PIB est <span class="math inline">\(220\)</span>.</p>
+<p><strong>Résultat.</strong> L’étudiant a oublié un emploi final : les <span class="math inline">\(30\)</span> de blé mis en <strong>stock</strong>. <span class="math inline">\(190 + 30 = 220\)</span>. Le blé a été produit cette année, même si personne ne l’a mangé. L’an prochain, si l’on mange ce blé, la variation de stock sera négative, et il ne sera pas compté une seconde fois.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Le four et la farine
+</div>
+<p>Le boulanger achète de la farine et un four. La farine disparaît dans le pain : c’est une consommation intermédiaire. Le four servira dix ans : c’est un <strong>investissement</strong>, donc un emploi final. La question à poser est : <em>le bien est-il encore là à la fin de l’année ?</em> Quant aux salaires, ils ne sont ni l’un ni l’autre. Ce sont une façon de <strong>partager</strong> la valeur ajoutée.</p>
+</div>
+</section>
+</section>
+<section id="sec-pi-tes" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-pi-tes"><span class="header-section-number">2.2</span> Le tableau des branches</h2>
+<section id="lire-en-ligne-lire-en-colonne" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="lire-en-ligne-lire-en-colonne"><span class="header-section-number">2.2.1</span> Lire en ligne, lire en colonne</h3>
+<p>On regroupe les entreprises qui font le même métier dans une <strong>branche</strong>. Pour l’économie de référence, les achats entre branches et les emplois finals sont : <span class="math display">\[Z = \begin{pmatrix} 20 &amp; 60 &amp; 10 \\ 20 &amp; 70 &amp; 40 \\ 10 &amp; 30 &amp; 40 \end{pmatrix}, \qquad f = \begin{pmatrix} 60 \\ 170 \\ 170 \end{pmatrix} .\]</span></p>
+<div id="tbl-pi-tes" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,14,14,14,16,14]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pi-tes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.2: Le tableau des échanges entre branches de l’économie de référence
+</figcaption>
+<div aria-describedby="tbl-pi-tes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 16%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Agriculture</th>
+<th style="text-align: right;">Industrie</th>
+<th style="text-align: right;">Services</th>
+<th style="text-align: right;">Emplois finals</th>
+<th style="text-align: right;">Production</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Agriculture</td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{150}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Industrie</td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(170\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{300}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Services</td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(170\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{250}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>Consommation intermédiaire</em></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(160\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(90\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><span class="math inline">\(300\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>Valeur ajoutée</em></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{100}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{140}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{160}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(400\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Production</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{150}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{300}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{250}\)</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{700}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Une ligne dit où va la production.</strong> L’industrie produit <span class="math inline">\(300\)</span> : elle vend <span class="math inline">\(20\)</span> à l’agriculture, <span class="math inline">\(70\)</span> à elle-même, <span class="math inline">\(40\)</span> aux services, et <span class="math inline">\(170\)</span> vont à un emploi final.</p>
+<p><strong>Une colonne dit de quoi la production est faite.</strong> Pour produire <span class="math inline">\(300\)</span>, l’industrie achète <span class="math inline">\(60\)</span> à l’agriculture, <span class="math inline">\(70\)</span> à elle-même et <span class="math inline">\(30\)</span> aux services. Il reste <span class="math inline">\(140\)</span> : sa valeur ajoutée.</p>
+<div id="exm-pi-tes" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.3 (Où sont passés les 300 ?)</strong></span> Deux questions. (a) Retrouver à la main les trois valeurs ajoutées et leur somme. (b) Les emplois finals se partagent ainsi : les ménages consomment <span class="math inline">\(60\)</span> d’agriculture, <span class="math inline">\(130\)</span> d’industrie et <span class="math inline">\(70\)</span> de services ; les entreprises investissent <span class="math inline">\(40\)</span> d’industrie ; l’État utilise <span class="math inline">\(100\)</span> de services. Vérifier le tableau.</p>
+</div>
+<p><strong>Résolution.</strong> <em>(a)</em> Agriculture : <span class="math inline">\(150 - (20 + 20 + 10) = 100\)</span>. Industrie : <span class="math inline">\(300 - (60 + 70 + 30) = 140\)</span>. Services : <span class="math inline">\(250 - (10 + 40 + 40) = 160\)</span>. Somme : <span class="math inline">\(400\)</span>.</p>
+<p><em>(b)</em> Agriculture : <span class="math inline">\(60\)</span>. Industrie : <span class="math inline">\(130 + 40 = 170\)</span>. Services : <span class="math inline">\(70 + 100 = 170\)</span>. Et <span class="math inline">\(C = 60 + 130 + 70 = 260\)</span>, <span class="math inline">\(I = 40\)</span>, <span class="math inline">\(G = 100\)</span>.</p>
+<p><strong>Résultat.</strong> On retrouve <span class="math inline">\(Y = 400\)</span>. Les <span class="math inline">\(300\)</span> manquants sont les achats entre branches : ils ont servi à produire, et ils sont déjà dans le prix des produits finals.</p>
+</section>
+<section id="lécriture-avec-des-matrices" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="lécriture-avec-des-matrices"><span class="header-section-number">2.2.2</span> L’écriture avec des matrices</h3>
+<p>On note <span class="math inline">\(\mathbf 1\)</span> la colonne <span class="math inline">\((1, 1, 1)\)</span>. Additionner une ligne, c’est multiplier par <span class="math inline">\(\mathbf 1\)</span> à droite. Additionner une colonne, c’est multiplier par <span class="math inline">\(\mathbf 1'\)</span> à gauche. Les deux lectures du tableau s’écrivent <span class="math display">\[P = Z\,\mathbf 1 + f, \qquad P' = \mathbf 1' Z + v', \]</span> où <span class="math inline">\(v\)</span> est la colonne des valeurs ajoutées. En multipliant la première égalité par <span class="math inline">\(\mathbf 1'\)</span> à gauche et la seconde par <span class="math inline">\(\mathbf 1\)</span> à droite, on trouve deux fois <span class="math inline">\(\mathbf 1'P\)</span>. Donc <span class="math inline">\(\mathbf 1' f = v' \mathbf 1\)</span> : c’est le <a href="#thm-pi-va" class="quarto-xref">théorème&nbsp;<span>2.1</span></a>, en une ligne.</p>
+<div class="enc enc-passerelles">
+<div class="enc-titre">
+Passerelles vers les autres volumes
+</div>
+<p>On s’arrête ici au <strong>comptage</strong>. On pourrait aller plus loin et demander : si les familles veulent <span class="math inline">\(10\)</span> de pain de plus, combien chaque branche doit-elle produire ? Il faut alors inverser une matrice. Ce calcul, dû à Leontief, est l’objet du volume « Entrées-sorties et comptabilité sociale ».</p>
+</div>
+</section>
+</section>
+<section id="sec-pi-trois" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-pi-trois"><span class="header-section-number">2.3</span> Trois chemins, un seul nombre</h2>
+<section id="produire-dépenser-gagner" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="produire-dépenser-gagner"><span class="header-section-number">2.3.1</span> Produire, dépenser, gagner</h3>
+<p>Une même valeur ajoutée peut être regardée de trois côtés. Quelqu’un l’a <strong>produite</strong>. Quelqu’un a <strong>dépensé</strong> pour l’acheter. Quelqu’un l’a <strong>gagnée</strong>.</p>
+<div id="def-pi-partage" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 2.4 (Le partage de la valeur ajoutée)</strong></span> La valeur ajoutée d’une entreprise se partage en trois : la <strong>rémunération des salariés</strong> <span class="math inline">\(RS\)</span> ; les <strong>impôts nets sur la production</strong>, c’est-à-dire les impôts moins les subventions ; et ce qui reste, l’<strong>excédent brut d’exploitation</strong> <span class="math inline">\(EBE\)</span>. Dans une entreprise individuelle, ce reste paie à la fois le travail et le capital du propriétaire. On l’appelle alors le <strong>revenu mixte</strong>.</p>
+</div>
+<p>L’excédent est un <strong>reste</strong>. La somme des trois parts est donc égale à la valeur ajoutée par définition.</p>
+<div id="tbl-pi-partage" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[40,16,14,14,14]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pi-partage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.3: Qui gagne la valeur ajoutée ?
+</figcaption>
+<div aria-describedby="tbl-pi-partage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 16%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Agriculture</th>
+<th style="text-align: right;">Industrie</th>
+<th style="text-align: right;">Services</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rémunération des salariés</td>
+<td style="text-align: right;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(80\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(110\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(220\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Impôts nets sur la production</td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Excédent brut et revenu mixte</td>
+<td style="text-align: right;"><span class="math inline">\(65\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(150\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Valeur ajoutée</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{100}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{140}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{160}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{400}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Dans une économie réelle, il faut ajouter deux choses. Une partie des biens vient de l’étranger, et une partie y va. De plus, le prix payé par l’acheteur contient des <strong>impôts sur les produits</strong>, comme la taxe sur la valeur ajoutée ou les droits de douane, que le producteur ne garde pas. On note <span class="math inline">\(T_p\)</span> ces impôts, moins les subventions sur les produits.</p>
+<div id="thm-pi-trois" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 2.2 (Les trois approches du PIB)</strong></span> On note <span class="math inline">\(C\)</span> la consommation des ménages, <span class="math inline">\(G\)</span> celle des administrations, <span class="math inline">\(I\)</span> l’investissement, <span class="math inline">\(\Delta S\)</span> la variation des stocks, <span class="math inline">\(X\)</span> les exportations et <span class="math inline">\(M\)</span> les importations. Alors <span class="math display">\[\underbrace{\sum VA + T_p}_{\text{production}} \;=\; \underbrace{C + G + I + \Delta S + X - M}_{\text{dépense}} \;=\; \underbrace{RS + T + EBE}_{\text{revenu}},\]</span> où <span class="math inline">\(T\)</span> réunit les impôts nets sur la production et sur les produits.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Production et dépense.</em> Tous les biens disponibles viennent du pays ou de l’étranger. Aux prix payés par les acheteurs, leur valeur est <span class="math inline">\(\sum P + T_p + M\)</span>. Tous sont utilisés : comme consommation intermédiaire ou pour un emploi final. Donc <span class="math display">\[\sum P + T_p + M = \sum CI + C + G + I + \Delta S + X .\]</span> On retranche <span class="math inline">\(\sum CI + M\)</span> des deux côtés. Comme <span class="math inline">\(\sum P - \sum CI = \sum VA\)</span>, on obtient la première égalité.</p>
+<p><em>Production et revenu.</em> Chaque valeur ajoutée est la somme des salaires, des impôts nets sur la production et de l’excédent. On additionne, puis on ajoute <span class="math inline">\(T_p\)</span>.</p>
+</div>
+<p>L’égalité <span class="math inline">\(\sum P + T_p + M = \dots\)</span> s’appelle l’<strong>équilibre des ressources et des emplois</strong>. Tout ce qui entre quelque part sort quelque part.</p>
+<div id="exm-pi-trois" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.4 (Une économie ouverte)</strong></span> On relève <span class="math inline">\(\sum P = 720\)</span>, <span class="math inline">\(\sum CI = 310\)</span>, <span class="math inline">\(T_p = 30\)</span>, <span class="math inline">\(C = 284\)</span>, <span class="math inline">\(G = 120\)</span>, <span class="math inline">\(I = 40\)</span>, <span class="math inline">\(\Delta S = 0\)</span>, <span class="math inline">\(X = 40\)</span>, <span class="math inline">\(M = 44\)</span>, <span class="math inline">\(RS = 240\)</span> et <span class="math inline">\(20\)</span> d’impôts nets sur la production. Calculer le PIB par la production et par la dépense, puis l’excédent brut.</p>
+</div>
+<p><strong>Résolution.</strong> Production : <span class="math inline">\(720 - 310 + 30 = 440\)</span>. Dépense : <span class="math inline">\(284 + 120 + 40 + 40 - 44 = 440\)</span>. Revenu : <span class="math inline">\(240 + (20 + 30) + EBE = 440\)</span>, donc <span class="math inline">\(EBE = 150\)</span>.</p>
+<p><strong>Résultat.</strong> Les deux premiers calculs utilisent des documents différents : les comptes des entreprises d’un côté, les achats des ménages et les douanes de l’autre. Dans un exemple, ils tombent juste. Dans la réalité, les sources ne s’accordent jamais du premier coup. Le travail du comptable national est de les réconcilier.</p>
+<div id="exm-pi-import" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.5 (Contre-exemple : « les importations réduisent le PIB »)</strong></span> Une famille achète un téléphone importé qui vaut <span class="math inline">\(10\)</span>. Il n’y a ni marge ni impôt. De combien le PIB change-t-il ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(C\)</span> augmente de <span class="math inline">\(10\)</span>. <span class="math inline">\(M\)</span> augmente de <span class="math inline">\(10\)</span>. Le PIB change de <span class="math inline">\(10 - 10 = 0\)</span>.</p>
+<p><strong>Résultat.</strong> Le signe moins devant <span class="math inline">\(M\)</span> ne veut pas dire que les importations détruisent de la production. Il <strong>corrige</strong> : le téléphone est déjà compté dans <span class="math inline">\(C\)</span>, alors qu’il n’a pas été produit ici. On ne peut parler d’une perte que si la famille achetait auparavant un téléphone fabriqué dans le pays. C’est une question de comportement, non de comptabilité.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Une égalité n’est pas une explication
+</div>
+<p><span class="math inline">\(PIB = C + G + I + \Delta S + X - M\)</span> est une <strong>identité</strong>. Elle est vraie dans tous les pays et toutes les années. Elle ne dit pas que, si <span class="math inline">\(G\)</span> augmente de <span class="math inline">\(10\)</span>, le PIB augmente de <span class="math inline">\(10\)</span> : les autres termes peuvent changer aussi. Pour savoir ce qui change, il faut un modèle. C’est l’objet du <a href="ch07-multiplicateur.html" class="quarto-xref"><span>chapitre 7</span></a>.</p>
+</div>
+</section>
+</section>
+<section id="sec-pi-frontiere" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-pi-frontiere"><span class="header-section-number">2.4</span> Où s’arrête le pays ?</h2>
+<p>Une entreprise étrangère extrait du pétrole dans le pays et envoie son profit à ses actionnaires. Un ingénieur travaille quelques semaines à l’étranger et rapporte son salaire. Une famille reçoit de l’argent d’un frère émigré. Ces trois situations sont différentes.</p>
+<div id="def-pi-rnb" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 2.5 (Du PIB au revenu disponible)</strong></span> &nbsp;</p>
+<ul>
+<li>Le <strong>revenu national brut</strong> (RNB) est le PIB, plus les revenus du travail et de la propriété reçus de l’étranger, moins ceux qui lui sont versés.</li>
+<li>Le <strong>revenu national brut disponible</strong> (RNBD) est le RNB, plus le solde des transferts courants avec l’étranger : des versements sans contrepartie, comme l’argent envoyé aux familles.</li>
+<li>L’<strong>épargne nationale brute</strong> <span class="math inline">\(S\)</span> est la partie du revenu disponible qui n’est pas consommée : <span class="math inline">\(S = RNBD - C - G\)</span>.</li>
+</ul>
+</div>
+<p>Le PIB dit ce qui est produit <strong>ici</strong>. Le RNB dit ce qui est gagné par <strong>les résidents</strong>. Un pays dont les entreprises appartiennent à des étrangers peut avoir un grand PIB et un RNB bien plus petit.</p>
+<div id="prp-pi-courant" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.2 (L’épargne, l’investissement et l’étranger)</strong></span> On note <span class="math inline">\(B\)</span> le <strong>solde courant</strong> : les exportations moins les importations, plus le solde des revenus et celui des transferts avec l’étranger. Alors <span class="math display">\[S - (I + \Delta S_t) = B ,\]</span> où <span class="math inline">\(\Delta S_t\)</span> est la variation des stocks de l’année.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Soit <span class="math inline">\(N\)</span> le solde des revenus et des transferts. <span class="math inline">\(S = PIB + N - C - G\)</span>. On remplace le PIB par la dépense : <span class="math inline">\(S = I + \Delta S_t + X - M + N = I + \Delta S_t + B\)</span>.</p>
+</div>
+<div id="exm-pi-rnb" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.6 (Quatre nombres pour un même pays)</strong></span> L’économie ouverte de l’<a href="#exm-pi-trois" class="quarto-xref">exemple&nbsp;<span>2.4</span></a> verse <span class="math inline">\(30\)</span> de profits à l’étranger, en reçoit <span class="math inline">\(10\)</span> de revenus et reçoit <span class="math inline">\(12\)</span> de transferts. Calculer le RNB, le RNBD, l’épargne et le solde courant.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(RNB = 440 - 30 + 10 = 420\)</span>. <span class="math inline">\(RNBD = 420 + 12 = 432\)</span>. <span class="math inline">\(S = 432 - 284 - 120 = 28\)</span>. Solde courant : <span class="math inline">\(40 - 44 - 20 + 12 = -12\)</span>. Vérification : <span class="math inline">\(S - I = 28 - 40 = -12\)</span>.</p>
+<p><strong>Résultat.</strong> Le pays investit <span class="math inline">\(12\)</span> de plus qu’il n’épargne. L’étranger prête la différence. C’est la règle du chapitre 1 : le déficit de l’un est l’excédent de l’autre.</p>
+<p><strong>Et l’usure ?</strong> Le PIB est « brut » : il ne retire pas ce qui a servi à remplacer les machines usées. Dans l’économie de référence, le capital est <span class="math inline">\(800\)</span> et s’use de <span class="math inline">\(5\,\%\)</span>. Le <strong>produit intérieur net</strong> est donc <span class="math inline">\(400 - 40 = 360\)</span>. Il mesure mieux ce que l’on peut consommer sans s’appauvrir. On l’emploie peu, parce que l’usure est difficile à mesurer.</p>
+</section>
+<section id="sec-pi-volume" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-pi-volume"><span class="header-section-number">2.5</span> Plus de pain, ou du pain plus cher ?</h2>
+<section id="deux-années-deux-biens" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="deux-années-deux-biens"><span class="header-section-number">2.5.1</span> Deux années, deux biens</h3>
+<p>Une économie ne produit que du pain et du tissu.</p>
+<div id="tbl-pi-biens" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pi-biens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.4: Les prix et les quantités
+</figcaption>
+<div aria-describedby="tbl-pi-biens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Prix année <span class="math inline">\(0\)</span></th>
+<th style="text-align: right;">Quantité année <span class="math inline">\(0\)</span></th>
+<th style="text-align: right;">Prix année <span class="math inline">\(1\)</span></th>
+<th style="text-align: right;">Quantité année <span class="math inline">\(1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pain</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(110\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tissu</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La valeur produite passe de <span class="math inline">\(2 \times 100 + 4 \times 50 = 400\)</span> à <span class="math inline">\(2{,}2 \times 110 + 5 \times 50 = 492\)</span>. Elle augmente de <span class="math inline">\(23\,\%\)</span>. Pourtant, il y a seulement <span class="math inline">\(10\)</span> pains de plus, et pas un mètre de tissu en plus.</p>
+<div id="def-pi-volume" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 2.6 (Valeur et volume)</strong></span> Le PIB <strong>en valeur</strong>, ou <strong>nominal</strong>, est calculé avec les prix de l’année même. Le PIB <strong>en volume</strong>, ou <strong>réel</strong>, est calculé avec les prix d’une autre année, la même pour les deux années que l’on compare. Le <strong>déflateur</strong> est le rapport <span class="math display">\[\text{déflateur} = \frac{\text{PIB en valeur}}{\text{PIB en volume}} .\]</span></p>
+</div>
+<p>Pour ne rien oublier, on croise les deux années de prix et les deux années de quantités. Le coefficient de la ligne <span class="math inline">\(s\)</span> et de la colonne <span class="math inline">\(t\)</span> est la valeur des quantités de l’année <span class="math inline">\(t\)</span> aux prix de l’année <span class="math inline">\(s\)</span> : <span class="math display">\[V = \begin{pmatrix} p_0 \cdot q_0 &amp; p_0 \cdot q_1 \\ p_1 \cdot q_0 &amp; p_1 \cdot q_1 \end{pmatrix} = \begin{pmatrix} 400 &amp; 420 \\ 470 &amp; 492 \end{pmatrix} .\]</span></p>
+<p><strong>Lecture.</strong> Sur la diagonale, les deux années telles qu’elles se sont passées. En se déplaçant <strong>le long d’une ligne</strong>, on garde les prix : seules les quantités changent. En se déplaçant <strong>le long d’une colonne</strong>, on garde les quantités : seuls les prix changent (<a href="#fig-pi-carre" class="quarto-xref">figure&nbsp;<span>2.3</span></a>).</p>
+<div id="fig-pi-carre" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pi-carre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/930d631ce1.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pi-carre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.3: De 400 à 492 par deux chemins. Le chemin plein change d’abord les quantités, puis les prix : c’est celui des comptables nationaux. Le chemin pointillé fait l’inverse, et trouve d’autres nombres.
+</figcaption>
+</figure>
+</div>
+<div id="thm-pi-decomposition" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 2.3 (Valeur, volume, prix)</strong></span> On note <span class="math inline">\(g_V\)</span> la croissance en valeur, <span class="math inline">\(g\)</span> la croissance en volume et <span class="math inline">\(\pi\)</span> la hausse du déflateur entre deux années. Alors <span class="math display">\[1 + g_V = (1 + g)(1 + \pi) .\]</span> Pour de petits taux, <span class="math inline">\(g_V \approx g + \pi\)</span>. L’erreur de cette approximation est exactement <span class="math inline">\(g\,\pi\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><span class="math inline">\(\dfrac{p_1 \cdot q_1}{p_0 \cdot q_0} = \dfrac{p_0 \cdot q_1}{p_0 \cdot q_0} \times \dfrac{p_1 \cdot q_1}{p_0 \cdot q_1}\)</span>. Le premier rapport est <span class="math inline">\(1 + g\)</span>, le second est le déflateur de l’année <span class="math inline">\(1\)</span>, soit <span class="math inline">\(1 + \pi\)</span>, puisque celui de l’année <span class="math inline">\(0\)</span> vaut <span class="math inline">\(1\)</span>. En développant, <span class="math inline">\((1+g)(1+\pi) = 1 + g + \pi + g\,\pi\)</span>.</p>
+</div>
+<div id="exm-pi-volume" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.7 (La part du pain et la part du prix)</strong></span> Décomposer la hausse de <span class="math inline">\(23\,\%\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> Volume : <span class="math inline">\(420/400 = 1{,}05\)</span>, soit <span class="math inline">\(+5\,\%\)</span>. Déflateur : <span class="math inline">\(492/420 \approx 1{,}171\)</span>, soit <span class="math inline">\(+17{,}1\,\%\)</span>. Vérification : <span class="math inline">\(1{,}05 \times 1{,}1714 = 1{,}23\)</span>. L’addition simple donnerait <span class="math inline">\(5 + 17{,}1 = 22{,}1\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Plus des trois quarts de la hausse viennent des prix. Un journal qui annonce « <span class="math inline">\(+23\,\%\)</span> » sans préciser « en valeur » dit une chose exacte et fait comprendre une chose fausse.</p>
+<div id="exm-pi-double" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.8 (Cas limite : tous les prix doublent)</strong></span> Les quantités ne changent pas et tous les prix sont multipliés par deux. Que deviennent les deux PIB ?</p>
+</div>
+<p><strong>Résolution.</strong> Le PIB en valeur double. Le PIB en volume ne change pas : on a multiplié les mêmes quantités par les mêmes anciens prix. Le déflateur vaut <span class="math inline">\(2\)</span>.</p>
+<p><strong>Résultat.</strong> Rien n’a été produit en plus. C’est l’épreuve que doit réussir toute mesure de la production, et que la valeur ne réussit pas.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Le déflateur n’est pas l’inflation des familles
+</div>
+<p>Le déflateur du PIB porte sur tout ce que le pays <strong>produit</strong>, y compris les machines et les exportations. L’indice des prix à la consommation porte sur ce que les familles <strong>achètent</strong>, y compris les produits importés. Quand le prix du pétrole monte, un pays exportateur peut voir son déflateur bondir sans que le pain augmente. La <a href="#sec-pi-algerie" class="quarto-xref"><span>section 2.9</span></a> en donnera un exemple frappant. L’indice des prix à la consommation est l’objet du chapitre 3.</p>
+</div>
+</section>
+</section>
+<section id="sec-pi-indices" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-pi-indices"><span class="header-section-number">2.6</span> Quel prix choisir ?</h2>
+<section id="deux-réponses-honnêtes" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="deux-réponses-honnêtes"><span class="header-section-number">2.6.1</span> Deux réponses honnêtes</h3>
+<p>Le chemin plein de la <a href="#fig-pi-carre" class="quarto-xref">figure&nbsp;<span>2.3</span></a> donne une croissance de <span class="math inline">\(5\,\%\)</span>. Le chemin pointillé donne <span class="math inline">\(492/470 - 1 \approx 4{,}7\,\%\)</span>. Aucun calcul n’est faux. On a seulement changé de prix.</p>
+<div id="def-pi-indices" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 2.7 (Indices de Laspeyres et de Paasche)</strong></span> L’<strong>indice de volume de Laspeyres</strong> garde les prix de l’année de <strong>départ</strong> ; celui de <strong>Paasche</strong> garde les prix de l’année d’<strong>arrivée</strong> : <span class="math display">\[L_q = \frac{p_0 \cdot q_1}{p_0 \cdot q_0}, \qquad P_q = \frac{p_1 \cdot q_1}{p_1 \cdot q_0} .\]</span> Pour les <strong>indices de prix</strong>, on échange les rôles : <span class="math inline">\(L_p = \dfrac{p_1 \cdot q_0}{p_0 \cdot q_0}\)</span> et <span class="math inline">\(P_p = \dfrac{p_1 \cdot q_1}{p_0 \cdot q_1}\)</span>.</p>
+</div>
+<p>Dans le tableau <span class="math inline">\(V\)</span>, ce sont les quatre rapports entre cases voisines. On lit directement que <span class="math display">\[\frac{p_1 \cdot q_1}{p_0 \cdot q_0} = L_q \times P_p = P_q \times L_p .\]</span> Un volume de Laspeyres va avec un prix de Paasche, et inversement. C’est pourquoi les comptes nationaux publient souvent une croissance en volume de Laspeyres avec un déflateur de Paasche.</p>
+</section>
+<section id="pourquoi-lun-est-plus-grand-que-lautre" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="pourquoi-lun-est-plus-grand-que-lautre"><span class="header-section-number">2.6.2</span> Pourquoi l’un est plus grand que l’autre</h3>
+<div id="thm-pi-bortkiewicz" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 2.4 (L’écart entre Laspeyres et Paasche)</strong></span> On note <span class="math inline">\(w_i\)</span> la part du bien <span class="math inline">\(i\)</span> dans la valeur de l’année <span class="math inline">\(0\)</span>, <span class="math inline">\(a_i\)</span> le rapport de ses prix et <span class="math inline">\(b_i\)</span> le rapport de ses quantités entre les deux années. On note <span class="math inline">\(\operatorname{cov}(a, b) = \sum_i w_i\,a_i\,b_i - \left(\sum_i w_i\,a_i\right)\left(\sum_i w_i\,b_i\right)\)</span>. Alors <span class="math display">\[P_q - L_q = \frac{\operatorname{cov}(a, b)}{L_p} .\]</span> Donc <span class="math inline">\(L_q \geq P_q\)</span> si et seulement si, en moyenne, les quantités augmentent moins là où les prix montent plus.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Cette preuve est facultative en première année.</em> Comme <span class="math inline">\(p_{0i}\,q_{1i} = p_{0i}\,q_{0i}\,b_i\)</span>, on a <span class="math inline">\(L_q = \sum_i w_i\,b_i\)</span> : c’est une moyenne pondérée des <span class="math inline">\(b_i\)</span>. De même <span class="math inline">\(L_p = \sum_i w_i\,a_i\)</span>, et le rapport des valeurs est <span class="math inline">\(\sum_i w_i\,a_i\,b_i\)</span>. Donc <span class="math display">\[P_q = \frac{\sum_i w_i\,a_i\,b_i}{L_p} = \frac{L_p\,L_q + \operatorname{cov}(a, b)}{L_p} = L_q + \frac{\operatorname{cov}(a, b)}{L_p} .\]</span> Comme <span class="math inline">\(L_p &gt; 0\)</span>, le signe de l’écart est celui de la covariance.</p>
+</div>
+<p>Ce résultat est attribué à Ladislaus von Bortkiewicz, qui le publie en 1923 <span class="citation" data-cites="Bortkiewicz1923">(<a href="../references.html#ref-Bortkiewicz1923" role="doc-biblioref">von Bortkiewicz, 1923</a>)</span>.</p>
+<div id="exm-pi-ecart" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.9 (Retrouver l’écart)</strong></span> Vérifier la formule sur le pain et le tissu.</p>
+</div>
+<p><strong>Résolution.</strong> Les parts sont <span class="math inline">\(w = (0{,}5 ; 0{,}5)\)</span>. Les rapports de prix sont <span class="math inline">\(a = (1{,}1 ; 1{,}25)\)</span> et ceux des quantités <span class="math inline">\(b = (1{,}1 ; 1)\)</span>. Donc <span class="math inline">\(L_p = 1{,}175\)</span> et <span class="math inline">\(L_q = 1{,}05\)</span>. Le rapport des valeurs est <span class="math inline">\(0{,}5 \times 1{,}21 + 0{,}5 \times 1{,}25 = 1{,}23\)</span>. La covariance est <span class="math inline">\(1{,}23 - 1{,}175 \times 1{,}05 = -0{,}00375\)</span>. L’écart est <span class="math inline">\(-0{,}00375/1{,}175 \approx -0{,}0032\)</span>, et <span class="math inline">\(P_q \approx 1{,}05 - 0{,}0032 = 1{,}0468\)</span>.</p>
+<p><strong>Résultat.</strong> Le tissu a le plus augmenté de prix, et c’est le pain dont la quantité a augmenté. La covariance est négative, donc Laspeyres est le plus grand.</p>
+<p><strong>L’interprétation.</strong> Quand un bien devient cher, les <strong>acheteurs</strong> se tournent vers un autre : la covariance est négative et Laspeyres dépasse Paasche. Mais les <strong>producteurs</strong> font le contraire : ils fabriquent davantage de ce qui se vend plus cher. Si ce second effet l’emporte, l’ordre se renverse. Il n’y a donc pas de règle sans condition.</p>
+<div id="prp-pi-fisher" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.3 (Un compromis : l’indice de Fisher)</strong></span> L’<strong>indice de Fisher</strong> est la moyenne géométrique <span class="math inline">\(F_q = \sqrt{L_q\,P_q}\)</span>, et de même <span class="math inline">\(F_p = \sqrt{L_p\,P_p}\)</span>. Il est compris entre les deux autres, et <span class="math inline">\(F_q \times F_p\)</span> est exactement le rapport des valeurs.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Facultatif.</em> La moyenne géométrique de deux nombres positifs est comprise entre eux. Et <span class="math inline">\(F_q\,F_p = \sqrt{(L_q\,P_p)\,(P_q\,L_p)}\)</span> ; chacun des deux produits est le rapport des valeurs, donc la racine de leur produit l’est aussi.</p>
+</div>
+<p>Ici, <span class="math inline">\(F_q = \sqrt{1{,}05 \times 1{,}0468} \approx 1{,}0484\)</span> : une croissance de <span class="math inline">\(4{,}8\,\%\)</span>.</p>
+</section>
+<section id="changer-de-prix-chaque-année" class="level3" data-number="2.6.3">
+<h3 data-number="2.6.3" class="anchored" data-anchor-id="changer-de-prix-chaque-année"><span class="header-section-number">2.6.3</span> Changer de prix chaque année</h3>
+<p>Plus les deux années sont éloignées, plus les prix anciens deviennent étranges. Compter les ordinateurs d’aujourd’hui aux prix d’il y a trente ans n’a guère de sens. La norme internationale recommande donc de comparer chaque année à <strong>la précédente</strong>, puis de multiplier.</p>
+<div id="def-pi-chaine" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 2.8 (Volume chaîné)</strong></span> L’indice de volume <strong>chaîné</strong> entre les années <span class="math inline">\(0\)</span> et <span class="math inline">\(n\)</span> est le produit des indices annuels : <span class="math inline">\(L_{0,1} \times L_{1,2} \times \dots \times L_{n-1,n}\)</span>, où chacun utilise les prix de l’année précédente.</p>
+</div>
+<div id="exm-pi-chaine" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.10 (Contre-exemple : les volumes chaînés ne s’additionnent pas)</strong></span> Deux biens, A et B. Année <span class="math inline">\(0\)</span> : prix <span class="math inline">\((1 ; 1)\)</span>, quantités <span class="math inline">\((100 ; 100)\)</span>. Année <span class="math inline">\(1\)</span> : prix <span class="math inline">\((1 ; 3)\)</span>, quantités <span class="math inline">\((100 ; 100)\)</span>. Année <span class="math inline">\(2\)</span> : quantités <span class="math inline">\((100 ; 200)\)</span>. Calculer, en base <span class="math inline">\(0\)</span>, le volume chaîné de l’année <span class="math inline">\(2\)</span> pour chaque bien, puis pour le total.</p>
+</div>
+<p><strong>Résolution.</strong> <em>Bien par bien.</em> A ne change pas : <span class="math inline">\(100\)</span>. La quantité de B double entre <span class="math inline">\(1\)</span> et <span class="math inline">\(2\)</span> : <span class="math inline">\(200\)</span>. La somme est <span class="math inline">\(300\)</span>.</p>
+<p><em>Total.</em> De <span class="math inline">\(0\)</span> à <span class="math inline">\(1\)</span>, l’indice est <span class="math inline">\(1\)</span>. De <span class="math inline">\(1\)</span> à <span class="math inline">\(2\)</span>, aux prix de l’année <span class="math inline">\(1\)</span>, la valeur passe de <span class="math inline">\(100 + 300 = 400\)</span> à <span class="math inline">\(100 + 600 = 700\)</span> : l’indice est <span class="math inline">\(1{,}75\)</span>. Le volume chaîné du total est <span class="math inline">\(200 \times 1{,}75 = 350\)</span>.</p>
+<p><strong>Résultat.</strong> <span class="math inline">\(350\)</span> n’est pas <span class="math inline">\(300\)</span>. Le chaînage a mis à jour l’importance de B, dont le prix a triplé. C’est un progrès pour la croissance, et une perte pour l’addition. Dans un tableau en volumes chaînés, la somme des branches n’est donc pas le total. Ce n’est pas une erreur de l’institut de statistique.</p>
+</section>
+</section>
+<section id="sec-pi-contributions" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="sec-pi-contributions"><span class="header-section-number">2.7</span> Qui a fait la croissance ?</h2>
+<p>Une branche peut croître très vite et compter très peu. Une autre peut croître lentement et tout entraîner.</p>
+<div id="thm-pi-contributions" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 2.5 (Contributions à la croissance)</strong></span> On note <span class="math inline">\(\theta_i\)</span> la part de la branche <span class="math inline">\(i\)</span> dans le PIB en valeur de l’année <span class="math inline">\(0\)</span>, et <span class="math inline">\(g_i\)</span> la croissance de son volume, mesuré aux prix de l’année <span class="math inline">\(0\)</span>. La croissance du PIB en volume est <span class="math display">\[g = \theta_1\,g_1 + \theta_2\,g_2 + \dots + \theta_n\,g_n .\]</span> Le nombre <span class="math inline">\(\theta_i\,g_i\)</span> est la <strong>contribution</strong> de la branche <span class="math inline">\(i\)</span>. Il s’exprime en <strong>points</strong> de pourcentage.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Soit <span class="math inline">\(v_i\)</span> la valeur ajoutée de <span class="math inline">\(i\)</span> l’année <span class="math inline">\(0\)</span>, et <span class="math inline">\(Y = \sum v_i\)</span>. Aux prix de l’année <span class="math inline">\(0\)</span>, elle devient <span class="math inline">\(v_i\,(1 + g_i)\)</span>. Le PIB augmente de <span class="math inline">\(\sum v_i\,g_i\)</span>. On divise par <span class="math inline">\(Y\)</span>, et <span class="math inline">\(v_i/Y = \theta_i\)</span>.</p>
+</div>
+<div id="exm-pi-contributions" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.11 (L’agriculture en tête, les services devant)</strong></span> Dans l’économie de référence, l’agriculture croît de <span class="math inline">\(8\,\%\)</span>, l’industrie recule de <span class="math inline">\(2\,\%\)</span> et les services croissent de <span class="math inline">\(3\,\%\)</span>. Calculer la croissance et les contributions.</p>
+</div>
+<p><strong>Résolution.</strong> Les parts sont <span class="math inline">\(100/400 = 0{,}25\)</span>, <span class="math inline">\(140/400 = 0{,}35\)</span> et <span class="math inline">\(160/400 = 0{,}40\)</span>. Les contributions sont <span class="math inline">\(0{,}25 \times 8 = 2\)</span>, <span class="math inline">\(0{,}35 \times (-2) = -0{,}7\)</span> et <span class="math inline">\(0{,}40 \times 3 = 1{,}2\)</span>. La croissance est <span class="math inline">\(2 - 0{,}7 + 1{,}2 = 2{,}5\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> La simple moyenne des trois taux donnerait <span class="math inline">\(3\,\%\)</span> : elle oublie que les branches n’ont pas la même taille.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Une contribution n’est pas une cause
+</div>
+<p>Dire « les services ont contribué pour <span class="math inline">\(1{,}2\)</span> point » est un partage comptable. Cela ne prouve pas que, sans les services, la croissance aurait été de <span class="math inline">\(1{,}3\,\%\)</span>. Les branches s’achètent des biens entre elles (<a href="#tbl-pi-tes" class="quarto-xref">tableau&nbsp;<span>2.2</span></a>) : si l’agriculture s’arrête, l’industrie alimentaire s’arrête aussi.</p>
+</div>
+</section>
+<section id="sec-pi-limites" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="sec-pi-limites"><span class="header-section-number">2.8</span> Ce que le PIB ne voit pas</h2>
+<p>Le PIB répond à une question précise : quelle valeur a été produite, et surtout vendue, pendant l’année ? On lui en pose souvent d’autres.</p>
+<div id="exm-pi-domestique" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.12 (Deux voisines)</strong></span> Deux mères gardent chacune son enfant. Elles décident d’échanger : chacune garde l’enfant de l’autre et la paie <span class="math inline">\(10\)</span> dinars par an. Que devient le PIB de <span class="math inline">\(400\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> Deux services sont maintenant vendus : le PIB passe à <span class="math inline">\(420\)</span>, soit <span class="math inline">\(+5\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Les mêmes enfants sont gardés, pendant le même temps, et personne n’est plus riche. Le travail fait <strong>à la maison pour soi</strong> n’est pas compté ; le même travail <strong>vendu</strong> l’est. Quand un pays se développe et que des tâches passent de la maison au marché, une partie de la croissance mesurée n’est qu’un changement de lieu.</p>
+<ul>
+<li><strong>Le travail domestique.</strong> La norme de 2008 ne compte pas les services que les ménages se rendent à eux-mêmes, comme la cuisine ou la garde des enfants. Elle fait une exception importante : le logement. Le propriétaire qui habite chez lui est supposé se verser un loyer.</li>
+<li><strong>L’économie informelle.</strong> Elle fait partie du PIB en principe. Mais elle se cache, et il faut l’estimer.</li>
+<li><strong>La nature.</strong> Un arbre coupé et vendu augmente le PIB. La forêt perdue n’en est pas retirée.</li>
+<li><strong>Les réparations.</strong> Après une inondation, reconstruire augmente le PIB. La destruction elle-même n’est pas comptée dans le PIB : c’est la perte d’un stock.</li>
+<li><strong>La répartition.</strong> Le PIB par habitant est une moyenne (<a href="ch01-macroeconomie.html#sec-ma-agregation" class="quarto-xref"><span>section 1.4</span></a>).</li>
+</ul>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Faut-il abandonner le PIB ?
+</div>
+<p><strong>Contre le PIB.</strong> On gouverne ce que l’on mesure. Si l’on suit seulement le PIB, on risque de négliger la santé, le temps libre ou l’environnement. Kuznets lui-même avertissait, en 1934, que le bien-être ne se déduit pas du revenu national.</p>
+<p><strong>Pour le PIB.</strong> Il ne prétend pas mesurer le bonheur. Il mesure la production marchande, l’emploi qui en dépend et la base de l’impôt. Il suit une norme commune, ce qui permet de comparer les pays. Et un indicateur unique du bien-être devrait additionner des choses que personne n’évalue de la même façon.</p>
+<p><strong>Une voie moyenne.</strong> Garder le PIB pour ce qu’il sait faire, et placer à côté de lui d’autres mesures. Jones et Klenow, par exemple, construisent une mesure qui combine la consommation, le loisir, la durée de la vie et les inégalités <span class="citation" data-cites="JonesKlenow2016">(<a href="../references.html#ref-JonesKlenow2016" role="doc-biblioref">Jones et Klenow, 2016</a>)</span>.</p>
+</div>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+SK
+</div>
+<div class="p-nom">
+Simon Kuznets
+</div>
+<div class="p-dates">
+1901 – 1985
+</div>
+<div class="p-lieux">
+Pinsk, Harvard
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Mesurer d’abord.</strong> Simon Kuznets naît en 1901 à Pinsk, dans l’Empire russe, aujourd’hui en Biélorussie. Il arrive aux États-Unis en 1922 et étudie à l’université Columbia, où il rencontre Wesley Mitchell. À partir de 1927, il travaille au <em>National Bureau of Economic Research</em> sur le revenu national. Il y prépare le rapport remis au Sénat en 1934. Il reçoit en 1971 le prix de la Banque de Suède en sciences économiques en mémoire d’Alfred Nobel, pour son étude de la croissance fondée sur les faits. Il meurt en 1985 à Cambridge, dans le Massachusetts.</p>
+<p><strong>Lien avec le chapitre.</strong> Il a donné à la macroéconomie ses premiers grands tableaux, et il a écrit en même temps ce qu’il ne fallait pas leur faire dire.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p><span class="citation" data-cites="Kuznets1934">Kuznets (<a href="../references.html#ref-Kuznets1934" role="doc-biblioref">1934</a>)</span> ; notice de la Fondation Nobel <span class="citation" data-cites="NobelKuznets">(<a href="../references.html#ref-NobelKuznets" role="doc-biblioref">Fondation Nobel, 1971</a>)</span>.</p>
+</div>
+</div>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Mesurer la croissance depuis l’espace
+</div>
+<p><strong>Quand les comptes manquent.</strong> Dans beaucoup de pays, les statistiques sont incomplètes. Henderson, Storeygard et Weil utilisent une autre source : la lumière que les villes émettent la nuit, vue par satellite. Quand l’activité augmente, la nuit s’éclaire.</p>
+<p><strong>Un résultat.</strong> Pour les pays dont les comptes sont de bonne qualité, la lumière n’apprend presque rien. Pour ceux dont les comptes sont les plus fragiles, la meilleure estimation donne à peu près le même poids aux comptes et à la lumière. Elle s’écarte alors des chiffres officiels de trois points par an au maximum.</p>
+<p><strong>Lien avec le chapitre.</strong> Le PIB n’est pas observé. Il est <strong>estimé</strong>, à partir de sources plus ou moins bonnes. La lumière peut aussi mesurer une région ou une ville, là où il n’existe pas de comptes.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Henderson2012">Henderson et al. (<a href="../references.html#ref-Henderson2012" role="doc-biblioref">2012</a>)</span>, pour la méthode et les données.</p>
+</div>
+</div>
+</section>
+<section id="sec-pi-algerie" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="sec-pi-algerie"><span class="header-section-number">2.9</span> Application : les comptes de l’Algérie, de 2021 à 2024</h2>
+<p>Cette section emploie des données <strong>observées</strong>, publiées en août 2025 par l’Office national des statistiques (ONS), selon la norme de 2008. Toutes les valeurs sont en <strong>milliards de dinars</strong> (l’ONS les donne en millions). Les comptes de 2021 et 2022 sont définitifs, ceux de 2023 semi-définitifs et ceux de 2024 provisoires : ces derniers pourront être révisés.</p>
+<section id="trois-chemins-le-même-nombre" class="level3" data-number="2.9.1">
+<h3 data-number="2.9.1" class="anchored" data-anchor-id="trois-chemins-le-même-nombre"><span class="header-section-number">2.9.1</span> Trois chemins, le même nombre</h3>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Le PIB de l’Algérie en 2024 par les trois approches
+</div>
+<div id="tbl-pi-trois" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,14,22,14,16,14]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pi-trois-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.5: Milliards de dinars, prix courants. Les sommes sont exactes en millions ; ici, les arrondis peuvent créer un écart de <span class="math inline">\(0{,}1\)</span>.
+</figcaption>
+<div aria-describedby="tbl-pi-trois-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 14%">
+<col style="width: 22%">
+<col style="width: 14%">
+<col style="width: 16%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Production</th>
+<th style="text-align: right;"></th>
+<th style="text-align: left;">Dépense</th>
+<th style="text-align: right;"></th>
+<th style="text-align: left;">Revenu</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Production</td>
+<td style="text-align: right;"><span class="math inline">\(48\,817{,}5\)</span></td>
+<td style="text-align: left;">Ménages, <span class="math inline">\(C\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14\,901{,}7\)</span></td>
+<td style="text-align: left;">Salaires</td>
+<td style="text-align: right;"><span class="math inline">\(8\,621{,}6\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cons. interm.</td>
+<td style="text-align: right;"><span class="math inline">\(-14\,521{,}8\)</span></td>
+<td style="text-align: left;">Administrations, <span class="math inline">\(G\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\,519{,}1\)</span></td>
+<td style="text-align: left;">Impôts nets</td>
+<td style="text-align: right;"><span class="math inline">\(3\,995{,}9\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Impôts import.</td>
+<td style="text-align: right;"><span class="math inline">\(367{,}8\)</span></td>
+<td style="text-align: left;">Capital fixe, <span class="math inline">\(I\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12\,707{,}7\)</span></td>
+<td style="text-align: left;">Excédent brut</td>
+<td style="text-align: right;"><span class="math inline">\(23\,486{,}0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Impôts produits</td>
+<td style="text-align: right;"><span class="math inline">\(1\,440{,}1\)</span></td>
+<td style="text-align: left;">Stocks, <span class="math inline">\(\Delta S\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\,130{,}2\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: left;">Exportations, <span class="math inline">\(X\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7\,167{,}4\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: left;">Importations, <span class="math inline">\(M\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-7\,322{,}6\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>PIB</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{36\,103{,}5}\)</span></td>
+<td style="text-align: left;"><strong>PIB</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{36\,103{,}5}\)</span></td>
+<td style="text-align: left;"><strong>PIB</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{36\,103{,}5}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Source : ONS, publication n° 1067, <em>Les comptes économiques de 2021 à 2024</em> <span class="citation" data-cites="ONS1067">(<a href="../references.html#ref-ONS1067" role="doc-biblioref">Office national des statistiques, 2025</a>)</span>, pages 15, 17 et 18. Les impôts sont nets des subventions. L’excédent brut comprend le revenu mixte.</p>
+</div>
+<p><strong>Lire le tableau.</strong> <em>(a)</em> La somme des productions est <span class="math inline">\(48\,817{,}5\)</span>. C’est plus d’un tiers au-dessus du PIB : l’erreur du statisticien de l’introduction. <em>(b)</em> L’investissement en capital fixe représente <span class="math inline">\(12\,707{,}7/36\,103{,}5 \approx 35\,\%\)</span> du PIB. <em>(c)</em> Les salaires n’en représentent que <span class="math inline">\(24\,\%\)</span>. On ne peut pas en conclure que le travail reçoit un quart du revenu : le <strong>revenu mixte</strong> des agriculteurs, des commerçants et des artisans rémunère aussi leur travail, et le tableau ne le sépare pas des profits.</p>
+</section>
+<section id="qui-a-fait-la-croissance" class="level3" data-number="2.9.2">
+<h3 data-number="2.9.2" class="anchored" data-anchor-id="qui-a-fait-la-croissance"><span class="header-section-number">2.9.2</span> 2024 : qui a fait la croissance ?</h3>
+<p>L’ONS publie, pour chaque secteur, sa valeur ajoutée de 2024 calculée <strong>aux prix de 2023</strong>. C’est tout ce qu’il faut pour un indice de volume de Laspeyres.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Trois colonnes pour séparer les volumes et les prix
+</div>
+<div id="tbl-pi-secteurs" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[40,20,20,20]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pi-secteurs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.6: Valeurs ajoutées par grand secteur, en milliards de dinars
+</figcaption>
+<div aria-describedby="tbl-pi-secteurs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Secteur</th>
+<th style="text-align: right;">2023, valeur</th>
+<th style="text-align: right;">2024, aux prix de 2023</th>
+<th style="text-align: right;">2024, valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Agriculture et pêche</td>
+<td style="text-align: right;"><span class="math inline">\(4\,502{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,741{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\,039{,}9\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hydrocarbures</td>
+<td style="text-align: right;"><span class="math inline">\(6\,435{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\,354{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\,133{,}0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Industrie</td>
+<td style="text-align: right;"><span class="math inline">\(1\,467{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,551{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,674{,}4\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Électricité et gaz</td>
+<td style="text-align: right;"><span class="math inline">\(427{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(454{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(456{,}7\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Construction</td>
+<td style="text-align: right;"><span class="math inline">\(4\,314{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,476{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,803{,}9\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Services</td>
+<td style="text-align: right;"><span class="math inline">\(14\,730{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15\,413{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\,187{,}8\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Impôts nets sur les produits et importations</td>
+<td style="text-align: right;"><span class="math inline">\(1\,800{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,916{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,807{,}9\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>PIB</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{33\,678{,}7}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{34\,908{,}1}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{36\,103{,}5}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Source : ONS n° 1067 <span class="citation" data-cites="ONS1067">(<a href="../references.html#ref-ONS1067" role="doc-biblioref">Office national des statistiques, 2025</a>)</span>, pages 21 et 22. La ligne des impôts réunit deux lignes de la publication.</p>
+</div>
+<div id="exm-pi-croissance" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.13 (La croissance de 2024, à la main)</strong></span> À partir du tableau : (a) calculer la croissance en volume, le déflateur et la croissance en valeur ; (b) calculer les contributions de l’agriculture, des hydrocarbures et des services.</p>
+</div>
+<p><strong>Résolution.</strong> <em>(a)</em> Volume : <span class="math inline">\(34\,908{,}1/33\,678{,}7 \approx 1{,}0365\)</span>, soit <span class="math inline">\(+3{,}7\,\%\)</span>. Prix : <span class="math inline">\(36\,103{,}5/34\,908{,}1 \approx 1{,}0342\)</span>, soit <span class="math inline">\(+3{,}4\,\%\)</span>. Valeur : <span class="math inline">\(1{,}0365 \times 1{,}0342 \approx 1{,}072\)</span>, soit <span class="math inline">\(+7{,}2\,\%\)</span>. Ce sont les trois nombres publiés par l’ONS.</p>
+<p><em>(b)</em> On divise la hausse en volume de chaque secteur par le PIB de 2023 :</p>
+<ul>
+<li>agriculture : <span class="math inline">\((4\,741{,}2 - 4\,502{,}6)/33\,678{,}7 \approx +0{,}71\)</span> point ;</li>
+<li>hydrocarbures : <span class="math inline">\((6\,354{,}8 - 6\,435{,}4)/33\,678{,}7 \approx -0{,}24\)</span> point ;</li>
+<li>services : <span class="math inline">\((15\,413{,}7 - 14\,730{,}2)/33\,678{,}7 \approx +2{,}03\)</span> points.</li>
+</ul>
+<p><strong>Résultat.</strong> L’industrie a crû plus vite que les services : <span class="math inline">\(5{,}7\,\%\)</span> contre <span class="math inline">\(4{,}6\,\%\)</span>. Mais elle est dix fois plus petite. Sa contribution est de <span class="math inline">\(0{,}25\)</span> point ; celle des services dépasse la moitié de la croissance (<a href="#fig-pi-contributions" class="quarto-xref">figure&nbsp;<span>2.4</span></a>).</p>
+<div id="fig-pi-contributions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pi-contributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/bc04aa6e9b.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pi-contributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.4: Contributions à la croissance du PIB en volume en 2024, en points. À droite, la croissance propre de chaque secteur. Source : ONS n° 1067 ; contributions calculées par nous.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="vingt-sept-pour-cent-vraiment" class="level3" data-number="2.9.3">
+<h3 data-number="2.9.3" class="anchored" data-anchor-id="vingt-sept-pour-cent-vraiment"><span class="header-section-number">2.9.3</span> 2022 : vingt-sept pour cent, vraiment ?</h3>
+<p>En 2022, le PIB en valeur passe de <span class="math inline">\(25\,153{,}2\)</span> à <span class="math inline">\(32\,031{,}5\)</span> milliards : <span class="math inline">\(+27{,}3\,\%\)</span>. Que s’est-il passé ?</p>
+<div id="exm-pi-2022" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.14 (Une hausse sans production)</strong></span> L’ONS donne, pour 2022 aux prix de 2021 : PIB <span class="math inline">\(26\,064{,}4\)</span> ; hydrocarbures <span class="math inline">\(4\,228{,}0\)</span>. En valeur, les hydrocarbures sont passés de <span class="math inline">\(4\,235{,}5\)</span> à <span class="math inline">\(8\,218{,}3\)</span>. Décomposer les deux hausses.</p>
+</div>
+<p><strong>Résolution.</strong> <em>PIB.</em> Volume : <span class="math inline">\(26\,064{,}4/25\,153{,}2 \approx 1{,}036\)</span>. Prix : <span class="math inline">\(32\,031{,}5/26\,064{,}4 \approx 1{,}229\)</span>. Donc <span class="math inline">\(+3{,}6\,\%\)</span> en volume et <span class="math inline">\(+22{,}9\,\%\)</span> en prix.</p>
+<p><em>Hydrocarbures.</em> Volume : <span class="math inline">\(4\,228{,}0/4\,235{,}5 \approx 0{,}998\)</span>, soit <span class="math inline">\(-0{,}2\,\%\)</span>. Prix : <span class="math inline">\(8\,218{,}3/4\,228{,}0 \approx 1{,}944\)</span>, soit <span class="math inline">\(+94{,}4\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> La valeur des hydrocarbures a presque doublé sans que leur volume augmente. À elle seule, cette hausse de prix explique <span class="math inline">\(\dfrac{8\,218{,}3 - 4\,235{,}5}{32\,031{,}5 - 25\,153{,}2} \approx 58\,\%\)</span> de l’augmentation du PIB en valeur.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Le PIB en volume ne dit pas tout, lui non plus
+</div>
+<p>Faut-il conclure que rien n’a changé en 2022 ? Non. Le pays n’a pas <strong>produit</strong> beaucoup plus. Mais il a <strong>vendu plus cher</strong> ce qu’il exporte, et peut acheter davantage à l’étranger. Pour le voir, on divise le PIB en valeur par les prix de ce que le pays <strong>utilise</strong>, et non de ce qu’il produit. D’après l’ONS, les prix de la dépense intérieure ont augmenté de <span class="math inline">\(10{,}2\,\%\)</span> en 2022. Le pouvoir d’achat du PIB a donc augmenté d’environ <span class="math inline">\(1{,}273/1{,}102 - 1 \approx 15{,}5\,\%\)</span>. Ce gain vient des prix mondiaux. Il peut disparaître de la même façon : en 2023, les prix des hydrocarbures ont baissé de <span class="math inline">\(24{,}4\,\%\)</span>.</p>
+</div>
+</section>
+<section id="quatre-années-dun-coup-dœil" class="level3" data-number="2.9.4">
+<h3 data-number="2.9.4" class="anchored" data-anchor-id="quatre-années-dun-coup-dœil"><span class="header-section-number">2.9.4</span> Quatre années d’un coup d’œil</h3>
+<div id="tbl-pi-annees" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[40,15,15,15,15]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pi-annees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.7: Valeur, volume et prix de 2021 à 2024. Source : ONS n° 1067 <span class="citation" data-cites="ONS1067">(<a href="../references.html#ref-ONS1067" role="doc-biblioref">Office national des statistiques, 2025</a>)</span>, pages 19 à 22 ; croissances en valeur calculées par nous
+</figcaption>
+<div aria-describedby="tbl-pi-annees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PIB en valeur (milliards)</td>
+<td style="text-align: right;"><span class="math inline">\(25\,153{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(32\,031{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(33\,678{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(36\,103{,}5\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Croissance en valeur</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><span class="math inline">\(27{,}3\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5{,}1\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7{,}2\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Croissance en volume</td>
+<td style="text-align: right;"><span class="math inline">\(3{,}8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}6\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}1\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}7\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hausse du déflateur</td>
+<td style="text-align: right;"><span class="math inline">\(15{,}9\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22{,}9\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}0\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}4\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Croissance en volume, hors hydrocarbures</td>
+<td style="text-align: right;"><span class="math inline">\(2{,}5\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}4\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}3\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}8\,\%\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La ligne des valeurs saute, celle des volumes est presque plate. En chaînant les trois dernières années, la croissance en volume est <span class="math inline">\(1{,}0362 \times 1{,}0413 \times 1{,}0365 \approx 1{,}118\)</span>, soit <span class="math inline">\(+11{,}8\,\%\)</span> en trois ans, alors que la valeur a augmenté de <span class="math inline">\(43{,}5\,\%\)</span> (<a href="#fig-pi-annees" class="quarto-xref">figure&nbsp;<span>2.5</span></a>).</p>
+<div id="fig-pi-annees" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pi-annees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/a116157c19.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pi-annees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.5: Le PIB de l’Algérie en valeur et en volume chaîné. L’écart entre les deux courbes est la hausse du déflateur. Source : ONS n° 1067 ; indices calculés par nous.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="du-pib-au-revenu-et-à-lépargne" class="level3" data-number="2.9.5">
+<h3 data-number="2.9.5" class="anchored" data-anchor-id="du-pib-au-revenu-et-à-lépargne"><span class="header-section-number">2.9.5</span> Du PIB au revenu, et à l’épargne</h3>
+<div id="exm-pi-rnbalgerie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.15 (Le solde courant de 2024)</strong></span> En 2024, le solde des revenus avec l’étranger est <span class="math inline">\(-682{,}8\)</span> et celui des transferts courants <span class="math inline">\(+342{,}1\)</span> milliards. Calculer le RNB, le RNBD, l’épargne et le solde courant.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(RNB = 36\,103{,}5 - 682{,}8 = 35\,420{,}8\)</span> (arrondi). <span class="math inline">\(RNBD = 35\,420{,}8 + 342{,}1 = 35\,762{,}8\)</span> (arrondi). Épargne : <span class="math inline">\(35\,762{,}8 - 14\,901{,}7 - 6\,519{,}1 = 14\,342{,}0\)</span>. Investissement et stocks : <span class="math inline">\(12\,707{,}7 + 2\,130{,}2 = 14\,837{,}9\)</span>. Solde courant : <span class="math inline">\(14\,342{,}0 - 14\,837{,}9 = -495{,}9\)</span>. Par l’autre chemin : <span class="math inline">\(7\,167{,}4 - 7\,322{,}6 - 682{,}8 + 342{,}1 = -495{,}9\)</span>.</p>
+<p><strong>Résultat.</strong> En 2024, l’investissement et les stocks dépassent un peu l’épargne nationale. En 2022, le même calcul donne un excédent de <span class="math inline">\(2\,959{,}4\)</span> milliards. Le changement suit de près le prix des hydrocarbures.</p>
+<p><strong>Ce que ces comptes ne disent pas.</strong></p>
+<ol type="1">
+<li><em>Le vocabulaire.</em> L’ONS appelle « épargne nette » les <span class="math inline">\(14\,342{,}0\)</span> milliards. Dans les termes de ce chapitre, c’est une épargne <strong>brute</strong> : l’usure du capital n’en est pas retirée.</li>
+<li><em>Le taux de quoi ?</em> L’ONS écrit que les services font <span class="math inline">\(47{,}2\,\%\)</span> de la valeur ajoutée. Rapportés au PIB, ils font <span class="math inline">\(44{,}8\,\%\)</span>. Les deux sont justes : le second divise par un total qui contient les impôts sur les produits.</li>
+<li><em>Les stocks.</em> Leur variation atteint <span class="math inline">\(5{,}9\,\%\)</span> du PIB en 2024. C’est beaucoup. Dans tous les pays, ce poste est l’un des plus difficiles à mesurer. La publication ne dit pas comment il est obtenu.</li>
+<li><em>L’activité informelle.</em> La publication énumère ses sources, mais ne dit pas quelle part du PIB est estimée faute de déclaration.</li>
+</ol>
+<p>Le volume « Lire l’économie algérienne par ses comptes » reprendra ces tableaux branche par branche.</p>
+</section>
+</section>
+<section id="sec-pi-code" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="sec-pi-code"><span class="header-section-number">2.10</span> Vérifier en R, puis en Python</h2>
+<p>Tous les nombres ont été trouvés à la main. Le code les vérifie, puis traite les secteurs qui restent. R n’a besoin d’aucun paquet ; Python n’utilise que NumPy.</p>
+<section id="en-r" class="level3" data-number="2.10.1">
+<h3 data-number="2.10.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">2.10.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Z <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">60</span>, <span class="dv">10</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>              <span class="dv">20</span>, <span class="dv">70</span>, <span class="dv">40</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>              <span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">40</span>), <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">agriculture =</span> <span class="dv">150</span>, <span class="at">industrie =</span> <span class="dv">300</span>, <span class="at">services =</span> <span class="dv">250</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>va <span class="ot">&lt;-</span> P <span class="sc">-</span> <span class="fu">colSums</span>(Z)                        <span class="co"># colonnes : ce qui est acheté</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>f  <span class="ot">&lt;-</span> P <span class="sc">-</span> <span class="fu">rowSums</span>(Z)                        <span class="co"># lignes : ce qui est vendu</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(va, f)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : va 100 140 160 ; f 60 170 170</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">PIB_production =</span> <span class="fu">sum</span>(va), <span class="at">PIB_depense =</span> <span class="fu">sum</span>(f))   <span class="co"># attendu : 400 400</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   agriculture industrie services
+va         100       140      160
+f           60       170      170
+PIB_production    PIB_depense 
+           400            400 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>p0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>);   q0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">50</span>)           <span class="co"># pain, tissu</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">2.2</span>, <span class="dv">5</span>); q1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">110</span>, <span class="dv">50</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>V <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fu">sum</span>(p0 <span class="sc">*</span> q0), <span class="fu">sum</span>(p0 <span class="sc">*</span> q1),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>              <span class="fu">sum</span>(p1 <span class="sc">*</span> q0), <span class="fu">sum</span>(p1 <span class="sc">*</span> q1)), <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>V                                           <span class="co"># attendu : 400 420 ; 470 492</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>Lq <span class="ot">&lt;-</span> V[<span class="dv">1</span>, <span class="dv">2</span>] <span class="sc">/</span> V[<span class="dv">1</span>, <span class="dv">1</span>]; Pq <span class="ot">&lt;-</span> V[<span class="dv">2</span>, <span class="dv">2</span>] <span class="sc">/</span> V[<span class="dv">2</span>, <span class="dv">1</span>]</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>Lp <span class="ot">&lt;-</span> V[<span class="dv">2</span>, <span class="dv">1</span>] <span class="sc">/</span> V[<span class="dv">1</span>, <span class="dv">1</span>]; Pp <span class="ot">&lt;-</span> V[<span class="dv">2</span>, <span class="dv">2</span>] <span class="sc">/</span> V[<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">Lq =</span> Lq, <span class="at">Pq =</span> Pq, <span class="at">Fq =</span> <span class="fu">sqrt</span>(Lq <span class="sc">*</span> Pq), <span class="at">Lp =</span> Lp, <span class="at">Pp =</span> Pp), <span class="dv">4</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : 1.05 1.0468 1.0484 1.175 1.1714</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> p0 <span class="sc">*</span> q0 <span class="sc">/</span> <span class="fu">sum</span>(p0 <span class="sc">*</span> q0); a <span class="ot">&lt;-</span> p1 <span class="sc">/</span> p0; b <span class="ot">&lt;-</span> q1 <span class="sc">/</span> q0</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>(<span class="fu">sum</span>(w <span class="sc">*</span> a <span class="sc">*</span> b) <span class="sc">-</span> <span class="fu">sum</span>(w <span class="sc">*</span> a) <span class="sc">*</span> <span class="fu">sum</span>(w <span class="sc">*</span> b)) <span class="sc">/</span> Lp     <span class="co"># Pq - Lq</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : -0.00319</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     [,1] [,2]
+[1,]  400  420
+[2,]  470  492
+    Lq     Pq     Fq     Lp     Pp 
+1.0500 1.0468 1.0484 1.1750 1.1714 
+[1] -0.003191489</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># milliards de dinars, ONS n° 1067, pages 21 et 22</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">v23  =</span> <span class="fu">c</span>(<span class="fl">4502.589</span>, <span class="fl">6435.384</span>, <span class="fl">1467.653</span>, <span class="fl">427.780</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>           <span class="fl">4314.748</span>, <span class="fl">14730.165</span>, <span class="fl">1800.389</span>),        <span class="co"># 2023, valeur</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">v24c =</span> <span class="fu">c</span>(<span class="fl">4741.226</span>, <span class="fl">6354.804</span>, <span class="fl">1551.499</span>, <span class="fl">453.983</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>           <span class="fl">4476.763</span>, <span class="fl">15413.696</span>, <span class="fl">1916.176</span>),        <span class="co"># 2024, prix de 2023</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">v24  =</span> <span class="fu">c</span>(<span class="fl">5039.946</span>, <span class="fl">6132.961</span>, <span class="fl">1674.431</span>, <span class="fl">456.674</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>           <span class="fl">4803.850</span>, <span class="fl">16187.773</span>, <span class="fl">1807.890</span>),        <span class="co"># 2024, valeur</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="fu">c</span>(<span class="st">"Agriculture"</span>, <span class="st">"Hydrocarbures"</span>, <span class="st">"Industrie"</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>                <span class="st">"Electricite"</span>, <span class="st">"Construction"</span>, <span class="st">"Services"</span>, <span class="st">"Impots"</span>))</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">with</span>(s, <span class="fu">data.frame</span>(<span class="at">volume =</span> <span class="dv">100</span> <span class="sc">*</span> (v24c <span class="sc">/</span> v23 <span class="sc">-</span> <span class="dv">1</span>),</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>                        <span class="at">prix =</span> <span class="dv">100</span> <span class="sc">*</span> (v24 <span class="sc">/</span> v24c <span class="sc">-</span> <span class="dv">1</span>),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>                        <span class="at">contribution =</span> <span class="dv">100</span> <span class="sc">*</span> (v24c <span class="sc">-</span> v23) <span class="sc">/</span> <span class="fu">sum</span>(v23),</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                        <span class="at">row.names =</span> <span class="fu">row.names</span>(s)))</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(r, <span class="dv">2</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu, contributions : 0.71 -0.24 0.25 0.08 0.48 2.03 0.34</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>tot <span class="ot">&lt;-</span> <span class="fu">colSums</span>(s)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (<span class="fu">c</span>(<span class="at">volume =</span> tot[[<span class="dv">2</span>]] <span class="sc">/</span> tot[[<span class="dv">1</span>]], <span class="at">prix =</span> tot[[<span class="dv">3</span>]] <span class="sc">/</span> tot[[<span class="dv">2</span>]],</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>               <span class="at">valeur =</span> tot[[<span class="dv">3</span>]] <span class="sc">/</span> tot[[<span class="dv">1</span>]]) <span class="sc">-</span> <span class="dv">1</span>), <span class="dv">2</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : 3.65 3.42 7.20</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>              volume  prix contribution
+Agriculture     5.30  6.30         0.71
+Hydrocarbures  -1.25 -3.49        -0.24
+Industrie       5.71  7.92         0.25
+Electricite     6.13  0.59         0.08
+Construction    3.75  7.31         0.48
+Services        4.64  5.02         2.03
+Impots          6.43 -5.65         0.34
+volume   prix valeur 
+  3.65   3.42   7.20 </code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="2.10.2">
+<h3 data-number="2.10.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">2.10.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> np.array([[<span class="dv">20</span>, <span class="dv">60</span>, <span class="dv">10</span>], [<span class="dv">20</span>, <span class="dv">70</span>, <span class="dv">40</span>], [<span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">40</span>]])</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> np.array([<span class="dv">150</span>, <span class="dv">300</span>, <span class="dv">250</span>])</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>va, f <span class="op">=</span> P <span class="op">-</span> Z.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>), P <span class="op">-</span> Z.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(va, f, va.<span class="bu">sum</span>(), f.<span class="bu">sum</span>())</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : [100 140 160] [60 170 170] 400 400</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[100 140 160] [ 60 170 170] 400 400</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>prix <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">4</span>], [<span class="fl">2.2</span>, <span class="dv">5</span>]])           <span class="co"># une ligne par année</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>quantites <span class="op">=</span> np.array([[<span class="dv">100</span>, <span class="dv">50</span>], [<span class="dv">110</span>, <span class="dv">50</span>]])</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> prix <span class="op">@</span> quantites.T                        <span class="co"># toutes les valeurs croisées</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(V)                                      <span class="co"># attendu : 400 420 ; 470 492</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>Lq, Pq <span class="op">=</span> V[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">/</span> V[<span class="dv">0</span>, <span class="dv">0</span>], V[<span class="dv">1</span>, <span class="dv">1</span>] <span class="op">/</span> V[<span class="dv">1</span>, <span class="dv">0</span>]</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(Lq, <span class="dv">4</span>), <span class="bu">round</span>(Pq, <span class="dv">4</span>), <span class="bu">round</span>((Lq <span class="op">*</span> Pq) <span class="op">**</span> <span class="fl">0.5</span>, <span class="dv">4</span>))</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : 1.05 1.0468 1.0484</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[400. 420.]
+ [470. 492.]]
+1.05 1.0468 1.0484</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># valeurs de 2021 à 2024, puis 2022 à 2024 aux prix de l'année précédente</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>valeur <span class="op">=</span> np.array([<span class="fl">25153.206</span>, <span class="fl">32031.460</span>, <span class="fl">33678.708</span>, <span class="fl">36103.525</span>])</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>prix_prec <span class="op">=</span> np.array([<span class="fl">26064.359</span>, <span class="fl">33354.588</span>, <span class="fl">34908.147</span>])</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>volume <span class="op">=</span> prix_prec <span class="op">/</span> valeur[:<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>deflateur <span class="op">=</span> valeur[<span class="dv">1</span>:] <span class="op">/</span> prix_prec</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((<span class="dv">100</span> <span class="op">*</span> (volume <span class="op">-</span> <span class="dv">1</span>)).<span class="bu">round</span>(<span class="dv">1</span>))          <span class="co"># attendu : 3.6 4.1 3.7</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((<span class="dv">100</span> <span class="op">*</span> (deflateur <span class="op">-</span> <span class="dv">1</span>)).<span class="bu">round</span>(<span class="dv">1</span>))       <span class="co"># attendu : 22.9 1.0 3.4</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(volume.prod().<span class="bu">round</span>(<span class="dv">3</span>), (valeur[<span class="op">-</span><span class="dv">1</span>] <span class="op">/</span> valeur[<span class="dv">0</span>]).<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : 1.118 1.435</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[3.6 4.1 3.7]
+[22.9  1.   3.4]
+1.118 1.435</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-pi-synthese" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="sec-pi-synthese"><span class="header-section-number">2.11</span> Synthèse</h2>
+<div id="tbl-pi-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[27,28,26,19]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pi-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.8: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-pi-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 28%">
+<col style="width: 26%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Comment ne compter qu’une fois ?</td>
+<td style="text-align: left;"><span class="math inline">\(VA = P - CI\)</span></td>
+<td style="text-align: left;">biens détruits retirés</td>
+<td style="text-align: left;"><a href="#def-pi-va" class="quarto-xref">définition&nbsp;<span>2.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Que vaut la somme des <span class="math inline">\(VA\)</span> ?</td>
+<td style="text-align: left;">la somme des emplois finals</td>
+<td style="text-align: left;">sans importations</td>
+<td style="text-align: left;"><a href="#thm-pi-va" class="quarto-xref">théorème&nbsp;<span>2.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Les trois approches ?</td>
+<td style="text-align: left;">le même PIB</td>
+<td style="text-align: left;">toutes les ressources, tous les emplois</td>
+<td style="text-align: left;"><a href="#thm-pi-trois" class="quarto-xref">théorème&nbsp;<span>2.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Produire ou gagner ?</td>
+<td style="text-align: left;"><span class="math inline">\(S - I - \Delta S_t = B\)</span></td>
+<td style="text-align: left;">revenus et transferts comptés</td>
+<td style="text-align: left;"><a href="#prp-pi-courant" class="quarto-xref">proposition&nbsp;<span>2.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Valeur ou volume ?</td>
+<td style="text-align: left;"><span class="math inline">\(1 + g_V = (1+g)(1+\pi)\)</span></td>
+<td style="text-align: left;">déflateur du même PIB</td>
+<td style="text-align: left;"><a href="#thm-pi-decomposition" class="quarto-xref">théorème&nbsp;<span>2.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Laspeyres ou Paasche ?</td>
+<td style="text-align: left;">l’écart a le signe de <span class="math inline">\(\operatorname{cov}(a,b)\)</span></td>
+<td style="text-align: left;">mêmes biens les deux années</td>
+<td style="text-align: left;"><a href="#thm-pi-bortkiewicz" class="quarto-xref">théorème&nbsp;<span>2.4</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Qui fait la croissance ?</td>
+<td style="text-align: left;"><span class="math inline">\(g = \sum \theta_i\,g_i\)</span></td>
+<td style="text-align: left;">parts de l’année de départ</td>
+<td style="text-align: left;"><a href="#thm-pi-contributions" class="quarto-xref">théorème&nbsp;<span>2.5</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Le total des ventes compte plusieurs fois la même chose. La valeur ajoutée ne compte qu’une fois.</li>
+<li>Le PIB se calcule par la production, par la dépense et par le revenu. Le nombre est le même.</li>
+<li>Une hausse en valeur mélange deux histoires : les quantités et les prix. Il faut les séparer.</li>
+<li>Une croissance en volume dépend un peu des prix choisis. Il faut dire lesquels.</li>
+<li>Le PIB mesure une production. Il ne mesure ni le bien-être, ni la richesse, ni la justice.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Le pays a produit <span class="math inline">\(220\)</span>, non <span class="math inline">\(480\)</span>. Le blé n’est compté qu’une fois, chez celui qui l’a fait pousser. Et si l’an prochain on trouve <span class="math inline">\(240\)</span>, on ne pourra rien dire avant d’avoir regardé le prix du pain.</p>
+<p><strong>Ce qui n’est pas établi.</strong> On a utilisé des « prix de l’année <span class="math inline">\(0\)</span> » comme si les biens étaient toujours les mêmes. Or un téléphone de cette année n’est pas celui d’il y a dix ans. Et l’on n’a rien dit du prix que paient les familles, ni du nombre de personnes qui travaillent. C’est l’objet du chapitre 3.</p>
+</section>
+<section id="sec-pi-questions" class="level2" data-number="2.12">
+<h2 data-number="2.12" class="anchored" data-anchor-id="sec-pi-questions"><span class="header-section-number">2.12</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Une entreprise vend beaucoup, mais sa valeur ajoutée est presque nulle. Comment est-ce possible ?</li>
+<li>Une famille vend sa maison, construite il y a vingt ans. Le PIB change-t-il ? Et si une agence reçoit une commission ?</li>
+<li>« Le PIB est la richesse d’un pays. » Quelle erreur du chapitre 1 cette phrase contient-elle ?</li>
+<li>Pourquoi les importations ont-elles un signe moins dans le PIB ?</li>
+<li>Le PIB en valeur baisse de <span class="math inline">\(2\,\%\)</span> et les prix du PIB baissent de <span class="math inline">\(5\,\%\)</span>. Produit-on plus ou moins ?</li>
+<li>Une branche a la plus forte croissance du pays et la plus faible contribution. Est-ce contradictoire ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Elle achète cher à d’autres ce qu’elle revend. Un négociant qui achète <span class="math inline">\(100\)</span> et vend <span class="math inline">\(102\)</span> ajoute <span class="math inline">\(2\)</span>.</li>
+<li>La maison n’est pas une production de l’année : elle n’est pas comptée. La commission paie un service rendu cette année : elle l’est.</li>
+<li>Elle confond un flux et un stock (<a href="ch01-macroeconomie.html#def-ma-flux" class="quarto-xref">définition&nbsp;<span>1.5</span></a>). Le PIB est produit pendant une année ; la richesse existe à une date.</li>
+<li>Parce qu’elles sont déjà comptées dans <span class="math inline">\(C\)</span>, <span class="math inline">\(G\)</span>, <span class="math inline">\(I\)</span> ou <span class="math inline">\(X\)</span>, alors qu’elles n’ont pas été produites dans le pays (<a href="#exm-pi-import" class="quarto-xref">exemple&nbsp;<span>2.5</span></a>).</li>
+<li>Plus : <span class="math inline">\(0{,}98/0{,}95 \approx 1{,}032\)</span>, soit <span class="math inline">\(+3{,}2\,\%\)</span> en volume.</li>
+<li>Non. Si elle est très petite, sa contribution <span class="math inline">\(\theta_i\,g_i\)</span> l’est aussi (<a href="#thm-pi-contributions" class="quarto-xref">théorème&nbsp;<span>2.5</span></a>).</li>
+</ol>
+</section>
+<section id="sec-pi-exercices" class="level2" data-number="2.13">
+<h2 data-number="2.13" class="anchored" data-anchor-id="sec-pi-exercices"><span class="header-section-number">2.13</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="2.13.1">
+<h3 data-number="2.13.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">2.13.1</span> Démontrer</h3>
+<div id="exr-pi-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.1 (Une chaîne de n entreprises)</strong></span> Dans une chaîne, la première entreprise n’achète rien, et chacune des suivantes achète toute la production de la précédente. On note <span class="math inline">\(P_1, \dots, P_n\)</span> les productions. Montrer que le PIB est <span class="math inline">\(P_n\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(VA_1 = P_1\)</span> et <span class="math inline">\(VA_i = P_i - P_{i-1}\)</span> pour <span class="math inline">\(i \geq 2\)</span>. On additionne : <span class="math inline">\(P_1 + (P_2 - P_1) + \dots + (P_n - P_{n-1})\)</span>. Tout s’annule sauf <span class="math inline">\(P_n\)</span>. C’est le même mécanisme que pour un stock, somme de ses flux (<a href="ch01-macroeconomie.html#prp-ma-cumul" class="quarto-xref">proposition&nbsp;<span>1.2</span></a>).</p>
+<div id="exr-pi-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.2 (Le total des ventes exagère toujours)</strong></span> Montrer que, dans une économie sans importations, la production totale est au moins égale au PIB. Quand y a-t-il égalité ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\sum P_i - \sum VA_i = \sum CI_i \geq 0\)</span>, car une consommation intermédiaire ne peut pas être négative. Il y a égalité si et seulement si aucune entreprise n’achète rien à une autre : chacune fabrique son produit du début à la fin.</p>
+<div id="exr-pi-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.3 (Consommer des produits importés)</strong></span> La consommation augmente de <span class="math inline">\(h\)</span>, et une part <span class="math inline">\(\mu\)</span> de cette hausse porte sur des produits importés. Les autres emplois ne changent pas. De combien le PIB augmente-t-il ? Discuter selon <span class="math inline">\(\mu\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\Delta C = h\)</span> et <span class="math inline">\(\Delta M = \mu\,h\)</span>, donc <span class="math inline">\(\Delta PIB = (1 - \mu)\,h\)</span>. Si <span class="math inline">\(\mu = 1\)</span>, le PIB ne change pas ; si <span class="math inline">\(\mu = 0\)</span>, il augmente de <span class="math inline">\(h\)</span>. Une hausse de la consommation n’est jamais, à elle seule, une baisse du PIB.</p>
+<div id="exr-pi-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.4 (Une valeur ajoutée peut-elle être négative ?)</strong></span> Il s’agit de deux questions. (a) Construire un exemple. (b) Montrer que, sans importations et avec des emplois finals positifs ou nuls, toutes les entreprises ne peuvent pas avoir une valeur ajoutée négative.</p>
+</div>
+<p><strong>Solution.</strong> (a) Une entreprise achète <span class="math inline">\(100\)</span> de composants et vend ses produits <span class="math inline">\(80\)</span> : sa valeur ajoutée est <span class="math inline">\(-20\)</span>. Elle détruit de la valeur, car ses clients estiment moins le produit fini que ses composants. (b) La somme des valeurs ajoutées est celle des emplois finals (<a href="#thm-pi-va" class="quarto-xref">théorème&nbsp;<span>2.1</span></a>), donc elle est positive ou nulle. Si toutes étaient négatives, la somme le serait aussi.</p>
+<div id="exr-pi-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.5 (L’erreur de l’addition)</strong></span> On remplace <span class="math inline">\(g\)</span> par <span class="math inline">\(g_V - \pi\)</span>. (a) Montrer que l’on se trompe exactement de <span class="math inline">\(g\,\pi\)</span>. (b) Pour <span class="math inline">\(g = 3\,\%\)</span>, à partir de quelle hausse des prix l’erreur dépasse-t-elle un point ?</p>
+</div>
+<p><strong>Solution.</strong> (a) <span class="math inline">\(g_V = g + \pi + g\,\pi\)</span> (<a href="#thm-pi-decomposition" class="quarto-xref">théorème&nbsp;<span>2.3</span></a>), donc <span class="math inline">\(g_V - \pi = g + g\,\pi\)</span>. (b) <span class="math inline">\(0{,}03\,\pi &gt; 0{,}01\)</span> si <span class="math inline">\(\pi &gt; 0{,}333\)</span>. La soustraction est commode quand les prix montent peu ; elle devient trompeuse quand ils s’envolent.</p>
+<div id="exr-pi-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.6 (Laspeyres et Paasche pour les prix)</strong></span> Avec les notations du <a href="#thm-pi-bortkiewicz" class="quarto-xref">théorème&nbsp;<span>2.4</span></a>, montrer que <span class="math inline">\(P_p - L_p = \dfrac{\operatorname{cov}(a,b)}{L_q}\)</span>. En déduire que les deux écarts, en prix et en volume, ont le même signe.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(P_p = \dfrac{\sum w_i a_i b_i}{L_q} = \dfrac{L_p\,L_q + \operatorname{cov}(a,b)}{L_q} = L_p + \dfrac{\operatorname{cov}(a,b)}{L_q}\)</span>. Comme <span class="math inline">\(L_p\)</span> et <span class="math inline">\(L_q\)</span> sont positifs, les deux écarts ont le signe de la covariance.</p>
+<div id="exr-pi-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.7 (Quand le choix des prix n’a pas d’importance)</strong></span> Montrer que, si tous les prix augmentent dans la même proportion, les indices de volume de Laspeyres, de Paasche et de Fisher sont égaux. Donner un second cas.</p>
+</div>
+<p><strong>Solution.</strong> Si <span class="math inline">\(a_i = a\)</span> pour tout <span class="math inline">\(i\)</span>, alors <span class="math inline">\(\operatorname{cov}(a,b) = a \sum w_i b_i - a \sum w_i b_i = 0\)</span>. Donc <span class="math inline">\(P_q = L_q\)</span>, et Fisher, compris entre les deux, leur est égal. Second cas, par le même calcul : toutes les quantités changent dans la même proportion. Le choix des prix ne compte que si les prix <strong>relatifs</strong> et les quantités relatives bougent ensemble.</p>
+<div id="exr-pi-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.8 (Encadrer une croissance)</strong></span> Toutes les parts <span class="math inline">\(\theta_i\)</span> étant positives ou nulles, montrer que la croissance du PIB est comprise entre la plus petite et la plus grande croissance des branches.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(g = \sum \theta_i\,g_i\)</span> avec <span class="math inline">\(\sum \theta_i = 1\)</span> : c’est une moyenne pondérée. Le raisonnement de l’<a href="ch01-macroeconomie.html#exr-ma-t6" class="quarto-xref">exercice&nbsp;<span>1.6</span></a> s’applique mot pour mot.</p>
+<div id="exr-pi-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.9 (La part d’une branche)</strong></span> Une branche croît en volume de <span class="math inline">\(g_i\)</span> et le PIB de <span class="math inline">\(g\)</span>. Montrer que la part de la branche dans le PIB, mesurée aux prix de l’année <span class="math inline">\(0\)</span>, augmente si et seulement si <span class="math inline">\(g_i &gt; g\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> La part passe de <span class="math inline">\(\theta_i\)</span> à <span class="math inline">\(\theta_i\,\dfrac{1 + g_i}{1 + g}\)</span>. Le rapport est plus grand que <span class="math inline">\(1\)</span> si et seulement si <span class="math inline">\(g_i &gt; g\)</span>. En Algérie, en 2024, la part de l’agriculture a augmenté en volume (<span class="math inline">\(5{,}3 &gt; 3{,}7\)</span>) et celle des hydrocarbures a baissé.</p>
+</section>
+<section id="calculer" class="level3" data-number="2.13.2">
+<h3 data-number="2.13.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">2.13.2</span> Calculer</h3>
+<div id="exr-pi-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.10 (Du coton à la chemise)</strong></span> Un producteur vend son coton <span class="math inline">\(50\)</span> à une filature, qui vend son fil <span class="math inline">\(90\)</span> à un tisserand, qui vend son tissu <span class="math inline">\(150\)</span> à un tailleur, qui vend ses chemises <span class="math inline">\(240\)</span>. Calculer les valeurs ajoutées, le PIB et le total des ventes. Que se passe-t-il si le tailleur achète le tisserand ?</p>
+</div>
+<p><strong>Solution.</strong> Valeurs ajoutées : <span class="math inline">\(50\)</span>, <span class="math inline">\(40\)</span>, <span class="math inline">\(60\)</span>, <span class="math inline">\(90\)</span>. PIB : <span class="math inline">\(240\)</span>. Ventes : <span class="math inline">\(50 + 90 + 150 + 240 = 530\)</span>. Après la fusion, les ventes tombent à <span class="math inline">\(380\)</span> ; la valeur ajoutée du nouveau groupe est <span class="math inline">\(240 - 90 = 150 = 60 + 90\)</span> ; le PIB reste <span class="math inline">\(240\)</span>.</p>
+<div id="exr-pi-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.11 (Un tableau à deux branches)</strong></span> <span class="math inline">\(Z = \begin{pmatrix} 10 &amp; 40 \\ 30 &amp; 20 \end{pmatrix}\)</span> et les productions sont <span class="math inline">\(100\)</span> et <span class="math inline">\(150\)</span>. Calculer les valeurs ajoutées et les emplois finals. Vérifier.</p>
+</div>
+<p><strong>Solution.</strong> Colonnes : <span class="math inline">\(40\)</span> et <span class="math inline">\(60\)</span>, donc <span class="math inline">\(v = (60, 90)\)</span>. Lignes : <span class="math inline">\(50\)</span> et <span class="math inline">\(50\)</span>, donc <span class="math inline">\(f = (50, 100)\)</span>. Les deux sommes valent <span class="math inline">\(150\)</span>. Remarquer que, branche par branche, valeur ajoutée et emploi final diffèrent : seule la somme est égale.</p>
+<div id="exr-pi-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.12 (De la dépense au solde courant)</strong></span> <span class="math inline">\(C = 500\)</span>, capital fixe <span class="math inline">\(180\)</span>, variation des stocks <span class="math inline">\(20\)</span>, <span class="math inline">\(G = 160\)</span>, <span class="math inline">\(X = 150\)</span>, <span class="math inline">\(M = 210\)</span>. Salaires : <span class="math inline">\(300\)</span> ; impôts nets sur la production et les produits : <span class="math inline">\(90\)</span>. Solde des revenus avec l’étranger : <span class="math inline">\(-40\)</span> ; solde des transferts : <span class="math inline">\(+25\)</span>. Calculer le PIB, l’excédent brut, le RNB, le RNBD, l’épargne et le solde courant.</p>
+</div>
+<p><strong>Solution.</strong> PIB : <span class="math inline">\(500 + 180 + 20 + 160 + 150 - 210 = 800\)</span>. Excédent brut : <span class="math inline">\(800 - 300 - 90 = 410\)</span>. RNB : <span class="math inline">\(760\)</span>. RNBD : <span class="math inline">\(785\)</span>. Épargne : <span class="math inline">\(785 - 660 = 125\)</span>. Solde courant : <span class="math inline">\(125 - 200 = -75\)</span>. Vérification : <span class="math inline">\(150 - 210 - 40 + 25 = -75\)</span>.</p>
+<div id="exr-pi-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.13 (Un titre de journal)</strong></span> « Le PIB passe de <span class="math inline">\(800\)</span> à <span class="math inline">\(900\)</span> : la croissance atteint <span class="math inline">\(12{,}5\,\%\)</span>. » Le déflateur a augmenté de <span class="math inline">\(6\,\%\)</span>. Corriger le titre, exactement puis par la soustraction.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\dfrac{900}{800 \times 1{,}06} \approx 1{,}061\)</span> : la croissance en volume est <span class="math inline">\(6{,}1\,\%\)</span>. La soustraction donne <span class="math inline">\(12{,}5 - 6 = 6{,}5\,\%\)</span> ; l’erreur est <span class="math inline">\(6{,}1\,\% \times 6\,\% \approx 0{,}4\)</span> point.</p>
+<div id="exr-pi-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.14 (Deux biens, cinq indices)</strong></span> Prix : <span class="math inline">\((10 ; 5)\)</span> puis <span class="math inline">\((15 ; 5)\)</span>. Quantités : <span class="math inline">\((20 ; 40)\)</span> puis <span class="math inline">\((16 ; 60)\)</span>. Écrire le tableau des valeurs croisées. Calculer les indices de Laspeyres et de Paasche, en volume et en prix, puis l’indice de Fisher en volume.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(V = \begin{pmatrix} 400 &amp; 460 \\ 500 &amp; 540 \end{pmatrix}\)</span>. Volume : <span class="math inline">\(L_q = 460/400 = 1{,}15\)</span> et <span class="math inline">\(P_q = 540/500 = 1{,}08\)</span>. Prix : <span class="math inline">\(L_p = 1{,}25\)</span> et <span class="math inline">\(P_p = 540/460 \approx 1{,}174\)</span>. Vérification : <span class="math inline">\(1{,}15 \times 1{,}174 = 1{,}35 = 1{,}08 \times 1{,}25\)</span>. Fisher : <span class="math inline">\(\sqrt{1{,}15 \times 1{,}08} \approx 1{,}114\)</span>. Le premier bien est devenu cher et on en achète moins : Laspeyres est bien le plus grand. Ici, l’écart est de sept points.</p>
+<div id="exr-pi-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.15 (Trois branches)</strong></span> Les parts sont <span class="math inline">\(20\,\%\)</span>, <span class="math inline">\(30\,\%\)</span> et <span class="math inline">\(50\,\%\)</span>. Les croissances sont <span class="math inline">\(-5\,\%\)</span>, <span class="math inline">\(4\,\%\)</span> et <span class="math inline">\(3\,\%\)</span>. Calculer les contributions et la croissance. Quelle serait la croissance si la première branche avait stagné ?</p>
+</div>
+<p><strong>Solution.</strong> Contributions : <span class="math inline">\(-1\)</span> ; <span class="math inline">\(1{,}2\)</span> ; <span class="math inline">\(1{,}5\)</span>. Croissance : <span class="math inline">\(1{,}7\,\%\)</span>. Si la première branche avait stagné et que les autres n’avaient pas changé, on aurait <span class="math inline">\(2{,}7\,\%\)</span>. La seconde partie de la phrase est une hypothèse, que le calcul ne vérifie pas.</p>
+<div id="exr-pi-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.16 (Mesurer sans chaîner)</strong></span> Reprendre l’<a href="#exm-pi-chaine" class="quarto-xref">exemple&nbsp;<span>2.10</span></a>. Calculer le volume du total de l’année <span class="math inline">\(2\)</span> avec les prix de l’année <span class="math inline">\(0\)</span>, sans chaîner. Comparer.</p>
+</div>
+<p><strong>Solution.</strong> Aux prix <span class="math inline">\((1 ; 1)\)</span> : <span class="math inline">\(100 + 200 = 300\)</span>, soit <span class="math inline">\(+50\,\%\)</span> depuis l’année <span class="math inline">\(0\)</span>. Le volume chaîné donne <span class="math inline">\(350\)</span>, soit <span class="math inline">\(+75\,\%\)</span>. À prix fixes, les volumes s’additionnent, mais B garde le poids qu’il avait avant que son prix triple. Chaque méthode perd quelque chose.</p>
+<div id="exr-pi-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.17 (L’Algérie en 2023)</strong></span> Milliards de dinars, ONS n° 1067. Hydrocarbures : <span class="math inline">\(8\,218{,}3\)</span> en 2022 ; <span class="math inline">\(8\,518{,}0\)</span> en 2023 aux prix de 2022 ; <span class="math inline">\(6\,435{,}4\)</span> en 2023. Reste du PIB : <span class="math inline">\(23\,813{,}2\)</span> ; <span class="math inline">\(24\,836{,}5\)</span> ; <span class="math inline">\(27\,243{,}3\)</span>. Calculer, pour chaque partie, les hausses en volume et en prix, puis les contributions à la croissance du PIB en volume.</p>
+</div>
+<p><strong>Solution.</strong> Hydrocarbures : volume <span class="math inline">\(+3{,}6\,\%\)</span>, prix <span class="math inline">\(-24{,}4\,\%\)</span>. Reste : volume <span class="math inline">\(+4{,}3\,\%\)</span>, prix <span class="math inline">\(+9{,}7\,\%\)</span>. Le PIB de 2022 est <span class="math inline">\(32\,031{,}5\)</span>. Contributions : <span class="math inline">\(299{,}7/32\,031{,}5 \approx 0{,}94\)</span> point et <span class="math inline">\(1\,023{,}4/32\,031{,}5 \approx 3{,}19\)</span> points. Croissance : <span class="math inline">\(4{,}1\,\%\)</span>. La hausse du déflateur total n’est que de <span class="math inline">\(1{,}0\,\%\)</span> : elle cache deux mouvements opposés.</p>
+<div id="exr-pi-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.18 (Brut et net)</strong></span> Le PIB est <span class="math inline">\(600\)</span>. Le capital vaut <span class="math inline">\(1\,500\)</span> et s’use de <span class="math inline">\(6\,\%\)</span> par an. (a) Calculer le produit intérieur net. (b) L’année suivante, le PIB est <span class="math inline">\(618\)</span> en volume, mais le capital vaut <span class="math inline">\(1\,700\)</span>. Comparer les croissances du brut et du net.</p>
+</div>
+<p><strong>Solution.</strong> (a) Usure : <span class="math inline">\(90\)</span>. Produit net : <span class="math inline">\(510\)</span>. (b) Usure : <span class="math inline">\(102\)</span>. Produit net : <span class="math inline">\(516\)</span>. Le brut croît de <span class="math inline">\(3\,\%\)</span>, le net de <span class="math inline">\(1{,}2\,\%\)</span> seulement : une grande partie du supplément sert à remplacer un capital devenu plus gros.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="2.13.3">
+<h3 data-number="2.13.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">2.13.3</span> Sujets d’examen</h3>
+<div id="exr-pi-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.19 (Sujet 1 (1 heure))</strong></span> Une économie a trois entreprises. La ferme vend tout son grain, <span class="math inline">\(80\)</span>, au moulin. Le moulin importe aussi <span class="math inline">\(20\)</span> de grain. Il produit <span class="math inline">\(150\)</span> de farine : il en vend <span class="math inline">\(120\)</span> à la boulangerie et exporte le reste. La boulangerie produit <span class="math inline">\(200\)</span> de pain : <span class="math inline">\(170\)</span> pour les familles et <span class="math inline">\(30\)</span> pour les cantines de l’État. Salaires : <span class="math inline">\(40\)</span>, <span class="math inline">\(20\)</span> et <span class="math inline">\(45\)</span>. Impôts nets sur la production : <span class="math inline">\(5\)</span>, <span class="math inline">\(5\)</span> et <span class="math inline">\(10\)</span>. Il n’y a pas d’impôt sur les produits.</p>
+<ol type="1">
+<li>Calculer les valeurs ajoutées, puis le PIB par les trois approches.</li>
+<li>Le moulin appartient à une société étrangère, qui emporte <span class="math inline">\(15\)</span> de profit. Calculer le RNB.</li>
+<li>L’année suivante, le PIB en valeur est <span class="math inline">\(231\)</span> et le déflateur a augmenté de <span class="math inline">\(5\,\%\)</span>. Calculer les croissances en valeur et en volume.</li>
+<li>La boulangerie achète le moulin. Un ministre annonce : « Les ventes totales ont baissé, l’économie recule. » Répondre.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> <em>1.</em> Valeurs ajoutées : <span class="math inline">\(80\)</span> ; <span class="math inline">\(150 - 100 = 50\)</span> ; <span class="math inline">\(200 - 120 = 80\)</span>. Production : <span class="math inline">\(210\)</span>. Dépense : <span class="math inline">\(170 + 30 + 30 - 20 = 210\)</span>. Revenu : salaires <span class="math inline">\(105\)</span>, impôts <span class="math inline">\(20\)</span>, excédents <span class="math inline">\(35 + 25 + 25 = 85\)</span>, total <span class="math inline">\(210\)</span>.</p>
+<p><em>2.</em> <span class="math inline">\(210 - 15 = 195\)</span>.</p>
+<p><em>3.</em> Valeur : <span class="math inline">\(231/210 = 1{,}10\)</span>, soit <span class="math inline">\(+10\,\%\)</span>. Volume : <span class="math inline">\(1{,}10/1{,}05 \approx 1{,}048\)</span>, soit <span class="math inline">\(+4{,}8\,\%\)</span>.</p>
+<p><em>4.</em> Les <span class="math inline">\(120\)</span> de farine ne sont plus une vente, mais un passage à l’intérieur d’une même entreprise. La valeur ajoutée ne change pas (<a href="#prp-pi-fusion" class="quarto-xref">proposition&nbsp;<span>2.1</span></a>). Le total des ventes dépend de l’organisation des entreprises ; le PIB, non.</p>
+<div id="exr-pi-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.20 (Sujet 2 : commentaire (1 heure))</strong></span> « En 2022, le PIB de l’Algérie a augmenté de <span class="math inline">\(27\,\%\)</span>. Le pays s’est donc enrichi d’un quart en une seule année. » Discuter cette affirmation à l’aide des chiffres de la <a href="#sec-pi-algerie" class="quarto-xref"><span>section 2.9</span></a>.</p>
+</div>
+<p><strong>Solution</strong> (éléments attendus).</p>
+<p><em>Le chiffre est exact, mais il manque un mot.</em> La hausse de <span class="math inline">\(27{,}3\,\%\)</span> est <strong>en valeur</strong>. En volume, elle est de <span class="math inline">\(3{,}6\,\%\)</span> ; le reste vient des prix, qui ont augmenté de <span class="math inline">\(22{,}9\,\%\)</span> (<a href="#exm-pi-2022" class="quarto-xref">exemple&nbsp;<span>2.14</span></a>).</p>
+<p><em>D’où viennent les prix ?</em> Surtout des hydrocarbures : leur prix a presque doublé, sans hausse du volume. Ils expliquent environ <span class="math inline">\(58\,\%\)</span> de l’augmentation en valeur.</p>
+<p><em>L’affirmation contient pourtant une part de vérité.</em> Vendre plus cher à l’étranger donne un pouvoir d’achat réel. Mesuré par les prix de la dépense intérieure, il a augmenté d’environ <span class="math inline">\(15{,}5\,\%\)</span>. C’est bien moins que <span class="math inline">\(27\,\%\)</span>, et beaucoup plus que <span class="math inline">\(3{,}6\,\%\)</span>.</p>
+<p><em>« S’enrichir » n’est pas « produire ».</em> Le PIB est un flux ; la richesse est un stock (<a href="ch01-macroeconomie.html#def-ma-flux" class="quarto-xref">définition&nbsp;<span>1.5</span></a>). Extraire du pétrole réduit aussi un stock, que le PIB ne retire pas. Enfin, un total ne dit rien de la répartition.</p>
+<p><em>Conclusion.</em> Une bonne copie donne les trois nombres, <span class="math inline">\(27{,}3\)</span>, <span class="math inline">\(3{,}6\)</span> et <span class="math inline">\(15{,}5\)</span>, dit à quelle question chacun répond, et rappelle que le gain de 2022 dépend de prix qui ont baissé dès 2023.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-NobelKuznets" class="csl-entry" role="listitem">
+Fondation Nobel. (1971). <em><span>Simon Kuznets, notice biographique</span></em>. <a href="https://www.nobelprize.org/prizes/economic-sciences/1971/kuznets/biographical/">https://www.nobelprize.org/prizes/economic-sciences/1971/kuznets/biographical/</a>
+</div>
+<div id="ref-Henderson2012" class="csl-entry" role="listitem">
+Henderson, J. V., Storeygard, A., et Weil, D. N. (2012). <span>Measuring Economic Growth from Outer Space</span>. <em>American Economic Review</em>, <em>102</em>(2), 994‑1028. <a href="https://doi.org/10.1257/aer.102.2.994">https://doi.org/10.1257/aer.102.2.994</a>
+</div>
+<div id="ref-JonesKlenow2016" class="csl-entry" role="listitem">
+Jones, C. I., et Klenow, P. J. (2016). <span>Beyond GDP? Welfare across Countries and Time</span>. <em>American Economic Review</em>, <em>106</em>(9), 2426‑2457. <a href="https://doi.org/10.1257/aer.20110236">https://doi.org/10.1257/aer.20110236</a>
+</div>
+<div id="ref-Kuznets1934" class="csl-entry" role="listitem">
+Kuznets, S. (1934). <em><span>National Income, 1929–1932</span></em>. U.S. Government Printing Office, Washington. <a href="https://fraser.stlouisfed.org/title/971">https://fraser.stlouisfed.org/title/971</a>
+</div>
+<div id="ref-Laspeyres1871" class="csl-entry" role="listitem">
+Laspeyres, É. (1871). <span>Die Berechnung einer mittleren Waarenpreissteigerung</span>. <em>Jahrbücher für Nationalökonomie und Statistik</em>, <em>16</em>, 296‑314.
+</div>
+<div id="ref-Leontief1936" class="csl-entry" role="listitem">
+Leontief, W. W. (1936). <span>Quantitative Input and Output Relations in the Economic Systems of the United States</span>. <em>The Review of Economics and Statistics</em>. <a href="https://doi.org/10.2307/1927837">https://doi.org/10.2307/1927837</a>
+</div>
+<div id="ref-SCN2008" class="csl-entry" role="listitem">
+Nations unies, Commission européenne, Fonds monétaire international, OCDE, et Banque mondiale. (2009). <em><span>Système de comptabilité nationale 2008</span></em>. Nations unies.
+</div>
+<div id="ref-ONS1067" class="csl-entry" role="listitem">
+Office national des statistiques. (2025). <em><span>Les comptes économiques de 2021 à 2024</span></em> (N° 1067). ONS, Alger. <a href="https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf">https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf</a>
+</div>
+<div id="ref-Paasche1874" class="csl-entry" role="listitem">
+Paasche, H. (1874). <span>Ueber die Preisentwicklung der letzten Jahre nach den Hamburger Börsennotirungen</span>. <em>Jahrbücher für Nationalökonomie und Statistik</em>, <em>23</em>, 168‑178.
+</div>
+<div id="ref-vonAuer2010" class="csl-entry" role="listitem">
+von Auer, L. (2010). <em><span>Drobisch’s Legacy to Price Statistics</span></em> (N° 5/10). Universität Trier.
+</div>
+<div id="ref-Bortkiewicz1923" class="csl-entry" role="listitem">
+von Bortkiewicz, L. (1923). <span>Zweck und Struktur einer Preisindexzahl</span>. <em>Nordisk Statistisk Tidskrift</em>, <em>2</em>.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
