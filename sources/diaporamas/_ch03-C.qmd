@@ -1,0 +1,428 @@
+## {.plain}
+
+```{=latex}
+\couverture{.9}{Mesurer les prix et l'emploi, exposé 3 sur 3}
+```
+
+## Les mêmes chômeurs ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Dans une petite ville, il y a 12 chômeurs ce mois-ci. Il y en avait 12 le mois dernier.
+
+Sont-ils les mêmes ?
+
+\onslide<2->
+
+\cle{Peut-être.} Douze personnes attendent depuis un an.
+
+\onslide<3->
+
+\cle{Peut-être pas.} Deux personnes ont trouvé un emploi. Et deux autres ont perdu le leur.
+
+\onslide<4->
+
+Le chiffre est le même. Les deux villes n'ont pas la même vie.
+:::
+::: {.column width="44%"}
+\onslide<5->
+
+```{=latex}
+\vspace{2mm}\enonce{\cle{L'idée.} Le chômage est un \cle{stock} (une quantité à une date), comme l'eau d'un bassin.
+\par Des \cle{flux} (ce qui entre et ce qui sort) le font monter ou descendre.}
+```
+
+\vspace{2mm}
+
+Pour comprendre un bassin, il faut regarder les robinets.
+:::
+::::
+
+## Entrer et sortir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="46%"}
+Il y a 88 occupés et 12 chômeurs. Chaque mois :
+
+- 2 % des occupés perdent ou quittent leur emploi. C'est le \cle{taux de séparation}, $s$.
+- 18 % des chômeurs trouvent un emploi. C'est le \cle{taux de retour à l'emploi}, $f$.
+
+\onslide<2->
+
+Il entre $0{,}02 \times 88 = 1{,}76$.
+
+Il sort $0{,}18 \times 12 = 2{,}16$.
+
+\onslide<3->
+
+Il en sort plus. Le bassin baisse un peu.
+:::
+::: {.column width="50%"}
+```{=latex}
+\onslide<1->\centering\vspace{5mm}
+\begin{tikzpicture}
+  \fill[bati!40!fond] (0,0) rectangle (2,1.9); \draw[encre,line width=1pt] (0,2.4)--(0,0)--(2,0)--(2,2.4); \node[etg,align=center] at (1,.95){88\\ occupés};
+  \fill[eau!40!fond] (4.6,0) rectangle (6.6,.7); \draw[encre,line width=1pt] (4.6,2.4)--(4.6,0)--(6.6,0)--(6.6,2.4); \node[etg,align=center] at (5.6,1.35){12\\ chômeurs};
+  \onslide<2->{\draw[flux=1.6pt,draw=eau] (2.2,1.7)--node[above,etg]{1,76}(4.4,1.7); \draw[flux=2pt,draw=bati] (4.4,.5)--node[below,etg]{2,16}(2.2,.5);}
+\end{tikzpicture}
+```
+\onslide<2->{\legende{Les flux du premier mois. Les nombres sont inventés.}}
+:::
+::::
+
+## Écrire le bassin
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Soit $u_t$ le taux de chômage au mois $t$. La part des occupés est $1 - u_t$.
+
+\onslide<2->
+
+```{=latex}
+\formule{u_{t+1} = u_t + \underbrace{s\,(1-u_t)}_{\text{entrées}} - \underbrace{f\,u_t}_{\text{sorties}}}
+```
+
+\onslide<3->
+
+\cle{Le premier mois :}
+
+$$0{,}12 + 0{,}0176 - 0{,}0216 = 0{,}116.$$
+
+Le chômage passe de 12 % à 11,6 %.
+:::
+::: {.column width="46%"}
+\onslide<4->
+
+\cle{Et après ?}
+
+Le mois suivant, il y a moins de chômeurs. Donc il en sort moins.
+
+Et il y a plus d'occupés. Donc il en entre plus.
+
+\onslide<5->
+
+```{=latex}
+\resultat{Le bassin baisse de plus en plus lentement. Il va s'arrêter. Mais où ?}
+```
+:::
+::::
+
+## Le niveau où tout s'équilibre
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le niveau ne bouge plus quand il entre autant qu'il sort :
+
+$$s\,(1-u) = f\,u.$$
+
+\onslide<2->
+
+On développe : $s = (s+f)\,u$. Donc :
+
+```{=latex}
+\formule{\dep{u^* = \frac{s}{s+f}}}
+```
+
+C'est le \cle{taux stationnaire} (celui qui ne bouge plus).
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+\cle{Dans notre ville :}
+
+```{=latex}
+\formule{\frac{0{,}02}{0{,}02 + 0{,}18} = \dep{10\,\%}}
+```
+
+\onslide<4->
+
+À ce niveau, il entre 1,8 personne par mois. Il en sort 1,8.
+
+```{=latex}
+\resultat{Le niveau est calme. Mais l'eau circule toujours.}
+```
+:::
+::::
+
+## Et on y va toujours
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+```{=latex}
+\enonce{\cle{Théorème.} Si $0<s<1$ et $0<f<1$, alors
+\[\dep{u_t - u^* = (1-s-f)^t\,(u_0-u^*)}\]
+et le chômage tend vers $u^*$.}
+```
+
+\onslide<2->
+
+\cle{La preuve.} On écrit $q = 1-s-f$. Alors :
+
+```{=latex}
+\[\begin{aligned} u_{t+1} &= s + q\,u_t\\ u^* &= s + q\,u^*\end{aligned}\]
+```
+
+On soustrait : l'écart est multiplié par $q$ chaque mois. Et $q$ est entre $-1$ et $1$. Donc l'écart fond. $\blacksquare$
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+\cle{À la main.} Ici, $q = 0{,}8$. L'écart de départ est 2 points.
+
+```{=latex}
+{\fontsize{9.5}{15}\selectfont\begin{tabular}{@{}lrr@{}}\toprule
+mois & écart & chômage\\ \midrule
+0 & 2 & 12~\%\\
+1 & 1,6 & 11,6~\%\\
+2 & 1,28 & 11,28~\%\\
+3 & 1,02 & 11,02~\%\\ \bottomrule
+\end{tabular}\par}
+```
+
+\onslide<4->
+
+\vspace{1mm}
+
+En trois mois, l'écart est divisé par deux.
+:::
+::::
+
+## Deux départs, une arrivée
+
+:::: {.columns .onlytextwidth}
+::: {.column width="42%"}
+Deux villes ont les mêmes flux.
+
+La première part de 12 %. La seconde part de 4 %.
+
+\onslide<2->
+
+Après un an, elles sont presque au même niveau : 10 %.
+
+\onslide<3->
+
+```{=latex}
+\resultat{À la fin, le point de départ ne compte plus. Seuls les robinets comptent.}
+```
+:::
+::: {.column width="54%"}
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=4.6mm,y=4mm]
+  \draw[axe] (0,3)--(13,3) node[below,et]{mois}; \draw[axe] (0,3)--(0,13.4) node[right,et]{chômage, en \%};
+  \foreach \v in {4,8,10,12} \node[left,et] at (0,\v){\v};
+  \foreach \t in {0,3,6,9} \node[below,et] at (\t,3){\t};
+  \draw[gris,dashed,line width=.7pt] (0,10)--(12.6,10);
+  \onslide<2->{\draw[cZ] plot[domain=0:12,samples=40] (\x,{10+2*0.8^\x}); \draw[cB] plot[domain=0:12,samples=40] (\x,{10-6*0.8^\x});}
+  \node[etg,text=eau] at (3,12.1){départ à 12}; \node[etg,text=bati] at (4,5.1){départ à 4};
+\end{tikzpicture}
+```
+:::
+::::
+
+## La même chose avec une matrice
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+On suit les deux bassins ensemble. On range les flux dans une \cle{matrice} (un tableau de nombres).
+
+```{=latex}
+\[\begin{pmatrix} 0{,}98 & 0{,}18\\ 0{,}02 & 0{,}82\end{pmatrix}\begin{pmatrix} 0{,}88\\ 0{,}12\end{pmatrix} = \begin{pmatrix} 0{,}884\\ 0{,}116\end{pmatrix}\]
+```
+
+\onslide<2->
+
+- La première colonne dit où vont les occupés.
+- La seconde colonne dit où vont les chômeurs.
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+\cle{Le calcul de la seconde ligne :}
+
+```{=latex}
+\formule{\begin{aligned} &0{,}02 \times 0{,}88 + 0{,}82 \times 0{,}12\\ &= 0{,}0176 + 0{,}0984 = \dep{0{,}116}\end{aligned}}
+```
+
+\onslide<4->
+
+Chaque colonne a pour somme 1. Personne ne disparaît.
+
+\onslide<5->
+
+Avec une troisième case, on peut ajouter les inactifs. Alors Karim reste dans le calcul.
+:::
+::::
+
+## Combien de temps dure le chômage ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+```{=latex}
+\enonce{\cle{Proposition.} Si un chômeur trouve un emploi avec la probabilité $f$ chaque mois, il attend en moyenne
+\[\dep{d = \frac{1}{f}} \text{ mois.}\]}
+```
+
+\onslide<2->
+
+\cle{La preuve.} Un mois passe. Puis, avec la probabilité $1-f$, il attend encore, comme au début :
+$$d = 1 + (1-f)\,d.$$
+Donc $f\,d = 1$. $\blacksquare$
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+\cle{Dans notre ville :}
+
+```{=latex}
+\formule{1 / 0{,}18 \approx \dep{5{,}6 \text{ mois}}}
+```
+
+\onslide<4->
+
+\cle{Une condition.} La chance est la même chaque mois.
+
+En réalité, plus on attend, plus il peut être difficile de trouver. Alors l'attente est plus longue pour certains.
+:::
+::::
+
+## Le même taux, deux vies
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{16}\selectfont\begin{tabular}{@{}lrr@{}}\toprule
+ & ville A & ville B\\ \midrule
+Perdent leur emploi, $s$ & 2~\% & 0,5~\%\\
+Trouvent un emploi, $f$ & 18~\% & 4,5~\%\\ \midrule
+Taux de chômage & \dep{\textbf{10~\%}} & \dep{\textbf{10~\%}}\\
+Attente moyenne & 5,6 mois & \dep{\textbf{22 mois}}\\ \bottomrule
+\end{tabular}\par}
+```
+
+\onslide<2->
+
+\vspace{2mm}
+
+En A, beaucoup de gens passent par le chômage, mais peu de temps.
+
+En B, peu de gens y tombent, mais ils y restent.
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+```{=latex}
+\resultat{Un même taux peut cacher un chômage court, ou un chômage long.}
+```
+
+\onslide<4->
+
+\vspace{2mm}
+
+\cle{Et l'Algérie ?} En octobre 2024, 59 % des chômeurs cherchent depuis un an ou plus.
+
+Cela ressemble plutôt à la ville B. C'est un indice, pas une preuve : on ne connaît ni $s$ ni $f$.
+
+```{=latex}
+\legende{Source : enquête de l'ONS, citée par la presse (Algérie Éco, 28 février 2025).}
+```
+:::
+::::
+
+## Quel robinet tourner ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Dans la ville A, on peut agir de deux façons.
+
+- \cle{Protéger les emplois.} On ramène $s$ de 2 % à 1,5 %.
+- \cle{Aider à trouver.} On porte $f$ de 18 % à 24 %.
+
+\onslide<2->
+
+```{=latex}
+\formule{\frac{1{,}5}{1{,}5+18} \approx \dep{7{,}7\,\%} \qquad \frac{2}{2+24} \approx \dep{7{,}7\,\%}}
+```
+
+Le taux final est le même.
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+Mais la vie des gens est différente.
+
+- Dans le premier cas, on attend toujours 5,6 mois.
+- Dans le second, on attend 4,2 mois.
+
+\onslide<4->
+
+```{=latex}
+\resultat{Le modèle dit où l'on arrive. Il ne dit pas comment changer $s$ et $f$. C'est là que l'économie commence.}
+```
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+On multiplie par la matrice, trois fois. Puis soixante fois.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+M <- rbind(c(.98, .18),
+           c(.02, .82))
+x <- c(.88, .12)
+for (t in 1:60) {
+  x <- drop(M %*% x)
+  if (t < 4) print(x[2])
+}
+round(x, 4)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+import numpy as np
+M = np.array([[.98, .18],
+              [.02, .82]])
+x = np.array([.88, .12])
+for t in range(60):
+    x = M @ x
+    if t < 3: print(x[1].round(5))
+print(x.round(4))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}\resultat{On lit \textbf{0,116}, \textbf{0,1128}, \textbf{0,11024}. Après soixante mois : \textbf{0,9} et \textbf{0,1}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Le chômage est un bassin. Des gens entrent, des gens sortent.
+- Le niveau final dépend des deux flux : $u^* = \dfrac{s}{s+f}$.
+- L'attente moyenne est $1/f$.
+- Un même taux peut cacher deux vies très différentes.
+
+On sait mesurer la production, les prix et l'emploi. Mais qu'est-ce qui les relie ? On va suivre l'argent. C'est le chapitre 4.
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Chaque mois, 3~\% des occupés perdent leur emploi, et 27~\% des chômeurs en trouvent un. Quel est le taux final ? Quelle est l'attente moyenne ?
+\onslide<2->{\par\ruban{Réponse}
+$3/(3+27) = 10$ \%. Et $1/0{,}27 \approx 3{,}7$ mois. Encore 10~\%, mais une attente plus courte.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 1}, chapitre 3.}}
+```
+:::
+::::
