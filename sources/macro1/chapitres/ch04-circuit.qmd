@@ -1,0 +1,911 @@
+# Le circuit et ses fuites {#sec-ci}
+
+::: {.epigraphe}
+« Les sommes dépensées reviennent à chaque classe, et le revenu tout entier renaît chaque année. »
+
+D'après F. Quesnay, *Tableau économique* (1759) ; reformulation libre
+:::
+
+## Le problème : où est passé le dinar de Nadia ? {#ouverture-ci .unnumbered}
+
+Le chapitre 3 a laissé Nadia avec un salaire. Prenons-en un seul dinar et suivons-le.
+
+L'État en prélève $25$ centimes. Nadia en met $15$ à la banque. Elle dépense les $60$ qui restent chez l'épicier. L'épicier reçoit ces $60$ centimes. C'est son revenu : il paie des impôts, il épargne, il dépense. Et ainsi de suite.
+
+> **Quand tout le monde a dépensé, où est passé le dinar ? Et si une partie sort du circuit à chaque fois, pourquoi le circuit ne s'arrête-t-il pas ?**
+
+La réponse demande deux outils. Le premier est un **tableau** où aucun paiement ne peut disparaître. Le second est un **voyage** : on suit le dinar de main en main, et l'on compte ce qui sort.
+
+::: {.enonce titre="Le fil rouge : l'économie de référence, et son ouverture"}
+**Fermée.** Revenu $Y = 400$, consommation $C = 260$, investissement $I = 40$, dépenses publiques $G = 100$, impôts $T = 100$. L'épargne des ménages est donc $S = 400 - 100 - 260 = 40$.
+
+**Un dinar de plus.** L'impôt en prend $0{,}25$. L'épargne en prend $0{,}15$. Il reste $0{,}60$, qui est dépensé.
+
+**Ouverte.** Comme au @sec-mu, on ajoute parfois des importations égales à $0{,}10\,Y$ : il ne reste alors que $0{,}50$ pour les producteurs du pays.
+
+Tous ces nombres sont **fictifs**. La @sec-ci-algerie emploie les comptes publiés par l'Office national des statistiques.
+:::
+
+**Les moyens du chapitre.** Des additions avec un signe, une suite géométrique et une matrice $3 \times 3$.
+
+**Statut des résultats.** Tous les énoncés sont démontrés. On admet seulement que $e^n$ tend vers $0$ quand $0 \leq e < 1$.
+
+La @fig-ci-carte donne le plan.
+
+::: {#fig-ci-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-ci-deux} À deux}\\ des biens,\\ de l'argent};
+  \node[boite=vertA, text width=24mm, right=of a] (b) {\faTh\\[2pt]
+        \textbf{\ref*{sec-ci-tableau} Tableau}\\ rien ne\\ disparaît};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faTint\\[2pt]
+        \textbf{\ref*{sec-ci-fuites} Fuites}\\ ce qui sort,\\ ce qui entre};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faCoins\\[2pt]
+        \textbf{\ref*{sec-ci-voyage} Voyage}\\ un dinar,\\ tour par tour};
+  \node[boite=orangeA, text width=24mm, below=of d] (e) {\faGlobe\\[2pt]
+        \textbf{\ref*{sec-ci-ouvert} Ouverture}\\ le reste\\ du monde};
+  \node[boite=tealA, text width=24mm, below=of c] (f) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-ci-limites} Limites}\\ une égalité\\ sans cause};
+  \node[boite=orA, text width=24mm, below=of b] (g) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-ci-algerie} Algérie}\\ le circuit\\ de 2024};
+  \node[boite=grisA, text width=24mm, below=of a] (h) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-ci-code} Vérifier}\\ R, Python,\\ exercices};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. On construit le tableau, on suit le dinar, puis on remplit le tableau avec les comptes de l'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1758" lieu="Versailles"}
+Quesnay, médecin à la cour, dessine le premier *Tableau économique* : un seul dessin pour tout un royaume [@Quesnay1759].
+:::
+
+::: {.jalon an="1950" lieu="Londres"}
+Phillips décrit une machine où l'eau remplace la monnaie : le circuit devient visible [@Phillips1950].
+:::
+
+::: {.jalon an="1952" lieu="New York"}
+Copeland publie les flux d'argent de toute l'économie des États-Unis, secteur par secteur [@Copeland1952].
+:::
+
+::: {.jalon an="2007" lieu="Londres"}
+Godley et Lavoie construisent des modèles entiers à partir de tableaux où chaque ligne et chaque colonne a une somme nulle [@GodleyLavoie2007].
+:::
+
+::: {.sources}
+Textes cités et leurs notices. Le circuit de Cantillon (1755), qui précède celui de Quesnay, est étudié dans le volume « La macroéconomie avant Keynes ».
+:::
+
+:::
+
+## Un circuit à deux {#sec-ci-deux}
+
+### Des biens dans un sens, de l'argent dans l'autre
+
+Oublions d'abord l'État, les banques et l'étranger. Il reste des ménages et des entreprises.
+
+::: {#def-ci-flux}
+## Flux réel et flux monétaire
+
+Un **flux réel** est un mouvement de biens, de services ou de travail. Un **flux monétaire** est un paiement. Dans une vente, les deux flux vont en sens contraire et ont la même valeur.
+:::
+
+Les ménages apportent leur travail aux entreprises. En échange, ils reçoivent un revenu. Avec ce revenu, ils achètent les biens que les entreprises ont produits (@fig-ci-deux).
+
+::: {#fig-ci-deux}
+
+```{=latex}
+\begin{tikzpicture}[font=\small, >={Stealth[length=2.2mm]}]
+  \node[boite=bleuA, text width=26mm, minimum height=16mm] (m) at (0,0) {\textbf{Ménages}};
+  \node[boite=vertA, text width=26mm, minimum height=16mm] (e) at (8.6,0) {\textbf{Entreprises}};
+  \draw[->, line width=1.5pt, coulMac] (1.65,0.55) -- node[above] {dépense : 400} (6.95,0.55);
+  \draw[->, line width=0.9pt, grisA, dashed] (6.95,0.2) -- (1.65,0.2);
+  \draw[->, line width=1.5pt, coulMac] (6.95,-0.55) -- node[below] {revenu : 400} (1.65,-0.55);
+  \draw[->, line width=0.9pt, grisA, dashed] (1.65,-0.2) -- (6.95,-0.2);
+  \node[grisA] at (4.3,0) {\footnotesize biens $\longleftarrow$ \quad $\longrightarrow$ travail};
+\end{tikzpicture}
+```
+
+Le circuit le plus simple. Traits pleins : l'argent. Pointillés : les biens et le travail.
+
+:::
+
+**Lecture.** Le même nombre, $400$, est lu deux fois. C'est la **dépense** des ménages et c'est leur **revenu**. Le chapitre 2 a déjà montré que ces deux mesures sont égales (@thm-pi-trois). Ici, on voit **pourquoi** : l'argent tourne.
+
+### Combien d'argent faut-il ?
+
+::: {#def-ci-vitesse}
+## Vitesse de circulation
+
+Pendant une période, la **vitesse de circulation** de la monnaie dans le revenu est le rapport
+$$v = \frac{\text{revenu de la période}}{\text{quantité de monnaie}} .$$
+C'est le nombre moyen de fois où une unité de monnaie devient le revenu de quelqu'un.
+:::
+
+::: {#exm-ci-vitesse}
+## Cinquante pièces pour quatre cents dinars
+
+Il n'y a que $50$ dinars de pièces dans le pays. Le revenu de l'année est $400$. Est-ce possible ? Que faut-il pour un revenu de $500$ ?
+:::
+
+**Résolution.** $v = 400/50 = 8$ : chaque pièce sert huit fois dans l'année, à peu près une fois toutes les six semaines. Pour $500$, il faut $62{,}5$ dinars de pièces à la même vitesse, ou les mêmes pièces à la vitesse $10$.
+
+**Résultat.** Le revenu n'est pas l'argent. Le revenu est un **flux** ; la monnaie est un **stock** (@def-ma-flux). Dire « il n'y a pas assez d'argent dans le pays pour payer tout le monde » mélange les deux.
+
+::: {.attention titre="Une définition n'est pas une loi"}
+$v$ est un quotient. On peut toujours le calculer. Rien ne dit qu'il reste constant quand la quantité de monnaie change. Le chapitre 9 y reviendra.
+:::
+
+## Le tableau où rien ne disparaît {#sec-ci-tableau}
+
+### Une ligne par opération, une colonne par compte
+
+Le chapitre 1 a rangé les paiements selon **qui paie qui** (@def-ma-paiements). On les range maintenant selon **la nature** de l'opération, et l'on ajoute la finance.
+
+::: {#def-ci-tableau}
+## Tableau des opérations
+
+Un **tableau des opérations** a une ligne par type d'opération et une colonne par compte. On écrit $+$ quand le compte **reçoit** de l'argent et $-$ quand il en **donne**.
+
+Prêter ou déposer de l'argent est une sortie, notée $-$. Emprunter est une entrée, notée $+$.
+:::
+
+Les entreprises ont deux colonnes. Dans le compte **courant**, elles vendent et distribuent des revenus. Dans le compte de **capital**, elles achètent des machines.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+| Opération | Ménages | Entr. courant | Entr. capital | État | Banques | Somme |
+|:---|--:|--:|--:|--:|--:|--:|
+| Consommation | $-260$ | $+260$ | | | | $0$ |
+| Achats publics | | $+100$ | | $-100$ | | $0$ |
+| Investissement | | $+40$ | $-40$ | | | $0$ |
+| Salaires et profits | $+400$ | $-400$ | | | | $0$ |
+| Impôts | $-100$ | | | $+100$ | | $0$ |
+| *Solde* | $\mathit{+40}$ | $\mathit{0}$ | $\mathit{-40}$ | $\mathit{0}$ | $\mathit{0}$ | $\mathit{0}$ |
+| Dépôts nouveaux | $-40$ | | | | $+40$ | $0$ |
+| Crédits nouveaux | | | $+40$ | | $-40$ | $0$ |
+| **Somme** | $\mathbf{0}$ | $\mathbf{0}$ | $\mathbf{0}$ | $\mathbf{0}$ | $\mathbf{0}$ | $\mathbf{0}$ |
+
+: L'économie de référence, opération par opération. La ligne « Solde » est un sous-total {#tbl-ci-ref tbl-colwidths="[24,13,15,15,11,12,10]"}
+
+**Lire une ligne.** Les ménages dépensent $260$. Les entreprises reçoivent $260$. Une ligne dit : *un paiement a deux bouts*.
+
+**Lire une colonne.** Les ménages reçoivent $400$. Ils consomment $260$, paient $100$ d'impôts et déposent $40$ à la banque. Une colonne dit : *tout ce que l'on reçoit va quelque part*.
+
+::: {#thm-ci-tableau}
+## Les deux sommes nulles
+
+1. Chaque ligne d'un tableau des opérations a une somme nulle.
+2. Si l'on inscrit aussi les opérations financières, y compris les variations de billets, chaque colonne a une somme nulle.
+:::
+
+::: {.proof}
+*1.* Une opération a un payeur et un receveur. Le même montant est compté une fois avec $-$ et une fois avec $+$.
+
+*2.* Soit $b$ le solde d'un compte avant la finance : ce qu'il a reçu moins ce qu'il a donné. Si $b > 0$, cet argent est quelque part : il a été déposé, prêté ou gardé en billets. On inscrit donc $-b$ dans les lignes financières. Si $b < 0$, le compte a dû emprunter ou puiser dans ses réserves. On inscrit $+|b|$. Dans les deux cas, la somme est $b - b = 0$.
+:::
+
+### La dernière case est toujours donnée
+
+::: {#prp-ci-redondance}
+## Une colonne de trop
+
+Si toutes les lignes ont une somme nulle, et toutes les colonnes sauf une aussi, alors la dernière colonne a une somme nulle.
+:::
+
+::: {.proof}
+La somme de toutes les cases peut se faire ligne par ligne : elle vaut $0$. Elle peut se faire colonne par colonne : elle vaut la somme de la dernière colonne, puisque les autres sont nulles. Les deux calculs donnent le même nombre.
+:::
+
+**À quoi cela sert.** Le statisticien n'a pas besoin de tout observer : la dernière colonne se déduit des autres. Et s'il l'observe quand même, il obtient un **contrôle**. Si elle n'est pas nulle, il y a une erreur quelque part.
+
+::: {#exm-ci-manquant}
+## Le compte perdu de la banque
+
+Dans un petit pays sans État, on sait que les ménages reçoivent $300$, consomment $270$ et n'empruntent pas. Les entreprises investissent $30$. Le compte des banques a été perdu. Le retrouver.
+:::
+
+**Résolution.** *Ménages.* $300 - 270 = 30$ : ils ont déposé $30$, noté $-30$. *Entreprises, capital.* Elles ont dépensé $30$ pour leurs machines : elles ont emprunté $30$, noté $+30$. *Banques.* Par les lignes : $+30$ de dépôts et $-30$ de crédits. La colonne a bien une somme nulle.
+
+**Résultat.** On connaît le compte des banques sans jamais être entré dans une banque.
+
+::: {#exm-ci-matelas}
+## Contre-exemple : l'argent sous le matelas
+
+Dans l'économie de référence, les ménages gardent $10$ en billets chez eux et ne déposent que $30$. Cet argent a-t-il disparu ?
+:::
+
+**Résolution.** La colonne des ménages devient $+40 - 30 - 10 = 0$. La ligne « Billets » contient $-10$ pour les ménages. Il faut donc $+10$ ailleurs : chez celui qui a **émis** ces billets, la banque centrale. En la rangeant avec les banques, leur colonne donne $+30 + 10 - 40 = 0$.
+
+**Résultat.** Rien n'a disparu. Un billet gardé est une **créance** (une somme que l'on nous doit) sur la banque centrale. Il ne circule plus, mais il est toujours inscrit chez deux personnes.
+
+::: {.vivante titre="Voir le circuit en direct"}
+**Des milliards de paiements.** Les comptes nationaux arrivent des mois après la fin de l'année. Une équipe d'économistes a donc regardé les paiements par carte traités par une grande banque espagnole, BBVA. En les additionnant, elle retrouve de près la consommation mesurée par les statistiques officielles.
+
+**Ce que l'on voit.** Pendant la crise du Covid-19, la dépense a chuté quand les commerces ont fermé. La baisse a été plus forte dans les quartiers riches.
+
+**Lien avec le chapitre.** Chaque paiement par carte est une case du tableau, avec ses deux bouts. Mais une banque ne voit que ses clients, et la carte ne voit pas les billets.
+
+::: {.plusloin couleur="vivA"}
+Voir @Carvalho2021, pour la méthode et la comparaison avec les comptes officiels.
+:::
+:::
+
+## Fuites et injections {#sec-ci-fuites}
+
+### Ce qui sort, ce qui entre
+
+::: {#def-ci-fuites}
+## Fuite et injection
+
+Une **fuite** est une partie du revenu qui n'est pas dépensée en biens du pays par celui qui l'a reçue : l'impôt $T$, l'épargne $S$, et, si le pays est ouvert, les importations $M$.
+
+Une **injection** est une dépense en biens du pays qui ne vient pas de la consommation des ménages : l'investissement $I$, les achats publics $G$ et les exportations $X$.
+:::
+
+::: {#thm-ci-fuites}
+## Ce qui sort est égal à ce qui entre
+
+Dans les comptes d'une période, en économie fermée,
+$$S + T = I + G .$$
+En économie ouverte, si l'on ne compte ni revenus ni transferts avec l'étranger,
+$$S + T + M = I + G + X .$$
+Ici, $I$ comprend la variation des stocks, **voulue ou non**.
+:::
+
+::: {.proof}
+On lit deux colonnes du tableau. *Ménages :* $Y = C + T + S$. *Entreprises, compte courant :* $Y = C + I + G + X - M$. On égalise et l'on retire $C$ : $T + S = I + G + X - M$. En économie fermée, $X = M = 0$.
+:::
+
+Dans l'économie de référence, $40 + 100 = 40 + 100$.
+
+### Une identité, puis un équilibre
+
+Le @sec-mu montrera une formule qui a l'air identique (@prp-mu-fuites). Elle ne dit pas la même chose. La différence tient dans un mot : **voulue**.
+
+::: {#exm-ci-invendus}
+## Des biens que personne n'a achetés
+
+Les entreprises produisent $450$. Les ménages paient $112{,}5$ d'impôts, consomment $290$ et épargnent $47{,}5$. L'État achète $100$. Les entreprises voulaient investir $40$. L'égalité des fuites et des injections tient-elle ?
+:::
+
+**Résolution.** Fuites : $47{,}5 + 112{,}5 = 160$. Injections voulues : $40 + 100 = 140$. Il manque $20$.
+
+Mais on a vendu $290 + 40 + 100 = 430$ sur $450$ produits. Les $20$ restants sont dans les entrepôts. Le comptable les inscrit dans l'investissement : $I = 40 + 20 = 60$. Alors $60 + 100 = 160$.
+
+**Résultat.** Dans les **comptes**, l'égalité est toujours vraie, même quand les entreprises se sont trompées. Dans le **modèle** du chapitre 7, on demande que personne ne soit surpris. Alors seulement, le revenu cesse de bouger.
+
+::: {.attention titre="Trois erreurs sur les fuites"}
+1. **Une fuite n'est pas une perte.** L'impôt paie des écoles. L'épargne est prêtée à une entreprise. Ils quittent la poche du ménage, non l'économie.
+2. **Chaque fuite n'a pas son injection.** Rien n'oblige $S$ à être égal à $I$, ni $T$ à $G$. Seuls les **totaux** sont égaux.
+3. **L'épargne n'est pas l'argent déposé à la banque.** C'est tout le revenu qui n'est ni impôt ni consommation. Rembourser une dette est aussi une épargne.
+:::
+
+## Le voyage d'un dinar {#sec-ci-voyage}
+
+### Compter ce qui sort à chaque tour
+
+Revenons au dinar de Nadia. Chaque fois qu'il devient un revenu, une part sort, et le reste continue.
+
+On suppose que **tout le monde** se comporte comme Nadia : $0{,}25$ pour l'impôt, $0{,}15$ pour l'épargne, $0{,}60$ pour la dépense. C'est une hypothèse forte ; l'@exr-ci-t6 montre comment l'affaiblir.
+
+| Tour | Arrive | Impôt | Épargne | Repart |
+|:-:|--:|--:|--:|--:|
+| $1$ | $1$ | $0{,}25$ | $0{,}15$ | $0{,}60$ |
+| $2$ | $0{,}60$ | $0{,}15$ | $0{,}09$ | $0{,}36$ |
+| $3$ | $0{,}36$ | $0{,}09$ | $0{,}054$ | $0{,}216$ |
+| $4$ | $0{,}216$ | $0{,}054$ | $0{,}0324$ | $0{,}1296$ |
+| **Total** | | $\mathbf{0{,}544}$ | $\mathbf{0{,}3264}$ | $\mathbf{0{,}1296}$ |
+
+: Quatre tours, à la main. La dernière ligne fait bien $1$ {#tbl-ci-tours tbl-colwidths="[14,20,20,20,20]"}
+
+Après quatre tours, il ne reste que $13$ centimes en route. Où va le tout ?
+
+::: {#thm-ci-voyage}
+## Le partage final d'un dinar
+
+À chaque tour, une part $\theta_j \geq 0$ sort par la fuite $j$, et le reste $e = 1 - \sum_j \theta_j$ continue, avec $0 \leq e < 1$. Après $n$ tours :
+
+1. il reste $e^n$ en circulation ;
+2. la fuite $j$ a recueilli $\theta_j\,\dfrac{1 - e^n}{1 - e}$ ;
+3. à la limite, elle a recueilli la part
+$$\frac{\theta_j}{\theta_1 + \theta_2 + \dots + \theta_k} .$$
+:::
+
+::: {.proof}
+*1.* À chaque tour, ce qui circule est multiplié par $e$.
+
+*2.* Au tour $i$, il arrive $e^{i-1}$, et la fuite $j$ en prend $\theta_j\,e^{i-1}$. On additionne pour $i = 1, \dots, n$ : $\theta_j\,(1 + e + \dots + e^{n-1}) = \theta_j\,\dfrac{1 - e^n}{1 - e}$.
+
+*3.* Comme $0 \leq e < 1$, $e^n$ tend vers $0$. Et $1 - e$ est la somme des $\theta_j$.
+:::
+
+::: {#exm-ci-voyage}
+## La réponse à la première question
+
+Où finit le dinar de Nadia ? Combien de tours faut-il pour que $99\,\%$ soit sorti ?
+:::
+
+**Résolution.** La somme des fuites est $0{,}25 + 0{,}15 = 0{,}40$. L'État recueille $0{,}25/0{,}40 = 62{,}5\,\%$. L'épargne recueille $0{,}15/0{,}40 = 37{,}5\,\%$.
+
+On cherche $0{,}6^n \leq 0{,}01$ : $n \geq \dfrac{\ln 0{,}01}{\ln 0{,}6} \approx 9{,}02$. Il faut dix tours.
+
+**Résultat.** À la fin, l'État a $62{,}5$ centimes et l'épargne $37{,}5$ (@fig-ci-voyage). Pourtant, l'impôt de Nadia n'était que de $25$ centimes. L'État a aussi prélevé quelque chose chez l'épicier, chez le boulanger de l'épicier, et chez tous les suivants.
+
+::: {#fig-ci-voyage}
+
+```{=latex}
+\begin{tikzpicture}[x=1.15cm, y=3.6cm, font=\small]
+  \draw[axe] (-0.1,0) -- (9.4,0) node[right] {tours};
+  \foreach \n in {0,...,8} {
+    \pgfmathsetmacro{\r}{0.6^\n}\pgfmathsetmacro{\t}{0.625*(1-\r)}\pgfmathsetmacro{\s}{0.375*(1-\r)}
+    \fill[bleuA!60] (\n+0.1,0) rectangle (\n+0.85,\t);
+    \fill[vertA!60] (\n+0.1,\t) rectangle (\n+0.85,{\t+\s});
+    \fill[coulMac!75] (\n+0.1,{\t+\s}) rectangle (\n+0.85,1);
+    \node[below] at (\n+0.47,0) {\n};}
+  \node[right] at (9,0.31) {impôt : 0,625}; \node[right] at (9,0.8) {épargne : 0,375};
+  \draw[grisA, line width=0.4pt] (9,0.99) -- (8.85,0.99); \node[right] at (9,1.0) {en route};
+  \node[white] at (0.47,0.5) {\textbf{1}};
+\end{tikzpicture}
+```
+
+Le dinar de Nadia, tour après tour. Le rouge, ce qui circule encore, fond de $40\,\%$ à chaque tour.
+
+:::
+
+::: {#prp-ci-mains}
+## Combien de fois un dinar devient-il un revenu ?
+
+En moyenne, le dinar devient le revenu de quelqu'un $\dfrac{1}{1 - e}$ fois avant de sortir.
+:::
+
+::: {.proof}
+Il est reçu une première fois. Puis une part $e$ continue, et se retrouve dans la même situation. Le nombre moyen $d$ vérifie donc $d = 1 + e\,d$, d'où $d = 1/(1 - e)$. C'est le raisonnement de la @prp-pe-duree.
+:::
+
+Ici, $1/0{,}4 = 2{,}5$. Retenez ce nombre : un dinar injecté crée deux dinars et demi de revenu. Le @sec-mu en fera son sujet, avec toutes ses conditions.
+
+### La même chose avec une matrice
+
+Le dinar peut être dans trois cases : *en route*, *à l'État*, *en épargne*. La première colonne dit où va ce qui est en route. Ce qui est sorti ne revient pas : les deux autres colonnes ne bougent rien.
+$$M = \begin{pmatrix} 0{,}60 & 0 & 0 \\ 0{,}25 & 1 & 0 \\ 0{,}15 & 0 & 1 \end{pmatrix}, \qquad x_0 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} .$$
+Premier tour, puis deuxième :
+$$M x_0 = \begin{pmatrix} 0{,}60 \\ 0{,}25 \\ 0{,}15 \end{pmatrix}, \qquad M \begin{pmatrix} 0{,}60 \\ 0{,}25 \\ 0{,}15 \end{pmatrix} = \begin{pmatrix} 0{,}60 \times 0{,}60 \\ 0{,}25 \times 0{,}60 + 0{,}25 \\ 0{,}15 \times 0{,}60 + 0{,}15 \end{pmatrix} = \begin{pmatrix} 0{,}36 \\ 0{,}40 \\ 0{,}24 \end{pmatrix} .$$
+Chaque colonne a pour somme $1$ : rien ne disparaît. Le bassin du chômage avait la même propriété (@sec-pe-flux). Mais les chômeurs pouvaient revenir. Ici, on ne sort qu'une fois.
+
+### Pourquoi le circuit ne s'arrête pas
+
+Le voyage a une fin. Le pays, lui, continue l'année suivante. Où est l'erreur ?
+
+::: {#exm-ci-retour}
+## Quand les fuites reviennent
+
+L'État dépense tout ce qu'il reçoit. Les banques prêtent toute l'épargne à des entreprises, qui achètent des machines. Que devient le dinar de Nadia ?
+:::
+
+**Résolution.** Les $25$ centimes d'impôt deviennent un achat public. Les $15$ centimes d'épargne deviennent une machine. Tout est de nouveau un revenu : $0{,}60 + 0{,}25 + 0{,}15 = 1$. Il ne sort plus rien, et le @thm-ci-voyage ne s'applique plus, car $e = 1$.
+
+**Résultat.** Voilà la réponse à la seconde question. Le circuit tient parce que **les injections remplacent les fuites**. Ce n'est pas automatique. Si les entreprises n'empruntent pas, l'épargne ne revient pas. Il n'y a pas de tuyau qui oblige les uns à dépenser ce que les autres ont mis de côté. Toute la macroéconomie de court terme est dans cette phrase.
+
+::: {.portrait nom="François Quesnay" dates="1694 – 1774" lieux="Méré, Versailles" initiales="FQ" image="images/portraits/quesnay.jpg" index="Quesnay, François"}
+**Un médecin regarde un royaume.** François Quesnay naît en 1694 à Méré, dans une famille modeste. Il apprend la chirurgie et la médecine. À Versailles, il devient le médecin de Madame de Pompadour, puis l'un de ceux de Louis XV. Il a plus de soixante ans quand il publie ses premiers textes d'économie. En 1758, il dessine le *Tableau économique* : des lignes en zigzag qui montrent l'argent passer d'une classe à l'autre. Il meurt en 1774.
+
+**Lien avec le chapitre.** Il est le premier à montrer toute une économie comme un circuit. Il croyait que seule l'agriculture crée un surplus. L'idée a été abandonnée ; le dessin est resté.
+
+::: {.plusloin}
+Voir @Quesnay1759 et la notice « Quesnay » du *New Palgrave Dictionary of Economics*.
+:::
+:::
+
+::: {#exm-ci-zigzag}
+## Le zigzag de Quesnay
+
+Les propriétaires dépensent $600$ livres : $300$ chez les agriculteurs, $300$ chez les artisans. Ensuite, chaque classe dépense chez l'autre la moitié de ce qu'elle reçoit. Combien chaque classe reçoit-elle en tout ?
+:::
+
+**Résolution.** Les agriculteurs reçoivent $300$. Les artisans, qui ont aussi reçu $300$, leur en envoient $150$. Au tour suivant, $75$, et ainsi de suite :
+$$300 + 150 + 75 + \dots = 300 \times \frac{1}{1 - 0{,}5} = 600 .$$
+Le calcul est le même pour les artisans.
+
+**Résultat.** Chaque classe reçoit $600$ livres : autant que la dépense de départ. C'est une somme géométrique, dessinée il y a plus de deux siècles et demi. L'autre moitié est dépensée à l'intérieur de chaque classe ; le zigzag ne la montre pas.
+
+## Le reste du monde {#sec-ci-ouvert}
+
+### Une fuite de plus
+
+Une partie des biens que Nadia achète vient de l'étranger. Ce dinar-là ne devient le revenu de personne dans le pays.
+
+::: {#exm-ci-voyageouvert}
+## Le dinar passe la frontière
+
+L'économie s'ouvre : $0{,}10$ de chaque revenu est dépensé en biens importés. Refaire le partage final.
+:::
+
+**Résolution.** Fuites : $0{,}25 + 0{,}15 + 0{,}10 = 0{,}50$. Partage final : État $50\,\%$, épargne $30\,\%$, étranger $20\,\%$. Le dinar devient un revenu $1/0{,}5 = 2$ fois, au lieu de $2{,}5$.
+
+**Résultat.** L'étranger ne prend que dix centimes à chaque tour. À la fin, il a un cinquième du dinar. Et l'État reçoit moins qu'avant : $50$ centimes au lieu de $62{,}5$, avec le **même** taux d'impôt.
+
+### Le tableau à six colonnes
+
+Le @sec-mu étudie une route de $20$ dans cette économie ouverte. Le revenu passe à $440$. Voici le tableau complet de cette année-là.
+
+```{=latex}
+\needspace{21\baselineskip}
+```
+
+| Opération | Ménages | Entr. cour. | Entr. cap. | État | Étranger | Banques |
+|:---|--:|--:|--:|--:|--:|--:|
+| Consommation | $-284$ | $+284$ | | | | |
+| Achats publics | | $+120$ | | $-120$ | | |
+| Investissement | | $+40$ | $-40$ | | | |
+| Exportations | | $+40$ | | | $-40$ | |
+| Importations | | $-44$ | | | $+44$ | |
+| Salaires et profits | $+440$ | $-440$ | | | | |
+| Impôts | $-110$ | | | $+110$ | | |
+| *Solde* | $\mathit{+46}$ | $\mathit{0}$ | $\mathit{-40}$ | $\mathit{-10}$ | $\mathit{+4}$ | $\mathit{0}$ |
+| Dépôts, prêts reçus | $-46$ | | | | $-4$ | $+50$ |
+| Crédits, titres | | | $+40$ | $+10$ | | $-50$ |
+| **Somme** | $\mathbf{0}$ | $\mathbf{0}$ | $\mathbf{0}$ | $\mathbf{0}$ | $\mathbf{0}$ | $\mathbf{0}$ |
+
+: L'économie ouverte après la route. Chaque ligne a aussi une somme nulle {#tbl-ci-ouvert tbl-colwidths="[25,12,14,13,11,13,12]"}
+
+**Lire la ligne des soldes.** Les ménages ont $46$ de trop. Les entreprises manquent de $40$, l'État de $10$. Il manque donc $4$ dans le pays. C'est l'étranger qui les prête.
+
+::: {#cor-ci-etranger}
+## Le besoin d'un pays
+
+Le solde du reste du monde est l'opposé de la somme des soldes du pays. Un pays qui dépense plus que son revenu emprunte à l'étranger, ou lui vend ce qu'il possède.
+:::
+
+::: {.proof}
+La ligne des soldes a une somme nulle (@thm-ma-soldes), et la colonne des banques y vaut $0$. Le financement se lit ensuite dans la colonne de l'étranger, dont la somme est nulle (@thm-ci-tableau).
+:::
+
+## Ce que le circuit ne dit pas {#sec-ci-limites}
+
+Le tableau est toujours juste. C'est sa force. C'est aussi sa faiblesse : un énoncé qui est vrai dans tous les pays et toutes les années n'explique aucune année en particulier.
+
+::: {.critique titre="L'épargne finance-t-elle l'investissement ?"}
+**Une première lecture.** Les ménages déposent $40$. La banque a donc $40$ à prêter. L'entreprise achète sa machine. L'épargne vient **avant**.
+
+**Une seconde lecture.** La banque accorde un crédit de $40$ : elle écrit $40$ sur le compte de l'entreprise. L'entreprise paie sa machine. Celui qui l'a fabriquée reçoit un revenu, et en garde une partie sur son compte. L'épargne vient **après**. Trois économistes de la Banque d'Angleterre décrivent ainsi les banques modernes : elles ne se contentent pas de prêter des dépôts qui existent déjà [@McLeay2014].
+
+**Ce que dit le tableau.** Dans les deux cas, on lit $-40$, $+40$, $+40$, $-40$. Les mêmes nombres. Le tableau est une photo ; il ne montre pas l'ordre des événements. Pour choisir, il faut une théorie, et des observations dans le temps. Ce sera l'objet du chapitre 9.
+:::
+
+**Trois autres limites.**
+
+- **Les comportements.** On a supposé que chacun dépense $60\,\%$ de ce qu'il reçoit. Le tableau ne dit pas pourquoi, ni si cela change en temps de crise. C'est l'objet du chapitre 5.
+- **Les prix et la capacité.** Le voyage suppose que chaque dinar dépensé fait produire quelque chose. Si les usines tournent déjà à plein, il peut seulement faire monter les prix (@sec-pe).
+- **Le travail non payé et l'activité non déclarée.** Un repas fait à la maison ne crée pas de paiement. Un travail payé en billets et non déclaré en crée un, que personne n'inscrit.
+
+## Application : le circuit de l'Algérie en 2024 {#sec-ci-algerie}
+
+Peut-on remplir le tableau avec de vrais nombres ? Oui. Les données sont **observées** ; elles viennent de la publication n° 1067 de l'Office national des statistiques (ONS), page 18 [@ONS1067]. Les valeurs sont en **milliards de dinars**. Les comptes de 2024 sont provisoires.
+
+### Un tableau qui se ferme
+
+La publication ne sépare pas les ménages, les entreprises et l'État dans la partie des revenus et de l'épargne. On prend donc quatre comptes :
+
+- la **production**, qui vend et distribue le revenu ;
+- la **nation**, qui réunit tous ceux qui reçoivent un revenu et consomment ;
+- le **capital**, qui reçoit l'épargne et achète les équipements ;
+- l'**étranger**.
+
+```{=latex}
+\needspace{23\baselineskip}
+```
+
+::: {.donnees titre="Le circuit de l'Algérie en 2024"}
+
+| Opération | Production | Nation | Capital | Étranger |
+|:---|--:|--:|--:|--:|
+| Consommation des ménages | $+14\,901{,}7$ | $-14\,901{,}7$ | | |
+| Consommation publique | $+6\,519{,}1$ | $-6\,519{,}1$ | | |
+| Investissement et stocks | $+14\,837{,}9$ | | $-14\,837{,}9$ | |
+| Exportations | $+7\,167{,}4$ | | | $-7\,167{,}4$ |
+| Importations | $-7\,322{,}6$ | | | $+7\,322{,}6$ |
+| Revenu produit (PIB) | $-36\,103{,}5$ | $+36\,103{,}5$ | | |
+| Revenus, solde avec l'étranger | | $-682{,}8$ | | $+682{,}8$ |
+| Transferts, solde | | $+342{,}1$ | | $-342{,}1$ |
+| Épargne | | $-14\,342{,}0$ | $+14\,342{,}0$ | |
+| Financement | | | $+495{,}9$ | $-495{,}9$ |
+| **Somme** | $\mathbf{0}$ | $\mathbf{0}$ | $\mathbf{0}$ | $\mathbf{0}$ |
+
+: Milliards de dinars, prix courants {#tbl-ci-algerie tbl-colwidths="[36,16,16,16,16]"}
+
+Source : ONS n° 1067 [@ONS1067], page 18. La dernière ligne est calculée par nous. Les arrondis peuvent laisser un écart de $0{,}1$.
+:::
+
+::: {#exm-ci-algerie}
+## Vérifier deux colonnes
+
+Vérifier la colonne de la nation et celle de l'étranger. Que veut dire le nombre $495{,}9$ ?
+:::
+
+**Résolution.** *Nation.* Elle reçoit $36\,103{,}5 - 682{,}8 + 342{,}1 = 35\,762{,}8$. Elle consomme $14\,901{,}7 + 6\,519{,}1 = 21\,420{,}8$. Il reste $14\,342{,}0$ : l'épargne.
+
+*Étranger.* Il reçoit $7\,322{,}6 + 682{,}8 = 8\,005{,}4$. Il paie $7\,167{,}4 + 342{,}1 = 7\,509{,}5$. Son solde est $+495{,}9$.
+
+**Résultat.** En 2024, l'étranger a reçu du pays $495{,}9$ milliards de plus qu'il ne lui a versé. L'épargne du pays, pourtant élevée, n'a pas suffi pour tout l'investissement et les stocks. La différence a été financée par l'étranger, ou en puisant dans les avoirs du pays à l'extérieur. La publication ne dit pas lequel des deux.
+
+### Les fuites et les injections du pays
+
+Avec ces quatre comptes, l'impôt n'est plus une fuite : il reste dans la nation. Les fuites sont l'épargne, les importations et les revenus versés à l'étranger. Les injections sont l'investissement, les exportations et les transferts reçus :
+$$\underbrace{14\,342{,}0 + 7\,322{,}6 + 682{,}8}_{22\,347{,}4} = \underbrace{14\,837{,}9 + 7\,167{,}4 + 342{,}1}_{22\,347{,}4} .$$
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Quatre années
+
+| | 2021 | 2022 | 2023 | 2024 |
+|:--|--:|--:|--:|--:|
+| Épargne | $9\,716{,}9$ | $14\,201{,}8$ | $13\,829{,}2$ | $14\,342{,}0$ |
+| Investissement et stocks | $9\,846{,}5$ | $11\,242{,}4$ | $12\,668{,}9$ | $14\,837{,}9$ |
+| **Solde** | $\mathbf{-129{,}6}$ | $\mathbf{+2\,959{,}4}$ | $\mathbf{+1\,160{,}4}$ | $\mathbf{-495{,}9}$ |
+| Exportations | $5\,897{,}0$ | $9\,863{,}0$ | $8\,012{,}2$ | $7\,167{,}4$ |
+
+: Épargne, investissement et solde, en milliards de dinars. Source : ONS n° 1067, page 18 ; soldes calculés par nous {#tbl-ci-annees tbl-colwidths="[36,16,16,16,16]"}
+
+::: {#fig-ci-annees fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.4cm, y=0.00033cm, font=\small]
+  \draw[axe] (-0.1,0) -- (4.3,0); \draw[axe] (-0.1,0) -- (-0.1,16800) node[above] {milliards de dinars};
+  \foreach \v/\l in {5000/{5 000},10000/{10 000},15000/{15 000}} {\node[left] at (-0.1,\v) {\l}; \draw[grisA!30, line width=0.3pt] (-0.1,\v) -- (4.1,\v);}
+  \foreach \i/\s/\k/\a/\d in {0/9717/9846/2021/{$-$130},1/14202/11242/2022/{+2 959},2/13829/12669/2023/{+1 160},3/14342/14838/2024/{$-$496}} {
+    \fill[vertA!70] (\i+0.15,0) rectangle (\i+0.5,\s); \fill[orangeA!75] (\i+0.52,0) rectangle (\i+0.87,\k);
+    \node[below] at (\i+0.51,0) {\a}; \node[above, font=\small\bfseries] at (\i+0.51,15000) {\d};}
+  \fill[vertA!70] (4.25,11500) rectangle (4.37,12500); \node[right] at (4.4,12000) {épargne};
+  \fill[orangeA!75] (4.25,9300) rectangle (4.37,10300); \node[right] at (4.4,9800) {invest. et stocks};
+\end{tikzpicture}
+```
+
+L'épargne et l'investissement de l'Algérie. En gras, le solde. Source : ONS n° 1067 ; calculs de l'auteur.
+
+:::
+
+**Lecture.** L'investissement monte tous les ans, régulièrement. L'épargne, elle, a sauté en 2022, l'année où le prix des hydrocarbures a presque doublé (@sec-pi-algerie). Puis elle est restée au même niveau. Le solde a donc fondu en deux ans : non parce que le pays épargne moins, mais parce qu'il investit plus.
+
+**Combien quitte le pays à chaque dépense ?** Les dépenses finales, exportations comprises, font $36\,103{,}5 + 7\,322{,}6 = 43\,426{,}1$ milliards. Les importations en font $7\,322{,}6/43\,426{,}1 \approx 17\,\%$. Sur cent dinars dépensés, dix-sept partent donc à l'étranger, directement ou dans les machines et les matières qui ont servi à produire.
+
+**Ce que ce tableau ne dit pas.**
+
+1. *Une moyenne n'est pas une marge.* Ces $17\,\%$ sont une moyenne de toutes les dépenses. Le dinar **de plus** d'une famille peut partir davantage, ou moins. On ne peut pas les mettre dans le @thm-ci-voyage sans précaution.
+2. *Qui épargne ?* La publication ne dit pas quelle part vient des ménages, des entreprises ou de l'État. On ne peut pas savoir ici si l'État est en déficit.
+3. *Comment est-ce financé ?* Il faudrait la balance des paiements et les comptes des banques.
+
+## Vérifier en R, puis en Python {#sec-ci-code}
+
+Les calculs sont faits. Le code vérifie que les tableaux se ferment, puis laisse le dinar voyager plus longtemps. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: ci-tableau-r
+# lignes : opérations ; colonnes : ménages, courant, capital, État,
+# étranger, banques
+A <- matrix(c(-284,  284,   0,    0,   0,   0,
+                 0,  120,   0, -120,   0,   0,
+                 0,   40, -40,    0,   0,   0,
+                 0,   40,   0,    0, -40,   0,
+                 0,  -44,   0,    0,  44,   0,
+               440, -440,   0,    0,   0,   0,
+              -110,    0,   0,  110,   0,   0), ncol = 6, byrow = TRUE)
+rowSums(A)                       # attendu : sept zéros
+solde <- colSums(A)
+solde                            # attendu : 46 0 -40 -10 4 0
+sum(solde)                       # attendu : 0
+```
+
+```{r}
+#| label: ci-voyage-r
+theta <- c(impot = 0.25, epargne = 0.15)
+e <- 1 - sum(theta)
+n <- 4
+round(c(theta * (1 - e^n) / (1 - e), reste = e^n), 4)
+# attendu : 0.5440 0.3264 0.1296
+theta / sum(theta)               # attendu : 0.625 0.375
+ouvert <- c(theta, import = 0.10)
+round(ouvert / sum(ouvert), 2)   # attendu : 0.5 0.3 0.2
+```
+
+```{r}
+#| label: ci-algerie-r
+# milliards de dinars, ONS n° 1067, page 18, de 2021 à 2024
+S  <- c(9716.909, 14201.804, 13829.245, 14341.991)
+K  <- c(8833.178 + 1013.363, 9732.692 + 1509.695,
+        11020.471 + 1648.407, 12707.666 + 2130.188)
+X  <- c(5897.010, 9862.985, 8012.185, 7167.409)
+Im <- c(5884.012, 6533.948, 6718.814, 7322.587)
+R  <- c(-491.993, -746.840, -487.003, -682.765)
+Tr <- c(349.363, 377.220, 353.999, 342.080)
+round(rbind(par_epargne = S - K, par_etranger = X - Im + R + Tr), 1)
+# attendu, deux fois : -129.6 2959.4 1160.4 -495.9
+```
+
+### En Python
+
+```{python}
+#| label: ci-voyage-python
+import numpy as np
+
+M = np.array([[0.60, 0, 0],
+              [0.25, 1, 0],
+              [0.15, 0, 1]])
+x = np.array([1.0, 0, 0])
+for tour in range(1, 5):
+    x = M @ x
+    print(tour, x.round(4))
+# attendu, tour 4 : 0.1296 0.544 0.3264
+print((np.linalg.matrix_power(M, 60) @ [1, 0, 0]).round(3))
+# attendu : 0 0.625 0.375
+```
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+```{python}
+#| label: ci-algerie-python
+# colonnes : production, nation, capital, étranger (2024)
+A = np.array([[14901.716, -14901.716, 0, 0],
+              [6519.133, -6519.133, 0, 0],
+              [14837.854, 0, -14837.854, 0],
+              [7167.409, 0, 0, -7167.409],
+              [-7322.587, 0, 0, 7322.587],
+              [-36103.525, 36103.525, 0, 0],
+              [0, -682.765, 0, 682.765],
+              [0, 342.080, 0, -342.080],
+              [0, -14341.991, 14341.991, 0]])
+print(A.sum(axis=1).round(3))      # attendu : neuf zéros
+print(A.sum(axis=0).round(1))      # attendu : 0 0 -495.9 495.9
+```
+
+Sans la ligne de financement, les deux dernières colonnes ne sont pas nulles. Le tableau dit lui-même ce qui manque, et combien.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-ci-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| L'argent peut-il disparaître ? | lignes et colonnes de somme nulle | finance et billets inscrits | @thm-ci-tableau |
+| Faut-il tout observer ? | la dernière colonne se déduit | toutes les autres nulles | @prp-ci-redondance |
+| Ce qui sort, ce qui entre ? | $S+T+M = I+G+X$ | stocks compris dans $I$ | @thm-ci-fuites |
+| Où finit un dinar ? | $\theta_j / \sum \theta_i$ | mêmes parts à chaque tour | @thm-ci-voyage |
+| Combien de revenus crée-t-il ? | $\frac{1}{1-e}$ | $e < 1$ | @prp-ci-mains |
+| Qui finance un pays ? | l'étranger, ou ses avoirs | solde du pays négatif | @cor-ci-etranger |
+
+: Les résultats du chapitre et leurs conditions {#tbl-ci-synthese tbl-colwidths="[27,28,26,19]"}
+
+::: {.retenir titre="À retenir du chapitre"}
+- Un paiement a deux bouts. Une colonne dit ce que chacun fait de son argent. Rien ne disparaît.
+- Une fuite sort de la poche du ménage, non de l'économie.
+- À chaque tour, une part du dinar sort. À la fin, chaque fuite a une part proportionnelle à sa taille.
+- Le circuit continue parce que des injections remplacent les fuites. Rien ne le garantit.
+- Le tableau est toujours juste. Il ne dit jamais qui a causé quoi.
+:::
+
+**Retour au problème.** Le dinar de Nadia a fini pour $62{,}5$ centimes à l'État et pour $37{,}5$ dans l'épargne. Le circuit ne s'arrête pas si l'État redépense et si quelqu'un emprunte l'épargne. S'ils ne le font pas, il ralentit.
+
+**Ce qui n'est pas établi.** On a donné à tout le monde la même habitude : dépenser $60$ centimes. D'où vient ce nombre ? Est-il le même pour une famille pauvre et pour une famille riche ? Change-t-il quand on a peur pour son emploi ? C'est l'objet du chapitre 5, « La consommation ».
+
+## Questions de compréhension {#sec-ci-questions}
+
+1. Un pays a $50$ dinars de monnaie et un revenu de $400$. Les habitants sont-ils pauvres, puisqu'il n'y a que $50$ dinars ?
+2. Karim rembourse $20$ dinars à la banque. Est-ce une consommation, une épargne, ou ni l'un ni l'autre ?
+3. « L'argent dépensé par l'État est de l'argent perdu. » Que répond le tableau ?
+4. Le taux d'impôt ne change pas, mais les ménages achètent plus de produits importés. Que devient la part d'un dinar qui finit à l'État ?
+5. Dans les comptes, $S + T = I + G$ chaque année. Cela prouve-t-il que l'économie est toujours en équilibre ?
+6. Un pays est en déficit avec l'étranger. Est-ce forcément parce que son État dépense trop ?
+
+**Réponses.**
+
+1. Non. La monnaie est un stock, le revenu est un flux (@def-ma-flux). Chaque dinar a servi huit fois (@exm-ci-vitesse).
+2. Une épargne : c'est du revenu qui n'est ni impôt ni consommation. Dans le tableau, $-20$ pour Karim et $+20$ pour la banque.
+3. Chaque dépense de l'État est la recette de quelqu'un : une ligne a deux bouts (@thm-ci-tableau). On peut juger que la dépense est mauvaise, mais non que l'argent a disparu.
+4. Elle baisse. Le dinar sort plus vite du pays, avant d'avoir été taxé plusieurs fois (@exm-ci-voyageouvert).
+5. Non. L'égalité comprend les stocks invendus (@exm-ci-invendus). L'équilibre demande que personne ne soit surpris.
+6. Non. Le solde du pays est la somme de trois soldes : ménages, entreprises, État. En Algérie, entre 2022 et 2024, c'est l'investissement total qui a augmenté.
+
+## Exercices corrigés {#sec-ci-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-ci-t1}
+## Tous ne peuvent pas épargner plus
+
+En économie fermée, montrer que $S - I = G - T$. En déduire que, si les ménages et les entreprises veulent ensemble un excédent, l'État doit être en déficit.
+:::
+
+**Solution.** On réécrit $S + T = I + G$ (@thm-ci-fuites). $S - I$ est le solde des ménages et des entreprises réunis. S'il est positif, $G > T$. Dans un pays fermé, il n'y a personne d'autre pour prendre l'autre bout.
+
+::: {#exr-ci-t2}
+## Combien de cases sont libres ?
+
+Un tableau a $m$ lignes et $n$ colonnes, toutes de somme nulle. Montrer que $(m-1)(n-1)$ cases suffisent pour retrouver toutes les autres.
+:::
+
+**Solution.** On connaît les cases des $m-1$ premières lignes et $n-1$ premières colonnes. Chaque ligne connue donne sa dernière case, puisque sa somme est nulle. Chaque colonne donne de même sa dernière case. La case du coin est alors donnée par la dernière ligne ; la dernière colonne donne le même nombre (@prp-ci-redondance).
+
+::: {#exr-ci-t3}
+## Le compte des banques
+
+Dans un tableau où les ménages déposent $D$, les entreprises empruntent $K$, l'État emprunte $B$ et l'étranger prête $F$ aux banques, montrer que $D + F = K + B$. Vérifier avec le @tbl-ci-ouvert.
+:::
+
+**Solution.** La colonne des banques est $+D + F - K - B = 0$. Vérification : $46 + 4 = 40 + 10$. Ce n'est pas une contrainte sur l'ordre des opérations : l'égalité est vraie que les dépôts soient venus avant les crédits ou après.
+
+::: {#exr-ci-t4}
+## Une fuite qui grandit
+
+On augmente $\theta_1$ sans changer les autres fuites. Montrer que la part finale de la fuite $1$ augmente, et que celle de chaque autre fuite baisse.
+:::
+
+**Solution.** Soit $a$ la somme des autres fuites. La part de la première est $\dfrac{\theta_1}{\theta_1 + a} = 1 - \dfrac{a}{\theta_1 + a}$, croissante en $\theta_1$ si $a > 0$. La part d'une autre est $\dfrac{\theta_j}{\theta_1 + a}$, décroissante. C'est pourquoi les importations font baisser la recette de l'État.
+
+::: {#exr-ci-t5}
+## Le tour où l'on a tout perdu
+
+Montrer que la part qui est sortie après $n$ tours est $1 - e^n$, et que le nombre de tours pour qu'une fraction $p$ soit sortie est le plus petit entier $n \geq \dfrac{\ln(1 - p)}{\ln e}$, si $0 < e < 1$.
+:::
+
+**Solution.** D'après le @thm-ci-voyage, la somme des fuites est $\dfrac{1 - e^n}{1 - e} \sum_j \theta_j = 1 - e^n$. On veut $e^n \leq 1 - p$. On prend le logarithme, puis on divise par $\ln e$, qui est négatif : l'inégalité change de sens.
+
+::: {#exr-ci-t6}
+## Des familles différentes
+
+Nadia dépense $e_1$ d'un dinar reçu, et toujours chez l'épicier. L'épicier dépense $e_2$, et toujours chez des gens comme Nadia. Montrer que le total des revenus créés par un dinar donné à Nadia est $\dfrac{1 + e_1}{1 - e_1 e_2}$.
+:::
+
+**Solution.** Nadia et ses semblables reçoivent $1$, puis $e_1 e_2$, puis $(e_1 e_2)^2$... Le total est $\dfrac{1}{1 - e_1 e_2}$. L'épicier reçoit $e_1$ fois cela. On additionne. Si $e_1 = e_2 = e$, on retrouve $\dfrac{1 + e}{1 - e^2} = \dfrac{1}{1 - e}$. Un dinar donné à l'épicier crée $\dfrac{1 + e_2}{1 - e_1 e_2}$ : le résultat dépend de celui qui reçoit le premier.
+
+::: {#exr-ci-t7}
+## Le zigzag, en général
+
+Les propriétaires dépensent $R$, moitié chez chaque classe. Chaque classe dépense chez l'autre une part $\alpha$ de ce qu'elle reçoit, avec $0 \leq \alpha < 1$. Montrer que chaque classe reçoit $\dfrac{R}{2(1 - \alpha)}$. Pour quelle valeur de $\alpha$ reçoit-elle exactement $R$ ?
+:::
+
+**Solution.** Par symétrie, les deux classes reçoivent la même somme à chaque tour : $\dfrac{R}{2}$, puis $\alpha\,\dfrac{R}{2}$, puis $\alpha^2\,\dfrac{R}{2}$. La somme est $\dfrac{R}{2} \times \dfrac{1}{1 - \alpha}$. Elle vaut $R$ si et seulement si $\alpha = \dfrac{1}{2}$ : c'est la valeur choisie par Quesnay.
+
+::: {#exr-ci-t8}
+## Le monde entier
+
+Montrer que la somme des exportations de tous les pays est égale à la somme de leurs importations. Tous les pays peuvent-ils avoir un excédent commercial la même année ?
+:::
+
+**Solution.** Une exportation d'un pays est l'importation d'un autre : c'est une ligne avec deux bouts. Les deux sommes sont donc égales, et la somme des soldes $X - M$ est nulle. Tous les pays ne peuvent pas être en excédent. Dans les statistiques réelles, la somme n'est pas exactement nulle : c'est une erreur de mesure, que ce raisonnement permet de voir.
+
+::: {#exr-ci-t9}
+## Une fuite qui revient en partie
+
+L'État redépense une part $\rho$ de l'impôt qu'il reçoit, avec $0 \leq \rho < 1$. Montrer que le dinar devient un revenu $\dfrac{1}{1 - e - \rho\,\theta_T}$ fois. Calculer pour $\rho = 0{,}5$ dans l'économie de référence.
+:::
+
+**Solution.** Ce qui repart à chaque tour est $e' = e + \rho\,\theta_T$. On applique la @prp-ci-mains. Ici, $e' = 0{,}6 + 0{,}125 = 0{,}725$, et $1/0{,}275 \approx 3{,}64$, au lieu de $2{,}5$. Il ne sort plus que l'épargne et la moitié de l'impôt.
+
+### Calculer
+
+::: {#exr-ci-n1}
+## Remplir un tableau
+
+Dans une économie fermée : consommation $480$, investissement $90$, achats publics $130$, impôts $110$. Calculer le revenu, l'épargne des ménages et les trois soldes. Écrire la colonne des banques.
+:::
+
+**Solution.** Revenu : $480 + 90 + 130 = 700$. Épargne : $700 - 110 - 480 = 110$. Soldes : ménages $+110$, entreprises $-90$, État $-20$ ; somme nulle. Banques : $+110$ de dépôts, $-90$ de crédits, $-20$ de titres publics.
+
+::: {#exr-ci-n2}
+## Trouver l'erreur
+
+Un étudiant écrit, pour une économie fermée : $Y = 600$, $C = 400$, $T = 120$, $I = 70$, $G = 130$, $S = 90$. Quelle case est fausse ?
+:::
+
+**Solution.** Dépense : $400 + 70 + 130 = 600$, juste. Ménages : $600 - 400 - 120 = 80$, et non $90$. Vérification : $80 + 120 = 200 = 70 + 130$. C'est l'épargne qui est fausse.
+
+::: {#exr-ci-n3}
+## Des stocks inattendus
+
+Les entreprises produisent $500$. Les ménages paient $100$ d'impôts et consomment $310$. L'État achète $110$. Les entreprises voulaient investir $50$. Calculer l'épargne, les invendus et l'investissement inscrit dans les comptes.
+:::
+
+**Solution.** Épargne : $90$. Ventes : $310 + 50 + 110 = 470$. Invendus : $30$. Investissement inscrit : $80$. Vérification : $90 + 100 = 190 = 80 + 110$.
+
+::: {#exr-ci-n4}
+## Un autre voyage
+
+Impôt $0{,}20$, épargne $0{,}10$, importations $0{,}20$. Écrire la matrice $4 \times 4$ du voyage. Calculer les trois premiers tours, puis le partage final.
+:::
+
+**Solution.** Ordre : en route, État, épargne, étranger.
+$$M = \begin{pmatrix} 0{,}5 & 0 & 0 & 0 \\ 0{,}2 & 1 & 0 & 0 \\ 0{,}1 & 0 & 1 & 0 \\ 0{,}2 & 0 & 0 & 1 \end{pmatrix}, \quad \begin{pmatrix} 0{,}5 \\ 0{,}2 \\ 0{,}1 \\ 0{,}2 \end{pmatrix}, \ \begin{pmatrix} 0{,}25 \\ 0{,}30 \\ 0{,}15 \\ 0{,}30 \end{pmatrix}, \ \begin{pmatrix} 0{,}125 \\ 0{,}35 \\ 0{,}175 \\ 0{,}35 \end{pmatrix} .$$
+Partage final : $40\,\%$, $20\,\%$ et $40\,\%$.
+
+::: {#exr-ci-n5}
+## Compter les tours
+
+Dans l'économie de référence fermée, après combien de tours la moitié du dinar est-elle sortie ? Et $95\,\%$ ? Même question pour l'économie ouverte.
+:::
+
+**Solution.** Fermée, $e = 0{,}6$ : $0{,}6^2 = 0{,}36$, donc deux tours suffisent pour la moitié. Pour $95\,\%$ : $\ln 0{,}05/\ln 0{,}6 \approx 5{,}9$, donc six tours. Ouverte, $e = 0{,}5$ : un tour, et $\ln 0{,}05/\ln 0{,}5 \approx 4{,}3$, donc cinq tours.
+
+::: {#exr-ci-n6}
+## Zigzag
+
+Les propriétaires dépensent $800$ livres, moitié chez chaque classe. Chaque classe dépense chez l'autre $60\,\%$ de ce qu'elle reçoit. Calculer les quatre premiers versements reçus par les artisans, leur somme, puis le total.
+:::
+
+**Solution.** $400$ ; $240$ ; $144$ ; $86{,}4$. Somme : $870{,}4$. Total : $400/0{,}4 = 1\,000$. Quatre versements font déjà $87\,\%$ du total.
+
+::: {#exr-ci-n7}
+## La monnaie ralentit
+
+Un pays a $80$ de monnaie et un revenu de $560$. L'année suivante, les gens gardent leurs billets plus longtemps : la vitesse baisse de $10\,\%$. (a) Quel est le revenu si la monnaie ne change pas ? (b) Quelle monnaie faudrait-il pour garder $560$ ?
+:::
+
+**Solution.** Vitesse : $7$, puis $6{,}3$. (a) $80 \times 6{,}3 = 504$. (b) $560/6{,}3 \approx 88{,}9$. Le calcul ne dit pas si le revenu baisse par les quantités ou par les prix.
+
+::: {#exr-ci-n8}
+## L'Algérie en 2022
+
+Milliards de dinars, ONS n° 1067, page 18. PIB $32\,031{,}5$ ; consommation des ménages $12\,162{,}0$ ; consommation publique $5\,298{,}0$ ; investissement et stocks $11\,242{,}4$ ; exportations $9\,863{,}0$ ; importations $6\,533{,}9$ ; revenus $-746{,}8$ ; transferts $+377{,}2$. Calculer l'épargne, le solde de deux façons, et interpréter.
+:::
+
+**Solution.** Revenu disponible : $32\,031{,}5 - 746{,}8 + 377{,}2 = 31\,661{,}9$ ($31\,661{,}8$ sans les arrondis). Épargne : $14\,201{,}8$. Solde : $14\,201{,}8 - 11\,242{,}4 = 2\,959{,}4$ ; par l'étranger : $9\,863{,}0 - 6\,533{,}9 - 746{,}8 + 377{,}2 = 2\,959{,}5$, aux arrondis près. En 2022, c'est l'Algérie qui finance l'étranger, ou qui reconstitue ses réserves.
+
+::: {#exr-ci-n9}
+## Deux pays
+
+Le pays A exporte $60$ vers B et importe $75$. Dans A, $S = 90$, $I = 85$, $T = 100$. Calculer $G$ dans A. Quel est le solde de B avec A ?
+:::
+
+**Solution.** $S + T + M = I + G + X$ donne $90 + 100 + 75 = 85 + G + 60$, donc $G = 120$. Soldes de A : $+5$ pour les ménages et les entreprises, $-20$ pour l'État, soit $-15$. Le solde de B est $75 - 60 = +15$.
+
+### Sujets d'examen
+
+::: {#exr-ci-s1}
+## Sujet 1 (1 heure)
+
+Dans une économie ouverte : $C = 520$, $I = 110$, $G = 160$, $X = 90$, $M = 80$, $T = 150$. Il n'y a ni revenus ni transferts avec l'étranger.
+
+1. Calculer le revenu, l'épargne des ménages et les quatre soldes. Vérifier leur somme.
+2. Écrire les lignes financières : qui prête, qui emprunte ?
+3. Un dinar de plus se partage ainsi : impôt $0{,}20$, épargne $0{,}10$, importations $0{,}10$. Calculer ce qui reste en route après trois tours, puis le partage final.
+4. Le gouvernement convainc les habitants d'acheter national : la part importée tombe à $0{,}05$. Que devient la part de l'État ? Le nombre de revenus créés ?
+:::
+
+**Solution.** *1.* $Y = 520 + 110 + 160 + 90 - 80 = 800$. $S = 800 - 150 - 520 = 130$. Soldes : ménages $+130$, entreprises $-110$, État $-10$, étranger $80 - 90 = -10$. Somme : $0$.
+
+*2.* Les ménages prêtent $130$. Les entreprises empruntent $110$, l'État $10$ et l'étranger $10$.
+
+*3.* $e = 0{,}6$ : il reste $0{,}216$. Partage final : $50\,\%$, $25\,\%$, $25\,\%$.
+
+*4.* La somme des fuites devient $0{,}35$. L'État reçoit $0{,}20/0{,}35 \approx 57\,\%$ au lieu de $50\,\%$. Le dinar devient un revenu $1/0{,}35 \approx 2{,}9$ fois au lieu de $2{,}5$. On suppose que rien d'autre ne change ; en particulier, que les pays voisins n'achètent pas moins en retour.
+
+::: {#exr-ci-s2}
+## Sujet 2 : commentaire (1 heure)
+
+« L'épargne est une fuite. Pour que l'économie aille mieux, il faut donc que les Algériens épargnent moins. » Discuter cette affirmation à l'aide du chapitre et de la @sec-ci-algerie.
+:::
+
+**Éléments de solution.** *a.* Le mot « fuite » est technique : l'épargne quitte la consommation, non l'économie (@def-ci-fuites). *b.* Si quelqu'un emprunte cette épargne pour investir, elle revient en entier (@exm-ci-retour). La question n'est donc pas « combien épargne-t-on ? » mais « l'épargne est-elle utilisée ? ». *c.* En 2024, l'investissement et les stocks du pays dépassent son épargne de $495{,}9$ milliards. Épargner moins, à investissement égal, augmenterait ce besoin. *d.* L'affirmation contient une part de vérité : si des travailleurs et des machines sont inemployés, plus de consommation peut augmenter la production. Le @sec-mu le montrera, avec ses conditions. *e.* Le tableau ne permet pas de trancher : il ne dit pas qui épargne, ni ce que feraient les entreprises. *f.* Conclusion : distinguer la comptabilité, qui est sûre, et l'effet, qui dépend de la situation.
+
+```{=latex}
+\setcounter{chapter}{6}
+```
