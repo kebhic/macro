@@ -1,6 +1,6 @@
 # Diaporamas de la Bibliothèque de macroéconomie
 
-- `_ch07-A.qmd`, `_ch07-B.qmd`, `_ch07-C.qmd` : le contenu des trois exposés du chapitre 7. **C'est ici que l'on modifie.**
+- `_ch01-A.qmd` à `_ch01-C.qmd` : le contenu des trois exposés du chapitre 1. `_ch07-A.qmd` à `_ch07-C.qmd` : ceux du chapitre 7. **C'est ici que l'on modifie.**
 - `ch07-A-clair.qmd`, `ch07-A-sombre.qmd`, etc. : les fichiers à compiler. Ils ne contiennent que l'en-tête.
 - `theme.tex` : couleurs, polices, couverture et cadres. `mode-clair.tex` et `mode-sombre.tex` choisissent la version.
 - `polices/` : Besley et Cabin (licence OFL), lues dans ce dossier. Rien à installer.

@@ -1,0 +1,345 @@
+## {.plain}
+
+```{=latex}
+\couverture{.6}{Qu'est-ce que la macroéconomie ? Exposé 2 sur 3}
+```
+
+## Deux phrases vraies
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Le ministre dit : « Le déficit a été divisé par quatre. »
+
+L'opposition répond : « La dette a augmenté de moitié. »
+
+\onslide<2->
+
+Qui a raison ? Regardons les chiffres.
+
+La dette était de 100. Les \cle{déficits} (ce qui manque chaque année) sont 20, 15, 10 et 5.
+
+\onslide<3->
+
+La dette est donc 120, 135, 145, puis 150. \cle{Les deux ont raison.}
+:::
+::: {.column width="44%"}
+```{=latex}
+\onslide<2->\centering\vspace{1mm}
+\begin{tikzpicture}[x=11mm,y=.235mm]
+  \draw[axe] (-.5,0)--(5,0) node[et,anchor=north east,yshift=-3mm]{année};
+  \onslide<3->{\foreach \i/\v in {0/100,1/120,2/135,3/145,4/150} {\fill[bati] (\i-.34,0) rectangle (\i+.34,\v); \node[etg,above] at (\i,\v){\v};}}
+  \foreach \i/\v in {1/20,2/15,3/10,4/5} {\fill[eau] (\i-.34,0) rectangle (\i+.34,\v);}
+  \foreach \i in {0,...,4} \node[et,below] at (\i,0){\i};
+\end{tikzpicture}
+```
+\onslide<3->{\legende{En vert, la dette. En rose, le déficit de l'année.}}
+:::
+::::
+
+## Le robinet et le bassin
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+Un \cle{flux} se mesure pendant une période. C'est l'eau qui coule du robinet.
+
+Un \cle{stock} se mesure à une date. C'est l'eau dans le bassin.
+
+\onslide<2->
+
+- Le déficit est un flux. La dette est un stock.
+- L'épargne est un flux. Le patrimoine est un stock.
+- L'investissement est un flux. Le capital est un stock.
+:::
+::: {.column width="48%"}
+```{=latex}
+\onslide<1->\centering\vspace{3mm}
+\begin{tikzpicture}[scale=.95]
+  \fill[rosevif!45!fond] (0,0) rectangle (4.6,1.6); \draw[bati,line width=1.8pt] (0,2.6)--(0,0)--(4.6,0)--(4.6,2.6);
+  \draw[rosevif,line width=1pt] (0,1.6)--(4.6,1.6);
+  \draw[rosevif,line width=5pt] (1,3.4)--(1,1.6); \draw[rosevif,line width=4pt] (3.8,-.04)--(3.8,-.75);
+  \draw[bati,line width=1.6pt] (-.5,3.6)--(1.25,3.6)--(1.25,3.35);
+  \node[etg] at (2.3,.8){le stock}; \node[et,right] at (1.4,3.1){ce qui entre : un flux}; \node[et,left] at (3.6,-.45){ce qui sort : un flux};
+\end{tikzpicture}
+```
+:::
+::::
+
+## Fermer un peu le robinet
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+```{=latex}
+\enonce{\cle{Proposition.} Un stock est la somme de ses flux :
+\[D_n = D_0 + f_0 + f_1 + \cdots + f_{n-1}.\]}
+```
+
+\onslide<2->
+
+\cle{Pourquoi ?} Chaque année, on ajoute le flux au stock. Après $n$ années, on a tout ajouté. $\blacksquare$
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+Si je ferme un peu le robinet, l'eau coule moins vite. Mais le niveau \cle{monte encore}.
+
+```{=latex}
+\resultat{La dette monte tant que le déficit n'est pas nul. Un déficit qui baisse ne suffit pas.}
+```
+:::
+::::
+
+## Le capital d'un pays
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Le \cle{capital} est l'ensemble des machines, des bâtiments et des routes. On le note $K$.
+
+Chaque année, une part $\delta$ s'use. L'investissement $I$ remplace et ajoute.
+
+```{=latex}
+\formule{K_{t+1} = (1-\delta)\,K_t + I}
+```
+:::
+::: {.column width="44%"}
+\onslide<2->
+
+\cle{Un exemple.} Le capital est 800. Il s'use de 5 % par an. Le pays investit 40.
+
+L'usure est
+$$0{,}05 \times 800 = 40.$$
+
+Il entre 40. Il sort 40.
+
+```{=latex}
+\resultat{Le capital ne bouge pas. Tout l'investissement sert à remplacer.}
+```
+:::
+::::
+
+## Investir un peu plus
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+Le pays investit maintenant 50 par an, et non 40. Calculons.
+
+\onslide<2->
+
+$$\begin{aligned} 0{,}95 \times 800 + 50 &= 810\\ 0{,}95 \times 810 + 50 &= 819{,}5\\ 0{,}95 \times 819{,}5 + 50 &\approx 828{,}5\end{aligned}$$
+
+\onslide<3->
+
+Le capital gagne 10, puis 9,5, puis 9. Il monte, mais de moins en moins vite.
+
+Va-t-il s'arrêter ?
+:::
+::: {.column width="48%"}
+```{=latex}
+\onslide<2->\centering\vspace{2mm}
+\begin{tikzpicture}[x=13mm,y=.98mm]
+  \draw[axe] (-.5,0)--(4,0) node[et,anchor=north east,yshift=-3mm]{année}; 
+  \foreach \i/\v/\l in {0/6/800,1/16/810,2/25.5/{819,5},3/34.5/{828,5}} {\fill[bati] (\i-.36,0) rectangle (\i+.36,\v); \node[etg,above] at (\i,\v){\l}; \node[et,below] at (\i,0){\i};}
+  \draw[fond,line width=2pt] (-.5,2.6)--(3.6,2.6);
+\end{tikzpicture}
+```
+\onslide<2->{\legende{Le bas des barres est coupé, pour voir la hausse.}}
+:::
+::::
+
+## Où s'arrête le capital ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+```{=latex}
+\enonce{\cle{Théorème.} Si $0 < \delta \leq 1$ et si $I$ est constant, le capital va vers
+\[\dep{\bar K = \frac{I}{\delta}}\]
+quel que soit le départ.}
+```
+
+\onslide<2->
+
+\cle{La preuve.} Au niveau $\bar K$, l'usure est égale à $I$. On retranche :
+$$K_{t+1} - \bar K = (1-\delta)\,(K_t - \bar K).$$
+Chaque année, l'écart est multiplié par $1-\delta$. Il tend vers 0. $\blacksquare$
+:::
+::: {.column width="44%"}
+```{=latex}
+\onslide<3->\centering\vspace{1mm}
+\begin{tikzpicture}[x=.82mm,y=.15mm]
+  \draw[axe] (0,0)--(64,0) node[et,anchor=north east,yshift=-3mm]{années}; \draw[axe] (0,0)--(0,235) node[right,et]{capital};
+  \draw[rep] (0,200) node[left,et]{1 000}--(62,200); \draw[cB] plot[domain=0:60,samples=61,variable=\t] ({\t},{200*(1-pow(.95,\t))});
+  \draw[rep] (13.5,0) node[below,et]{14}--(13.5,100)--(0,100) node[left,et]{900}; \node[eq] at (13.5,100){}; \node[left,et] at (0,0){800};
+\end{tikzpicture}
+```
+\onslide<3->{\legende{La limite est $50 / 0{,}05 = 1\,000$. La moitié du chemin prend environ 14 ans.}}
+:::
+::::
+
+## La réponse dépend du temps
+
+« Cette dépense va-t-elle enrichir le pays ? » Il faut d'abord demander : \cle{quand ?}
+
+```{=latex}
+{\fontsize{9.5}{16}\selectfont\begin{tabular}{@{}lll@{}}\toprule
+horizon & ce qui bouge & la question\\ \midrule
+\textbf{court terme} & la production & Pourquoi des machines sont-elles arrêtées ?\\
+\onslide<2->{\textbf{moyen terme} & les prix, les salaires & Pourquoi les prix montent-ils ?}\\
+\onslide<3->{\textbf{long terme} & le capital, les techniques & Pourquoi un pays est-il riche ?}\\ \bottomrule
+\end{tabular}\par}
+```
+
+\onslide<4->
+
+\vspace{2mm}
+
+À moyen terme, la production revient vers son niveau \cle{potentiel} (ce que le pays peut tenir). À long terme, ce niveau change lui-même.
+
+## Deux programmes de dix dinars
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+L'État dépense 10 de plus chaque année. Il a deux choix.
+
+- \cle{Programme A : consommer.} Il achète des biens qui disparaissent.
+- \cle{Programme B : construire.} Il achète des machines et des routes utiles.
+
+\onslide<2->
+
+\cle{La première année}, l'effet est le même :
+$$2{,}5 \times 10 = 25.$$
+La production passe de 400 à 425.
+:::
+::: {.column width="48%"}
+\onslide<3->
+
+\cle{Ensuite}, les prix s'ajustent. Chaque année, la moitié de l'écart disparaît :
+$$25 \to 12{,}5 \to 6{,}25 \to \cdots$$
+
+\onslide<4->
+
+Mais avec B, le capital monte vers 1 000. Nous supposons que le niveau potentiel est la moitié du capital.
+
+```{=latex}
+\formule{\bar Y = K / 2 \quad\text{va de 400 vers 500}}
+```
+:::
+::::
+
+## Dix ans plus tard
+
+:::: {.columns .onlytextwidth}
+::: {.column width="40%"}
+```{=latex}
+\onslide<1->\vspace{1mm}{\fontsize{9.5}{14}\selectfont\begin{tabular}{@{}lrr@{}}\toprule
+année & A & B\\ \midrule
+0 & 425 & 425\\ 1 & 412,5 & 417,5\\ 2 & 406,3 & 416\\ 5 & 400,8 & 423,4\\ 10 & 400 & 440,2\\ \bottomrule
+\end{tabular}\par}
+```
+
+\onslide<2->
+
+```{=latex}
+\vspace{2mm}\resultat{Au début, rien ne les sépare. Dix ans après, tout les sépare.}
+```
+:::
+::: {.column width="56%"}
+```{=latex}
+\onslide<1->\centering
+\begin{tikzpicture}[x=1.55mm,y=.42mm]
+  \draw[axe] (0,0)--(42,0) node[et,anchor=north east,yshift=-3mm]{années}; \draw[axe] (0,0)--(0,100) node[right,et]{production};
+  \draw[cB] plot[domain=0:40,samples=121,variable=\t] ({\t},{100*(1-pow(.95,\t))+25*pow(.5,\t)});
+  \draw[cZ] plot[domain=0:40,samples=121,variable=\t] ({\t},{25*pow(.5,\t)});
+  \foreach \v/\l in {0/400,25/425,50/450,75/475} \node[left,et] at (0,\v){\l}; \foreach \v in {10,20,30} \node[below,et] at (\v,0){\v};
+  \node[etg,text=bati] at (27,58){B : construire}; \node[etg,text=eau] at (24,7){A : consommer};
+\end{tikzpicture}
+```
+:::
+::::
+
+## Qui a raison ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Un économiste dit : « Cette dépense relance le pays tout de suite. »
+
+Un autre dit : « Dans cinq ans, il n'en restera rien. »
+
+\onslide<2->
+
+Les deux peuvent avoir raison. Le premier parle du court terme. Le second parle du moyen terme.
+
+```{=latex}
+\resultat{Avant de donner un avis, il faut dire à quel \cle{horizon} (à quel moment) on se place.}
+```
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+\cle{Les limites de l'exemple.}
+
+- Des machines sans ouvriers formés servent peu. Le modèle de Solow, en troisième année, corrige ce point.
+- Une route qui ne mène nulle part n'est pas du capital utile. Elle appartient au programme A.
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+On répète la même règle, année après année.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+K <- 800
+for (t in 1:10)
+  K[t + 1] <- 0.95 * K[t] + 50
+round(K[c(2, 3, 4, 11)], 1)
+
+B <- K / 2 + 25 * 0.5^(0:10)
+round(B[c(1, 2, 3, 6, 11)], 1)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+K = [800]
+for t in range(10):
+    K.append(0.95 * K[-1] + 50)
+print([round(K[t], 1)
+       for t in (1, 2, 3, 10)])
+print([round(K[t]/2 + 25*0.5**t, 1)
+       for t in (0, 1, 2, 5, 10)])
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}\resultat{Le capital de l'année 10 est \textbf{880,3}. La production avec B est \textbf{440,2}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Un flux se mesure pendant un an. Un stock se mesure à une date.
+- Un stock est la somme de ses flux.
+- Le capital s'arrête quand l'usure est égale à l'investissement.
+- La même dépense a trois effets : à court, à moyen et à long terme.
+
+Un pays croît de 4 % par an. Est-ce beaucoup ? Et le taux de quoi ? C'est le troisième exposé.
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Un parc de camions vaut 600. Il s'use de 10 \% par an. On achète pour 80 de camions neufs chaque année. Quelle est la valeur l'an prochain ? Et à la limite ?
+\onslide<2->{\par\ruban{Réponse}
+$0{,}9 \times 600 + 80 = 620$. La limite est $80 / 0{,}1 = 800$.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 1}, chapitre 1.}}
+```
+:::
+::::
