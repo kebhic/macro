@@ -1,0 +1,333 @@
+## {.plain}
+
+```{=latex}
+\couverture{.6}{Mesurer la production, exposé 2 sur 3}
+```
+
+## Un titre de journal
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Un pays produit du pain et du tissu. Le journal écrit : « La production augmente de 23 % ! »
+
+\onslide<2->
+
+Regardons dans les magasins.
+
+- Il y avait 100 pains. Il y en a 110.
+- Il y avait 50 mètres de tissu. Il y en a toujours 50.
+
+\onslide<3->
+
+Le journal n'a pas menti. Mais il a oublié un mot. Lequel ?
+:::
+::: {.column width="44%"}
+```{=latex}
+\onslide<2->\centering\vspace{3mm}
+\begin{tikzpicture}[y=.3mm]
+  \draw[encre,line width=.7pt] (-.2,0)--(5,0);
+  \fill[laiton] (.1,0) rectangle (1,100); \fill[laiton] (1.1,0) rectangle (2,110); \fill[bati] (2.8,0) rectangle (3.7,50); \fill[bati] (3.8,0) rectangle (4.7,50);
+  \node[etg,above] at (.55,100){100}; \node[etg,above] at (1.55,110){110}; \node[etg,above] at (3.25,50){50}; \node[etg,above] at (4.25,50){50};
+  \node[et,below] at (1.05,0){pain}; \node[et,below] at (3.75,0){tissu};
+\end{tikzpicture}
+```
+\onslide<2->{\legende{Les quantités, avant et après.}}
+:::
+::::
+
+## Les prix ont changé aussi
+
+```{=latex}
+{\fontsize{9.5}{15}\selectfont\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{année 0} & \multicolumn{2}{c}{année 1}\\
+ & prix & quantité & prix & quantité\\ \midrule
+Pain & 2 & 100 & 2,2 & 110\\
+Tissu & 4 & 50 & 5 & 50\\ \bottomrule
+\end{tabular}\par}
+```
+
+\onslide<2->
+
+\vspace{1mm}
+
+La valeur de l'année 0 est
+$$2 \times 100 + 4 \times 50 = 400.$$
+
+La valeur de l'année 1 est
+$$2{,}2 \times 110 + 5 \times 50 = 492.$$
+
+\onslide<3->
+
+La hausse est bien de 23 %. Elle mélange deux choses : les quantités et les prix.
+
+## Garder les anciens prix
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Pour voir les quantités, on bloque les prix. On calcule l'année 1 avec les prix de l'année 0 :
+$$2 \times 110 + 4 \times 50 = 420.$$
+
+\onslide<2->
+
+- De 400 à 420 : les \cle{quantités} montent de 5 %.
+- De 420 à 492 : les \cle{prix} montent de 17,1 %.
+
+\onslide<3->
+
+```{=latex}
+\resultat{Il y a 5 \% de production en plus. Le reste, ce sont les prix.}
+```
+:::
+::: {.column width="44%"}
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[y=.32mm]
+  \draw[encre,line width=.7pt] (-.2,0)--(4.9,0);
+  \fill[bati] (.1,0) rectangle (1.3,60); \node[etg,above] at (.7,60){400}; \node[et,below] at (.7,0){année 0};
+  \fill[bati] (1.75,0) rectangle (2.95,60); \fill[eau] (1.75,60) rectangle (2.95,72); \node[etg,above] at (2.35,72){420}; \node[et,below] at (2.35,0){prix bloqués};
+  \onslide<2->{\fill[bati] (3.4,0) rectangle (4.6,60); \fill[eau] (3.4,60) rectangle (4.6,72); \fill[laiton] (3.4,72) rectangle (4.6,115.2); \node[etg,above] at (4,115.2){492}; \node[et,below] at (4,0){année 1};}
+\end{tikzpicture}
+```
+\onslide<2->{\legende{En rose, les quantités. En doré, les prix. Le bas des barres est coupé.}}
+:::
+::::
+
+## Deux mots à ne jamais oublier
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Le PIB \cle{en valeur}, ou nominal, utilise les prix de l'année.
+- Le PIB \cle{en volume}, ou réel, bloque les prix.
+- Le \cle{déflateur} est le premier divisé par le second. Il mesure les prix.
+
+\onslide<2->
+
+```{=latex}
+\enonce{\cle{Théorème.} Soit $g$ la croissance en volume, et $\pi$ la hausse des prix. La croissance en valeur $g_V$ vérifie
+\[\dep{1 + g_V = (1+g)(1+\pi)}.\]}
+```
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+\cle{La preuve.} On passe par les prix bloqués :
+$$\frac{492}{400} = \frac{420}{400} \times \frac{492}{420}. \quad\blacksquare$$
+
+\onslide<4->
+
+\cle{Un raccourci.} Pour de petits taux, on soustrait :
+
+$$g \approx g_V - \pi.$$
+
+Ici, $23 - 17{,}1 = 5{,}9$. C'est un peu trop, car les prix montent beaucoup.
+:::
+::::
+
+## Quatre nombres dans un tableau
+
+On croise les prix et les quantités des deux années. On obtient une \cle{matrice} (un tableau de nombres).
+
+```{=latex}
+\[V = \begin{pmatrix} 400 & 420\\ 470 & 492\end{pmatrix}\]
+```
+
+\onslide<2->
+
+- \cle{En ligne}, les prix sont bloqués. Seules les quantités changent.
+- \cle{En colonne}, les quantités sont bloquées. Seuls les prix changent.
+
+\onslide<3->
+
+Le nombre 470 est nouveau. Ce sont les anciennes quantités, aux nouveaux prix : $2{,}2 \times 100 + 5 \times 50 = 470$.
+
+```{=latex}
+\resultat{Il y a donc deux chemins pour aller de 400 à 492.}
+```
+
+## Deux chemins, deux réponses
+
+:::: {.columns .onlytextwidth}
+::: {.column width="44%"}
+\cle{Avec les anciens prix :} $420 / 400 = 1{,}05$.
+
+La croissance est 5 %. C'est l'indice de \cle{Laspeyres}.
+
+\onslide<2->
+
+\cle{Avec les nouveaux prix :} $492 / 470 \approx 1{,}047$.
+
+La croissance est 4,7 %. C'est l'indice de \cle{Paasche}.
+
+\onslide<3->
+
+Aucun calcul n'est faux. On a seulement choisi d'autres prix.
+:::
+::: {.column width="52%"}
+```{=latex}
+\onslide<1->\centering\vspace{5mm}
+\begin{tikzpicture}
+  \node[bte=bati,minimum width=16mm] (a) at (0,2.6) {400}; \node[bte=gris,minimum width=16mm] (b) at (4,2.6) {420};
+  \node[bte=eau,minimum width=16mm] (d) at (4,0) {492};
+  \draw[flux=1.8pt] (a)--node[above,etg]{$+5\,\%$}(b); \draw[flux=1.8pt,draw=laiton] (b)--node[right,et]{prix}(d);
+  \onslide<2->{\node[bte=gris,minimum width=16mm] (c) at (0,0) {470}; \draw[flux=1.4pt,draw=laiton,dashed] (a)--node[left,et]{prix}(c); \draw[flux=1.4pt,dashed] (c)--node[below,etg]{$+4{,}7\,\%$}(d);}
+\end{tikzpicture}
+```
+\onslide<2->{\legende{Trait plein : Laspeyres. Pointillé : Paasche.}}
+:::
+::::
+
+## Pourquoi cette différence ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Regardons les deux biens.
+
+- Le tissu a beaucoup augmenté de prix. Sa quantité n'a pas bougé.
+- Le pain a peu augmenté. Sa quantité a monté.
+
+\onslide<2->
+
+Avec les anciens prix, le pain compte plus. Or c'est le pain qui augmente. Donc la croissance paraît plus forte.
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+```{=latex}
+\enonce{\cle{La règle.} Laspeyres est le plus grand quand les quantités montent moins là où les prix montent plus.}
+```
+
+\onslide<4->
+
+\vspace{1mm}
+
+C'est souvent le cas des \cle{acheteurs} : ils fuient ce qui devient cher.
+
+Mais les \cle{vendeurs} font le contraire. La règle a donc une condition.
+:::
+::::
+
+## Que font les statisticiens ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Compter les téléphones d'aujourd'hui avec les prix d'il y a trente ans n'a pas de sens.
+
+\onslide<2->
+
+On compare donc chaque année à \cle{l'année d'avant}. Puis on multiplie.
+
+C'est le \cle{chaînage} (on attache les années, comme une chaîne).
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+\cle{L'Algérie, de 2021 à 2024.} La croissance en volume est 3,6 %, puis 4,1 %, puis 3,7 %.
+
+```{=latex}
+\formule{1{,}036 \times 1{,}041 \times 1{,}037 \approx \dep{1{,}118}}
+```
+
+En trois ans, la production a augmenté de 11,8 %.
+
+```{=latex}
+\legende{Source : Office national des statistiques, n° 1067. Calcul de l'auteur.}
+```
+:::
+::::
+
+## Qui a fait la croissance ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Une branche peut courir très vite, et compter très peu.
+
+```{=latex}
+\enonce{\cle{Théorème.} La croissance est la somme des contributions :
+\[\dep{g = \theta_1 g_1 + \theta_2 g_2 + \cdots + \theta_n g_n}\]
+où $\theta_i$ est la part de la branche $i$, l'année de départ.}
+```
+
+\onslide<2->
+
+La \cle{contribution} est la part multipliée par la croissance.
+:::
+::: {.column width="44%"}
+```{=latex}
+\onslide<3->\vspace{1mm}{\fontsize{9.5}{15}\selectfont\begin{tabular}{@{}lrrr@{}}\toprule
+ & part & croît de & apporte\\ \midrule
+Agriculture & 25 \% & 8 \% & 2\\
+Industrie & 35 \% & $-2$ \% & $-0{,}7$\\
+Services & 40 \% & 3 \% & 1,2\\ \midrule
+PIB & & & \dep{\textbf{2,5}}\\ \bottomrule
+\end{tabular}\par}
+```
+
+\onslide<4->
+
+\vspace{2mm}
+
+La simple moyenne donne 3 %. Elle oublie que les branches n'ont pas la même taille.
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+On range les prix et les quantités en lignes. Un seul produit de matrices donne tout.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+p <- rbind(c(2, 4), c(2.2, 5))
+q <- rbind(c(100, 50), c(110, 50))
+V <- p %*% t(q)
+V
+round(V[1, 2] / V[1, 1], 4)
+round(V[2, 2] / V[2, 1], 4)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+import numpy as np
+p = np.array([[2, 4], [2.2, 5]])
+q = np.array([[100, 50], [110, 50]])
+V = p @ q.T
+print(V)
+print(round(V[0, 1] / V[0, 0], 4))
+print(round(V[1, 1] / V[1, 0], 4))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}\resultat{On retrouve \textbf{400}, \textbf{420}, \textbf{470} et \textbf{492}. Puis \textbf{1,05} et \textbf{1,0468}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Une hausse en valeur mélange les quantités et les prix.
+- Pour voir les quantités, on bloque les prix.
+- Le résultat dépend un peu des prix choisis.
+- Une contribution est une part multipliée par une croissance.
+
+En 2022, le PIB de l'Algérie a augmenté de 27 %. En valeur, ou en volume ? C'est le troisième exposé.
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Le PIB passe de 800 à 900. Les prix ont augmenté de 6 \%. Quelle est la croissance en volume ?
+\onslide<2->{\par\ruban{Réponse}
+$900 / 800 = 1{,}125$. Puis $1{,}125 / 1{,}06 \approx 1{,}061$. La croissance est de 6,1 \%, et non de 12,5 \%.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 1}, chapitre 2.}}
+```
+:::
+::::

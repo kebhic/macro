@@ -1,0 +1,358 @@
+## {.plain}
+
+```{=latex}
+\couverture{.3}{Mesurer la production, exposé 1 sur 3}
+```
+
+## Du blé au pain
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Un agriculteur vend son blé 100 dinars au meunier.
+
+Le meunier en fait de la farine. Il la vend 160 au boulanger.
+
+Le boulanger en fait du pain. Il le vend 220 aux familles.
+
+\onslide<2->
+
+Un statisticien additionne toutes les ventes :
+$$100 + 160 + 220 = 480.$$
+
+Le pays a-t-il produit 480 ?
+:::
+::: {.column width="46%"}
+```{=latex}
+\onslide<1->\centering\vspace{4mm}
+\begin{tikzpicture}
+  \node[bte=bati,minimum width=26mm,minimum height=5.6mm,inner sep=1pt] (a) at (0,3.9) {agriculteur}; \node[bte=laiton,minimum width=26mm,minimum height=5.6mm,inner sep=1pt] (b) at (0,2.6) {meunier};
+  \node[bte=eau,minimum width=26mm,minimum height=5.6mm,inner sep=1pt] (c) at (0,1.3) {boulanger}; \node[bte=bati,minimum width=26mm,minimum height=5.6mm,inner sep=1pt] (d) at (0,0) {familles};
+  \draw[flux=1.4pt] (a)--node[right=2mm,etg]{blé : 100}(b); \draw[flux=2pt] (b)--node[right=2mm,etg]{farine : 160}(c); \draw[flux=2.6pt] (c)--node[right=2mm,etg]{pain : 220}(d);
+\end{tikzpicture}
+```
+:::
+::::
+
+## Ce qui est sur la table
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+À la fin, les familles ont du pain. Il vaut 220 dinars. Il n'y a rien d'autre.
+
+\onslide<2->
+
+Pourquoi le statisticien trouve-t-il 480 ? Parce qu'il a compté le blé \cle{trois fois} :
+
+- une fois dans le blé ;
+- une fois dans la farine ;
+- une fois dans le pain.
+
+\onslide<3->
+
+```{=latex}
+\resultat{Il faut trouver une façon de compter où chaque chose n'est comptée qu'une fois.}
+```
+:::
+::: {.column width="44%"}
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[y=.078mm]
+  \draw[encre,line width=.7pt] (-.2,0)--(4.8,0);
+  \fill[eau] (2.8,0) rectangle (4.2,220); \node[etg,above] at (3.5,220){220}; \node[et,below] at (3.5,0){le pain};
+  \onslide<2->{\fill[bati] (.3,0) rectangle (1.7,100); \fill[laiton] (.3,100) rectangle (1.7,260); \fill[eau] (.3,260) rectangle (1.7,480);
+  \node[etg,text=fond] at (1,50){blé}; \node[etg,text=fond] at (1,180){farine}; \node[etg,text=fond] at (1,370){pain}; \node[etg,above] at (1,480){480}; \node[et,below] at (1,0){les ventes};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## Compter ce que chacun ajoute
+
+La \cle{valeur ajoutée} est ce que l'on produit, moins ce que l'on achète et qui disparaît dans la fabrication.
+
+```{=latex}
+\formule{\dep{\text{valeur ajoutée} = \text{production} - \text{consommation intermédiaire}}}
+```
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{15}\selectfont\begin{tabular}{@{}lrrr@{}}\toprule
+ & production & achats détruits & valeur ajoutée\\ \midrule
+Agriculteur & 100 & 0 & 100\\
+Meunier & 160 & 100 & 60\\
+Boulanger & 220 & 160 & 60\\ \midrule
+Total & 480 & 260 & \dep{\textbf{220}}\\ \bottomrule
+\end{tabular}\par}
+```
+
+\onslide<3->
+
+\vspace{1mm}
+
+Le total est 220. C'est exactement le pain qui est sur la table.
+
+## Est-ce toujours vrai ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Un \cle{emploi final} est un bien qui n'est pas détruit par une autre entreprise. Il est consommé, investi, mis en stock ou exporté.
+
+\onslide<2->
+
+```{=latex}
+\enonce{\cle{Théorème.} Sans importations, la somme des valeurs ajoutées est égale à la somme des emplois finals.}
+```
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+\cle{La preuve.} Le meunier achète du blé. Pour l'agriculteur, c'est une vente. Pour le meunier, c'est un achat.
+
+On ajoute la vente. On retire l'achat. Les deux s'annulent.
+
+Il reste seulement ce qui n'est pas racheté par une entreprise. C'est l'emploi final. $\blacksquare$
+
+\onslide<4->
+
+```{=latex}
+\resultat{Ce total s'appelle le \cle{produit intérieur brut}, ou PIB.}
+```
+:::
+::::
+
+## Une épreuve : la fusion
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le meunier achète la boulangerie. Il n'y a plus qu'une seule entreprise. Elle fait le même pain.
+
+\onslide<2->
+
+\cle{Les ventes totales} deviennent
+$$100 + 220 = 320.$$
+
+Elles baissent de 160.
+
+\onslide<3->
+
+\cle{La valeur ajoutée} de la nouvelle entreprise est $220 - 100 = 120$. Le PIB est
+$$100 + 120 = 220.$$
+:::
+::: {.column width="46%"}
+\onslide<4->
+
+```{=latex}
+\vspace{2mm}\resultat{Le total des ventes dépend du nombre d'entreprises. Le PIB n'en dépend pas. C'est pour cela que nous l'utilisons.}
+```
+
+\vspace{2mm}
+
+\cle{Un piège.} La farine disparaît dans le pain. Mais le four est encore là à la fin de l'année. Le four n'est pas détruit : c'est un \cle{investissement}.
+:::
+::::
+
+## Ouvrons l'économie
+
+Notre économie de référence a un revenu de 400. Elle a trois branches (trois métiers).
+
+```{=latex}
+{\fontsize{9.5}{15}\selectfont\begin{tabular}{@{}lrrrrr@{}}\toprule
+vend à & agriculture & industrie & services & emplois finals & production\\ \midrule
+Agriculture & 20 & \dep{60} & 10 & 60 & 150\\
+Industrie & 20 & \dep{70} & 40 & 170 & 300\\
+Services & 10 & \dep{30} & 40 & 170 & 250\\ \bottomrule
+\end{tabular}\par}
+```
+
+\onslide<2->
+
+\vspace{2mm}
+
+\cle{Une ligne} dit où va la production. L'industrie vend 20, puis 70, puis 40. Et 170 vont aux emplois finals. Le total est 300.
+
+\onslide<3->
+
+\cle{Une colonne} dit ce que l'on achète. L'industrie achète $60 + 70 + 30 = 160$.
+
+## Les trois valeurs ajoutées, à la main
+
+:::: {.columns .onlytextwidth}
+::: {.column width="54%"}
+On prend la production. On retire la colonne.
+
+\onslide<2->
+
+$$\begin{aligned} \text{agriculture :}\quad 150 - 50 &= 100\\ \text{industrie :}\quad 300 - 160 &= 140\\ \text{services :}\quad 250 - 90 &= 160\end{aligned}$$
+
+\onslide<3->
+
+```{=latex}
+\formule{100 + 140 + 160 = \dep{400}}
+```
+
+\onslide<4->
+
+Et les emplois finals ? $60 + 170 + 170 = 400$. C'est le même nombre.
+:::
+::: {.column width="42%"}
+```{=latex}
+\onslide<3->\centering\vspace{1mm}
+\begin{tikzpicture}[y=.057mm]
+  \draw[encre,line width=.7pt] (-.2,0)--(4.6,0);
+  \fill[plexi!70!gris] (.2,0) rectangle (1.6,300); \fill[bati] (.2,300) rectangle (1.6,700);
+  \node[etg,text=fond] at (.9,500){400}; \node[etg] at (.9,150){300}; \node[et,below] at (.9,0){production : 700};
+  \fill[bati] (2.6,0) rectangle (4,100); \fill[eau] (2.6,100) rectangle (4,240); \fill[laiton] (2.6,240) rectangle (4,400);
+  \node[etg,text=fond] at (3.3,50){100}; \node[etg,text=fond] at (3.3,170){140}; \node[etg,text=fond] at (3.3,320){160}; \node[et,below] at (3.3,0){PIB : 400};
+\end{tikzpicture}
+```
+\onslide<3->{\legende{Les 300 sont les achats entre branches.}}
+:::
+::::
+
+## Trois chemins vers le même nombre
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Une valeur ajoutée a trois visages.
+
+- Quelqu'un l'a \cle{produite}.
+- Quelqu'un l'a \cle{achetée}.
+- Quelqu'un l'a \cle{gagnée}.
+
+\onslide<2->
+
+Dans notre économie :
+$$\begin{aligned} 100 + 140 + 160 &= 400\\ 260 + 40 + 100 &= 400\\ 220 + 30 + 150 &= 400\end{aligned}$$
+:::
+::: {.column width="46%"}
+```{=latex}
+\onslide<2->\centering\vspace{1mm}
+\begin{tikzpicture}[y=.1mm]
+  \draw[encre,line width=.7pt] (-.1,0)--(5.7,0);
+  \foreach \x/\a/\b/\c/\n in {0/100/140/160/produire,1.95/260/40/100/dépenser,3.9/220/30/150/gagner} {
+   \fill[bati] (\x+.1,0) rectangle (\x+1.6,\a); \fill[eau] (\x+.1,\a) rectangle (\x+1.6,\a+\b); \fill[laiton] (\x+.1,\a+\b) rectangle (\x+1.6,400);
+   \node[et,below] at (\x+.85,0){\n};}
+  \foreach \x/\y/\t in {.85/50/agriculture,.85/170/industrie,.85/320/services,2.8/130/familles,2.8/280/entreprises,2.8/350/État,4.75/110/salaires,4.75/235/impôts,4.75/325/profits} \node[font=\bfseries\fontsize{7}{8}\selectfont,text=fond] at (\x,\y){\t};
+\end{tikzpicture}
+```
+\onslide<2->{\legende{Trois découpages du même total.}}
+:::
+::::
+
+## La formule du PIB
+
+```{=latex}
+\enonce{\cle{Théorème.} Le PIB se calcule aussi par la dépense :
+\[\dep{\text{PIB} = C + G + I + \Delta S + X - M}\]}
+```
+
+$C$ : les familles. $G$ : l'État. $I$ : l'investissement. $\Delta S$ : les stocks. $X$ : les exportations. $M$ : les importations.
+
+\onslide<2->
+
+\cle{Pourquoi un signe moins devant $M$ ?} Une famille achète un téléphone importé. Il coûte 10.
+
+- $C$ monte de 10.
+- $M$ monte de 10.
+- Le PIB ne change pas.
+
+\onslide<3->
+
+```{=latex}
+\resultat{Le signe moins corrige. Il ne punit pas. Le téléphone est déjà dans $C$, mais il n'est pas produit ici.}
+```
+
+## Produire ici, gagner ailleurs
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le PIB compte ce qui est produit \cle{dans le pays}.
+
+Une société étrangère travaille ici. Elle envoie son profit chez elle.
+
+\onslide<2->
+
+Le \cle{revenu national brut} (ce que gagnent les habitants) retire ce profit. Il ajoute les revenus qui viennent de l'étranger.
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+\cle{Un exemple.} Le PIB est 440. Le pays verse 30 à l'étranger. Il reçoit 10.
+
+```{=latex}
+\formule{440 - 30 + 10 = \dep{420}}
+```
+
+\onslide<4->
+
+En Algérie, en 2024, la différence est de 683 milliards de dinars. C'est environ 2 % du PIB.
+
+```{=latex}
+\legende{Source : Office national des statistiques, publication n° 1067.}
+```
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+On additionne les colonnes, puis les lignes.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+Z <- rbind(c(20, 60, 10),
+           c(20, 70, 40),
+           c(10, 30, 40))
+P <- c(150, 300, 250)
+P - colSums(Z)
+P - rowSums(Z)
+sum(P - colSums(Z))
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+import numpy as np
+Z = np.array([[20, 60, 10],
+              [20, 70, 40],
+              [10, 30, 40]])
+P = np.array([150, 300, 250])
+print(P - Z.sum(axis=0))
+print(P - Z.sum(axis=1))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}\resultat{On retrouve \textbf{100}, \textbf{140}, \textbf{160}. Puis \textbf{60}, \textbf{170}, \textbf{170}. Chaque somme vaut \textbf{400}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Le total des ventes compte plusieurs fois la même chose.
+- La valeur ajoutée ne compte qu'une fois.
+- On peut produire, dépenser ou gagner : le PIB est le même.
+- Le PIB compte ce qui est produit ici.
+
+L'an prochain, le pain vaut 240. Y a-t-il plus de pain, ou du pain plus cher ? C'est le deuxième exposé.
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Un producteur vend son coton 50. La filature vend le fil 90. Le tisserand vend le tissu 150. Le tailleur vend les chemises 240. Quel est le PIB ?
+\onslide<2->{\par\ruban{Réponse}
+$50 + 40 + 60 + 90 = 240$. C'est le prix des chemises.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 1}, chapitre 2.}}
+```
+:::
+::::
