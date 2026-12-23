@@ -1,0 +1,1693 @@
+# Le multiplicateur {#sec-mu}
+
+::: {.epigraphe}
+« Une dépense devient le revenu de quelqu'un, qui en dépense à son tour une partie. Reste à savoir où la suite s'arrête. »
+
+D'après l'argument de R. F. Kahn, « The Relation of Home Investment to Unemployment » (1931) ; reformulation libre
+:::
+
+## Le problème : vingt dinars de plus {#ouverture-mu .unnumbered}
+
+L'État décide de dépenser $20$ de plus. Il commande une route. L'entreprise qui la construit reçoit $20$, qu'elle verse en salaires et en profits. Ceux qui touchent ces revenus paient des impôts, épargnent un peu, et dépensent le reste chez d'autres. Ces autres reçoivent donc un revenu à leur tour.
+
+> **De combien le revenu de tout le pays augmente-t-il, et à quelles conditions ?**
+
+Trois réponses viennent à l'esprit, et chacune a été défendue. *Vingt*, parce que l'on a dépensé vingt. *Rien*, parce que l'argent dépensé ici a été pris ailleurs. *Plus de vingt*, parce que la dépense circule. Ce chapitre montre que les trois réponses sont possibles, et il dit sous quelles hypothèses chacune est la bonne.
+
+::: {.enonce titre="Le fil rouge : l'économie de référence"}
+Dans tout le chapitre, on suit la même économie. Son revenu est $Y = 400$. Les ménages consomment $C = 260$, les entreprises investissent $I = 40$, l'État dépense $G = 100$ et prélève $T = 100$ d'impôts.
+
+| Ressources | | Emplois | |
+|:--|--:|:--|--:|
+| Production, égale au revenu $Y$ | $400$ | Consommation $C$ | $260$ |
+| | | Investissement $I$ | $40$ |
+| | | Dépenses publiques $G$ | $100$ |
+| **Total** | $\mathbf{400}$ | **Total** | $\mathbf{400}$ |
+
+Tous ces nombres sont **fictifs**. Seule la @sec-mu-algerie emploie des données observées, avec leur source.
+:::
+
+**Les moyens du chapitre.** Une équation du premier degré, la somme d'une suite géométrique, et, pour un seul théorème, la continuité d'une fonction. La @sec-mu-matrices, facultative, utilise des matrices $3 \times 3$.
+
+**Statut des résultats.** Tous les énoncés sont démontrés à partir de deux résultats admis : le théorème des valeurs intermédiaires et le fait que $e^n$ tend vers $0$ quand $0 \leq e < 1$. Trois **hypothèses** portent tout le chapitre et sont discutées à la @sec-mu-limites :
+
+1. les prix ne bougent pas : quand la demande augmente, les entreprises produisent plus sans vendre plus cher ;
+2. il existe des travailleurs et des machines inemployés ;
+3. le taux d'intérêt ne réagit pas.
+
+La @fig-mu-carte donne le plan.
+
+::: {#fig-mu-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-mu-equilibre} Équilibre}\\ produire ce\\ qui se vend};
+  \node[boite=vertA, text width=24mm, right=of a] (b) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-mu-simple} Multiplicateur}\\ $\frac{1}{1-e}$};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faSyncAlt\\[2pt]
+        \textbf{\ref*{sec-mu-tours} Tours}\\ la dépense\\ circule};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faLandmark\\[2pt]
+        \textbf{\ref*{sec-mu-etat} L'État}\\ impôts,\\ budget};
+  \node[boite=orangeA, text width=24mm, below=of d] (e) {\faGlobe\\[2pt]
+        \textbf{\ref*{sec-mu-ouverte} Ouverture}\\ importations,\\ fuites};
+  \node[boite=tealA, text width=24mm, below=of c] (f) {\faTh\\[2pt]
+        \textbf{\ref*{sec-mu-matrices} Matrices}\\ trois branches\\ (facultatif)};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faExclamationTriangle\\[2pt]
+        \textbf{\ref*{sec-mu-limites} Limites}\\ capacité, prix,\\ données};
+  \node[boite=orA, text width=24mm, below=of a] (h) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-mu-code} Vérifier}\\ R, Python,\\ exercices};
+  \draw[fleche] (a) -- (b);
+  \draw[fleche] (b) -- (c);
+  \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e);
+  \draw[fleche] (e) -- (f);
+  \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Les trois premières étapes construisent le mécanisme ; les trois suivantes y ajoutent ce qui l'affaiblit ou le répartit ; les dernières disent ce qu'il vaut.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1931" lieu="Economic Journal"}
+Kahn cherche combien d'emplois crée, au total, un emploi financé par des travaux publics. Il suit les dépenses successives et montre que leur somme est finie [@Kahn1931].
+:::
+
+::: {.jalon an="1936" lieu="Londres"}
+Keynes reprend l'idée au chapitre 10 de la *Théorie générale*, en attribue l'origine à Kahn, et relie le multiplicateur à la propension marginale à consommer [@Keynes1936].
+:::
+
+::: {.jalon an="1945" lieu="Econometrica"}
+Haavelmo étudie un budget équilibré : des dépenses entièrement financées par l'impôt peuvent encore augmenter le revenu [@Haavelmo1945].
+:::
+
+::: {.jalon an="1949" lieu="Economic Journal"}
+Goodwin écrit le multiplicateur sous forme de matrice, pour une économie à plusieurs secteurs [@Goodwin1949].
+:::
+
+::: {.jalon an="1950" lieu="Economica"}
+Phillips présente des modèles mécaniques où l'ajustement du revenu devient visible : l'eau remplace la monnaie [@Phillips1950].
+:::
+
+::: {.sources}
+Notices de @Kahn1931, @Haavelmo1945, @Goodwin1949 et @Phillips1950 ; pour Keynes, le début du chapitre 10. L'étude des textes est l'objet du volume « De Keynes à la synthèse ».
+:::
+
+:::
+
+## L'équilibre du circuit {#sec-mu-equilibre}
+
+### Ce que l'on prévoit de dépenser
+
+::: {#def-mu-depense}
+## Dépense prévue, dépense autonome, propension à dépenser
+
+La **dépense prévue** $Z(Y)$ est la somme de ce que les ménages, les entreprises et l'État veulent acheter lorsque le revenu est $Y$. Dans ce chapitre, elle est de la forme
+$$Z(Y) = A + e\,Y .$$
+Le nombre $A$ est la **dépense autonome** : la part qui ne dépend pas du revenu. Le nombre $e$ est la **propension marginale à dépenser** : la hausse de la dépense prévue quand le revenu augmente de $1$.
+:::
+
+**Lecture, élément par élément.**
+
+- $A > 0$ : même sans revenu, on dépense. Les ménages puisent dans leur épargne, les entreprises ont des projets engagés, l'État a son budget.
+- $e\,Y$ : la dépense **induite**. Elle n'existe que parce qu'il y a un revenu.
+- $e$ n'est pas la propension **moyenne** $Z(Y)/Y$. Pour le multiplicateur, seule compte la propension marginale : on demande ce que devient un dinar **de plus**.
+
+::: {#exm-mu-depense}
+## La dépense prévue de l'économie de référence
+
+Les ménages consomment $C = 20 + 0{,}8\,(Y - T)$ et l'impôt est $T = 0{,}25\,Y$. L'investissement est $40$, les dépenses publiques sont $100$. Écrire $Z(Y)$ sous la forme $A + e\,Y$.
+:::
+
+**Résolution.** Le revenu après impôt est $Y - 0{,}25\,Y = 0{,}75\,Y$. Donc
+$$C = 20 + 0{,}8 \times 0{,}75\,Y = 20 + 0{,}6\,Y, \qquad Z(Y) = (20 + 0{,}6\,Y) + 40 + 100 = 160 + 0{,}6\,Y .$$
+
+**Résultat.** $A = 160$ et $e = 0{,}6$. Sur un dinar de revenu supplémentaire, $25$ centimes vont à l'impôt, $15$ à l'épargne et $60$ sont dépensés. On n'aura besoin de rien d'autre jusqu'à la @sec-mu-etat, qui ouvrira la boîte $e$.
+
+### Quand la production est-elle égale à la dépense ?
+
+::: {#def-mu-equilibre}
+## Équilibre du circuit
+
+Un **équilibre** est un revenu $Y^* > 0$ pour lequel la production est exactement ce que l'on veut acheter : $Y^* = Z(Y^*)$.
+:::
+
+L'égalité entre production et dépense **réalisée** est toujours vraie en comptabilité : ce qui n'est pas vendu entre dans les stocks, et les stocks comptent comme un investissement. L'équilibre demande plus. Il demande que personne ne soit surpris.
+
+::: {#def-mu-stocks}
+## Variation involontaire des stocks
+
+La **variation involontaire des stocks** est $\Delta V = Y - Z(Y)$ : ce qui a été produit et que personne ne voulait acheter. Elle est négative quand les entreprises doivent puiser dans leurs réserves pour servir leurs clients.
+:::
+
+::: {#thm-mu-existence}
+## Existence et unicité de l'équilibre
+
+Soit $Z(Y) = A + e\,Y$, avec $A > 0$ et $e \geq 0$.
+
+1. Si $e < 1$, l'économie a un équilibre et un seul :
+$$Y^* = \frac{A}{1 - e} .$$
+2. Si $e \geq 1$, elle n'en a aucun.
+:::
+
+::: {.proof}
+$Y = Z(Y)$ s'écrit $(1 - e)\,Y = A$.
+
+*1.* Si $e < 1$, le nombre $1 - e$ est strictement positif : on divise, et l'unique solution $A/(1-e)$ est positive.
+
+*2.* Si $e \geq 1$, alors pour tout $Y > 0$ on a $Z(Y) - Y = A + (e - 1)\,Y \geq A > 0$. La dépense prévue dépasse toujours la production.
+:::
+
+**À quoi sert chaque hypothèse ?** $A > 0$ exclut l'équilibre où l'on ne produit rien parce que l'on n'achète rien. $e < 1$ dit qu'une partie de chaque dinar supplémentaire **ne revient pas** dans le circuit. Sans cette fuite, il n'y a pas d'équilibre.
+
+::: {#exm-mu-equilibre}
+## Trouver l'équilibre de référence
+
+Calculer l'équilibre pour $Z(Y) = 160 + 0{,}6\,Y$, puis vérifier avec le tableau du fil rouge.
+:::
+
+**Résolution.** $Y^* = \dfrac{160}{1 - 0{,}6} = \dfrac{160}{0{,}4} = 400$. Alors $C = 20 + 0{,}6 \times 400 = 260$, et $260 + 40 + 100 = 400$.
+
+**Résultat.** On retrouve le tableau. Le revenu de $400$ n'est pas une donnée du modèle : c'est sa **conséquence**.
+
+::: {#exm-mu-stocks}
+## Les entreprises se trompent
+
+Que se passe-t-il si les entreprises produisent $450$ ? Et si elles produisent $350$ ?
+:::
+
+**Résolution.**
+
+| Production $Y$ | Dépense prévue $160 + 0{,}6\,Y$ | Stocks $\Delta V$ | Réaction probable |
+|:-:|:-:|:-:|:--|
+| $350$ | $370$ | $-20$ | produire plus |
+| $400$ | $400$ | $0$ | ne rien changer |
+| $450$ | $430$ | $+20$ | produire moins |
+
+: Production, dépense prévue et stocks {#tbl-mu-stocks tbl-colwidths="[18,32,18,32]"}
+
+**Résultat.** Trop produire remplit les entrepôts, trop peu les vide. Dans les deux cas, l'erreur pousse la production vers $400$ (@fig-mu-croix).
+
+::: {#prp-mu-stocks}
+## Le signe des stocks ramène à l'équilibre
+
+Si $0 \leq e < 1$, alors pour tout $Y$
+$$\Delta V = (1 - e)\,(Y - Y^*) .$$
+Les stocks s'accumulent si la production dépasse l'équilibre ; ils se vident si elle est en dessous.
+:::
+
+::: {.proof}
+$\Delta V = Y - A - e\,Y = (1 - e)\,Y - A$. Or $A = (1 - e)\,Y^*$ d'après le @thm-mu-existence. Comme $1 - e > 0$, $\Delta V$ a le signe de $Y - Y^*$.
+:::
+
+Avec les nombres : $0{,}4 \times (450 - 400) = 20$. C'est bien la dernière ligne du tableau.
+
+::: {#fig-mu-croix}
+
+```{=latex}
+\begin{tikzpicture}[x=0.0195cm, y=0.0155cm, font=\small]
+  \draw[axe] (0,0) -- (560,0) node[right] {$Y$};
+  \draw[axe] (0,0) -- (0,560) node[above] {dépense};
+  \draw[line width=0.9pt, grisA] (0,0) -- (530,530) node[above, xshift=-4mm] {$Y$};
+  \draw[line width=1.4pt, coulMac] (0,160) -- (530,478) node[right] {$Z(Y)$};
+  \draw[repere] (400,0) -- (400,400) -- (0,400);
+  \draw[repere] (450,0) -- (450,430);
+  \draw[repere] (350,0) -- (350,350);
+  \draw[line width=2.4pt, rougeA] (450,430) -- (450,450);
+  \draw[line width=2.4pt, vertA] (350,350) -- (350,370);
+  \node[pt=orA] at (400,400) {};
+  \node[left] at (0,160) {160}; \node[left] at (0,400) {400};
+  \node[below] at (400,0) {400}; \node[below] at (458,0) {450}; \node[below] at (342,0) {350};
+  \draw[grisA, line width=0.4pt] (453,440) -- (490,330) node[below, black, align=center] {stocks\\ $+20$};
+  \draw[grisA, line width=0.4pt] (347,360) -- (270,440) node[above, black, align=center] {stocks $-20$};
+\end{tikzpicture}
+```
+
+L'équilibre est le point où la dépense prévue coupe la première bissectrice. À droite, on produit plus que l'on n'achète ; à gauche, moins.
+
+:::
+
+### Lire le même équilibre par les fuites
+
+::: {#prp-mu-fuites}
+## Fuites et injections
+
+On note $S = Y - T - C$ l'épargne des ménages. Le revenu $Y$ est un équilibre si et seulement si
+$$S + T = I + G .$$
+:::
+
+::: {.proof}
+Par définition de $S$, on a toujours $Y = C + S + T$. L'équilibre s'écrit $Y = C + I + G$. Les deux égalités donnent $S + T = I + G$, et l'on remonte le calcul dans l'autre sens.
+:::
+
+**Lecture.** $S$ et $T$ sont des **fuites** : du revenu qui ne devient pas une consommation. $I$ et $G$ sont des **injections** : des dépenses qui ne viennent pas du revenu courant des ménages. Le niveau se stabilise quand il sort autant qu'il entre, comme dans un bassin. L'égalité porte sur les **totaux**. Rien n'oblige $S$ à être égal à $I$, ni $T$ à $G$.
+
+::: {#exm-mu-fuites}
+## Vérifier par les fuites
+
+Calculer $S$ et $T$ à l'équilibre de référence, puis pour $Y = 450$.
+:::
+
+**Résolution.** Pour $Y = 400$ : $T = 100$, $S = 400 - 100 - 260 = 40$, et $S + T = 140 = I + G$.
+
+Pour $Y = 450$ : $T = 112{,}5$, $C = 20 + 0{,}6 \times 450 = 290$, $S = 450 - 112{,}5 - 290 = 47{,}5$, et $S + T = 160 > 140$.
+
+**Résultat.** À $450$, les fuites dépassent les injections de $20$ : c'est exactement la hausse involontaire des stocks. La @fig-mu-injections montre le même équilibre que la croix de la @fig-mu-croix, sous un autre angle : la droite des fuites a pour pente $1 - e = 0{,}4$.
+
+::: {#fig-mu-injections}
+
+```{=latex}
+\begin{tikzpicture}[x=0.0195cm, y=0.0185cm, font=\small]
+  \draw[axe] (0,0) -- (540,0) node[right] {$Y$};
+  \draw[axe] (0,-40) -- (0,215) node[above] {fuites, injections};
+  \draw[line width=1.3pt, vertA] (0,140) -- (510,140) node[right] {$I + G$};
+  \draw[line width=1.4pt, coulMac] (0,-20) -- (510,184) node[right] {$S + T$};
+  \draw[repere] (400,0) -- (400,140); \draw[repere] (450,0) -- (450,160);
+  \draw[line width=2.4pt, rougeA] (450,140) -- (450,160);
+  \node[pt=orA] at (400,140) {};
+  \node[left] at (0,140) {140}; \node[left] at (0,-20) {$-20$};
+  \node[below] at (400,0) {400}; \node[below] at (452,0) {450};
+  \draw[grisA, line width=0.4pt] (447,151) -- (400,190) node[left, black] {excès de fuites : 20};
+\end{tikzpicture}
+```
+
+Fuites et injections. Le revenu cesse de bouger quand il sort du circuit autant qu'il y entre.
+
+:::
+
+### Et si la dépense n'est pas une droite ?
+
+La forme $A + e\,Y$ est commode, mais rien ne garantit que les ménages s'y tiennent. L'existence résiste bien ; l'unicité, moins.
+
+::: {#thm-mu-general}
+## Existence sans linéarité
+
+Soit $Z$ une fonction continue sur $[0, +\infty[$, avec $Z(0) > 0$. On suppose qu'il existe un revenu $\bar Y > 0$ tel que $Z(\bar Y) < \bar Y$.
+
+1. Il existe au moins un équilibre entre $0$ et $\bar Y$.
+2. Si de plus $Z$ est dérivable et $Z'(Y) < 1$ pour tout $Y > 0$, cet équilibre est le seul.
+:::
+
+::: {.proof}
+On pose $h(Y) = Y - Z(Y)$, fonction continue.
+
+*1.* $h(0) = -Z(0) < 0$ et $h(\bar Y) > 0$. D'après le théorème des valeurs intermédiaires (**admis**), $h$ s'annule entre $0$ et $\bar Y$.
+
+*2.* $h'(Y) = 1 - Z'(Y) > 0$ : $h$ est strictement croissante. Elle ne peut s'annuler qu'une fois.
+:::
+
+::: {#exm-mu-trois}
+## Contre-exemple : trois équilibres
+
+On suppose que la dépense s'emballe entre $100$ et $200$, parce que les entreprises investissent beaucoup dès que l'activité repart :
+$$Z(Y) = \begin{cases} 20 + 0{,}5\,Y & \text{si } Y \leq 100,\\ 1{,}5\,Y - 80 & \text{si } 100 \leq Y \leq 200,\\ 120 + 0{,}5\,Y & \text{si } Y \geq 200. \end{cases}$$
+Vérifier que $Z$ est continue, puis chercher les équilibres.
+:::
+
+**Résolution.** *Continuité.* En $100$, les deux expressions donnent $70$. En $200$, elles donnent $220$.
+
+*Équilibres.* Première zone : $0{,}5\,Y = 20$ donne $Y = 40$, qui est bien inférieur à $100$. Deuxième zone : $0{,}5\,Y = 80$ donne $Y = 160$, bien compris entre $100$ et $200$. Troisième zone : $0{,}5\,Y = 120$ donne $Y = 240$, bien supérieur à $200$.
+
+**Résultat.** Trois équilibres : $40$, $160$ et $240$ (@fig-mu-trois). L'hypothèse $Z' < 1$ est violée entre $100$ et $200$, et l'unicité tombe. Celui du milieu est fragile : juste au-dessus de $160$, la dépense dépasse la production, qui monte encore ; juste au-dessous, c'est l'inverse. La même économie peut donc rester bloquée à $40$ ou à $240$.
+
+::: {#fig-mu-trois}
+
+```{=latex}
+\begin{tikzpicture}[x=0.034cm, y=0.0245cm, font=\small]
+  \draw[axe] (0,0) -- (315,0) node[right] {$Y$};
+  \draw[axe] (0,0) -- (0,300) node[above] {dépense};
+  \draw[line width=0.9pt, grisA] (0,0) -- (285,285) node[right] {$Y$};
+  \draw[line width=1.4pt, coulMac] (0,20) -- (100,70) -- (200,220) -- (290,265) node[below right] {$Z(Y)$};
+  \foreach \v in {40,160,240} {\draw[repere] (\v,0) -- (\v,\v); \node[below] at (\v,0) {\v};}
+  \node[pt=vertA] at (40,40) {}; \node[pt=vertA] at (240,240) {};
+  \draw[fill=white, draw=rougeA, line width=1pt] (160,160) circle (2.4pt);
+\end{tikzpicture}
+```
+
+Une dépense qui s'emballe au milieu. Les équilibres $40$ et $240$ attirent la production ; celui du milieu, marqué d'un cercle vide, la repousse.
+
+:::
+
+::: {.retenir}
+Un équilibre existe et il est unique si une partie de chaque dinar supplémentaire quitte le circuit : $e < 1$. On le trouve par $Y^* = A/(1-e)$, ou en écrivant que les fuites égalent les injections.
+:::
+
+## Le multiplicateur {#sec-mu-simple}
+
+### La formule
+
+::: {#def-mu-mult}
+## Multiplicateur
+
+On change une dépense autonome de $\Delta A$, et le revenu d'équilibre passe de $Y^*$ à $Y^* + \Delta Y$. Le **multiplicateur** est le rapport
+$$k = \frac{\Delta Y}{\Delta A} .$$
+:::
+
+Le multiplicateur compare **deux équilibres**. Il ne dit ni par quel chemin on passe de l'un à l'autre, ni en combien de temps.
+
+::: {#thm-mu-mult}
+## Formule du multiplicateur
+
+Si $Z(Y) = A + e\,Y$ avec $0 \leq e < 1$, et si $A$ varie de $\Delta A$ en restant positive, alors
+$$\Delta Y = \frac{\Delta A}{1 - e}, \qquad\text{donc}\qquad k = \frac{1}{1 - e} \geq 1 .$$
+De plus, $k > 1$ dès que $e > 0$.
+:::
+
+::: {.proof}
+D'après le @thm-mu-existence, le nouvel équilibre est $\dfrac{A + \Delta A}{1 - e}$. On retranche $\dfrac{A}{1 - e}$. Enfin, $0 < 1 - e \leq 1$, avec égalité seulement si $e = 0$.
+:::
+
+**Lecture, élément par élément.**
+
+- $1 - e$ est la **part qui fuit** : ce qui, sur un dinar de revenu, n'est pas dépensé à nouveau.
+- $k$ est l'inverse de cette part. Si $40\,\%$ de chaque dinar fuit, il faut que le revenu augmente de $1/0{,}4 = 2{,}5$ pour que les fuites supplémentaires absorbent un dinar d'injection.
+- Le résultat ne dépend pas de $A$ : le même dinar a le même effet dans une économie riche ou pauvre, si $e$ est le même.
+
+::: {#exm-mu-relance}
+## La route de vingt dinars
+
+Dans l'économie de référence, $G$ passe de $100$ à $120$. Trouver le nouvel équilibre et décomposer la hausse.
+:::
+
+**Résolution.** $k = \dfrac{1}{0{,}4} = 2{,}5$, donc $\Delta Y = 2{,}5 \times 20 = 50$ et $Y^* = 450$.
+
+*Vérification directe.* $C = 20 + 0{,}6 \times 450 = 290$, et $290 + 40 + 120 = 450$.
+
+**Résultat.** Sur les $50$, il y a $20$ de route et $30$ de consommation nouvelle. La réponse « vingt » de l'introduction oubliait les $30$.
+
+::: {#exm-mu-chute}
+## Une chute de l'investissement
+
+Les entreprises, inquiètes, réduisent leur investissement de $40$ à $30$. Que devient le revenu ? De combien l'État devrait-il augmenter $G$ pour le maintenir à $400$ ?
+:::
+
+**Résolution.** $\Delta Y = 2{,}5 \times (-10) = -25$ : le revenu tombe à $375$. Pour l'annuler, il faut $2{,}5 \times \Delta G = 25$, soit $\Delta G = 10$.
+
+**Résultat.** Le multiplicateur joue **dans les deux sens**. Il amplifie les relances et il amplifie les crises. C'est un même nombre : on ne peut pas souhaiter qu'il soit grand pour les premières et petit pour les secondes.
+
+::: {#fig-mu-deplacement}
+
+```{=latex}
+\begin{tikzpicture}[x=0.052cm, y=0.041cm, font=\small]
+  \begin{scope}[shift={(-330,-330)}]
+  \clip (300,300) rectangle (520,510);
+  \draw[axe] (330,330) -- (500,330) node[right] {$Y$};
+  \draw[axe] (330,330) -- (330,498) node[above] {dépense};
+  \draw[line width=0.9pt, grisA] (330,330) -- (485,485);
+  \draw[line width=1.2pt, grisA!70] (330,358) -- (485,451);
+  \draw[line width=1.4pt, coulMac] (330,378) -- (485,471);
+  \draw[repere] (400,330) -- (400,400); \draw[repere] (450,330) -- (450,450);
+  \draw[orA, line width=0.9pt] (400,400) -- (400,420) -- (420,420) -- (420,432) -- (432,432) -- (432,439.2) -- (439.2,439.2) -- (439.2,443.5) -- (443.5,443.5);
+  \node[pt=grisA] at (400,400) {}; \node[pt=coulMac] at (450,450) {};
+  \node[below] at (400,330) {400}; \node[below] at (450,330) {450};
+  \draw[<->, line width=0.6pt] (345,367) -- (345,387); \node[right] at (346,377) {$+20$};
+  \draw[<->, line width=0.6pt] (400,341) -- (450,341); \node[above] at (425,341) {$+50$};
+  \node[right] at (486,472) {$Z_1$}; \node[right] at (486,451) {$Z_0$};
+  \end{scope}
+\end{tikzpicture}
+```
+
+La droite de dépense monte de $20$, l'équilibre se déplace de $50$. L'escalier doré annonce la @sec-mu-tours : chaque marche est un tour de dépense.
+
+:::
+
+### Un nombre très sensible
+
+::: {#prp-mu-sensible}
+## Sensibilité du multiplicateur
+
+Sur $[0, 1[$, la fonction $k(e) = \dfrac{1}{1 - e}$ est strictement croissante et convexe, et
+$$k'(e) = k(e)^2 .$$
+Pour une petite erreur $\Delta e$ sur la propension, l'erreur relative sur le multiplicateur est donc proche de $k\,\Delta e$.
+:::
+
+::: {.proof}
+$k'(e) = \dfrac{1}{(1-e)^2} = k^2 > 0$ et $k''(e) = \dfrac{2}{(1-e)^3} > 0$. Pour $\Delta e$ petit, $\Delta k \approx k^2\,\Delta e$, donc $\dfrac{\Delta k}{k} \approx k\,\Delta e$.
+:::
+
+| $e$ | $0$ | $0{,}2$ | $0{,}4$ | $0{,}5$ | $0{,}6$ | $0{,}8$ | $0{,}9$ | $0{,}95$ |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $k = 1/(1-e)$ | $1$ | $1{,}25$ | $1{,}67$ | $2$ | $2{,}5$ | $5$ | $10$ | $20$ |
+
+: Le multiplicateur selon la propension à dépenser {#tbl-mu-k tbl-colwidths="[28,9,9,9,9,9,9,9,9]"}
+
+::: {#exm-mu-erreur}
+## Une erreur de cinq centimes
+
+Un économiste estime $e = 0{,}6$, alors que la vraie valeur est $0{,}65$. Quelle erreur commet-il sur le multiplicateur ? Même question si la vraie valeur est $0{,}95$ et l'estimation $0{,}9$.
+:::
+
+**Résolution.** $\dfrac{1}{0{,}35} = 2{,}857$ au lieu de $2{,}5$ : il manque $0{,}357$. L'approximation $k^2\,\Delta e = 6{,}25 \times 0{,}05 = 0{,}3125$ donne le bon ordre de grandeur.
+
+Dans le second cas : $20$ au lieu de $10$. L'approximation donnerait $100 \times 0{,}05 = 5$ ; elle est mauvaise, parce que la courbe est très convexe à cet endroit.
+
+**Résultat.** La même erreur de $0{,}05$ coûte $13\,\%$ dans un cas et la moitié dans l'autre. Plus le multiplicateur est grand, moins on le connaît.
+
+::: {#fig-mu-k}
+
+```{=latex}
+\begin{tikzpicture}[x=9.5cm, y=0.44cm, font=\small]
+  \draw[axe] (0,0) -- (1.06,0) node[right] {$e$};
+  \draw[axe] (0,0) -- (0,11.3) node[above] {$k$};
+  \draw[line width=1.4pt, coulMac] plot[domain=0:0.907, samples=90, variable=\t] ({\t},{1/(1-\t)});
+  \draw[dashed, line width=0.5pt, grisA] (1,0) -- (1,11);
+  \foreach \x/\l in {0.6/{0{,}6},0.8/{0{,}8},0.9/{0{,}9},1/1} \node[below] at (\x,0) {$\l$};
+  \foreach \x/\y/\l in {0.6/2.5/{2{,}5},0.8/5/5,0.9/10/10} {\draw[repere] (\x,0) -- (\x,\y) -- (0,\y); \node[pt=orA] at (\x,\y) {}; \node[left] at (0,\y) {$\l$};}
+\end{tikzpicture}
+```
+
+Le multiplicateur en fonction de la propension à dépenser. Il explose quand $e$ approche de $1$ : c'est le cas limite du @thm-mu-existence.
+
+:::
+
+### Vouloir épargner davantage
+
+::: {#prp-mu-epargne}
+## Le paradoxe de l'épargne
+
+On considère une économie sans État, où l'investissement $I$ est donné et où $C = C_0 + c\,Y$ avec $0 < c < 1$. Si les ménages décident d'épargner $a$ de plus à chaque niveau de revenu, c'est-à-dire si $C_0$ baisse de $a$ (avec $a < C_0 + I$), alors :
+
+1. le revenu d'équilibre baisse de $\dfrac{a}{1-c}$ ;
+2. l'épargne totale **ne change pas**.
+:::
+
+::: {.proof}
+*1.* C'est le @thm-mu-mult avec $\Delta A = -a$ et $e = c$. *2.* Sans État, la @prp-mu-fuites donne $S = I$ à l'équilibre, avant comme après. Or $I$ n'a pas changé.
+:::
+
+**Lecture.** Chacun peut épargner davantage. Tous ensemble ne le peuvent pas, si l'investissement ne suit pas : la dépense que je supprime était le revenu d'un autre, qui épargne moins. Ce qui est vrai d'une personne ne l'est pas d'un pays. C'est l'un des premiers exemples de ce qui sépare la macroéconomie de la microéconomie.
+
+::: {#exm-mu-epargne}
+## Contre-exemple : avec un impôt proportionnel
+
+Dans l'économie de référence, les ménages réduisent $C_0$ de $20$ à $10$. L'épargne totale reste-t-elle la même ?
+:::
+
+**Résolution.** $A = 150$ : $Y^* = 150/0{,}4 = 375$. Impôt : $93{,}75$. Consommation : $10 + 0{,}6 \times 375 = 235$. Épargne : $375 - 93{,}75 - 235 = 46{,}25$.
+
+**Résultat.** L'épargne monte de $40$ à $46{,}25$. Les ménages voulaient $10$ de plus et n'obtiennent que $6{,}25$. Ce gain est exactement le déficit que subit l'État, qui perd $6{,}25$ de recettes : $S + T = I + G$ reste vérifié, $46{,}25 + 93{,}75 = 140$. L'hypothèse « sans État » de la proposition était donc nécessaire.
+
+::: {.attention titre="Quatre confusions fréquentes"}
+- **Confondre propension moyenne et marginale.** Ici, $C/Y = 260/400 = 0{,}65$, mais un dinar de plus n'ajoute que $0{,}6$ de consommation.
+- **Écrire $1/(1-c)$ dans une économie avec impôt.** On trouverait $5$ au lieu de $2{,}5$. La bonne propension est celle de tout le circuit, $e$, pas celle des ménages après impôt, $c$.
+- **Croire que $k$ est un gain gratuit.** Le revenu augmente parce que l'on **produit** davantage, avec du travail et des machines qui étaient inemployés.
+- **Appliquer $k$ à une dépense induite.** Le multiplicateur s'applique à ce qui change **indépendamment** du revenu.
+:::
+## Les tours de dépense {#sec-mu-tours}
+
+La formule compare deux équilibres. Elle ne dit pas comment on va de l'un à l'autre. C'est pourtant ce que l'on veut comprendre : par quel chemin vingt dinars deviennent-ils cinquante ?
+
+### Une somme qui s'arrête
+
+::: {#lem-mu-geom}
+## Somme géométrique
+
+Pour tout nombre $e \neq 1$ et tout entier $n \geq 0$,
+$$1 + e + e^2 + \dots + e^n = \frac{1 - e^{\,n+1}}{1 - e} .$$
+Si $0 \leq e < 1$, cette somme tend vers $\dfrac{1}{1-e}$ quand $n$ tend vers l'infini.
+:::
+
+::: {.proof}
+On note $s_n$ la somme. Alors $s_n - e\,s_n = (1 + e + \dots + e^n) - (e + e^2 + \dots + e^{n+1}) = 1 - e^{\,n+1}$ : tous les termes du milieu s'annulent. On divise par $1 - e \neq 0$. Enfin, $e^{\,n+1}$ tend vers $0$ (**admis**).
+:::
+
+::: {#exm-mu-tours}
+## Suivre les vingt dinars
+
+L'État dépense $20$. À chaque tour, $60\,\%$ de ce qui est reçu est dépensé de nouveau. Calculer les six premiers tours et leur total.
+:::
+
+**Résolution.**
+
+| Tour | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+| Dépense du tour | $20$ | $12$ | $7{,}2$ | $4{,}32$ | $2{,}592$ | $1{,}555$ |
+| Total depuis le début | $20$ | $32$ | $39{,}2$ | $43{,}52$ | $46{,}112$ | $47{,}667$ |
+
+: Les six premiers tours de dépense {#tbl-mu-tours tbl-colwidths="[34,11,11,11,11,11,11]"}
+
+Le total complet est $20 \times \dfrac{1}{1 - 0{,}6} = 50$.
+
+**Résultat.** Une infinité de tours, mais une somme finie, parce que chacun est plus petit que le précédent dans la même proportion. Le tour $0$ est la route ; les suivants sont la consommation qu'elle a fait naître. On retrouve $k = 2{,}5$ sans avoir résolu d'équation.
+
+### Le temps entre dans le modèle
+
+::: {#def-mu-dyn}
+## Ajustement avec retard de dépense
+
+On suppose que la dépense d'une période dépend du revenu de la période **précédente**, et que la production s'ajuste à la dépense :
+$$Y_t = A + e\,Y_{t-1} .$$
+:::
+
+::: {#thm-mu-conv}
+## Convergence vers l'équilibre
+
+Soit $Y^* = \dfrac{A}{1-e}$, avec $e \geq 0$ et $e \neq 1$. Pour tout $t \geq 0$,
+$$Y_t - Y^* = e^{\,t}\,(Y_0 - Y^*) .$$
+
+1. Si $0 \leq e < 1$, $Y_t$ tend vers $Y^*$, quel que soit le point de départ. L'écart est multiplié par $e$ à chaque période.
+2. Si $e > 1$ et $Y_0 \neq Y^*$, l'écart augmente sans limite.
+:::
+
+::: {.proof}
+L'équilibre vérifie $Y^* = A + e\,Y^*$. On retranche cette égalité de $Y_t = A + e\,Y_{t-1}$ : $Y_t - Y^* = e\,(Y_{t-1} - Y^*)$. L'écart est donc une suite géométrique de raison $e$. *1.* et *2.* suivent du comportement de $e^{\,t}$.
+:::
+
+::: {#exm-mu-ajust}
+## La relance, période par période
+
+Le revenu est à $400$. À partir de la période $1$, $G$ passe **durablement** de $100$ à $120$. Calculer $Y_1$ à $Y_5$.
+:::
+
+**Résolution.** $Y_t = 180 + 0{,}6\,Y_{t-1}$, avec $Y_0 = 400$ :
+$$Y_1 = 180 + 240 = 420, \quad Y_2 = 180 + 252 = 432, \quad Y_3 = 439{,}2, \quad Y_4 = 443{,}52, \quad Y_5 = 446{,}112 .$$
+
+*Par la formule.* $Y_5 = 450 + 0{,}6^5 \times (400 - 450) = 450 - 0{,}07776 \times 50 = 446{,}112$.
+
+**Résultat.** Les hausses cumulées, $20$, $32$, $39{,}2$, sont celles du @tbl-mu-tours. Les tours de dépense et l'ajustement dans le temps sont une seule et même suite.
+
+::: {#prp-mu-part}
+## Combien de tours faut-il attendre ?
+
+Après les tours $0$ à $n$, la part de l'effet total déjà obtenue est $1 - e^{\,n+1}$. Pour atteindre une part $p$ (avec $0 < p < 1$ et $0 < e < 1$), le nombre $N$ de tours nécessaires est le plus petit entier tel que
+$$N \geq \frac{\ln(1 - p)}{\ln e} .$$
+:::
+
+::: {.proof}
+La part est le rapport de $\dfrac{1 - e^{\,n+1}}{1-e}$ à $\dfrac{1}{1-e}$. Avec $N = n + 1$ tours, on veut $1 - e^N \geq p$, soit $e^N \leq 1 - p$, soit $N \ln e \leq \ln(1 - p)$. Comme $\ln e < 0$, diviser par $\ln e$ renverse l'inégalité.
+:::
+
+::: {#exm-mu-part}
+## La moitié, puis presque tout
+
+Pour $e = 0{,}6$, combien de tours pour obtenir $50\,\%$, $90\,\%$ et $99\,\%$ de l'effet ? Même question pour $e = 0{,}9$ et $90\,\%$.
+:::
+
+**Résolution.** $\ln 0{,}6 = -0{,}5108$.
+
+- $50\,\%$ : $0{,}6931 / 0{,}5108 = 1{,}36$, donc $2$ tours.
+- $90\,\%$ : $2{,}3026 / 0{,}5108 = 4{,}51$, donc $5$ tours.
+- $99\,\%$ : $4{,}6052 / 0{,}5108 = 9{,}02$, donc $10$ tours.
+
+Pour $e = 0{,}9$ : $2{,}3026 / 0{,}1054 = 21{,}85$, donc $22$ tours.
+
+**Résultat.** Un grand multiplicateur est aussi un multiplicateur **lent**. Si un tour dure un trimestre, l'effet de la route est acquis à $90\,\%$ en un peu plus d'un an quand $e = 0{,}6$, et en plus de cinq ans quand $e = 0{,}9$. Le modèle ne dit pas combien dure un tour.
+
+### Une dépense durable ou une dépense unique
+
+::: {#prp-mu-unique}
+## Effet d'une dépense unique
+
+On part de l'équilibre $Y^*$, avec $0 \leq e < 1$. L'État dépense $\Delta A$ de plus **à la seule période $1$**. Alors, pour $t \geq 1$,
+$$Y_t - Y^* = \Delta A \; e^{\,t-1} .$$
+Le revenu revient à $Y^*$, et la somme des écarts de toutes les périodes est $\dfrac{\Delta A}{1-e}$.
+:::
+
+::: {.proof}
+En période $1$, $Y_1 = A + \Delta A + e\,Y^* = Y^* + \Delta A$. Ensuite, la dépense autonome est de nouveau $A$ : d'après le @thm-mu-conv, l'écart est multiplié par $e$ à chaque période. La somme est donnée par le @lem-mu-geom.
+:::
+
+| Période $t$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | à la fin |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Dépense durable : $Y_t$ | $400$ | $420$ | $432$ | $439{,}2$ | $443{,}5$ | $446{,}1$ | $450$ |
+| Dépense unique : $Y_t$ | $400$ | $420$ | $412$ | $407{,}2$ | $404{,}3$ | $402{,}6$ | $400$ |
+
+: Vingt dinars de plus à chaque période, ou une seule fois {#tbl-mu-durable tbl-colwidths="[30,10,10,10,10,10,10,10]"}
+
+**Lecture.** Le même nombre, $50$, a deux sens. Pour une dépense **durable**, c'est la hausse du revenu **de chaque période**, une fois l'ajustement fini. Pour une dépense **unique**, c'est le total gagné **en tout**, réparti sur plusieurs périodes, et il n'en reste rien ensuite (@fig-mu-durable). Une relance que l'on arrête ne laisse pas un revenu plus élevé.
+
+::: {#fig-mu-durable}
+
+```{=latex}
+\begin{tikzpicture}[x=0.92cm, y=0.082cm, font=\small]
+  \draw[axe] (0,-3) -- (11.2,-3) node[right] {période};
+  \draw[axe] (0,-3) -- (0,58) node[above] {$Y_t$};
+  \foreach \v/\l in {0/400,20/420,50/450} {\draw (0,\v) -- (-0.1,\v) node[left] {\l};}
+  \draw[repere] (0,0) -- (10.8,0); \draw[repere] (0,50) -- (10.8,50);
+  \draw[line width=1.3pt, coulMac] (0,0) \foreach \t in {1,...,10} { -- (\t,{50*(1-0.6^\t)})};
+  \foreach \t in {0,...,10} \fill[coulMac] (\t,{50*(1-0.6^\t)}) circle (1.8pt);
+  \draw[line width=1.3pt, vertA] (0,0) \foreach \t in {1,...,10} { -- (\t,{20*0.6^(\t-1)})};
+  \foreach \t in {1,...,10} \fill[vertA] (\t,{20*0.6^(\t-1)}) circle (1.8pt);
+  \foreach \t in {1,...,10} \node[below] at (\t,-3) {\t};
+  \node[right] at (5.2,41) {dépense durable}; \node[right] at (4.2,9.5) {dépense unique};
+\end{tikzpicture}
+```
+
+Vingt dinars de plus à chaque période, ou une seule fois à la période $1$.
+
+:::
+
+::: {#exm-mu-limite}
+## Contre-exemple : quand rien ne fuit
+
+Reprendre l'ajustement avec $e = 1$, puis $e = 1{,}1$, en partant de $Y_0 = 400$ et avec $A = 20$.
+:::
+
+**Résolution.** *$e = 1$.* $Y_t = 20 + Y_{t-1}$ : $420$, $440$, $460$, et ainsi de suite. Le revenu monte de $20$ par période, sans fin.
+
+*$e = 1{,}1$.* $Y_1 = 20 + 440 = 460$, $Y_2 = 20 + 506 = 526$, $Y_3 = 20 + 578{,}6 = 598{,}6$. Les hausses elles-mêmes augmentent : $60$, $66$, $72{,}6$.
+
+**Résultat.** Sans fuite, une dépense de $20$ ferait croître le revenu indéfiniment, à prix constants. C'est absurde, et c'est le signe que l'hypothèse $e < 1$ porte tout le raisonnement. Dans la réalité, la capacité de production arrêterait la hausse bien avant (@sec-mu-limites).
+
+::: {.portrait nom="Richard Kahn" dates="1905 – 1989" lieux="Hampstead, Cambridge" initiales="RK" image="images/portraits/kahn.jpg" index="Kahn, Richard F."}
+**Compter les emplois, tour après tour.** Né à Hampstead le 10 août 1905, Kahn publie en juin 1931 l'article qui suit les effets successifs de travaux publics. Il compte des **emplois** : combien de personnes, au total, sont embauchées pour une embauche sur le chantier ? Keynes reprend l'argument au chapitre 10 de la *Théorie générale*, lui en attribue l'origine, et compte des **revenus**. Kahn prend sa retraite de l'université en 1972 et meurt à Cambridge le 6 juin 1989.
+
+**Lien avec le chapitre.** Le @lem-mu-geom et l'@exm-mu-tours : une suite infinie de dépenses dont la somme est finie.
+
+::: {.plusloin}
+@Kahn1931 ; @Keynes1936, chapitre 10.
+:::
+:::
+
+::: {.methode titre="Calculer l'effet d'une dépense"}
+1. Séparer ce qui est **autonome** de ce qui dépend du revenu.
+2. Écrire la dépense prévue sous la forme $A + e\,Y$ et lire $e$.
+3. Vérifier que $0 \leq e < 1$. Sinon, s'arrêter : il n'y a pas d'équilibre.
+4. Calculer $k = 1/(1-e)$, puis $\Delta Y = k\,\Delta A$.
+5. Vérifier en recalculant chaque emploi au nouvel équilibre.
+6. Dire si la dépense est durable ou unique, et comparer à la capacité de production.
+:::
+
+La @fig-mu-organigramme résume cette marche à suivre.
+
+::: {#fig-mu-organigramme}
+
+```{=latex}
+\begin{tikzpicture}[node distance=6mm and 13mm, font=\small]
+  \node[boite=bleuA, text width=50mm] (a) {Une dépense change de $\Delta$};
+  \node[decision, below=of a] (b) {Dépend-elle\\ du revenu ?};
+  \node[boite=grisA, right=of b, text width=40mm] (b2) {Elle est déjà dans $e$ :\\ ne pas la multiplier};
+  \node[decision, below=of b] (c) {$0 \leq e < 1$ ?};
+  \node[boite=rougeA, right=of c, text width=40mm] (c2) {Pas d'équilibre :\\ revoir le modèle};
+  \node[boite=vertA, below=of c, text width=50mm] (d) {$\Delta Y = \dfrac{\Delta A}{1-e}$};
+  \node[decision, below=of d] (f) {Capacité\\ suffisante ?};
+  \node[boite=orangeA, right=of f, text width=40mm] (f2) {$Y$ plafonne :\\ les prix montent};
+  \node[boite=orA, below=of f, text width=50mm] (g) {Conclure, et vérifier les emplois};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- node[left] {non} (c); \draw[fleche] (b) -- node[above] {oui} (b2);
+  \draw[fleche] (c) -- node[left] {oui} (d); \draw[fleche] (c) -- node[above] {non} (c2);
+  \draw[fleche] (d) -- (f); \draw[fleche] (f) -- node[left] {oui} (g); \draw[fleche] (f) -- node[above] {non} (f2);
+\end{tikzpicture}
+```
+
+Organigramme : de la dépense à son effet sur le revenu.
+
+:::
+
+## L'État dans le circuit {#sec-mu-etat}
+
+On ouvre maintenant la boîte $e$, pour y voir l'impôt.
+
+### Un multiplicateur pour chaque instrument
+
+::: {#def-mu-impot}
+## Impôt et revenu disponible
+
+L'impôt net des transferts est $T = T_0 + t\,Y$. Le **montant forfaitaire** $T_0$ ne dépend pas du revenu ; il est négatif si l'État verse plus de transferts fixes qu'il ne prélève de taxes fixes. Le **taux** $t$ vérifie $0 \leq t < 1$. Le **revenu disponible** est $Y_d = Y - T$, et la consommation est
+$$C = C_0 + c\,Y_d, \qquad 0 < c < 1 .$$
+:::
+
+::: {#thm-mu-etat}
+## Équilibre et multiplicateurs avec État
+
+Sous ces hypothèses, et si la dépense autonome est positive, l'équilibre est unique :
+$$Y^* = \frac{C_0 - c\,T_0 + I + G}{1 - c(1-t)} .$$
+Les multiplicateurs des dépenses publiques et de l'impôt forfaitaire sont
+$$k_G = \frac{1}{1 - c(1-t)}, \qquad k_T = \frac{-c}{1 - c(1-t)} = -c\,k_G .$$
+:::
+
+::: {.proof}
+$C = C_0 + c\,(Y - T_0 - t\,Y) = C_0 - c\,T_0 + c(1-t)\,Y$. La dépense prévue est donc $A + e\,Y$, avec
+$$A = C_0 - c\,T_0 + I + G, \qquad e = c(1-t) .$$
+Comme $0 < c < 1$ et $0 < 1 - t \leq 1$, on a $0 < e < 1$ et le @thm-mu-existence s'applique. Une hausse de $G$ augmente $A$ d'autant. Une hausse de $T_0$ de $1$ diminue $A$ de $c$. On conclut par le @thm-mu-mult.
+:::
+
+**Lecture, élément par élément.**
+
+- $c(1-t)$ : sur un dinar gagné, $1 - t$ reste après impôt, et une part $c$ de ce reste est dépensée. Avec $c = 0{,}8$ et $t = 0{,}25$ : $0{,}8 \times 0{,}75 = 0{,}6$.
+- $-c$ dans $k_T$ : un dinar d'impôt en moins n'est pas dépensé en entier. Les ménages en épargnent une partie **dès le premier tour**.
+
+::: {#cor-mu-compare}
+## Dépenser ou réduire l'impôt
+
+Pour le même montant, une dépense publique augmente davantage le revenu qu'une baisse d'impôt forfaitaire ou une hausse de transfert : $|k_T| < k_G$.
+:::
+
+::: {.proof}
+$|k_T| = c\,k_G$ et $0 < c < 1$.
+:::
+
+::: {#exm-mu-instruments}
+## Vingt dinars, trois usages
+
+Dans l'économie de référence ($c = 0{,}8$, $t = 0{,}25$), comparer (a) $20$ de routes, (b) $20$ de transferts aux ménages, (c) $20$ de transferts à des ménages qui n'en dépensent rien.
+:::
+
+**Résolution.** (a) $\Delta Y = 2{,}5 \times 20 = 50$. (b) Premier tour : $0{,}8 \times 20 = 16$, puis $\Delta Y = 2{,}5 \times 16 = 40$. (c) Premier tour nul : $\Delta Y = 0$.
+
+**Résultat.** Ce qui compte n'est pas la somme versée, mais ce qui en est dépensé au premier tour. Ce classement ne dit pas quelle politique est la **meilleure** : une route inutile a le même multiplicateur qu'une école.
+
+### L'impôt qui amortit
+
+::: {#prp-mu-amortit}
+## Le taux d'impôt réduit le multiplicateur
+
+Pour $c$ fixé, $k_G$ est une fonction strictement décroissante de $t$. Un même choc sur l'investissement déplace donc moins le revenu quand le taux d'impôt est plus élevé.
+:::
+
+::: {.proof}
+$1 - c(1-t) = 1 - c + c\,t$ est strictement croissant en $t$ et positif : son inverse est strictement décroissant.
+:::
+
+::: {#exm-mu-amortit}
+## La même crise dans deux pays
+
+L'investissement chute de $10$. Comparer un pays sans impôt proportionnel ($t = 0$) et l'économie de référence ($t = 0{,}25$), avec $c = 0{,}8$ dans les deux cas.
+:::
+
+**Résolution.** Sans impôt proportionnel, $k = 1/0{,}2 = 5$ et $\Delta Y = -50$. Avec $t = 0{,}25$, $k = 2{,}5$ et $\Delta Y = -25$.
+
+**Résultat.** L'impôt absorbe la moitié du choc sans qu'aucune décision soit prise : quand le revenu baisse, les prélèvements baissent aussi. On parle de **stabilisateur automatique**. Le revers est qu'il amortit aussi les relances.
+
+::: {#fig-mu-pivot}
+
+```{=latex}
+\begin{tikzpicture}[x=0.072cm, y=0.05cm, font=\small]
+  \begin{scope}[shift={(-310,-310)}]
+  \draw[axe] (310,310) -- (446,310) node[right] {$Y$};
+  \draw[axe] (310,310) -- (310,446) node[above] {dépense};
+  \draw[line width=0.9pt, grisA] (310,310) -- (438,438);
+  \draw[line width=1.3pt, coulMac] (310,346) -- (434,420.4) node[right, yshift=-2pt] {$t = 0{,}25$};
+  \draw[line width=1.3pt, coulMac, dashed] (310,336) -- (434,410.4);
+  \draw[line width=1.3pt, bleuA] (310,328) -- (434,427.2) node[right, yshift=3pt] {$t = 0$};
+  \draw[line width=1.3pt, bleuA, dashed] (310,318) -- (434,417.2);
+  \draw[repere] (400,310) -- (400,400); \draw[repere] (375,310) -- (375,375); \draw[repere] (350,310) -- (350,350);
+  \node[pt=orA] at (400,400) {}; \node[pt=coulMac] at (375,375) {}; \node[pt=bleuA] at (350,350) {};
+  \node[below] at (400,310) {400}; \node[below] at (375,310) {375}; \node[below] at (350,310) {350};
+  \end{scope}
+\end{tikzpicture}
+```
+
+Deux économies partent du même revenu, $400$. L'investissement baisse de $10$ (droites en tirets). La droite la plus pentue, sans impôt proportionnel, déplace l'équilibre deux fois plus loin.
+
+:::
+
+### La relance se paie-t-elle toute seule ?
+
+::: {#prp-mu-deficit}
+## Effet sur le budget
+
+Si $G$ augmente de $\Delta G > 0$, à taux d'impôt inchangé, le solde budgétaire $B = T - G$ varie de
+$$\Delta B = - \frac{(1-c)(1-t)}{1 - c(1-t)}\;\Delta G .$$
+Il se dégrade toujours, mais de moins que $\Delta G$ dès que $t > 0$.
+:::
+
+::: {.proof}
+$\Delta T = t\,\Delta Y = t\,k_G\,\Delta G$. Donc $\Delta B = (t\,k_G - 1)\,\Delta G$, et
+$$t\,k_G - 1 = \frac{t - 1 + c(1-t)}{1 - c(1-t)} = -\frac{(1-t)(1-c)}{1 - c(1-t)} .$$
+Le numérateur est positif car $c < 1$ et $t < 1$. Enfin, $\Delta B > -\Delta G$ équivaut à $t\,k_G > 0$, soit $t > 0$.
+:::
+
+::: {#exm-mu-deficit}
+## Le coût net de la route
+
+Calculer le déficit créé par la route de $20$. Pour quelles valeurs de $c$ et de $t$ la relance se financerait-elle entièrement ?
+:::
+
+**Résolution.** $\Delta T = 0{,}25 \times 50 = 12{,}5$, donc $\Delta B = 12{,}5 - 20 = -7{,}5$. Par la formule : $-\dfrac{0{,}2 \times 0{,}75}{0{,}4} \times 20 = -7{,}5$.
+
+Pour avoir $\Delta B = 0$, il faudrait $c = 1$ ou $t = 1$ : que les ménages dépensent tout, ou que l'État prenne tout.
+
+**Résultat.** Dans ce modèle, une relance réduit son propre coût sans jamais l'annuler. Où passent les $7{,}5$ qui manquent ? Dans l'épargne : les ménages épargnent $0{,}2 \times 0{,}75 \times 50 = 7{,}5$ de plus. Le déficit de l'État est leur épargne nouvelle.
+
+### Dépenser sans déficit
+
+Supposons que l'État refuse tout déficit. Il augmente ses dépenses et ses impôts du même montant. On attendrait un effet nul : il prend d'une main ce qu'il donne de l'autre. C'est la réponse « rien » de l'introduction.
+
+::: {#thm-mu-haavelmo}
+## Budget équilibré (Haavelmo)
+
+On suppose l'économie fermée, $C = C_0 + c\,(Y - T)$ avec $0 < c < 1$, et $I$ donné. Si les dépenses publiques et le total des impôts augmentent du même montant $b$, alors
+$$\Delta Y = b .$$
+Le multiplicateur du budget équilibré est égal à $1$, **quelle que soit** la valeur de $c$, et la consommation ne change pas.
+:::
+
+::: {.proof}
+$\Delta Y = \Delta C + \Delta G = c\,(\Delta Y - b) + b$. Donc $(1 - c)\,\Delta Y = (1 - c)\,b$. Comme $c \neq 1$, $\Delta Y = b$. Alors $\Delta Y_d = \Delta Y - \Delta T = 0$, donc $\Delta C = 0$.
+:::
+
+**Seconde démonstration, par les tours.** Au premier tour, la route ajoute $b$ ; l'impôt retire $c\,b$ de consommation. Il reste $(1-c)\,b$. Les tours suivants multiplient ce reste par $1 + c + c^2 + \dots = 1/(1-c)$. Le total est $b$.
+
+**Lecture.** L'État dépense **tout** ce qu'il prend. Les ménages n'en auraient dépensé qu'une part $c$ et épargné le reste. L'opération transforme donc de l'épargne en dépense. Le résultat ne tient pas à la générosité de l'État, mais à cette différence entre les deux propensions.
+
+::: {#exm-mu-haavelmo}
+## Une route entièrement financée
+
+Dans l'économie de référence, $G$ passe à $120$ et l'État ajuste son taux d'impôt pour que le budget reste équilibré. Trouver le revenu et le taux.
+:::
+
+**Résolution.** D'après le @thm-mu-haavelmo, $\Delta Y = 20$ : $Y^* = 420$. Les impôts doivent atteindre $120$, donc $t = 120/420 = 28{,}57\,\%$.
+
+*Vérification.* $Y_d = 420 - 120 = 300$, comme avant. $C = 20 + 0{,}8 \times 300 = 260$, et $260 + 40 + 120 = 420$.
+
+**Résultat.** La même route donne $50$ si elle est financée par le déficit, $20$ si elle l'est par l'impôt. Le théorème porte sur le montant **total** des impôts : peu importe qu'il monte par le taux ou par un forfait.
+
+::: {.portrait nom="Trygve Haavelmo" dates="1911 – 1999" lieux="Skedsmo, Oslo" initiales="TH" image="images/portraits/haavelmo.jpg" index="Haavelmo, Trygve"}
+**Un économètre devant un paradoxe.** Né à Skedsmo, en Norvège, le 13 décembre 1911, il est diplômé de l'Université d'Oslo en 1933. Il passe les années de guerre aux États-Unis, où il travaille notamment à New York, puis à Washington. Il est professeur à l'Université d'Oslo de 1948 à 1979. Il reçoit en 1989 le prix de la Banque de Suède en sciences économiques, pour avoir clarifié les fondements probabilistes de l'économétrie et pour ses analyses des structures économiques simultanées.
+
+**Lien avec le chapitre.** Le @thm-mu-haavelmo porte son nom depuis son article de 1945.
+
+::: {.plusloin}
+@Haavelmo1945 ; notice et curriculum vitae de la Fondation Nobel [@NobelHaavelmo].
+:::
+:::
+
+::: {#exm-mu-cibles}
+## Contre-exemple : tout le monde n'a pas la même propension
+
+L'État prélève $20$ sur des ménages dont la propension à consommer est $0{,}5$ et les **verse** à des ménages dont la propension est $0{,}9$. Il n'achète rien. On garde $k_G = 2{,}5$ pour les tours suivants. Quel est l'effet sur le revenu ?
+:::
+
+**Résolution.** Premier tour : $0{,}9 \times 20 - 0{,}5 \times 20 = 8$. Puis $\Delta Y = 2{,}5 \times 8 = 20$.
+
+**Résultat.** Un simple transfert, à budget équilibré, augmente ici le revenu de $20$. Avec une même propension partout, l'effet serait nul. Le théorème suppose un seul type de ménage ; dès qu'on lève cette hypothèse, **qui paie et qui reçoit** devient décisif.
+
+::: {.interpretation titre="Les trois réponses de l'introduction"}
+| Réponse | Situation où elle est exacte |
+|:--|:--|
+| Vingt | Dépense financée entièrement par l'impôt, économie fermée |
+| Rien | Transfert à des ménages qui épargnent tout, ou achat entièrement importé (@sec-mu-ouverte) |
+| Plus de vingt | Dépense financée par le déficit, avec des ressources inemployées |
+:::
+
+## L'économie ouverte {#sec-mu-ouverte}
+
+### Les importations sont une fuite
+
+::: {#def-mu-import}
+## Propension marginale à importer
+
+Les importations sont $M = M_0 + m\,Y$, où $m \geq 0$ est la **propension marginale à importer** : la part d'un dinar de revenu supplémentaire qui est dépensée à l'étranger. Les exportations $X$ dépendent du revenu des autres pays ; elles sont autonomes.
+:::
+
+La demande adressée aux producteurs **nationaux** est maintenant $C + I + G + X - M$.
+
+::: {#thm-mu-ouverte}
+## Multiplicateur en économie ouverte
+
+Si la dépense autonome $A = C_0 - c\,T_0 + I + G + X - M_0$ est positive et si $0 \leq m \leq c(1-t)$, alors
+$$Y^* = \frac{A}{1 - c(1-t) + m}, \qquad k = \frac{1}{1 - c(1-t) + m} .$$
+:::
+
+::: {.proof}
+La dépense prévue en biens nationaux est $A + \big(c(1-t) - m\big)\,Y$. On applique le @thm-mu-existence et le @thm-mu-mult avec $e = c(1-t) - m$, compris entre $0$ et $1$.
+:::
+
+::: {#prp-mu-somme}
+## Le multiplicateur est l'inverse des fuites
+
+Un dinar de revenu supplémentaire se partage entre l'impôt, l'épargne, les importations et la dépense nationale. Les trois premières parts sont les **fuites marginales**, et
+$$k = \frac{1}{\underbrace{t}_{\text{impôt}} + \underbrace{(1-c)(1-t)}_{\text{épargne}} + \underbrace{m}_{\text{importations}}} .$$
+:::
+
+::: {.proof}
+$t + (1-c)(1-t) = t + (1-t) - c(1-t) = 1 - c(1-t)$. On ajoute $m$ et l'on reconnaît le dénominateur du @thm-mu-ouverte.
+:::
+
+C'est la formule à retenir : elle contient toutes les autres. Pour l'économie fermée sans État, il ne reste que l'épargne ; on retrouve $1/(1-c)$.
+
+::: {#exm-mu-ouverte}
+## L'économie de référence s'ouvre
+
+On ajoute à l'économie de référence $X = 40$ et $M = 0{,}1\,Y$. Vérifier que l'équilibre est toujours $400$, puis calculer l'effet de $\Delta G = 20$.
+:::
+
+**Résolution.** $A = 20 + 40 + 100 + 40 = 200$ et $1 - 0{,}6 + 0{,}1 = 0{,}5$ : $Y^* = 400$. Le multiplicateur est $k = 2$, donc $\Delta Y = 40$ et $Y^* = 440$.
+
+*Vérification.* $C = 20 + 0{,}6 \times 440 = 284$, $M = 44$, et $284 + 40 + 120 + 40 - 44 = 440$.
+
+**Résultat.** Un dinar supplémentaire se partage en $25$ centimes d'impôt, $15$ d'épargne, $10$ d'importations et $50$ de dépense nationale (@fig-mu-fuites). Dix centimes de fuite de plus ont fait passer le multiplicateur de $2{,}5$ à $2$.
+
+::: {#fig-mu-fuites}
+
+```{=latex}
+\begin{tikzpicture}[x=12.6cm, y=1cm, font=\small]
+  \fill[coulMac!75] (0,0) rectangle (0.5,0.95);
+  \fill[bleuA!55] (0.5,0) rectangle (0.75,0.95);
+  \fill[vertA!55] (0.75,0) rectangle (0.9,0.95);
+  \fill[orangeA!60] (0.9,0) rectangle (1,0.95);
+  \draw[encre, line width=0.7pt] (0,0) rectangle (1,0.95);
+  \node[white] at (0.25,0.47) {\textbf{dépense nationale : 0,50}};
+  \node at (0.625,0.47) {impôt : 0,25}; \node at (0.825,0.47) {ép. : 0,15}; \node at (0.95,0.47) {0,10};
+  \draw[grisA, line width=0.4pt] (0.95,0.95) -- (0.95,1.25) node[above, black] {importations};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}] (0.5,-0.12) -- (1,-0.12) node[midway, below=5pt] {fuites : $0{,}50$, donc $k = 1/0{,}50 = 2$};
+  \draw[->, line width=0.9pt, coulMac] (0.25,-0.1) .. controls (0.25,-1.1) and (0.02,-1.1) .. (0.02,-0.1) node[pos=0.5, below, black] {tour suivant};
+\end{tikzpicture}
+```
+
+Le partage d'un dinar de revenu supplémentaire. Seule la partie de gauche revient dans le circuit national.
+
+:::
+
+| Économie | Fuites marginales | $e$ | $k$ | Effet de $\Delta G = 20$ |
+|:--|:--|:-:|:-:|:-:|
+| Fermée, sans impôt proportionnel | épargne $0{,}20$ | $0{,}8$ | $5$ | $100$ |
+| Fermée, $t = 0{,}25$ | $0{,}25 + 0{,}15$ | $0{,}6$ | $2{,}5$ | $50$ |
+| Ouverte, $m = 0{,}10$ | $0{,}25 + 0{,}15 + 0{,}10$ | $0{,}5$ | $2$ | $40$ |
+| Très ouverte, $m = 0{,}35$ | $0{,}25 + 0{,}15 + 0{,}35$ | $0{,}25$ | $1{,}33$ | $26{,}7$ |
+
+: La même route dans quatre économies, avec $c = 0{,}8$ {#tbl-mu-quatre tbl-colwidths="[34,28,9,9,20]"}
+
+### Acheter à l'étranger dès le premier tour
+
+::: {#prp-mu-importdirect}
+## Contenu en importations de la dépense
+
+Si une part $\mu$ de la dépense $\Delta G$ sert à acheter directement des biens importés, avec $0 \leq \mu \leq 1$, alors
+$$\Delta Y = (1 - \mu)\,k\,\Delta G .$$
+:::
+
+::: {.proof}
+La demande adressée aux producteurs nationaux n'augmente au premier tour que de $(1-\mu)\,\Delta G$. C'est ce montant que le @thm-mu-ouverte multiplie.
+:::
+
+::: {#exm-mu-equipement}
+## Des salaires ou des machines
+
+Avec $k = 2$, comparer $20$ de salaires versés dans le pays et $20$ d'équipement importé à $90\,\%$.
+:::
+
+**Résolution.** Salaires d'agents publics : c'est un achat de services produits dans le pays, $\Delta Y = 2 \times 20 = 40$. Équipement : $\Delta Y = 0{,}1 \times 2 \times 20 = 4$.
+
+**Résultat.** Dix fois moins, pour la même somme inscrite au budget. Dans une économie qui importe l'essentiel de ses machines, **la composition** de la dépense compte plus que son montant. Il ne faut pas en conclure que l'équipement est un mauvais choix : il peut augmenter la capacité de production future, ce que ce modèle de court terme ignore.
+
+### Le budget équilibré, une fois la frontière ouverte
+
+::: {#prp-mu-haavelmo-ouvert}
+## Haavelmo en économie ouverte
+
+Sous les hypothèses du @thm-mu-haavelmo, mais avec des importations $M = M_0 + m\,Y$ et $m > 0$, une hausse équilibrée $b$ du budget donne
+$$\Delta Y = \frac{1 - c}{1 - c + m}\;b < b .$$
+:::
+
+::: {.proof}
+$\Delta Y = c\,(\Delta Y - b) + b - m\,\Delta Y$, donc $(1 - c + m)\,\Delta Y = (1 - c)\,b$.
+:::
+
+Avec $c = 0{,}8$, $m = 0{,}1$ et $b = 20$ : $\Delta Y = \dfrac{0{,}2}{0{,}3} \times 20 = 13{,}3$. Le « multiplicateur égal à un » était donc un résultat d'économie **fermée**. Cette hypothèse, souvent oubliée, est la première à vérifier avant de citer le théorème.
+
+### Les deux déficits
+
+::: {#prp-mu-jumeaux}
+## Une identité entre trois soldes
+
+À tout équilibre d'une économie ouverte,
+$$\underbrace{(S - I)}_{\text{ménages et entreprises}} + \underbrace{(T - G)}_{\text{État}} = \underbrace{X - M}_{\text{reste du monde}} .$$
+Si $G$ augmente de $\Delta G$, le solde extérieur varie de $-m\,k\,\Delta G$.
+:::
+
+::: {.proof}
+$Y = C + S + T$ par définition de l'épargne, et $Y = C + I + G + X - M$ à l'équilibre : on égalise et l'on range. Pour la seconde partie, $X$ est donné et $\Delta M = m\,\Delta Y$.
+:::
+
+::: {#exm-mu-jumeaux}
+## Qui finance la route ?
+
+Dans l'économie ouverte de l'@exm-mu-ouverte, calculer les trois soldes après la relance.
+:::
+
+**Résolution.** $T = 0{,}25 \times 440 = 110$, donc $T - G = 110 - 120 = -10$. $S = 440 - 110 - 284 = 46$, donc $S - I = 6$. $X - M = 40 - 44 = -4$.
+
+**Résultat.** $6 - 10 = -4$ : l'identité est vérifiée. Le déficit public de $10$ est financé pour $6$ par l'épargne nationale et pour $4$ par le reste du monde. L'identité est toujours vraie ; elle ne dit pas à elle seule quel solde **cause** l'autre.
+
+::: {.retenir}
+Le multiplicateur est l'inverse de la somme des fuites marginales : impôt, épargne, importations. Tout ce qui fait fuir la dépense hors du circuit national le réduit.
+:::
+## Le circuit en matrices {#sec-mu-matrices}
+
+*Cette section est facultative en première année. Elle demande de savoir multiplier et inverser une matrice $3 \times 3$. Le reste du chapitre ne l'utilise pas.*
+
+Jusqu'ici, un dinar était un dinar, où qu'il soit dépensé. Mais une route fait travailler la construction, une aide alimentaire l'agriculture. Le multiplicateur est-il le même ? Et **qui** en profite ?
+
+### Trois branches qui dépendent les unes des autres
+
+::: {#def-mu-matrice}
+## Matrice des propensions
+
+On partage l'économie en trois branches : agriculture (1), industrie (2), services (3). Quand le revenu de la branche $j$ augmente de $1$, ceux qui le reçoivent dépensent $e_{ij}$ de plus en produits de la branche $i$. On range ces nombres, tous positifs ou nuls, dans une matrice, et les revenus et les dépenses autonomes dans deux colonnes :
+$$E = \begin{pmatrix} e_{11} & e_{12} & e_{13} \\ e_{21} & e_{22} & e_{23} \\ e_{31} & e_{32} & e_{33} \end{pmatrix}, \qquad y = \begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}, \qquad a = \begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix} .$$
+:::
+
+**Lecture.** La **colonne** $j$ dit où va l'argent gagné dans la branche $j$. Sa somme $e_{1j} + e_{2j} + e_{3j}$ est la propension à dépenser de cette branche. La **ligne** $i$ dit d'où viennent les clients de la branche $i$. L'équilibre de chaque branche s'écrit $y_i = a_i + e_{i1}\,y_1 + e_{i2}\,y_2 + e_{i3}\,y_3$, c'est-à-dire
+$$y = a + E\,y .$$
+C'est mot pour mot $Y = A + e\,Y$, avec des colonnes à la place des nombres.
+
+::: {#thm-mu-matrice}
+## Le multiplicateur comme matrice
+
+On suppose que tous les coefficients de $E$ sont positifs ou nuls et que la somme de chaque colonne est inférieure ou égale à un même nombre $q < 1$. Alors :
+
+1. la matrice $I_3 - E$ est inversible ;
+2. son inverse est la somme de tous les tours de dépense : $(I_3 - E)^{-1} = I_3 + E + E^2 + E^3 + \cdots$ ;
+3. pour toute dépense autonome $a$, l'équilibre est unique : $y = (I_3 - E)^{-1}\,a$. Si les coefficients de $a$ sont positifs ou nuls, ceux de $y$ aussi.
+:::
+
+::: {.proof}
+*Les puissances tendent vers zéro.* Soit $x$ une colonne à coefficients positifs, de somme $\sigma$. La somme des coefficients de $E\,x$ est $\sum_j (\sum_i e_{ij})\,x_j \leq q\,\sigma$. En répétant, la somme des coefficients de $E^n x$ est au plus $q^n \sigma$, qui tend vers $0$. En prenant pour $x$ chacune des colonnes de $I_3$, on voit que tous les coefficients de $E^n$ tendent vers $0$.
+
+*La somme existe.* On pose $S_n = I_3 + E + \dots + E^n$. Ses coefficients augmentent avec $n$, et chaque colonne a une somme au plus égale à $1 + q + \dots + q^n \leq \dfrac{1}{1-q}$. Ils sont croissants et majorés, donc ils convergent (**admis**). On note $S$ la limite.
+
+*C'est l'inverse.* Comme dans le @lem-mu-geom, les termes du milieu s'annulent : $(I_3 - E)\,S_n = S_n\,(I_3 - E) = I_3 - E^{\,n+1}$. À la limite, $(I_3 - E)\,S = S\,(I_3 - E) = I_3$.
+
+*3.* $y = a + E\,y$ s'écrit $(I_3 - E)\,y = a$. On multiplie par $S$, dont tous les coefficients sont positifs ou nuls.
+:::
+
+::: {#exm-mu-matrice}
+## Trois branches, à la main
+
+Soit
+$$E = \begin{pmatrix} 0{,}2 & 0{,}1 & 0{,}1 \\ 0{,}2 & 0{,}3 & 0{,}2 \\ 0{,}2 & 0{,}2 & 0{,}3 \end{pmatrix}, \qquad a = \begin{pmatrix} 40 \\ 60 \\ 60 \end{pmatrix} .$$
+Calculer $(I_3 - E)^{-1}$, puis l'équilibre.
+:::
+
+**Résolution.** *Vérifier l'hypothèse.* Chaque colonne a pour somme $0{,}6$, inférieure à $1$.
+
+*Écrire la matrice à inverser.*
+$$I_3 - E = \begin{pmatrix} 0{,}8 & -0{,}1 & -0{,}1 \\ -0{,}2 & 0{,}7 & -0{,}2 \\ -0{,}2 & -0{,}2 & 0{,}7 \end{pmatrix} .$$
+
+*Déterminant*, en développant selon la première ligne :
+$$0{,}8\,(0{,}49 - 0{,}04) - (-0{,}1)\,(-0{,}14 - 0{,}04) + (-0{,}1)\,(0{,}04 + 0{,}14) = 0{,}36 - 0{,}018 - 0{,}018 = 0{,}324 .$$
+
+*Cofacteurs.* Le premier est $0{,}49 - 0{,}04 = 0{,}45$. Les huit autres se calculent de même. La transposée de leur matrice, divisée par $0{,}324$, donne l'inverse :
+$$(I_3 - E)^{-1} = \frac{1}{0{,}324} \begin{pmatrix} 0{,}45 & 0{,}09 & 0{,}09 \\ 0{,}18 & 0{,}54 & 0{,}18 \\ 0{,}18 & 0{,}18 & 0{,}54 \end{pmatrix} = \begin{pmatrix} 1{,}389 & 0{,}278 & 0{,}278 \\ 0{,}556 & 1{,}667 & 0{,}556 \\ 0{,}556 & 0{,}556 & 1{,}667 \end{pmatrix} .$$
+
+*Équilibre.*
+$$y_1 = 1{,}389 \times 40 + 0{,}278 \times 120 = 88{,}9, \qquad y_2 = y_3 = 0{,}556 \times 40 + 1{,}667 \times 60 + 0{,}556 \times 60 = 155{,}6 .$$
+
+**Résultat.** Le revenu total est $88{,}9 + 155{,}6 + 155{,}6 = 400$ (aux arrondis près). C'est l'économie de référence, vue de plus près.
+
+::: {#fig-mu-branches}
+
+```{=latex}
+\begin{tikzpicture}[font=\small, >={Stealth[length=2mm]}]
+  \node[boite=vertA, text width=25mm] (a) at (0,0) {\textbf{Agriculture}\\ fuite : $0{,}4$};
+  \node[boite=bleuA, text width=25mm] (i) at (7.4,0) {\textbf{Industrie}\\ fuite : $0{,}4$};
+  \node[boite=orangeA, text width=25mm] (s) at (3.7,-3.7) {\textbf{Services}\\ fuite : $0{,}4$};
+  \draw[->, line width=1.4pt, vertA] (a.10) -- node[above] {$0{,}2$} (i.170);
+  \draw[->, line width=0.8pt, bleuA] (i.190) -- node[below] {$0{,}1$} (a.350);
+  \draw[->, line width=1.4pt, vertA] (a.300) -- node[right] {$0{,}2$} (s.110);
+  \draw[->, line width=0.8pt, orangeA] (s.150) -- node[left] {$0{,}1$} (a.255);
+  \draw[->, line width=1.4pt, bleuA] (i.285) -- node[right] {$0{,}2$} (s.30);
+  \draw[->, line width=1.4pt, orangeA] (s.70) -- node[left] {$0{,}2$} (i.240);
+  \draw[->, line width=1.4pt, vertA] (a.north west) to[out=130, in=60, looseness=4] node[above] {$0{,}2$} (a.north);
+  \draw[->, line width=2pt, bleuA] (i.north) to[out=120, in=50, looseness=4] node[above] {$0{,}3$} (i.north east);
+  \draw[->, line width=2pt, orangeA] (s.south west) to[out=230, in=300, looseness=4] node[below] {$0{,}3$} (s.south);
+\end{tikzpicture}
+```
+
+La matrice $E$ dessinée. Une flèche de l'industrie vers l'agriculture, marquée $0{,}1$, est la part d'un dinar gagné dans l'industrie qui achète des produits agricoles. Les flèches qui sortent d'une branche et sa fuite totalisent $1$.
+
+:::
+
+**Lire une colonne de l'inverse.** La première colonne, $(1{,}389 ; 0{,}556 ; 0{,}556)$, est l'effet d'un dinar dépensé dans l'agriculture : $1{,}389$ pour l'agriculture, $0{,}556$ pour chacune des deux autres. Sa somme, $2{,}5$, est le multiplicateur total.
+
+### Où faut-il dépenser ?
+
+::: {#prp-mu-colonnes}
+## Quand la branche n'a pas d'importance
+
+Si toutes les colonnes de $E$ ont la même somme $e < 1$, alors une dépense d'un dinar augmente le revenu **total** de $\dfrac{1}{1-e}$, quelle que soit la branche où elle est faite.
+:::
+
+::: {.proof}
+On note $u = (1 \;\; 1 \;\; 1)$. Multiplier à gauche par $u$ additionne les lignes : l'hypothèse s'écrit $u\,E = e\,u$. Donc $u\,(I_3 - E) = (1 - e)\,u$, et en multipliant à droite par l'inverse, $u\,(I_3 - E)^{-1} = \dfrac{1}{1-e}\,u$. Or $u\,(I_3 - E)^{-1}$ est la ligne des sommes des colonnes de l'inverse.
+:::
+
+::: {#exm-mu-branche}
+## Même total, partage différent
+
+Dans l'exemple précédent, comparer $20$ dépensés dans l'agriculture et $20$ dépensés dans l'industrie.
+:::
+
+**Résolution.** On multiplie par $20$ la première, puis la deuxième colonne de l'inverse.
+
+| | Agriculture | Industrie | Services | Total |
+|:--|:-:|:-:|:-:|:-:|
+| $20$ dans l'agriculture | $27{,}8$ | $11{,}1$ | $11{,}1$ | $50$ |
+| $20$ dans l'industrie | $5{,}6$ | $33{,}3$ | $11{,}1$ | $50$ |
+
+: Une même somme, deux répartitions {#tbl-mu-branche}
+
+**Résultat.** Le total est $50$ dans les deux cas : le modèle à un seul secteur ne se trompait pas. Mais il ne disait rien de la répartition, qui change beaucoup.
+
+::: {#exm-mu-inegales}
+## Contre-exemple : des branches qui dépensent différemment
+
+Soit $E' = \begin{pmatrix} 0{,}1 & 0{,}1 & 0{,}2 \\ 0{,}2 & 0{,}3 & 0{,}2 \\ 0{,}1 & 0{,}2 & 0{,}4 \end{pmatrix}$. Calculer le multiplicateur total de chaque branche.
+:::
+
+**Résolution.** Les sommes des colonnes sont $0{,}4$, $0{,}6$ et $0{,}8$ : la @prp-mu-colonnes ne s'applique pas. On cherche $m_1, m_2, m_3$, les effets totaux d'un dinar dans chaque branche. Un dinar dans la branche $j$ y crée un revenu de $1$, puis des dépenses $e_{ij}$ dans chaque branche $i$, dont l'effet total est $m_i$ :
+$$\begin{cases} m_1 = 1 + 0{,}1\,m_1 + 0{,}2\,m_2 + 0{,}1\,m_3 \\ m_2 = 1 + 0{,}1\,m_1 + 0{,}3\,m_2 + 0{,}2\,m_3 \\ m_3 = 1 + 0{,}2\,m_1 + 0{,}2\,m_2 + 0{,}4\,m_3 \end{cases}$$
+La solution est $m_1 = \dfrac{35}{17} \approx 2{,}06$, $m_2 = \dfrac{45}{17} \approx 2{,}65$, $m_3 = \dfrac{55}{17} \approx 3{,}24$. On la vérifie dans la première équation : $\dfrac{17 + 3{,}5 + 9 + 5{,}5}{17} = \dfrac{35}{17}$.
+
+**Résultat.** Un dinar dépensé dans les services rapporte ici plus d'une fois et demie ce que rapporte un dinar dépensé dans l'agriculture. Quand les branches n'ont pas les mêmes fuites, « le » multiplicateur n'existe pas : il y en a un par branche.
+
+::: {.passerelles}
+La matrice $(I - E)^{-1}$ a la forme de l'**inverse de Leontief** du tableau entrées-sorties [@Leontief1936]. La différence est dans ce que l'on compte : Leontief suit les achats de matières et de composants entre branches ; ici, on suit la dépense des **revenus**. Les deux mécanismes s'ajoutent, et le volume « Entrées-sorties et comptabilité sociale » les réunit.
+
+L'équation $Y_t = A + e\,Y_{t-1}$ est la plus simple des récurrences. Le volume « Mathématiques du temps » étudie les suivantes, dont l'oscillateur de Samuelson.
+:::
+
+## Ce que le modèle ne dit pas {#sec-mu-limites}
+
+### La capacité de production
+
+::: {#prp-mu-capacite}
+## Une relance plafonnée
+
+On suppose que l'économie ne peut pas produire plus de $\bar Y$, avec $\bar Y \geq Y^*$. Une hausse $\Delta A > 0$ de la dépense autonome augmente la production de
+$$\min\left(\frac{\Delta A}{1-e},\; \bar Y - Y^*\right) .$$
+Si le premier terme est le plus grand, il reste au revenu $\bar Y$ une demande que l'on ne peut pas servir :
+$$Z(\bar Y) - \bar Y = \Delta A - (1-e)\,(\bar Y - Y^*) .$$
+:::
+
+::: {.proof}
+Si le nouvel équilibre ne dépasse pas $\bar Y$, il est atteint. Sinon, la production s'arrête à $\bar Y$. La nouvelle dépense prévue y vaut $A + \Delta A + e\,\bar Y$, et $A = (1-e)\,Y^*$ : on retranche $\bar Y$.
+:::
+
+::: {#exm-mu-capacite}
+## La route de trop
+
+L'économie de référence ne peut pas produire plus de $430$. Quel est l'effet d'une relance de $20$ ? Quelle est la plus grande relance entièrement efficace ?
+:::
+
+**Résolution.** L'équilibre visé est $450 > 430$ : la production augmente de $30$, non de $50$. La demande non servie est $20 - 0{,}4 \times 30 = 8$. La relance qui mène exactement à $430$ vérifie $2{,}5\,\Delta G = 30$, soit $\Delta G = 12$.
+
+**Résultat.** Les $8$ derniers dinars de la relance ne produisent rien de plus. Ils poussent les **prix** à la hausse, ce que le modèle ne sait pas décrire. Le multiplicateur mesuré serait $30/20 = 1{,}5$ : il dépend de l'état de l'économie, pas seulement de $e$ (@fig-mu-capacite).
+
+::: {#fig-mu-capacite}
+
+```{=latex}
+\begin{tikzpicture}[x=0.24cm, y=0.082cm, font=\small]
+  \draw[axe] (0,0) -- (34,0) node[right] {$\Delta G$};
+  \draw[axe] (0,0) -- (0,58) node[above] {hausse de la production};
+  \draw[line width=1.4pt, coulMac] (0,0) -- (12,30) -- (32,30);
+  \draw[line width=1pt, dashed, grisA] (12,30) -- (22,55);
+  \draw[repere] (12,0) -- (12,30) -- (0,30); \draw[repere] (20,0) -- (20,30);
+  \node[below] at (12,0) {12}; \node[below] at (20,0) {20}; \node[left] at (0,30) {30};
+  \node[right] at (21.5,49) {sans limite de capacité};
+  \node[below] at (26.5,27) {les prix prennent le relais};
+  \node[pt=orA] at (12,30) {}; \node[pt=rougeA] at (20,30) {};
+\end{tikzpicture}
+```
+
+L'effet d'une relance quand la production est limitée à $430$.
+
+:::
+
+### Le taux d'intérêt et les anticipations
+
+Deux autres mécanismes réduisent l'effet d'une relance.
+
+- **Le taux d'intérêt.** Un revenu plus élevé demande plus de monnaie. Si la banque centrale n'en fournit pas davantage, le taux monte et l'investissement recule. Le chapitre 10 montrera, sur la même économie de référence, que l'effet de $20$ passe alors de $50$ à $30{,}8$.
+- **Les anticipations.** Si les ménages pensent que le déficit d'aujourd'hui sera payé par des impôts demain, ils peuvent épargner la différence. Le chapitre sur la dette, en troisième année, étudie cet argument.
+
+Un mécanisme peut jouer dans l'autre sens : si la relance redonne confiance aux entreprises, l'investissement augmente à son tour (@exr-mu-t2).
+
+::: {.vivante titre="Ce que mesurent les études"}
+**Un consensus plus bas que le modèle.** En 2019, Valerie Ramey a passé en revue dix ans de recherches. Pour les dépenses publiques, la plupart des estimations du multiplicateur moyen sont comprises entre $0{,}6$ et $1$, même si certaines circonstances conduisent à des valeurs différentes.
+
+**Et dans les pays en développement ?** Ilzetzki, Mendoza et Végh comparent quarante-quatre pays. Ils trouvent des effets plus faibles dans les pays en développement que dans les pays industrialisés, et plus faibles dans les économies ouvertes que dans les économies fermées.
+
+**Lien avec le chapitre.** Le second résultat est celui de la @prp-mu-somme : plus on importe, plus le multiplicateur est petit. Le premier rappelle que nos trois hypothèses, prix fixes, ressources inemployées et taux d'intérêt constant, sont rarement réunies toutes les trois.
+
+::: {.plusloin couleur="vivA"}
+@Ramey2019 ; @IlzetzkiMendozaVegh2013.
+:::
+:::
+
+::: {.critique titre="Regard critique : un mécanisme, pas une prévision"}
+Le multiplicateur de ce chapitre est une **conséquence logique** d'hypothèses. Il n'est ni vrai ni faux : il est exact quand elles le sont. L'erreur n'est pas de l'utiliser, mais d'annoncer qu'une relance « rapportera » $2{,}5$ fois son montant parce que l'on a mesuré une propension à consommer.
+
+Le **mesurer** est une autre affaire. L'État dépense souvent davantage quand l'économie va mal : comparer dépenses et revenu mélange alors l'effet de la dépense et sa cause. Il faut trouver des dépenses décidées pour des raisons étrangères à la conjoncture. C'est le travail de l'économétrie.
+
+Enfin, le modèle compte ce qui est produit, pas ce qui est utile. Creuser un trou et le reboucher a le même multiplicateur que construire une école. Dire laquelle de ces dépenses est souhaitable demande un autre critère.
+:::
+
+## Application : lire les comptes algériens {#sec-mu-algerie}
+
+Cette section emploie des données **observées**. Elle ne calcule pas le multiplicateur de l'Algérie ; elle montre pourquoi on ne peut pas le lire dans les comptes.
+
+::: {.donnees titre="Trois lignes des comptes nationaux"}
+Valeurs courantes, en milliards de dinars.
+
+| | $2023$ | $2024$ | Variation |
+|:-------------------------------------|----------:|----------:|----------:|
+| Produit intérieur brut (PIB) | $33\,678{,}7$ | $36\,103{,}5$ | $+2\,424{,}8$ |
+| Formation brute de capital fixe | $11\,020{,}5$ | $12\,707{,}7$ | $+1\,687{,}2$ |
+| Consommation finale des ménages | | $14\,901{,}7$ | |
+
+Source : Office national des statistiques, publication n° 1067, *Les comptes économiques de 2021 à 2024* [@ONS1067]. La colonne « Variation » est calculée ici. Seules figurent les valeurs que nous avons pu contrôler ; la consommation de 2023 se trouve dans la publication.
+:::
+
+::: {#exm-mu-parts}
+## Les parts, à la main
+
+Quelle part du produit intérieur brut de 2024 vont à la consommation des ménages et à l'investissement ? Que représente le reste ?
+:::
+
+**Résolution.** Consommation : $\dfrac{14\,901{,}7}{36\,103{,}5} = 41{,}3\,\%$. Investissement : $\dfrac{12\,707{,}7}{36\,103{,}5} = 35{,}2\,\%$. Le reste est $36\,103{,}5 - 14\,901{,}7 - 12\,707{,}7 = 8\,494{,}1$, soit $23{,}5\,\%$.
+
+**Résultat.** Ce reste réunit la consommation des administrations, la variation des stocks et le solde extérieur. La part de l'investissement est très élevée. La consommation des ménages est loin des $65\,\%$ de notre économie de référence : celle-ci est un outil de calcul, non un portrait du pays.
+
+::: {#exm-mu-apparent}
+## Un faux multiplicateur
+
+Entre 2023 et 2024, le produit intérieur brut a augmenté de $2\,424{,}8$ et l'investissement de $1\,687{,}2$. Peut-on dire que le multiplicateur de l'investissement est $\dfrac{2\,424{,}8}{1\,687{,}2} = 1{,}44$ ?
+:::
+
+**Résolution.** Non, pour trois raisons.
+
+1. **Les prix.** Ces valeurs sont courantes. Le produit intérieur brut augmente de $7{,}2\,\%$ en valeur, mais l'indice de ses prix monte de $3{,}4\,\%$. En volume, la hausse est d'environ $\dfrac{1{,}072}{1{,}034} - 1 = 3{,}7\,\%$, à peu près la moitié.
+2. **Les autres causes.** Les dépenses publiques, les exportations d'hydrocarbures et les récoltes ont changé la même année. La définition du multiplicateur suppose que **seule** la dépense étudiée varie.
+3. **Le sens.** Les entreprises investissent aussi parce que l'activité augmente. Une partie de l'investissement est induite.
+
+**Résultat.** Le nombre $1{,}44$ est un rapport entre deux variations, rien de plus. Le chiffre se calcule en une ligne ; il ne répond pas à la question posée.
+
+**Ce qu'il faudrait connaître.** D'après la @prp-mu-somme, trois fuites **marginales** : ce que l'impôt, l'épargne et les importations prélèvent sur un dinar **supplémentaire**. Les comptes donnent des moyennes. Le volume « Lire l'économie algérienne par ses comptes » les étudiera ; leur estimation relève du master.
+
+## Vérifier en R, puis en Python {#sec-mu-code}
+
+Tous les nombres ont été trouvés à la main. Le code les vérifie, puis permet d'en essayer d'autres. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+La fonction ci-dessous résout le modèle le plus complet du chapitre. Les cas plus simples s'obtiennent en mettant $t$, $m$ ou $X$ à zéro.
+
+```{r}
+#| label: mu-equilibre-r
+circuit <- function(G = 100, I = 40, C0 = 20, c = 0.8, t = 0.25,
+                    T0 = 0, X = 0, m = 0) {
+  e <- c * (1 - t) - m                      # propension à dépenser
+  stopifnot(e >= 0, e < 1)                  # hypothèse du théorème
+  Y <- (C0 - c * T0 + I + G + X) / (1 - e)
+  Ti <- T0 + t * Y
+  C <- C0 + c * (Y - Ti)
+  c(k = 1 / (1 - e), Y = Y, C = C, T = Ti, S = Y - Ti - C,
+    budget = Ti - G, exterieur = X - m * Y)
+}
+round(rbind(reference = circuit(), relance = circuit(G = 120),
+  crise = circuit(I = 30), epargne = circuit(C0 = 10),
+  ouverte = circuit(X = 40, m = 0.1),
+  ouverte_relance = circuit(G = 120, X = 40, m = 0.1)), 2)
+# attendu, colonne Y : 400 450 375 375 400 440
+```
+
+```{r}
+#| label: mu-tours-r
+e <- 0.6
+cumsum(20 * e^(0:5))                        # attendu : 20 ... 47.66720
+ajuste <- function(choc, n = 6) {           # choc : dépense par période
+  Y <- c(400, numeric(n))
+  for (t in 1:n) Y[t + 1] <- 160 + choc[t] + e * Y[t]
+  Y
+}
+round(rbind(durable = ajuste(rep(20, 6)),
+            unique = ajuste(c(20, rep(0, 5)))), 2)
+# attendu : 420 432 439.2 ... ; 420 412 407.2 ...
+tours <- function(p, e) ceiling(log(1 - p) / log(e))
+c(tours(0.5, 0.6), tours(0.9, 0.6), tours(0.99, 0.6), tours(0.9, 0.9))
+# attendu : 2 5 10 22
+```
+
+```{r}
+#| label: mu-haavelmo-r
+# budget équilibré : on cherche le taux qui donne T = G = 120
+taux <- uniroot(function(t) circuit(G = 120, t = t)["budget"],
+                c(0.2, 0.4), tol = 1e-12)$root
+round(c(taux = taux, circuit(G = 120, t = taux)["Y"]), 4)
+# attendu : 0.2857 420
+Z <- function(Y) ifelse(Y <= 100, 20 + 0.5 * Y,
+                 ifelse(Y <= 200, 1.5 * Y - 80, 120 + 0.5 * Y))
+sapply(list(c(0, 100), c(100, 200), c(200, 300)),
+       function(b) round(uniroot(function(Y) Y - Z(Y), b)$root, 3))
+# attendu : 40 160 240
+```
+
+```{r}
+#| label: mu-matrices-r
+E <- matrix(c(0.2, 0.1, 0.1,
+              0.2, 0.3, 0.2,
+              0.2, 0.2, 0.3), 3, byrow = TRUE)
+L <- solve(diag(3) - E)
+round(L, 3)
+round(c(L %*% c(40, 60, 60)), 1)            # attendu : 88.9 155.6 155.6
+S <- diag(3); P <- diag(3)                  # somme des tours
+for (n in 1:60) { P <- P %*% E; S <- S + P }
+max(abs(S - L)) < 1e-10                     # attendu : TRUE
+E2 <- matrix(c(0.1, 0.1, 0.2,
+               0.2, 0.3, 0.2,
+               0.1, 0.2, 0.4), 3, byrow = TRUE)
+17 * colSums(solve(diag(3) - E2))           # attendu : 35 45 55
+```
+
+```{r}
+#| label: mu-algerie-r
+pib <- c(33678.7, 36103.5); fbcf <- c(11020.5, 12707.7); cfm <- 14901.7
+round(100 * c(menages = cfm, fbcf = fbcf[2],
+              reste = pib[2] - cfm - fbcf[2]) / pib[2], 1)
+# attendu : 41.3 35.2 23.5
+round(diff(pib) / diff(fbcf), 2)            # attendu : 1.44, à ne pas
+                                            # prendre pour un multiplicateur
+```
+
+### En Python
+
+```{python}
+#| label: mu-equilibre-python
+import numpy as np
+
+def circuit(G=100, I=40, C0=20, c=0.8, t=0.25, T0=0, X=0, m=0):
+    e = c * (1 - t) - m                      # propension à dépenser
+    assert 0 <= e < 1                        # hypothèse du théorème
+    Y = (C0 - c * T0 + I + G + X) / (1 - e)
+    T = T0 + t * Y
+    C = C0 + c * (Y - T)
+    r = dict(k=1 / (1 - e), Y=Y, C=C, T=T, S=Y - T - C,
+             budget=T - G, exterieur=X - m * Y)
+    return {n: round(float(v), 2) + 0.0 for n, v in r.items()}
+
+for cas in ({}, {"G": 120}, {"I": 30}, {"C0": 10}, {"X": 40, "m": 0.1},
+            {"G": 120, "X": 40, "m": 0.1}):
+    print(cas, circuit(**cas)["Y"])
+# attendu : 400 450 375 375 400 440
+print(circuit(G=120, X=40, m=0.1))
+```
+
+```{python}
+#| label: mu-tours-python
+e = 0.6
+print(np.cumsum(20 * e ** np.arange(6)).round(3))
+# attendu : 20 32 39.2 43.52 46.112 47.667
+
+def ajuste(choc):
+    Y = [400.0]
+    for x in choc:
+        Y.append(160 + x + e * Y[-1])
+    return np.round(Y, 2)
+
+print(ajuste([20] * 6))                      # dépense durable
+print(ajuste([20] + [0] * 5))                # dépense unique
+tours = lambda p, e: int(np.ceil(np.log(1 - p) / np.log(e)))
+print(tours(.5, .6), tours(.9, .6), tours(.99, .6), tours(.9, .9))
+# attendu : 2 5 10 22
+```
+
+```{python}
+#| label: mu-matrices-python
+E = np.array([[0.2, 0.1, 0.1],
+              [0.2, 0.3, 0.2],
+              [0.2, 0.2, 0.3]])
+L = np.linalg.inv(np.eye(3) - E)
+print(L.round(3))
+print((L @ [40, 60, 60]).round(1))           # attendu : 88.9 155.6 155.6
+S = sum(np.linalg.matrix_power(E, n) for n in range(61))
+print(np.allclose(S, L))                     # attendu : True
+E2 = np.array([[0.1, 0.1, 0.2], [0.2, 0.3, 0.2], [0.1, 0.2, 0.4]])
+print((17 * np.linalg.inv(np.eye(3) - E2).sum(axis=0)).round(6))
+# attendu : 35 45 55
+```
+
+## Synthèse {#sec-mu-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Quel est l'équilibre ? | $Y^* = A/(1-e)$ | $A > 0$, $0 \leq e < 1$ | @thm-mu-existence |
+| Effet d'une dépense autonome | $\Delta Y = \Delta A/(1-e)$ | les mêmes | @thm-mu-mult |
+| En combien de temps ? | part $1 - e^{\,n+1}$ après $n+1$ tours | retard d'une période | @prp-mu-part |
+| Dépense publique | $k_G = 1/(1 - c(1-t))$ | économie fermée | @thm-mu-etat |
+| Impôt forfaitaire | $k_T = -c\,k_G$ | économie fermée | @thm-mu-etat |
+| Budget équilibré | $\Delta Y = b$ | fermée, même $c$ pour tous | @thm-mu-haavelmo |
+| Économie ouverte | $k = 1/(\text{somme des fuites})$ | $0 \leq m \leq c(1-t)$ | @prp-mu-somme |
+| Plusieurs branches | $y = (I_3 - E)^{-1} a$ | colonnes de somme $\leq q < 1$ | @thm-mu-matrice |
+| Capacité limitée | hausse au plus égale à $\bar Y - Y^*$ | $\bar Y$ connu | @prp-mu-capacite |
+
+: Les résultats du chapitre et leurs conditions {#tbl-mu-synthese tbl-colwidths="[27,31,25,17]"}
+
+::: {.retenir titre="À retenir du chapitre"}
+- La production s'ajuste à la dépense prévue ; les stocks signalent les erreurs.
+- Une dépense autonome est amplifiée parce qu'elle devient un revenu, en partie dépensé.
+- L'amplification est l'inverse des fuites : impôt, épargne, importations.
+- Elle joue pour les hausses comme pour les baisses, et demande du temps.
+- Elle suppose des prix fixes, des ressources inemployées et un taux d'intérêt constant.
+:::
+
+**Retour au problème.** Vingt dinars de route augmentent le revenu de $50$ si la dépense est durable et financée par le déficit, dans une économie fermée où des ressources dorment. De $40$ si l'économie s'ouvre un peu. De $30$ si la capacité manque. De $20$ si l'impôt finance tout. Et de presque rien si la route est importée. Le modèle ne donne pas **un** nombre : il dit de quoi ce nombre dépend.
+
+**Ce qui n'est pas établi.** D'où viennent les prix, comment réagit le taux d'intérêt, pourquoi l'investissement change. Les chapitres 8 à 10 prennent la suite.
+
+## Questions de compréhension {#sec-mu-questions}
+
+1. La production est toujours égale à la dépense, puisque les invendus sont comptés dans les stocks. Pourquoi parler alors d'équilibre ?
+2. Un pays où les ménages épargnent peu a-t-il toujours un grand multiplicateur ?
+3. Pourquoi une hausse de transferts a-t-elle moins d'effet qu'une dépense publique de même montant ?
+4. Un multiplicateur de $2{,}5$ signifie-t-il que l'État récupère sa mise ?
+5. Une relance de $20$ dure un an. Peut-on dire que le revenu sera plus élevé de $50$ dans cinq ans ?
+6. Pourquoi les pays très ouverts ont-ils intérêt à relancer ensemble ?
+
+**Réponses.**
+
+1. L'égalité comptable inclut des stocks que personne n'a **voulus**. L'équilibre exige l'égalité entre production et dépense **prévue** (@def-mu-equilibre).
+2. Non. L'épargne n'est qu'une des trois fuites. Un pays qui épargne peu mais importe beaucoup peut avoir un petit multiplicateur (@prp-mu-somme).
+3. La dépense publique entre tout entière dans la demande au premier tour. Du transfert, seule la part $c$ est dépensée (@cor-mu-compare).
+4. Non. Il récupère $t\,k_G$ par dinar, toujours moins de $1$ ici (@prp-mu-deficit).
+5. Non. Si la dépense s'arrête, l'écart s'éteint. Les $50$ sont alors le total gagné sur toutes les périodes (@prp-mu-unique).
+6. Les importations de l'un sont les exportations de l'autre. Relancer seul fait fuir une partie de l'effet chez les voisins (@exr-mu-t8).
+
+## Exercices corrigés {#sec-mu-exercices}
+
+Les dix premiers demandent une démonstration, les dix suivants un calcul. Trois sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-mu-t1}
+## Moyenne et marginale
+
+Soit $Z(Y) = A + e\,Y$, avec $A > 0$ et $0 < e < 1$. Montrer que la propension moyenne $Z(Y)/Y$ est toujours supérieure à $e$, qu'elle décroît, et qu'elle vaut $1$ à l'équilibre et là seulement.
+:::
+
+**Solution.** $\dfrac{Z(Y)}{Y} = \dfrac{A}{Y} + e > e$ puisque $A > 0$. Sa dérivée est $-A/Y^2 < 0$. Elle vaut $1$ si et seulement si $Z(Y) = Y$, c'est-à-dire à l'équilibre, unique d'après le @thm-mu-existence.
+
+::: {#exr-mu-t2}
+## Quand l'investissement suit l'activité
+
+Dans une économie sans État, $C = C_0 + c\,Y$ et $I = I_0 + v\,Y$, avec $v \geq 0$. (a) À quelle condition l'équilibre existe-t-il ? Donner le multiplicateur. (b) Les ménages réduisent $C_0$ de $a > 0$. Montrer que, si $v > 0$, l'épargne totale **diminue**.
+:::
+
+**Solution.** (a) $e = c + v$. L'équilibre existe si et seulement si $c + v < 1$, et $k = \dfrac{1}{1 - c - v}$, plus grand que $\dfrac{1}{1-c}$ dès que $v > 0$. (b) $\Delta Y = -\dfrac{a}{1-c-v}$. À l'équilibre, $S = I$, donc $\Delta S = \Delta I = v\,\Delta Y = -\dfrac{v\,a}{1-c-v} < 0$. En voulant épargner plus, le pays épargne moins : le paradoxe est plus fort que dans la @prp-mu-epargne.
+
+::: {#exr-mu-t3}
+## Changer le taux d'impôt
+
+Avec $T = t\,Y$, montrer que $\dfrac{dY^*}{dt} = -c\,k_G\,Y^*$. Comparer à un impôt forfaitaire.
+:::
+
+**Solution.** $Y^* = A\,(1 - c + c\,t)^{-1}$. On dérive : $\dfrac{dY^*}{dt} = -\dfrac{c\,A}{(1-c+c\,t)^2} = -c\,k_G\,Y^*$. Augmenter le taux d'un petit $dt$ prélève $Y^*\,dt$ à revenu donné. L'effet est celui d'un impôt forfaitaire de ce montant, puisque $k_T = -c\,k_G$.
+
+::: {#exr-mu-t4}
+## Un taux plus élevé rapporte-t-il plus ?
+
+Avec $T = t\,Y$ et $A$ fixé, montrer que la recette d'équilibre $T^* = t\,Y^*$ augmente toujours avec $t$ sur $[0, 1[$. Quelle hypothèse du modèle conduit à ce résultat ?
+:::
+
+**Solution.** $T^* = \dfrac{A\,t}{1 - c + c\,t}$, de dérivée $\dfrac{A\,(1 - c + c\,t) - A\,c\,t}{(1-c+c\,t)^2} = \dfrac{A\,(1-c)}{(1-c+c\,t)^2} > 0$. Le revenu baisse, mais moins vite que le taux ne monte. Le modèle suppose que l'impôt n'a aucun effet sur le travail, l'investissement ou la fraude : il ne peut donc pas montrer qu'un taux trop élevé réduit les recettes.
+
+::: {#exr-mu-t5}
+## Prendre aux uns, donner aux autres
+
+L'État prélève $b$ sur des ménages de propension $c_1$ et le verse à des ménages de propension $c_2$. Les tours suivants ont le multiplicateur $k$. Montrer que $\Delta Y = (c_2 - c_1)\,b\,k$. Quand l'effet est-il négatif ?
+:::
+
+**Solution.** Au premier tour, la consommation varie de $c_2\,b - c_1\,b$. C'est une variation autonome, que l'on multiplie par $k$ (@thm-mu-mult). L'effet est négatif si $c_2 < c_1$ : un transfert vers ceux qui épargnent davantage réduit le revenu.
+
+::: {#exr-mu-t6}
+## Le délai moyen
+
+Le tour $n$ apporte la fraction $(1-e)\,e^n$ de l'effet total. Montrer que le délai moyen, $\sum_{n \geq 0} n\,(1-e)\,e^n$, est égal à $\dfrac{e}{1-e}$. L'exprimer avec $k$.
+:::
+
+**Solution.** On pose $D = \sum_{n \geq 1} n\,e^n$ (la série converge pour $0 \leq e < 1$). Alors $D - e\,D = \sum_{n \geq 1} n\,e^n - \sum_{n \geq 1} n\,e^{n+1} = \sum_{n \geq 1} \big(n - (n-1)\big)\,e^n = \sum_{n \geq 1} e^n = \dfrac{e}{1-e}$. Or le délai moyen est $(1-e)\,D$. Comme $\dfrac{e}{1-e} = \dfrac{1}{1-e} - 1$, il vaut $k - 1$ : un multiplicateur de $2{,}5$ agit en moyenne après $1{,}5$ tour.
+
+::: {#exr-mu-t7}
+## Un multiplicateur local
+
+La dépense prévue est $Z(Y) = A + f(Y)$, où $f$ est dérivable, $f(0) \geq 0$ et $f'(Y) \leq q < 1$ pour tout $Y$. Montrer que l'équilibre $Y^*(A)$ est unique pour tout $A > 0$ et que $\dfrac{dY^*}{dA} = \dfrac{1}{1 - f'(Y^*)}$ (on admet que $Y^*$ est dérivable).
+:::
+
+**Solution.** $Z(0) = A + f(0) > 0$. D'après le théorème des accroissements finis, $f(Y) \leq f(0) + q\,Y$, donc $Z(Y) - Y \leq A + f(0) - (1-q)\,Y$, négatif pour $Y$ assez grand. Le @thm-mu-general donne l'existence et l'unicité. On dérive $Y^* = A + f(Y^*)$ par rapport à $A$ : $\dfrac{dY^*}{dA} = 1 + f'(Y^*)\,\dfrac{dY^*}{dA}$, d'où le résultat. Le multiplicateur change donc d'un point à l'autre.
+
+::: {#exr-mu-t8}
+## Deux pays
+
+Le pays $i$ dépense une part $h_i$ de chaque dinar supplémentaire en biens nationaux et une part $m_i > 0$ en biens de l'autre pays, avec $h_i \geq 0$ et $h_i + m_i < 1$. On a donc $y_1 = a_1 + h_1 y_1 + m_2 y_2$ et $y_2 = a_2 + m_1 y_1 + h_2 y_2$. Calculer l'effet de $a_1$ sur $y_1$ et $y_2$. Montrer que l'effet sur $y_1$ dépasse $\dfrac{1}{1-h_1}$.
+:::
+
+**Solution.** On pose $D = (1-h_1)(1-h_2) - m_1 m_2$. Comme $1 - h_i > m_i$, $D > 0$. En résolvant le système : $\dfrac{\partial y_1}{\partial a_1} = \dfrac{1-h_2}{D}$ et $\dfrac{\partial y_2}{\partial a_1} = \dfrac{m_1}{D}$. Or $D < (1-h_1)(1-h_2)$, donc $\dfrac{1-h_2}{D} > \dfrac{1}{1-h_1}$. Une partie de ce qui a fui revient par les achats du voisin enrichi. Les deux pays gagnent.
+
+::: {#exr-mu-t9}
+## Une production prudente
+
+Les entreprises corrigent leur production d'une fraction $\lambda$ de l'erreur : $Y_{t+1} = Y_t + \lambda\,(Z(Y_t) - Y_t)$, avec $\lambda > 0$ et $Z(Y) = A + e\,Y$, $0 \leq e < 1$. Pour quelles valeurs de $\lambda$ le revenu converge-t-il vers $Y^*$, quel que soit le départ ?
+:::
+
+**Solution.** $Z(Y_t) - Y_t = -(1-e)(Y_t - Y^*)$ d'après la @prp-mu-stocks. L'écart est donc multiplié par $r = 1 - \lambda(1-e)$ à chaque période. Il tend vers $0$ si et seulement si $|r| < 1$, soit $0 < \lambda < \dfrac{2}{1-e}$. Pour $\lambda \leq \dfrac{1}{1-e}$, la convergence se fait sans osciller. Au-delà, le revenu dépasse l'équilibre d'un côté puis de l'autre. Le cas du chapitre est $\lambda = 1$.
+
+::: {#exr-mu-t10}
+## Encadrer les multiplicateurs par branche
+
+Sous les hypothèses du @thm-mu-matrice, on note $\underline{e}$ et $\bar e$ la plus petite et la plus grande somme de colonne de $E$. Montrer que le multiplicateur total $m_j$ de chaque branche vérifie $\dfrac{1}{1-\underline{e}} \leq m_j \leq \dfrac{1}{1-\bar e}$.
+:::
+
+**Solution.** On a $m_j = 1 + \sum_i e_{ij}\,m_i$ (@exm-mu-inegales), et tous les $m_i$ sont positifs. Soit $j$ la branche où $m_j$ est le plus grand, de valeur $M$. Alors $M \leq 1 + \bar e\,M$, donc $M \leq \dfrac{1}{1-\bar e}$. De même, le plus petit, $\mu$, vérifie $\mu \geq 1 + \underline{e}\,\mu$, donc $\mu \geq \dfrac{1}{1-\underline{e}}$. Pour $E'$, cela donne $1{,}67 \leq m_j \leq 5$ ; les vraies valeurs vont de $2{,}06$ à $3{,}24$.
+
+### Calculer
+
+::: {#exr-mu-n1}
+## Une économie sans État
+
+$C = 50 + 0{,}75\,Y$ et $I = 100$. (a) Calculer l'équilibre, la consommation et l'épargne. (b) L'investissement passe à $150$.
+:::
+
+**Solution.** (a) $Y^* = 150/0{,}25 = 600$ ; $C = 50 + 450 = 500$ ; $S = 100 = I$. (b) $k = 4$ : $\Delta Y = 200$ et $Y^* = 800$. Vérification : $C = 650$, et $650 + 150 = 800$.
+
+::: {#exr-mu-n2}
+## Un tableau complet
+
+$C = 40 + 0{,}75\,(Y - T)$, $T = 0{,}2\,Y$, $I = 80$, $G = 80$. Calculer l'équilibre et tous les agrégats. Vérifier par les fuites.
+:::
+
+**Solution.** $e = 0{,}75 \times 0{,}8 = 0{,}6$ et $A = 200$ : $Y^* = 500$. $T = 100$, $Y_d = 400$, $C = 340$, $S = 60$. Emplois : $340 + 80 + 80 = 500$. Fuites : $60 + 100 = 160 = I + G$. Le budget est excédentaire de $20$, et l'épargne privée est inférieure à l'investissement de $20$.
+
+::: {#exr-mu-n3}
+## Atteindre une cible
+
+Dans l'économie de l'exercice précédent, le gouvernement veut $Y = 550$. Calculer la hausse de $G$, ou la baisse d'impôt forfaitaire, qui convient. Comparer les effets sur le budget.
+:::
+
+**Solution.** $k_G = 2{,}5$. *Dépense* : $\Delta G = 50/2{,}5 = 20$. Les recettes montent de $0{,}2 \times 50 = 10$ : le budget se dégrade de $10$. *Impôt* : $k_T = -1{,}875$, donc $\Delta T_0 = -50/1{,}875 = -26{,}67$. Les recettes varient de $-26{,}67 + 10 = -16{,}67$. Pour la même cible, la baisse d'impôt coûte $16{,}67$ au lieu de $10$.
+
+::: {#exr-mu-n4}
+## Cinq tours
+
+$e = 0{,}5$ et $\Delta A = 64$. Écrire les cinq premiers tours, leur total et la part de l'effet complet.
+:::
+
+**Solution.** $64$, $32$, $16$, $8$, $4$, soit $124$. L'effet complet est $128$. La part est $124/128 = 96{,}9\,\%$, et la formule donne $1 - 0{,}5^5 = 0{,}96875$.
+
+::: {#exr-mu-n5}
+## Un choc venu de l'étranger
+
+$C = 30 + 0{,}9\,(Y - T)$, $T = 0{,}2\,Y$, $I = 50$, $G = 90$, $X = 80$, $M = 0{,}22\,Y$. (a) Calculer l'équilibre et les trois soldes. (b) Les exportations baissent de $20$.
+:::
+
+**Solution.** (a) $e = 0{,}72 - 0{,}22 = 0{,}5$ et $A = 250$ : $Y^* = 500$. $T = 100$, $C = 390$, $M = 110$, $S = 10$. Soldes : $S - I = -40$, $T - G = 10$, $X - M = -30$, et $-40 + 10 = -30$. (b) $\Delta Y = -40$ : $Y^* = 460$. $M = 101{,}2$ et $X = 60$ : le solde extérieur est $-41{,}2$. Il se dégrade de $11{,}2$, et non de $20$, parce que l'on importe moins. Le budget perd $8$.
+
+::: {#exr-mu-n6}
+## Budget équilibré, deux fois
+
+$c = 0{,}6$, impôt forfaitaire. Les dépenses et l'impôt augmentent tous deux de $30$. Calculer $\Delta Y$ en économie fermée, puis avec $m = 0{,}2$.
+:::
+
+**Solution.** Fermée : $\Delta Y = 30$ (@thm-mu-haavelmo). Ouverte : $\dfrac{0{,}4}{0{,}4 + 0{,}2} \times 30 = 20$ (@prp-mu-haavelmo-ouvert). Vérification : $\Delta C = 0{,}6\,(20 - 30) = -6$, $\Delta M = 4$, et $-6 + 30 - 4 = 20$.
+
+::: {#exr-mu-n7}
+## Trop de relance
+
+L'économie de référence peut produire au plus $440$. Le gouvernement dépense $30$ de plus. Calculer la hausse de la production, la demande non servie et le multiplicateur effectif.
+:::
+
+**Solution.** L'équilibre visé serait $475$. La production augmente de $40$. Demande non servie : $30 - 0{,}4 \times 40 = 14$. Multiplicateur effectif : $40/30 = 1{,}33$. Une relance de $16$ aurait donné la même production.
+
+::: {#exr-mu-n8}
+## Trois branches
+
+$E = \begin{pmatrix} 0{,}3 & 0{,}1 & 0{,}2 \\ 0{,}1 & 0{,}3 & 0{,}2 \\ 0{,}1 & 0{,}1 & 0{,}2 \end{pmatrix}$ et $a = \begin{pmatrix} 44 \\ 22 \\ 0 \end{pmatrix}$. Calculer l'équilibre, puis les trois multiplicateurs totaux.
+:::
+
+**Solution.** Le système $(I_3 - E)\,y = a$ s'écrit
+$$\begin{cases} \phantom{-}0{,}7\,y_1 - 0{,}1\,y_2 - 0{,}2\,y_3 = 44 \\ -0{,}1\,y_1 + 0{,}7\,y_2 - 0{,}2\,y_3 = 22 \\ -0{,}1\,y_1 - 0{,}1\,y_2 + 0{,}8\,y_3 = 0 \end{cases}$$
+La troisième ligne donne $y_3 = \dfrac{y_1 + y_2}{8}$. La différence des deux premières : $0{,}8\,(y_1 - y_2) = 22$, soit $y_1 - y_2 = 27{,}5$. Leur somme : $0{,}6\,(y_1 + y_2) - 0{,}4\,y_3 = 66$, soit $0{,}55\,(y_1 + y_2) = 66$ et $y_1 + y_2 = 120$. Donc $y_1 = 73{,}75$, $y_2 = 46{,}25$, $y_3 = 15$, pour un total de $135$.
+
+*Multiplicateurs.* Les colonnes $1$ et $2$ jouent le même rôle : $m_1 = m_2$. Le système devient $0{,}6\,m_1 - 0{,}1\,m_3 = 1$ et $-0{,}4\,m_1 + 0{,}8\,m_3 = 1$. D'où $m_1 = m_2 = \dfrac{45}{22} \approx 2{,}05$ et $m_3 = \dfrac{25}{11} \approx 2{,}27$. Vérification : $\dfrac{45}{22} \times 66 = 135$.
+
+::: {#exr-mu-n9}
+## La relance du voisin
+
+Deux pays vérifient $h_1 = h_2 = 0{,}5$, $m_1 = 0{,}1$ et $m_2 = 0{,}2$. Le premier augmente sa dépense autonome de $23$. Calculer l'effet dans chaque pays.
+:::
+
+**Solution.** $D = 0{,}25 - 0{,}02 = 0{,}23$. $\Delta y_1 = \dfrac{0{,}5}{0{,}23} \times 23 = 50$ et $\Delta y_2 = \dfrac{0{,}1}{0{,}23} \times 23 = 10$. Vérification : $23 + 0{,}5 \times 50 + 0{,}2 \times 10 = 50$ et $0{,}1 \times 50 + 0{,}5 \times 10 = 10$. Sans le retour par le voisin, le premier n'aurait gagné que $46$.
+
+::: {#exr-mu-n10}
+## Trois ans, puis plus rien
+
+$e = 0{,}75$. L'économie est à l'équilibre. La dépense autonome augmente de $16$ pendant trois périodes, puis revient à son niveau. Calculer les écarts des cinq premières périodes et le total de tous les écarts.
+:::
+
+**Solution.** L'écart $u_t$ vérifie $u_t = 0{,}75\,u_{t-1} + 16$ pendant trois périodes, puis $u_t = 0{,}75\,u_{t-1}$ : $16$ ; $28$ ; $37$ ; $27{,}75$ ; $20{,}81$. Chacune des trois dépenses rapporte en tout $16/0{,}25 = 64$ : le total est $192$. Le revenu finit par revenir à son point de départ.
+
+### Trois sujets d'examen
+
+::: {#exr-mu-s1}
+## Sujet 1 (45 minutes)
+
+Une économie fermée est décrite par $C = 60 + 0{,}8\,(Y - T)$, $T = 25 + 0{,}25\,Y$, $I = 60$ et $G = 100$.
+
+1. Calculer le revenu d'équilibre et tous les agrégats. Vérifier.
+2. Le gouvernement vise $Y = 550$. De combien doit-il augmenter $G$ ? Ou réduire l'impôt forfaitaire ?
+3. Comparer l'effet des deux mesures sur le budget et expliquer la différence.
+4. Quelle part de l'effet est obtenue après quatre tours ?
+:::
+
+**Solution.** *1.* $C = 60 - 0{,}8 \times 25 + 0{,}6\,Y = 40 + 0{,}6\,Y$ ; $A = 200$ ; $Y^* = 500$. $T = 150$, $Y_d = 350$, $C = 340$, $S = 10$. Emplois : $340 + 60 + 100 = 500$. Fuites : $10 + 150 = 160 = I + G$.
+
+*2.* $k_G = 2{,}5$ : $\Delta G = 20$. $k_T = -2$ : $\Delta T_0 = -25$.
+
+*3.* Dans les deux cas, les recettes proportionnelles augmentent de $0{,}25 \times 50 = 12{,}5$. Dépense : $\Delta B = 12{,}5 - 20 = -7{,}5$. Impôt : $\Delta B = 12{,}5 - 25 = -12{,}5$. La baisse d'impôt doit être plus forte, parce que les ménages en épargnent un cinquième dès le premier tour.
+
+*4.* $1 - 0{,}6^4 = 0{,}8704$, soit $87\,\%$.
+
+::: {#exr-mu-s2}
+## Sujet 2 (1 heure)
+
+Une économie ouverte est décrite par $C = 30 + 0{,}75\,(Y - T)$, $T = 0{,}2\,Y$, $I = 70$, $G = 110$, $X = 90$, $M = 0{,}1\,Y$. Elle ne peut pas produire plus de $640$.
+
+1. Calculer l'équilibre et les trois soldes.
+2. Le gouvernement dépense $30$ de plus, dont un tiers en équipements importés. Calculer le nouvel équilibre et les nouveaux soldes.
+3. Que se passe-t-il si le plan est de $45$, avec la même part importée ?
+:::
+
+**Solution.** *1.* $e = 0{,}6 - 0{,}1 = 0{,}5$ ; $A = 300$ ; $Y^* = 600$. $T = 120$, $C = 390$, $M = 60$, $S = 90$. Soldes : $S - I = 20$, $T - G = 10$, $X - M = 30$, et $20 + 10 = 30$.
+
+*2.* Au premier tour, $20$ seulement s'adressent aux producteurs nationaux : $\Delta Y = 2 \times 20 = 40$ et $Y^* = 640$, exactement la capacité. $T = 128$, $C = 30 + 0{,}75 \times 512 = 414$, $S = 98$. Importations : $10$ d'équipements et $0{,}1 \times 640 = 64$, soit $74$. Emplois : $414 + 70 + 140 + 90 - 74 = 640$. Soldes : $S - I = 28$, $T - G = -12$, $X - M = 16$, et $28 - 12 = 16$.
+
+*3.* Premier tour : $30$, donc un équilibre visé de $660$, impossible. La production s'arrête à $640$. Demande non servie : $30 - 0{,}5 \times 40 = 10$. Les prix ou les importations augmentent : le modèle ne dit pas dans quelle proportion.
+
+::: {#exr-mu-s3}
+## Sujet 3 : commentaire (1 heure)
+
+« Une dépense publique ne peut pas enrichir un pays : l'État prend d'une main ce qu'il donne de l'autre. » Discuter cette affirmation à l'aide du modèle.
+:::
+
+**Solution** (éléments attendus).
+
+*Ce que dit l'affirmation.* Elle suppose un budget équilibré et conclut à un effet nul. Dans le modèle, cette conclusion est fausse : à budget équilibré, le revenu augmente du montant de la dépense (@thm-mu-haavelmo), parce que l'État dépense tout ce qu'il prend et que les ménages en auraient épargné une partie.
+
+*Quand devient-elle vraie ?* (a) Si l'économie produit déjà au maximum : la dépense publique remplace alors une dépense privée (@prp-mu-capacite). (b) Si l'argent achète des biens importés (@prp-mu-importdirect). (c) L'effet se réduit en économie ouverte (@prp-mu-haavelmo-ouvert).
+
+*Ce que le modèle ne permet pas de dire.* « Enrichir » peut désigner la production de cette année ou celle de dans dix ans. Le modèle ne parle que de la première. Une école ou une route peut augmenter la seconde, même si son effet immédiat est faible ; une dépense inutile, non.
+
+*Conclusion.* L'affirmation est juste dans une économie au plein emploi et fausse dans une économie où des ressources dorment. La discussion porte donc d'abord sur l'état de l'économie, ensuite sur la nature de la dépense.

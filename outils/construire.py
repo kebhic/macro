@@ -131,13 +131,13 @@ jl = '<ul class="journal">' + "".join(f'<li><time datetime="{j["date"]}">{j["dat
 cur = lambda n, t, a, b, s, v, o: f'<label>{t} <output>{o}</output><input type="range" name="{n}" min="{a}" max="{b}" step="{s}" value="{v}"></label>'
 page("index.html", "Bibliothèque de macroéconomie", "Des manuels, des modèles à manipuler et des textes fondateurs de la macroéconomie, de la licence au doctorat, avec R et Python.", f"""
 <div class="cadre ouv"><div><h1>Bibliothèque de macroéconomie</h1>
-<p class="chapo">De la première année de licence au doctorat : des manuels au programme, et des modèles que l'on peut déjà faire tourner.</p>
+<p class="chapo">De la première année de licence au doctorat : un programme de manuels, un premier chapitre à lire et des modèles à faire tourner.</p>
 <dl class="mes"><dt>Le revenu se dirige vers</dt><dd id="m-eq">400</dd><dt>Multiplicateur</dt><dd id="m-mu">2,5</dd></dl>
 <div class="boutons"><button class="btn plein" type="button" id="relance">Dépenser 20 de plus</button><button class="btn" type="button" id="remettre">Revenir au départ</button></div></div>
 <figure class="machine"><svg id="machine" viewBox="26 8 900 584" role="img" aria-label="Machine hydraulique : le revenu descend, l'impôt et l'épargne en détournent une partie, les dépenses publiques et l'investissement la ramènent. Le niveau du bassin du bas est le revenu national."></svg>
-<figcaption>L'économie en circuit hydraulique, d'après la machine que Bill Phillips montra à la London School of Economics en 1949. L'eau est la monnaie, la largeur d'un courant est son débit. <a href="modeles/circuit.html">Le modèle, pas à pas</a></figcaption></figure>
+<figcaption>L'économie en circuit hydraulique, d'après la machine que Bill Phillips montra à la London School of Economics en 1949. L'eau est la monnaie, la largeur d'un courant est son débit. <a href="modeles/circuit.html">Le modèle, pas à pas</a> <a href="livres/macro1/chapitres/ch07-multiplicateur.html">Le chapitre complet</a></figcaption></figure>
 <div class="pupitre">{cur("G", "Dépenses publiques", 60, 140, 5, 100, 100)}{cur("I", "Investissement", 10, 80, 5, 40, 40)}{cur("t", "Taux d'impôt", .1, .4, .01, .25, "25 %")}{cur("c", "Propension à consommer", .6, .88, .01, .8, "0,8")}</div></div>
-<section class="bande"><div class="cadre"><h2>La carte des horizons</h2><p>En macroéconomie, la réponse dépend du temps qu'on se donne. Les volumes sont donc rangés par horizon, et par niveau. Les cinq cours généraux traversent les trois colonnes. Aucun volume n'est encore écrit : chaque fiche donne son plan.</p>
+<section class="bande"><div class="cadre"><h2>La carte des horizons</h2><p>En macroéconomie, la réponse dépend du temps qu'on se donne. Les volumes sont donc rangés par horizon, et par niveau. Les cinq cours généraux traversent les trois colonnes. Un premier chapitre est écrit, <a href="livres/macro1/chapitres/ch07-multiplicateur.html">« Le multiplicateur »</a>. Pour le reste, chaque fiche donne le plan.</p>
 <div class="carte">{carte}</div><div class="autour">{autour}</div></div></section>
 <section class="pli"><div class="cadre"><h2>Huit modèles à manipuler</h2><p>Un problème, les équations, le calcul à la main, puis les curseurs. Le code R et Python vient en dernier.</p>{galerie(MOD)}</div></section>
 <section class="bande"><div class="cadre"><h2>Dernières nouveautés</h2>{jl}</div></section>""", ("machine.js",))
@@ -151,9 +151,15 @@ page("volumes.html", "Volumes", "Les volumes de la collection, avec la question 
 for c, v in V.items():
     lien = lambda p: f'<a href="{"" if p in X else "../"}{ {**V, **X}[p]["url"]}">{e({**V, **X}[p]["titre"])}</a>'
     suite = [k for k, w in V.items() if c in w["pre"]]
-    pl = "".join(f"<li>{e(x)}</li>" for x in v["chap"])
+    ec = v.get("ecrits", {})
+    pl = "".join(f'<li><a href="../livres/{v["web"]}/chapitres/{ec[i]}.html"><b>{e(x)}</b></a>, à lire</li>' if i in ec else f"<li>{e(x)}</li>" for i, x in enumerate(v["chap"], 1))
+    b = ""
+    if v.get("web"): b += f'<a class="btn plein" href="../livres/{v["web"]}/chapitres/{list(ec.values())[0]}.html">Lire en ligne</a>'
+    if v.get("pdf"): b += f'<a class="btn" href="../pdf/{v["pdf"]}">PDF</a>'
+    if v.get("sources"): b += f'<a class="btn" href="../telechargements/{v["sources"]}">Sources Quarto (.zip)</a>'
+    if b: b = f'<p>{e(v["resume"])}</p><div class="boutons">{b}</div>'
     mm = galerie([mod[i] for i in v["mod"]], "../") if v["mod"] else ""
-    page(v["url"], v["titre"], v["question"], f"""<div class="cadre page"><p class="fil"><a href="../volumes.html">Tous les volumes</a></p><div class="fiche {v.get("horizon", "")}"><div><h1>{e(v["titre"])}</h1><p class="chapo">{e(v["question"])}</p>
+    page(v["url"], v["titre"], v["question"], f"""<div class="cadre page"><p class="fil"><a href="../volumes.html">Tous les volumes</a></p><div class="fiche {v.get("horizon", "")}"><div><h1>{e(v["titre"])}</h1><p class="chapo">{e(v["question"])}</p>{b}
 <h2>Plan prévu</h2><ol class="plan-ch">{pl}</ol><p class="note">Plan provisoire. Le plan détaillé de chaque chapitre est arrêté avant sa rédaction.</p>
 {"<h2>Déjà en ligne pour ce volume</h2>" + mm if mm else ""}</div>
 <div><div class="cote-page"><dl><dt>État</dt><dd>{ETAT[v.get("etat", "projet")]}</dd><dt>Domaine</dt><dd>{rang(v)}</dd><dt>Niveau</dt><dd>{NOMNIV.get(v["niveau"], v["niveau"])}</dd><dt>À lire avant</dt><dd>{"".join(map(lien, v["pre"])) or "aucun volume"}</dd><dt>Ouvre sur</dt><dd>{"".join(map(lien, suite)) or "aucun autre volume"}</dd></dl>
@@ -248,7 +254,7 @@ page("projet.html", "Le projet", "Méthode, règles, architecture et feuille de 
 <h2>Une économie de référence</h2><p>Dans les cours de licence, les exemples de court terme partent de la même économie fictive : un revenu de 400, une consommation de 260, un investissement de 40, des dépenses publiques de 100, un taux d'intérêt de 4 %. Le circuit et IS-LM l'utilisent déjà. Le lecteur voit ainsi ce que chaque hypothèse nouvelle change au même résultat.</p>
 <h2>Une bibliothèque parmi quatre</h2><p>La macroéconomie s'appuie sur les bibliothèques sœurs et ne réécrit pas leurs livres.</p>
 <div class="defile"><table><thead><tr><th>Bibliothèque</th><th>Ce que la macroéconomie y prend</th></tr></thead><tbody><tr><td>Mathématiques</td><td>Algèbre linéaire, dont les valeurs propres</td></tr><tr><td>Microéconomie</td><td>Analyse, optimisation, choix du consommateur et du producteur</td></tr><tr><td>Économétrie</td><td>Séries temporelles, VAR, estimation</td></tr></tbody></table></div>
-<h2>Feuille de route</h2><ol class="etapes"><li>Le site, son programme et ses premiers modèles. C'est l'étape actuelle.</li><li>Un chapitre pilote de Macroéconomie 1, « Le multiplicateur », pour fixer la forme.</li><li>Macroéconomie 1 et Comptes nationaux, chapitre par chapitre.</li><li>Macroéconomie 2, Mathématiques du temps, puis Macroéconomie 3.</li><li>Les volumes de master et la série sur l'économie algérienne.</li><li>Les volumes de doctorat.</li></ol>
+<h2>Feuille de route</h2><ol class="etapes"><li>Le site, son programme et ses premiers modèles. En ligne.</li><li>Un chapitre pilote de Macroéconomie 1, « Le multiplicateur », pour fixer la forme. En ligne, en relecture.</li><li>Macroéconomie 1 et Comptes nationaux, chapitre par chapitre.</li><li>Macroéconomie 2, Mathématiques du temps, puis Macroéconomie 3.</li><li>Les volumes de master et la série sur l'économie algérienne.</li><li>Les volumes de doctorat.</li></ol>
 <h2>Les règles</h2><ul class="etapes"><li>Une référence entre dans la liste après contrôle de sa notice.</li><li>Les nombres d'un exemple sont fictifs. Une donnée observée porte sa source.</li><li>Un code est exécuté avant d'être publié, et sa sortie est celle qui s'affiche.</li><li>Une théorie contestée est présentée avec ses critiques.</li><li>Un plan de chapitre est arrêté avant la rédaction.</li></ul>
 <h2>L'auteur</h2><p>Hicham Kebieche est professeur et chercheur en économie quantitative à l'Université Abderrahmane Mira de Béjaïa.</p><h2>Toutes les nouveautés</h2>{jl}</div>""")
 print(len(V), "volumes ;", len(MOD), "modèles ;", len(REFS), "références ;", len(F), "dans la chronologie")
