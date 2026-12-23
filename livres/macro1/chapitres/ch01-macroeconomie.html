@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -188,8 +272,67 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-ma" id="toc-ouverture-ma" class="nav-link active" data-scroll-target="#ouverture-ma">Le problème : cent familles veulent épargner</a></li>
+  <li><a href="#sec-ma-tout" id="toc-sec-ma-tout" class="nav-link" data-scroll-target="#sec-ma-tout"><span class="header-section-number">1.1</span> Le tout n’est pas la somme des parties</a>
+  <ul class="collapse">
+  <li><a href="#deux-regards-sur-la-même-économie" id="toc-deux-regards-sur-la-même-économie" class="nav-link" data-scroll-target="#deux-regards-sur-la-même-économie"><span class="header-section-number">1.1.1</span> Deux regards sur la même économie</a></li>
+  <li><a href="#lépargne-des-cent-familles" id="toc-lépargne-des-cent-familles" class="nav-link" data-scroll-target="#lépargne-des-cent-familles"><span class="header-section-number">1.1.2</span> L’épargne des cent familles</a></li>
+  <li><a href="#la-même-chose-avec-une-matrice" id="toc-la-même-chose-avec-une-matrice" class="nav-link" data-scroll-target="#la-même-chose-avec-une-matrice"><span class="header-section-number">1.1.3</span> La même chose avec une matrice</a></li>
+  <li><a href="#et-si-quelquun-investit" id="toc-et-si-quelquun-investit" class="nav-link" data-scroll-target="#et-si-quelquun-investit"><span class="header-section-number">1.1.4</span> Et si quelqu’un investit ?</a></li>
+  </ul></li>
+  <li><a href="#sec-ma-soldes" id="toc-sec-ma-soldes" class="nav-link" data-scroll-target="#sec-ma-soldes"><span class="header-section-number">1.2</span> La dépense de l’un est le revenu de l’autre</a>
+  <ul class="collapse">
+  <li><a href="#le-tableau-des-paiements" id="toc-le-tableau-des-paiements" class="nav-link" data-scroll-target="#le-tableau-des-paiements"><span class="header-section-number">1.2.1</span> Le tableau des paiements</a></li>
+  <li><a href="#une-somme-toujours-nulle" id="toc-une-somme-toujours-nulle" class="nav-link" data-scroll-target="#une-somme-toujours-nulle"><span class="header-section-number">1.2.2</span> Une somme toujours nulle</a></li>
+  </ul></li>
+  <li><a href="#sec-ma-stocks" id="toc-sec-ma-stocks" class="nav-link" data-scroll-target="#sec-ma-stocks"><span class="header-section-number">1.3</span> Le robinet et le bassin</a>
+  <ul class="collapse">
+  <li><a href="#deux-sortes-de-grandeurs" id="toc-deux-sortes-de-grandeurs" class="nav-link" data-scroll-target="#deux-sortes-de-grandeurs"><span class="header-section-number">1.3.1</span> Deux sortes de grandeurs</a></li>
+  <li><a href="#où-sarrête-le-capital" id="toc-où-sarrête-le-capital" class="nav-link" data-scroll-target="#où-sarrête-le-capital"><span class="header-section-number">1.3.2</span> Où s’arrête le capital ?</a></li>
+  </ul></li>
+  <li><a href="#sec-ma-agregation" id="toc-sec-ma-agregation" class="nav-link" data-scroll-target="#sec-ma-agregation"><span class="header-section-number">1.4</span> Peut-on additionner les comportements ?</a>
+  <ul class="collapse">
+  <li><a href="#le-problème" id="toc-le-problème" class="nav-link" data-scroll-target="#le-problème"><span class="header-section-number">1.4.1</span> Le problème</a></li>
+  <li><a href="#la-condition" id="toc-la-condition" class="nav-link" data-scroll-target="#la-condition"><span class="header-section-number">1.4.2</span> La condition</a></li>
+  <li><a href="#et-si-les-règles-ne-sont-pas-des-droites" id="toc-et-si-les-règles-ne-sont-pas-des-droites" class="nav-link" data-scroll-target="#et-si-les-règles-ne-sont-pas-des-droites"><span class="header-section-number">1.4.3</span> Et si les règles ne sont pas des droites ?</a></li>
+  </ul></li>
+  <li><a href="#sec-ma-modele" id="toc-sec-ma-modele" class="nav-link" data-scroll-target="#sec-ma-modele"><span class="header-section-number">1.5</span> Lire un modèle</a>
+  <ul class="collapse">
+  <li><a href="#ce-qui-est-donné-ce-qui-est-cherché" id="toc-ce-qui-est-donné-ce-qui-est-cherché" class="nav-link" data-scroll-target="#ce-qui-est-donné-ce-qui-est-cherché"><span class="header-section-number">1.5.1</span> Ce qui est donné, ce qui est cherché</a></li>
+  <li><a href="#résoudre-avec-une-matrice" id="toc-résoudre-avec-une-matrice" class="nav-link" data-scroll-target="#résoudre-avec-une-matrice"><span class="header-section-number">1.5.2</span> Résoudre avec une matrice</a></li>
+  </ul></li>
+  <li><a href="#sec-ma-horizons" id="toc-sec-ma-horizons" class="nav-link" data-scroll-target="#sec-ma-horizons"><span class="header-section-number">1.6</span> Trois horizons</a>
+  <ul class="collapse">
+  <li><a href="#la-réponse-dépend-du-temps" id="toc-la-réponse-dépend-du-temps" class="nav-link" data-scroll-target="#la-réponse-dépend-du-temps"><span class="header-section-number">1.6.1</span> La réponse dépend du temps</a></li>
+  <li><a href="#une-même-dépense-trois-réponses" id="toc-une-même-dépense-trois-réponses" class="nav-link" data-scroll-target="#une-même-dépense-trois-réponses"><span class="header-section-number">1.6.2</span> Une même dépense, trois réponses</a></li>
+  </ul></li>
+  <li><a href="#sec-ma-croissance" id="toc-sec-ma-croissance" class="nav-link" data-scroll-target="#sec-ma-croissance"><span class="header-section-number">1.7</span> Mesurer la croissance</a>
+  <ul class="collapse">
+  <li><a href="#un-taux-et-ses-pièges" id="toc-un-taux-et-ses-pièges" class="nav-link" data-scroll-target="#un-taux-et-ses-pièges"><span class="header-section-number">1.7.1</span> Un taux, et ses pièges</a></li>
+  <li><a href="#combien-de-temps-pour-doubler" id="toc-combien-de-temps-pour-doubler" class="nav-link" data-scroll-target="#combien-de-temps-pour-doubler"><span class="header-section-number">1.7.2</span> Combien de temps pour doubler ?</a></li>
+  </ul></li>
+  <li><a href="#sec-ma-histoire" id="toc-sec-ma-histoire" class="nav-link" data-scroll-target="#sec-ma-histoire"><span class="header-section-number">1.8</span> Un siècle de questions</a></li>
+  <li><a href="#sec-ma-algerie" id="toc-sec-ma-algerie" class="nav-link" data-scroll-target="#sec-ma-algerie"><span class="header-section-number">1.9</span> Application : l’Algérie de 1952 à 2007</a></li>
+  <li><a href="#sec-ma-code" id="toc-sec-ma-code" class="nav-link" data-scroll-target="#sec-ma-code"><span class="header-section-number">1.10</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">1.10.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">1.10.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-ma-synthese" id="toc-sec-ma-synthese" class="nav-link" data-scroll-target="#sec-ma-synthese"><span class="header-section-number">1.11</span> Synthèse</a></li>
+  <li><a href="#sec-ma-questions" id="toc-sec-ma-questions" class="nav-link" data-scroll-target="#sec-ma-questions"><span class="header-section-number">1.12</span> Questions de compréhension</a></li>
+  <li><a href="#sec-ma-exercices" id="toc-sec-ma-exercices" class="nav-link" data-scroll-target="#sec-ma-exercices"><span class="header-section-number">1.13</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">1.13.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">1.13.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">1.13.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -201,7 +344,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Qu’est-ce que la macroéconomie ?</span></h1>
+<h1 class="title"><span id="sec-ma" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Qu’est-ce que la macroéconomie ?</span></span></h1>
 </div>
 
 
@@ -218,10 +361,1390 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Pourquoi étudier une économie entière autrement qu’un marché ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Il y a deux façons de regarder une économie : une partie à la fois, ou toutes les parties ensemble, au prix de quelques détails. »</p>
+<p>D’après R. Frisch, « Propagation Problems and Impulse Problems in Dynamic Economics » (1933) ; reformulation libre</p>
+</div>
+<section id="ouverture-ma" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-ma">Le problème : cent familles veulent épargner</h2>
+<p>Cent familles vivent dans un même pays. Chacune gagne <span class="math inline">\(4\)</span> dinars et dépense <span class="math inline">\(4\)</span> dinars. Ce que l’une dépense est gagné par les autres.</p>
+<p>Un jour, une famille décide de dépenser <span class="math inline">\(1\)</span> dinar de moins. À la fin du mois, il lui reste <span class="math inline">\(0{,}99\)</span> dinar. Elle a presque réussi. Les voisins l’imitent : les cent familles dépensent toutes <span class="math inline">\(1\)</span> dinar de moins. À la fin du mois, il ne reste <strong>rien</strong> à personne, et chacune a perdu <span class="math inline">\(1\)</span> dinar de revenu.</p>
+<blockquote class="blockquote">
+<p><strong>Pourquoi ce qui réussit à une famille échoue-t-il quand toutes le font ?</strong></p>
+</blockquote>
+<p>Aucune famille ne s’est trompée dans ses comptes. Mais chacune a raisonné comme si son revenu ne dépendait pas de ce que font les autres. C’est presque vrai pour une famille. C’est faux pour toutes à la fois. La macroéconomie commence à cet endroit.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge : l’économie de référence
+</div>
+<p>Après les cent familles, le chapitre suit une économie plus complète. Tout le livre la gardera. Son revenu est <span class="math inline">\(Y = 400\)</span>. Les ménages consomment <span class="math inline">\(C = 260\)</span>, les entreprises investissent <span class="math inline">\(I = 40\)</span>, l’État dépense <span class="math inline">\(G = 100\)</span> et prélève <span class="math inline">\(T = 100\)</span> d’impôts. Son capital, c’est-à-dire ses machines, ses bâtiments et ses routes, vaut <span class="math inline">\(K = 800\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ressources</th>
+<th style="text-align: right;"></th>
+<th style="text-align: left;">Emplois</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Production, égale au revenu <span class="math inline">\(Y\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(400\)</span></td>
+<td style="text-align: left;">Consommation <span class="math inline">\(C\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(260\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: left;">Investissement <span class="math inline">\(I\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: left;">Dépenses publiques <span class="math inline">\(G\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{400}\)</span></td>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{400}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Tous ces nombres sont <strong>fictifs</strong>. Seule la <a href="#sec-ma-algerie" class="quarto-xref"><span>section 1.9</span></a> emploie des données observées, avec leur source.</p>
+</div>
+<p><strong>Les moyens du chapitre.</strong> Les quatre opérations, une équation du premier degré, une suite géométrique et le logarithme. On écrit aussi quelques petites matrices, toujours en entier. Une preuve plus difficile, à la <a href="#sec-ma-agregation" class="quarto-xref"><span>section 1.4</span></a>, est facultative.</p>
+<p><strong>Statut des résultats.</strong> Tous les énoncés sont démontrés. On admet trois faits du cours de mathématiques : <span class="math inline">\(q^t\)</span> tend vers <span class="math inline">\(0\)</span> quand <span class="math inline">\(0 \leq q &lt; 1\)</span> ; une fonction dont la dérivée est nulle sur un intervalle y est constante ; la moyenne géométrique ne dépasse pas la moyenne arithmétique.</p>
+<p>La <a href="#fig-ma-carte" class="quarto-xref">figure&nbsp;<span>1.1</span></a> donne le plan.</p>
+<div id="fig-ma-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ma-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/b7ac89ef3e.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ma-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: Carte du chapitre. Les quatre premières étapes disent ce qui change quand on regarde une économie entière ; les suivantes donnent les outils pour la décrire dans le temps.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1933</span> <span class="lieu">Londres</span>
+</div>
+<p>Frisch distingue l’analyse « micro-dynamique », qui étudie un marché ou un comportement, et l’analyse « macro-dynamique », qui étudie le système entier <span class="citation" data-cites="Frisch1933">(<a href="../references.html#ref-Frisch1933" role="doc-biblioref">Frisch, 1933</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1934</span> <span class="lieu">Washington</span>
+</div>
+<p>Kuznets dirige le rapport sur le revenu national des États-Unis de 1929 à 1932, remis au Sénat en janvier. On peut enfin mesurer la crise <span class="citation" data-cites="Kuznets1934">(<a href="../references.html#ref-Kuznets1934" role="doc-biblioref">Kuznets, 1934</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1936</span> <span class="lieu">Londres</span>
+</div>
+<p>Keynes propose une théorie où une économie entière peut rester durablement en dessous de ce qu’elle pourrait produire <span class="citation" data-cites="Keynes1936">(<a href="../references.html#ref-Keynes1936" role="doc-biblioref">Keynes, 1936</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1953</span> <span class="lieu">Econometrica</span>
+</div>
+<p>Gorman cherche à quelles conditions un groupe se comporte comme une seule personne <span class="citation" data-cites="Gorman1953">(<a href="../references.html#ref-Gorman1953" role="doc-biblioref">Gorman, 1953</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1976</span> <span class="lieu">Carnegie-Rochester</span>
+</div>
+<p>Lucas montre que les relations mesurées entre agrégats peuvent changer quand la politique change <span class="citation" data-cites="Lucas1976">(<a href="../references.html#ref-Lucas1976" role="doc-biblioref">Lucas, 1976</a>)</span>.</p>
+</div>
+<div class="sources">
+<em>Sources</em>
+<p>Notices de <span class="citation" data-cites="Frisch1933">Frisch (<a href="../references.html#ref-Frisch1933" role="doc-biblioref">1933</a>)</span>, <span class="citation" data-cites="Kuznets1934">Kuznets (<a href="../references.html#ref-Kuznets1934" role="doc-biblioref">1934</a>)</span>, <span class="citation" data-cites="Gorman1953">Gorman (<a href="../references.html#ref-Gorman1953" role="doc-biblioref">1953</a>)</span> et <span class="citation" data-cites="Lucas1976">Lucas (<a href="../references.html#ref-Lucas1976" role="doc-biblioref">1976</a>)</span>. L’étude des textes est l’objet du volume « De Keynes à la synthèse ».</p>
+</div>
+</div>
+</section>
+<section id="sec-ma-tout" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-ma-tout"><span class="header-section-number">1.1</span> Le tout n’est pas la somme des parties</h2>
+<section id="deux-regards-sur-la-même-économie" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="deux-regards-sur-la-même-économie"><span class="header-section-number">1.1.1</span> Deux regards sur la même économie</h3>
+<div id="def-ma-macro" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 1.1 (Microéconomie, macroéconomie, agrégat)</strong></span> La <strong>microéconomie</strong> étudie les choix d’un ménage, d’une entreprise ou le fonctionnement d’un marché. La <strong>macroéconomie</strong> étudie une économie entière : sa production, son emploi, ses prix, et leur évolution. Un <strong>agrégat</strong> est une grandeur obtenue en additionnant celles de tous les agents d’un groupe.</p>
+</div>
+<p><strong>Lecture.</strong> La différence n’est pas une question de taille. Une grande entreprise peut avoir plus de salariés qu’un petit pays ; son étude reste microéconomique. La différence est dans ce que l’on tient pour <strong>donné</strong>. Quand on étudie une famille, on peut supposer son revenu fixé. Quand on étudie toutes les familles, on ne le peut plus : leur revenu vient de leurs propres dépenses.</p>
+<div id="def-ma-composition" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 1.2 (Sophisme de composition)</strong></span> Le <strong>sophisme de composition</strong> est l’erreur qui consiste à dire : ce qui est vrai pour chaque partie, prise seule, est vrai pour le tout.</p>
+</div>
+<p>Au stade, un spectateur qui se lève voit mieux. Si tous se lèvent, personne ne voit mieux, et tous sont debout. Le raisonnement était juste pour chacun, tant que les autres restaient assis.</p>
+</section>
+<section id="lépargne-des-cent-familles" class="level3" data-number="1.1.2">
+<h3 data-number="1.1.2" class="anchored" data-anchor-id="lépargne-des-cent-familles"><span class="header-section-number">1.1.2</span> L’épargne des cent familles</h3>
+<p>On écrit maintenant l’histoire du début avec des équations. Il y a <span class="math inline">\(n\)</span> familles. La famille <span class="math inline">\(i\)</span> dépense <span class="math inline">\(d_i\)</span> et gagne <span class="math inline">\(y_i\)</span>. On suppose que chaque dinar dépensé est gagné par parts égales par les <span class="math inline">\(n\)</span> familles : <span class="math display">\[y_i = \frac{1}{n}\,(d_1 + d_2 + \dots + d_n) .\]</span></p>
+<p>L’<strong>épargne</strong> de la famille est ce qui lui reste, <span class="math inline">\(s_i = y_i - d_i\)</span>. Au départ, toutes dépensent <span class="math inline">\(\bar d = 4\)</span>, donc toutes gagnent <span class="math inline">\(4\)</span> et l’épargne est nulle.</p>
+<div id="def-ma-effort" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 1.3 (Effort d’épargne et épargne réalisée)</strong></span> L’<strong>effort d’épargne</strong> <span class="math inline">\(x_i\)</span> est ce que la famille <span class="math inline">\(i\)</span> retire de sa dépense : <span class="math inline">\(d_i = \bar d - x_i\)</span>. L’<strong>épargne réalisée</strong> <span class="math inline">\(s_i = y_i - d_i\)</span> est ce qui lui reste vraiment à la fin du mois.</p>
+</div>
+<p>L’effort est une décision. L’épargne réalisée est un résultat. On cherche le lien entre les deux.</p>
+<div id="thm-ma-composition" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 1.1 (L’effort et le résultat)</strong></span> On note <span class="math inline">\(\bar x = \dfrac{x_1 + \dots + x_n}{n}\)</span> l’effort moyen. Pour toute famille <span class="math inline">\(i\)</span> : <span class="math display">\[s_i = x_i - \bar x .\]</span></p>
+<ol type="1">
+<li>La somme des épargnes réalisées est toujours nulle.</li>
+<li>Si une seule famille fait un effort <span class="math inline">\(x\)</span>, elle garde <span class="math inline">\(\left(1 - \dfrac1n\right) x\)</span>.</li>
+<li>Si toutes font le même effort, aucune n’épargne, et chaque revenu baisse de cet effort.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>La somme des dépenses est <span class="math inline">\(n\,\bar d - (x_1 + \dots + x_n) = n\,(\bar d - \bar x)\)</span>. Chaque revenu est donc <span class="math inline">\(y_i = \bar d - \bar x\)</span>. Alors <span class="math inline">\(s_i = y_i - d_i = (\bar d - \bar x) - (\bar d - x_i) = x_i - \bar x\)</span>.</p>
+<p><em>1.</em> On additionne : <span class="math inline">\(\sum_i s_i = \sum_i x_i - n\,\bar x = 0\)</span>.</p>
+<p><em>2.</em> Si seule la famille <span class="math inline">\(i\)</span> fait un effort <span class="math inline">\(x\)</span>, alors <span class="math inline">\(\bar x = x/n\)</span> et <span class="math inline">\(s_i = x - x/n\)</span>.</p>
+<p><em>3.</em> Si <span class="math inline">\(x_i = x\)</span> pour tous, alors <span class="math inline">\(\bar x = x\)</span>, donc <span class="math inline">\(s_i = 0\)</span> et <span class="math inline">\(y_i = \bar d - x\)</span>.</p>
+</div>
+<p><strong>Ce que dit la formule.</strong> On n’épargne pas en faisant un effort. On épargne en faisant un effort <strong>plus grand que la moyenne</strong>. Quand la moyenne bouge avec l’effort de chacun, la course est sans fin.</p>
+<div id="exm-ma-cent" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.1 (Une famille, puis cent)</strong></span> Avec <span class="math inline">\(n = 100\)</span> et <span class="math inline">\(\bar d = 4\)</span>, calculer l’épargne réalisée quand une seule famille fait un effort de <span class="math inline">\(1\)</span>, puis quand toutes le font.</p>
+</div>
+<p><strong>Résolution.</strong> <em>Une seule.</em> Les dépenses totales sont <span class="math inline">\(3 + 99 \times 4 = 399\)</span>. Chaque famille gagne <span class="math inline">\(3{,}99\)</span>. Celle qui a fait l’effort garde <span class="math inline">\(3{,}99 - 3 = 0{,}99\)</span>. Chacune des autres dépense <span class="math inline">\(4\)</span> et perd <span class="math inline">\(0{,}01\)</span>.</p>
+<p><em>Toutes.</em> Les dépenses totales sont <span class="math inline">\(300\)</span>. Chaque famille gagne <span class="math inline">\(3\)</span>, dépense <span class="math inline">\(3\)</span>, et garde <span class="math inline">\(0\)</span>.</p>
+<p><strong>Résultat.</strong> Dans le premier cas, la famille gagne <span class="math inline">\(0{,}99\)</span> parce que les <span class="math inline">\(99\)</span> autres perdent <span class="math inline">\(0{,}01\)</span> chacune : <span class="math inline">\(99 \times 0{,}01 = 0{,}99\)</span>. La perte de chacun est trop petite pour être vue. C’est pourquoi l’erreur est si facile à commettre.</p>
+</section>
+<section id="la-même-chose-avec-une-matrice" class="level3" data-number="1.1.3">
+<h3 data-number="1.1.3" class="anchored" data-anchor-id="la-même-chose-avec-une-matrice"><span class="header-section-number">1.1.3</span> La même chose avec une matrice</h3>
+<p>Pour trois familles, la relation <span class="math inline">\(s_i = x_i - \bar x\)</span> s’écrit en entier : <span class="math display">\[\begin{pmatrix} s_1 \\ s_2 \\ s_3 \end{pmatrix} = \begin{pmatrix} \frac23 &amp; -\frac13 &amp; -\frac13 \\[2pt] -\frac13 &amp; \frac23 &amp; -\frac13 \\[2pt] -\frac13 &amp; -\frac13 &amp; \frac23 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} .\]</span></p>
+<p><strong>Lecture.</strong> La <strong>colonne</strong> <span class="math inline">\(j\)</span> montre ce que produit l’effort d’un dinar de la famille <span class="math inline">\(j\)</span> : elle garde <span class="math inline">\(\frac23\)</span>, et chacune des deux autres perd <span class="math inline">\(\frac13\)</span>. Chaque colonne a pour somme <span class="math inline">\(0\)</span>. Pour une famille seule, on ne regarde que la diagonale. Pour l’économie, il faut lire toute la matrice.</p>
+<div id="exm-ma-matrice" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.2 (Trois familles, à la main)</strong></span> Calculer les épargnes réalisées pour les efforts <span class="math inline">\((3, 0, 0)\)</span>, puis <span class="math inline">\((3, 3, 3)\)</span>, puis <span class="math inline">\((3, 1, 2)\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> Premier cas : <span class="math inline">\(s = \left(\frac23 \times 3,\; -\frac13 \times 3,\; -\frac13 \times 3\right) = (2, -1, -1)\)</span>. Deuxième cas : chaque ligne donne <span class="math inline">\(2 - 1 - 1 = 0\)</span>. Troisième cas : l’effort moyen est <span class="math inline">\(2\)</span>, donc <span class="math inline">\(s = (1, -1, 0)\)</span>.</p>
+<p><strong>Résultat.</strong> Dans le troisième cas, la deuxième famille a fait un effort, et elle finit pourtant avec un <strong>déficit</strong>. Elle en a fait moins que les autres.</p>
+</section>
+<section id="et-si-quelquun-investit" class="level3" data-number="1.1.4">
+<h3 data-number="1.1.4" class="anchored" data-anchor-id="et-si-quelquun-investit"><span class="header-section-number">1.1.4</span> Et si quelqu’un investit ?</h3>
+<p>Le résultat dit-il que l’épargne est impossible ? Non. Il dit qu’elle est impossible <strong>dans cette économie-là</strong>, où les familles ne vendent qu’à elles-mêmes.</p>
+<div id="prp-ma-investissement" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.1 (L’épargne totale est ce que les autres dépensent en plus)</strong></span> On ajoute des entreprises, qui empruntent et dépensent <span class="math inline">\(I\)</span> pour construire. Cette dépense est, elle aussi, gagnée par parts égales par les familles. Alors, quels que soient les efforts, <span class="math display">\[s_1 + s_2 + \dots + s_n = I .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Les familles gagnent en tout <span class="math inline">\((d_1 + \dots + d_n) + I\)</span> et dépensent <span class="math inline">\(d_1 + \dots + d_n\)</span>. La différence est <span class="math inline">\(I\)</span>.</p>
+</div>
+<div id="exm-ma-investissement" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.3 (Contre-exemple : cent familles qui épargnent vraiment)</strong></span> Les entreprises dépensent <span class="math inline">\(I = 100\)</span>. Toutes les familles font un effort de <span class="math inline">\(1\)</span>. Que garde chacune ? Et que garderait chacune sans effort ?</p>
+</div>
+<p><strong>Résolution.</strong> <em>Avec effort.</em> Dépenses : <span class="math inline">\(300 + 100 = 400\)</span>. Chacune gagne <span class="math inline">\(4\)</span>, dépense <span class="math inline">\(3\)</span> et garde <span class="math inline">\(1\)</span>. <em>Sans effort.</em> Dépenses : <span class="math inline">\(400 + 100 = 500\)</span>. Chacune gagne <span class="math inline">\(5\)</span>, dépense <span class="math inline">\(4\)</span> et garde <span class="math inline">\(1\)</span>.</p>
+<p><strong>Résultat.</strong> L’épargne est de <span class="math inline">\(1\)</span> dans les deux cas. Elle vient de l’investissement, non de l’effort. L’effort change autre chose : le <strong>revenu</strong>, qui est de <span class="math inline">\(4\)</span> au lieu de <span class="math inline">\(5\)</span>. Si l’investissement de <span class="math inline">\(100\)</span> n’avait été possible que grâce à l’effort, la conclusion serait différente. Le chapitre 6 étudiera ce point.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Ne pas renverser l’erreur
+</div>
+<p>Le sophisme de composition ne dit pas que ce qui est bon pour chacun est <strong>toujours</strong> mauvais pour tous. Si chaque famille apprend à lire, tout le pays sait lire. Avant de passer de la partie au tout, une question suffit : <em>l’action de l’un change-t-elle la situation des autres ?</em> Si la réponse est non, on peut additionner.</p>
+</div>
+</section>
+</section>
+<section id="sec-ma-soldes" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-ma-soldes"><span class="header-section-number">1.2</span> La dépense de l’un est le revenu de l’autre</h2>
+<section id="le-tableau-des-paiements" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="le-tableau-des-paiements"><span class="header-section-number">1.2.1</span> Le tableau des paiements</h3>
+<p>L’économie de référence a trois groupes d’agents : les ménages, les entreprises et l’État. Chacun paie et reçoit. On range tous les paiements dans un tableau.</p>
+<div id="def-ma-paiements" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 1.4 (Matrice des paiements et solde)</strong></span> On numérote les agents de <span class="math inline">\(1\)</span> à <span class="math inline">\(n\)</span>. La <strong>matrice des paiements</strong> <span class="math inline">\(P\)</span> a pour coefficient <span class="math inline">\(p_{ij}\)</span> ce que l’agent <span class="math inline">\(j\)</span> paie à l’agent <span class="math inline">\(i\)</span> pendant l’année. Le <strong>solde</strong> de l’agent <span class="math inline">\(i\)</span> est ce qu’il reçoit moins ce qu’il paie : <span class="math display">\[b_i = \underbrace{(p_{i1} + \dots + p_{in})}_{\text{ligne } i} - \underbrace{(p_{1i} + \dots + p_{ni})}_{\text{colonne } i} .\]</span></p>
+</div>
+<p>Pour l’économie de référence, dans l’ordre ménages, entreprises, État : <span class="math display">\[P = \begin{pmatrix} 0 &amp; 400 &amp; 0 \\ 260 &amp; 40 &amp; 100 \\ 100 &amp; 0 &amp; 0 \end{pmatrix} .\]</span></p>
+<p><strong>Lecture, colonne par colonne.</strong></p>
+<ul>
+<li><em>Les ménages paient</em> <span class="math inline">\(260\)</span> aux entreprises, leur consommation, et <span class="math inline">\(100\)</span> à l’État, leurs impôts.</li>
+<li><em>Les entreprises paient</em> <span class="math inline">\(400\)</span> aux ménages : les salaires et les profits. Elles se paient aussi <span class="math inline">\(40\)</span> entre elles, car une machine est achetée à une autre entreprise.</li>
+<li><em>L’État paie</em> <span class="math inline">\(100\)</span> aux entreprises, à qui il achète tout ce qu’il utilise. C’est une simplification : un État réel verse aussi des salaires.</li>
+</ul>
+<div id="exm-ma-soldes" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.4 (Trois soldes, à la main)</strong></span> Calculer le solde de chaque groupe.</p>
+</div>
+<p><strong>Résolution.</strong></p>
+<div id="tbl-ma-soldes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ma-soldes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.1: Ce que chacun reçoit et paie
+</figcaption>
+<div aria-describedby="tbl-ma-soldes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Groupe</th>
+<th style="text-align: right;">Reçoit (ligne)</th>
+<th style="text-align: right;">Paie (colonne)</th>
+<th style="text-align: right;">Solde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ménages</td>
+<td style="text-align: right;"><span class="math inline">\(400\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(260 + 100 = 360\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+40\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Entreprises</td>
+<td style="text-align: right;"><span class="math inline">\(260 + 40 + 100 = 400\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(400 + 40 = 440\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-40\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">État</td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{900}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{900}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{0}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Les ménages ont un excédent de <span class="math inline">\(40\)</span>, leur épargne. Les entreprises ont un déficit de <span class="math inline">\(40\)</span> : elles investissent plus qu’elles ne gardent, et elles empruntent la différence. Le budget de l’État est équilibré. La somme est nulle. Ce n’est pas un hasard (<a href="#fig-ma-circuit" class="quarto-xref">figure&nbsp;<span>1.2</span></a>).</p>
+<div id="fig-ma-circuit" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ma-circuit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/608f40935d.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ma-circuit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: Les paiements de l’économie de référence. Chaque flèche quitte un groupe et arrive dans un autre : elle ne peut ni naître ni disparaître en route.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="une-somme-toujours-nulle" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="une-somme-toujours-nulle"><span class="header-section-number">1.2.2</span> Une somme toujours nulle</h3>
+<div id="thm-ma-soldes" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 1.2 (La somme des soldes est nulle)</strong></span> Si la matrice des paiements contient <strong>tous</strong> les agents qui paient ou reçoivent, alors <span class="math display">\[b_1 + b_2 + \dots + b_n = 0 .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Le total de tout ce qui est reçu est la somme des lignes, donc la somme de tous les coefficients de <span class="math inline">\(P\)</span>. Le total de tout ce qui est payé est la somme des colonnes, donc la somme des mêmes coefficients. Les deux totaux sont égaux.</p>
+</div>
+<p>La démonstration tient en trois phrases, parce qu’elle ne dit qu’une chose : <strong>un paiement a deux bouts</strong>. Elle ne suppose rien sur les comportements. Elle est vraie dans un pays riche ou pauvre, en crise ou en expansion.</p>
+<div id="cor-ma-groupes" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollaire 1.1 (L’excédent des uns, le déficit des autres)</strong></span> On partage tous les agents en deux groupes. Le solde du premier est l’opposé du solde du second.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Les deux soldes ont une somme nulle d’après le <a href="#thm-ma-soldes" class="quarto-xref">théorème&nbsp;<span>1.2</span></a>, puisque le solde d’un groupe est la somme des soldes de ses membres.</p>
+</div>
+<div id="exm-ma-relance" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.5 (Vingt dinars de route)</strong></span> L’État dépense <span class="math inline">\(20\)</span> de plus. Le chapitre 7 montrera que le revenu passe alors à <span class="math inline">\(Y = 450\)</span>, la consommation à <span class="math inline">\(290\)</span> et l’impôt à <span class="math inline">\(112{,}5\)</span>. L’investissement reste à <span class="math inline">\(40\)</span>. Calculer les nouveaux soldes.</p>
+</div>
+<p><strong>Résolution.</strong> La matrice devient <span class="math inline">\(P = \begin{pmatrix} 0 &amp; 450 &amp; 0 \\ 290 &amp; 40 &amp; 120 \\ 112{,}5 &amp; 0 &amp; 0 \end{pmatrix}\)</span>. Ménages : <span class="math inline">\(450 - 402{,}5 = 47{,}5\)</span>. Entreprises : <span class="math inline">\(450 - 490 = -40\)</span>. État : <span class="math inline">\(112{,}5 - 120 = -7{,}5\)</span>.</p>
+<p><strong>Résultat.</strong> <span class="math inline">\(47{,}5 - 40 - 7{,}5 = 0\)</span>. Le déficit public de <span class="math inline">\(7{,}5\)</span> a un double exact : l’épargne supplémentaire des ménages, <span class="math inline">\(47{,}5 - 40 = 7{,}5\)</span>.</p>
+<div id="exm-ma-monde" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.6 (Contre-exemple : il manque quelqu’un)</strong></span> Dans une économie ouverte, on relève <span class="math inline">\(Y = 440\)</span>, <span class="math inline">\(C = 284\)</span>, <span class="math inline">\(T = 110\)</span>, <span class="math inline">\(I = 40\)</span>, <span class="math inline">\(G = 120\)</span>, des exportations de <span class="math inline">\(40\)</span> et des importations de <span class="math inline">\(44\)</span>. Un étudiant calcule les soldes des ménages, des entreprises et de l’État. Leur somme n’est pas nulle. Où est l’erreur ?</p>
+</div>
+<p><strong>Résolution.</strong> Ménages : <span class="math inline">\(440 - 284 - 110 = 46\)</span>. Les entreprises reçoivent <span class="math inline">\(284 + 40 + 120 + 40 = 484\)</span> et paient <span class="math inline">\(440 + 40 + 44 = 524\)</span> : leur solde est <span class="math inline">\(-40\)</span>. État : <span class="math inline">\(110 - 120 = -10\)</span>. La somme est <span class="math inline">\(46 - 40 - 10 = -4\)</span>.</p>
+<p><strong>Résultat.</strong> Il manque un agent : le <strong>reste du monde</strong>. Il reçoit <span class="math inline">\(44\)</span>, nos importations, et paie <span class="math inline">\(40\)</span>, nos exportations. Son solde est <span class="math inline">\(+4\)</span>, et le total redevient nul. Quand les soldes d’un pays ne s’annulent pas, la différence est toujours chez les autres.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Trois lectures à éviter
+</div>
+<ol type="1">
+<li><strong>Un déficit n’est pas une faute.</strong> Une entreprise qui construit une usine est en déficit. C’est ainsi qu’elle grandit.</li>
+<li><strong>L’identité ne dit pas qui cause quoi.</strong> Les ménages épargnent-ils plus parce que l’État est en déficit, ou l’inverse ? Le tableau donne la même somme dans les deux cas.</li>
+<li><strong>Le total des paiements n’est pas la production.</strong> Ici, on a payé <span class="math inline">\(900\)</span> pour une production de <span class="math inline">\(400\)</span>. Le même dinar est passé par plusieurs mains. Le chapitre 2 dira comment compter la production une seule fois.</li>
+</ol>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir
+</div>
+<p>Tout paiement est à la fois une dépense et une recette. Tous les agents ne peuvent donc pas être excédentaires en même temps.</p>
+</div>
+</section>
+</section>
+<section id="sec-ma-stocks" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-ma-stocks"><span class="header-section-number">1.3</span> Le robinet et le bassin</h2>
+<section id="deux-sortes-de-grandeurs" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="deux-sortes-de-grandeurs"><span class="header-section-number">1.3.1</span> Deux sortes de grandeurs</h3>
+<p>« Le pays a un déficit de <span class="math inline">\(20\)</span> » et « le pays a une dette de <span class="math inline">\(20\)</span> » sont deux phrases très différentes. La première parle de ce qui s’est passé <strong>pendant</strong> une année. La seconde parle de ce que l’on constate <strong>à une date</strong>.</p>
+<div id="def-ma-flux" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 1.5 (Flux et stock)</strong></span> Un <strong>flux</strong> est une quantité mesurée pendant une période : tant de dinars <strong>par an</strong>. Un <strong>stock</strong> est une quantité mesurée à une date : tant de dinars <strong>au 31 décembre</strong>.</p>
+</div>
+<div id="tbl-ma-flux" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ma-flux-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.2: Quelques flux et leur stock
+</figcaption>
+<div aria-describedby="tbl-ma-flux-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Le flux remplit ou vide</th>
+<th style="text-align: left;">le stock</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">L’épargne d’une année</td>
+<td style="text-align: left;">Le patrimoine</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Le déficit public d’une année</td>
+<td style="text-align: left;">La dette publique</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">L’investissement, moins l’usure</td>
+<td style="text-align: left;">Le capital</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Les embauches, moins les départs</td>
+<td style="text-align: left;">Le nombre de personnes employées</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>L’eau qui coule du robinet est un flux ; l’eau dans le bassin est un stock (<a href="#fig-ma-bassin" class="quarto-xref">figure&nbsp;<span>1.3</span></a>). On peut fermer un peu le robinet et voir le niveau monter encore.</p>
+<div id="fig-ma-bassin" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ma-bassin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/b400206196.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ma-bassin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: Le capital comme un bassin. Le niveau ne bouge pas quand il sort autant qu’il entre.
+</figcaption>
+</figure>
+</div>
+<div id="prp-ma-cumul" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.2 (Un stock est la somme de ses flux)</strong></span> Si le stock <span class="math inline">\(D_t\)</span> varie chaque année du flux net <span class="math inline">\(f_t\)</span>, c’est-à-dire <span class="math inline">\(D_{t+1} = D_t + f_t\)</span>, alors <span class="math display">\[D_n = D_0 + f_0 + f_1 + \dots + f_{n-1} .\]</span> En particulier, le stock augmente tant que le flux net est positif, même si ce flux diminue.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On additionne les égalités <span class="math inline">\(D_{t+1} - D_t = f_t\)</span> pour <span class="math inline">\(t = 0, \dots, n-1\)</span>. À gauche, les termes du milieu s’annulent : il reste <span class="math inline">\(D_n - D_0\)</span>. La seconde phrase est la définition même de <span class="math inline">\(D_{t+1} - D_t = f_t &gt; 0\)</span>.</p>
+</div>
+<div id="exm-ma-dette" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.7 (Le déficit baisse, la dette monte)</strong></span> Un État a une dette de <span class="math inline">\(100\)</span>. Ses déficits annuels sont <span class="math inline">\(20\)</span>, puis <span class="math inline">\(15\)</span>, <span class="math inline">\(10\)</span> et <span class="math inline">\(5\)</span>. On ne compte pas les intérêts. Comment évolue la dette ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(100\)</span>, puis <span class="math inline">\(120\)</span>, <span class="math inline">\(135\)</span>, <span class="math inline">\(145\)</span>, <span class="math inline">\(150\)</span>.</p>
+<p><strong>Résultat.</strong> Le ministre peut dire « le déficit a été divisé par quatre ». L’opposition peut dire « la dette a augmenté de moitié ». Les deux phrases sont vraies. L’une parle du robinet, l’autre du bassin.</p>
+</section>
+<section id="où-sarrête-le-capital" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="où-sarrête-le-capital"><span class="header-section-number">1.3.2</span> Où s’arrête le capital ?</h3>
+<p>Chaque année, une partie <span class="math inline">\(\delta\)</span> du capital s’use. L’investissement <span class="math inline">\(I\)</span> remplace ce qui s’use et ajoute parfois du neuf : <span class="math display">\[K_{t+1} = \underbrace{(1 - \delta)\,K_t}_{\text{ce qui reste}} + \underbrace{I}_{\text{ce qui arrive}} .\]</span></p>
+<div id="thm-ma-capital" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 1.3 (Le capital converge)</strong></span> On suppose <span class="math inline">\(0 &lt; \delta \leq 1\)</span> et un investissement constant <span class="math inline">\(I \geq 0\)</span>. On pose <span class="math inline">\(\bar K = \dfrac{I}{\delta}\)</span>. Alors, pour tout <span class="math inline">\(t\)</span> et tout capital de départ <span class="math inline">\(K_0\)</span>, <span class="math display">\[K_t = \bar K + (1 - \delta)^t\,(K_0 - \bar K) .\]</span> Le capital tend vers <span class="math inline">\(\bar K\)</span>. Il monte si <span class="math inline">\(K_0 &lt; \bar K\)</span> ; il descend si <span class="math inline">\(K_0 &gt; \bar K\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Au niveau <span class="math inline">\(\bar K\)</span>, l’usure est <span class="math inline">\(\delta\,\bar K = I\)</span> : le capital ne bouge plus, donc <span class="math inline">\(\bar K = (1-\delta)\,\bar K + I\)</span>. On retranche cette égalité de <span class="math inline">\(K_{t+1} = (1-\delta)\,K_t + I\)</span> : <span class="math display">\[K_{t+1} - \bar K = (1 - \delta)\,(K_t - \bar K) .\]</span> L’écart est multiplié par <span class="math inline">\(1 - \delta\)</span> chaque année. Après <span class="math inline">\(t\)</span> années, il est multiplié par <span class="math inline">\((1-\delta)^t\)</span>, qui tend vers <span class="math inline">\(0\)</span> et reste positif ou nul.</p>
+</div>
+<p><strong>À quoi sert chaque hypothèse ?</strong> Si <span class="math inline">\(\delta = 0\)</span>, rien ne s’use : le capital augmente de <span class="math inline">\(I\)</span> chaque année, sans limite, et le théorème tombe. C’est donc l’<strong>usure</strong> qui arrête l’accumulation. Plus le bassin est plein, plus il perd.</p>
+<div id="exm-ma-capital" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.8 (Investir un peu plus, longtemps)</strong></span> Dans l’économie de référence, <span class="math inline">\(\delta = 5\,\%\)</span>. (a) Vérifier que <span class="math inline">\(K = 800\)</span> est stable avec <span class="math inline">\(I = 40\)</span>. (b) L’investissement passe à <span class="math inline">\(50\)</span>. Calculer le capital des trois années suivantes, sa limite, et son niveau après dix ans.</p>
+</div>
+<p><strong>Résolution.</strong> <em>(a)</em> L’usure est <span class="math inline">\(0{,}05 \times 800 = 40 = I\)</span>.</p>
+<p><em>(b)</em> <span class="math inline">\(K_1 = 0{,}95 \times 800 + 50 = 810\)</span>. <span class="math inline">\(K_2 = 0{,}95 \times 810 + 50 = 819{,}5\)</span>. <span class="math inline">\(K_3 = 0{,}95 \times 819{,}5 + 50 \approx 828{,}5\)</span>. La limite est <span class="math inline">\(50/0{,}05 = 1\,000\)</span>. Après dix ans, <span class="math inline">\(K_{10} = 1\,000 - 200 \times 0{,}95^{10} \approx 1\,000 - 200 \times 0{,}5987 \approx 880{,}3\)</span>.</p>
+<p><strong>Résultat.</strong> Dix dinars de plus par an finissent par donner <span class="math inline">\(200\)</span> de capital en plus. Mais il faut attendre. La moitié du chemin est faite quand <span class="math inline">\(0{,}95^t = 0{,}5\)</span>, soit <span class="math inline">\(t = \dfrac{\ln 0{,}5}{\ln 0{,}95} \approx 13{,}5\)</span> : la quatorzième année (<a href="#fig-ma-capital" class="quarto-xref">figure&nbsp;<span>1.4</span></a>).</p>
+<div id="fig-ma-capital" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ma-capital-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/e726c23e60.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ma-capital-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.4: Le capital quand l’investissement passe de <span class="math inline">\(40\)</span> à <span class="math inline">\(50\)</span>. La pente de départ est la même avec ou sans usure ; la suite, non.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Un rapport entre un stock et un flux est une durée
+</div>
+<p><span class="math inline">\(K/Y = 800/400 = 2\)</span>. Ce <span class="math inline">\(2\)</span> n’est pas un nombre sans unité : ce sont des dinars divisés par des dinars <strong>par an</strong>, donc <span class="math inline">\(2\)</span> <strong>ans</strong>. Le capital du pays représente deux années de production. De même, une dette « de <span class="math inline">\(60\,\%\)</span> du revenu » représente un peu plus de sept mois de revenu. Diviser un stock par un flux est permis. Les additionner, jamais.</p>
+</div>
+</section>
+</section>
+<section id="sec-ma-agregation" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-ma-agregation"><span class="header-section-number">1.4</span> Peut-on additionner les comportements ?</h2>
+<section id="le-problème" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="le-problème"><span class="header-section-number">1.4.1</span> Le problème</h3>
+<p>Additionner des <strong>dépenses</strong> ne pose aucune difficulté : <span class="math inline">\(100 + 160 = 260\)</span>. Additionner des <strong>comportements</strong> est autre chose. Chaque famille a sa règle, qui dit ce qu’elle dépense selon son revenu. Existe-t-il une règle pour le pays, qui donne la dépense totale quand on connaît seulement le revenu total ?</p>
+<p>Presque tous les modèles de ce livre écrivent une consommation du pays <span class="math inline">\(C\)</span> qui dépend du revenu du pays <span class="math inline">\(Y\)</span>. Il faut savoir ce que l’on suppose en l’écrivant.</p>
+<div id="def-ma-agregation" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 1.6 (Agrégation exacte)</strong></span> La famille <span class="math inline">\(i\)</span> a un revenu <span class="math inline">\(Y_i\)</span> et consomme <span class="math inline">\(C_i = a_i + c_i\,Y_i\)</span>, où <span class="math inline">\(c_i\)</span> est sa <strong>propension marginale à consommer</strong> : ce qu’elle dépense sur un dinar de plus. On dit que l’<strong>agrégation est exacte</strong> si la consommation totale <span class="math inline">\(C = C_1 + \dots + C_n\)</span> ne dépend que du revenu total <span class="math inline">\(Y = Y_1 + \dots + Y_n\)</span>, quelle que soit sa répartition.</p>
+</div>
+<div id="exm-ma-deux" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.9 (Deux familles pour un pays)</strong></span> L’économie de référence contient deux familles. La première, modeste, gagne <span class="math inline">\(100\)</span> et consomme <span class="math inline">\(C_1 = 10 + 0{,}9\,Y_1\)</span>. La seconde, aisée, gagne <span class="math inline">\(300\)</span> et consomme <span class="math inline">\(C_2 = 10 + 0{,}5\,Y_2\)</span>. (a) Calculer la consommation totale. (b) L’État prend <span class="math inline">\(10\)</span> à la seconde et les donne à la première. Que devient la consommation ?</p>
+</div>
+<p><strong>Résolution.</strong> <em>(a)</em> <span class="math inline">\(C_1 = 10 + 90 = 100\)</span> et <span class="math inline">\(C_2 = 10 + 150 = 160\)</span>, donc <span class="math inline">\(C = 260\)</span>. C’est la consommation de l’économie de référence.</p>
+<p><em>(b)</em> Les revenus sont <span class="math inline">\(110\)</span> et <span class="math inline">\(290\)</span>. <span class="math inline">\(C_1 = 10 + 99 = 109\)</span> et <span class="math inline">\(C_2 = 10 + 145 = 155\)</span>, donc <span class="math inline">\(C = 264\)</span>.</p>
+<p><strong>Résultat.</strong> Le revenu total est resté <span class="math inline">\(400\)</span>. La consommation totale est passée de <span class="math inline">\(260\)</span> à <span class="math inline">\(264\)</span>. Il n’existe donc <strong>aucune</strong> fonction du seul revenu total qui donne la consommation de ce pays : pour <span class="math inline">\(Y = 400\)</span>, elle devrait valoir à la fois <span class="math inline">\(260\)</span> et <span class="math inline">\(264\)</span>.</p>
+</section>
+<section id="la-condition" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="la-condition"><span class="header-section-number">1.4.2</span> La condition</h3>
+<div id="thm-ma-agregation" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 1.4 (Agrégation exacte)</strong></span> Avec <span class="math inline">\(C_i = a_i + c_i\,Y_i\)</span>, l’agrégation est exacte si et seulement si toutes les propensions sont égales : <span class="math inline">\(c_1 = c_2 = \dots = c_n = c\)</span>. Alors <span class="math display">\[C = (a_1 + \dots + a_n) + c\,Y .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Si les propensions sont égales</em>, on additionne : <span class="math inline">\(C = \sum_i a_i + \sum_i c\,Y_i = \sum_i a_i + c\,Y\)</span>. La répartition a disparu.</p>
+<p><em>Si l’agrégation est exacte</em>, on prend deux familles, par exemple la première et la deuxième. On transfère <span class="math inline">\(h &gt; 0\)</span> de la deuxième à la première. Le revenu total ne change pas, donc la consommation totale ne doit pas changer. Or elle varie de <span class="math display">\[c_1\,h - c_2\,h = (c_1 - c_2)\,h .\]</span> Il faut donc <span class="math inline">\(c_1 = c_2\)</span>. Le même raisonnement vaut pour toute autre paire.</p>
+</div>
+<p><strong>À quoi sert chaque hypothèse ?</strong> Les nombres <span class="math inline">\(a_i\)</span> peuvent être différents : ils s’ajoutent sans gêner. Seules comptent les propensions <strong>marginales</strong>, car un transfert ne touche que le dinar de plus et le dinar de moins.</p>
+<p>La condition est forte. Elle dit qu’un dinar de plus a le même effet chez un ouvrier et chez un millionnaire. Que faire quand elle est fausse ?</p>
+<div id="prp-ma-parts" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.3 (Une sortie : des parts stables)</strong></span> Si chaque famille reçoit toujours la même part du revenu, <span class="math inline">\(Y_i = \theta_i\,Y\)</span> avec <span class="math inline">\(\theta_1 + \dots + \theta_n = 1\)</span>, alors <span class="math display">\[C = (a_1 + \dots + a_n) + \bar c\,Y, \qquad \bar c = \theta_1 c_1 + \dots + \theta_n c_n .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><span class="math inline">\(C = \sum_i (a_i + c_i\,\theta_i\,Y) = \sum_i a_i + \left(\sum_i \theta_i\,c_i\right) Y\)</span>.</p>
+</div>
+<div id="exm-ma-parts" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.10 (D’où vient le nombre 0,6)</strong></span> Dans l’<a href="#exm-ma-deux" class="quarto-xref">exemple&nbsp;<span>1.9</span></a>, calculer la propension du pays. Que devient-elle si les deux familles gagnent la même chose ?</p>
+</div>
+<p><strong>Résolution.</strong> Les parts sont <span class="math inline">\(\theta_1 = 100/400 = 0{,}25\)</span> et <span class="math inline">\(\theta_2 = 0{,}75\)</span>. Donc <span class="math inline">\(\bar c = 0{,}25 \times 0{,}9 + 0{,}75 \times 0{,}5 = 0{,}225 + 0{,}375 = 0{,}6\)</span>, et <span class="math inline">\(C = 20 + 0{,}6\,Y\)</span>. Avec des parts égales, <span class="math inline">\(\bar c = 0{,}5 \times 0{,}9 + 0{,}5 \times 0{,}5 = 0{,}7\)</span>.</p>
+<p><strong>Résultat.</strong> La règle <span class="math inline">\(C = 20 + 0{,}6\,Y\)</span>, que l’on retrouvera dans tout le livre, est donc une <strong>photographie</strong> : elle est juste tant que la répartition ne change pas. La propension d’un pays n’est la propension de personne. C’est une moyenne, pondérée par les revenus (<a href="#fig-ma-agregation" class="quarto-xref">figure&nbsp;<span>1.5</span></a>).</p>
+<div id="fig-ma-agregation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ma-agregation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/7a7f900fbc.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ma-agregation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.5: Pour un même revenu total de <span class="math inline">\(400\)</span>, la consommation peut prendre toutes les valeurs entre <span class="math inline">\(220\)</span> et <span class="math inline">\(380\)</span> selon la répartition.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="et-si-les-règles-ne-sont-pas-des-droites" class="level3" data-number="1.4.3">
+<h3 data-number="1.4.3" class="anchored" data-anchor-id="et-si-les-règles-ne-sont-pas-des-droites"><span class="header-section-number">1.4.3</span> Et si les règles ne sont pas des droites ?</h3>
+<p><em>Cette partie est facultative en première année.</em></p>
+<p>On pourrait espérer que des règles courbes, bien choisies, s’additionnent mieux. C’est le contraire.</p>
+<div id="thm-ma-gorman" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 1.5 (Seules les droites parallèles s’additionnent)</strong></span> Pour <span class="math inline">\(i = 1, \dots, n\)</span>, avec <span class="math inline">\(n \geq 2\)</span>, la famille <span class="math inline">\(i\)</span> consomme <span class="math inline">\(C_i = f_i(Y_i)\)</span>, où <span class="math inline">\(f_i\)</span> est dérivable sur <span class="math inline">\(]0, +\infty[\)</span>. Si la consommation totale ne dépend que du revenu total, alors il existe un même nombre <span class="math inline">\(c\)</span> et des nombres <span class="math inline">\(a_i\)</span> tels que <span class="math inline">\(f_i(Y_i) = a_i + c\,Y_i\)</span> pour tout <span class="math inline">\(i\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On fixe deux familles <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span>, avec des revenus <span class="math inline">\(u &gt; 0\)</span> et <span class="math inline">\(v &gt; 0\)</span> quelconques, et l’on garde les autres revenus constants. On transfère <span class="math inline">\(h\)</span>, petit, de <span class="math inline">\(j\)</span> à <span class="math inline">\(i\)</span>. Le revenu total ne change pas, donc la fonction <span class="math display">\[h \mapsto f_i(u + h) + f_j(v - h)\]</span> est constante près de <span class="math inline">\(h = 0\)</span>. Sa dérivée en <span class="math inline">\(0\)</span> est nulle : <span class="math inline">\(f_i'(u) = f_j'(v)\)</span>.</p>
+<p>Cette égalité est vraie pour <strong>tous</strong> les <span class="math inline">\(u\)</span> et tous les <span class="math inline">\(v\)</span>. On fixe <span class="math inline">\(v\)</span> : <span class="math inline">\(f_i'\)</span> prend partout la même valeur <span class="math inline">\(c = f_j'(v)\)</span>. On fixe <span class="math inline">\(u\)</span> : <span class="math inline">\(f_j'\)</span> prend partout cette même valeur. Une fonction dont la dérivée est constante est une droite (<strong>admis</strong>, en l’appliquant à <span class="math inline">\(f_i(Y_i) - c\,Y_i\)</span>). Ce raisonnement vaut pour toutes les paires.</p>
+</div>
+<p>Deux familles <strong>identiques</strong> ne suffisent donc pas. Si leur règle commune est une courbe, la répartition compte encore (<a href="#exr-ma-t7" class="quarto-xref">exercice&nbsp;<span>1.7</span></a>).</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+TG
+</div>
+<div class="p-nom">
+Terence Gorman
+</div>
+<div class="p-dates">
+1923 – 2003
+</div>
+<div class="p-lieux">
+Kesh, Oxford
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Quand un groupe agit-il comme une personne ?</strong> William Moore Gorman, que tout le monde appelait Terence, naît à Kesh, en Irlande du Nord, en 1923. Il étudie l’économie puis les mathématiques à Trinity College, à Dublin. En 1953, il cherche à quelles conditions les demandes d’une communauté ressemblent à celles d’un seul individu. Il enseigne à Birmingham, à Oxford et à la London School of Economics, et préside la Société d’économétrie en 1972. Il meurt à Oxford le 12 janvier 2003.</p>
+<p><strong>Lien avec le chapitre.</strong> Le <a href="#thm-ma-gorman" class="quarto-xref">théorème&nbsp;<span>1.5</span></a> est une version très simple de son résultat, qui traite de plusieurs biens et de leurs prix.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p><span class="citation" data-cites="Gorman1953">Gorman (<a href="../references.html#ref-Gorman1953" role="doc-biblioref">1953</a>)</span> ; <span class="citation" data-cites="HonohanNeary2003">Honohan et Neary (<a href="../references.html#ref-HonohanNeary2003" role="doc-biblioref">2003</a>)</span>.</p>
+</div>
+</div>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Les familles dépensent-elles toutes de la même façon ?
+</div>
+<p><strong>Une question posée à des ménages.</strong> En Italie, une enquête de 2010 demande aux ménages quelle part d’un gain imprévu ils dépenseraient. Jappelli et Pistaferri étudient les réponses. En moyenne, les ménages en dépenseraient <span class="math inline">\(48\,\%\)</span>. Mais les réponses sont très dispersées, et ceux qui ont peu d’argent disponible en dépenseraient une part bien plus grande.</p>
+<p><strong>Lien avec le chapitre.</strong> Les <span class="math inline">\(c_i\)</span> ne sont pas égaux : la condition du <a href="#thm-ma-agregation" class="quarto-xref">théorème&nbsp;<span>1.4</span></a> n’est pas remplie. L’effet d’une aide sur la consommation du pays dépend donc de <strong>qui</strong> la reçoit.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="JappelliPistaferri2014">Jappelli et Pistaferri (<a href="../references.html#ref-JappelliPistaferri2014" role="doc-biblioref">2014</a>)</span>, à partir de l’enquête italienne de 2010.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ma-modele" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-ma-modele"><span class="header-section-number">1.5</span> Lire un modèle</h2>
+<section id="ce-qui-est-donné-ce-qui-est-cherché" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="ce-qui-est-donné-ce-qui-est-cherché"><span class="header-section-number">1.5.1</span> Ce qui est donné, ce qui est cherché</h3>
+<div id="def-ma-modele" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 1.7 (Modèle, variable exogène, variable endogène)</strong></span> Un <strong>modèle</strong> est un ensemble d’équations qui relient des grandeurs économiques. Une variable <strong>exogène</strong> est donnée : le modèle ne l’explique pas. Une variable <strong>endogène</strong> est cherchée : le modèle la détermine. Une <strong>solution</strong> est une valeur des variables endogènes qui vérifie toutes les équations.</p>
+</div>
+<p>Le mot ne décrit pas la variable. Il décrit son <strong>rôle</strong>. L’investissement est exogène dans ce chapitre ; il deviendra endogène au chapitre 10, quand il dépendra du taux d’intérêt.</p>
+<p>Le plus petit modèle de l’économie de référence a deux équations : <span class="math display">\[\begin{cases} Y = C + I + G &amp; \text{équilibre : on produit ce qui est acheté} \\ C = C_0 + e\,Y &amp; \text{comportement : on consomme selon son revenu} \end{cases}\]</span> Ici <span class="math inline">\(I = 40\)</span> et <span class="math inline">\(G = 100\)</span> sont exogènes, <span class="math inline">\(C_0 = 20\)</span> et <span class="math inline">\(e = 0{,}6\)</span> sont les paramètres du comportement, et <span class="math inline">\(Y\)</span> et <span class="math inline">\(C\)</span> sont endogènes. Le nombre <span class="math inline">\(0{,}6\)</span> tient compte à la fois de l’impôt et de l’épargne ; le chapitre 7 ouvrira cette boîte.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Trois signes égal qui ne disent pas la même chose
+</div>
+<ul>
+<li><strong>L’identité</strong> est vraie par définition : <span class="math inline">\(s = y - d\)</span>. On ne peut pas la contredire.</li>
+<li><strong>Le comportement</strong> est une hypothèse : <span class="math inline">\(C = C_0 + e\,Y\)</span>. Les données peuvent la contredire.</li>
+<li><strong>L’équilibre</strong> est une condition : <span class="math inline">\(Y = C + I + G\)</span>. Elle est vraie quand personne n’est surpris, fausse sinon.</li>
+</ul>
+</div>
+</section>
+<section id="résoudre-avec-une-matrice" class="level3" data-number="1.5.2">
+<h3 data-number="1.5.2" class="anchored" data-anchor-id="résoudre-avec-une-matrice"><span class="header-section-number">1.5.2</span> Résoudre avec une matrice</h3>
+<p>On met les inconnues à gauche et les données à droite : <span class="math display">\[\begin{cases} \phantom{-e\,}Y - C = I + G \\ -e\,Y + C = C_0 \end{cases} \qquad\Longleftrightarrow\qquad \begin{pmatrix} 1 &amp; -1 \\ -e &amp; 1 \end{pmatrix} \begin{pmatrix} Y \\ C \end{pmatrix} = \begin{pmatrix} I + G \\ C_0 \end{pmatrix} .\]</span></p>
+<div id="thm-ma-systeme" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 1.6 (Le modèle a une solution et une seule)</strong></span> Si <span class="math inline">\(e \neq 1\)</span>, le système a une solution unique : <span class="math display">\[\begin{pmatrix} Y \\ C \end{pmatrix} = \frac{1}{1 - e} \begin{pmatrix} 1 &amp; 1 \\ e &amp; 1 \end{pmatrix} \begin{pmatrix} I + G \\ C_0 \end{pmatrix} .\]</span> Si de plus <span class="math inline">\(0 \leq e &lt; 1\)</span>, <span class="math inline">\(C_0 \geq 0\)</span> et <span class="math inline">\(I + G &gt; 0\)</span>, alors <span class="math inline">\(Y &gt; 0\)</span> et <span class="math inline">\(C \geq 0\)</span>. Si <span class="math inline">\(e = 1\)</span> et <span class="math inline">\(I + G + C_0 &gt; 0\)</span>, il n’y a aucune solution.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Le déterminant de la matrice est <span class="math inline">\(1 \times 1 - (-1)(-e) = 1 - e\)</span>. S’il n’est pas nul, on vérifie que la matrice proposée est l’inverse : <span class="math display">\[\frac{1}{1-e} \begin{pmatrix} 1 &amp; 1 \\ e &amp; 1 \end{pmatrix} \begin{pmatrix} 1 &amp; -1 \\ -e &amp; 1 \end{pmatrix} = \frac{1}{1-e} \begin{pmatrix} 1 - e &amp; 0 \\ e - e &amp; -e + 1 \end{pmatrix} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} .\]</span> Quand <span class="math inline">\(0 \leq e &lt; 1\)</span>, tous les coefficients de l’inverse sont positifs ou nuls, d’où les signes. Quand <span class="math inline">\(e = 1\)</span>, on additionne les deux équations : le membre de gauche est <span class="math inline">\(0\)</span> et celui de droite <span class="math inline">\(I + G + C_0 &gt; 0\)</span>. C’est impossible.</p>
+</div>
+<div id="exm-ma-systeme" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.11 (Retrouver 400 et 260)</strong></span> Résoudre le modèle avec les nombres de l’économie de référence, puis vérifier.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\dfrac{1}{1 - 0{,}6} = 2{,}5\)</span>. Donc <span class="math display">\[\begin{pmatrix} Y \\ C \end{pmatrix} = 2{,}5 \begin{pmatrix} 1 &amp; 1 \\ 0{,}6 &amp; 1 \end{pmatrix} \begin{pmatrix} 140 \\ 20 \end{pmatrix} = 2{,}5 \begin{pmatrix} 140 + 20 \\ 84 + 20 \end{pmatrix} = \begin{pmatrix} 400 \\ 260 \end{pmatrix} .\]</span> Vérification : <span class="math inline">\(260 + 140 = 400\)</span> et <span class="math inline">\(20 + 0{,}6 \times 400 = 260\)</span>.</p>
+<p><strong>Résultat.</strong> Le modèle retrouve le tableau du début. La matrice inverse dit plus : sa première colonne, <span class="math inline">\((2{,}5 ; 1{,}5)\)</span>, est l’effet d’un dinar de dépense exogène en plus. Le revenu monte de <span class="math inline">\(2{,}5\)</span> et la consommation de <span class="math inline">\(1{,}5\)</span>. Ce <span class="math inline">\(2{,}5\)</span> s’appelle le <strong>multiplicateur</strong>. Un chapitre entier lui est consacré, le <a href="ch07-multiplicateur.html" class="quarto-xref"><span>chapitre 7</span></a>.</p>
+<div id="exm-ma-compter" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.12 (Contre-exemple : compter les équations ne suffit pas)</strong></span> Un étudiant propose deux équations pour deux inconnues : <span class="math inline">\(Y - C = 140\)</span> et <span class="math inline">\(2Y - 2C = 280\)</span>. A-t-il un modèle ?</p>
+</div>
+<p><strong>Résolution.</strong> La seconde équation est le double de la première. Le déterminant est <span class="math inline">\(1 \times (-2) - (-1) \times 2 = 0\)</span>. Toutes les paires <span class="math inline">\(Y = C + 140\)</span> conviennent : <span class="math inline">\((400 ; 260)\)</span>, mais aussi <span class="math inline">\((500 ; 360)\)</span>.</p>
+<p><strong>Résultat.</strong> Il y a une infinité de solutions. L’étudiant a écrit deux fois l’équilibre et n’a rien dit du <strong>comportement</strong>. Un modèle a besoin d’équations qui apportent chacune une information nouvelle.</p>
+<div class="enc enc-methode">
+<div class="enc-titre">
+Lire un modèle en six questions
+</div>
+<ol type="1">
+<li>Quelle question économique pose-t-il ?</li>
+<li>Quelles variables sont endogènes, lesquelles sont exogènes ?</li>
+<li>Quelles équations sont des identités, des comportements, des équilibres ?</li>
+<li>A-t-il une solution, et une seule ? À quelle condition ?</li>
+<li>Qu’est-ce qui change dans la solution quand une variable exogène change ?</li>
+<li>Quelle hypothèse, si on la retire, fait tomber la conclusion ?</li>
+</ol>
+</div>
+</section>
+</section>
+<section id="sec-ma-horizons" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="sec-ma-horizons"><span class="header-section-number">1.6</span> Trois horizons</h2>
+<section id="la-réponse-dépend-du-temps" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="la-réponse-dépend-du-temps"><span class="header-section-number">1.6.1</span> La réponse dépend du temps</h3>
+<p>« Cette dépense augmentera-t-elle la production ? » La question n’a pas de réponse tant que l’on ne dit pas <strong>quand</strong>.</p>
+<div id="def-ma-horizons" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 1.8 (Court, moyen et long terme)</strong></span> &nbsp;</p>
+<ul>
+<li>Le <strong>court terme</strong> est l’horizon où les prix et le capital ne bougent pas. La production suit la dépense.</li>
+<li>Le <strong>moyen terme</strong> est l’horizon où les prix et les salaires s’ajustent, avec un capital donné. La production revient vers son niveau <strong>potentiel</strong> <span class="math inline">\(\bar Y\)</span> : celui que l’économie peut tenir sans que les prix s’emballent.</li>
+<li>Le <strong>long terme</strong> est l’horizon où le capital, la population et les techniques changent. Le niveau potentiel change lui-même.</li>
+</ul>
+</div>
+<p>Ce ne sont pas des durées fixées par la nature. Ce sont des <strong>choix</strong> : à chaque horizon, on décide de ce que l’on garde immobile. En pratique, on pense souvent à un ou deux ans, à quelques années, puis à dix ans et plus.</p>
+<div id="tbl-ma-horizons" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[12,22,28,38]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ma-horizons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.3: Les trois horizons de la collection
+</figcaption>
+<div aria-describedby="tbl-ma-horizons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 22%">
+<col style="width: 28%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Horizon</th>
+<th style="text-align: left;">Ce qui est fixé</th>
+<th style="text-align: left;">Ce qui bouge</th>
+<th style="text-align: left;">La question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Court</td>
+<td style="text-align: left;">prix, capital</td>
+<td style="text-align: left;">production, emploi</td>
+<td style="text-align: left;">Pourquoi y a-t-il des machines arrêtées ?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Moyen</td>
+<td style="text-align: left;">capital</td>
+<td style="text-align: left;">prix, salaires, chômage</td>
+<td style="text-align: left;">Pourquoi les prix montent-ils ?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Long</td>
+<td style="text-align: left;">rien, ou presque</td>
+<td style="text-align: left;">capital, techniques</td>
+<td style="text-align: left;">Pourquoi un pays est-il riche ?</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="une-même-dépense-trois-réponses" class="level3" data-number="1.6.2">
+<h3 data-number="1.6.2" class="anchored" data-anchor-id="une-même-dépense-trois-réponses"><span class="header-section-number">1.6.2</span> Une même dépense, trois réponses</h3>
+<p>On construit un modèle très simple, seulement pour voir les trois horizons ensemble. On note <span class="math inline">\(x_t = Y_t - \bar Y_t\)</span> l’<strong>écart de production</strong>, entre ce que l’on produit et le niveau potentiel.</p>
+<div id="prp-ma-ecart" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.4 (L’écart se referme)</strong></span> On suppose que l’ajustement des prix referme chaque année une fraction <span class="math inline">\(\lambda\)</span> de l’écart, avec <span class="math inline">\(0 &lt; \lambda \leq 1\)</span> : <span class="math inline">\(x_{t+1} = (1 - \lambda)\,x_t\)</span>. Alors <span class="math inline">\(x_t = (1 - \lambda)^t\,x_0\)</span>. L’écart tend vers <span class="math inline">\(0\)</span>, et la somme de tous les écarts est <span class="math inline">\(\dfrac{x_0}{\lambda}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On répète <span class="math inline">\(t\)</span> fois la relation. Pour la somme <span class="math inline">\(S\)</span> : le premier terme est <span class="math inline">\(x_0\)</span> et le reste est <span class="math inline">\((1-\lambda)\)</span> fois la somme entière, donc <span class="math inline">\(S = x_0 + (1-\lambda)\,S\)</span>, soit <span class="math inline">\(\lambda\,S = x_0\)</span>. La somme est finie parce que c’est celle d’une suite géométrique de raison <span class="math inline">\(1 - \lambda &lt; 1\)</span>.</p>
+</div>
+<p>Pour le long terme, on suppose que le niveau potentiel est proportionnel au capital : <span class="math inline">\(\bar Y_t = K_t/2\)</span>. Avec <span class="math inline">\(K = 800\)</span>, on retrouve <span class="math inline">\(\bar Y = 400\)</span>.</p>
+<div id="exm-ma-horizons" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.13 (Dépenser 10 : pour consommer ou pour construire)</strong></span> L’économie est à son niveau potentiel, <span class="math inline">\(400\)</span>. L’État augmente sa dépense de <span class="math inline">\(10\)</span> par an, de façon durable. Le programme A achète des biens de consommation. Le programme B construit des équipements, qui s’ajoutent au capital. Le multiplicateur de court terme est <span class="math inline">\(2{,}5\)</span>, et <span class="math inline">\(\lambda = 0{,}5\)</span>. Comparer les deux programmes à court, moyen et long terme.</p>
+</div>
+<p><strong>Résolution.</strong> <em>Court terme.</em> Les deux programmes sont une même dépense : <span class="math inline">\(\Delta Y = 2{,}5 \times 10 = 25\)</span>. La production est <span class="math inline">\(425\)</span> dans les deux cas.</p>
+<p><em>Moyen terme.</em> L’écart de <span class="math inline">\(25\)</span> se referme : <span class="math inline">\(25\)</span> ; <span class="math inline">\(12{,}5\)</span> ; <span class="math inline">\(6{,}25\)</span> ; <span class="math inline">\(3{,}1\)</span> ; … Avec A, le niveau potentiel n’a pas bougé : la production revient vers <span class="math inline">\(400\)</span>.</p>
+<p><em>Long terme.</em> Avec B, l’investissement total passe de <span class="math inline">\(40\)</span> à <span class="math inline">\(50\)</span>. D’après l’<a href="#exm-ma-capital" class="quarto-xref">exemple&nbsp;<span>1.8</span></a>, le capital monte vers <span class="math inline">\(1\,000\)</span> et le niveau potentiel vers <span class="math inline">\(500\)</span>.</p>
+<div id="tbl-ma-programmes" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[34,11,11,11,11,11,11]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ma-programmes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.4: Deux programmes, la même dépense
+</figcaption>
+<div aria-describedby="tbl-ma-programmes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Année</th>
+<th style="text-align: center;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(10\)</span></th>
+<th style="text-align: center;">limite</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Écart <span class="math inline">\(x_t\)</span> (A et B)</td>
+<td style="text-align: center;"><span class="math inline">\(25\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12{,}5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6{,}3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Potentiel de B</td>
+<td style="text-align: center;"><span class="math inline">\(400\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(405\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(409{,}8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(422{,}6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(440{,}1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(500\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Production avec A</td>
+<td style="text-align: center;"><span class="math inline">\(425\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(412{,}5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(406{,}3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(400{,}8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(400{,}0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(400\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Production avec B</td>
+<td style="text-align: center;"><span class="math inline">\(425\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(417{,}5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(416{,}0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(423{,}4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(440{,}2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(500\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> La première année, personne ne peut distinguer les deux programmes. Dix ans plus tard, tout les sépare (<a href="#fig-ma-horizons" class="quarto-xref">figure&nbsp;<span>1.6</span></a>). Un économiste de court terme et un économiste de long terme peuvent donc regarder la même dépense, donner deux avis différents, et avoir raison tous les deux.</p>
+<div id="fig-ma-horizons" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ma-horizons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/244c1dbe89.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ma-horizons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.6: La production avec les deux programmes. Elles partent du même point, se séparent à moyen terme et n’ont plus rien de commun à long terme.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Ce que cet exemple suppose
+</div>
+<p>Le niveau potentiel ne dépend ici que du capital. C’est trop simple : sans travailleurs ni savoir-faire, des machines en plus servent de moins en moins. Le modèle de Solow, en troisième année, corrige ce point <span class="citation" data-cites="Solow1956">(<a href="../references.html#ref-Solow1956" role="doc-biblioref">Solow, 1956</a>)</span>. On a aussi supposé que tout équipement construit est utile. Une route qui ne mène nulle part appartient au programme A.</p>
+</div>
+<div class="enc enc-passerelles">
+<div class="enc-titre">
+Passerelles vers les autres volumes
+</div>
+<p>Toute la bibliothèque est rangée selon ces trois horizons. <strong>Macroéconomie 1</strong> étudie le court terme, <strong>Macroéconomie 2</strong> le moyen terme, <strong>Macroéconomie 3</strong> le long terme. La grande difficulté de la discipline est de les tenir ensemble dans un même modèle ; c’est l’objet des volumes de master.</p>
+</div>
+</section>
+</section>
+<section id="sec-ma-croissance" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="sec-ma-croissance"><span class="header-section-number">1.7</span> Mesurer la croissance</h2>
+<section id="un-taux-et-ses-pièges" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="un-taux-et-ses-pièges"><span class="header-section-number">1.7.1</span> Un taux, et ses pièges</h3>
+<div id="def-ma-taux" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 1.9 (Taux de croissance)</strong></span> Le <strong>taux de croissance</strong> de <span class="math inline">\(Y\)</span> entre les dates <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span> est <span class="math inline">\(g = \dfrac{Y_1 - Y_0}{Y_0}\)</span>, de sorte que <span class="math inline">\(Y_1 = (1 + g)\,Y_0\)</span>. Le <strong>taux annuel moyen</strong> sur <span class="math inline">\(n\)</span> années est le nombre <span class="math inline">\(\bar g &gt; -1\)</span> qui, répété chaque année, mène de <span class="math inline">\(Y_0\)</span> à <span class="math inline">\(Y_n\)</span> : <span class="math display">\[Y_n = (1 + \bar g)^n\,Y_0, \qquad\text{donc}\qquad \bar g = \left(\frac{Y_n}{Y_0}\right)^{1/n} - 1 .\]</span></p>
+</div>
+<div id="exm-ma-moyenne" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.14 (Contre-exemple : la moyenne des taux)</strong></span> Un pays croît de <span class="math inline">\(50\,\%\)</span> une année et recule de <span class="math inline">\(50\,\%\)</span> la suivante. La moyenne des taux est nulle. A-t-il retrouvé son point de départ ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(400 \times 1{,}5 = 600\)</span>, puis <span class="math inline">\(600 \times 0{,}5 = 300\)</span>. Le taux annuel moyen est <span class="math inline">\(\sqrt{300/400} - 1 = \sqrt{0{,}75} - 1 \approx -13{,}4\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Il a perdu un quart de son revenu. Les taux ne s’additionnent pas : ils se <strong>multiplient</strong>, sous la forme <span class="math inline">\(1 + g\)</span>.</p>
+<div id="prp-ma-log" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.5 (Le logarithme additionne les croissances)</strong></span> &nbsp;</p>
+<ol type="1">
+<li><span class="math inline">\(\ln \dfrac{Y_n}{Y_0} = \ln(1 + g_1) + \ln(1 + g_2) + \dots + \ln(1 + g_n)\)</span>.</li>
+<li>Pour tout <span class="math inline">\(g \geq 0\)</span> : <span class="math inline">\(\dfrac{g}{1 + g} \leq \ln(1 + g) \leq g\)</span>. Pour un petit taux, <span class="math inline">\(\ln(1 + g)\)</span> est donc très proche de <span class="math inline">\(g\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>1.</em> <span class="math inline">\(\dfrac{Y_n}{Y_0} = (1 + g_1)(1 + g_2)\cdots(1 + g_n)\)</span>, et le logarithme d’un produit est la somme des logarithmes.</p>
+<p><em>2.</em> <span class="math inline">\(\ln(1+g)\)</span> est l’aire sous la courbe de <span class="math inline">\(1/u\)</span> entre <span class="math inline">\(u = 1\)</span> et <span class="math inline">\(u = 1 + g\)</span>. Sur cet intervalle de longueur <span class="math inline">\(g\)</span>, la hauteur est comprise entre <span class="math inline">\(\dfrac{1}{1+g}\)</span> et <span class="math inline">\(1\)</span>.</p>
+</div>
+</section>
+<section id="combien-de-temps-pour-doubler" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="combien-de-temps-pour-doubler"><span class="header-section-number">1.7.2</span> Combien de temps pour doubler ?</h3>
+<div id="thm-ma-doublement" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 1.7 (Le temps de doublement)</strong></span> Une grandeur qui croît chaque année du taux <span class="math inline">\(g &gt; 0\)</span> double en <span class="math inline">\(T = \dfrac{\ln 2}{\ln(1+g)}\)</span> années, et <span class="math display">\[\frac{\ln 2}{g} \;\leq\; T \;\leq\; \frac{\ln 2}{g} + \ln 2, \qquad \ln 2 \approx 0{,}693 .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><span class="math inline">\((1+g)^T = 2\)</span> donne <span class="math inline">\(T \ln(1+g) = \ln 2\)</span>. D’après la <a href="#prp-ma-log" class="quarto-xref">proposition&nbsp;<span>1.5</span></a>, <span class="math inline">\(\ln(1+g) \leq g\)</span>, donc <span class="math inline">\(T \geq \ln 2/g\)</span>. Et <span class="math inline">\(\ln(1+g) \geq g/(1+g)\)</span>, donc <span class="math inline">\(T \leq \ln 2\,(1+g)/g = \ln 2/g + \ln 2\)</span>.</p>
+</div>
+<p><strong>La règle de 70.</strong> On retient <span class="math inline">\(T \approx \dfrac{70}{\text{taux en \%}}\)</span>. L’erreur est de quelques mois pour les taux habituels.</p>
+<div id="tbl-ma-doublement" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ma-doublement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.5: Le temps de doublement
+</figcaption>
+<div aria-describedby="tbl-ma-doublement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Taux annuel</th>
+<th style="text-align: center;">Règle de 70</th>
+<th style="text-align: center;">Valeur exacte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1\,\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(70\)</span> ans</td>
+<td style="text-align: center;"><span class="math inline">\(69{,}7\)</span> ans</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(2\,\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(35\)</span> ans</td>
+<td style="text-align: center;"><span class="math inline">\(35{,}0\)</span> ans</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(4\,\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(17{,}5\)</span> ans</td>
+<td style="text-align: center;"><span class="math inline">\(17{,}7\)</span> ans</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(7\,\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span> ans</td>
+<td style="text-align: center;"><span class="math inline">\(10{,}2\)</span> ans</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="exm-ma-pays" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.15 (Deux pays, deux points d’écart)</strong></span> Deux pays ont le même revenu, <span class="math inline">\(400\)</span>. L’un croît de <span class="math inline">\(1\,\%\)</span> par an, l’autre de <span class="math inline">\(3\,\%\)</span>. Comparer leurs revenus après cinquante ans.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(400 \times 1{,}01^{50} \approx 657{,}9\)</span> et <span class="math inline">\(400 \times 1{,}03^{50} \approx 1\,753{,}6\)</span>.</p>
+<p><strong>Résultat.</strong> Le second est près de trois fois plus riche que le premier. Une relance réussie donne <span class="math inline">\(50\)</span> de plus ; deux points de croissance pendant une vie en donnent plus de <span class="math inline">\(1\,000\)</span> (<a href="#fig-ma-croissance" class="quarto-xref">figure&nbsp;<span>1.7</span></a>). Le long terme paraît lent. C’est pourtant là que se jouent les grands écarts de richesse.</p>
+<div id="fig-ma-croissance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ma-croissance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/84e712b84c.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ma-croissance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.7: Les mêmes données deux fois. À droite, chaque graduation double la précédente : une croissance régulière devient une droite, et sa pente est le taux.
+</figcaption>
+</figure>
+</div>
+<div id="prp-ma-tete" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.6 (Croissance par habitant)</strong></span> Si la production croît du taux <span class="math inline">\(g\)</span> et la population du taux <span class="math inline">\(n &gt; -1\)</span>, la production par habitant croît du taux <span class="math display">\[\frac{1 + g}{1 + n} - 1 = \frac{g - n}{1 + n} .\]</span> Pour de petits taux, c’est à peu près <span class="math inline">\(g - n\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Le rapport <span class="math inline">\(\dfrac{Y}{N}\)</span> est multiplié par <span class="math inline">\(\dfrac{1+g}{1+n}\)</span>. On retranche <span class="math inline">\(1\)</span>.</p>
+</div>
+<p>Avec <span class="math inline">\(g = 3\,\%\)</span> et <span class="math inline">\(n = 2\,\%\)</span>, le revenu par habitant ne croît que de <span class="math inline">\(\dfrac{0{,}01}{1{,}02} \approx 0{,}98\,\%\)</span>. Il lui faut plus de soixante-dix ans pour doubler.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Le niveau, la hausse, la hausse de la hausse
+</div>
+<p>« La croissance ralentit » ne veut pas dire « la production baisse ». Si le taux passe de <span class="math inline">\(4\,\%\)</span> à <span class="math inline">\(2\,\%\)</span>, la production augmente encore. Une baisse de la production correspond à un taux <strong>négatif</strong>. La même confusion existe avec les prix : une inflation qui recule n’est pas une baisse des prix.</p>
+</div>
+</section>
+</section>
+<section id="sec-ma-histoire" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="sec-ma-histoire"><span class="header-section-number">1.8</span> Un siècle de questions</h2>
+<p>La macroéconomie n’est pas une suite de découvertes bien rangées. Elle avance quand un événement met une théorie en défaut.</p>
+<p><strong>1929 : tout baisse à la fois.</strong> La production s’effondre et le chômage dure. Une théorie qui fait confiance à l’ajustement rapide des marchés explique mal une crise aussi longue. On manque aussi de chiffres : c’est pour mesurer cette crise que le Sénat des États-Unis demande un rapport sur le revenu national <span class="citation" data-cites="Kuznets1934">(<a href="../references.html#ref-Kuznets1934" role="doc-biblioref">Kuznets, 1934</a>)</span>.</p>
+<p><strong>1936 : la dépense au centre.</strong> Keynes soutient que la production peut rester durablement trop faible, faute de dépenses <span class="citation" data-cites="Keynes1936">(<a href="../references.html#ref-Keynes1936" role="doc-biblioref">Keynes, 1936</a>)</span>. L’année suivante, Hicks en donne une lecture en deux courbes, qui deviendra le modèle IS-LM du chapitre 10 <span class="citation" data-cites="Hicks1937">(<a href="../references.html#ref-Hicks1937" role="doc-biblioref">Hicks, 1937</a>)</span>.</p>
+<p><strong>1958 : les prix entrent en scène.</strong> Phillips observe, au Royaume-Uni, que les salaires montent plus vite quand le chômage est bas <span class="citation" data-cites="Phillips1958">(<a href="../references.html#ref-Phillips1958" role="doc-biblioref">Phillips, 1958</a>)</span>. Beaucoup y voient un choix offert aux gouvernements : un peu plus d’inflation, un peu moins de chômage.</p>
+<p><strong>Les années 1970 : les deux à la fois.</strong> Après la hausse du prix du pétrole de 1973, l’inflation et le chômage montent ensemble dans plusieurs pays. Lucas en tire une leçon plus générale : quand la politique change, les gens changent leurs habitudes, et les relations mesurées hier peuvent disparaître <span class="citation" data-cites="Lucas1976">(<a href="../references.html#ref-Lucas1976" role="doc-biblioref">Lucas, 1976</a>)</span>. On cherche alors à construire les agrégats à partir de choix individuels <span class="citation" data-cites="KydlandPrescott1982">(<a href="../references.html#ref-KydlandPrescott1982" role="doc-biblioref">Kydland et Prescott, 1982</a>)</span>.</p>
+<p><strong>2008 : la finance et les différences.</strong> La crise financière rappelle deux absents de beaucoup de modèles : les banques, et les inégalités entre ménages. De nouveaux modèles partent de ménages différents les uns des autres <span class="citation" data-cites="KaplanMollViolante2018">(<a href="../references.html#ref-KaplanMollViolante2018" role="doc-biblioref">Kaplan et al., 2018</a>)</span>. La question de la <a href="#sec-ma-agregation" class="quarto-xref"><span>section 1.4</span></a> est revenue au centre.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Regard critique : faut-il partir des individus ?
+</div>
+<p><strong>Pour.</strong> Les agrégats ne décident de rien ; ce sont des personnes qui décident. Une relation entre agrégats, sans fondement dans leurs choix, peut casser au premier changement de politique. C’est l’argument de Lucas.</p>
+<p><strong>Contre.</strong> Partir d’un seul « individu représentatif », c’est supposer résolu le problème de l’agrégation. Kirman montre qu’un tel individu peut avoir des préférences que <strong>personne</strong> n’a dans la population qu’il représente <span class="citation" data-cites="Kirman1992">(<a href="../references.html#ref-Kirman1992" role="doc-biblioref">Kirman, 1992</a>)</span>. Et le <a href="#thm-ma-composition" class="quarto-xref">théorème&nbsp;<span>1.1</span></a> montre que l’interaction produit des effets qu’aucun choix individuel ne contient.</p>
+<p>La plupart des économistes cherchent aujourd’hui entre les deux : des individus différents, et leurs interactions. Cette voie demande beaucoup de calcul. Les modèles simples de ce livre gardent donc un rôle : ils disent où regarder.</p>
+</div>
+</section>
+<section id="sec-ma-algerie" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="sec-ma-algerie"><span class="header-section-number">1.9</span> Application : l’Algérie de 1952 à 2007</h2>
+<p>Cette section emploie des données <strong>observées</strong>. Elle mesure une croissance. Elle n’en donne pas les causes.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Un demi-siècle de revenu par habitant
+</div>
+<p>Produit intérieur brut (PIB) par habitant, en dollars internationaux de 2005, c’est-à-dire corrigés de l’inflation et des différences de prix entre pays. Le total est calculé ici, en multipliant par la population.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Année</th>
+<th style="text-align: right;">PIB par habitant</th>
+<th style="text-align: right;">Population (millions)</th>
+<th style="text-align: right;">PIB total (milliards)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1952\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\,449\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9{,}28\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22{,}7\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(1957\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\,014\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10{,}27\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(31{,}0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1962\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\,551\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(11{,}00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(28{,}1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(1967\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\,247\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12{,}76\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(41{,}4\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1972\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,183\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14{,}76\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(61{,}7\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(1977\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,910\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17{,}15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(84{,}2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1982\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\,745\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20{,}03\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(115{,}1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(1987\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\,681\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(23{,}25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(132{,}1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1992\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\,023\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(26{,}30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(132{,}1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(1997\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,797\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(29{,}07\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(139{,}5\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(2002\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\,288\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(31{,}29\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(165{,}4\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(2007\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\,223\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(33{,}33\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(207{,}4\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Source : données Gapminder, extrait publié dans le paquet R <code>gapminder</code>, version 1.0.1 <span class="citation" data-cites="BryanGapminder">(<a href="../references.html#ref-BryanGapminder" role="doc-biblioref">Bryan, 2025</a>)</span>. Cet extrait s’arrête en 2007 et ne donne qu’une valeur tous les cinq ans. Il est fait pour l’enseignement ; pour une étude, il faut les séries récentes de l’Office national des statistiques ou de la Banque mondiale.</p>
+</div>
+<div id="exm-ma-algerie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.16 (Trois périodes, à la main)</strong></span> Calculer le taux annuel moyen de croissance du PIB par habitant sur 1962–1982, 1982–1997 et 1997–2007.</p>
+</div>
+<p><strong>Résolution.</strong> On applique la formule de la <a href="#def-ma-taux" class="quarto-xref">définition&nbsp;<span>1.9</span></a>.</p>
+<ul>
+<li>1962–1982 : <span class="math inline">\(\left(\dfrac{5\,745}{2\,551}\right)^{1/20} - 1 = 2{,}252^{0{,}05} - 1 \approx 4{,}1\,\%\)</span>.</li>
+<li>1982–1997 : <span class="math inline">\(\left(\dfrac{4\,797}{5\,745}\right)^{1/15} - 1 = 0{,}835^{1/15} - 1 \approx -1{,}2\,\%\)</span>.</li>
+<li>1997–2007 : <span class="math inline">\(\left(\dfrac{6\,223}{4\,797}\right)^{1/10} - 1 = 1{,}297^{0{,}1} - 1 \approx 2{,}6\,\%\)</span>.</li>
+</ul>
+<p><strong>Résultat.</strong> Le revenu par habitant a plus que doublé en vingt ans, puis il a perdu un sixième en quinze ans, avant de repartir. Il a fallu attendre après 2002 pour dépasser le niveau de 1982 (<a href="#fig-ma-algerie" class="quarto-xref">figure&nbsp;<span>1.8</span></a>).</p>
+<div id="fig-ma-algerie" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ma-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/d32c457798.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ma-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.8: PIB par habitant de l’Algérie, en dollars internationaux de 2005. Source : Gapminder ; taux calculés dans l’<a href="#exm-ma-algerie" class="quarto-xref">exemple&nbsp;<span>1.16</span></a>.
+</figcaption>
+</figure>
+</div>
+<div id="exm-ma-piege" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.17 (La production monte, le revenu par habitant baisse)</strong></span> Entre 1982 et 1997, le PIB total est passé de <span class="math inline">\(115{,}1\)</span> à <span class="math inline">\(139{,}5\)</span> milliards. Comment le revenu par habitant a-t-il pu baisser ?</p>
+</div>
+<p><strong>Résolution.</strong> Le PIB total a crû de <span class="math inline">\(\left(\dfrac{139{,}5}{115{,}1}\right)^{1/15} - 1 \approx 1{,}3\,\%\)</span> par an. La population a crû de <span class="math inline">\(\left(\dfrac{29{,}07}{20{,}03}\right)^{1/15} - 1 \approx 2{,}5\,\%\)</span> par an. D’après la <a href="#prp-ma-tete" class="quarto-xref">proposition&nbsp;<span>1.6</span></a>, le PIB par habitant croît de <span class="math display">\[\frac{1{,}013}{1{,}025} - 1 \approx -1{,}2\,\% .\]</span></p>
+<p><strong>Résultat.</strong> L’économie a produit plus, mais moins vite que la population n’augmentait. « La croissance » était positive ou négative selon ce que l’on mesurait. Avant de commenter un taux, il faut dire <strong>le taux de quoi</strong>.</p>
+<p><strong>Ce que ces données ne disent pas.</strong></p>
+<ol type="1">
+<li><em>Le choix des dates compte.</em> En partant de 1957 au lieu de 1962, le taux jusqu’en 1982 tombe de <span class="math inline">\(4{,}1\,\%\)</span> à <span class="math inline">\(2{,}6\,\%\)</span>. L’année 1962 suit la guerre d’indépendance : c’est un point de départ bas.</li>
+<li><em>Un taux n’est pas une cause.</em> Les prix du pétrole, les investissements, les réformes et la situation politique ont changé pendant ces périodes. Les séparer demande une théorie et une méthode statistique.</li>
+<li><em>Une moyenne cache la répartition.</em> Le PIB par habitant ne dit pas qui reçoit quoi. C’est encore le problème de la <a href="#sec-ma-agregation" class="quarto-xref"><span>section 1.4</span></a>.</li>
+</ol>
+<p>Le volume « Lire l’économie algérienne par ses comptes » reprendra ces questions avec des données plus riches.</p>
+</section>
+<section id="sec-ma-code" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="sec-ma-code"><span class="header-section-number">1.10</span> Vérifier en R, puis en Python</h2>
+<p>Tous les nombres ont été trouvés à la main. Le code les vérifie, puis permet d’en essayer d’autres. R n’a besoin d’aucun paquet ; Python n’utilise que NumPy.</p>
+<section id="en-r" class="level3" data-number="1.10.1">
+<h3 data-number="1.10.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">1.10.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>epargne <span class="ot">&lt;-</span> <span class="cf">function</span>(x) x <span class="sc">-</span> <span class="fu">mean</span>(x)          <span class="co"># effort -&gt; épargne réalisée</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>une <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">99</span>))                     <span class="co"># une seule famille</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="fu">epargne</span>(une)[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="fu">epargne</span>(<span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">100</span>))[<span class="dv">1</span>])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : 0.99 -0.01 0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="dv">3</span>) <span class="sc">-</span> <span class="fu">matrix</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cbind</span>(M <span class="sc">%*%</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">0</span>), M <span class="sc">%*%</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>), M <span class="sc">%*%</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">2</span>)), <span class="dv">10</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu, en colonnes : (2 -1 -1), (0 0 0), (1 -1 0)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  0.99 -0.01  0.00
+     [,1] [,2] [,3]
+[1,]    2    0    1
+[2,]   -1    0   -1
+[3,]   -1    0    0</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(  <span class="dv">0</span>, <span class="dv">400</span>,   <span class="dv">0</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>              <span class="dv">260</span>,  <span class="dv">40</span>, <span class="dv">100</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>              <span class="dv">100</span>,   <span class="dv">0</span>,   <span class="dv">0</span>), <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"menages"</span>, <span class="st">"entreprises"</span>, <span class="st">"Etat"</span>), <span class="cn">NULL</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>solde <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(P) <span class="sc">-</span> <span class="fu">colSums</span>(P)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(solde, <span class="at">somme =</span> <span class="fu">sum</span>(solde))                <span class="co"># attendu : 40 -40 0 0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    menages entreprises        Etat       somme 
+         40         -40           0           0 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>capital <span class="ot">&lt;-</span> <span class="cf">function</span>(K0, I, n, <span class="at">delta =</span> <span class="fl">0.05</span>) {   <span class="co"># la récurrence, pas à pas</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  K <span class="ot">&lt;-</span> <span class="fu">c</span>(K0, <span class="fu">numeric</span>(n))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) K[t <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> delta) <span class="sc">*</span> K[t] <span class="sc">+</span> I</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  K</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>K <span class="ot">&lt;-</span> <span class="fu">capital</span>(<span class="dv">800</span>, <span class="dv">50</span>, <span class="dv">10</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(K[<span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">11</span>)], <span class="dv">1</span>)      <span class="co"># attendu : 800 810 819.5 828.5 880.3</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">A =</span> <span class="dv">400</span> <span class="sc">+</span> <span class="dv">25</span> <span class="sc">*</span> <span class="fl">0.5</span><span class="sc">^</span>t, <span class="at">B =</span> K[t <span class="sc">+</span> <span class="dv">1</span>] <span class="sc">/</span> <span class="dv">2</span> <span class="sc">+</span> <span class="dv">25</span> <span class="sc">*</span> <span class="fl">0.5</span><span class="sc">^</span>t), <span class="dv">1</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu, ligne B : 425 417.5 416 423.4 440.2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 800.0 810.0 819.5 828.5 880.3
+  [,1]  [,2]  [,3]  [,4]  [,5]
+A  425 412.5 406.2 400.8 400.0
+B  425 417.5 416.0 423.4 440.2</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>conso <span class="ot">&lt;-</span> <span class="cf">function</span>(Y1, Y2) (<span class="dv">10</span> <span class="sc">+</span> <span class="fl">0.9</span> <span class="sc">*</span> Y1) <span class="sc">+</span> (<span class="dv">10</span> <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> Y2)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="fu">conso</span>(<span class="dv">100</span>, <span class="dv">300</span>), <span class="fu">conso</span>(<span class="dv">110</span>, <span class="dv">290</span>))         <span class="co"># attendu : 260 264</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>modele <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="fl">0.6</span>, <span class="dv">1</span>), <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">solve</span>(modele, <span class="fu">c</span>(<span class="dv">140</span>, <span class="dv">20</span>))                   <span class="co"># attendu : 400 260</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">solve</span>(modele)                               <span class="co"># attendu : 2.5 2.5 ; 1.5 2.5</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 260 264
+[1] 400 260
+     [,1] [,2]
+[1,]  2.5  2.5
+[2,]  1.5  2.5</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mêmes données : library(gapminder); subset(gapminder, country == "Algeria")</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>annee <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1952</span>, <span class="dv">2007</span>, <span class="at">by =</span> <span class="dv">5</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>pibh <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">2449.008</span>, <span class="fl">3013.976</span>, <span class="fl">2550.817</span>, <span class="fl">3246.992</span>, <span class="fl">4182.664</span>, <span class="fl">4910.417</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>          <span class="fl">5745.160</span>, <span class="fl">5681.359</span>, <span class="fl">5023.217</span>, <span class="fl">4797.295</span>, <span class="fl">5288.040</span>, <span class="fl">6223.367</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">9.279525</span>, <span class="fl">10.270856</span>, <span class="fl">11.000948</span>, <span class="fl">12.760499</span>, <span class="fl">14.760787</span>, <span class="fl">17.152804</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>         <span class="fl">20.033753</span>, <span class="fl">23.254956</span>, <span class="fl">26.298373</span>, <span class="fl">29.072015</span>, <span class="fl">31.287142</span>, <span class="fl">33.333216</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>taux <span class="ot">&lt;-</span> <span class="cf">function</span>(x, a, b)                   <span class="co"># taux annuel moyen, en %</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> ((x[annee <span class="sc">==</span> b] <span class="sc">/</span> x[annee <span class="sc">==</span> a])<span class="sc">^</span>(<span class="dv">1</span> <span class="sc">/</span> (b <span class="sc">-</span> a)) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>periodes <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="dv">1962</span>, <span class="dv">1982</span>), <span class="fu">c</span>(<span class="dv">1982</span>, <span class="dv">1997</span>), <span class="fu">c</span>(<span class="dv">1997</span>, <span class="dv">2007</span>), <span class="fu">c</span>(<span class="dv">1957</span>, <span class="dv">1982</span>))</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(periodes, <span class="cf">function</span>(p) <span class="fu">c</span>(<span class="at">debut =</span> p[<span class="dv">1</span>], <span class="at">fin =</span> p[<span class="dv">2</span>],</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">habitant =</span> <span class="fu">taux</span>(pibh, p[<span class="dv">1</span>], p[<span class="dv">2</span>]), <span class="at">population =</span> <span class="fu">taux</span>(pop, p[<span class="dv">1</span>], p[<span class="dv">2</span>]),</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">total =</span> <span class="fu">taux</span>(pibh <span class="sc">*</span> pop, p[<span class="dv">1</span>], p[<span class="dv">2</span>]))))</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(r, <span class="dv">2</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu, colonne habitant : 4.14 -1.19 2.64 2.61</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     debut  fin habitant population total
+[1,]  1962 1982     4.14       3.04  7.31
+[2,]  1982 1997    -1.19       2.51  1.29
+[3,]  1997 2007     2.64       1.38  4.05
+[4,]  1957 1982     2.61       2.71  5.39</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="1.10.2">
+<h3 data-number="1.10.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">1.10.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>epargne <span class="op">=</span> <span class="kw">lambda</span> x: np.asarray(x) <span class="op">-</span> np.mean(x)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>une <span class="op">=</span> np.zeros(<span class="dv">100</span>)<span class="op">;</span> une[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(epargne(une)[:<span class="dv">2</span>].<span class="bu">round</span>(<span class="dv">2</span>), epargne(np.ones(<span class="dv">100</span>))[<span class="dv">0</span>])</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : 0.99 -0.01 puis 0</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="dv">400</span>, <span class="dv">0</span>], [<span class="dv">260</span>, <span class="dv">40</span>, <span class="dv">100</span>], [<span class="dv">100</span>, <span class="dv">0</span>, <span class="dv">0</span>]])</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>solde <span class="op">=</span> P.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">-</span> P.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(solde, solde.<span class="bu">sum</span>())                    <span class="co"># attendu : 40 -40 0, somme 0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[ 0.99 -0.01] 0.0
+[ 40 -40   0] 0</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> capital(K0, I, n, delta<span class="op">=</span><span class="fl">0.05</span>):</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    K <span class="op">=</span> [K0]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        K.append((<span class="dv">1</span> <span class="op">-</span> delta) <span class="op">*</span> K[<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> I)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(K)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> capital(<span class="dv">800</span>, <span class="dv">50</span>, <span class="dv">10</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>])</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(K[:<span class="dv">4</span>].<span class="bu">round</span>(<span class="dv">1</span>), K[<span class="dv">10</span>].<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : 800 810 819.5 828.5 puis 880.3</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((K[t] <span class="op">/</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">25</span> <span class="op">*</span> <span class="fl">0.5</span> <span class="op">**</span> t).<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : 425 417.5 416 423.4 440.2</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.log(<span class="fl">0.5</span>) <span class="op">/</span> np.log(<span class="fl">0.95</span>))            <span class="co"># attendu : 13.51</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[800.  810.  819.5 828.5] 880.3
+[425.  417.5 416.  423.4 440.2]
+13.513407333964874</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>modele <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>], [<span class="op">-</span><span class="fl">0.6</span>, <span class="dv">1</span>]])</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.solve(modele, [<span class="dv">140</span>, <span class="dv">20</span>]).<span class="bu">round</span>(<span class="dv">6</span>))   <span class="co"># attendu : 400 260</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g <span class="kw">in</span> (<span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="fl">0.04</span>, <span class="fl">0.07</span>):</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(g, <span class="bu">round</span>(np.log(<span class="dv">2</span>) <span class="op">/</span> np.log(<span class="dv">1</span> <span class="op">+</span> g), <span class="dv">1</span>))</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co"># attendu : 69.7 35.0 17.7 10.2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[400. 260.]
+0.01 69.7
+0.02 35.0
+0.04 17.7
+0.07 10.2</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ma-synthese" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="sec-ma-synthese"><span class="header-section-number">1.11</span> Synthèse</h2>
+<div id="tbl-ma-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,27,26,17]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ma-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.6: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-ma-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 27%">
+<col style="width: 26%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Que reste-t-il d’un effort d’épargne ?</td>
+<td style="text-align: left;"><span class="math inline">\(s_i = x_i - \bar x\)</span></td>
+<td style="text-align: left;">dépenses gagnées à parts égales</td>
+<td style="text-align: left;"><a href="#thm-ma-composition" class="quarto-xref">théorème&nbsp;<span>1.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D’où vient l’épargne totale ?</td>
+<td style="text-align: left;"><span class="math inline">\(\sum s_i = I\)</span></td>
+<td style="text-align: left;">les mêmes</td>
+<td style="text-align: left;"><a href="#prp-ma-investissement" class="quarto-xref">proposition&nbsp;<span>1.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tous peuvent-ils être excédentaires ?</td>
+<td style="text-align: left;">non : <span class="math inline">\(\sum b_i = 0\)</span></td>
+<td style="text-align: left;">tous les agents comptés</td>
+<td style="text-align: left;"><a href="#thm-ma-soldes" class="quarto-xref">théorème&nbsp;<span>1.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Où s’arrête le capital ?</td>
+<td style="text-align: left;"><span class="math inline">\(\bar K = I/\delta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0 &lt; \delta \leq 1\)</span>, <span class="math inline">\(I\)</span> constant</td>
+<td style="text-align: left;"><a href="#thm-ma-capital" class="quarto-xref">théorème&nbsp;<span>1.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Peut-on écrire <span class="math inline">\(C = a + c\,Y\)</span> ?</td>
+<td style="text-align: left;">si tous les <span class="math inline">\(c_i\)</span> sont égaux</td>
+<td style="text-align: left;">revenus quelconques</td>
+<td style="text-align: left;"><a href="#thm-ma-agregation" class="quarto-xref">théorème&nbsp;<span>1.4</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Et sinon ?</td>
+<td style="text-align: left;"><span class="math inline">\(\bar c = \sum \theta_i c_i\)</span></td>
+<td style="text-align: left;">parts <span class="math inline">\(\theta_i\)</span> stables</td>
+<td style="text-align: left;"><a href="#prp-ma-parts" class="quarto-xref">proposition&nbsp;<span>1.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Le modèle a-t-il une solution ?</td>
+<td style="text-align: left;">oui, une seule</td>
+<td style="text-align: left;"><span class="math inline">\(e \neq 1\)</span></td>
+<td style="text-align: left;"><a href="#thm-ma-systeme" class="quarto-xref">théorème&nbsp;<span>1.6</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Temps de doublement</td>
+<td style="text-align: left;">environ <span class="math inline">\(70\)</span> / taux en %</td>
+<td style="text-align: left;">taux constant et petit</td>
+<td style="text-align: left;"><a href="#thm-ma-doublement" class="quarto-xref">théorème&nbsp;<span>1.7</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Dans une économie entière, le revenu n’est pas donné : il vient des dépenses des autres.</li>
+<li>Tout paiement a deux bouts. L’excédent des uns est le déficit des autres.</li>
+<li>Un flux se mesure pendant une période, un stock à une date. Le stock est la somme des flux.</li>
+<li>Un pays n’a pas de comportement. Il a une moyenne de comportements, qui dépend de la répartition.</li>
+<li>Avant de répondre à une question de macroéconomie, il faut dire à quel horizon.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Les cent familles n’ont rien épargné parce que le revenu de chacune était la dépense des autres. Une famille seule pouvait l’ignorer. Cent familles ne le peuvent pas. Pour qu’elles épargnent toutes, il faut que quelqu’un d’autre, une entreprise, l’État ou un pays voisin, dépense plus qu’il ne gagne.</p>
+<p><strong>Ce qui n’est pas établi.</strong> On a parlé de production, de prix et d’emploi sans dire comment on les mesure. Additionner du blé et des coupes de cheveux n’a rien d’évident. C’est l’objet des chapitres 2 et 3.</p>
+</section>
+<section id="sec-ma-questions" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="sec-ma-questions"><span class="header-section-number">1.12</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Une ville décide que chacun achètera moins chez les autres et gardera son argent. Peut-elle s’enrichir ainsi ? Et si elle vend aussi à d’autres villes ?</li>
+<li>Les entreprises d’un pays sont en déficit chaque année. Faut-il s’inquiéter ?</li>
+<li>« Le chômage baisse moins vite. » S’agit-il d’une hausse du chômage ?</li>
+<li>Pourquoi ne peut-on pas additionner la dette d’un pays et son revenu annuel ?</li>
+<li>Tous les ménages ont la même règle de consommation, une courbe. La répartition des revenus est-elle sans importance ?</li>
+<li>Deux économistes jugent la même dépense. L’un prévoit un effet immédiat fort, l’autre un effet nul dans cinq ans. L’un des deux a-t-il tort ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Non, si elle ne vend qu’à elle-même : les efforts s’annulent (<a href="#thm-ma-composition" class="quarto-xref">théorème&nbsp;<span>1.1</span></a>). Si elle vend à d’autres villes, elle peut être excédentaire, mais ces villes sont alors déficitaires (<a href="#cor-ma-groupes" class="quarto-xref">corollaire&nbsp;<span>1.1</span></a>).</li>
+<li>Pas pour cette raison. Des entreprises qui investissent empruntent. Leur déficit est la contrepartie de l’épargne des ménages (<a href="#exm-ma-soldes" class="quarto-xref">exemple&nbsp;<span>1.4</span></a>).</li>
+<li>Non. Le chômage diminue encore, plus lentement.</li>
+<li>La dette est un stock, en dinars. Le revenu est un flux, en dinars par an. On peut diviser l’une par l’autre et obtenir une durée, non les additionner.</li>
+<li>Non. Il faut des droites de même pente (<a href="#thm-ma-gorman" class="quarto-xref">théorème&nbsp;<span>1.5</span></a>).</li>
+<li>Pas forcément. L’un parle du court terme, l’autre du moyen terme (<a href="#exm-ma-horizons" class="quarto-xref">exemple&nbsp;<span>1.13</span></a>).</li>
+</ol>
+</section>
+<section id="sec-ma-exercices" class="level2" data-number="1.13">
+<h2 data-number="1.13" class="anchored" data-anchor-id="sec-ma-exercices"><span class="header-section-number">1.13</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="1.13.1">
+<h3 data-number="1.13.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">1.13.1</span> Démontrer</h3>
+<div id="exr-ma-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.1 (Ne pas garder tout son effort)</strong></span> Dans l’économie du <a href="#thm-ma-composition" class="quarto-xref">théorème&nbsp;<span>1.1</span></a>, on suppose que tous les efforts sont positifs ou nuls. Montrer que <span class="math inline">\(s_i \leq \left(1 - \dfrac1n\right) x_i\)</span>. Quand y a-t-il égalité ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(s_i = x_i - \bar x\)</span> et <span class="math inline">\(\bar x = \dfrac{x_i + \sum_{j \neq i} x_j}{n} \geq \dfrac{x_i}{n}\)</span>. Donc <span class="math inline">\(s_i \leq x_i - \dfrac{x_i}{n}\)</span>. Il y a égalité si et seulement si les autres ne font aucun effort. L’effort des autres ne peut que réduire mon épargne.</p>
+<div id="exr-ma-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.2 (Deviner les efforts)</strong></span> Soit <span class="math inline">\(M\)</span> la matrice <span class="math inline">\(3 \times 3\)</span> de la <a href="#sec-ma-tout" class="quarto-xref"><span>section 1.1</span></a>. (a) Montrer que <span class="math inline">\(M^2 = M\)</span>. (b) Montrer que <span class="math inline">\(M\)</span> n’est pas inversible. (c) Peut-on retrouver les efforts des familles en observant seulement leurs épargnes ?</p>
+</div>
+<p><strong>Solution.</strong> (a) <span class="math inline">\(M = I_3 - \frac13 J\)</span>, où tous les coefficients de <span class="math inline">\(J\)</span> valent <span class="math inline">\(1\)</span>. Comme <span class="math inline">\(J^2 = 3J\)</span>, on a <span class="math inline">\(M^2 = I_3 - \frac23 J + \frac19 J^2 = I_3 - \frac23 J + \frac13 J = I_3 - \frac13 J = M\)</span>. (b) La colonne <span class="math inline">\((1, 1, 1)\)</span> est envoyée sur <span class="math inline">\(0\)</span> sans être nulle. (c) Non. Si l’on ajoute le même nombre à tous les efforts, les épargnes ne changent pas. Les épargnes disent qui a fait plus d’effort que la moyenne, non combien d’effort a été fait.</p>
+<div id="exr-ma-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.3 (Regrouper des agents)</strong></span> On remplace deux agents par un seul, qui reçoit et paie tout ce que les deux recevaient et payaient. Montrer que son solde est la somme des deux soldes, même si les deux agents se payaient l’un l’autre.</p>
+</div>
+<p><strong>Solution.</strong> Le nouvel agent reçoit la somme des lignes <span class="math inline">\(1\)</span> et <span class="math inline">\(2\)</span>, et paie la somme des colonnes <span class="math inline">\(1\)</span> et <span class="math inline">\(2\)</span>. Son solde est donc <span class="math inline">\(b_1 + b_2\)</span>. Le paiement <span class="math inline">\(p_{12}\)</span> apparaît dans ce qu’il reçoit et dans ce qu’il paie : il s’annule. C’est pourquoi les <span class="math inline">\(40\)</span> d’investissement, que les entreprises se paient entre elles, ne changent pas leur solde.</p>
+<div id="exr-ma-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.4 (Des familles qui ne gagnent pas la même chose)</strong></span> Chaque dinar dépensé est maintenant gagné pour une part <span class="math inline">\(w_i\)</span> par la famille <span class="math inline">\(i\)</span>, avec <span class="math inline">\(w_1 + \dots + w_n = 1\)</span>. Au départ, chacune dépense exactement ce qu’elle gagne. On note <span class="math inline">\(X = x_1 + \dots + x_n\)</span> l’effort total. Montrer que <span class="math inline">\(s_i = x_i - w_i\,X\)</span>. Qui gagne quand toutes les familles font le même effort <span class="math inline">\(x &gt; 0\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> Soit <span class="math inline">\(D\)</span> la dépense totale de départ. La famille <span class="math inline">\(i\)</span> dépensait <span class="math inline">\(w_i\,D\)</span>. Elle dépense maintenant <span class="math inline">\(w_i\,D - x_i\)</span> et gagne <span class="math inline">\(w_i\,(D - X)\)</span>. Donc <span class="math inline">\(s_i = w_i\,(D - X) - w_i\,D + x_i = x_i - w_i\,X\)</span>. La somme est toujours nulle. Si <span class="math inline">\(x_i = x\)</span> pour tous, <span class="math inline">\(X = n\,x\)</span> et <span class="math inline">\(s_i = (1 - n\,w_i)\,x\)</span> : épargnent celles dont la part est plus petite que la moyenne <span class="math inline">\(1/n\)</span>. Les autres perdent plus de revenu qu’elles ne réduisent leur dépense.</p>
+<div id="exr-ma-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.5 (Un investissement qui croît)</strong></span> L’investissement croît du taux <span class="math inline">\(g &gt; 0\)</span> : <span class="math inline">\(I_{t+1} = (1+g)\,I_t\)</span>, avec <span class="math inline">\(I_0 &gt; 0\)</span>. Montrer que <span class="math inline">\(K_t/I_t\)</span> tend vers <span class="math inline">\(\dfrac{1}{g + \delta}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> On pose <span class="math inline">\(K^*_t = \dfrac{I_t}{g + \delta}\)</span>. Alors <span class="math inline">\((1-\delta)\,K^*_t + I_t = \dfrac{(1 - \delta) + (g + \delta)}{g + \delta}\,I_t = \dfrac{1+g}{g+\delta}\,I_t = K^*_{t+1}\)</span>. La suite <span class="math inline">\(K^*_t\)</span> vérifie donc la même équation que <span class="math inline">\(K_t\)</span>. On retranche : <span class="math inline">\(K_t - K^*_t = (1-\delta)^t\,(K_0 - K^*_0)\)</span>. On divise par <span class="math inline">\(I_t = (1+g)^t I_0\)</span> : l’écart <span class="math inline">\(\dfrac{K_t}{I_t} - \dfrac{1}{g+\delta}\)</span> est multiplié chaque année par <span class="math inline">\(\dfrac{1-\delta}{1+g} &lt; 1\)</span>. Il tend vers <span class="math inline">\(0\)</span>.</p>
+<div id="exr-ma-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.6 (La propension du pays est une moyenne)</strong></span> Avec les notations de la <a href="#prp-ma-parts" class="quarto-xref">proposition&nbsp;<span>1.3</span></a> et des parts <span class="math inline">\(\theta_i \geq 0\)</span>, montrer que <span class="math inline">\(\bar c\)</span> est compris entre la plus petite et la plus grande des propensions <span class="math inline">\(c_i\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Soit <span class="math inline">\(\underline c\)</span> la plus petite et <span class="math inline">\(\overline c\)</span> la plus grande. Pour chaque <span class="math inline">\(i\)</span>, <span class="math inline">\(\theta_i\,\underline c \leq \theta_i\,c_i \leq \theta_i\,\overline c\)</span>. On additionne, en utilisant <span class="math inline">\(\sum \theta_i = 1\)</span> : <span class="math inline">\(\underline c \leq \bar c \leq \overline c\)</span>.</p>
+<div id="exr-ma-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.7 (Des familles identiques, et pourtant)</strong></span> Deux familles ont la même règle <span class="math inline">\(C_i = f(Y_i)\)</span>, où <span class="math inline">\(f\)</span> est dérivable et <span class="math inline">\(f'\)</span> strictement décroissante. Leurs revenus sont <span class="math inline">\(u &lt; v\)</span>. On transfère <span class="math inline">\(h\)</span> de la plus riche à la plus pauvre, avec <span class="math inline">\(0 &lt; h \leq \dfrac{v-u}{2}\)</span>. Montrer que la consommation totale augmente.</p>
+</div>
+<p><strong>Solution.</strong> On pose <span class="math inline">\(\varphi(h) = f(u + h) + f(v - h)\)</span>. Alors <span class="math inline">\(\varphi'(h) = f'(u+h) - f'(v-h)\)</span>. Pour <span class="math inline">\(0 \leq h &lt; \dfrac{v-u}{2}\)</span>, on a <span class="math inline">\(u + h &lt; v - h\)</span>, donc <span class="math inline">\(f'(u+h) &gt; f'(v-h)\)</span> et <span class="math inline">\(\varphi'(h) &gt; 0\)</span>. La fonction <span class="math inline">\(\varphi\)</span> est strictement croissante. La répartition compte, même entre des familles identiques, dès que la règle n’est pas une droite.</p>
+<div id="exr-ma-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.8 (Un modèle à trois équations)</strong></span> <span class="math inline">\(Y = C + I + G\)</span>, <span class="math inline">\(C = C_0 + e\,Y\)</span>, <span class="math inline">\(I = I_0 + v\,Y\)</span>. (a) Écrire le modèle avec une matrice <span class="math inline">\(3 \times 3\)</span> et calculer son déterminant. (b) Donner la condition d’existence d’une solution unique, puis <span class="math inline">\(Y\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> (a) Avec les inconnues <span class="math inline">\((Y, C, I)\)</span> : <span class="math display">\[\begin{pmatrix} 1 &amp; -1 &amp; -1 \\ -e &amp; 1 &amp; 0 \\ -v &amp; 0 &amp; 1 \end{pmatrix} \begin{pmatrix} Y \\ C \\ I \end{pmatrix} = \begin{pmatrix} G \\ C_0 \\ I_0 \end{pmatrix} .\]</span> En développant selon la première ligne : <span class="math inline">\(1 \times 1 - (-1)\,(-e) + (-1)\,(0 + v) = 1 - e - v\)</span>. (b) La solution est unique si et seulement si <span class="math inline">\(e + v \neq 1\)</span>. En remplaçant dans la première équation : <span class="math inline">\(Y = \dfrac{C_0 + I_0 + G}{1 - e - v}\)</span>, positif si <span class="math inline">\(e + v &lt; 1\)</span> et si les dépenses autonomes sont positives.</p>
+<div id="exr-ma-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.9 (Le taux moyen est plus petit que la moyenne des taux)</strong></span> Une grandeur croît aux taux <span class="math inline">\(g_1, \dots, g_n\)</span>, tous supérieurs à <span class="math inline">\(-1\)</span>. Montrer que le taux annuel moyen <span class="math inline">\(\bar g\)</span> est inférieur ou égal à <span class="math inline">\(\dfrac{g_1 + \dots + g_n}{n}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1 + \bar g = \big((1+g_1)\cdots(1+g_n)\big)^{1/n}\)</span> est la moyenne géométrique des nombres <span class="math inline">\(1 + g_i\)</span>. Elle ne dépasse pas leur moyenne arithmétique (<strong>admis</strong>), qui est <span class="math inline">\(1 + \dfrac{g_1 + \dots + g_n}{n}\)</span>. On retranche <span class="math inline">\(1\)</span>. L’<a href="#exm-ma-moyenne" class="quarto-xref">exemple&nbsp;<span>1.14</span></a> montre que l’écart peut être grand : <span class="math inline">\(-13{,}4\,\%\)</span> contre <span class="math inline">\(0\,\%\)</span>.</p>
+</section>
+<section id="calculer" class="level3" data-number="1.13.2">
+<h3 data-number="1.13.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">1.13.2</span> Calculer</h3>
+<div id="exr-ma-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.10 (Quatre familles)</strong></span> Quatre familles gagnent et dépensent chacune <span class="math inline">\(10\)</span>, avec des revenus partagés également. La première et la quatrième réduisent leur dépense de <span class="math inline">\(2\)</span>. Calculer les revenus et les épargnes, d’abord directement, puis avec la formule.</p>
+</div>
+<p><strong>Solution.</strong> Dépenses : <span class="math inline">\(8 + 10 + 10 + 8 = 36\)</span>. Chaque revenu est <span class="math inline">\(9\)</span>. Épargnes : <span class="math inline">\(1\)</span>, <span class="math inline">\(-1\)</span>, <span class="math inline">\(-1\)</span>, <span class="math inline">\(1\)</span>. Avec la formule, l’effort moyen est <span class="math inline">\(1\)</span>, et <span class="math inline">\(s = (2 - 1,\; 0 - 1,\; 0 - 1,\; 2 - 1)\)</span>. La somme est nulle.</p>
+<div id="exr-ma-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.11 (Quatre agents)</strong></span> Dans une économie ouverte, <span class="math inline">\(Y = 600\)</span>, <span class="math inline">\(C = 390\)</span>, <span class="math inline">\(T = 120\)</span>, <span class="math inline">\(I = 70\)</span>, <span class="math inline">\(G = 110\)</span>, les exportations sont <span class="math inline">\(90\)</span> et les importations, payées par les entreprises, <span class="math inline">\(60\)</span>. Écrire la matrice des paiements et calculer les quatre soldes.</p>
+</div>
+<p><strong>Solution.</strong> Dans l’ordre ménages, entreprises, État, reste du monde : <span class="math display">\[P = \begin{pmatrix} 0 &amp; 600 &amp; 0 &amp; 0 \\ 390 &amp; 70 &amp; 110 &amp; 90 \\ 120 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 60 &amp; 0 &amp; 0 \end{pmatrix} .\]</span> Ménages : <span class="math inline">\(600 - 510 = 90\)</span>. Entreprises : <span class="math inline">\(660 - 730 = -70\)</span>. État : <span class="math inline">\(120 - 110 = 10\)</span>. Reste du monde : <span class="math inline">\(60 - 90 = -30\)</span>. Total : <span class="math inline">\(90 - 70 + 10 - 30 = 0\)</span>. Ce pays est excédentaire de <span class="math inline">\(30\)</span> ; le reste du monde a le déficit correspondant.</p>
+<div id="exr-ma-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.12 (Un parc de camions)</strong></span> Une entreprise a un parc qui vaut <span class="math inline">\(600\)</span>. Il perd <span class="math inline">\(10\,\%\)</span> de sa valeur chaque année, et elle achète pour <span class="math inline">\(80\)</span> de camions neufs par an. (a) Calculer la valeur du parc pendant trois ans. (b) Vers quoi tend-elle ? (c) Quand la moitié du chemin est-elle faite ?</p>
+</div>
+<p><strong>Solution.</strong> (a) <span class="math inline">\(0{,}9 \times 600 + 80 = 620\)</span>, puis <span class="math inline">\(638\)</span>, puis <span class="math inline">\(654{,}2\)</span>. (b) <span class="math inline">\(80/0{,}1 = 800\)</span>. (c) <span class="math inline">\(t = \ln 0{,}5/\ln 0{,}9 \approx 6{,}6\)</span> : pendant la septième année. Remarquer que l’investissement est de <span class="math inline">\(80\)</span>, mais que le parc n’augmente que de <span class="math inline">\(20\)</span> la première année : <span class="math inline">\(60\)</span> servent à remplacer.</p>
+<div id="exr-ma-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.13 (Le pic de la dette)</strong></span> La dette est de <span class="math inline">\(200\)</span>, et le revenu reste à <span class="math inline">\(400\)</span>. Les déficits sont <span class="math inline">\(20\)</span>, <span class="math inline">\(15\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(5\)</span>, puis <span class="math inline">\(0\)</span>. On ne compte pas les intérêts. Quand la dette est-elle la plus haute ? Combien d’années de revenu représente-t-elle alors ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(200\)</span>, <span class="math inline">\(220\)</span>, <span class="math inline">\(235\)</span>, <span class="math inline">\(245\)</span>, <span class="math inline">\(250\)</span>, <span class="math inline">\(250\)</span>. Elle cesse de monter quand le déficit s’annule, non quand il commence à baisser. Elle représente <span class="math inline">\(250/400 = 0{,}625\)</span> an, soit sept mois et demi de revenu.</p>
+<div id="exr-ma-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.14 (À qui donner vingt dinars ?)</strong></span> Trois familles consomment <span class="math inline">\(5 + 0{,}9\,Y_1\)</span>, <span class="math inline">\(5 + 0{,}7\,Y_2\)</span> et <span class="math inline">\(5 + 0{,}4\,Y_3\)</span>. Leurs revenus sont <span class="math inline">\(100\)</span>, <span class="math inline">\(100\)</span> et <span class="math inline">\(200\)</span>. (a) Calculer la consommation totale. (b) Un gain de <span class="math inline">\(20\)</span> arrive dans le pays. Comparer l’effet s’il est partagé également, ou s’il va tout entier à la troisième. (c) On transfère <span class="math inline">\(10\)</span> de la troisième à la première.</p>
+</div>
+<p><strong>Solution.</strong> (a) <span class="math inline">\(95 + 75 + 85 = 255\)</span>. (b) Partage égal : <span class="math inline">\(20 \times \dfrac{0{,}9 + 0{,}7 + 0{,}4}{3} = 13{,}3\)</span>. Tout à la troisième : <span class="math inline">\(20 \times 0{,}4 = 8\)</span>. (c) <span class="math inline">\((0{,}9 - 0{,}4) \times 10 = 5\)</span> : la consommation passe à <span class="math inline">\(260\)</span>, sans que le revenu total change.</p>
+<div id="exr-ma-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.15 (Résoudre et comparer)</strong></span> <span class="math inline">\(C = 30 + 0{,}7\,Y\)</span> et <span class="math inline">\(I + G = 120\)</span>. (a) Écrire le système sous forme de matrice, l’inverser et le résoudre. (b) <span class="math inline">\(G\)</span> augmente de <span class="math inline">\(15\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> (a) Le déterminant est <span class="math inline">\(0{,}3\)</span>. L’inverse est <span class="math inline">\(\dfrac{1}{0{,}3} \begin{pmatrix} 1 &amp; 1 \\ 0{,}7 &amp; 1 \end{pmatrix}\)</span>. Donc <span class="math inline">\(Y = \dfrac{120 + 30}{0{,}3} = 500\)</span> et <span class="math inline">\(C = \dfrac{84 + 30}{0{,}3} = 380\)</span>. Vérification : <span class="math inline">\(380 + 120 = 500\)</span>. (b) On multiplie la première colonne par <span class="math inline">\(15\)</span> : <span class="math inline">\(\Delta Y = 50\)</span> et <span class="math inline">\(\Delta C = 35\)</span>. Le reste, <span class="math inline">\(15\)</span>, est la dépense publique elle-même.</p>
+<div id="exr-ma-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.16 (Trois années agitées)</strong></span> La production vaut <span class="math inline">\(400\)</span>, puis <span class="math inline">\(420\)</span>, <span class="math inline">\(399\)</span> et <span class="math inline">\(438{,}9\)</span>. (a) Calculer les trois taux. (b) Calculer le taux annuel moyen et le comparer à la moyenne des taux.</p>
+</div>
+<p><strong>Solution.</strong> (a) <span class="math inline">\(+5\,\%\)</span>, <span class="math inline">\(-5\,\%\)</span>, <span class="math inline">\(+10\,\%\)</span>. (b) <span class="math inline">\(1{,}05 \times 0{,}95 \times 1{,}10 = 1{,}09725\)</span>, et <span class="math inline">\(1{,}09725^{1/3} - 1 \approx 3{,}14\,\%\)</span>. La moyenne des taux est <span class="math inline">\(3{,}33\,\%\)</span>, un peu trop grande, comme l’annonce l’<a href="#exr-ma-t9" class="quarto-xref">exercice&nbsp;<span>1.9</span></a>.</p>
+<div id="exr-ma-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.17 (Doubler, au total et par habitant)</strong></span> La production croît de <span class="math inline">\(5\,\%\)</span> par an et la population de <span class="math inline">\(2\,\%\)</span>. En combien de temps la production double-t-elle ? Et la production par habitant ?</p>
+</div>
+<p><strong>Solution.</strong> Production : <span class="math inline">\(\ln 2/\ln 1{,}05 \approx 14{,}2\)</span> ans ; la règle de 70 donne <span class="math inline">\(14\)</span>. Par habitant, le taux est <span class="math inline">\(\dfrac{1{,}05}{1{,}02} - 1 \approx 2{,}94\,\%\)</span>, et le temps <span class="math inline">\(\ln 2/\ln 1{,}0294 \approx 23{,}9\)</span> ans. La règle, avec <span class="math inline">\(5 - 2 = 3\)</span>, donne <span class="math inline">\(23{,}3\)</span>.</p>
+<div id="exr-ma-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.18 (Un petit effort d’investissement)</strong></span> Dans l’économie de référence, l’investissement passe durablement de <span class="math inline">\(40\)</span> à <span class="math inline">\(44\)</span>, avec <span class="math inline">\(\delta = 5\,\%\)</span> et un niveau potentiel <span class="math inline">\(\bar Y = K/2\)</span>. Calculer le capital et le niveau potentiel après dix ans, et leurs limites.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\bar K = 44/0{,}05 = 880\)</span>. <span class="math inline">\(K_{10} = 880 - 80 \times 0{,}95^{10} \approx 832{,}1\)</span>, donc le niveau potentiel est <span class="math inline">\(416{,}1\)</span>. Sa limite est <span class="math inline">\(440\)</span>. Dix pour cent d’investissement en plus donnent, à très long terme, dix pour cent de production en plus dans ce modèle ; après dix ans, seulement quatre.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="1.13.3">
+<h3 data-number="1.13.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">1.13.3</span> Sujets d’examen</h3>
+<div id="exr-ma-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.19 (Sujet 1 (1 heure))</strong></span> Deux groupes de ménages se partagent le revenu <span class="math inline">\(Y\)</span> d’une économie sans État. Les salariés consomment <span class="math inline">\(10 + 0{,}8\,Y_1\)</span>, les propriétaires <span class="math inline">\(20 + 0{,}5\,Y_2\)</span>. L’investissement est <span class="math inline">\(I = 110\)</span>. Le capital vaut <span class="math inline">\(1\,000\)</span> et s’use de <span class="math inline">\(10\,\%\)</span> par an.</p>
+<ol type="1">
+<li>Les deux groupes reçoivent chacun la moitié du revenu. Écrire la consommation du pays. Calculer <span class="math inline">\(Y\)</span>, <span class="math inline">\(C\)</span> et l’épargne.</li>
+<li>La part des salariés passe à <span class="math inline">\(60\,\%\)</span>. Mêmes questions. Comparer l’épargne.</li>
+<li>Calculer le capital après un, deux et cinq ans, puis sa limite.</li>
+<li>Un journaliste écrit : « En donnant plus aux salariés, qui épargnent peu, le pays a réduit son épargne. » Qu’en pensez-vous ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> <em>1.</em> <span class="math inline">\(\bar c = 0{,}5 \times 0{,}8 + 0{,}5 \times 0{,}5 = 0{,}65\)</span> et <span class="math inline">\(C = 30 + 0{,}65\,Y\)</span>. <span class="math inline">\(Y = \dfrac{30 + 110}{0{,}35} = 400\)</span>, <span class="math inline">\(C = 290\)</span>, épargne <span class="math inline">\(110\)</span>.</p>
+<p><em>2.</em> <span class="math inline">\(\bar c = 0{,}6 \times 0{,}8 + 0{,}4 \times 0{,}5 = 0{,}68\)</span>. <span class="math inline">\(Y = \dfrac{140}{0{,}32} = 437{,}5\)</span>, <span class="math inline">\(C = 30 + 297{,}5 = 327{,}5\)</span>, épargne <span class="math inline">\(110\)</span>. L’épargne n’a pas changé.</p>
+<p><em>3.</em> <span class="math inline">\(0{,}9 \times 1\,000 + 110 = 1\,010\)</span> ; <span class="math inline">\(1\,019\)</span> ; <span class="math inline">\(K_5 = 1\,100 - 100 \times 0{,}9^5 \approx 1\,041\)</span>. La limite est <span class="math inline">\(110/0{,}1 = 1\,100\)</span>.</p>
+<p><em>4.</em> Le raisonnement est juste pour un revenu donné. Mais le revenu n’est pas donné : il monte de <span class="math inline">\(37{,}5\)</span>. Les entreprises ont un déficit de <span class="math inline">\(110\)</span>, donc les ménages ont un excédent de <span class="math inline">\(110\)</span> (<a href="#cor-ma-groupes" class="quarto-xref">corollaire&nbsp;<span>1.1</span></a>). C’est un sophisme de composition. La réserve vient des hypothèses : il faut que les entreprises puissent produire davantage, et que l’investissement ne dépende pas des profits.</p>
+<div id="exr-ma-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.20 (Sujet 2 : commentaire (1 heure))</strong></span> « Un pays doit gérer son budget comme un ménage : ne jamais dépenser plus qu’il ne gagne. » Discuter cette affirmation à l’aide du chapitre.</p>
+</div>
+<p><strong>Solution</strong> (éléments attendus).</p>
+<p><em>Ce que l’affirmation a de vrai.</em> Une dette est un stock qui grandit tant que le déficit est positif (<a href="#prp-ma-cumul" class="quarto-xref">proposition&nbsp;<span>1.2</span></a>), et il faut payer des intérêts, que nos exemples laissent de côté. Un pays qui emprunte à l’étranger devra rembourser avec ses propres ressources, comme un ménage. Emprunter pour une dépense inutile appauvrit dans les deux cas.</p>
+<p><em>Ce qu’elle oublie.</em> (a) Le revenu d’un ménage ne dépend presque pas de sa dépense. Celui d’un pays en dépend beaucoup (<a href="#thm-ma-composition" class="quarto-xref">théorème&nbsp;<span>1.1</span></a>). (b) Le déficit de l’État est l’excédent d’un autre (<a href="#cor-ma-groupes" class="quarto-xref">corollaire&nbsp;<span>1.1</span></a>) : si l’État, les ménages et les entreprises veulent tous être excédentaires, il faut que le reste du monde soit déficitaire. (c) Un ménage lui-même emprunte pour acheter un logement. Ce qui compte est ce que la dépense construit (<a href="#exm-ma-horizons" class="quarto-xref">exemple&nbsp;<span>1.13</span></a>).</p>
+<p><em>L’horizon.</em> À court terme, réduire un déficit peut réduire le revenu. À long terme, une dette qui grandit plus vite que le revenu pose un problème, que le chapitre 8 étudiera.</p>
+<p><em>Conclusion.</em> La comparaison éclaire la dette et trompe sur le revenu. Le chapitre ne dit pas quel déficit est le bon : il dit quelles questions poser avant de répondre.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-BryanGapminder" class="csl-entry" role="listitem">
+Bryan, J. (2025). <em><span>gapminder: Data from Gapminder</span></em>. <a href="https://doi.org/10.5281/zenodo.594018">https://doi.org/10.5281/zenodo.594018</a>
+</div>
+<div id="ref-Frisch1933" class="csl-entry" role="listitem">
+Frisch, R. (1933). <span>Propagation Problems and Impulse Problems in Dynamic Economics</span>. Dans <em><span>Economic Essays in Honour of Gustav Cassel</span></em>. Allen; Unwin.
+</div>
+<div id="ref-Gorman1953" class="csl-entry" role="listitem">
+Gorman, W. M. (1953). <span>Community Preference Fields</span>. <em>Econometrica</em>. <a href="https://doi.org/10.2307/1906943">https://doi.org/10.2307/1906943</a>
+</div>
+<div id="ref-Hicks1937" class="csl-entry" role="listitem">
+Hicks, J. R. (1937). <span>Mr. Keynes and the "Classics"; A Suggested Interpretation</span>. <em>Econometrica</em>. <a href="https://doi.org/10.2307/1907242">https://doi.org/10.2307/1907242</a>
+</div>
+<div id="ref-HonohanNeary2003" class="csl-entry" role="listitem">
+Honohan, P., et Neary, J. P. (2003). <span>W. M. Gorman (1923–2003)</span>. <em>The Economic and Social Review</em>, <em>34</em>(2), 195‑209.
+</div>
+<div id="ref-JappelliPistaferri2014" class="csl-entry" role="listitem">
+Jappelli, T., et Pistaferri, L. (2014). <span>Fiscal Policy and MPC Heterogeneity</span>. <em>American Economic Journal: Macroeconomics</em>, <em>6</em>(4), 107‑136. <a href="https://doi.org/10.1257/mac.6.4.107">https://doi.org/10.1257/mac.6.4.107</a>
+</div>
+<div id="ref-KaplanMollViolante2018" class="csl-entry" role="listitem">
+Kaplan, G., Moll, B., et Violante, G. L. (2018). <span>Monetary Policy According to HANK</span>. <em>American Economic Review</em>. <a href="https://doi.org/10.1257/aer.20160042">https://doi.org/10.1257/aer.20160042</a>
+</div>
+<div id="ref-Keynes1936" class="csl-entry" role="listitem">
+Keynes, J. M. (1936). <em><span>The General Theory of Employment, Interest and Money</span></em>. Macmillan.
+</div>
+<div id="ref-Kirman1992" class="csl-entry" role="listitem">
+Kirman, A. P. (1992). <span>Whom or What Does the Representative Individual Represent?</span> <em>Journal of Economic Perspectives</em>, <em>6</em>(2). <a href="https://doi.org/10.1257/jep.6.2.117">https://doi.org/10.1257/jep.6.2.117</a>
+</div>
+<div id="ref-Kuznets1934" class="csl-entry" role="listitem">
+Kuznets, S. (1934). <em><span>National Income, 1929–1932</span></em>. U.S. Government Printing Office, Washington. <a href="https://fraser.stlouisfed.org/title/971">https://fraser.stlouisfed.org/title/971</a>
+</div>
+<div id="ref-KydlandPrescott1982" class="csl-entry" role="listitem">
+Kydland, F. E., et Prescott, E. C. (1982). <span>Time to Build and Aggregate Fluctuations</span>. <em>Econometrica</em>. <a href="https://doi.org/10.2307/1913386">https://doi.org/10.2307/1913386</a>
+</div>
+<div id="ref-Lucas1976" class="csl-entry" role="listitem">
+Lucas, R. E. (1976). <span>Econometric Policy Evaluation: A Critique</span>. <em>Carnegie-Rochester Conference Series on Public Policy</em>. <a href="https://doi.org/10.1016/s0167-2231(76)80003-6">https://doi.org/10.1016/s0167-2231(76)80003-6</a>
+</div>
+<div id="ref-Phillips1958" class="csl-entry" role="listitem">
+Phillips, A. W. (1958). <span>The Relation Between Unemployment and the Rate of Change of Money Wage Rates in the United Kingdom, 1861–1957</span>. <em>Economica</em>. <a href="https://doi.org/10.1111/j.1468-0335.1958.tb00003.x">https://doi.org/10.1111/j.1468-0335.1958.tb00003.x</a>
+</div>
+<div id="ref-Solow1956" class="csl-entry" role="listitem">
+Solow, R. M. (1956). <span>A Contribution to the Theory of Economic Growth</span>. <em>The Quarterly Journal of Economics</em>. <a href="https://doi.org/10.2307/1884513">https://doi.org/10.2307/1884513</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

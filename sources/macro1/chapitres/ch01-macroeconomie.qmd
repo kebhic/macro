@@ -1,0 +1,1330 @@
+# Qu'est-ce que la macroéconomie ? {#sec-ma}
+
+::: {.epigraphe}
+« Il y a deux façons de regarder une économie : une partie à la fois, ou toutes les parties ensemble, au prix de quelques détails. »
+
+D'après R. Frisch, « Propagation Problems and Impulse Problems in Dynamic Economics » (1933) ; reformulation libre
+:::
+
+## Le problème : cent familles veulent épargner {#ouverture-ma .unnumbered}
+
+Cent familles vivent dans un même pays. Chacune gagne $4$ dinars et dépense $4$ dinars. Ce que l'une dépense est gagné par les autres.
+
+Un jour, une famille décide de dépenser $1$ dinar de moins. À la fin du mois, il lui reste $0{,}99$ dinar. Elle a presque réussi. Les voisins l'imitent : les cent familles dépensent toutes $1$ dinar de moins. À la fin du mois, il ne reste **rien** à personne, et chacune a perdu $1$ dinar de revenu.
+
+> **Pourquoi ce qui réussit à une famille échoue-t-il quand toutes le font ?**
+
+Aucune famille ne s'est trompée dans ses comptes. Mais chacune a raisonné comme si son revenu ne dépendait pas de ce que font les autres. C'est presque vrai pour une famille. C'est faux pour toutes à la fois. La macroéconomie commence à cet endroit.
+
+::: {.enonce titre="Le fil rouge : l'économie de référence"}
+Après les cent familles, le chapitre suit une économie plus complète. Tout le livre la gardera. Son revenu est $Y = 400$. Les ménages consomment $C = 260$, les entreprises investissent $I = 40$, l'État dépense $G = 100$ et prélève $T = 100$ d'impôts. Son capital, c'est-à-dire ses machines, ses bâtiments et ses routes, vaut $K = 800$.
+
+| Ressources | | Emplois | |
+|:--|--:|:--|--:|
+| Production, égale au revenu $Y$ | $400$ | Consommation $C$ | $260$ |
+| | | Investissement $I$ | $40$ |
+| | | Dépenses publiques $G$ | $100$ |
+| **Total** | $\mathbf{400}$ | **Total** | $\mathbf{400}$ |
+
+Tous ces nombres sont **fictifs**. Seule la @sec-ma-algerie emploie des données observées, avec leur source.
+:::
+
+**Les moyens du chapitre.** Les quatre opérations, une équation du premier degré, une suite géométrique et le logarithme. On écrit aussi quelques petites matrices, toujours en entier. Une preuve plus difficile, à la @sec-ma-agregation, est facultative.
+
+**Statut des résultats.** Tous les énoncés sont démontrés. On admet trois faits du cours de mathématiques : $q^t$ tend vers $0$ quand $0 \leq q < 1$ ; une fonction dont la dérivée est nulle sur un intervalle y est constante ; la moyenne géométrique ne dépasse pas la moyenne arithmétique.
+
+La @fig-ma-carte donne le plan.
+
+::: {#fig-ma-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-ma-tout} Le tout}\\ cent familles,\\ un piège};
+  \node[boite=vertA, text width=24mm, right=of a] (b) {\faExchangeAlt\\[2pt]
+        \textbf{\ref*{sec-ma-soldes} Soldes}\\ qui paie,\\ qui reçoit};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faTint\\[2pt]
+        \textbf{\ref*{sec-ma-stocks} Stocks}\\ le robinet\\ et le bassin};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faPlus\\[2pt]
+        \textbf{\ref*{sec-ma-agregation} Additionner}\\ des familles\\ différentes};
+  \node[boite=orangeA, text width=24mm, below=of d] (e) {\faTh\\[2pt]
+        \textbf{\ref*{sec-ma-modele} Modèle}\\ deux équations,\\ deux inconnues};
+  \node[boite=tealA, text width=24mm, below=of c] (f) {\faClock\\[2pt]
+        \textbf{\ref*{sec-ma-horizons} Horizons}\\ court, moyen,\\ long};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-ma-croissance} Croître}\\ taux, doublement,\\ Algérie};
+  \node[boite=orA, text width=24mm, below=of a] (h) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-ma-code} Vérifier}\\ R, Python,\\ exercices};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Les quatre premières étapes disent ce qui change quand on regarde une économie entière ; les suivantes donnent les outils pour la décrire dans le temps.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1933" lieu="Londres"}
+Frisch distingue l'analyse « micro-dynamique », qui étudie un marché ou un comportement, et l'analyse « macro-dynamique », qui étudie le système entier [@Frisch1933].
+:::
+
+::: {.jalon an="1934" lieu="Washington"}
+Kuznets dirige le rapport sur le revenu national des États-Unis de 1929 à 1932, remis au Sénat en janvier. On peut enfin mesurer la crise [@Kuznets1934].
+:::
+
+::: {.jalon an="1936" lieu="Londres"}
+Keynes propose une théorie où une économie entière peut rester durablement en dessous de ce qu'elle pourrait produire [@Keynes1936].
+:::
+
+::: {.jalon an="1953" lieu="Econometrica"}
+Gorman cherche à quelles conditions un groupe se comporte comme une seule personne [@Gorman1953].
+:::
+
+::: {.jalon an="1976" lieu="Carnegie-Rochester"}
+Lucas montre que les relations mesurées entre agrégats peuvent changer quand la politique change [@Lucas1976].
+:::
+
+::: {.sources}
+Notices de @Frisch1933, @Kuznets1934, @Gorman1953 et @Lucas1976. L'étude des textes est l'objet du volume « De Keynes à la synthèse ».
+:::
+
+:::
+
+## Le tout n'est pas la somme des parties {#sec-ma-tout}
+
+### Deux regards sur la même économie
+
+::: {#def-ma-macro}
+## Microéconomie, macroéconomie, agrégat
+
+La **microéconomie** étudie les choix d'un ménage, d'une entreprise ou le fonctionnement d'un marché. La **macroéconomie** étudie une économie entière : sa production, son emploi, ses prix, et leur évolution. Un **agrégat** est une grandeur obtenue en additionnant celles de tous les agents d'un groupe.
+:::
+
+**Lecture.** La différence n'est pas une question de taille. Une grande entreprise peut avoir plus de salariés qu'un petit pays ; son étude reste microéconomique. La différence est dans ce que l'on tient pour **donné**. Quand on étudie une famille, on peut supposer son revenu fixé. Quand on étudie toutes les familles, on ne le peut plus : leur revenu vient de leurs propres dépenses.
+
+::: {#def-ma-composition}
+## Sophisme de composition
+
+Le **sophisme de composition** est l'erreur qui consiste à dire : ce qui est vrai pour chaque partie, prise seule, est vrai pour le tout.
+:::
+
+Au stade, un spectateur qui se lève voit mieux. Si tous se lèvent, personne ne voit mieux, et tous sont debout. Le raisonnement était juste pour chacun, tant que les autres restaient assis.
+
+### L'épargne des cent familles
+
+On écrit maintenant l'histoire du début avec des équations. Il y a $n$ familles. La famille $i$ dépense $d_i$ et gagne $y_i$. On suppose que chaque dinar dépensé est gagné par parts égales par les $n$ familles :
+$$y_i = \frac{1}{n}\,(d_1 + d_2 + \dots + d_n) .$$
+
+L'**épargne** de la famille est ce qui lui reste, $s_i = y_i - d_i$. Au départ, toutes dépensent $\bar d = 4$, donc toutes gagnent $4$ et l'épargne est nulle.
+
+::: {#def-ma-effort}
+## Effort d'épargne et épargne réalisée
+
+L'**effort d'épargne** $x_i$ est ce que la famille $i$ retire de sa dépense : $d_i = \bar d - x_i$. L'**épargne réalisée** $s_i = y_i - d_i$ est ce qui lui reste vraiment à la fin du mois.
+:::
+
+L'effort est une décision. L'épargne réalisée est un résultat. On cherche le lien entre les deux.
+
+::: {#thm-ma-composition}
+## L'effort et le résultat
+
+On note $\bar x = \dfrac{x_1 + \dots + x_n}{n}$ l'effort moyen. Pour toute famille $i$ :
+$$s_i = x_i - \bar x .$$
+
+1. La somme des épargnes réalisées est toujours nulle.
+2. Si une seule famille fait un effort $x$, elle garde $\left(1 - \dfrac1n\right) x$.
+3. Si toutes font le même effort, aucune n'épargne, et chaque revenu baisse de cet effort.
+:::
+
+::: {.proof}
+La somme des dépenses est $n\,\bar d - (x_1 + \dots + x_n) = n\,(\bar d - \bar x)$. Chaque revenu est donc $y_i = \bar d - \bar x$. Alors $s_i = y_i - d_i = (\bar d - \bar x) - (\bar d - x_i) = x_i - \bar x$.
+
+*1.* On additionne : $\sum_i s_i = \sum_i x_i - n\,\bar x = 0$.
+
+*2.* Si seule la famille $i$ fait un effort $x$, alors $\bar x = x/n$ et $s_i = x - x/n$.
+
+*3.* Si $x_i = x$ pour tous, alors $\bar x = x$, donc $s_i = 0$ et $y_i = \bar d - x$.
+:::
+
+**Ce que dit la formule.** On n'épargne pas en faisant un effort. On épargne en faisant un effort **plus grand que la moyenne**. Quand la moyenne bouge avec l'effort de chacun, la course est sans fin.
+
+::: {#exm-ma-cent}
+## Une famille, puis cent
+
+Avec $n = 100$ et $\bar d = 4$, calculer l'épargne réalisée quand une seule famille fait un effort de $1$, puis quand toutes le font.
+:::
+
+**Résolution.** *Une seule.* Les dépenses totales sont $3 + 99 \times 4 = 399$. Chaque famille gagne $3{,}99$. Celle qui a fait l'effort garde $3{,}99 - 3 = 0{,}99$. Chacune des autres dépense $4$ et perd $0{,}01$.
+
+*Toutes.* Les dépenses totales sont $300$. Chaque famille gagne $3$, dépense $3$, et garde $0$.
+
+**Résultat.** Dans le premier cas, la famille gagne $0{,}99$ parce que les $99$ autres perdent $0{,}01$ chacune : $99 \times 0{,}01 = 0{,}99$. La perte de chacun est trop petite pour être vue. C'est pourquoi l'erreur est si facile à commettre.
+
+### La même chose avec une matrice
+
+Pour trois familles, la relation $s_i = x_i - \bar x$ s'écrit en entier :
+$$\begin{pmatrix} s_1 \\ s_2 \\ s_3 \end{pmatrix} = \begin{pmatrix} \frac23 & -\frac13 & -\frac13 \\[2pt] -\frac13 & \frac23 & -\frac13 \\[2pt] -\frac13 & -\frac13 & \frac23 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} .$$
+
+**Lecture.** La **colonne** $j$ montre ce que produit l'effort d'un dinar de la famille $j$ : elle garde $\frac23$, et chacune des deux autres perd $\frac13$. Chaque colonne a pour somme $0$. Pour une famille seule, on ne regarde que la diagonale. Pour l'économie, il faut lire toute la matrice.
+
+::: {#exm-ma-matrice}
+## Trois familles, à la main
+
+Calculer les épargnes réalisées pour les efforts $(3, 0, 0)$, puis $(3, 3, 3)$, puis $(3, 1, 2)$.
+:::
+
+**Résolution.** Premier cas : $s = \left(\frac23 \times 3,\; -\frac13 \times 3,\; -\frac13 \times 3\right) = (2, -1, -1)$. Deuxième cas : chaque ligne donne $2 - 1 - 1 = 0$. Troisième cas : l'effort moyen est $2$, donc $s = (1, -1, 0)$.
+
+**Résultat.** Dans le troisième cas, la deuxième famille a fait un effort, et elle finit pourtant avec un **déficit**. Elle en a fait moins que les autres.
+
+### Et si quelqu'un investit ?
+
+Le résultat dit-il que l'épargne est impossible ? Non. Il dit qu'elle est impossible **dans cette économie-là**, où les familles ne vendent qu'à elles-mêmes.
+
+::: {#prp-ma-investissement}
+## L'épargne totale est ce que les autres dépensent en plus
+
+On ajoute des entreprises, qui empruntent et dépensent $I$ pour construire. Cette dépense est, elle aussi, gagnée par parts égales par les familles. Alors, quels que soient les efforts,
+$$s_1 + s_2 + \dots + s_n = I .$$
+:::
+
+::: {.proof}
+Les familles gagnent en tout $(d_1 + \dots + d_n) + I$ et dépensent $d_1 + \dots + d_n$. La différence est $I$.
+:::
+
+::: {#exm-ma-investissement}
+## Contre-exemple : cent familles qui épargnent vraiment
+
+Les entreprises dépensent $I = 100$. Toutes les familles font un effort de $1$. Que garde chacune ? Et que garderait chacune sans effort ?
+:::
+
+**Résolution.** *Avec effort.* Dépenses : $300 + 100 = 400$. Chacune gagne $4$, dépense $3$ et garde $1$. *Sans effort.* Dépenses : $400 + 100 = 500$. Chacune gagne $5$, dépense $4$ et garde $1$.
+
+**Résultat.** L'épargne est de $1$ dans les deux cas. Elle vient de l'investissement, non de l'effort. L'effort change autre chose : le **revenu**, qui est de $4$ au lieu de $5$. Si l'investissement de $100$ n'avait été possible que grâce à l'effort, la conclusion serait différente. Le chapitre 6 étudiera ce point.
+
+::: {.attention titre="Ne pas renverser l'erreur"}
+Le sophisme de composition ne dit pas que ce qui est bon pour chacun est **toujours** mauvais pour tous. Si chaque famille apprend à lire, tout le pays sait lire. Avant de passer de la partie au tout, une question suffit : *l'action de l'un change-t-elle la situation des autres ?* Si la réponse est non, on peut additionner.
+:::
+
+## La dépense de l'un est le revenu de l'autre {#sec-ma-soldes}
+
+### Le tableau des paiements
+
+L'économie de référence a trois groupes d'agents : les ménages, les entreprises et l'État. Chacun paie et reçoit. On range tous les paiements dans un tableau.
+
+::: {#def-ma-paiements}
+## Matrice des paiements et solde
+
+On numérote les agents de $1$ à $n$. La **matrice des paiements** $P$ a pour coefficient $p_{ij}$ ce que l'agent $j$ paie à l'agent $i$ pendant l'année. Le **solde** de l'agent $i$ est ce qu'il reçoit moins ce qu'il paie :
+$$b_i = \underbrace{(p_{i1} + \dots + p_{in})}_{\text{ligne } i} - \underbrace{(p_{1i} + \dots + p_{ni})}_{\text{colonne } i} .$$
+:::
+
+Pour l'économie de référence, dans l'ordre ménages, entreprises, État :
+$$P = \begin{pmatrix} 0 & 400 & 0 \\ 260 & 40 & 100 \\ 100 & 0 & 0 \end{pmatrix} .$$
+
+**Lecture, colonne par colonne.**
+
+- *Les ménages paient* $260$ aux entreprises, leur consommation, et $100$ à l'État, leurs impôts.
+- *Les entreprises paient* $400$ aux ménages : les salaires et les profits. Elles se paient aussi $40$ entre elles, car une machine est achetée à une autre entreprise.
+- *L'État paie* $100$ aux entreprises, à qui il achète tout ce qu'il utilise. C'est une simplification : un État réel verse aussi des salaires.
+
+::: {#exm-ma-soldes}
+## Trois soldes, à la main
+
+Calculer le solde de chaque groupe.
+:::
+
+**Résolution.**
+
+| Groupe | Reçoit (ligne) | Paie (colonne) | Solde |
+|:--|--:|--:|--:|
+| Ménages | $400$ | $260 + 100 = 360$ | $+40$ |
+| Entreprises | $260 + 40 + 100 = 400$ | $400 + 40 = 440$ | $-40$ |
+| État | $100$ | $100$ | $0$ |
+| **Total** | $\mathbf{900}$ | $\mathbf{900}$ | $\mathbf{0}$ |
+
+: Ce que chacun reçoit et paie {#tbl-ma-soldes}
+
+**Résultat.** Les ménages ont un excédent de $40$, leur épargne. Les entreprises ont un déficit de $40$ : elles investissent plus qu'elles ne gardent, et elles empruntent la différence. Le budget de l'État est équilibré. La somme est nulle. Ce n'est pas un hasard (@fig-ma-circuit).
+
+::: {#fig-ma-circuit}
+
+```{=latex}
+\begin{tikzpicture}[font=\small, >={Stealth[length=2mm]}]
+  \node[boite=bleuA, text width=26mm] (m) at (0,0) {\textbf{Ménages}\\ solde : $+40$};
+  \node[boite=vertA, text width=26mm] (e) at (8,0) {\textbf{Entreprises}\\ solde : $-40$};
+  \node[boite=orangeA, text width=26mm] (g) at (4,-3.9) {\textbf{État}\\ solde : $0$};
+  \draw[->, line width=2.2pt, coulMac] (e.168) -- node[above] {revenus : 400} (m.12);
+  \draw[->, line width=1.6pt, bleuA] (m.348) -- node[below] {consommation : 260} (e.192);
+  \draw[->, line width=1pt, bleuA] (m.south) -- node[left, xshift=-2mm] {impôts : 100} (g.150);
+  \draw[->, line width=1pt, orangeA] (g.30) -- node[right, xshift=2mm] {achats : 100} (e.south);
+  \draw[->, line width=0.8pt, vertA] (e.north) to[out=110, in=50, looseness=3.2] node[above] {investissement : 40} (e.north east);
+\end{tikzpicture}
+```
+
+Les paiements de l'économie de référence. Chaque flèche quitte un groupe et arrive dans un autre : elle ne peut ni naître ni disparaître en route.
+
+:::
+
+### Une somme toujours nulle
+
+::: {#thm-ma-soldes}
+## La somme des soldes est nulle
+
+Si la matrice des paiements contient **tous** les agents qui paient ou reçoivent, alors
+$$b_1 + b_2 + \dots + b_n = 0 .$$
+:::
+
+::: {.proof}
+Le total de tout ce qui est reçu est la somme des lignes, donc la somme de tous les coefficients de $P$. Le total de tout ce qui est payé est la somme des colonnes, donc la somme des mêmes coefficients. Les deux totaux sont égaux.
+:::
+
+La démonstration tient en trois phrases, parce qu'elle ne dit qu'une chose : **un paiement a deux bouts**. Elle ne suppose rien sur les comportements. Elle est vraie dans un pays riche ou pauvre, en crise ou en expansion.
+
+::: {#cor-ma-groupes}
+## L'excédent des uns, le déficit des autres
+
+On partage tous les agents en deux groupes. Le solde du premier est l'opposé du solde du second.
+:::
+
+::: {.proof}
+Les deux soldes ont une somme nulle d'après le @thm-ma-soldes, puisque le solde d'un groupe est la somme des soldes de ses membres.
+:::
+
+::: {#exm-ma-relance}
+## Vingt dinars de route
+
+L'État dépense $20$ de plus. Le chapitre 7 montrera que le revenu passe alors à $Y = 450$, la consommation à $290$ et l'impôt à $112{,}5$. L'investissement reste à $40$. Calculer les nouveaux soldes.
+:::
+
+**Résolution.** La matrice devient $P = \begin{pmatrix} 0 & 450 & 0 \\ 290 & 40 & 120 \\ 112{,}5 & 0 & 0 \end{pmatrix}$. Ménages : $450 - 402{,}5 = 47{,}5$. Entreprises : $450 - 490 = -40$. État : $112{,}5 - 120 = -7{,}5$.
+
+**Résultat.** $47{,}5 - 40 - 7{,}5 = 0$. Le déficit public de $7{,}5$ a un double exact : l'épargne supplémentaire des ménages, $47{,}5 - 40 = 7{,}5$.
+
+::: {#exm-ma-monde}
+## Contre-exemple : il manque quelqu'un
+
+Dans une économie ouverte, on relève $Y = 440$, $C = 284$, $T = 110$, $I = 40$, $G = 120$, des exportations de $40$ et des importations de $44$. Un étudiant calcule les soldes des ménages, des entreprises et de l'État. Leur somme n'est pas nulle. Où est l'erreur ?
+:::
+
+**Résolution.** Ménages : $440 - 284 - 110 = 46$. Les entreprises reçoivent $284 + 40 + 120 + 40 = 484$ et paient $440 + 40 + 44 = 524$ : leur solde est $-40$. État : $110 - 120 = -10$. La somme est $46 - 40 - 10 = -4$.
+
+**Résultat.** Il manque un agent : le **reste du monde**. Il reçoit $44$, nos importations, et paie $40$, nos exportations. Son solde est $+4$, et le total redevient nul. Quand les soldes d'un pays ne s'annulent pas, la différence est toujours chez les autres.
+
+::: {.attention titre="Trois lectures à éviter"}
+1. **Un déficit n'est pas une faute.** Une entreprise qui construit une usine est en déficit. C'est ainsi qu'elle grandit.
+2. **L'identité ne dit pas qui cause quoi.** Les ménages épargnent-ils plus parce que l'État est en déficit, ou l'inverse ? Le tableau donne la même somme dans les deux cas.
+3. **Le total des paiements n'est pas la production.** Ici, on a payé $900$ pour une production de $400$. Le même dinar est passé par plusieurs mains. Le chapitre 2 dira comment compter la production une seule fois.
+:::
+
+::: {.retenir}
+Tout paiement est à la fois une dépense et une recette. Tous les agents ne peuvent donc pas être excédentaires en même temps.
+:::
+
+## Le robinet et le bassin {#sec-ma-stocks}
+
+### Deux sortes de grandeurs
+
+« Le pays a un déficit de $20$ » et « le pays a une dette de $20$ » sont deux phrases très différentes. La première parle de ce qui s'est passé **pendant** une année. La seconde parle de ce que l'on constate **à une date**.
+
+::: {#def-ma-flux}
+## Flux et stock
+
+Un **flux** est une quantité mesurée pendant une période : tant de dinars **par an**. Un **stock** est une quantité mesurée à une date : tant de dinars **au 31 décembre**.
+:::
+
+| Le flux remplit ou vide | le stock |
+|:--|:--|
+| L'épargne d'une année | Le patrimoine |
+| Le déficit public d'une année | La dette publique |
+| L'investissement, moins l'usure | Le capital |
+| Les embauches, moins les départs | Le nombre de personnes employées |
+
+: Quelques flux et leur stock {#tbl-ma-flux}
+
+L'eau qui coule du robinet est un flux ; l'eau dans le bassin est un stock (@fig-ma-bassin). On peut fermer un peu le robinet et voir le niveau monter encore.
+
+::: {#fig-ma-bassin}
+
+```{=latex}
+\begin{tikzpicture}[font=\small, >={Stealth[length=2.2mm]}]
+  \fill[coulMac!22] (0,0) rectangle (6,2);
+  \draw[line width=1.6pt, vertA] (0,3) -- (0,0) -- (4.6,0) (5.2,0) -- (6,0) -- (6,3);
+  \draw[line width=1pt, coulMac] (0,2) -- (6,2);
+  \draw[line width=5pt, coulMac!70] (1,4) -- (1,2);
+  \draw[line width=1.4pt, vertA] (-1.4,4.25) -- (1.25,4.25) -- (1.25,3.95) (-1.4,3.95) -- (0.75,3.95);
+  \draw[line width=4pt, coulMac!70] (4.9,0) -- (4.9,-0.9);
+  \node[right] at (1.5,3.8) {investissement : $I = 40$ par an};
+  \node[right] at (5.2,-0.6) {usure : $5\,\% \times 800 = 40$ par an};
+  \node at (3,1) {\textbf{capital : $K = 800$}};
+  \draw[<->, grisA] (6.4,0) -- node[right] {niveau : le stock} (6.4,2);
+\end{tikzpicture}
+```
+
+Le capital comme un bassin. Le niveau ne bouge pas quand il sort autant qu'il entre.
+
+:::
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#prp-ma-cumul}
+## Un stock est la somme de ses flux
+
+Si le stock $D_t$ varie chaque année du flux net $f_t$, c'est-à-dire $D_{t+1} = D_t + f_t$, alors
+$$D_n = D_0 + f_0 + f_1 + \dots + f_{n-1} .$$
+En particulier, le stock augmente tant que le flux net est positif, même si ce flux diminue.
+:::
+
+::: {.proof}
+On additionne les égalités $D_{t+1} - D_t = f_t$ pour $t = 0, \dots, n-1$. À gauche, les termes du milieu s'annulent : il reste $D_n - D_0$. La seconde phrase est la définition même de $D_{t+1} - D_t = f_t > 0$.
+:::
+
+::: {#exm-ma-dette}
+## Le déficit baisse, la dette monte
+
+Un État a une dette de $100$. Ses déficits annuels sont $20$, puis $15$, $10$ et $5$. On ne compte pas les intérêts. Comment évolue la dette ?
+:::
+
+**Résolution.** $100$, puis $120$, $135$, $145$, $150$.
+
+**Résultat.** Le ministre peut dire « le déficit a été divisé par quatre ». L'opposition peut dire « la dette a augmenté de moitié ». Les deux phrases sont vraies. L'une parle du robinet, l'autre du bassin.
+
+### Où s'arrête le capital ?
+
+Chaque année, une partie $\delta$ du capital s'use. L'investissement $I$ remplace ce qui s'use et ajoute parfois du neuf :
+$$K_{t+1} = \underbrace{(1 - \delta)\,K_t}_{\text{ce qui reste}} + \underbrace{I}_{\text{ce qui arrive}} .$$
+
+::: {#thm-ma-capital}
+## Le capital converge
+
+On suppose $0 < \delta \leq 1$ et un investissement constant $I \geq 0$. On pose $\bar K = \dfrac{I}{\delta}$. Alors, pour tout $t$ et tout capital de départ $K_0$,
+$$K_t = \bar K + (1 - \delta)^t\,(K_0 - \bar K) .$$
+Le capital tend vers $\bar K$. Il monte si $K_0 < \bar K$ ; il descend si $K_0 > \bar K$.
+:::
+
+::: {.proof}
+Au niveau $\bar K$, l'usure est $\delta\,\bar K = I$ : le capital ne bouge plus, donc $\bar K = (1-\delta)\,\bar K + I$. On retranche cette égalité de $K_{t+1} = (1-\delta)\,K_t + I$ :
+$$K_{t+1} - \bar K = (1 - \delta)\,(K_t - \bar K) .$$
+L'écart est multiplié par $1 - \delta$ chaque année. Après $t$ années, il est multiplié par $(1-\delta)^t$, qui tend vers $0$ et reste positif ou nul.
+:::
+
+**À quoi sert chaque hypothèse ?** Si $\delta = 0$, rien ne s'use : le capital augmente de $I$ chaque année, sans limite, et le théorème tombe. C'est donc l'**usure** qui arrête l'accumulation. Plus le bassin est plein, plus il perd.
+
+::: {#exm-ma-capital}
+## Investir un peu plus, longtemps
+
+Dans l'économie de référence, $\delta = 5\,\%$. (a) Vérifier que $K = 800$ est stable avec $I = 40$. (b) L'investissement passe à $50$. Calculer le capital des trois années suivantes, sa limite, et son niveau après dix ans.
+:::
+
+**Résolution.** *(a)* L'usure est $0{,}05 \times 800 = 40 = I$.
+
+*(b)* $K_1 = 0{,}95 \times 800 + 50 = 810$. $K_2 = 0{,}95 \times 810 + 50 = 819{,}5$. $K_3 = 0{,}95 \times 819{,}5 + 50 \approx 828{,}5$. La limite est $50/0{,}05 = 1\,000$. Après dix ans, $K_{10} = 1\,000 - 200 \times 0{,}95^{10} \approx 1\,000 - 200 \times 0{,}5987 \approx 880{,}3$.
+
+**Résultat.** Dix dinars de plus par an finissent par donner $200$ de capital en plus. Mais il faut attendre. La moitié du chemin est faite quand $0{,}95^t = 0{,}5$, soit $t = \dfrac{\ln 0{,}5}{\ln 0{,}95} \approx 13{,}5$ : la quatorzième année (@fig-ma-capital).
+
+::: {#fig-ma-capital}
+
+```{=latex}
+\begin{tikzpicture}[x=0.185cm, y=0.0185cm, font=\small]
+  \draw[axe] (0,0) -- (64,0) node[right] {années};
+  \draw[axe] (0,0) -- (0,260) node[above] {capital $K_t$};
+  \draw[repere] (0,200) -- (60,200); \draw[repere] (13.5,0) -- (13.5,100) -- (0,100);
+  \draw[line width=1.4pt, coulMac] plot[domain=0:60, samples=61, variable=\t] ({\t},{200*(1-pow(0.95,\t))});
+  \draw[line width=1.2pt, grisA] (0,0) -- (20,200) -- (24,240);
+  \node[left] at (0,0) {800}; \node[left] at (0,100) {900}; \node[left] at (0,200) {1\,000};
+  \node[below] at (13.5,0) {13,5}; \foreach \v in {30,45,60} \node[below] at (\v,0) {\v};
+  \node[pt=orA] at (13.5,100) {};
+  \node[right] at (24.5,232) {sans usure : aucune limite};
+  \node[right] at (32,140) {avec 5 \% d'usure};
+\end{tikzpicture}
+```
+
+Le capital quand l'investissement passe de $40$ à $50$. La pente de départ est la même avec ou sans usure ; la suite, non.
+
+:::
+
+::: {.interpretation titre="Un rapport entre un stock et un flux est une durée"}
+$K/Y = 800/400 = 2$. Ce $2$ n'est pas un nombre sans unité : ce sont des dinars divisés par des dinars **par an**, donc $2$ **ans**. Le capital du pays représente deux années de production. De même, une dette « de $60\,\%$ du revenu » représente un peu plus de sept mois de revenu. Diviser un stock par un flux est permis. Les additionner, jamais.
+:::
+
+## Peut-on additionner les comportements ? {#sec-ma-agregation}
+
+### Le problème
+
+Additionner des **dépenses** ne pose aucune difficulté : $100 + 160 = 260$. Additionner des **comportements** est autre chose. Chaque famille a sa règle, qui dit ce qu'elle dépense selon son revenu. Existe-t-il une règle pour le pays, qui donne la dépense totale quand on connaît seulement le revenu total ?
+
+Presque tous les modèles de ce livre écrivent une consommation du pays $C$ qui dépend du revenu du pays $Y$. Il faut savoir ce que l'on suppose en l'écrivant.
+
+::: {#def-ma-agregation}
+## Agrégation exacte
+
+La famille $i$ a un revenu $Y_i$ et consomme $C_i = a_i + c_i\,Y_i$, où $c_i$ est sa **propension marginale à consommer** : ce qu'elle dépense sur un dinar de plus. On dit que l'**agrégation est exacte** si la consommation totale $C = C_1 + \dots + C_n$ ne dépend que du revenu total $Y = Y_1 + \dots + Y_n$, quelle que soit sa répartition.
+:::
+
+::: {#exm-ma-deux}
+## Deux familles pour un pays
+
+L'économie de référence contient deux familles. La première, modeste, gagne $100$ et consomme $C_1 = 10 + 0{,}9\,Y_1$. La seconde, aisée, gagne $300$ et consomme $C_2 = 10 + 0{,}5\,Y_2$. (a) Calculer la consommation totale. (b) L'État prend $10$ à la seconde et les donne à la première. Que devient la consommation ?
+:::
+
+**Résolution.** *(a)* $C_1 = 10 + 90 = 100$ et $C_2 = 10 + 150 = 160$, donc $C = 260$. C'est la consommation de l'économie de référence.
+
+*(b)* Les revenus sont $110$ et $290$. $C_1 = 10 + 99 = 109$ et $C_2 = 10 + 145 = 155$, donc $C = 264$.
+
+**Résultat.** Le revenu total est resté $400$. La consommation totale est passée de $260$ à $264$. Il n'existe donc **aucune** fonction du seul revenu total qui donne la consommation de ce pays : pour $Y = 400$, elle devrait valoir à la fois $260$ et $264$.
+
+### La condition
+
+::: {#thm-ma-agregation}
+## Agrégation exacte
+
+Avec $C_i = a_i + c_i\,Y_i$, l'agrégation est exacte si et seulement si toutes les propensions sont égales : $c_1 = c_2 = \dots = c_n = c$. Alors
+$$C = (a_1 + \dots + a_n) + c\,Y .$$
+:::
+
+::: {.proof}
+*Si les propensions sont égales*, on additionne : $C = \sum_i a_i + \sum_i c\,Y_i = \sum_i a_i + c\,Y$. La répartition a disparu.
+
+*Si l'agrégation est exacte*, on prend deux familles, par exemple la première et la deuxième. On transfère $h > 0$ de la deuxième à la première. Le revenu total ne change pas, donc la consommation totale ne doit pas changer. Or elle varie de
+$$c_1\,h - c_2\,h = (c_1 - c_2)\,h .$$
+Il faut donc $c_1 = c_2$. Le même raisonnement vaut pour toute autre paire.
+:::
+
+**À quoi sert chaque hypothèse ?** Les nombres $a_i$ peuvent être différents : ils s'ajoutent sans gêner. Seules comptent les propensions **marginales**, car un transfert ne touche que le dinar de plus et le dinar de moins.
+
+La condition est forte. Elle dit qu'un dinar de plus a le même effet chez un ouvrier et chez un millionnaire. Que faire quand elle est fausse ?
+
+::: {#prp-ma-parts}
+## Une sortie : des parts stables
+
+Si chaque famille reçoit toujours la même part du revenu, $Y_i = \theta_i\,Y$ avec $\theta_1 + \dots + \theta_n = 1$, alors
+$$C = (a_1 + \dots + a_n) + \bar c\,Y, \qquad \bar c = \theta_1 c_1 + \dots + \theta_n c_n .$$
+:::
+
+::: {.proof}
+$C = \sum_i (a_i + c_i\,\theta_i\,Y) = \sum_i a_i + \left(\sum_i \theta_i\,c_i\right) Y$.
+:::
+
+::: {#exm-ma-parts}
+## D'où vient le nombre 0,6
+
+Dans l'@exm-ma-deux, calculer la propension du pays. Que devient-elle si les deux familles gagnent la même chose ?
+:::
+
+**Résolution.** Les parts sont $\theta_1 = 100/400 = 0{,}25$ et $\theta_2 = 0{,}75$. Donc $\bar c = 0{,}25 \times 0{,}9 + 0{,}75 \times 0{,}5 = 0{,}225 + 0{,}375 = 0{,}6$, et $C = 20 + 0{,}6\,Y$. Avec des parts égales, $\bar c = 0{,}5 \times 0{,}9 + 0{,}5 \times 0{,}5 = 0{,}7$.
+
+**Résultat.** La règle $C = 20 + 0{,}6\,Y$, que l'on retrouvera dans tout le livre, est donc une **photographie** : elle est juste tant que la répartition ne change pas. La propension d'un pays n'est la propension de personne. C'est une moyenne, pondérée par les revenus (@fig-ma-agregation).
+
+::: {#fig-ma-agregation}
+
+```{=latex}
+\begin{tikzpicture}[x=0.0185cm, y=0.0205cm, font=\small]
+  \draw[axe] (0,0) -- (560,0) node[right] {revenu total $Y$};
+  \draw[axe] (0,0) -- (0,390) node[above] {consommation totale $C$};
+  \draw[line width=1pt, dashed, grisA] (0,20) -- (400,380) node[right, black] {tout à la famille modeste : pente $0{,}9$};
+  \draw[line width=1.2pt, orangeA] (0,20) -- (480,356) node[right, black] {parts égales : $0{,}7$};
+  \draw[line width=1.6pt, coulMac] (0,20) -- (500,320) node[right, black] {parts $1/4$ et $3/4$ : $0{,}6$};
+  \draw[line width=1pt, dashed, grisA] (0,20) -- (500,270) node[right, black] {tout à la famille aisée : $0{,}5$};
+  \draw[repere] (400,0) -- (400,380); \draw[repere] (400,260) -- (0,260);
+  \node[pt=orA] at (400,260) {}; \node[below] at (400,0) {400};
+  \node[left] at (0,260) {260}; \node[left] at (0,20) {20};
+\end{tikzpicture}
+```
+
+Pour un même revenu total de $400$, la consommation peut prendre toutes les valeurs entre $220$ et $380$ selon la répartition.
+
+:::
+
+### Et si les règles ne sont pas des droites ?
+
+*Cette partie est facultative en première année.*
+
+On pourrait espérer que des règles courbes, bien choisies, s'additionnent mieux. C'est le contraire.
+
+::: {#thm-ma-gorman}
+## Seules les droites parallèles s'additionnent
+
+Pour $i = 1, \dots, n$, avec $n \geq 2$, la famille $i$ consomme $C_i = f_i(Y_i)$, où $f_i$ est dérivable sur $]0, +\infty[$. Si la consommation totale ne dépend que du revenu total, alors il existe un même nombre $c$ et des nombres $a_i$ tels que $f_i(Y_i) = a_i + c\,Y_i$ pour tout $i$.
+:::
+
+::: {.proof}
+On fixe deux familles $i$ et $j$, avec des revenus $u > 0$ et $v > 0$ quelconques, et l'on garde les autres revenus constants. On transfère $h$, petit, de $j$ à $i$. Le revenu total ne change pas, donc la fonction
+$$h \mapsto f_i(u + h) + f_j(v - h)$$
+est constante près de $h = 0$. Sa dérivée en $0$ est nulle : $f_i'(u) = f_j'(v)$.
+
+Cette égalité est vraie pour **tous** les $u$ et tous les $v$. On fixe $v$ : $f_i'$ prend partout la même valeur $c = f_j'(v)$. On fixe $u$ : $f_j'$ prend partout cette même valeur. Une fonction dont la dérivée est constante est une droite (**admis**, en l'appliquant à $f_i(Y_i) - c\,Y_i$). Ce raisonnement vaut pour toutes les paires.
+:::
+
+Deux familles **identiques** ne suffisent donc pas. Si leur règle commune est une courbe, la répartition compte encore (@exr-ma-t7).
+
+::: {.portrait nom="Terence Gorman" dates="1923 – 2003" lieux="Kesh, Oxford" initiales="TG" image="images/portraits/gorman.jpg" index="Gorman, William Moore"}
+**Quand un groupe agit-il comme une personne ?** William Moore Gorman, que tout le monde appelait Terence, naît à Kesh, en Irlande du Nord, en 1923. Il étudie l'économie puis les mathématiques à Trinity College, à Dublin. En 1953, il cherche à quelles conditions les demandes d'une communauté ressemblent à celles d'un seul individu. Il enseigne à Birmingham, à Oxford et à la London School of Economics, et préside la Société d'économétrie en 1972. Il meurt à Oxford le 12 janvier 2003.
+
+**Lien avec le chapitre.** Le @thm-ma-gorman est une version très simple de son résultat, qui traite de plusieurs biens et de leurs prix.
+
+::: {.plusloin}
+@Gorman1953 ; @HonohanNeary2003.
+:::
+:::
+
+::: {.vivante titre="Les familles dépensent-elles toutes de la même façon ?"}
+**Une question posée à des ménages.** En Italie, une enquête de 2010 demande aux ménages quelle part d'un gain imprévu ils dépenseraient. Jappelli et Pistaferri étudient les réponses. En moyenne, les ménages en dépenseraient $48\,\%$. Mais les réponses sont très dispersées, et ceux qui ont peu d'argent disponible en dépenseraient une part bien plus grande.
+
+**Lien avec le chapitre.** Les $c_i$ ne sont pas égaux : la condition du @thm-ma-agregation n'est pas remplie. L'effet d'une aide sur la consommation du pays dépend donc de **qui** la reçoit.
+
+::: {.plusloin couleur="vivA"}
+Voir @JappelliPistaferri2014, à partir de l'enquête italienne de 2010.
+:::
+:::
+
+## Lire un modèle {#sec-ma-modele}
+
+### Ce qui est donné, ce qui est cherché
+
+::: {#def-ma-modele}
+## Modèle, variable exogène, variable endogène
+
+Un **modèle** est un ensemble d'équations qui relient des grandeurs économiques. Une variable **exogène** est donnée : le modèle ne l'explique pas. Une variable **endogène** est cherchée : le modèle la détermine. Une **solution** est une valeur des variables endogènes qui vérifie toutes les équations.
+:::
+
+Le mot ne décrit pas la variable. Il décrit son **rôle**. L'investissement est exogène dans ce chapitre ; il deviendra endogène au chapitre 10, quand il dépendra du taux d'intérêt.
+
+Le plus petit modèle de l'économie de référence a deux équations :
+$$\begin{cases} Y = C + I + G & \text{équilibre : on produit ce qui est acheté} \\ C = C_0 + e\,Y & \text{comportement : on consomme selon son revenu} \end{cases}$$
+Ici $I = 40$ et $G = 100$ sont exogènes, $C_0 = 20$ et $e = 0{,}6$ sont les paramètres du comportement, et $Y$ et $C$ sont endogènes. Le nombre $0{,}6$ tient compte à la fois de l'impôt et de l'épargne ; le chapitre 7 ouvrira cette boîte.
+
+::: {.attention titre="Trois signes égal qui ne disent pas la même chose"}
+- **L'identité** est vraie par définition : $s = y - d$. On ne peut pas la contredire.
+- **Le comportement** est une hypothèse : $C = C_0 + e\,Y$. Les données peuvent la contredire.
+- **L'équilibre** est une condition : $Y = C + I + G$. Elle est vraie quand personne n'est surpris, fausse sinon.
+:::
+
+### Résoudre avec une matrice
+
+On met les inconnues à gauche et les données à droite :
+$$\begin{cases} \phantom{-e\,}Y - C = I + G \\ -e\,Y + C = C_0 \end{cases} \qquad\Longleftrightarrow\qquad \begin{pmatrix} 1 & -1 \\ -e & 1 \end{pmatrix} \begin{pmatrix} Y \\ C \end{pmatrix} = \begin{pmatrix} I + G \\ C_0 \end{pmatrix} .$$
+
+::: {#thm-ma-systeme}
+## Le modèle a une solution et une seule
+
+Si $e \neq 1$, le système a une solution unique :
+$$\begin{pmatrix} Y \\ C \end{pmatrix} = \frac{1}{1 - e} \begin{pmatrix} 1 & 1 \\ e & 1 \end{pmatrix} \begin{pmatrix} I + G \\ C_0 \end{pmatrix} .$$
+Si de plus $0 \leq e < 1$, $C_0 \geq 0$ et $I + G > 0$, alors $Y > 0$ et $C \geq 0$. Si $e = 1$ et $I + G + C_0 > 0$, il n'y a aucune solution.
+:::
+
+::: {.proof}
+Le déterminant de la matrice est $1 \times 1 - (-1)(-e) = 1 - e$. S'il n'est pas nul, on vérifie que la matrice proposée est l'inverse :
+$$\frac{1}{1-e} \begin{pmatrix} 1 & 1 \\ e & 1 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ -e & 1 \end{pmatrix} = \frac{1}{1-e} \begin{pmatrix} 1 - e & 0 \\ e - e & -e + 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} .$$
+Quand $0 \leq e < 1$, tous les coefficients de l'inverse sont positifs ou nuls, d'où les signes. Quand $e = 1$, on additionne les deux équations : le membre de gauche est $0$ et celui de droite $I + G + C_0 > 0$. C'est impossible.
+:::
+
+::: {#exm-ma-systeme}
+## Retrouver 400 et 260
+
+Résoudre le modèle avec les nombres de l'économie de référence, puis vérifier.
+:::
+
+**Résolution.** $\dfrac{1}{1 - 0{,}6} = 2{,}5$. Donc
+$$\begin{pmatrix} Y \\ C \end{pmatrix} = 2{,}5 \begin{pmatrix} 1 & 1 \\ 0{,}6 & 1 \end{pmatrix} \begin{pmatrix} 140 \\ 20 \end{pmatrix} = 2{,}5 \begin{pmatrix} 140 + 20 \\ 84 + 20 \end{pmatrix} = \begin{pmatrix} 400 \\ 260 \end{pmatrix} .$$
+Vérification : $260 + 140 = 400$ et $20 + 0{,}6 \times 400 = 260$.
+
+**Résultat.** Le modèle retrouve le tableau du début. La matrice inverse dit plus : sa première colonne, $(2{,}5 ; 1{,}5)$, est l'effet d'un dinar de dépense exogène en plus. Le revenu monte de $2{,}5$ et la consommation de $1{,}5$. Ce $2{,}5$ s'appelle le **multiplicateur**. Un chapitre entier lui est consacré, le @sec-mu.
+
+::: {#exm-ma-compter}
+## Contre-exemple : compter les équations ne suffit pas
+
+Un étudiant propose deux équations pour deux inconnues : $Y - C = 140$ et $2Y - 2C = 280$. A-t-il un modèle ?
+:::
+
+**Résolution.** La seconde équation est le double de la première. Le déterminant est $1 \times (-2) - (-1) \times 2 = 0$. Toutes les paires $Y = C + 140$ conviennent : $(400 ; 260)$, mais aussi $(500 ; 360)$.
+
+**Résultat.** Il y a une infinité de solutions. L'étudiant a écrit deux fois l'équilibre et n'a rien dit du **comportement**. Un modèle a besoin d'équations qui apportent chacune une information nouvelle.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {.methode titre="Lire un modèle en six questions"}
+1. Quelle question économique pose-t-il ?
+2. Quelles variables sont endogènes, lesquelles sont exogènes ?
+3. Quelles équations sont des identités, des comportements, des équilibres ?
+4. A-t-il une solution, et une seule ? À quelle condition ?
+5. Qu'est-ce qui change dans la solution quand une variable exogène change ?
+6. Quelle hypothèse, si on la retire, fait tomber la conclusion ?
+:::
+
+## Trois horizons {#sec-ma-horizons}
+
+### La réponse dépend du temps
+
+« Cette dépense augmentera-t-elle la production ? » La question n'a pas de réponse tant que l'on ne dit pas **quand**.
+
+::: {#def-ma-horizons}
+## Court, moyen et long terme
+
+- Le **court terme** est l'horizon où les prix et le capital ne bougent pas. La production suit la dépense.
+- Le **moyen terme** est l'horizon où les prix et les salaires s'ajustent, avec un capital donné. La production revient vers son niveau **potentiel** $\bar Y$ : celui que l'économie peut tenir sans que les prix s'emballent.
+- Le **long terme** est l'horizon où le capital, la population et les techniques changent. Le niveau potentiel change lui-même.
+:::
+
+Ce ne sont pas des durées fixées par la nature. Ce sont des **choix** : à chaque horizon, on décide de ce que l'on garde immobile. En pratique, on pense souvent à un ou deux ans, à quelques années, puis à dix ans et plus.
+
+| Horizon | Ce qui est fixé | Ce qui bouge | La question |
+|:--|:--|:--|:--|
+| Court | prix, capital | production, emploi | Pourquoi y a-t-il des machines arrêtées ? |
+| Moyen | capital | prix, salaires, chômage | Pourquoi les prix montent-ils ? |
+| Long | rien, ou presque | capital, techniques | Pourquoi un pays est-il riche ? |
+
+: Les trois horizons de la collection {#tbl-ma-horizons tbl-colwidths="[12,22,28,38]"}
+
+### Une même dépense, trois réponses
+
+On construit un modèle très simple, seulement pour voir les trois horizons ensemble. On note $x_t = Y_t - \bar Y_t$ l'**écart de production**, entre ce que l'on produit et le niveau potentiel.
+
+::: {#prp-ma-ecart}
+## L'écart se referme
+
+On suppose que l'ajustement des prix referme chaque année une fraction $\lambda$ de l'écart, avec $0 < \lambda \leq 1$ : $x_{t+1} = (1 - \lambda)\,x_t$. Alors $x_t = (1 - \lambda)^t\,x_0$. L'écart tend vers $0$, et la somme de tous les écarts est $\dfrac{x_0}{\lambda}$.
+:::
+
+::: {.proof}
+On répète $t$ fois la relation. Pour la somme $S$ : le premier terme est $x_0$ et le reste est $(1-\lambda)$ fois la somme entière, donc $S = x_0 + (1-\lambda)\,S$, soit $\lambda\,S = x_0$. La somme est finie parce que c'est celle d'une suite géométrique de raison $1 - \lambda < 1$.
+:::
+
+Pour le long terme, on suppose que le niveau potentiel est proportionnel au capital : $\bar Y_t = K_t/2$. Avec $K = 800$, on retrouve $\bar Y = 400$.
+
+::: {#exm-ma-horizons}
+## Dépenser 10 : pour consommer ou pour construire
+
+L'économie est à son niveau potentiel, $400$. L'État augmente sa dépense de $10$ par an, de façon durable. Le programme A achète des biens de consommation. Le programme B construit des équipements, qui s'ajoutent au capital. Le multiplicateur de court terme est $2{,}5$, et $\lambda = 0{,}5$. Comparer les deux programmes à court, moyen et long terme.
+:::
+
+**Résolution.** *Court terme.* Les deux programmes sont une même dépense : $\Delta Y = 2{,}5 \times 10 = 25$. La production est $425$ dans les deux cas.
+
+*Moyen terme.* L'écart de $25$ se referme : $25$ ; $12{,}5$ ; $6{,}25$ ; $3{,}1$ ; … Avec A, le niveau potentiel n'a pas bougé : la production revient vers $400$.
+
+*Long terme.* Avec B, l'investissement total passe de $40$ à $50$. D'après l'@exm-ma-capital, le capital monte vers $1\,000$ et le niveau potentiel vers $500$.
+
+| Année | $0$ | $1$ | $2$ | $5$ | $10$ | limite |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+| Écart $x_t$ (A et B) | $25$ | $12{,}5$ | $6{,}3$ | $0{,}8$ | $0{,}0$ | $0$ |
+| Potentiel de B | $400$ | $405$ | $409{,}8$ | $422{,}6$ | $440{,}1$ | $500$ |
+| Production avec A | $425$ | $412{,}5$ | $406{,}3$ | $400{,}8$ | $400{,}0$ | $400$ |
+| Production avec B | $425$ | $417{,}5$ | $416{,}0$ | $423{,}4$ | $440{,}2$ | $500$ |
+
+: Deux programmes, la même dépense {#tbl-ma-programmes tbl-colwidths="[34,11,11,11,11,11,11]"}
+
+**Résultat.** La première année, personne ne peut distinguer les deux programmes. Dix ans plus tard, tout les sépare (@fig-ma-horizons). Un économiste de court terme et un économiste de long terme peuvent donc regarder la même dépense, donner deux avis différents, et avoir raison tous les deux.
+
+::: {#fig-ma-horizons}
+
+```{=latex}
+\begin{tikzpicture}[x=0.27cm, y=0.052cm, font=\small]
+  \fill[coulMac!10] (0,0) rectangle (2,85); \fill[orA!12] (2,0) rectangle (8,85); \fill[vertA!10] (8,0) rectangle (40,85);
+  \draw[axe] (0,0) -- (42,0) node[right] {années};
+  \draw[axe] (0,0) -- (0,104) node[above] {production $Y_t$};
+  \draw[line width=1.5pt, vertA] plot[domain=0:40, samples=161, variable=\t] ({\t},{100*(1-pow(0.95,\t))+25*pow(0.5,\t)});
+  \draw[line width=1.5pt, coulMac] plot[domain=0:40, samples=161, variable=\t] ({\t},{25*pow(0.5,\t)});
+  \node[left] at (0,0) {400}; \node[left] at (0,25) {425}; \node[left] at (0,50) {450};
+  \foreach \v in {10,20,30,40} \node[below] at (\v,0) {\v};
+  \node[font=\footnotesize] at (1.5,90) {court}; \node[font=\footnotesize] at (6,90) {moyen}; \node[font=\footnotesize] at (24,90) {long terme};
+  \node[right] at (24,58) {B : construire};
+  \node[above] at (24,1) {A : consommer};
+\end{tikzpicture}
+```
+
+La production avec les deux programmes. Elles partent du même point, se séparent à moyen terme et n'ont plus rien de commun à long terme.
+
+:::
+
+::: {.critique titre="Ce que cet exemple suppose"}
+Le niveau potentiel ne dépend ici que du capital. C'est trop simple : sans travailleurs ni savoir-faire, des machines en plus servent de moins en moins. Le modèle de Solow, en troisième année, corrige ce point [@Solow1956]. On a aussi supposé que tout équipement construit est utile. Une route qui ne mène nulle part appartient au programme A.
+:::
+
+::: {.passerelles}
+Toute la bibliothèque est rangée selon ces trois horizons. **Macroéconomie 1** étudie le court terme, **Macroéconomie 2** le moyen terme, **Macroéconomie 3** le long terme. La grande difficulté de la discipline est de les tenir ensemble dans un même modèle ; c'est l'objet des volumes de master.
+:::
+
+## Mesurer la croissance {#sec-ma-croissance}
+
+### Un taux, et ses pièges
+
+::: {#def-ma-taux}
+## Taux de croissance
+
+Le **taux de croissance** de $Y$ entre les dates $0$ et $1$ est $g = \dfrac{Y_1 - Y_0}{Y_0}$, de sorte que $Y_1 = (1 + g)\,Y_0$. Le **taux annuel moyen** sur $n$ années est le nombre $\bar g > -1$ qui, répété chaque année, mène de $Y_0$ à $Y_n$ :
+$$Y_n = (1 + \bar g)^n\,Y_0, \qquad\text{donc}\qquad \bar g = \left(\frac{Y_n}{Y_0}\right)^{1/n} - 1 .$$
+:::
+
+::: {#exm-ma-moyenne}
+## Contre-exemple : la moyenne des taux
+
+Un pays croît de $50\,\%$ une année et recule de $50\,\%$ la suivante. La moyenne des taux est nulle. A-t-il retrouvé son point de départ ?
+:::
+
+**Résolution.** $400 \times 1{,}5 = 600$, puis $600 \times 0{,}5 = 300$. Le taux annuel moyen est $\sqrt{300/400} - 1 = \sqrt{0{,}75} - 1 \approx -13{,}4\,\%$.
+
+**Résultat.** Il a perdu un quart de son revenu. Les taux ne s'additionnent pas : ils se **multiplient**, sous la forme $1 + g$.
+
+::: {#prp-ma-log}
+## Le logarithme additionne les croissances
+
+1. $\ln \dfrac{Y_n}{Y_0} = \ln(1 + g_1) + \ln(1 + g_2) + \dots + \ln(1 + g_n)$.
+2. Pour tout $g \geq 0$ : $\dfrac{g}{1 + g} \leq \ln(1 + g) \leq g$. Pour un petit taux, $\ln(1 + g)$ est donc très proche de $g$.
+:::
+
+::: {.proof}
+*1.* $\dfrac{Y_n}{Y_0} = (1 + g_1)(1 + g_2)\cdots(1 + g_n)$, et le logarithme d'un produit est la somme des logarithmes.
+
+*2.* $\ln(1+g)$ est l'aire sous la courbe de $1/u$ entre $u = 1$ et $u = 1 + g$. Sur cet intervalle de longueur $g$, la hauteur est comprise entre $\dfrac{1}{1+g}$ et $1$.
+:::
+
+### Combien de temps pour doubler ?
+
+::: {#thm-ma-doublement}
+## Le temps de doublement
+
+Une grandeur qui croît chaque année du taux $g > 0$ double en $T = \dfrac{\ln 2}{\ln(1+g)}$ années, et
+$$\frac{\ln 2}{g} \;\leq\; T \;\leq\; \frac{\ln 2}{g} + \ln 2, \qquad \ln 2 \approx 0{,}693 .$$
+:::
+
+::: {.proof}
+$(1+g)^T = 2$ donne $T \ln(1+g) = \ln 2$. D'après la @prp-ma-log, $\ln(1+g) \leq g$, donc $T \geq \ln 2/g$. Et $\ln(1+g) \geq g/(1+g)$, donc $T \leq \ln 2\,(1+g)/g = \ln 2/g + \ln 2$.
+:::
+
+**La règle de 70.** On retient $T \approx \dfrac{70}{\text{taux en \%}}$. L'erreur est de quelques mois pour les taux habituels.
+
+| Taux annuel | Règle de 70 | Valeur exacte |
+|:-:|:-:|:-:|
+| $1\,\%$ | $70$ ans | $69{,}7$ ans |
+| $2\,\%$ | $35$ ans | $35{,}0$ ans |
+| $4\,\%$ | $17{,}5$ ans | $17{,}7$ ans |
+| $7\,\%$ | $10$ ans | $10{,}2$ ans |
+
+: Le temps de doublement {#tbl-ma-doublement}
+
+::: {#exm-ma-pays}
+## Deux pays, deux points d'écart
+
+Deux pays ont le même revenu, $400$. L'un croît de $1\,\%$ par an, l'autre de $3\,\%$. Comparer leurs revenus après cinquante ans.
+:::
+
+**Résolution.** $400 \times 1{,}01^{50} \approx 657{,}9$ et $400 \times 1{,}03^{50} \approx 1\,753{,}6$.
+
+**Résultat.** Le second est près de trois fois plus riche que le premier. Une relance réussie donne $50$ de plus ; deux points de croissance pendant une vie en donnent plus de $1\,000$ (@fig-ma-croissance). Le long terme paraît lent. C'est pourtant là que se jouent les grands écarts de richesse.
+
+::: {#fig-ma-croissance}
+
+```{=latex}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[x=0.1cm, y=0.0026cm]
+    \draw[axe] (0,0) -- (56,0) node[below right, xshift=-6mm, yshift=-3mm] {années};
+    \draw[axe] (0,0) -- (0,2000) node[above] {revenu, échelle ordinaire};
+    \draw[line width=1.4pt, vertA] plot[domain=0:50, samples=51, variable=\t] ({\t},{400*pow(1.03,\t)});
+    \draw[line width=1.4pt, coulMac] plot[domain=0:50, samples=51, variable=\t] ({\t},{400*pow(1.01,\t)});
+    \foreach \v in {400,1000,1600} \node[left] at (0,\v) {\v};
+    \foreach \v in {0,25,50} \node[below] at (\v,0) {\v};
+    \node[left] at (40,1500) {$3\,\%$}; \node[above] at (42,630) {$1\,\%$};
+  \end{scope}
+  \begin{scope}[xshift=7.5cm, x=0.1cm, y=2.5cm]
+    \draw[axe] (0,0) -- (56,0) node[below right, xshift=-6mm, yshift=-3mm] {années};
+    \draw[axe] (0,0) -- (0,2.08) node[above] {échelle logarithmique};
+    \draw[line width=1.4pt, vertA] (0,0.415) -- (50,1.893);
+    \draw[line width=1.4pt, coulMac] (0,0.415) -- (50,0.913);
+    \foreach \v/\l in {0/300,0.693/600,1.386/1200} {\node[left] at (0,\v) {\l};}
+    \draw[repere] (0,0.693) -- (52,0.693); \draw[repere] (0,1.386) -- (52,1.386);
+    \foreach \v in {25,50} \node[below] at (\v,0) {\v};
+    \node[left] at (36,1.56) {$3\,\%$}; \node[above] at (42,0.86) {$1\,\%$};
+  \end{scope}
+\end{tikzpicture}
+```
+
+Les mêmes données deux fois. À droite, chaque graduation double la précédente : une croissance régulière devient une droite, et sa pente est le taux.
+
+:::
+
+::: {#prp-ma-tete}
+## Croissance par habitant
+
+Si la production croît du taux $g$ et la population du taux $n > -1$, la production par habitant croît du taux
+$$\frac{1 + g}{1 + n} - 1 = \frac{g - n}{1 + n} .$$
+Pour de petits taux, c'est à peu près $g - n$.
+:::
+
+::: {.proof}
+Le rapport $\dfrac{Y}{N}$ est multiplié par $\dfrac{1+g}{1+n}$. On retranche $1$.
+:::
+
+Avec $g = 3\,\%$ et $n = 2\,\%$, le revenu par habitant ne croît que de $\dfrac{0{,}01}{1{,}02} \approx 0{,}98\,\%$. Il lui faut plus de soixante-dix ans pour doubler.
+
+::: {.attention titre="Le niveau, la hausse, la hausse de la hausse"}
+« La croissance ralentit » ne veut pas dire « la production baisse ». Si le taux passe de $4\,\%$ à $2\,\%$, la production augmente encore. Une baisse de la production correspond à un taux **négatif**. La même confusion existe avec les prix : une inflation qui recule n'est pas une baisse des prix.
+:::
+
+## Un siècle de questions {#sec-ma-histoire}
+
+La macroéconomie n'est pas une suite de découvertes bien rangées. Elle avance quand un événement met une théorie en défaut.
+
+**1929 : tout baisse à la fois.** La production s'effondre et le chômage dure. Une théorie qui fait confiance à l'ajustement rapide des marchés explique mal une crise aussi longue. On manque aussi de chiffres : c'est pour mesurer cette crise que le Sénat des États-Unis demande un rapport sur le revenu national [@Kuznets1934].
+
+**1936 : la dépense au centre.** Keynes soutient que la production peut rester durablement trop faible, faute de dépenses [@Keynes1936]. L'année suivante, Hicks en donne une lecture en deux courbes, qui deviendra le modèle IS-LM du chapitre 10 [@Hicks1937].
+
+**1958 : les prix entrent en scène.** Phillips observe, au Royaume-Uni, que les salaires montent plus vite quand le chômage est bas [@Phillips1958]. Beaucoup y voient un choix offert aux gouvernements : un peu plus d'inflation, un peu moins de chômage.
+
+**Les années 1970 : les deux à la fois.** Après la hausse du prix du pétrole de 1973, l'inflation et le chômage montent ensemble dans plusieurs pays. Lucas en tire une leçon plus générale : quand la politique change, les gens changent leurs habitudes, et les relations mesurées hier peuvent disparaître [@Lucas1976]. On cherche alors à construire les agrégats à partir de choix individuels [@KydlandPrescott1982].
+
+**2008 : la finance et les différences.** La crise financière rappelle deux absents de beaucoup de modèles : les banques, et les inégalités entre ménages. De nouveaux modèles partent de ménages différents les uns des autres [@KaplanMollViolante2018]. La question de la @sec-ma-agregation est revenue au centre.
+
+::: {.critique titre="Regard critique : faut-il partir des individus ?"}
+**Pour.** Les agrégats ne décident de rien ; ce sont des personnes qui décident. Une relation entre agrégats, sans fondement dans leurs choix, peut casser au premier changement de politique. C'est l'argument de Lucas.
+
+**Contre.** Partir d'un seul « individu représentatif », c'est supposer résolu le problème de l'agrégation. Kirman montre qu'un tel individu peut avoir des préférences que **personne** n'a dans la population qu'il représente [@Kirman1992]. Et le @thm-ma-composition montre que l'interaction produit des effets qu'aucun choix individuel ne contient.
+
+La plupart des économistes cherchent aujourd'hui entre les deux : des individus différents, et leurs interactions. Cette voie demande beaucoup de calcul. Les modèles simples de ce livre gardent donc un rôle : ils disent où regarder.
+:::
+
+## Application : l'Algérie de 1952 à 2007 {#sec-ma-algerie}
+
+Cette section emploie des données **observées**. Elle mesure une croissance. Elle n'en donne pas les causes.
+
+```{=latex}
+\needspace{27\baselineskip}
+```
+
+::: {.donnees titre="Un demi-siècle de revenu par habitant"}
+Produit intérieur brut (PIB) par habitant, en dollars internationaux de 2005, c'est-à-dire corrigés de l'inflation et des différences de prix entre pays. Le total est calculé ici, en multipliant par la population.
+
+| Année | PIB par habitant | Population (millions) | PIB total (milliards) |
+|:-:|--:|--:|--:|
+| $1952$ | $2\,449$ | $9{,}28$ | $22{,}7$ |
+| $1957$ | $3\,014$ | $10{,}27$ | $31{,}0$ |
+| $1962$ | $2\,551$ | $11{,}00$ | $28{,}1$ |
+| $1967$ | $3\,247$ | $12{,}76$ | $41{,}4$ |
+| $1972$ | $4\,183$ | $14{,}76$ | $61{,}7$ |
+| $1977$ | $4\,910$ | $17{,}15$ | $84{,}2$ |
+| $1982$ | $5\,745$ | $20{,}03$ | $115{,}1$ |
+| $1987$ | $5\,681$ | $23{,}25$ | $132{,}1$ |
+| $1992$ | $5\,023$ | $26{,}30$ | $132{,}1$ |
+| $1997$ | $4\,797$ | $29{,}07$ | $139{,}5$ |
+| $2002$ | $5\,288$ | $31{,}29$ | $165{,}4$ |
+| $2007$ | $6\,223$ | $33{,}33$ | $207{,}4$ |
+
+Source : données Gapminder, extrait publié dans le paquet R `gapminder`, version 1.0.1 [@BryanGapminder]. Cet extrait s'arrête en 2007 et ne donne qu'une valeur tous les cinq ans. Il est fait pour l'enseignement ; pour une étude, il faut les séries récentes de l'Office national des statistiques ou de la Banque mondiale.
+:::
+
+::: {#exm-ma-algerie}
+## Trois périodes, à la main
+
+Calculer le taux annuel moyen de croissance du PIB par habitant sur 1962–1982, 1982–1997 et 1997–2007.
+:::
+
+**Résolution.** On applique la formule de la @def-ma-taux.
+
+- 1962–1982 : $\left(\dfrac{5\,745}{2\,551}\right)^{1/20} - 1 = 2{,}252^{0{,}05} - 1 \approx 4{,}1\,\%$.
+- 1982–1997 : $\left(\dfrac{4\,797}{5\,745}\right)^{1/15} - 1 = 0{,}835^{1/15} - 1 \approx -1{,}2\,\%$.
+- 1997–2007 : $\left(\dfrac{6\,223}{4\,797}\right)^{1/10} - 1 = 1{,}297^{0{,}1} - 1 \approx 2{,}6\,\%$.
+
+**Résultat.** Le revenu par habitant a plus que doublé en vingt ans, puis il a perdu un sixième en quinze ans, avant de repartir. Il a fallu attendre après 2002 pour dépasser le niveau de 1982 (@fig-ma-algerie).
+
+::: {#fig-ma-algerie}
+
+```{=latex}
+\begin{tikzpicture}[x=0.19cm, y=0.00095cm, font=\small]
+  \fill[vertA!10] (10,1800) rectangle (30,6800); \fill[rougeA!10] (30,1800) rectangle (45,6800); \fill[vertA!10] (45,1800) rectangle (55,6800);
+  \draw[axe] (0,1800) -- (59,1800) node[right] {année};
+  \draw[axe] (0,1800) -- (0,7100) node[above] {PIB par habitant};
+  \foreach \v/\l in {2000/2\,000,3000/3\,000,4000/4\,000,5000/5\,000,6000/6\,000} {\node[left] at (0,\v) {\l}; \draw[grisA!30, line width=0.3pt] (0,\v) -- (56,\v);}
+  \draw[line width=1.5pt, coulMac] (0,2449) -- (5,3014) -- (10,2551) -- (15,3247) -- (20,4183) -- (25,4910) -- (30,5745) -- (35,5681) -- (40,5023) -- (45,4797) -- (50,5288) -- (55,6223);
+  \foreach \a/\b in {0/2449,5/3014,10/2551,15/3247,20/4183,25/4910,30/5745,35/5681,40/5023,45/4797,50/5288,55/6223} \node[pt=coulMac] at (\a,\b) {};
+  \foreach \a/\l in {0/1952,10/1962,20/1972,30/1982,45/1997,55/2007} \node[below] at (\a,1800) {\l};
+  \node at (18,6350) {$+4{,}1\,\%$ par an}; \node at (37.5,6350) {$-1{,}2\,\%$ par an}; \node at (50.5,6550) {$+2{,}6\,\%$};
+\end{tikzpicture}
+```
+
+PIB par habitant de l'Algérie, en dollars internationaux de 2005. Source : Gapminder ; taux calculés dans l'@exm-ma-algerie.
+
+:::
+
+::: {#exm-ma-piege}
+## La production monte, le revenu par habitant baisse
+
+Entre 1982 et 1997, le PIB total est passé de $115{,}1$ à $139{,}5$ milliards. Comment le revenu par habitant a-t-il pu baisser ?
+:::
+
+**Résolution.** Le PIB total a crû de $\left(\dfrac{139{,}5}{115{,}1}\right)^{1/15} - 1 \approx 1{,}3\,\%$ par an. La population a crû de $\left(\dfrac{29{,}07}{20{,}03}\right)^{1/15} - 1 \approx 2{,}5\,\%$ par an. D'après la @prp-ma-tete, le PIB par habitant croît de
+$$\frac{1{,}013}{1{,}025} - 1 \approx -1{,}2\,\% .$$
+
+**Résultat.** L'économie a produit plus, mais moins vite que la population n'augmentait. « La croissance » était positive ou négative selon ce que l'on mesurait. Avant de commenter un taux, il faut dire **le taux de quoi**.
+
+**Ce que ces données ne disent pas.**
+
+1. *Le choix des dates compte.* En partant de 1957 au lieu de 1962, le taux jusqu'en 1982 tombe de $4{,}1\,\%$ à $2{,}6\,\%$. L'année 1962 suit la guerre d'indépendance : c'est un point de départ bas.
+2. *Un taux n'est pas une cause.* Les prix du pétrole, les investissements, les réformes et la situation politique ont changé pendant ces périodes. Les séparer demande une théorie et une méthode statistique.
+3. *Une moyenne cache la répartition.* Le PIB par habitant ne dit pas qui reçoit quoi. C'est encore le problème de la @sec-ma-agregation.
+
+Le volume « Lire l'économie algérienne par ses comptes » reprendra ces questions avec des données plus riches.
+
+## Vérifier en R, puis en Python {#sec-ma-code}
+
+Tous les nombres ont été trouvés à la main. Le code les vérifie, puis permet d'en essayer d'autres. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: ma-composition-r
+epargne <- function(x) x - mean(x)          # effort -> épargne réalisée
+une <- c(1, rep(0, 99))                     # une seule famille
+c(epargne(une)[1:2], epargne(rep(1, 100))[1])
+# attendu : 0.99 -0.01 0
+M <- diag(3) - matrix(1/3, 3, 3)
+round(cbind(M %*% c(3, 0, 0), M %*% c(3, 3, 3), M %*% c(3, 1, 2)), 10)
+# attendu, en colonnes : (2 -1 -1), (0 0 0), (1 -1 0)
+```
+
+```{r}
+#| label: ma-soldes-r
+P <- matrix(c(  0, 400,   0,
+              260,  40, 100,
+              100,   0,   0), 3, byrow = TRUE,
+            dimnames = list(c("menages", "entreprises", "Etat"), NULL))
+solde <- rowSums(P) - colSums(P)
+c(solde, somme = sum(solde))                # attendu : 40 -40 0 0
+```
+
+```{r}
+#| label: ma-temps-r
+capital <- function(K0, I, n, delta = 0.05) {   # la récurrence, pas à pas
+  K <- c(K0, numeric(n))
+  for (t in 1:n) K[t + 1] <- (1 - delta) * K[t] + I
+  K
+}
+K <- capital(800, 50, 10)
+round(K[c(1:4, 11)], 1)      # attendu : 800 810 819.5 828.5 880.3
+t <- c(0, 1, 2, 5, 10)
+round(rbind(A = 400 + 25 * 0.5^t, B = K[t + 1] / 2 + 25 * 0.5^t), 1)
+# attendu, ligne B : 425 417.5 416 423.4 440.2
+```
+
+```{r}
+#| label: ma-agregation-r
+conso <- function(Y1, Y2) (10 + 0.9 * Y1) + (10 + 0.5 * Y2)
+c(conso(100, 300), conso(110, 290))         # attendu : 260 264
+modele <- matrix(c(1, -1, -0.6, 1), 2, byrow = TRUE)
+solve(modele, c(140, 20))                   # attendu : 400 260
+solve(modele)                               # attendu : 2.5 2.5 ; 1.5 2.5
+```
+
+```{r}
+#| label: ma-algerie-r
+# mêmes données : library(gapminder); subset(gapminder, country == "Algeria")
+annee <- seq(1952, 2007, by = 5)
+pibh <- c(2449.008, 3013.976, 2550.817, 3246.992, 4182.664, 4910.417,
+          5745.160, 5681.359, 5023.217, 4797.295, 5288.040, 6223.367)
+pop <- c(9.279525, 10.270856, 11.000948, 12.760499, 14.760787, 17.152804,
+         20.033753, 23.254956, 26.298373, 29.072015, 31.287142, 33.333216)
+taux <- function(x, a, b)                   # taux annuel moyen, en %
+  100 * ((x[annee == b] / x[annee == a])^(1 / (b - a)) - 1)
+periodes <- list(c(1962, 1982), c(1982, 1997), c(1997, 2007), c(1957, 1982))
+r <- t(sapply(periodes, function(p) c(debut = p[1], fin = p[2],
+       habitant = taux(pibh, p[1], p[2]), population = taux(pop, p[1], p[2]),
+       total = taux(pibh * pop, p[1], p[2]))))
+round(r, 2)
+# attendu, colonne habitant : 4.14 -1.19 2.64 2.61
+```
+
+### En Python
+
+```{python}
+#| label: ma-composition-python
+import numpy as np
+
+epargne = lambda x: np.asarray(x) - np.mean(x)
+une = np.zeros(100); une[0] = 1
+print(epargne(une)[:2].round(2), epargne(np.ones(100))[0])
+# attendu : 0.99 -0.01 puis 0
+
+P = np.array([[0, 400, 0], [260, 40, 100], [100, 0, 0]])
+solde = P.sum(axis=1) - P.sum(axis=0)
+print(solde, solde.sum())                    # attendu : 40 -40 0, somme 0
+```
+
+```{python}
+#| label: ma-temps-python
+def capital(K0, I, n, delta=0.05):
+    K = [K0]
+    for _ in range(n):
+        K.append((1 - delta) * K[-1] + I)
+    return np.array(K)
+
+K = capital(800, 50, 10)
+t = np.array([0, 1, 2, 5, 10])
+print(K[:4].round(1), K[10].round(1))
+# attendu : 800 810 819.5 828.5 puis 880.3
+print((K[t] / 2 + 25 * 0.5 ** t).round(1))
+# attendu : 425 417.5 416 423.4 440.2
+print(np.log(0.5) / np.log(0.95))            # attendu : 13.51
+```
+
+```{python}
+#| label: ma-modele-python
+modele = np.array([[1, -1], [-0.6, 1]])
+print(np.linalg.solve(modele, [140, 20]).round(6))   # attendu : 400 260
+for g in (0.01, 0.02, 0.04, 0.07):
+    print(g, round(np.log(2) / np.log(1 + g), 1))
+# attendu : 69.7 35.0 17.7 10.2
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-ma-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Que reste-t-il d'un effort d'épargne ? | $s_i = x_i - \bar x$ | dépenses gagnées à parts égales | @thm-ma-composition |
+| D'où vient l'épargne totale ? | $\sum s_i = I$ | les mêmes | @prp-ma-investissement |
+| Tous peuvent-ils être excédentaires ? | non : $\sum b_i = 0$ | tous les agents comptés | @thm-ma-soldes |
+| Où s'arrête le capital ? | $\bar K = I/\delta$ | $0 < \delta \leq 1$, $I$ constant | @thm-ma-capital |
+| Peut-on écrire $C = a + c\,Y$ ? | si tous les $c_i$ sont égaux | revenus quelconques | @thm-ma-agregation |
+| Et sinon ? | $\bar c = \sum \theta_i c_i$ | parts $\theta_i$ stables | @prp-ma-parts |
+| Le modèle a-t-il une solution ? | oui, une seule | $e \neq 1$ | @thm-ma-systeme |
+| Temps de doublement | environ $70$ / taux en % | taux constant et petit | @thm-ma-doublement |
+
+: Les résultats du chapitre et leurs conditions {#tbl-ma-synthese tbl-colwidths="[30,27,26,17]"}
+
+::: {.retenir titre="À retenir du chapitre"}
+- Dans une économie entière, le revenu n'est pas donné : il vient des dépenses des autres.
+- Tout paiement a deux bouts. L'excédent des uns est le déficit des autres.
+- Un flux se mesure pendant une période, un stock à une date. Le stock est la somme des flux.
+- Un pays n'a pas de comportement. Il a une moyenne de comportements, qui dépend de la répartition.
+- Avant de répondre à une question de macroéconomie, il faut dire à quel horizon.
+:::
+
+**Retour au problème.** Les cent familles n'ont rien épargné parce que le revenu de chacune était la dépense des autres. Une famille seule pouvait l'ignorer. Cent familles ne le peuvent pas. Pour qu'elles épargnent toutes, il faut que quelqu'un d'autre, une entreprise, l'État ou un pays voisin, dépense plus qu'il ne gagne.
+
+**Ce qui n'est pas établi.** On a parlé de production, de prix et d'emploi sans dire comment on les mesure. Additionner du blé et des coupes de cheveux n'a rien d'évident. C'est l'objet des chapitres 2 et 3.
+
+## Questions de compréhension {#sec-ma-questions}
+
+1. Une ville décide que chacun achètera moins chez les autres et gardera son argent. Peut-elle s'enrichir ainsi ? Et si elle vend aussi à d'autres villes ?
+2. Les entreprises d'un pays sont en déficit chaque année. Faut-il s'inquiéter ?
+3. « Le chômage baisse moins vite. » S'agit-il d'une hausse du chômage ?
+4. Pourquoi ne peut-on pas additionner la dette d'un pays et son revenu annuel ?
+5. Tous les ménages ont la même règle de consommation, une courbe. La répartition des revenus est-elle sans importance ?
+6. Deux économistes jugent la même dépense. L'un prévoit un effet immédiat fort, l'autre un effet nul dans cinq ans. L'un des deux a-t-il tort ?
+
+**Réponses.**
+
+1. Non, si elle ne vend qu'à elle-même : les efforts s'annulent (@thm-ma-composition). Si elle vend à d'autres villes, elle peut être excédentaire, mais ces villes sont alors déficitaires (@cor-ma-groupes).
+2. Pas pour cette raison. Des entreprises qui investissent empruntent. Leur déficit est la contrepartie de l'épargne des ménages (@exm-ma-soldes).
+3. Non. Le chômage diminue encore, plus lentement.
+4. La dette est un stock, en dinars. Le revenu est un flux, en dinars par an. On peut diviser l'une par l'autre et obtenir une durée, non les additionner.
+5. Non. Il faut des droites de même pente (@thm-ma-gorman).
+6. Pas forcément. L'un parle du court terme, l'autre du moyen terme (@exm-ma-horizons).
+
+## Exercices corrigés {#sec-ma-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-ma-t1}
+## Ne pas garder tout son effort
+
+Dans l'économie du @thm-ma-composition, on suppose que tous les efforts sont positifs ou nuls. Montrer que $s_i \leq \left(1 - \dfrac1n\right) x_i$. Quand y a-t-il égalité ?
+:::
+
+**Solution.** $s_i = x_i - \bar x$ et $\bar x = \dfrac{x_i + \sum_{j \neq i} x_j}{n} \geq \dfrac{x_i}{n}$. Donc $s_i \leq x_i - \dfrac{x_i}{n}$. Il y a égalité si et seulement si les autres ne font aucun effort. L'effort des autres ne peut que réduire mon épargne.
+
+::: {#exr-ma-t2}
+## Deviner les efforts
+
+Soit $M$ la matrice $3 \times 3$ de la @sec-ma-tout. (a) Montrer que $M^2 = M$. (b) Montrer que $M$ n'est pas inversible. (c) Peut-on retrouver les efforts des familles en observant seulement leurs épargnes ?
+:::
+
+**Solution.** (a) $M = I_3 - \frac13 J$, où tous les coefficients de $J$ valent $1$. Comme $J^2 = 3J$, on a $M^2 = I_3 - \frac23 J + \frac19 J^2 = I_3 - \frac23 J + \frac13 J = I_3 - \frac13 J = M$. (b) La colonne $(1, 1, 1)$ est envoyée sur $0$ sans être nulle. (c) Non. Si l'on ajoute le même nombre à tous les efforts, les épargnes ne changent pas. Les épargnes disent qui a fait plus d'effort que la moyenne, non combien d'effort a été fait.
+
+::: {#exr-ma-t3}
+## Regrouper des agents
+
+On remplace deux agents par un seul, qui reçoit et paie tout ce que les deux recevaient et payaient. Montrer que son solde est la somme des deux soldes, même si les deux agents se payaient l'un l'autre.
+:::
+
+**Solution.** Le nouvel agent reçoit la somme des lignes $1$ et $2$, et paie la somme des colonnes $1$ et $2$. Son solde est donc $b_1 + b_2$. Le paiement $p_{12}$ apparaît dans ce qu'il reçoit et dans ce qu'il paie : il s'annule. C'est pourquoi les $40$ d'investissement, que les entreprises se paient entre elles, ne changent pas leur solde.
+
+::: {#exr-ma-t4}
+## Des familles qui ne gagnent pas la même chose
+
+Chaque dinar dépensé est maintenant gagné pour une part $w_i$ par la famille $i$, avec $w_1 + \dots + w_n = 1$. Au départ, chacune dépense exactement ce qu'elle gagne. On note $X = x_1 + \dots + x_n$ l'effort total. Montrer que $s_i = x_i - w_i\,X$. Qui gagne quand toutes les familles font le même effort $x > 0$ ?
+:::
+
+**Solution.** Soit $D$ la dépense totale de départ. La famille $i$ dépensait $w_i\,D$. Elle dépense maintenant $w_i\,D - x_i$ et gagne $w_i\,(D - X)$. Donc $s_i = w_i\,(D - X) - w_i\,D + x_i = x_i - w_i\,X$. La somme est toujours nulle. Si $x_i = x$ pour tous, $X = n\,x$ et $s_i = (1 - n\,w_i)\,x$ : épargnent celles dont la part est plus petite que la moyenne $1/n$. Les autres perdent plus de revenu qu'elles ne réduisent leur dépense.
+
+::: {#exr-ma-t5}
+## Un investissement qui croît
+
+L'investissement croît du taux $g > 0$ : $I_{t+1} = (1+g)\,I_t$, avec $I_0 > 0$. Montrer que $K_t/I_t$ tend vers $\dfrac{1}{g + \delta}$.
+:::
+
+**Solution.** On pose $K^*_t = \dfrac{I_t}{g + \delta}$. Alors $(1-\delta)\,K^*_t + I_t = \dfrac{(1 - \delta) + (g + \delta)}{g + \delta}\,I_t = \dfrac{1+g}{g+\delta}\,I_t = K^*_{t+1}$. La suite $K^*_t$ vérifie donc la même équation que $K_t$. On retranche : $K_t - K^*_t = (1-\delta)^t\,(K_0 - K^*_0)$. On divise par $I_t = (1+g)^t I_0$ : l'écart $\dfrac{K_t}{I_t} - \dfrac{1}{g+\delta}$ est multiplié chaque année par $\dfrac{1-\delta}{1+g} < 1$. Il tend vers $0$.
+
+::: {#exr-ma-t6}
+## La propension du pays est une moyenne
+
+Avec les notations de la @prp-ma-parts et des parts $\theta_i \geq 0$, montrer que $\bar c$ est compris entre la plus petite et la plus grande des propensions $c_i$.
+:::
+
+**Solution.** Soit $\underline c$ la plus petite et $\overline c$ la plus grande. Pour chaque $i$, $\theta_i\,\underline c \leq \theta_i\,c_i \leq \theta_i\,\overline c$. On additionne, en utilisant $\sum \theta_i = 1$ : $\underline c \leq \bar c \leq \overline c$.
+
+::: {#exr-ma-t7}
+## Des familles identiques, et pourtant
+
+Deux familles ont la même règle $C_i = f(Y_i)$, où $f$ est dérivable et $f'$ strictement décroissante. Leurs revenus sont $u < v$. On transfère $h$ de la plus riche à la plus pauvre, avec $0 < h \leq \dfrac{v-u}{2}$. Montrer que la consommation totale augmente.
+:::
+
+**Solution.** On pose $\varphi(h) = f(u + h) + f(v - h)$. Alors $\varphi'(h) = f'(u+h) - f'(v-h)$. Pour $0 \leq h < \dfrac{v-u}{2}$, on a $u + h < v - h$, donc $f'(u+h) > f'(v-h)$ et $\varphi'(h) > 0$. La fonction $\varphi$ est strictement croissante. La répartition compte, même entre des familles identiques, dès que la règle n'est pas une droite.
+
+::: {#exr-ma-t8}
+## Un modèle à trois équations
+
+$Y = C + I + G$, $C = C_0 + e\,Y$, $I = I_0 + v\,Y$. (a) Écrire le modèle avec une matrice $3 \times 3$ et calculer son déterminant. (b) Donner la condition d'existence d'une solution unique, puis $Y$.
+:::
+
+**Solution.** (a) Avec les inconnues $(Y, C, I)$ :
+$$\begin{pmatrix} 1 & -1 & -1 \\ -e & 1 & 0 \\ -v & 0 & 1 \end{pmatrix} \begin{pmatrix} Y \\ C \\ I \end{pmatrix} = \begin{pmatrix} G \\ C_0 \\ I_0 \end{pmatrix} .$$
+En développant selon la première ligne : $1 \times 1 - (-1)\,(-e) + (-1)\,(0 + v) = 1 - e - v$. (b) La solution est unique si et seulement si $e + v \neq 1$. En remplaçant dans la première équation : $Y = \dfrac{C_0 + I_0 + G}{1 - e - v}$, positif si $e + v < 1$ et si les dépenses autonomes sont positives.
+
+::: {#exr-ma-t9}
+## Le taux moyen est plus petit que la moyenne des taux
+
+Une grandeur croît aux taux $g_1, \dots, g_n$, tous supérieurs à $-1$. Montrer que le taux annuel moyen $\bar g$ est inférieur ou égal à $\dfrac{g_1 + \dots + g_n}{n}$.
+:::
+
+**Solution.** $1 + \bar g = \big((1+g_1)\cdots(1+g_n)\big)^{1/n}$ est la moyenne géométrique des nombres $1 + g_i$. Elle ne dépasse pas leur moyenne arithmétique (**admis**), qui est $1 + \dfrac{g_1 + \dots + g_n}{n}$. On retranche $1$. L'@exm-ma-moyenne montre que l'écart peut être grand : $-13{,}4\,\%$ contre $0\,\%$.
+
+### Calculer
+
+::: {#exr-ma-n1}
+## Quatre familles
+
+Quatre familles gagnent et dépensent chacune $10$, avec des revenus partagés également. La première et la quatrième réduisent leur dépense de $2$. Calculer les revenus et les épargnes, d'abord directement, puis avec la formule.
+:::
+
+**Solution.** Dépenses : $8 + 10 + 10 + 8 = 36$. Chaque revenu est $9$. Épargnes : $1$, $-1$, $-1$, $1$. Avec la formule, l'effort moyen est $1$, et $s = (2 - 1,\; 0 - 1,\; 0 - 1,\; 2 - 1)$. La somme est nulle.
+
+::: {#exr-ma-n2}
+## Quatre agents
+
+Dans une économie ouverte, $Y = 600$, $C = 390$, $T = 120$, $I = 70$, $G = 110$, les exportations sont $90$ et les importations, payées par les entreprises, $60$. Écrire la matrice des paiements et calculer les quatre soldes.
+:::
+
+**Solution.** Dans l'ordre ménages, entreprises, État, reste du monde :
+$$P = \begin{pmatrix} 0 & 600 & 0 & 0 \\ 390 & 70 & 110 & 90 \\ 120 & 0 & 0 & 0 \\ 0 & 60 & 0 & 0 \end{pmatrix} .$$
+Ménages : $600 - 510 = 90$. Entreprises : $660 - 730 = -70$. État : $120 - 110 = 10$. Reste du monde : $60 - 90 = -30$. Total : $90 - 70 + 10 - 30 = 0$. Ce pays est excédentaire de $30$ ; le reste du monde a le déficit correspondant.
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-ma-n3}
+## Un parc de camions
+
+Une entreprise a un parc qui vaut $600$. Il perd $10\,\%$ de sa valeur chaque année, et elle achète pour $80$ de camions neufs par an. (a) Calculer la valeur du parc pendant trois ans. (b) Vers quoi tend-elle ? (c) Quand la moitié du chemin est-elle faite ?
+:::
+
+**Solution.** (a) $0{,}9 \times 600 + 80 = 620$, puis $638$, puis $654{,}2$. (b) $80/0{,}1 = 800$. (c) $t = \ln 0{,}5/\ln 0{,}9 \approx 6{,}6$ : pendant la septième année. Remarquer que l'investissement est de $80$, mais que le parc n'augmente que de $20$ la première année : $60$ servent à remplacer.
+
+::: {#exr-ma-n4}
+## Le pic de la dette
+
+La dette est de $200$, et le revenu reste à $400$. Les déficits sont $20$, $15$, $10$, $5$, puis $0$. On ne compte pas les intérêts. Quand la dette est-elle la plus haute ? Combien d'années de revenu représente-t-elle alors ?
+:::
+
+**Solution.** $200$, $220$, $235$, $245$, $250$, $250$. Elle cesse de monter quand le déficit s'annule, non quand il commence à baisser. Elle représente $250/400 = 0{,}625$ an, soit sept mois et demi de revenu.
+
+::: {#exr-ma-n5}
+## À qui donner vingt dinars ?
+
+Trois familles consomment $5 + 0{,}9\,Y_1$, $5 + 0{,}7\,Y_2$ et $5 + 0{,}4\,Y_3$. Leurs revenus sont $100$, $100$ et $200$. (a) Calculer la consommation totale. (b) Un gain de $20$ arrive dans le pays. Comparer l'effet s'il est partagé également, ou s'il va tout entier à la troisième. (c) On transfère $10$ de la troisième à la première.
+:::
+
+**Solution.** (a) $95 + 75 + 85 = 255$. (b) Partage égal : $20 \times \dfrac{0{,}9 + 0{,}7 + 0{,}4}{3} = 13{,}3$. Tout à la troisième : $20 \times 0{,}4 = 8$. (c) $(0{,}9 - 0{,}4) \times 10 = 5$ : la consommation passe à $260$, sans que le revenu total change.
+
+::: {#exr-ma-n6}
+## Résoudre et comparer
+
+$C = 30 + 0{,}7\,Y$ et $I + G = 120$. (a) Écrire le système sous forme de matrice, l'inverser et le résoudre. (b) $G$ augmente de $15$.
+:::
+
+**Solution.** (a) Le déterminant est $0{,}3$. L'inverse est $\dfrac{1}{0{,}3} \begin{pmatrix} 1 & 1 \\ 0{,}7 & 1 \end{pmatrix}$. Donc $Y = \dfrac{120 + 30}{0{,}3} = 500$ et $C = \dfrac{84 + 30}{0{,}3} = 380$. Vérification : $380 + 120 = 500$. (b) On multiplie la première colonne par $15$ : $\Delta Y = 50$ et $\Delta C = 35$. Le reste, $15$, est la dépense publique elle-même.
+
+::: {#exr-ma-n7}
+## Trois années agitées
+
+La production vaut $400$, puis $420$, $399$ et $438{,}9$. (a) Calculer les trois taux. (b) Calculer le taux annuel moyen et le comparer à la moyenne des taux.
+:::
+
+**Solution.** (a) $+5\,\%$, $-5\,\%$, $+10\,\%$. (b) $1{,}05 \times 0{,}95 \times 1{,}10 = 1{,}09725$, et $1{,}09725^{1/3} - 1 \approx 3{,}14\,\%$. La moyenne des taux est $3{,}33\,\%$, un peu trop grande, comme l'annonce l'@exr-ma-t9.
+
+::: {#exr-ma-n8}
+## Doubler, au total et par habitant
+
+La production croît de $5\,\%$ par an et la population de $2\,\%$. En combien de temps la production double-t-elle ? Et la production par habitant ?
+:::
+
+**Solution.** Production : $\ln 2/\ln 1{,}05 \approx 14{,}2$ ans ; la règle de 70 donne $14$. Par habitant, le taux est $\dfrac{1{,}05}{1{,}02} - 1 \approx 2{,}94\,\%$, et le temps $\ln 2/\ln 1{,}0294 \approx 23{,}9$ ans. La règle, avec $5 - 2 = 3$, donne $23{,}3$.
+
+::: {#exr-ma-n9}
+## Un petit effort d'investissement
+
+Dans l'économie de référence, l'investissement passe durablement de $40$ à $44$, avec $\delta = 5\,\%$ et un niveau potentiel $\bar Y = K/2$. Calculer le capital et le niveau potentiel après dix ans, et leurs limites.
+:::
+
+**Solution.** $\bar K = 44/0{,}05 = 880$. $K_{10} = 880 - 80 \times 0{,}95^{10} \approx 832{,}1$, donc le niveau potentiel est $416{,}1$. Sa limite est $440$. Dix pour cent d'investissement en plus donnent, à très long terme, dix pour cent de production en plus dans ce modèle ; après dix ans, seulement quatre.
+
+### Sujets d'examen
+
+::: {#exr-ma-s1}
+## Sujet 1 (1 heure)
+
+Deux groupes de ménages se partagent le revenu $Y$ d'une économie sans État. Les salariés consomment $10 + 0{,}8\,Y_1$, les propriétaires $20 + 0{,}5\,Y_2$. L'investissement est $I = 110$. Le capital vaut $1\,000$ et s'use de $10\,\%$ par an.
+
+1. Les deux groupes reçoivent chacun la moitié du revenu. Écrire la consommation du pays. Calculer $Y$, $C$ et l'épargne.
+2. La part des salariés passe à $60\,\%$. Mêmes questions. Comparer l'épargne.
+3. Calculer le capital après un, deux et cinq ans, puis sa limite.
+4. Un journaliste écrit : « En donnant plus aux salariés, qui épargnent peu, le pays a réduit son épargne. » Qu'en pensez-vous ?
+:::
+
+**Solution.** *1.* $\bar c = 0{,}5 \times 0{,}8 + 0{,}5 \times 0{,}5 = 0{,}65$ et $C = 30 + 0{,}65\,Y$. $Y = \dfrac{30 + 110}{0{,}35} = 400$, $C = 290$, épargne $110$.
+
+*2.* $\bar c = 0{,}6 \times 0{,}8 + 0{,}4 \times 0{,}5 = 0{,}68$. $Y = \dfrac{140}{0{,}32} = 437{,}5$, $C = 30 + 297{,}5 = 327{,}5$, épargne $110$. L'épargne n'a pas changé.
+
+*3.* $0{,}9 \times 1\,000 + 110 = 1\,010$ ; $1\,019$ ; $K_5 = 1\,100 - 100 \times 0{,}9^5 \approx 1\,041$. La limite est $110/0{,}1 = 1\,100$.
+
+*4.* Le raisonnement est juste pour un revenu donné. Mais le revenu n'est pas donné : il monte de $37{,}5$. Les entreprises ont un déficit de $110$, donc les ménages ont un excédent de $110$ (@cor-ma-groupes). C'est un sophisme de composition. La réserve vient des hypothèses : il faut que les entreprises puissent produire davantage, et que l'investissement ne dépende pas des profits.
+
+::: {#exr-ma-s2}
+## Sujet 2 : commentaire (1 heure)
+
+« Un pays doit gérer son budget comme un ménage : ne jamais dépenser plus qu'il ne gagne. » Discuter cette affirmation à l'aide du chapitre.
+:::
+
+**Solution** (éléments attendus).
+
+*Ce que l'affirmation a de vrai.* Une dette est un stock qui grandit tant que le déficit est positif (@prp-ma-cumul), et il faut payer des intérêts, que nos exemples laissent de côté. Un pays qui emprunte à l'étranger devra rembourser avec ses propres ressources, comme un ménage. Emprunter pour une dépense inutile appauvrit dans les deux cas.
+
+*Ce qu'elle oublie.* (a) Le revenu d'un ménage ne dépend presque pas de sa dépense. Celui d'un pays en dépend beaucoup (@thm-ma-composition). (b) Le déficit de l'État est l'excédent d'un autre (@cor-ma-groupes) : si l'État, les ménages et les entreprises veulent tous être excédentaires, il faut que le reste du monde soit déficitaire. (c) Un ménage lui-même emprunte pour acheter un logement. Ce qui compte est ce que la dépense construit (@exm-ma-horizons).
+
+*L'horizon.* À court terme, réduire un déficit peut réduire le revenu. À long terme, une dette qui grandit plus vite que le revenu pose un problème, que le chapitre 8 étudiera.
+
+*Conclusion.* La comparaison éclaire la dette et trompe sur le revenu. Le chapitre ne dit pas quel déficit est le bon : il dit quelles questions poser avant de répondre.
+
+```{=latex}
+\setcounter{chapter}{6}
+```
