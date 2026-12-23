@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le chômage, un bassin à deux flux | Bibliothèque de macroéconomie</title><meta name="description" content="Pourquoi le chômage met-il des mois à réagir ?"><meta property="og:title" content="Le chômage, un bassin à deux flux | Bibliothèque de macroéconomie"><meta property="og:description" content="Pourquoi le chômage met-il des mois à réagir ?"><meta property="og:locale" content="fr_FR"><meta name="theme-color" content="#0f4736">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"><script src="../assets/site.js" defer></script><script src="../assets/modeles.js" defer></script><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{enableMenu:false}}</script><script src="../assets/mathjax/tex-chtml.js" defer></script></head>
+<body><a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete"><div class="cadre"><a class="marque" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#0f4736"/><path d="M17 3v13" stroke="#e4577f" stroke-width="7"/><path d="M7 15v13h20V15" fill="none" stroke="#fbfdfb" stroke-width="2.6"/><path d="M8.300 19h17.400v7.700H8.300z" fill="#e4577f"/></svg><span>Bibliothèque de macroéconomie</span></a>
+<button class="btn menu" type="button" aria-expanded="false">Menu</button><nav aria-label="Rubriques"><ul><li><a href="../volumes.html">Volumes</a></li><li><a href="../parcours.html">Parcours</a></li><li><a href="../modeles.html" aria-current=page>Modèles</a></li><li><a href="../histoire.html">Chronologie</a></li><li><a href="../codes.html">R et Python</a></li><li><a href="../references.html">Références</a></li><li><a href="../projet.html">Le projet</a></li></ul></nav></div></header>
+<main id="contenu"><div class="cadre page"><p class="fil"><a href="../modeles.html">Tous les modèles</a></p><h1>Le chômage, un bassin à deux flux</h1><p class="chapo">Pourquoi le chômage met-il des mois à réagir ?</p>
+<div class="atelier moyen"><div><h2>Le problème</h2><p>Chaque mois, des personnes perdent leur emploi et d'autres en retrouvent un. Le taux de chômage est le niveau d'un bassin. Que devient-il si les embauches ralentissent ?</p><h2>Les équations</h2><p>\(s\) est la probabilité de perdre son emploi dans le mois, \(f\) celle d'en retrouver un. La population active est constante.</p><div class="eq">\[ u_{t+1} = u_t + s\,(1-u_t) - f\,u_t \]</div><p>À l'équilibre, les entrées égalent les sorties, \(s(1-u) = f u\) :</p><div class="eq">\[ u^* = \frac{s}{s+f} \]</div><p>L'écart à l'équilibre est multiplié par \(1 - s - f\) chaque mois.</p><h2>À la main</h2><div class="main"><p>Avec \(s = 2\,\%\) et \(f = 18\,\%\) : \(u^* = 2/20 = 10\,\%\).</p><p>Les embauches ralentissent, \(f\) tombe à 8 % : \(u^* = 2/10 = 20\,\%\).</p><p>Le premier mois : entrées \(0{,}02 \times 90 = 1{,}8\), sorties \(0{,}08 \times 10 = 0{,}8\). Le taux passe de 10 à 11 %. La moitié du chemin prend \(\ln 0{,}5 / \ln 0{,}9 \approx 6{,}6\) mois.</p></div></div>
+<aside data-modele="chomage"><h2>Manipuler</h2><svg class="plan" role="img" aria-label="Le chômage, un bassin à deux flux : graphique du modèle, commenté sous l'image"></svg><p class="verdict" aria-live="polite"></p><div class="regl"></div><dl class="mes"></dl><p class="note"><b>À vous.</b> Doublez les deux flux à la fois. Le taux d'équilibre reste le même, mais on y arrive plus vite.</p></aside></div>
+<h2>Ce que le modèle ne dit pas</h2><p>Les deux probabilités tombent du ciel. Les modèles d'appariement expliquent \(f\) par les postes que les entreprises choisissent d'ouvrir. L'emploi informel et l'inactivité manquent aussi.</p><h2>Vérifier en R et en Python</h2><div class="codes"><div><h3>R</h3><pre tabindex="0" aria-label="Code R"><span class="c"># Le chômage comme niveau d'un bassin</span>
+flux &lt;- <span class="k">function</span>(s, f, u0, n = <span class="n">24</span>) {
+  u &lt;- numeric(n + <span class="n">1</span>); u[<span class="n">1</span>] &lt;- u0
+  <span class="k">for</span> (t <span class="k">in</span> <span class="n">1</span>:n) u[t + <span class="n">1</span>] &lt;- u[t] + s * (<span class="n">1</span> - u[t]) - f * u[t]
+  u
+}
+print(c(avant = <span class="n">0.02</span> / <span class="n">0.20</span>, apres = <span class="n">0.02</span> / <span class="n">0.10</span>))     <span class="c"># taux d'équilibre</span>
+print(round(<span class="n">100</span> * flux(<span class="n">0.02</span>, <span class="n">0.08</span>, <span class="n">0.10</span>)[<span class="n">1</span>:<span class="n">5</span>], <span class="n">2</span>))     <span class="c"># mois 0 à 4</span>
+print(round(log(<span class="n">0.5</span>) / log(<span class="n">1</span> - <span class="n">0.10</span>), <span class="n">1</span>))              <span class="c"># demi-vie, en mois</span></pre><pre class="sortie" tabindex="0" aria-label="Résultat R">avant apres 
+  0.1   0.2 
+[1] 10.00 11.00 11.90 12.71 13.44
+[1] 6.6</pre><p class="note"><a href="../codes/chomage.R" download>Télécharger chomage.R</a></p></div><div><h3>Python</h3><pre tabindex="0" aria-label="Code Python"><span class="c"># Le chômage comme niveau d'un bassin</span>
+<span class="k">import</span> numpy <span class="k">as</span> np
+
+<span class="k">def</span> flux(s, f, u0, n=<span class="n">24</span>):
+    u = [u0]
+    <span class="k">for</span> _ <span class="k">in</span> range(n):
+        u.append(u[-<span class="n">1</span>] + s * (<span class="n">1</span> - u[-<span class="n">1</span>]) - f * u[-<span class="n">1</span>])
+    <span class="k">return</span> np.array(u)
+
+print(round(<span class="n">0.02</span> / <span class="n">0.20</span>, <span class="n">2</span>), round(<span class="n">0.02</span> / <span class="n">0.10</span>, <span class="n">2</span>))    <span class="c"># taux d'équilibre</span>
+print((<span class="n">100</span> * flux(<span class="n">0.02</span>, <span class="n">0.08</span>, <span class="n">0.10</span>)[:<span class="n">5</span>]).round(<span class="n">2</span>))     <span class="c"># mois 0 à 4</span>
+print(round(np.log(<span class="n">0.5</span>) / np.log(<span class="n">1</span> - <span class="n">0.10</span>), <span class="n">1</span>))        <span class="c"># demi-vie, en mois</span></pre><pre class="sortie" tabindex="0" aria-label="Résultat Python">0.1 0.2
+[10.   11.   11.9  12.71 13.44]
+6.6</pre><p class="note"><a href="../codes/chomage.py" download>Télécharger chomage.py</a></p></div></div>
+<h2>Pour aller plus loin</h2><ul class="refs"><li>Mortensen, D. T. et Pissarides, C. A. (1994). Job Creation and Job Destruction in the Theory of Unemployment. <i>The Review of Economic Studies</i>. <a href="https://doi.org/10.2307/2297896">doi.org/10.2307/2297896</a></li><li>Shimer, R. (2012). Reassessing the Ins and Outs of Unemployment. <i>Review of Economic Dynamics</i>. <a href="https://doi.org/10.1016/j.red.2012.02.001">doi.org/10.1016/j.red.2012.02.001</a></li></ul><h3>Ce modèle sert dans</h3><ul><li><a href="../volumes/g2.html">Macroéconomie 2 : prix, chômage, économie ouverte</a></li><li><a href="../volumes/p4.html">Chômage et marché du travail</a></li></ul>
+<div class="boutons"><a class="btn" href="dette.html">Précédent : L&#x27;arithmétique de la dette</a><a class="btn" href="solow.html">Suivant : Le modèle de Solow</a></div></div></main>
+<footer class="pied"><div class="cadre"><p><b>Hicham Kebieche</b><br>Faculté des sciences économiques, commerciales et des sciences de gestion, Université Abderrahmane Mira de Béjaïa</p>
+<p><b>Bibliothèques sœurs</b><br><a href="https://kebhic.github.io/micro/">Microéconomie</a><br><a href="https://kebhic.github.io/mathematics/">Mathématiques</a><br><a href="https://github.com/kebhic/econometrics">Économétrie</a></p>
+<p>Les nombres des exemples sont fictifs, sauf mention d'une source.<br><a href="../projet.html">Méthode, règles et feuille de route</a></p></div></footer></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le modèle de Solow | Bibliothèque de macroéconomie</title><meta name="description" content="Épargner plus suffit-il pour croître toujours ?"><meta property="og:title" content="Le modèle de Solow | Bibliothèque de macroéconomie"><meta property="og:description" content="Épargner plus suffit-il pour croître toujours ?"><meta property="og:locale" content="fr_FR"><meta name="theme-color" content="#0f4736">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"><script src="../assets/site.js" defer></script><script src="../assets/modeles.js" defer></script><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{enableMenu:false}}</script><script src="../assets/mathjax/tex-chtml.js" defer></script></head>
+<body><a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete"><div class="cadre"><a class="marque" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#0f4736"/><path d="M17 3v13" stroke="#e4577f" stroke-width="7"/><path d="M7 15v13h20V15" fill="none" stroke="#fbfdfb" stroke-width="2.6"/><path d="M8.300 19h17.400v7.700H8.300z" fill="#e4577f"/></svg><span>Bibliothèque de macroéconomie</span></a>
+<button class="btn menu" type="button" aria-expanded="false">Menu</button><nav aria-label="Rubriques"><ul><li><a href="../volumes.html">Volumes</a></li><li><a href="../parcours.html">Parcours</a></li><li><a href="../modeles.html" aria-current=page>Modèles</a></li><li><a href="../histoire.html">Chronologie</a></li><li><a href="../codes.html">R et Python</a></li><li><a href="../references.html">Références</a></li><li><a href="../projet.html">Le projet</a></li></ul></nav></div></header>
+<main id="contenu"><div class="cadre page"><p class="fil"><a href="../modeles.html">Tous les modèles</a></p><h1>Le modèle de Solow</h1><p class="chapo">Épargner plus suffit-il pour croître toujours ?</p>
+<div class="atelier long"><div><h2>Le problème</h2><p>Un pays investit une part fixe de sa production. Son capital grandit, mais s'use, et doit être partagé entre plus de travailleurs. Jusqu'où peut-il monter ?</p><h2>Les équations</h2><p>\(k\) est le capital par unité de travail efficace, avec \(y = k^{1/3}\). La population croît au taux \(n\), la technique au taux \(g\), et le capital se déprécie au taux \(\delta\).</p><div class="eq">\[ \Delta k_t = s\,k_t^{1/3} - (n+g+\delta)\,k_t \]</div><p>Le capital cesse de bouger quand l'épargne compense l'usure :</p><div class="eq">\[ k^* = \left(\frac{s}{n+g+\delta}\right)^{3/2} \]</div><p>La consommation \((1-s)\,y^*\) est la plus grande quand \(s = 1/3\), la part du capital : c'est la règle d'or.</p><h2>À la main</h2><div class="main"><p>Avec \(s = 0{,}24\) et \(n+g+\delta = 0{,}01 + 0{,}02 + 0{,}03 = 0{,}06\) : \(k^* = 4^{3/2} = 8\), \(y^* = 2\), \(c^* = 0{,}76 \times 2 = 1{,}52\).</p><p>En partant de \(k = 1\) : \(\Delta k = 0{,}24 - 0{,}06 = 0{,}18\), donc \(k_1 = 1{,}18\).</p><p>L'écart se réduit d'environ \(\frac23 \times 6\,\% = 4\,\%\) par an. La moitié du chemin prend à peu près \(\ln 2 / 0{,}04 \approx 17\) ans.</p></div></div>
+<aside data-modele="solow"><h2>Manipuler</h2><svg class="plan" role="img" aria-label="Le modèle de Solow : graphique du modèle, commenté sous l'image"></svg><p class="verdict" aria-live="polite"></p><div class="regl"></div><dl class="mes"></dl><p class="note"><b>À vous.</b> Montez l'épargne à 33 %, puis à 50 %. La production augmente encore, la consommation non.</p></aside></div>
+<h2>Ce que le modèle ne dit pas</h2><p>À long terme, le revenu par tête ne croît qu'au rythme \(g\), que le modèle n'explique pas. Le taux d'épargne est lui aussi imposé.</p><h2>Vérifier en R et en Python</h2><div class="codes"><div><h3>R</h3><pre tabindex="0" aria-label="Code R"><span class="c"># Le modèle de Solow, alpha = 1/3</span>
+stationnaire &lt;- <span class="k">function</span>(s, usure = <span class="n">0.06</span>, alpha = <span class="n">1</span>/<span class="n">3</span>) {
+  k &lt;- (s / usure)^(<span class="n">1</span> / (<span class="n">1</span> - alpha))
+  c(k = k, y = k^alpha, c = (<span class="n">1</span> - s) * k^alpha)
+}
+print(round(rbind("s = <span class="n">0.24</span>" = stationnaire(<span class="n">0.24</span>), "s = <span class="n">1</span>/<span class="n">3</span>" = stationnaire(<span class="n">1</span>/<span class="n">3</span>)), <span class="n">3</span>))
+k &lt;- <span class="n">1</span>
+<span class="k">for</span> (t <span class="k">in</span> <span class="n">1</span>:<span class="n">3</span>) k &lt;- c(k, tail(k, <span class="n">1</span>) + <span class="n">0.24</span> * tail(k, <span class="n">1</span>)^(<span class="n">1</span>/<span class="n">3</span>) - <span class="n">0.06</span> * tail(k, <span class="n">1</span>))
+print(round(k, <span class="n">4</span>))
+print(round(log(<span class="n">2</span>) / ((<span class="n">1</span> - <span class="n">1</span>/<span class="n">3</span>) * <span class="n">0.06</span>), <span class="n">1</span>))   <span class="c"># demi-vie de l'écart, en années</span></pre><pre class="sortie" tabindex="0" aria-label="Résultat R">              k     y     c
+s = 0.24  8.000 2.000 1.520
+s = 1/3  13.095 2.357 1.571
+[1] 1.0000 1.1800 1.3628 1.5471
+[1] 17.3</pre><p class="note"><a href="../codes/solow.R" download>Télécharger solow.R</a></p></div><div><h3>Python</h3><pre tabindex="0" aria-label="Code Python"><span class="c"># Le modèle de Solow, alpha = 1/3</span>
+<span class="k">import</span> numpy <span class="k">as</span> np
+
+<span class="k">def</span> stationnaire(s, usure=<span class="n">0.06</span>, alpha=<span class="n">1</span>/<span class="n">3</span>):
+    k = (s / usure) ** (<span class="n">1</span> / (<span class="n">1</span> - alpha))
+    <span class="k">return</span> np.array([k, k**alpha, (<span class="n">1</span> - s) * k**alpha])   <span class="c"># k, y, c</span>
+
+print(stationnaire(<span class="n">0.24</span>).round(<span class="n">3</span>))
+print(stationnaire(<span class="n">1</span>/<span class="n">3</span>).round(<span class="n">3</span>))
+k = [<span class="n">1.0</span>]
+<span class="k">for</span> _ <span class="k">in</span> range(<span class="n">3</span>):
+    k.append(k[-<span class="n">1</span>] + <span class="n">0.24</span> * k[-<span class="n">1</span>] ** (<span class="n">1</span>/<span class="n">3</span>) - <span class="n">0.06</span> * k[-<span class="n">1</span>])
+print(np.round(k, <span class="n">4</span>))
+print(round(np.log(<span class="n">2</span>) / ((<span class="n">1</span> - <span class="n">1</span>/<span class="n">3</span>) * <span class="n">0.06</span>), <span class="n">1</span>))   <span class="c"># demi-vie de l'écart, en années</span></pre><pre class="sortie" tabindex="0" aria-label="Résultat Python">[8.   2.   1.52]
+[13.095  2.357  1.571]
+[1.     1.18   1.3628 1.5471]
+17.3</pre><p class="note"><a href="../codes/solow.py" download>Télécharger solow.py</a></p></div></div>
+<h2>Pour aller plus loin</h2><ul class="refs"><li>Solow, R. M. (1956). A Contribution to the Theory of Economic Growth. <i>The Quarterly Journal of Economics</i>. <a href="https://doi.org/10.2307/1884513">doi.org/10.2307/1884513</a></li><li>Swan, T. W. (1956). Economic Growth and Capital Accumulation. <i>Economic Record</i>. <a href="https://doi.org/10.1111/j.1475-4932.1956.tb00434.x">doi.org/10.1111/j.1475-4932.1956.tb00434.x</a></li><li>Mankiw, N. G., Romer, D. et Weil, D. N. (1992). A Contribution to the Empirics of Economic Growth. <i>The Quarterly Journal of Economics</i>. <a href="https://doi.org/10.2307/2118477">doi.org/10.2307/2118477</a></li></ul><h3>Ce modèle sert dans</h3><ul><li><a href="../volumes/g3.html">Macroéconomie 3 : croissance et choix dans le temps</a></li><li><a href="../volumes/k1.html">Croissance : le modèle de Solow et ses preuves</a></li></ul>
+<div class="boutons"><a class="btn" href="chomage.html">Précédent : Le chômage, un bassin à deux flux</a><a class="btn" href="ramsey.html">Suivant : Le sentier selle de Ramsey</a></div></div></main>
+<footer class="pied"><div class="cadre"><p><b>Hicham Kebieche</b><br>Faculté des sciences économiques, commerciales et des sciences de gestion, Université Abderrahmane Mira de Béjaïa</p>
+<p><b>Bibliothèques sœurs</b><br><a href="https://kebhic.github.io/micro/">Microéconomie</a><br><a href="https://kebhic.github.io/mathematics/">Mathématiques</a><br><a href="https://github.com/kebhic/econometrics">Économétrie</a></p>
+<p>Les nombres des exemples sont fictifs, sauf mention d'une source.<br><a href="../projet.html">Méthode, règles et feuille de route</a></p></div></footer></body></html>

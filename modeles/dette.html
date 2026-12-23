@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L&#x27;arithmétique de la dette | Bibliothèque de macroéconomie</title><meta name="description" content="Un État peut-il avoir un déficit et voir sa dette baisser ?"><meta property="og:title" content="L&#x27;arithmétique de la dette | Bibliothèque de macroéconomie"><meta property="og:description" content="Un État peut-il avoir un déficit et voir sa dette baisser ?"><meta property="og:locale" content="fr_FR"><meta name="theme-color" content="#0f4736">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"><script src="../assets/site.js" defer></script><script src="../assets/modeles.js" defer></script><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{enableMenu:false}}</script><script src="../assets/mathjax/tex-chtml.js" defer></script></head>
+<body><a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete"><div class="cadre"><a class="marque" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#0f4736"/><path d="M17 3v13" stroke="#e4577f" stroke-width="7"/><path d="M7 15v13h20V15" fill="none" stroke="#fbfdfb" stroke-width="2.6"/><path d="M8.300 19h17.400v7.700H8.300z" fill="#e4577f"/></svg><span>Bibliothèque de macroéconomie</span></a>
+<button class="btn menu" type="button" aria-expanded="false">Menu</button><nav aria-label="Rubriques"><ul><li><a href="../volumes.html">Volumes</a></li><li><a href="../parcours.html">Parcours</a></li><li><a href="../modeles.html" aria-current=page>Modèles</a></li><li><a href="../histoire.html">Chronologie</a></li><li><a href="../codes.html">R et Python</a></li><li><a href="../references.html">Références</a></li><li><a href="../projet.html">Le projet</a></li></ul></nav></div></header>
+<main id="contenu"><div class="cadre page"><p class="fil"><a href="../modeles.html">Tous les modèles</a></p><h1>L&#x27;arithmétique de la dette</h1><p class="chapo">Un État peut-il avoir un déficit et voir sa dette baisser ?</p>
+<div class="atelier moyen"><div><h2>Le problème</h2><p>La dette porte intérêt, mais le revenu du pays grandit aussi. Lequel des deux va le plus vite, et quel effort budgétaire faut-il ?</p><h2>Les équations</h2><p>\(d_t\) est la dette rapportée au PIB, \(r\) le taux d'intérêt réel, \(g\) la croissance, \(s\) l'excédent primaire (avant intérêts).</p><div class="eq">\[ d_t = \frac{1+r}{1+g}\,d_{t-1} - s \]</div><p>La dette reste stable quand \(d_t = d_{t-1}\) :</p><div class="eq">\[ s^* = \frac{r-g}{1+g}\,d \]</div><p>Si \(r > g\), il faut un excédent. Si \(r < g\), un petit déficit est compatible avec une dette stable.</p><h2>À la main</h2><div class="main"><p>Dette de 60 % du PIB, \(r = 5\,\%\), \(g = 3\,\%\). Sans effort : \(d_1 = \frac{1{,}05}{1{,}03} \times 60 = 61{,}17\).</p><p>L'excédent qui stabilise vaut \(\frac{0{,}02}{1{,}03} \times 60 = 1{,}165\) % du PIB.</p><p>Si au contraire \(r = 2\,\%\) et \(g = 4\,\%\) : \(d_1 = \frac{1{,}02}{1{,}04} \times 60 = 58{,}85\). La dette baisse sans excédent.</p></div></div>
+<aside data-modele="dette"><h2>Manipuler</h2><svg class="plan" role="img" aria-label="L&#x27;arithmétique de la dette : graphique du modèle, commenté sous l'image"></svg><p class="verdict" aria-live="polite"></p><div class="regl"></div><dl class="mes"></dl><p class="note"><b>À vous.</b> Gardez \(r > g\) et cherchez l'excédent exact. Un dixième de point en moins suffit à relancer la hausse.</p></aside></div>
+<h2>Ce que le modèle ne dit pas</h2><p>Le taux et la croissance sont donnés. En réalité, une dette élevée peut faire monter le taux, et un effort budgétaire brutal peut freiner la croissance.</p><h2>Vérifier en R et en Python</h2><div class="codes"><div><h3>R</h3><pre tabindex="0" aria-label="Code R"><span class="c"># Dette publique en % du PIB</span>
+dette &lt;- <span class="k">function</span>(r, g, s, d0 = <span class="n">60</span>, n = <span class="n">20</span>) {
+  d &lt;- numeric(n + <span class="n">1</span>); d[<span class="n">1</span>] &lt;- d0
+  <span class="k">for</span> (t <span class="k">in</span> <span class="n">1</span>:n) d[t + <span class="n">1</span>] &lt;- (<span class="n">1</span> + r) / (<span class="n">1</span> + g) * d[t] - s
+  d
+}
+stable &lt;- <span class="k">function</span>(r, g, d0 = <span class="n">60</span>) (r - g) / (<span class="n">1</span> + g) * d0
+print(round(stable(<span class="n">0.05</span>, <span class="n">0.03</span>), <span class="n">3</span>))                  <span class="c"># excédent qui stabilise</span>
+print(round(dette(<span class="n">0.05</span>, <span class="n">0.03</span>, <span class="n">0</span>)[c(<span class="n">2</span>, <span class="n">11</span>, <span class="n">21</span>)], <span class="n">2</span>))   <span class="c"># sans effort</span>
+print(round(dette(<span class="n">0.02</span>, <span class="n">0.04</span>, <span class="n">0</span>)[c(<span class="n">2</span>, <span class="n">11</span>, <span class="n">21</span>)], <span class="n">2</span>))   <span class="c"># croissance &gt; taux</span></pre><pre class="sortie" tabindex="0" aria-label="Résultat R">[1] 1.165
+[1] 61.17 72.72 88.14
+[1] 58.85 49.41 40.69</pre><p class="note"><a href="../codes/dette.R" download>Télécharger dette.R</a></p></div><div><h3>Python</h3><pre tabindex="0" aria-label="Code Python"><span class="c"># Dette publique en % du PIB</span>
+<span class="k">import</span> numpy <span class="k">as</span> np
+
+<span class="k">def</span> dette(r, g, s, d0=<span class="n">60</span>, n=<span class="n">20</span>):
+    d = [d0]
+    <span class="k">for</span> _ <span class="k">in</span> range(n):
+        d.append((<span class="n">1</span> + r) / (<span class="n">1</span> + g) * d[-<span class="n">1</span>] - s)
+    <span class="k">return</span> np.array(d)
+
+<span class="k">def</span> stable(r, g, d0=<span class="n">60</span>):
+    <span class="k">return</span> (r - g) / (<span class="n">1</span> + g) * d0
+
+print(round(stable(<span class="n">0.05</span>, <span class="n">0.03</span>), <span class="n">3</span>))                  <span class="c"># excédent qui stabilise</span>
+print(dette(<span class="n">0.05</span>, <span class="n">0.03</span>, <span class="n">0</span>)[[<span class="n">1</span>, <span class="n">10</span>, <span class="n">20</span>]].round(<span class="n">2</span>))    <span class="c"># sans effort</span>
+print(dette(<span class="n">0.02</span>, <span class="n">0.04</span>, <span class="n">0</span>)[[<span class="n">1</span>, <span class="n">10</span>, <span class="n">20</span>]].round(<span class="n">2</span>))    <span class="c"># croissance &gt; taux</span></pre><pre class="sortie" tabindex="0" aria-label="Résultat Python">1.165
+[61.17 72.72 88.14]
+[58.85 49.41 40.69]</pre><p class="note"><a href="../codes/dette.py" download>Télécharger dette.py</a></p></div></div>
+<h2>Pour aller plus loin</h2><ul class="refs"><li>Domar, E. D. (1944). The &quot;Burden of the Debt&quot; and the National Income. <i>American Economic Review</i>.</li><li>Barro, R. J. (1974). Are Government Bonds Net Wealth?. <i>Journal of Political Economy</i>. <a href="https://doi.org/10.1086/260266">doi.org/10.1086/260266</a></li></ul><h3>Ce modèle sert dans</h3><ul><li><a href="../volumes/g3.html">Macroéconomie 3 : croissance et choix dans le temps</a></li><li><a href="../volumes/p3.html">Budget et dette publique</a></li><li><a href="../volumes/q1.html">Mathématiques du temps</a></li></ul>
+<div class="boutons"><a class="btn" href="taylor.html">Précédent : Désinflation et règle de Taylor</a><a class="btn" href="chomage.html">Suivant : Le chômage, un bassin à deux flux</a></div></div></main>
+<footer class="pied"><div class="cadre"><p><b>Hicham Kebieche</b><br>Faculté des sciences économiques, commerciales et des sciences de gestion, Université Abderrahmane Mira de Béjaïa</p>
+<p><b>Bibliothèques sœurs</b><br><a href="https://kebhic.github.io/micro/">Microéconomie</a><br><a href="https://kebhic.github.io/mathematics/">Mathématiques</a><br><a href="https://github.com/kebhic/econometrics">Économétrie</a></p>
+<p>Les nombres des exemples sont fictifs, sauf mention d'une source.<br><a href="../projet.html">Méthode, règles et feuille de route</a></p></div></footer></body></html>

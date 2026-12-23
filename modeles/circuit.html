@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le circuit et le multiplicateur | Bibliothèque de macroéconomie</title><meta name="description" content="Une dépense publique de 20 ajoute-t-elle 20 au revenu ?"><meta property="og:title" content="Le circuit et le multiplicateur | Bibliothèque de macroéconomie"><meta property="og:description" content="Une dépense publique de 20 ajoute-t-elle 20 au revenu ?"><meta property="og:locale" content="fr_FR"><meta name="theme-color" content="#0f4736">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"><script src="../assets/site.js" defer></script><script src="../assets/modeles.js" defer></script><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{enableMenu:false}}</script><script src="../assets/mathjax/tex-chtml.js" defer></script></head>
+<body><a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete"><div class="cadre"><a class="marque" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect width="34" height="34" rx="5" fill="#0f4736"/><path d="M17 3v13" stroke="#e4577f" stroke-width="7"/><path d="M7 15v13h20V15" fill="none" stroke="#fbfdfb" stroke-width="2.6"/><path d="M8.300 19h17.400v7.700H8.300z" fill="#e4577f"/></svg><span>Bibliothèque de macroéconomie</span></a>
+<button class="btn menu" type="button" aria-expanded="false">Menu</button><nav aria-label="Rubriques"><ul><li><a href="../volumes.html">Volumes</a></li><li><a href="../parcours.html">Parcours</a></li><li><a href="../modeles.html" aria-current=page>Modèles</a></li><li><a href="../histoire.html">Chronologie</a></li><li><a href="../codes.html">R et Python</a></li><li><a href="../references.html">Références</a></li><li><a href="../projet.html">Le projet</a></li></ul></nav></div></header>
+<main id="contenu"><div class="cadre page"><p class="fil"><a href="../modeles.html">Tous les modèles</a></p><h1>Le circuit et le multiplicateur</h1><p class="chapo">Une dépense publique de 20 ajoute-t-elle 20 au revenu ?</p>
+<div class="atelier court"><div><h2>Le problème</h2><p>L'État dépense 20 de plus. Cette somme devient le revenu de quelqu'un, qui en dépense une partie, et ainsi de suite. Où cela s'arrête-t-il ?</p><h2>Les équations</h2><p>La production répond à la demande et les prix ne bougent pas. L'économie est fermée. Les ménages dépensent une part \(c\) de leur revenu après impôt.</p><div class="eq">\[ Y = C + I + G, \qquad C = C_0 + c\,(1-t)\,Y \]</div><p>On remplace \(C\) par son expression, puis on regroupe les termes en \(Y\) :</p><div class="eq">\[ Y^* = \frac{C_0 + I + G}{1 - c(1-t)}, \qquad \frac{\Delta Y}{\Delta G} = \frac{1}{1 - c(1-t)} \]</div><p>Le dénominateur est la part de chaque unité de revenu qui fuit vers l'impôt et l'épargne.</p><h2>À la main</h2><div class="main"><p>Avec \(C_0 = 20\), \(I = 40\), \(G = 100\), \(c = 0{,}8\) et \(t = 0{,}25\) : \(c(1-t) = 0{,}6\), donc \(Y^* = 160 / 0{,}4 = 400\).</p><p>Si \(G\) passe à 120 : \(Y^* = 180 / 0{,}4 = 450\). Les tours de dépense valent \(20 + 12 + 7{,}2 + \dots = 20/(1-0{,}6) = 50\).</p><p>Les impôts montent de 100 à 112,5. Le déficit est donc de 7,5, et non de 20.</p></div></div>
+<aside data-modele="circuit"><h2>Manipuler</h2><svg class="plan" role="img" aria-label="Le circuit et le multiplicateur : graphique du modèle, commenté sous l'image"></svg><p class="verdict" aria-live="polite"></p><div class="regl"></div><dl class="mes"></dl><p class="note"><b>À vous.</b> Montez le taux d'impôt. Le multiplicateur baisse : l'impôt amortit les relances comme les chutes.</p></aside></div>
+<h2>Ce que le modèle ne dit pas</h2><p>Les prix, le taux d'intérêt et le reste du monde sont absents. Si l'économie tourne déjà à pleine capacité, la relance fait monter les prix et non la production.</p><h2>Vérifier en R et en Python</h2><div class="codes"><div><h3>R</h3><pre tabindex="0" aria-label="Code R"><span class="c"># Le circuit : une relance de 20</span>
+revenu &lt;- <span class="k">function</span>(G, I = <span class="n">40</span>, t = <span class="n">0.25</span>, c = <span class="n">0.8</span>, C0 = <span class="n">20</span>) {
+  (C0 + I + G) / (<span class="n">1</span> - c * (<span class="n">1</span> - t))
+}
+Y &lt;- c(avant = revenu(<span class="n">100</span>), apres = revenu(<span class="n">120</span>))
+print(Y)
+vagues &lt;- <span class="n">20</span> * <span class="n">0.6</span>^(<span class="n">0</span>:<span class="n">5</span>)          <span class="c"># les six premiers tours de dépense</span>
+print(round(cumsum(vagues), <span class="n">2</span>))
+solde &lt;- <span class="n">0.25</span> * Y - c(<span class="n">100</span>, <span class="n">120</span>)   <span class="c"># impôts moins dépenses publiques</span>
+print(round(solde, <span class="n">2</span>))</pre><pre class="sortie" tabindex="0" aria-label="Résultat R">avant apres 
+  400   450 
+[1] 20.00 32.00 39.20 43.52 46.11 47.67
+avant apres 
+  0.0  -7.5</pre><p class="note"><a href="../codes/circuit.R" download>Télécharger circuit.R</a></p></div><div><h3>Python</h3><pre tabindex="0" aria-label="Code Python"><span class="c"># Le circuit : une relance de 20</span>
+<span class="k">import</span> numpy <span class="k">as</span> np
+
+<span class="k">def</span> revenu(G, I=<span class="n">40</span>, t=<span class="n">0.25</span>, c=<span class="n">0.8</span>, C0=<span class="n">20</span>):
+    <span class="k">return</span> (C0 + I + G) / (<span class="n">1</span> - c * (<span class="n">1</span> - t))
+
+Y = np.array([revenu(<span class="n">100</span>), revenu(<span class="n">120</span>)])
+print(Y.round(<span class="n">2</span>))
+vagues = <span class="n">20</span> * <span class="n">0.6</span> ** np.arange(<span class="n">6</span>)      <span class="c"># les six premiers tours de dépense</span>
+print(np.cumsum(vagues).round(<span class="n">2</span>))
+print((<span class="n">0.25</span> * Y - [<span class="n">100</span>, <span class="n">120</span>]).round(<span class="n">2</span>))  <span class="c"># impôts moins dépenses publiques</span></pre><pre class="sortie" tabindex="0" aria-label="Résultat Python">[400. 450.]
+[20.   32.   39.2  43.52 46.11 47.67]
+[ 0.  -7.5]</pre><p class="note"><a href="../codes/circuit.py" download>Télécharger circuit.py</a></p></div></div>
+<h2>Pour aller plus loin</h2><ul class="refs"><li>Keynes, J. M. (1936). <i>The General Theory of Employment, Interest and Money</i>. Macmillan, Londres.</li><li>Phillips, A. W. (1950). Mechanical Models in Economic Dynamics. <i>Economica</i>. <a href="https://doi.org/10.2307/2549721">doi.org/10.2307/2549721</a></li></ul><h3>Ce modèle sert dans</h3><ul><li><a href="../volumes/g1.html">Macroéconomie 1 : le circuit et le court terme</a></li><li><a href="../volumes/c1.html">Demande effective et modèle IS-LM</a></li><li><a href="../volumes/p3.html">Budget et dette publique</a></li><li><a href="../volumes/h2.html">De Keynes à la synthèse</a></li></ul>
+<div class="boutons"><a class="btn" href="oscillateur.html">Suivant : L&#x27;oscillateur de Samuelson</a></div></div></main>
+<footer class="pied"><div class="cadre"><p><b>Hicham Kebieche</b><br>Faculté des sciences économiques, commerciales et des sciences de gestion, Université Abderrahmane Mira de Béjaïa</p>
+<p><b>Bibliothèques sœurs</b><br><a href="https://kebhic.github.io/micro/">Microéconomie</a><br><a href="https://kebhic.github.io/mathematics/">Mathématiques</a><br><a href="https://github.com/kebhic/econometrics">Économétrie</a></p>
+<p>Les nombres des exemples sont fictifs, sauf mention d'une source.<br><a href="../projet.html">Méthode, règles et feuille de route</a></p></div></footer></body></html>
