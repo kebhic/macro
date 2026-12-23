@@ -1,0 +1,1136 @@
+# Mesurer les prix et l'emploi {#sec-pe}
+
+::: {.epigraphe}
+« Le vrai coût de la vie est celui d'un même niveau de vie, non celui d'un même panier. »
+
+D'après A. A. Konüs, « The Problem of the True Index of the Cost of Living » (1924) ; reformulation libre
+:::
+
+## Le problème : deux bonnes nouvelles {#ouverture-pe .unnumbered}
+
+Nadia gagnait $500$. Son salaire passe à $540$ : une hausse de $8\,\%$. Pourtant, à la fin du mois, elle remplit moins son panier qu'avant.
+
+Son frère Karim cherchait un emploi depuis un an. Fatigué, il ne cherche plus. Le mois suivant, le journal annonce : « Le taux de chômage baisse. »
+
+> **Comment un salaire qui monte peut-il appauvrir, et un chômage qui baisse ne donner de travail à personne ?**
+
+Le salaire de Nadia est un nombre exact. Le taux de chômage aussi. Mais aucun des deux ne mesure ce que l'on croit. Le premier oublie les prix. Le second oublie ceux qui ont cessé de chercher.
+
+Le chapitre 2 a mesuré ce qu'un pays **produit**. Celui-ci mesure deux choses que les familles sentent chaque jour : ce que coûte la vie, et la chance d'avoir un travail.
+
+::: {.enonce titre="Le fil rouge : le panier de Nadia et une petite ville"}
+**Le panier.** L'année $0$, la famille moyenne dépense $500$ : $200$ pour l'alimentation, $200$ pour le logement, $100$ pour les transports. L'année suivante, les prix augmentent de $10\,\%$, $5\,\%$ et $25\,\%$.
+
+**La ville.** Elle compte $200$ personnes en âge de travailler. $88$ ont un emploi, $12$ en cherchent un, et $100$ ne travaillent pas et ne cherchent pas.
+
+Tous ces nombres sont **fictifs**. La @sec-pe-algerie emploie les chiffres de l'Office national des statistiques (ONS).
+:::
+
+**Les moyens du chapitre.** Des moyennes pondérées, une suite géométrique et une matrice $2 \times 2$. Un complément sur les valeurs propres est facultatif.
+
+**Statut des résultats.** Tous les énoncés sont démontrés. On admet seulement que $q^t$ tend vers $0$ quand $-1 < q < 1$.
+
+La @fig-pe-carte donne le plan.
+
+::: {#fig-pe-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faShoppingBasket\\[2pt]
+        \textbf{\ref*{sec-pe-panier} Panier}\\ un indice,\\ des poids};
+  \node[boite=vertA, text width=24mm, right=of a] (b) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-pe-familles} Familles}\\ à chacun\\ son inflation};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faCalendar\\[2pt]
+        \textbf{\ref*{sec-pe-rythmes} Rythmes}\\ un mois, un an,\\ douze mois};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faCoins\\[2pt]
+        \textbf{\ref*{sec-pe-reel} Réel}\\ salaire et\\ taux d'intérêt};
+  \node[boite=orangeA, text width=24mm, below=of d] (e) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-pe-biais} Biais}\\ ce que l'indice\\ mesure mal};
+  \node[boite=tealA, text width=24mm, below=of c] (f) {\faBriefcase\\[2pt]
+        \textbf{\ref*{sec-pe-emploi} Emploi}\\ qui est\\ chômeur ?};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faTint\\[2pt]
+        \textbf{\ref*{sec-pe-flux} Flux}\\ entrer, sortir,\\ attendre};
+  \node[boite=orA, text width=24mm, below=of a] (h) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-pe-algerie} Algérie}\\ prix de 2026,\\ emploi de 2024};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Cinq étapes pour les prix, deux pour l'emploi, puis les chiffres de l'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1871" lieu="Allemagne"}
+Laspeyres défend une idée simple : garder le panier de départ et ne changer que les prix [@Laspeyres1871].
+:::
+
+::: {.jalon an="1924" lieu="Moscou"}
+Konüs distingue le coût d'un panier fixe et le coût d'un niveau de vie [@Konus1939].
+:::
+
+::: {.jalon an="1982" lieu="Genève"}
+La treizième Conférence internationale des statisticiens du travail fixe la définition du chômeur que presque tous les pays emploient [@BIT1982].
+:::
+
+::: {.jalon an="1985" lieu="Los Angeles"}
+Darby, Haltiwanger et Plant étudient le chômage par ses entrées et ses sorties [@Darby1985].
+:::
+
+::: {.jalon an="1996" lieu="Washington"}
+Une commission présidée par Boskin estime que l'indice des prix des États-Unis surestime la hausse du coût de la vie [@Boskin1996].
+:::
+
+::: {.sources}
+Textes cités et leurs notices. Sur les formules d'indices et leur histoire, voir le @sec-pi.
+:::
+
+:::
+
+## Le prix d'un panier {#sec-pe-panier}
+
+### Des milliers de prix, un seul nombre
+
+Le prix du pain monte, celui des téléphones baisse, le loyer ne bouge pas. Pour résumer, il faut une moyenne. Mais laquelle ? Le sel et le loyer ne peuvent pas compter autant.
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#def-pe-ipc}
+## Indice des prix à la consommation
+
+On choisit un **panier** : les quantités $q_1, \dots, q_n$ achetées par la famille moyenne l'année de base. L'**indice des prix à la consommation** (IPC) à la date $t$ est le coût de ce même panier, divisé par son coût l'année de base, et multiplié par $100$ :
+$$I_t = 100 \times \frac{p_{1t}\,q_1 + \dots + p_{nt}\,q_n}{p_{10}\,q_1 + \dots + p_{n0}\,q_n} .$$
+L'**inflation** entre deux dates est le taux de croissance de l'indice.
+:::
+
+C'est l'indice de prix de Laspeyres de la @def-pi-indices : les quantités sont celles du départ.
+
+::: {#thm-pe-moyenne}
+## L'indice est une moyenne pondérée
+
+On note $w_i$ la part du poste $i$ dans la dépense de l'année de base, et $I_{i,t}$ l'indice du poste, égal à $100 \times p_{it}/p_{i0}$. Alors
+$$I_t = w_1\,I_{1,t} + w_2\,I_{2,t} + \dots + w_n\,I_{n,t} .$$
+Depuis l'année de base, l'inflation est donc la moyenne des hausses des postes, pondérée par les $w_i$.
+:::
+
+::: {.proof}
+Soit $D = \sum_i p_{i0}\,q_i$ la dépense de l'année de base, et $w_i = p_{i0}\,q_i/D$. Alors $p_{it}\,q_i = \dfrac{p_{it}}{p_{i0}}\,p_{i0}\,q_i = \dfrac{I_{i,t}}{100}\,w_i\,D$. On additionne et on divise par $D$. Pour l'inflation, on retranche $100 = \sum_i w_i \times 100$.
+:::
+
+**Lecture.** On n'a plus besoin des quantités. Il suffit de savoir comment les familles **partagent** leur budget. C'est ce que mesure une enquête sur la consommation des ménages.
+
+::: {#exm-pe-panier}
+## L'inflation de Nadia
+
+Calculer l'indice de l'année $1$ de deux façons : par le coût du panier, puis par la moyenne pondérée.
+:::
+
+**Résolution.** *Le panier.* $200 \times 1{,}10 + 200 \times 1{,}05 + 100 \times 1{,}25 = 220 + 210 + 125 = 555$. L'indice est $100 \times 555/500 = 111$.
+
+*La moyenne.* Les poids sont $0{,}4$ ; $0{,}4$ ; $0{,}2$. L'inflation est $0{,}4 \times 10 + 0{,}4 \times 5 + 0{,}2 \times 25 = 4 + 2 + 5 = 11\,\%$.
+
+**Résultat.** Les transports ne pèsent qu'un cinquième du budget, mais ils apportent presque la moitié de l'inflation : $5$ points sur $11$. Le produit $w_i \times \text{hausse}$ est la **contribution** du poste, comme pour la croissance (@thm-pi-contributions). La moyenne simple des trois hausses donnerait $13{,}3\,\%$. Elle est fausse, car elle fait compter les transports autant que le logement.
+
+### Le piège des poids
+
+Les poids $w_i$ sont ceux de l'année de base. Peut-on les utiliser pour calculer l'inflation entre l'année $1$ et l'année $2$ ? Beaucoup le font. C'est une erreur.
+
+```{=latex}
+\needspace{9\baselineskip}
+```
+
+::: {#prp-pe-poids}
+## Entre deux dates quelconques, il faut mettre les poids à jour
+
+Entre les dates $s$ et $t$, la hausse de l'indice est la moyenne des hausses des postes, pondérée par les **poids mis à jour**
+$$w_i^{(s)} = w_i\,\frac{I_{i,s}}{I_s} .$$
+Un poste dont le prix a beaucoup monté depuis l'année de base pèse donc plus que son poids d'origine.
+:::
+
+::: {.proof}
+On note $g_i$ la hausse du poste $i$ entre $s$ et $t$ : $I_{i,t} = I_{i,s}\,(1 + g_i)$. Alors $I_t - I_s = \sum_i w_i\,I_{i,s}\,g_i$. On divise par $I_s$ : $\dfrac{I_t - I_s}{I_s} = \sum_i w_i^{(s)}\,g_i$. La somme des nouveaux poids est bien $1$, puisque $\sum_i w_i\,I_{i,s} = I_s$.
+:::
+
+::: {#exm-pe-poids}
+## Les transports montent encore
+
+L'année $2$, seuls les transports augmentent, de $10\,\%$. Un étudiant répond : « Leur poids est $20\,\%$, donc l'inflation est $2\,\%$. » Vérifier.
+:::
+
+**Résolution.** Le panier coûtait $555$. Les transports passent de $125$ à $137{,}5$, et le panier à $567{,}5$. L'inflation est $12{,}5/555 \approx 2{,}25\,\%$. Avec la proposition : le poids mis à jour est $0{,}2 \times \dfrac{125}{111} \approx 22{,}5\,\%$, et $22{,}5\,\% \times 10\,\% = 2{,}25\,\%$.
+
+**Résultat.** L'écart est petit après une année. Après vingt-cinq ans, il devient énorme. La @sec-pe-algerie le montrera avec l'indice d'Alger.
+
+::: {.attention titre="Un indice n'est pas un prix"}
+Dire « l'indice de l'alimentation est $330$ et celui du logement $180$ » ne veut pas dire que manger coûte plus cher que se loger. Cela veut dire que l'un a plus **augmenté** que l'autre depuis l'année de base. De même, comparer l'indice de deux villes dit où les prix ont le plus monté, non où la vie est la plus chère.
+:::
+
+## À chacun son inflation {#sec-pe-familles}
+
+### Les mêmes prix, deux familles
+
+Le panier de l'indice est celui d'une famille moyenne. Cette famille n'existe pas. Prenons-en deux, qui dépensent chacune $250$.
+
+| | Alimentation | Logement | Transports | Total |
+|:--|--:|--:|--:|--:|
+| Famille A, modeste | $150$ | $75$ | $25$ | $250$ |
+| Famille B, aisée | $50$ | $125$ | $75$ | $250$ |
+| **Ensemble** | $\mathbf{200}$ | $\mathbf{200}$ | $\mathbf{100}$ | $\mathbf{500}$ |
+
+: Deux familles, un panier moyen {#tbl-pe-familles tbl-colwidths="[32,17,17,17,17]"}
+
+On range les parts du budget dans une matrice, une ligne par famille, et on la multiplie par la colonne des hausses :
+$$\begin{pmatrix} 0{,}6 & 0{,}3 & 0{,}1 \\ 0{,}2 & 0{,}5 & 0{,}3 \end{pmatrix} \begin{pmatrix} 10 \\ 5 \\ 25 \end{pmatrix} = \begin{pmatrix} 6 + 1{,}5 + 2{,}5 \\ 2 + 2{,}5 + 7{,}5 \end{pmatrix} = \begin{pmatrix} 10 \\ 12 \end{pmatrix} .$$
+
+**Lecture.** Les prix sont les mêmes pour tous. L'inflation, non : $10\,\%$ pour A, $12\,\%$ pour B. Ici, c'est la famille aisée qui souffre le plus, parce que les transports ont le plus augmenté. Si c'était l'alimentation, ce serait l'inverse. Aucune règle ne dit d'avance qui perd.
+
+::: {#thm-pe-familles}
+## L'indice est une moyenne des familles, une voix par dinar
+
+La hausse de l'indice général depuis l'année de base est la moyenne des hausses propres à chaque famille, pondérée par la **dépense** de chaque famille.
+:::
+
+::: {.proof}
+On note $e_h$ la dépense de la famille $h$, $E$ la dépense totale, $w_{hi}$ la part du poste $i$ dans son budget et $g_i$ la hausse du poste. La dépense totale pour le poste $i$ est $\sum_h e_h\,w_{hi}$, donc $w_i = \sum_h \dfrac{e_h}{E}\,w_{hi}$. Alors
+$$\sum_i w_i\,g_i = \sum_h \frac{e_h}{E} \left( \sum_i w_{hi}\,g_i \right),$$
+et la parenthèse est l'inflation de la famille $h$.
+:::
+
+Avec A et B, qui dépensent autant l'une que l'autre, $\dfrac{10 + 12}{2} = 11\,\%$.
+
+::: {#exm-pe-voix}
+## Contre-exemple : une voix par famille
+
+Une famille pauvre dépense $100$ et connaît $15\,\%$ d'inflation. Une famille riche dépense $400$ et connaît $10\,\%$. Calculer la hausse de l'indice, puis la moyenne des deux familles.
+:::
+
+**Résolution.** Indice : $\dfrac{100 \times 15 + 400 \times 10}{500} = 11\,\%$. Moyenne simple : $12{,}5\,\%$.
+
+**Résultat.** L'indice est plus proche de la famille riche, parce qu'elle dépense plus. Ce n'est pas une manipulation. L'indice répond à la question : « de combien augmente la dépense totale ? » Il ne répond pas à : « de combien la vie augmente-t-elle pour une famille prise au hasard ? »
+
+::: {.vivante titre="Qui subit le plus d'inflation ?"}
+**Des millions de codes-barres.** Jaravel étudie les ventes du commerce de détail aux États-Unis de 2004 à 2015. Il sépare les ménages selon leur revenu. Chaque année, les prix payés par le cinquième le plus pauvre ont augmenté d'environ $0{,}66$ point de plus que ceux payés par le cinquième le plus riche. Sur l'ensemble de la consommation, l'écart est d'environ $0{,}37$ point.
+
+**Son explication.** Les entreprises créent plus de produits nouveaux pour les clients aisés. La concurrence y est plus forte, et les prix y montent moins vite.
+
+**Lien avec le chapitre.** Un écart d'un demi-point paraît petit. Répété pendant dix ans, il dépasse cinq pour cent de pouvoir d'achat.
+
+::: {.plusloin couleur="vivA"}
+Voir @Jaravel2019, pour les données et la méthode.
+:::
+:::
+
+## Un mois, un an, douze mois {#sec-pe-rythmes}
+
+### Trois questions, trois chiffres
+
+::: {#def-pe-rythmes}
+## Variation mensuelle, glissement, moyenne annuelle
+
+L'indice $I_t$ est mensuel.
+
+- La **variation mensuelle** compare un mois au précédent : $\dfrac{I_t}{I_{t-1}} - 1$.
+- Le **glissement annuel** compare un mois au même mois de l'année d'avant : $g_t = \dfrac{I_t}{I_{t-12}} - 1$.
+- La hausse **en moyenne annuelle** compare douze mois aux douze mois d'avant :
+$$m_t = \frac{I_t + I_{t-1} + \dots + I_{t-11}}{I_{t-12} + I_{t-13} + \dots + I_{t-23}} - 1 .$$
+:::
+
+L'ONS appelle ce dernier nombre le **rythme d'inflation annuel**.
+
+::: {#thm-pe-glissements}
+## La moyenne annuelle est une moyenne des douze derniers glissements
+
+$$m_t = \sum_{k=0}^{11} \omega_k\,g_{t-k}, \qquad \omega_k = \frac{I_{t-12-k}}{I_{t-12} + \dots + I_{t-23}} .$$
+Les poids $\omega_k$ sont positifs et leur somme est $1$. La moyenne annuelle est donc comprise entre le plus petit et le plus grand des douze glissements.
+:::
+
+::: {.proof}
+Par définition, $I_{t-k} = I_{t-12-k}\,(1 + g_{t-k})$. On additionne pour $k = 0, \dots, 11$, puis on divise par la somme des douze anciens indices, notée $S$ :
+$$\frac{\sum_k I_{t-k}}{S} = \frac{\sum_k I_{t-12-k}}{S} + \sum_k \frac{I_{t-12-k}}{S}\,g_{t-k} = 1 + \sum_k \omega_k\,g_{t-k} .$$
+:::
+
+**Ce que cela explique.** Le glissement regarde le **présent**. La moyenne annuelle garde la **mémoire** d'une année entière. Quand l'inflation change vite, les deux chiffres s'éloignent, et peuvent même avoir des signes contraires.
+
+::: {#exm-pe-glissement}
+## Des prix qui baissent, une inflation positive
+
+Pour calculer à la main, on suppose une année de quatre trimestres. L'an dernier, l'indice valait $100$, $100$, $104$ et $108$. Cette année, il vaut $108$, $108$, $106$ et $104$. Calculer les quatre glissements et la moyenne annuelle.
+:::
+
+**Résolution.** Glissements : $+8\,\%$, $+8\,\%$, $+1{,}9\,\%$ et $104/108 - 1 \approx -3{,}7\,\%$. Moyenne annuelle : $\dfrac{108 + 108 + 106 + 104}{100 + 100 + 104 + 108} - 1 = \dfrac{426}{412} - 1 \approx +3{,}4\,\%$.
+
+**Résultat.** Au dernier trimestre, les prix sont **plus bas** qu'un an plus tôt. Et l'inflation « de l'année » est de $+3{,}4\,\%$. Les deux phrases sont exactes (@fig-pe-glissement). Un article qui cite l'une sans l'autre laisse croire à une erreur.
+
+::: {#fig-pe-glissement}
+
+```{=latex}
+\begin{tikzpicture}[x=1.35cm, y=0.3cm, font=\small]
+  \draw[axe] (0.4,98) -- (8.9,98) node[right] {trimestre};
+  \draw[axe] (0.4,98) -- (0.4,110.5) node[above] {indice};
+  \foreach \v in {100,104,108} {\node[left] at (0.4,\v) {\v}; \draw[grisA!30, line width=0.3pt] (0.4,\v) -- (8.7,\v);}
+  \draw[line width=1.5pt, vertA] (1,100) -- (2,100) -- (3,104) -- (4,108);
+  \draw[line width=1.5pt, coulMac] (4,108) -- (5,108) -- (6,108) -- (7,106) -- (8,104);
+  \foreach \a/\b in {1/100,2/100,3/104,4/108} \node[pt=vertA] at (\a,\b) {};
+  \foreach \a/\b in {5/108,6/108,7/106,8/104} \node[pt=coulMac] at (\a,\b) {};
+  \draw[dashed, vertA, line width=1pt] (0.7,103) -- (4.4,103) node[right, xshift=1mm, yshift=-2mm] {moyenne : 103};
+  \draw[dashed, coulMac, line width=1pt] (4.7,106.5) -- (8.4,106.5) node[right] {106,5};
+  \node[below] at (2.5,97.6) {l'an dernier}; \node[below] at (6.5,97.6) {cette année};
+  \draw[repere] (4,108) -- (4,98); \draw[repere] (8,104) -- (8,98);
+\end{tikzpicture}
+```
+
+Le niveau moyen de cette année dépasse celui de l'an dernier, alors que le dernier point est plus bas que celui d'il y a un an.
+
+:::
+
+::: {.attention titre="Deux erreurs fréquentes"}
+**Multiplier par douze.** Une hausse de $1\,\%$ par mois ne fait pas $12\,\%$ par an, mais $1{,}01^{12} - 1 \approx 12{,}7\,\%$. Les hausses se multiplient (@def-ma-taux).
+
+**Oublier l'effet de base.** Si les prix ont bondi il y a un an, le glissement baisse ce mois-ci, même si rien ne se passe aujourd'hui : le mois de départ est devenu plus haut. On parle d'**effet de base**. Avant de commenter un glissement, il faut regarder les **deux** bouts.
+:::
+
+## Ce que vaut vraiment un salaire {#sec-pe-reel}
+
+::: {#def-pe-reel}
+## Grandeur réelle
+
+Une grandeur **nominale** est exprimée en dinars de l'année. La grandeur **réelle** correspondante est divisée par l'indice des prix. Elle mesure ce que ces dinars permettent d'**acheter** : le **pouvoir d'achat**.
+:::
+
+::: {#prp-pe-reel}
+## Salaire réel et taux d'intérêt réel
+
+On note $\pi$ l'inflation de la période.
+
+1. Si le salaire nominal croît de $s$, le salaire réel croît de $\dfrac{1+s}{1+\pi} - 1$.
+2. Si une épargne rapporte le taux nominal $i$, son pouvoir d'achat croît du **taux d'intérêt réel** $r$, avec $1 + r = \dfrac{1+i}{1+\pi}$.
+
+Dans les deux cas, pour de petits taux, on peut soustraire : $s - \pi$, ou $i - \pi$.
+:::
+
+::: {.proof}
+Un salaire $W$ achète $W/I$ paniers. Après un an, il en achète $\dfrac{W(1+s)}{I(1+\pi)}$. Le rapport des deux est $\dfrac{1+s}{1+\pi}$. Le raisonnement est le même pour une somme placée. L'approximation vient de $\dfrac{1+s}{1+\pi} - 1 = \dfrac{s - \pi}{1 + \pi}$.
+:::
+
+::: {#exm-pe-nadia}
+## La réponse à Nadia
+
+Trois questions. (a) Calculer la variation du salaire réel de Nadia. (b) Quel salaire aurait gardé son pouvoir d'achat ? (c) Elle place $100$ à $4\,\%$. Que devient son épargne en pouvoir d'achat ?
+:::
+
+**Résolution.** *(a)* $\dfrac{1{,}08}{1{,}11} - 1 \approx -2{,}7\,\%$. Ses $540$ dinars achètent ce que $540/1{,}11 \approx 486{,}5$ achetaient un an plus tôt.
+
+*(b)* $500 \times 1{,}11 = 555$.
+
+*(c)* Elle récupère $104$, qui valent $104/1{,}11 \approx 93{,}7$ dinars de l'année $0$. Le taux réel est d'environ $-6{,}3\,\%$. La soustraction donnerait $4 - 11 = -7\,\%$, un peu trop.
+
+**Résultat.** Son salaire a augmenté, et elle s'est appauvrie. Son épargne a rapporté un intérêt, et elle a fondu. Le problème du début est résolu pour moitié.
+
+::: {.interpretation titre="Qui perd, qui gagne ?"}
+Une inflation imprévue ne détruit pas seulement du pouvoir d'achat : elle le **déplace**. Celui qui a prêté de l'argent à taux fixe est remboursé en dinars qui valent moins. Celui qui a emprunté y gagne exactement ce que l'autre perd. C'est encore la règle des soldes du @sec-ma-soldes.
+:::
+
+## Ce que l'indice mesure mal {#sec-pe-biais}
+
+### Un même panier, ou un même niveau de vie ?
+
+Quand le poulet devient cher, on achète des œufs. Le panier fixe ne le sait pas : il continue d'acheter du poulet.
+
+::: {#prp-pe-konus}
+## L'indice à panier fixe ne sous-estime pas le coût d'un même niveau de vie
+
+On suppose qu'une famille choisit librement son panier. L'année $0$, elle achète $q$. Aux prix de l'année $1$, soit $D^*$ la plus petite dépense qui lui assure un niveau de vie au moins aussi bon. Alors
+$$D^* \leq p_1 \cdot q .$$
+L'indice de Laspeyres, $\dfrac{p_1 \cdot q}{p_0 \cdot q}$, est donc supérieur ou égal au rapport $\dfrac{D^*}{p_0 \cdot q}$.
+:::
+
+::: {.proof}
+L'ancien panier $q$ assure par définition le même niveau de vie, puisque c'est le même panier. Il coûte $p_1 \cdot q$ aux nouveaux prix. La plus petite dépense possible ne peut pas dépasser celle d'une solution qui convient.
+:::
+
+::: {#exm-pe-substitution}
+## Poulet et œufs
+
+Une famille achète $10$ kg de poulet à $4$ et $10$ plateaux d'œufs à $4$. Elle juge qu'un kilo de poulet et un plateau d'œufs se valent. Le poulet passe à $6$. Calculer la hausse à panier fixe, puis la hausse de la dépense nécessaire pour vivre aussi bien.
+:::
+
+**Résolution.** Dépense de départ : $80$. À panier fixe : $60 + 40 = 100$, soit $+25\,\%$. Mais $20$ plateaux d'œufs coûtent $80$ : la famille vit aussi bien, à son propre jugement, sans dépenser plus. La hausse est de $0\,\%$.
+
+**Résultat.** L'exemple est extrême, car peu de biens se remplacent aussi bien. Il montre le sens de l'erreur : à panier fixe, l'indice est un **maximum**.
+
+### Quatre difficultés
+
+- **La substitution.** On vient de la voir. Plus le panier est ancien, plus elle compte.
+- **La qualité.** Un téléphone coûte plus cher que celui d'il y a dix ans, mais il fait bien plus de choses. Quelle part de la hausse est une vraie hausse de prix ?
+- **Les produits nouveaux.** Un panier ancien ignore ce qui n'existait pas.
+- **Les prix administrés.** Quand l'État fixe un prix sous le coût, l'indice reste stable. Mais le coût n'a pas disparu : il est payé par l'impôt, ou par une file d'attente.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {.critique titre="De combien l'indice se trompe-t-il ?"}
+**L'estimation la plus célèbre.** En 1996, la commission Boskin juge que l'indice des prix des États-Unis surestime la hausse du coût de la vie de $1{,}1$ point par an, avec une fourchette de $0{,}8$ à $1{,}6$ [@Boskin1996]. L'enjeu est immense, car les retraites et les impôts suivent cet indice.
+
+**Les objections.** Ce chiffre repose en partie sur des jugements, surtout pour la qualité. Dix ans plus tard, Gordon, qui était membre de la commission, réexamine le résultat ; il montre que l'indice a aussi **sous-estimé** certaines hausses pendant une partie du siècle [@Gordon2006].
+
+**La conclusion prudente.** L'indice est une bonne mesure du prix d'un panier. Ce n'est qu'une approximation du coût de la vie. Et rien ne permet de transporter le chiffre de $1{,}1$ point d'un pays à un autre.
+:::
+
+::: {.portrait nom="Alexandre Konüs" dates="1895 – 1990" lieux="Moscou" initiales="AK" image="images/portraits/konus.jpg" index="Konüs, Alexandre"}
+**Le même panier ou la même vie ?** Alexandre Konüs naît à Moscou en 1895. Il sort en 1920 de l'Institut coopératif de Moscou, comme statisticien. De 1923 à 1930, il travaille sur les indices de prix à l'Institut de conjoncture que dirige Kondratiev, où Slutsky est son collègue. En 1924, il y publie un article sur le « vrai » indice du coût de la vie. Le texte est en russe ; il faut attendre 1939 pour qu'*Econometrica* le traduise. Konüs meurt à Moscou en 1990.
+
+**Lien avec le chapitre.** La @prp-pe-konus est la version la plus simple de son idée : comparer des dépenses à **niveau de vie** égal.
+
+::: {.plusloin}
+Voir @Konus1939, @DiewertZelenyuk2025 et la notice « Konüs » du *New Palgrave Dictionary of Economics*.
+:::
+:::
+
+L'indice des prix à la consommation et le déflateur du PIB (@def-pi-volume) répondent à deux questions différentes.
+
+| | Prix à la consommation | Déflateur du PIB |
+|:--|:--|:--|
+| Quels biens ? | ceux que les familles achètent | ceux que le pays produit |
+| Importations | comptées | non comptées |
+| Machines, exportations | non comptées | comptées |
+| Quantités | celles de l'année de base (Laspeyres) | celles de l'année (Paasche) |
+| Publication | chaque mois | avec les comptes, plus tard |
+
+: Deux mesures des prix {#tbl-pe-deflateur tbl-colwidths="[26,37,37]"}
+
+::: {#exm-pe-deflateur}
+## Deux mesures, deux histoires
+
+En Algérie, l'ONS publie pour 2022, 2023 et 2024 la hausse du déflateur du PIB, $22{,}9\,\%$, $1{,}0\,\%$ et $3{,}4\,\%$, et celle des prix de la consommation des ménages dans les comptes, $10{,}1\,\%$, $8{,}2\,\%$ et $4{,}8\,\%$ [@ONS1067, p. 19 à 24]. Comparer les hausses cumulées.
+:::
+
+**Résolution.** Déflateur du PIB : $1{,}229 \times 1{,}010 \times 1{,}034 \approx 1{,}283$. Consommation des ménages : $1{,}101 \times 1{,}082 \times 1{,}048 \approx 1{,}248$.
+
+**Résultat.** Sur trois ans, les deux hausses sont voisines : $28\,\%$ et $25\,\%$. Année par année, elles n'ont rien à voir. En 2023, le déflateur du PIB est presque immobile, car le prix du pétrole baisse ; les familles, elles, paient $8{,}2\,\%$ de plus. Celui qui lit le déflateur du PIB pour parler du pouvoir d'achat se trompe d'indice.
+
+## Qui est chômeur ? {#sec-pe-emploi}
+
+### Trois cases, pas deux
+
+On croit souvent qu'une personne travaille ou qu'elle est au chômage. Il y a une troisième case, et c'est la plus grande.
+
+::: {#def-pe-chomage}
+## Occupés, chômeurs, inactifs
+
+On observe la **population en âge de travailler**, d'effectif $N$ (en général, $15$ ans et plus).
+
+- Est **occupée** ($E$) une personne qui a travaillé au moins une heure pendant la semaine de référence, ou qui a un emploi dont elle est absente.
+- Est **chômeuse** ($U$) une personne sans emploi, **disponible** pour travailler, et qui a **cherché** activement un emploi, en général au cours des quatre dernières semaines.
+- Est **inactive** toute autre personne : étudiants, retraités, personnes au foyer, et ceux qui ont cessé de chercher.
+
+La **population active** est $L = E + U$.
+:::
+
+Cette définition vient de la Conférence internationale des statisticiens du travail [@BIT1982]. Elle est stricte. Une heure de travail suffit pour ne plus être chômeur. Et ne pas chercher suffit pour ne pas l'être.
+
+::: {#thm-pe-taux}
+## Trois taux, une seule relation
+
+On note
+$$\underbrace{a = \frac{L}{N}}_{\text{taux d'activité}} \qquad \underbrace{u = \frac{U}{L}}_{\text{taux de chômage}} \qquad \underbrace{\varepsilon = \frac{E}{N}}_{\text{taux d'emploi}} .$$
+Alors
+$$\varepsilon = a\,(1 - u) .$$
+:::
+
+::: {.proof}
+$\dfrac{E}{N} = \dfrac{L}{N} \times \dfrac{E}{L}$, et $\dfrac{E}{L} = \dfrac{L - U}{L} = 1 - u$.
+:::
+
+**Attention au dénominateur.** Le taux de chômage divise par les **actifs**. Les deux autres taux divisent par **toute** la population en âge de travailler. C'est là que se cache le problème de Karim.
+
+::: {#exm-pe-ville}
+## La petite ville
+
+$N = 200$, $E = 88$, $U = 12$. Calculer les trois taux et vérifier la relation.
+:::
+
+**Résolution.** $L = 100$. Taux d'activité : $100/200 = 50\,\%$. Taux de chômage : $12/100 = 12\,\%$. Taux d'emploi : $88/200 = 44\,\%$. Vérification : $0{,}50 \times 0{,}88 = 0{,}44$ (@fig-pe-cases).
+
+**Résultat.** « $12\,\%$ de chômage » ne veut pas dire que $88\,\%$ des gens travaillent. Dans cette ville, $44\,\%$ des personnes en âge de travailler ont un emploi.
+
+::: {#fig-pe-cases}
+
+```{=latex}
+\begin{tikzpicture}[x=0.062cm, y=0.9cm, font=\small]
+  \fill[vertA!70] (0,0) rectangle (88,1); \fill[coulMac!80] (88,0) rectangle (100,1); \fill[grisA!25] (100,0) rectangle (200,1);
+  \draw[white, line width=1.2pt] (88,0) -- (88,1) (100,0) -- (100,1);
+  \node[white] at (44,0.5) {\textbf{88} occupés}; \node[white] at (94,0.5) {\textbf{12}}; \node at (150,0.5) {\textbf{100} inactifs};
+  \draw[decorate, decoration={brace, amplitude=5pt}] (0,1.12) -- node[above=5pt] {100 actifs : le dénominateur du chômage} (100,1.12);
+  \draw[decorate, decoration={brace, mirror, amplitude=5pt}] (0,-0.12) -- node[below=5pt] {200 personnes en âge de travailler : le dénominateur de l'emploi} (200,-0.12);
+  \draw[repere] (94,1) -- (112,2.05) node[right] {12 chômeurs};
+\end{tikzpicture}
+```
+
+Les trois cases de la petite ville. Le chômage et l'emploi n'ont pas le même dénominateur.
+
+:::
+
+### Karim cesse de chercher
+
+::: {#prp-pe-decourage}
+## Le découragement fait baisser le chômage
+
+Si $x$ chômeurs cessent de chercher, avec $0 < x \leq U$ et $E > 0$, alors le taux de chômage baisse, et le taux d'emploi ne change pas.
+:::
+
+::: {.proof}
+Le nouveau taux est $\dfrac{U - x}{L - x}$. Or $1 - \dfrac{U - x}{L - x} = \dfrac{E}{L - x} > \dfrac{E}{L} = 1 - u$. Donc le taux baisse. Le taux d'emploi $E/N$ ne contient ni $U$ ni $L$ : il est inchangé.
+:::
+
+::: {#exm-pe-karim}
+## Moins de chômage, pas un emploi de plus
+
+Dans la petite ville, quatre chômeurs se découragent, dont Karim. Calculer les trois taux.
+:::
+
+**Résolution.** $U = 8$ et $L = 96$. Chômage : $8/96 \approx 8{,}3\,\%$. Activité : $48\,\%$. Emploi : $88/200 = 44\,\%$.
+
+**Résultat.** Le chômage passe de $12\,\%$ à $8{,}3\,\%$, et **personne** n'a trouvé de travail. La seconde moitié du problème est résolue. Le taux de chômage est exact ; c'est son commentaire qui était faux.
+
+::: {#exm-pe-espoir}
+## Contre-exemple : plus d'emplois, plus de chômage
+
+Une usine s'installe et crée $6$ emplois. La nouvelle fait revenir $15$ inactifs sur le marché du travail. Les $6$ emplois sont pourvus. Calculer les taux.
+:::
+
+**Résolution.** $E = 94$, $L = 115$, $U = 21$. Chômage : $21/115 \approx 18{,}3\,\%$. Emploi : $94/200 = 47\,\%$.
+
+**Résultat.** Le chômage augmente de six points, alors que la situation s'améliore. Il ne faut donc jamais lire le taux de chômage **seul**. On le lit avec le taux d'emploi.
+
+::: {.attention titre="Le halo autour du chômage"}
+Entre le chômeur et l'inactif, la frontière est floue. Les statisticiens appellent **halo** les personnes sans emploi qui voudraient travailler, mais à qui il manque une condition de la définition : elles ne cherchent plus, ou ne sont pas disponibles tout de suite. Karim est dans le halo. Compter le halo ne remplace pas le taux de chômage ; cela montre ce qu'il laisse de côté.
+:::
+
+## Le chômage est un bassin {#sec-pe-flux}
+
+### Entrer et sortir
+
+Le mois dernier, il y avait $12$ chômeurs ; ce mois-ci, encore $12$. Sont-ce les mêmes ? Peut-être pas. Comme la dette et le capital du chapitre 1, le chômage est un **stock**. Des flux le remplissent et le vident.
+
+::: {#def-pe-flux}
+## Taux de séparation et taux de retour à l'emploi
+
+On suppose la population active constante. Chaque mois :
+
+- une part $s$ des occupés perd ou quitte son emploi : c'est le **taux de séparation** ;
+- une part $f$ des chômeurs trouve un emploi : c'est le **taux de retour à l'emploi**.
+:::
+
+Si $u_t$ est le taux de chômage du mois $t$, alors $1 - u_t$ est la part des occupés, et
+$$u_{t+1} = u_t + s\,(1 - u_t) - f\,u_t .$$
+
+Pour la petite ville, prenons $s = 2\,\%$ et $f = 18\,\%$. La @fig-pe-bassins montre les flux du premier mois.
+
+::: {#fig-pe-bassins}
+
+```{=latex}
+\begin{tikzpicture}[font=\small]
+  \draw[line width=1.1pt, vertA] (0,2.1) -- (0,0) -- (3.6,0) -- (3.6,2.1);
+  \fill[vertA!22] (0.03,0.03) rectangle (3.57,1.7);
+  \node[align=center] at (1.8,0.85) {\textbf{occupés}\\ 88};
+  \draw[line width=1.1pt, coulMac] (7.6,2.1) -- (7.6,0) -- (10.4,0) -- (10.4,2.1);
+  \fill[coulMac!22] (7.63,0.03) rectangle (10.37,0.75);
+  \node[align=center] at (9,1.35) {\textbf{chômeurs}\\ 12};
+  \draw[-{Stealth[length=2.6mm]}, line width=1.4pt, coulMac] (3.8,1.35) -- node[above] {$2\,\% \times 88 = 1{,}76$} (7.4,1.35);
+  \draw[-{Stealth[length=2.6mm]}, line width=1.8pt, vertA] (7.4,0.5) -- node[below] {$18\,\% \times 12 = 2{,}16$} (3.8,0.5);
+\end{tikzpicture}
+```
+
+Il sort du chômage un peu plus de personnes qu'il n'en entre : le bassin baisse de $0{,}40$.
+
+:::
+
+### Où le niveau s'arrête
+
+::: {#thm-pe-stationnaire}
+## Le taux de chômage stationnaire
+
+On suppose $0 < s < 1$ et $0 < f < 1$. Il existe un seul taux qui se reproduit de mois en mois :
+$$u^* = \frac{s}{s + f} .$$
+Quel que soit le point de départ, $u_t - u^* = (1 - s - f)^t\,(u_0 - u^*)$, et $u_t$ tend vers $u^*$.
+:::
+
+::: {.proof}
+*Existence et unicité.* $u = u + s(1 - u) - f\,u$ équivaut à $s = (s + f)\,u$.
+
+*Écart.* L'équation s'écrit $u_{t+1} = s + q\,u_t$, avec $q = 1 - s - f$. On a aussi $u^* = s + q\,u^*$. On soustrait : $u_{t+1} - u^* = q\,(u_t - u^*)$. L'écart est une suite géométrique.
+
+*Limite.* Comme $0 < s + f < 2$, on a $-1 < q < 1$, donc $q^t$ tend vers $0$.
+:::
+
+::: {#exm-pe-convergence}
+## La petite ville pendant quelques mois
+
+Avec $s = 0{,}02$, $f = 0{,}18$ et $u_0 = 0{,}12$ : calculer $u^*$, puis $u_1$, $u_2$ et $u_3$ de deux façons.
+:::
+
+**Résolution.** $u^* = 0{,}02/0{,}20 = 10\,\%$ et $q = 0{,}8$.
+
+*Mois par mois.* $u_1 = 0{,}02 + 0{,}8 \times 0{,}12 = 0{,}116$ ; $u_2 = 0{,}02 + 0{,}8 \times 0{,}116 = 0{,}1128$ ; $u_3 = 0{,}11024$.
+
+*Par la formule.* $u_3 = 0{,}10 + 0{,}8^3 \times 0{,}02 = 0{,}10 + 0{,}512 \times 0{,}02 = 0{,}11024$.
+
+**Résultat.** Chaque mois, l'écart avec $10\,\%$ perd un cinquième. Il est divisé par deux en trois mois environ, puisque $0{,}8^3 \approx 0{,}51$. À l'arrivée, les flux ne s'arrêtent pas : chaque mois, $1{,}8$ personne entre et $1{,}8$ sort. Le niveau est calme, l'eau circule.
+
+::: {#fig-pe-convergence}
+
+```{=latex}
+\begin{tikzpicture}[x=0.78cm, y=0.36cm, font=\small]
+  \draw[axe] (0,3) -- (12.8,3) node[right] {mois};
+  \draw[axe] (0,3) -- (0,13.2) node[above] {chômage, en \%};
+  \foreach \v in {4,6,8,10,12} {\node[left] at (0,\v) {\v}; \draw[grisA!30, line width=0.3pt] (0,\v) -- (12.4,\v);}
+  \foreach \t in {0,3,6,9,12} \node[below] at (\t,3) {\t};
+  \draw[dashed, line width=1pt, grisA] (0,10) -- (12.4,10) node[right] {$u^* = 10$};
+  \foreach \t in {0,...,12} {\node[pt=coulMac] at (\t,{10+2*0.8^\t}) {}; \node[pt=vertA] at (\t,{10-6*0.8^\t}) {};}
+  \draw[coulMac, line width=1.2pt] plot[domain=0:12, samples=60] (\x,{10+2*0.8^\x});
+  \draw[vertA, line width=1.2pt] plot[domain=0:12, samples=60] (\x,{10-6*0.8^\x});
+  \node[right] at (0.5,12.4) {départ à 12}; \node[right] at (1.5,4.6) {départ à 4};
+\end{tikzpicture}
+```
+
+Deux villes, les mêmes flux, deux départs. Elles vont vers le même taux.
+
+:::
+
+### La même chose avec une matrice
+
+On suit les deux bassins à la fois. La colonne « occupés » dit où vont les occupés ; la colonne « chômeurs » dit où vont les chômeurs :
+$$\begin{pmatrix} 1 - u_{t+1} \\ u_{t+1} \end{pmatrix} = \begin{pmatrix} 1 - s & f \\ s & 1 - f \end{pmatrix} \begin{pmatrix} 1 - u_t \\ u_t \end{pmatrix} .$$
+Pour la petite ville, le premier mois :
+$$\begin{pmatrix} 0{,}98 & 0{,}18 \\ 0{,}02 & 0{,}82 \end{pmatrix} \begin{pmatrix} 0{,}88 \\ 0{,}12 \end{pmatrix} = \begin{pmatrix} 0{,}8624 + 0{,}0216 \\ 0{,}0176 + 0{,}0984 \end{pmatrix} = \begin{pmatrix} 0{,}884 \\ 0{,}116 \end{pmatrix} .$$
+Chaque colonne a pour somme $1$ : personne ne disparaît. L'intérêt de la matrice est qu'elle accepte d'autres cases. On peut ajouter les inactifs, et Karim ne sortira plus du calcul.
+
+::: {.interpretation titre="Complément facultatif : les valeurs propres"}
+On note $M$ cette matrice. Alors $M \begin{pmatrix} f \\ s \end{pmatrix} = \begin{pmatrix} f \\ s \end{pmatrix}$ : le vecteur $(f, s)$ ne bouge pas. En le divisant par $s + f$, on retrouve $u^*$. Et $M \begin{pmatrix} 1 \\ -1 \end{pmatrix} = (1 - s - f) \begin{pmatrix} 1 \\ -1 \end{pmatrix}$. Les deux valeurs propres sont donc $1$, qui donne l'**état final**, et $1 - s - f$, qui donne la **vitesse**.
+:::
+
+### Le même taux, deux vies
+
+::: {#prp-pe-duree}
+## Combien de temps dure le chômage ?
+
+Si, chaque mois, un chômeur trouve un emploi avec la probabilité $f$, sans que sa durée passée compte, il reste en moyenne $\dfrac{1}{f}$ mois au chômage.
+:::
+
+::: {.proof}
+Soit $d$ la durée moyenne. Un premier mois s'écoule. Puis, avec la probabilité $1 - f$, il est encore chômeur et se retrouve dans la même situation. Donc $d = 1 + (1 - f)\,d$, d'où $d = 1/f$. Cette durée est finie, car la probabilité d'attendre plus de $t$ mois, $(1 - f)^t$, décroît géométriquement.
+:::
+
+::: {#exm-pe-duree}
+## Deux villes à 10 %
+
+La ville A a $s = 2\,\%$ et $f = 18\,\%$. La ville B a $s = 0{,}5\,\%$ et $f = 4{,}5\,\%$. Comparer.
+:::
+
+**Résolution.** Taux stationnaires : $0{,}02/0{,}20 = 10\,\%$ et $0{,}005/0{,}05 = 10\,\%$. Durées : $1/0{,}18 \approx 5{,}6$ mois et $1/0{,}045 \approx 22$ mois.
+
+**Résultat.** Le même taux de chômage, et deux mondes. En A, beaucoup de gens passent par le chômage, peu de temps. En B, peu de gens y tombent, mais ils y restent presque deux ans. Une politique qui aide à chercher vite n'aura pas le même effet dans les deux villes.
+
+::: {.critique titre="Ce que le bassin ne dit pas"}
+**Les entrées ou les sorties ?** Pendant une récession, le chômage monte-t-il parce que les gens perdent leur emploi, ou parce qu'ils n'en retrouvent pas ? Pour les États-Unis, Shimer attribue depuis 1948 les trois quarts des variations au retour à l'emploi [@Shimer2012]. D'autres économistes trouvent que les pertes d'emploi comptent aussi beaucoup [@ElsbyMichaelsSolon2007]. Le débat porte sur les données et sur la méthode.
+
+**Des taux donnés.** Ici, $s$ et $f$ tombent du ciel. Le théorème dit où conduisent ces taux. Il ne dit pas **pourquoi** ils ont cette valeur, ni comment les changer. C'est une règle de comptabilité, pas encore une théorie du chômage. Et elle oublie les inactifs.
+:::
+
+## Application : les prix de 2026, l'emploi de 2024 {#sec-pe-algerie}
+
+Les prix viennent de l'**indice n° 371** de l'Office national des statistiques (ONS), celui d'octobre 2026 [@ONS371]. Ce sont des données **observées** et publiées. Pour l'emploi, la dernière enquête que nous avons trouvée est celle d'octobre 2024 ; nous n'avons pas eu le tableau complet de l'ONS, et chaque chiffre est cité avec sa source.
+
+### De quoi est fait l'indice d'Alger
+
+L'ONS suit $261$ articles, représentés par $791$ variétés. Les poids viennent d'une enquête auprès de $12\,150$ ménages sur leurs dépenses de l'année **2000**. L'indice vaut $100$ en 2001.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.donnees titre="Les prix à la consommation à Alger, octobre 2026"}
+
+| Groupe | Poids (‰) | Indice | Hausse sur un an | Contribution (points) |
+|:---|--:|--:|--:|--:|
+| Alimentation, boissons | $430{,}9$ | $331{,}57$ | $11{,}48\,\%$ | $5{,}18$ |
+| Habillement, chaussures | $74{,}5$ | $301{,}31$ | $2{,}77\,\%$ | $0{,}21$ |
+| Logement, charges | $92{,}9$ | $178{,}64$ | $0{,}85\,\%$ | $0{,}05$ |
+| Meubles, ameublement | $49{,}6$ | $228{,}81$ | $3{,}42\,\%$ | $0{,}13$ |
+| Santé, hygiène | $62{,}0$ | $252{,}98$ | $1{,}02\,\%$ | $0{,}06$ |
+| Transports, communication | $158{,}5$ | $231{,}18$ | $0{,}59\,\%$ | $0{,}08$ |
+| Éducation, culture, loisirs | $45{,}2$ | $217{,}70$ | $1{,}73\,\%$ | $0{,}06$ |
+| Divers | $86{,}4$ | $637{,}53$ | $23{,}14\,\%$ | $3{,}65$ |
+| **Ensemble** | $\mathbf{1\,000}$ | $\mathbf{310{,}52}$ | $\mathbf{9{,}42\,\%}$ | $\mathbf{9{,}42}$ |
+
+: Base 100 en 2001. Hausse d'octobre 2025 à octobre 2026 {#tbl-pe-ipc tbl-colwidths="[34,15,15,18,18]"}
+
+Source : ONS, *Indice des prix à la consommation*, n° 371 [@ONS371]. Contributions calculées par nous.
+:::
+
+::: {#exm-pe-algeripc}
+## Refaire le calcul de l'ONS
+
+Trois questions. (a) Retrouver l'indice général à partir des huit groupes. (b) Calculer la moyenne des huit hausses avec les poids de la première colonne. (c) Expliquer l'écart avec $9{,}42\,\%$.
+:::
+
+**Résolution.** *(a)* D'après le @thm-pe-moyenne : $0{,}4309 \times 331{,}57 + 0{,}0745 \times 301{,}31 + \dots + 0{,}0864 \times 637{,}53 \approx 310{,}52$. C'est exactement le nombre publié.
+
+*(b)* $0{,}4309 \times 11{,}48 + \dots + 0{,}0864 \times 23{,}14 \approx 7{,}64\,\%$.
+
+*(c)* On trouve presque deux points de moins que l'ONS. L'ONS a raison ; c'est notre calcul qui est faux. Les poids sont ceux du **départ**, et il faut les mettre à jour (@prp-pe-poids). Le groupe « Divers » valait $517{,}7$ en octobre 2025, contre $283{,}8$ pour l'ensemble. Son poids effectif n'est pas $8{,}6\,\%$, mais $8{,}64 \times 517{,}7/283{,}8 \approx 15{,}8\,\%$.
+
+**Résultat.** Voilà le piège annoncé à la @sec-pe-panier, sur de vraies données. Avec les bons poids, le groupe « Divers » apporte $15{,}8\,\% \times 23{,}14 \approx 3{,}65$ points, soit près de quatre dixièmes de l'inflation. La publication ne détaille pas ce groupe : on ne peut pas dire ici quel produit a monté.
+
+### Qui fait l'inflation ?
+
+Six groupes sur huit ont augmenté de moins de $4\,\%$. L'alimentation et les « Divers » font à eux seuls $8{,}83$ points sur $9{,}42$ (@fig-pe-contributions).
+
+::: {#fig-pe-contributions fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.45cm, y=0.62cm, font=\small]
+  \draw[grisA, line width=0.8pt] (0,-0.6) -- (0,6.6);
+  \foreach \i/\n/\v/\l/\g/\c in {6/Produits frais/4.92/{4,92}/{20,4\,\%}/vertA,5/Aliments industriels/0.27/{0,27}/{1,3\,\%}/vertA,4/Divers/3.65/{3,65}/{23,1\,\%}/orangeA,3/Habillement/0.21/{0,21}/{2,8\,\%}/grisA,2/Meubles/0.13/{0,13}/{3,4\,\%}/grisA,1/Quatre autres groupes/0.24/{0,24}/{}/grisA} {
+    \fill[\c!75] (0,\i-0.32) rectangle (\v,\i+0.32); \node[left] at (-0.08,\i) {\n}; \node[right] at (\v,\i) {\l}; \node[grisA] at (6.6,\i) {\g};}
+  \node[left, font=\small\bfseries] at (-0.08,0) {Ensemble}; \node[right, font=\small\bfseries] at (0,0) {9,42 points}; \node[grisA, font=\small\bfseries] at (6.6,0) {9,4\,\%};
+  \node[grisA, font=\footnotesize] at (6.6,6.85) {hausse propre};
+\end{tikzpicture}
+```
+
+Contributions à la hausse des prix à Alger, d'octobre 2025 à octobre 2026, en points. Source : ONS, indice n° 371 ; contributions calculées par nous. Les deux premières lignes font l'alimentation ; leur somme diffère de $0{,}01$ de celle du tableau, à cause des arrondis.
+
+:::
+
+**Le poids des produits frais.** Viandes, œufs, poissons, légumes et fruits ont augmenté de $20{,}35\,\%$. Ils apportent plus de la moitié de l'inflation. Quelques prix relevés : la pomme de terre blanche passe de $60{,}5$ à $97{,}9$ dinars le kilo en un an ($+61{,}8\,\%$), et la viande de mouton de $2\,500$ à $3\,000$ dinars ($+20\,\%$). Mais en un seul mois, de septembre à octobre, la même pomme de terre a **baissé** de $14{,}7\,\%$.
+
+**Une famille modeste.** Prenons une famille d'Alger qui consacre $60\,\%$ de son budget d'octobre 2025 à l'alimentation. Le reste de son panier augmente comme la moyenne des autres groupes. Alors son inflation est d'environ $10{,}0\,\%$, contre $9{,}4\,\%$ en moyenne. L'hypothèse est la nôtre : l'ONS ne publie pas d'indice par niveau de revenu.
+
+### Deux chiffres pour la même année
+
+En octobre 2026, l'ONS publie deux inflations : $+9{,}4\,\%$ en glissement, et $+5{,}8\,\%$ pour le « rythme annuel ». Un an plus tôt, la presse rapportait $-1{,}2\,\%$ en glissement et $+1{,}7\,\%$ pour le rythme annuel [@AlgerieEco2025ipc].
+
+| | Octobre 2025 | Octobre 2026 |
+|:--|--:|--:|
+| Glissement annuel (un mois contre un mois) | $-1{,}2\,\%$ | $+9{,}4\,\%$ |
+| Rythme annuel (douze mois contre douze mois) | $+1{,}7\,\%$ | $+5{,}8\,\%$ |
+
+: Deux mesures de l'inflation à Alger. Sources : @ONS371 pour 2026 ; presse, d'après l'ONS, pour 2025 {#tbl-pe-rythmes tbl-colwidths="[50,25,25]"}
+
+En octobre 2025, les deux chiffres avaient des signes contraires. L'@exm-pe-glissement n'était donc pas une curiosité d'école. En octobre 2026, le rythme annuel est encore loin du glissement : il contient des mois anciens, où les prix montaient peu. Le @thm-pe-glissements le dit : tant que les nouveaux glissements dépassent la moyenne, celle-ci continue de monter.
+
+**Alger n'est pas l'Algérie.** L'indice national, relevé dans dix-sept villes et villages, donne $+7{,}6\,\%$ sur un an, et non $+9{,}4\,\%$. Sur le seul mois d'octobre, les prix montent de $0{,}2\,\%$ à Alger et baissent de $0{,}7\,\%$ dans l'ensemble (@fig-pe-indices). Il faut toujours dire de quel indice on parle.
+
+::: {#fig-pe-indices fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.82cm, y=0.1cm, font=\small]
+  \draw[axe] (-0.3,278) -- (12.9,278) node[right] {mois};
+  \draw[axe] (-0.3,278) -- (-0.3,337) node[above] {indice, 2001 = 100};
+  \foreach \v in {280,290,300,310,320,330} {\node[left] at (-0.3,\v) {\v}; \draw[grisA!30, line width=0.3pt] (-0.3,\v) -- (12.5,\v);}
+  \draw[line width=1.5pt, vertA] plot coordinates {(0,305.9) (1,308.7) (2,307.8) (3,311.3) (4,314.7) (5,325.3) (6,324.2) (7,326.1) (8,324.9) (9,322.9) (10,327.1) (11,331.5) (12,329.0)};
+  \draw[line width=1.5pt, coulMac] plot coordinates {(0,283.8) (1,287.9) (2,288.3) (3,292.2) (4,293.6) (5,303.9) (6,305.2) (7,306.1) (8,305.9) (9,303.6) (10,307.2) (11,310.0) (12,310.5)};
+  \foreach \t/\l in {0/O,1/N,2/D,3/J,4/F,5/M,6/A,7/M,8/J,9/J,10/A,11/S,12/O} \node[below] at (\t,278) {\l};
+  \node[right] at (12.55,329.3) {national}; \node[right] at (12.55,310.8) {Alger};
+\end{tikzpicture}
+```
+
+Indice général des prix, d'octobre 2025 à octobre 2026. Le saut de mars est visible sur les deux courbes. Que la courbe nationale soit plus haute ne veut pas dire que la vie y soit plus chère qu'à Alger. Source : ONS, indice n° 371.
+
+:::
+
+### Ce que l'indice permet de calculer, et ce qu'il ne dit pas
+
+**Le salaire.** Un salarié d'Alger dont le salaire n'a pas bougé entre octobre 2025 et octobre 2026 a perdu $1 - 1/1{,}0942 \approx 8{,}6\,\%$ de pouvoir d'achat. Il aurait fallu l'augmenter de $9{,}4\,\%$ pour le maintenir.
+
+**Le long terme.** Depuis 2001, les prix ont été multipliés par $3{,}1$. Cent dinars d'octobre 2026 achètent ce qu'achetaient $32$ dinars en 2001.
+
+```{=latex}
+\needspace{6\baselineskip}
+```
+
+**Trois limites.**
+
+1. *Un panier de l'an 2000.* Les poids ont plus de vingt-cinq ans. Le téléphone mobile et l'abonnement à internet étaient alors très rares. La @prp-pe-konus dit que l'indice à panier fixe est un maximum pour une famille qui choisit librement ; elle ne donne pas la taille de l'écart.
+2. *Des prix administrés.* Le logement et les transports augmentent de moins de $1\,\%$. Une partie de ces prix est fixée ou aidée par l'État. L'indice mesure ce que paient les familles, non ce que coûte le service.
+3. *Les saisons.* Pour les fruits et légumes frais, l'ONS emploie un panier différent chaque mois. Il avertit lui-même que la comparaison de deux mois différents n'est pas une variation pure des prix. Corrigé des saisons, l'indice d'octobre baisse de $0{,}3\,\%$ au lieu de monter de $0{,}2\,\%$.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### L'emploi en octobre 2024
+
+::: {.donnees titre="Les trois cases de l'Algérie, octobre 2024 (premiers résultats)"}
+
+| | Ensemble | Hommes | Femmes |
+|:--|--:|--:|--:|
+| Occupés (milliers) | $12\,055$ | $9\,696$ | $2\,359$ |
+| Chômeurs (milliers) | $1\,759$ | $955$ | $804$ |
+| Actifs (milliers) | $13\,814$ | $10\,651$ | $3\,163$ |
+| Taux d'activité | $41{,}7\,\%$ | $63{,}9\,\%$ | $19{,}2\,\%$ |
+| Taux de chômage | $12{,}7\,\%$ | $9{,}0\,\%$ | $25{,}4\,\%$ |
+| Taux d'emploi | $36{,}4\,\%$ | $58{,}2\,\%$ | $14{,}3\,\%$ |
+
+: Population de $15$ ans et plus {#tbl-pe-emploi tbl-colwidths="[34,22,22,22]"}
+
+Source : ONS, enquête *Activité, emploi et chômage*, citée par la presse [@AlgerieEco2025emploi]. Les effectifs des hommes et les chômeurs par sexe sont calculés par nous, par différence.
+:::
+
+**Vérifier la relation.** Ensemble : $0{,}417 \times (1 - 0{,}127) \approx 0{,}364$. Femmes : $0{,}192 \times (1 - 0{,}254) \approx 0{,}143$. Les taux publiés sont cohérents entre eux.
+
+**Lire les trois taux ensemble.** Le chômage des femmes est presque trois fois celui des hommes. Mais le chiffre le plus important est ailleurs : moins d'une femme sur cinq est active. La plupart des femmes sans emploi ne sont donc **pas** comptées au chômage. Avec le seul taux de chômage, on ne les verrait pas.
+
+**Le halo.** La même enquête compte $1\,984\,000$ personnes dans le halo, plus que de chômeurs. Près de trois sur dix disent qu'il n'y a pas d'emploi, ou qu'elles ont déjà cherché sans succès. Ce sont les Karim du pays. En ajoutant le halo aux chômeurs et aux actifs, la part des personnes à qui il manque un emploi devient $\dfrac{1\,759 + 1\,984}{13\,814 + 1\,984} \approx 23{,}7\,\%$. Ce n'est pas « le vrai taux de chômage ». C'est la réponse à une autre question.
+
+```{=latex}
+\needspace{21\baselineskip}
+```
+
+::: {.critique titre="De 12,7 % à 9,7 % en une semaine"}
+**Les faits.** Fin février 2025, la presse publie le taux de $12{,}7\,\%$. Le 6 mars, un communiqué de l'ONS donne $9{,}7\,\%$ pour l'année 2024 [@ONSemploi2024].
+
+**L'explication de l'ONS**, d'après la presse [@AlgerieEco2025revision]. Environ $337\,000$ personnes s'étaient déclarées en recherche d'emploi, alors qu'elles avaient un travail informel ou n'avaient jamais travaillé ; l'ONS pense que beaucoup voulaient surtout garder l'allocation chômage. S'y ajoutent environ $70\,000$ emplois créés au dernier trimestre et non captés par l'enquête.
+
+**Ce que l'on peut vérifier.** Supposons que les $337\,000$ passent toutes de chômeurs à occupés, et que les $70\,000$ emplois soient pris par des chômeurs. Il reste $1\,759 - 337 - 70 = 1\,352$ milliers de chômeurs. On obtient $1\,352/13\,814 \approx 9{,}8\,\%$, tout près du chiffre publié. Si on les retire de la population active, on obtient $1\,352/13\,477 \approx 10{,}0\,\%$. Mais ces hypothèses sont les **nôtres** : les articles consultés ne détaillent pas le calcul de l'ONS.
+
+**La leçon.** Trois points de chômage dépendent ici d'une **frontière** : que faire de celui qui travaille sans être déclaré et qui cherche mieux ? Avant de comparer deux taux, il faut comparer leurs définitions.
+:::
+
+**Ce qui manque.** L'enquête donne un stock, non des flux : on ne connaît ni $s$ ni $f$. On sait seulement que $59{,}3\,\%$ des chômeurs cherchent depuis un an ou plus. L'Algérie ressemblerait donc plutôt à la ville B de l'@exm-pe-duree qu'à la ville A. C'est un indice, non une mesure.
+
+## Vérifier en R, puis en Python {#sec-pe-code}
+
+Le code refait les calculs du chapitre, puis ceux de l'ONS. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: pe-panier-r
+hausse <- c(10, 5, 25)
+W <- matrix(c(.6, .3, .1,
+              .2, .5, .3), 2, byrow = TRUE)   # une ligne par famille
+drop(W %*% hausse)                 # attendu : 10 12
+mean(W %*% hausse)                 # attendu : 11
+round(100 * (c(salaire = 1.08, epargne = 1.04) / 1.11 - 1), 1)
+# attendu : -2.7 -6.3
+```
+
+```{r}
+#| label: pe-ipc-r
+# ONS, indice des prix à la consommation n° 371, Alger
+poids  <- c(430.9, 74.5, 92.9, 49.6, 62.0, 158.5, 45.2, 86.4) / 1000
+indice <- c(331.57, 301.31, 178.64, 228.81, 252.98, 231.18,
+            217.70, 637.53)                   # octobre 2026
+h <- c(11.48, 2.77, 0.85, 3.42, 1.02, 0.59, 1.73, 23.14)
+round(sum(poids * indice), 2)                 # attendu : 310.52
+round(sum(poids * h), 2)                      # le piège : 7.64
+avant <- indice / (1 + h / 100)               # octobre 2025
+maj <- poids * avant / sum(poids * avant)     # poids mis à jour
+round(100 * maj, 1)
+# attendu : 45.2 7.7 5.8 3.9 5.5 12.8 3.4 15.8
+round(maj * h, 2)
+# attendu : 5.18 0.21 0.05 0.13 0.06 0.08 0.06 3.65
+round(sum(maj * h), 2)                        # attendu : 9.42
+```
+
+```{r}
+#| label: pe-emploi-r
+# milliers de personnes, octobre 2024
+E <- c(ensemble = 12055, femmes = 2359)
+L <- c(ensemble = 13814, femmes = 3163)
+round(100 * (1 - E / L), 1)                   # attendu : 12.7 25.4
+U <- L[["ensemble"]] - E[["ensemble"]]
+round(100 * c(halo = (U + 1984) / (L[["ensemble"]] + 1984),
+              revise = (U - 337 - 70) / L[["ensemble"]]), 1)
+# attendu : 23.7 9.8
+```
+
+### En Python
+
+```{python}
+#| label: pe-glissement-python
+import numpy as np
+
+avant = np.array([100, 100, 104, 108])
+apres = np.array([108, 108, 106, 104])
+g = apres / avant - 1                      # les glissements
+poids = avant / avant.sum()
+print((100 * g).round(1))                  # attendu : 8 8 1.9 -3.7
+print((100 * (poids @ g)).round(1))        # attendu : 3.4
+```
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+```{python}
+#| label: pe-flux-python
+s, f = 0.02, 0.18
+M = np.array([[1 - s, f], [s, 1 - f]])
+x = np.array([0.88, 0.12])
+for mois in range(1, 4):
+    x = M @ x
+    print(mois, x.round(5))
+# attendu, chômage : 0.116 0.1128 0.11024
+print(np.linalg.matrix_power(M, 60)[1].round(4))   # attendu : 0.1 0.1
+print(np.sort(np.linalg.eigvals(M).real).round(2))      # attendu : 0.8 1
+```
+
+Dans `matrix_power(M, 60)`, les deux colonnes sont devenues égales : après soixante mois, on ne sait plus d'où l'on est parti.
+
+```{python}
+#| label: pe-alger-python
+# indice d'Alger, d'octobre 2025 à octobre 2026
+I = np.array([283.80, 287.90, 288.28, 292.18, 293.60, 303.90, 305.24,
+              306.07, 305.89, 303.56, 307.24, 310.04, 310.52])
+v = I[1:] / I[:-1]                         # douze variations mensuelles
+print((100 * (v.prod() - 1)).round(1))     # attendu : 9.4
+print((100 * (v.max() - 1)).round(1))      # mars, attendu : 3.5
+print((100 * (1 - 1 / v.prod())).round(1)) # attendu : 8.6
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-pe-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Comment résumer les prix ? | $I_t = \sum w_i\,I_{i,t}$ | parts du budget de base | @thm-pe-moyenne |
+| Et entre deux dates ? | poids $w_i\,I_{i,s}/I_s$ | mis à jour | @prp-pe-poids |
+| L'inflation est-elle la même pour tous ? | une moyenne, une voix par dinar | mêmes prix pour tous | @thm-pe-familles |
+| Glissement ou moyenne ? | $m_t = \sum \omega_k\,g_{t-k}$ | douze derniers mois | @thm-pe-glissements |
+| Que vaut un salaire ? | $\frac{1+s}{1+\pi} - 1$ | prix de son panier | @prp-pe-reel |
+| Chômage et emploi ? | $\varepsilon = a\,(1-u)$ | mêmes définitions | @thm-pe-taux |
+| Où va le chômage ? | $u^* = \frac{s}{s+f}$ | flux et actifs constants | @thm-pe-stationnaire |
+
+: Les résultats du chapitre et leurs conditions {#tbl-pe-synthese tbl-colwidths="[27,28,26,19]"}
+
+::: {.retenir titre="À retenir du chapitre"}
+- Un indice des prix est une moyenne pondérée. Tout est dans les poids.
+- Chaque famille a son inflation. L'indice général est plus proche de celles qui dépensent le plus.
+- Le glissement regarde le présent, la moyenne annuelle garde la mémoire. Il faut dire lequel on cite.
+- Un chômeur est sans emploi, disponible, et il cherche. S'il cesse de chercher, le taux baisse.
+- Le chômage est un stock. Le même taux peut cacher un chômage court ou un chômage long.
+:::
+
+**Retour au problème.** Le salaire de Nadia a augmenté de $8\,\%$ et son panier de $11\,\%$ : elle a perdu $2{,}7\,\%$ de pouvoir d'achat. Karim n'a pas trouvé de travail : il a changé de case. Les deux nouvelles du journal étaient exactes. Il leur manquait un dénominateur.
+
+**Ce qui n'est pas établi.** On sait maintenant mesurer la production, les prix et l'emploi. On ne sait pas encore ce qui les relie. Pourquoi les entreprises n'embauchent-elles pas Karim ? Que se passe-t-il quand Nadia, plus pauvre, dépense moins ? Le chapitre 4 commence à répondre, en suivant l'argent dans le circuit.
+
+## Questions de compréhension {#sec-pe-questions}
+
+1. L'inflation passe de $9\,\%$ à $4\,\%$. Les prix baissent-ils ?
+2. L'indice de l'habillement est $301$ et celui des transports $231$. S'habiller coûte-t-il plus cher que se déplacer ?
+3. Une étudiante travaille deux heures par semaine et cherche un emploi à plein temps. Est-elle chômeuse au sens de la définition internationale ?
+4. Le taux de chômage baisse et le taux d'emploi baisse aussi. Que s'est-il sans doute passé ?
+5. Une banque sert $6\,\%$ sur un livret. Est-ce un bon placement ?
+6. Le taux de chômage est resté à $10\,\%$ pendant dix ans. Ce sont donc toujours les mêmes chômeurs. Vrai ou faux ?
+
+**Réponses.**
+
+1. Non. Ils montent encore, mais moins vite. Le **niveau** des prix ne baisse que si l'inflation est négative.
+2. On ne peut pas le savoir. L'un a plus **augmenté** que l'autre depuis 2001, c'est tout.
+3. Non : une heure de travail suffit pour être occupée. Elle est en **sous-emploi**, une autre catégorie.
+4. Des chômeurs ont cessé de chercher, plus vite que l'emploi ne baissait (@prp-pe-decourage).
+5. Cela dépend de l'inflation. À $9{,}4\,\%$, le taux réel est d'environ $-3{,}1\,\%$ (@prp-pe-reel).
+6. Faux. Un stock constant peut se renouveler sans cesse (@exm-pe-convergence). Pour trancher, il faut connaître les flux, ou la durée.
+
+## Exercices corrigés {#sec-pe-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-pe-t1}
+## Changer d'année de base
+
+On remplace l'indice $I_t$ par $J_t = 100\,I_t/I_b$, qui vaut $100$ à la date $b$. Montrer que l'inflation entre deux dates ne change pas. Les écarts en points, eux, changent-ils ?
+:::
+
+**Solution.** $J_t/J_s = I_t/I_s$ : le facteur $100/I_b$ se simplifie. Mais $J_t - J_s = \dfrac{100}{I_b}\,(I_t - I_s)$ change. Il ne faut donc jamais lire une hausse en « points d'indice » comme un pourcentage. Ce changement d'année de référence ne modifie pas les poids du panier.
+
+::: {#exr-pe-t2}
+## Quand toutes les familles ont la même inflation
+
+Montrer que, si tous les prix augmentent dans la même proportion, toutes les familles ont la même inflation. La réciproque est-elle vraie ?
+:::
+
+**Solution.** Si $g_i = g$ pour tout $i$, alors $\sum_i w_{hi}\,g = g$. Réciproque : fausse en général. Si toutes les familles ont le même budget, elles ont la même inflation, même quand les prix montent différemment.
+
+::: {#exr-pe-t3}
+## L'écart entre deux familles
+
+Il n'y a que deux postes. La famille A consacre la part $w_A$ à l'alimentation, et la famille B la part $w_B$. Montrer que l'écart de leurs inflations est $(w_A - w_B)(g_1 - g_2)$, où $g_1$ est la hausse de l'alimentation et $g_2$ celle du reste.
+:::
+
+**Solution.** $\pi_A = w_A\,g_1 + (1 - w_A)\,g_2 = g_2 + w_A\,(g_1 - g_2)$, et de même pour B. On soustrait. Il faut donc **deux** conditions pour que l'inflation soit inégale : des budgets différents et des hausses différentes.
+
+::: {#exr-pe-t4}
+## L'erreur de la soustraction
+
+Montrer que $r - (i - \pi) = -\,r\,\pi$. En déduire que, si $\pi > 0$, la soustraction exagère toujours la distance entre le taux réel et zéro.
+:::
+
+**Solution.** $(1 + r)(1 + \pi) = 1 + i$ donne $r + \pi + r\,\pi = i$. Donc $i - \pi = r + r\,\pi = r\,(1 + \pi)$. Comme $1 + \pi > 1$, $i - \pi$ a le même signe que $r$ et il est plus éloigné de zéro.
+
+::: {#exr-pe-t5}
+## L'effet de base
+
+On note $\mu_t$ la variation mensuelle et $g_t$ le glissement annuel. Montrer que $\dfrac{1 + g_t}{1 + g_{t-1}} = \dfrac{1 + \mu_t}{1 + \mu_{t-12}}$. À quelle condition le glissement baisse-t-il ?
+:::
+
+**Solution.** $1 + g_t = \dfrac{I_t}{I_{t-12}}$ et $1 + g_{t-1} = \dfrac{I_{t-1}}{I_{t-13}}$. Le quotient est $\dfrac{I_t}{I_{t-1}} \times \dfrac{I_{t-13}}{I_{t-12}}$. Le glissement baisse si et seulement si $\mu_t < \mu_{t-12}$. Les prix peuvent donc monter ce mois-ci et le glissement baisser.
+
+::: {#exr-pe-t6}
+## Un taux national est une moyenne
+
+La population active est faite de plusieurs groupes. Montrer que le taux de chômage national est la moyenne des taux des groupes, pondérée par leur part dans la population **active**. Vérifier avec les hommes et les femmes en Algérie.
+:::
+
+**Solution.** $u = \dfrac{\sum U_k}{L} = \sum \dfrac{L_k}{L} \times \dfrac{U_k}{L_k}$. En octobre 2024, les femmes font $22{,}9\,\%$ des actifs : $0{,}229 \times 25{,}4 + 0{,}771 \times 9{,}0 \approx 12{,}8\,\%$, soit $12{,}7\,\%$ aux arrondis près. Les poids sont les actifs, non la population.
+
+::: {#exr-pe-t7}
+## Emploi et chômage montent ensemble
+
+Le taux d'activité passe de $a$ à $a'$ et le taux de chômage de $u$ à $u'$. À quelle condition le taux d'emploi augmente-t-il ? Vérifier avec l'@exm-pe-espoir.
+:::
+
+**Solution.** $a'(1 - u') > a(1 - u)$, soit $\dfrac{a'}{a} > \dfrac{1 - u}{1 - u'}$. Dans l'exemple : $a'/a = 115/100 = 1{,}15$, et $0{,}88/(94/115) \approx 1{,}077$. La condition est vérifiée, bien que $u' > u$.
+
+::: {#exr-pe-t8}
+## Le niveau et la vitesse
+
+Dans le @thm-pe-stationnaire, montrer que $u^*$ ne dépend que du rapport $f/s$, alors que la vitesse ne dépend que de la somme $s + f$. Que se passe-t-il si $s + f = 1$ ?
+:::
+
+**Solution.** $u^* = \dfrac{1}{1 + f/s}$. L'écart est multiplié chaque mois par $1 - (s + f)$. Si $s + f = 1$, l'écart est nul dès le premier mois. Deux pays peuvent donc avoir le même chômage à long terme et des vitesses très différentes : c'est le cas des villes A et B.
+
+```{=latex}
+\needspace{6\baselineskip}
+```
+
+::: {#exr-pe-t9}
+## Une population active qui grandit
+
+Chaque mois, la population active augmente du taux $n > 0$, et les nouveaux venus commencent tous par le chômage. Montrer que le taux stationnaire devient $u^* = \dfrac{s + n}{s + f + n}$, et qu'il augmente avec $n$ si $f > 0$.
+:::
+
+**Solution.** En nombres : $U_{t+1} = (1 - f)\,U_t + s\,E_t + n\,L_t$. On divise par $L_{t+1} = (1 + n)\,L_t$ : $u_{t+1} = \dfrac{(1 - f)\,u_t + s\,(1 - u_t) + n}{1 + n}$. À l'état stationnaire, $(1 + n)\,u = (1 - f - s)\,u + s + n$, d'où $(s + f + n)\,u = s + n$. Et $1 - u^* = \dfrac{f}{s + f + n}$ baisse quand $n$ augmente. Un pays jeune a donc plus de chômage, à flux égaux.
+
+### Calculer
+
+::: {#exr-pe-n1}
+## Un panier de trois biens
+
+Une famille achète $20$ kg de pain à $3$, $10$ litres d'huile à $6$ et $4$ kg de viande à $20$. L'année suivante, les prix sont $3{,}3$, $7{,}5$ et $21$. Calculer l'inflation par le panier, puis par les poids, et les contributions.
+:::
+
+**Solution.** Dépenses : $60 + 60 + 80 = 200$ ; puis $66 + 75 + 84 = 225$. Inflation : $12{,}5\,\%$. Poids : $30\,\%$, $30\,\%$, $40\,\%$. Hausses : $10\,\%$, $25\,\%$, $5\,\%$. Contributions : $3$ ; $7{,}5$ ; $2$. Total : $12{,}5$ points. L'huile fait plus de la moitié de l'inflation.
+
+::: {#exr-pe-n2}
+## Des poids à mettre à jour
+
+Deux postes ont chacun un poids de $50\,\%$ à la base. Leurs indices sont aujourd'hui $400$ et $100$. Demain, le premier augmente encore de $10\,\%$, le second ne bouge pas. Calculer l'inflation avec les poids de base, puis la vraie.
+:::
+
+**Solution.** Poids de base : $5\,\%$. Vrai calcul : l'indice passe de $250$ à $0{,}5 \times 440 + 0{,}5 \times 100 = 270$, soit $+8\,\%$. Le poids mis à jour est $0{,}5 \times 400/250 = 80\,\%$.
+
+::: {#exr-pe-n3}
+## Trois familles
+
+Les hausses sont $12\,\%$ (alimentation), $3\,\%$ (logement) et $6\,\%$ (reste). Les budgets sont $(0{,}7 ; 0{,}2 ; 0{,}1)$, $(0{,}4 ; 0{,}3 ; 0{,}3)$ et $(0{,}2 ; 0{,}4 ; 0{,}4)$, pour des dépenses de $100$, $200$ et $500$. Calculer les trois inflations par un produit matriciel, puis l'indice général et la moyenne simple.
+:::
+
+**Solution.** $\begin{pmatrix} 0{,}7 & 0{,}2 & 0{,}1 \\ 0{,}4 & 0{,}3 & 0{,}3 \\ 0{,}2 & 0{,}4 & 0{,}4 \end{pmatrix} \begin{pmatrix} 12 \\ 3 \\ 6 \end{pmatrix} = \begin{pmatrix} 9{,}6 \\ 7{,}5 \\ 6{,}0 \end{pmatrix}$. Indice général : $\dfrac{100 \times 9{,}6 + 200 \times 7{,}5 + 500 \times 6}{800} \approx 6{,}8\,\%$. Moyenne simple : $7{,}7\,\%$. Deux familles sur trois ont une inflation supérieure à l'indice.
+
+::: {#exr-pe-n4}
+## Deux semestres
+
+L'indice moyen des semestres est $100$ et $110$ l'an dernier, puis $115$ et $112$ cette année. Calculer les deux glissements et la moyenne annuelle. Écrire deux titres exacts et contraires.
+:::
+
+**Solution.** Glissements : $+15\,\%$ et $+1{,}8\,\%$. Moyenne annuelle : $227/210 - 1 \approx +8{,}1\,\%$. Titre 1 : « Les prix n'augmentent presque plus. » Titre 2 : « L'inflation annuelle dépasse $8\,\%$. » Vérification : $\dfrac{100 \times 15 + 110 \times 1{,}818}{210} \approx 8{,}1$.
+
+::: {#exr-pe-n5}
+## Un prêt entre voisins
+
+Samia prête $1\,000$ à Omar pour un an, à $7\,\%$. L'inflation prévue est $3\,\%$ ; elle est en fait de $10\,\%$. Calculer le taux réel prévu, le taux réel obtenu, et ce que Samia perd en pouvoir d'achat par rapport à ce qu'elle attendait. Qui le gagne ?
+:::
+
+**Solution.** Prévu : $1{,}07/1{,}03 - 1 \approx 3{,}9\,\%$. Obtenu : $1{,}07/1{,}10 - 1 \approx -2{,}7\,\%$. En dinars du départ : $1\,038{,}8$ attendus, $972{,}7$ reçus, soit $66{,}1$ de moins. Omar rembourse exactement ces $66{,}1$ de moins : c'est lui qui gagne.
+
+::: {#exr-pe-n6}
+## Une région
+
+Une région compte $500\,000$ personnes de $15$ ans et plus, dont $210\,000$ occupées et $30\,000$ au chômage. (a) Calculer les trois taux. (b) $8\,000$ chômeurs se découragent. Recalculer. (c) Combien d'emplois faudrait-il pour porter le taux d'emploi à $45\,\%$ ?
+:::
+
+**Solution.** (a) Activité : $48\,\%$. Chômage : $12{,}5\,\%$. Emploi : $42\,\%$. (b) Chômage : $22/232 \approx 9{,}5\,\%$. Activité : $46{,}4\,\%$. Emploi : $42\,\%$. (c) $0{,}45 \times 500\,000 = 225\,000$, soit $15\,000$ emplois de plus.
+
+::: {#exr-pe-n7}
+## Suivre le bassin
+
+$s = 3\,\%$, $f = 27\,\%$, $u_0 = 4\,\%$. Calculer $u^*$, puis $u_1$, $u_2$ et $u_3$ avec la matrice. Combien de mois faut-il pour que l'écart tombe sous un point ?
+:::
+
+**Solution.** $u^* = 0{,}03/0{,}30 = 10\,\%$ et $q = 0{,}7$. $\begin{pmatrix} 0{,}97 & 0{,}27 \\ 0{,}03 & 0{,}73 \end{pmatrix} \begin{pmatrix} 0{,}96 \\ 0{,}04 \end{pmatrix} = \begin{pmatrix} 0{,}942 \\ 0{,}058 \end{pmatrix}$ ; puis $u_2 = 0{,}0706$ et $u_3 = 0{,}07942$. L'écart est $6 \times 0{,}7^t$ points : $1{,}01$ pour $t = 5$ et $0{,}71$ pour $t = 6$. Il faut six mois.
+
+::: {#exr-pe-n8}
+## Deux politiques
+
+Une ville a $s = 2\,\%$ et $f = 18\,\%$. Une première politique ramène $s$ à $1{,}5\,\%$. Une seconde porte $f$ à $24\,\%$. Comparer les taux stationnaires, les durées moyennes et les entrées mensuelles pour $1\,000$ actifs.
+:::
+
+**Solution.** Première : $1{,}5/19{,}5 \approx 7{,}7\,\%$ ; durée $5{,}6$ mois ; entrées $0{,}015 \times 923 \approx 13{,}8$. Seconde : $2/26 \approx 7{,}7\,\%$ ; durée $4{,}2$ mois ; entrées $0{,}02 \times 923 \approx 18{,}5$. Le taux est le même, car $f/s = 12$ dans les deux cas. La première protège les emplois ; la seconde raccourcit l'attente.
+
+::: {#exr-pe-n9}
+## L'effet de base à Alger
+
+En octobre 2026, le glissement est $9{,}42\,\%$. Les prix ont monté de $0{,}15\,\%$ en octobre 2026 et de $0{,}8\,\%$ en octobre 2025 (ONS, n° 371). Trouver le glissement de septembre 2026. Que conclure ?
+:::
+
+**Solution.** D'après l'@exr-pe-t5, $1 + g_{sept} = 1{,}0942 \times \dfrac{1{,}008}{1{,}0015} \approx 1{,}101$ : environ $+10{,}1\,\%$. Le glissement a donc baissé en un mois, alors que les prix ont continué de monter. C'est un effet de base : la hausse d'octobre 2025 est sortie de la fenêtre.
+
+### Sujets d'examen
+
+::: {#exr-pe-s1}
+## Sujet 1 (1 heure)
+
+Dans un pays, le budget moyen se partage ainsi : alimentation $50\,\%$, logement $30\,\%$, transports $20\,\%$. Dans l'année, ces prix augmentent de $8\,\%$, $2\,\%$ et $12\,\%$.
+
+1. Calculer l'inflation et les contributions.
+2. Une famille modeste a pour budget $(0{,}7 ; 0{,}2 ; 0{,}1)$, une famille aisée $(0{,}3 ; 0{,}4 ; 0{,}3)$. Calculer leurs inflations par un produit matriciel. Expliquer pourquoi elles sont si proches.
+3. Tous les salaires augmentent de $5\,\%$. Calculer la variation du salaire réel moyen.
+4. L'année suivante, seule l'alimentation augmente, de $10\,\%$. Un journaliste annonce $5\,\%$ d'inflation. Corriger.
+:::
+
+**Solution.** *1.* Contributions : $4$ ; $0{,}6$ ; $2{,}4$. Inflation : $7{,}0\,\%$.
+
+*2.* Les inflations sont :
+$$\begin{pmatrix} 0{,}7 & 0{,}2 & 0{,}1 \\ 0{,}3 & 0{,}4 & 0{,}3 \end{pmatrix} \begin{pmatrix} 8 \\ 2 \\ 12 \end{pmatrix} = \begin{pmatrix} 7{,}2 \\ 6{,}8 \end{pmatrix} .$$
+La famille modeste souffre de l'alimentation, la famille aisée des transports : les deux effets se compensent presque.
+
+*3.* $1{,}05/1{,}07 - 1 \approx -1{,}9\,\%$.
+
+*4.* Le poids de l'alimentation est maintenant $0{,}5 \times 1{,}08/1{,}07 \approx 50{,}5\,\%$. L'inflation est $5{,}05\,\%$. Ici, l'erreur est négligeable, car les prix ont monté à des vitesses voisines pendant une seule année.
+
+::: {#exr-pe-s2}
+## Sujet 2 : commentaire (1 heure)
+
+« Le taux de chômage est passé de $12{,}7\,\%$ à $9{,}7\,\%$. Trois actifs sur cent ont donc trouvé un emploi. » Discuter cette affirmation à l'aide du chapitre et des données de la @sec-pe-algerie.
+:::
+
+**Éléments de solution.** *a.* Les deux chiffres portent sur la même enquête : le second est une **correction**, non une évolution. Personne n'a trouvé d'emploi « entre » les deux. *b.* Même entre deux dates, un taux de chômage peut baisser sans un seul emploi de plus : des chômeurs cessent de chercher (@prp-pe-decourage). *c.* Le chiffre à citer serait le taux d'emploi. *d.* L'écart vient surtout du classement de personnes qui ont un travail informel et déclarent chercher : c'est une question de frontière. *e.* À côté des chômeurs, près de deux millions de personnes sont dans le halo. *f.* Conclusion : avant de commenter une baisse, vérifier que la définition, la date et la population sont les mêmes.
+
+```{=latex}
+\setcounter{chapter}{6}
+```
