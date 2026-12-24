@@ -75,6 +75,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
 <script src="../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -197,6 +226,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#avant-propos" id="toc-avant-propos" class="nav-link active" data-scroll-target="#avant-propos">Avant-propos</a>
   <ul class="collapse">
   <li><a href="#comment-lire-ce-livre" id="toc-comment-lire-ce-livre" class="nav-link" data-scroll-target="#comment-lire-ce-livre">Comment lire ce livre</a></li>
+  <li><a href="#les-lettres-du-livre" id="toc-les-lettres-du-livre" class="nav-link" data-scroll-target="#les-lettres-du-livre">Les lettres du livre</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -244,71 +274,76 @@ ul.task-list li input[type="checkbox"] {
 <section id="avant-propos" class="level1 unnumbered">
 <h1 class="unnumbered">Avant-propos</h1>
 <p>Macroéconomie 1 est le premier cours de la bibliothèque de macroéconomie. Il s’adresse à des étudiants de première année et ne suppose que les mathématiques du secondaire. Il pose une question : pourquoi une économie peut-elle produire durablement moins que ce qu’elle pourrait ?</p>
-<p>Ce document contient dix chapitres : le premier, « Qu’est-ce que la macroéconomie ? », le deuxième, « Mesurer la production », le troisième, « Mesurer les prix et l’emploi », le quatrième, « Le circuit et ses fuites », le cinquième, « La consommation », le sixième, « L’investissement », le septième, « Le multiplicateur », le huitième, « L’État et son budget », le neuvième, « La monnaie et le taux d’intérêt », et le dixième, « L’équilibre IS-LM ». Le livre est complet.</p>
-<div id="tbl-plan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>Le livre a dix chapitres. Les trois premiers apprennent à <strong>regarder</strong> : une économie entière, sa production, ses prix, ses emplois. Les trois suivants suivent l’<strong>argent</strong> : le circuit, les familles, les entreprises. Les quatre derniers mettent tout <strong>ensemble</strong> : le multiplicateur, l’État, la monnaie, et leur équilibre.</p>
+<div id="tbl-plan" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[12,38,50]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-plan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tableau&nbsp;1: Le plan de Macroéconomie 1
 </figcaption>
 <div aria-describedby="tbl-plan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 38%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: center;">Chapitre</th>
 <th style="text-align: left;">Titre</th>
-<th style="text-align: left;">État</th>
+<th style="text-align: left;">La question du début</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">1</td>
 <td style="text-align: left;"><strong>Qu’est-ce que la macroéconomie ?</strong></td>
-<td style="text-align: left;"><strong>rédigé</strong></td>
+<td style="text-align: left;">Pourquoi ce qui réussit à une famille échoue-t-il quand toutes le font ?</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;">2</td>
 <td style="text-align: left;"><strong>Mesurer la production</strong></td>
-<td style="text-align: left;"><strong>rédigé</strong></td>
+<td style="text-align: left;">Le pays a-t-il produit <span class="math inline">\(480\)</span> ou <span class="math inline">\(220\)</span> ?</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: center;">3</td>
 <td style="text-align: left;"><strong>Mesurer les prix et l’emploi</strong></td>
-<td style="text-align: left;"><strong>rédigé</strong></td>
+<td style="text-align: left;">Un salaire qui monte peut-il appauvrir ?</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: center;">4</td>
 <td style="text-align: left;"><strong>Le circuit et ses fuites</strong></td>
-<td style="text-align: left;"><strong>rédigé</strong></td>
+<td style="text-align: left;">Où est passé le dinar ?</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: center;">5</td>
 <td style="text-align: left;"><strong>La consommation</strong></td>
-<td style="text-align: left;"><strong>rédigé</strong></td>
+<td style="text-align: left;">De quoi dépend ce que l’on consomme ?</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;"><strong>6</strong></td>
+<td style="text-align: center;">6</td>
 <td style="text-align: left;"><strong>L’investissement</strong></td>
-<td style="text-align: left;"><strong>rédigé</strong></td>
+<td style="text-align: left;">Faut-il acheter le four ?</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;"><strong>7</strong></td>
+<td style="text-align: center;">7</td>
 <td style="text-align: left;"><strong>Le multiplicateur</strong></td>
-<td style="text-align: left;"><strong>rédigé</strong></td>
+<td style="text-align: left;">Vingt dinars de plus : et après ?</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;"><strong>8</strong></td>
+<td style="text-align: center;">8</td>
 <td style="text-align: left;"><strong>L’État et son budget</strong></td>
-<td style="text-align: left;"><strong>rédigé</strong></td>
+<td style="text-align: left;">Le trou sera-t-il bouché ?</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;"><strong>9</strong></td>
+<td style="text-align: center;">9</td>
 <td style="text-align: left;"><strong>La monnaie et le taux d’intérêt</strong></td>
-<td style="text-align: left;"><strong>rédigé</strong></td>
+<td style="text-align: left;">D’où viennent ces cent dinars ?</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;"><strong>10</strong></td>
+<td style="text-align: center;">10</td>
 <td style="text-align: left;"><strong>L’équilibre IS-LM</strong></td>
-<td style="text-align: left;"><strong>rédigé</strong></td>
+<td style="text-align: left;">Les deux experts vont-ils se mettre d’accord ?</td>
 </tr>
 </tbody>
 </table>
@@ -399,6 +434,110 @@ Tableau&nbsp;2: Le système d’encadrés
 </figure>
 </div>
 <p>Tous les nombres des exemples et des exercices sont <strong>fictifs</strong>, sauf dans les encadrés de données, qui portent leur source.</p>
+</section>
+<section id="les-lettres-du-livre" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="les-lettres-du-livre">Les lettres du livre</h2>
+<p>En général, une lettre garde le même sens dans un chapitre. D’un chapitre à l’autre, quelques-unes changent de rôle, comme dans tous les livres d’économie. Le tableau dit lesquelles.</p>
+<div id="tbl-lettres" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[17,41,42]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lettres-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3: Les lettres, et leurs changements de rôle
+</figcaption>
+<div aria-describedby="tbl-lettres-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 41%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lettre</th>
+<th style="text-align: left;">Sens habituel</th>
+<th style="text-align: left;">Attention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(Y\)</span>, <span class="math inline">\(Y_d\)</span></td>
+<td style="text-align: left;">revenu, revenu après impôt</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(C\)</span>, <span class="math inline">\(I\)</span>, <span class="math inline">\(G\)</span>, <span class="math inline">\(T\)</span></td>
+<td style="text-align: left;">consommation, investissement, dépenses publiques, impôts nets</td>
+<td style="text-align: left;">au chapitre 6, <span class="math inline">\(C\)</span> est aussi le coût d’un projet</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(S\)</span></td>
+<td style="text-align: left;">épargne</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(X\)</span>, <span class="math inline">\(M\)</span></td>
+<td style="text-align: left;">exportations, importations</td>
+<td style="text-align: left;">aux chapitres 9 et 10, <span class="math inline">\(M\)</span> est la <strong>monnaie</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(A\)</span></td>
+<td style="text-align: left;">dépense autonome</td>
+<td style="text-align: left;">au chapitre 5, <span class="math inline">\(A\)</span> est le patrimoine d’une famille</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c\)</span></td>
+<td style="text-align: left;">propension marginale à consommer</td>
+<td style="text-align: left;">au chapitre 9, billets par dinar déposé</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(e\)</span></td>
+<td style="text-align: left;">propension marginale à dépenser</td>
+<td style="text-align: left;">au chapitre 8, <span class="math inline">\(e\)</span> est aussi le prix d’un dollar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(s\)</span></td>
+<td style="text-align: left;">au chapitre 10, la part qui fuit : <span class="math inline">\(1 - e\)</span></td>
+<td style="text-align: left;">au chapitre 3, taux de séparation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(t\)</span></td>
+<td style="text-align: left;">taux d’impôt</td>
+<td style="text-align: left;">en indice, <span class="math inline">\(t\)</span> est la date</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
+<td style="text-align: left;">multiplicateur</td>
+<td style="text-align: left;">au chapitre 5, part du revenu permanent consommée</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(r\)</span>, <span class="math inline">\(i\)</span></td>
+<td style="text-align: left;">taux d’intérêt réel, nominal</td>
+<td style="text-align: left;">égaux quand les prix ne bougent pas</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\rho\)</span></td>
+<td style="text-align: left;">taux de rendement d’un projet</td>
+<td style="text-align: left;">au chapitre 8, rapport <span class="math inline">\(\frac{1 + i}{1 + \gamma}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\pi\)</span>, <span class="math inline">\(g\)</span>, <span class="math inline">\(\gamma\)</span></td>
+<td style="text-align: left;">hausse des prix, croissance en volume, croissance en dinars</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(K\)</span>, <span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;">capital, usure</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(D\)</span>, <span class="math inline">\(d\)</span></td>
+<td style="text-align: left;">dette, dette rapportée au revenu</td>
+<td style="text-align: left;">au chapitre 9, <span class="math inline">\(D\)</span> est le total des dépôts ; au chapitre 10, <span class="math inline">\(d\)</span> mesure l’effet du taux sur l’investissement</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 
 
 </section>
