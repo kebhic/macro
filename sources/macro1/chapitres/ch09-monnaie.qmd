@@ -1,0 +1,916 @@
+# La monnaie et le taux d'intérêt {#sec-mo}
+
+::: {.epigraphe}
+« La façon dont les banques créent la monnaie est si simple que l'esprit refuse d'y croire. »
+
+Idée souvent reprise depuis J. K. Galbraith, *Money* (1975) ; reformulation libre
+:::
+
+## Le problème : cent dinars qui ne viennent de personne {#ouverture-mo .unnumbered}
+
+Yamina a enfin convaincu la banque. Le banquier tape sur son clavier. Sur le compte de Yamina, on lit maintenant $+100$ dinars. Elle peut payer son four.
+
+Elle rentre chez elle et raconte tout à son voisin. « Et ces $100$ dinars, demande-t-il, à qui les a-t-on pris ? » Elle réfléchit. Personne, ce matin-là, n'a eu $100$ dinars de moins sur son compte. Personne n'a apporté de billets.
+
+> **D'où viennent ces cent dinars ? Et qui a décidé que Yamina paierait $10\,\%$ ?**
+
+Le chapitre 4 a laissé la première question ouverte. Le chapitre 6 a laissé la seconde. Elles ont la même réponse, et elle tient dans deux colonnes de chiffres : le bilan d'une banque.
+
+::: {.enonce titre="Le fil rouge"}
+**Le pays.** On garde l'économie de référence : $Y = 400$. On y ajoute une banque centrale et des banques.
+
+- Les habitants ont $40$ dinars en **billets** et $100$ dinars sur des **dépôts** : la monnaie est $M = 140$.
+- Les banques ont prêté $90$. Elles gardent $10$ de **réserves** sur leur compte à la banque centrale.
+
+**La demande de monnaie.** À $Y$ et au taux $r$, les habitants veulent garder $L = 0{,}5\,Y - 1\,000\,r$ dinars.
+
+Tous ces nombres sont **fictifs**. La @sec-mo-algerie emploie les chiffres de la Banque d'Algérie.
+:::
+
+**Les moyens du chapitre.** Des additions dans un tableau, une suite géométrique, une petite matrice et une racine carrée. Aucune dérivée.
+
+**Statut des résultats.** Tous les énoncés sont démontrés, sous des hypothèses écrites.
+
+La @fig-mo-carte donne le plan.
+
+::: {#fig-mo-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faCoins\\[2pt]
+        \textbf{\ref*{sec-mo-monnaie} Monnaie}\\ billets\\ et dépôts};
+  \node[boite=vertA, text width=24mm, right=of a] (b) {\faPen\\[2pt]
+        \textbf{\ref*{sec-mo-pret} Le prêt}\\ il crée\\ le dépôt};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faLayerGroup\\[2pt]
+        \textbf{\ref*{sec-mo-multiplicateur} Jusqu'où ?}\\ base et\\ multiplicateur};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faWallet\\[2pt]
+        \textbf{\ref*{sec-mo-demande} Demande}\\ pourquoi garder\\ de l'argent ?};
+  \node[boite=orangeA, text width=24mm, below=of d] (e) {\faPercent\\[2pt]
+        \textbf{\ref*{sec-mo-taux} Le taux}\\ qui le fixe ?};
+  \node[boite=tealA, text width=24mm, below=of c] (f) {\faLock\\[2pt]
+        \textbf{\ref*{sec-mo-resiste} Obstacles}\\ taux nul, prix,\\ État};
+  \node[boite=orA, text width=24mm, below=of b] (g) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-mo-algerie} Algérie}\\ un tiers\\ en billets};
+  \node[boite=grisA, text width=24mm, below=of a] (h) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-mo-code} Vérifier}\\ R, puis Python};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'abord ceux qui créent la monnaie, puis ceux qui la gardent, puis le prix qui les accorde.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1898" lieu="Suède"}
+Knut Wicksell imagine un pays sans billets, où tout paiement passe par les livres des banques [@Wicksell1898].
+:::
+
+::: {.jalon an="1936" lieu="Cambridge"}
+Keynes fait du taux d'intérêt le prix que l'on paie à ceux qui acceptent de ne pas garder leur monnaie [@Keynes1936].
+:::
+
+::: {.jalon an="1952" lieu="Princeton"}
+Baumol traite l'argent du portefeuille comme un stock de marchandises, avec un coût de voyage et un coût de garde [@Baumol1952].
+:::
+
+::: {.jalon an="2007" lieu="Kenya"}
+Un opérateur de téléphone lance M-Pesa : on paie et l'on envoie de l'argent sans banque, par message [@JackSuri2014].
+:::
+
+::: {.jalon an="2014" lieu="Londres"}
+Trois économistes de la Banque d'Angleterre écrivent noir sur blanc que le prêt crée le dépôt [@McLeay2014].
+:::
+
+::: {.sources}
+Textes cités et leurs notices.
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Ce qu'est la monnaie {#sec-mo-monnaie}
+
+### Trois services
+
+Sans monnaie, Yamina devrait trouver un cordonnier qui a faim le jour où ses chaussures sont trouées. La monnaie rend trois services :
+
+- on **paie** avec elle, et tout le monde l'accepte ;
+- on **compte** avec elle : un seul prix par objet suffit ;
+- on la **garde** jusqu'à demain, au risque que les prix montent.
+
+Une maison se garde, mais ne paie pas le pain. Un ticket de bus paie un voyage, et rien d'autre.
+
+::: {#def-mo-monnaie}
+## Billets, dépôts, monnaie
+
+- Les **billets** (et les pièces) sont une dette de la banque centrale envers celui qui les tient.
+- Un **dépôt à vue** est une dette d'une banque envers son client, utilisable tout de suite.
+- La **monnaie** $M$ est la somme des deux, chez les habitants et les entreprises. Les billets qui dorment dans les coffres des banques n'en font pas partie.
+
+En ajoutant les dépôts à terme, bloqués pour un temps, on obtient une mesure plus large, notée M2.
+:::
+
+| | Dans la monnaie ? | Pourquoi |
+|:-----------------------------|:--------------|:----------------------------------|
+| Un billet dans la poche de Karim | oui | on paie avec |
+| Le même billet dans le coffre de la banque | non | il ne sert plus à un habitant |
+| Le compte courant de Yamina | oui | on paie avec |
+| Son livret bloqué un an | dans M2 seulement | il faut attendre |
+| Sa carte bancaire | non | c'est une clé, non de l'argent |
+| L'argent que la banque peut encore prêter | non | il n'existe pas encore |
+
+: Est-ce de la monnaie ? {#tbl-mo-quoi tbl-colwidths="[42,20,38]"}
+
+La dernière ligne est la plus importante du chapitre. Dans l'économie de référence, $M = 40 + 100 = 140$ dinars, pour un revenu de $400$ par an. Chaque dinar sert donc près de trois fois ($400/140 \approx 2{,}9$, @def-ci-vitesse).
+
+## Un prêt crée un dépôt {#sec-mo-pret}
+
+### Le bilan de la banque, ligne par ligne
+
+Un **bilan** a deux colonnes. À gauche, ce que l'on possède : c'est l'**actif**. À droite, ce que l'on doit : c'est le **passif**. Les deux totaux sont toujours égaux.
+
+::: {#exm-mo-four}
+## Le four, vu de la banque
+
+La banque de Yamina a $1\,000$ de crédits, $100$ de réserves et $1\,100$ de dépôts. (a) Elle prête $100$ à Yamina. (b) Yamina paie le vendeur du four, client d'une **autre** banque. Écrire le bilan à chaque étape. (c) Que devient la monnaie du pays ?
+:::
+
+**Résolution.**
+
+| La banque de Yamina | Crédits | Réserves | Total actif | Dépôts |
+|:--|--:|--:|--:|--:|
+| Au départ | $1\,000$ | $100$ | $1\,100$ | $1\,100$ |
+| (a) Elle prête $100$ | $\mathbf{1\,100}$ | $100$ | $1\,200$ | $\mathbf{1\,200}$ |
+| (b) Yamina paie le four | $1\,100$ | $\mathbf{0}$ | $1\,100$ | $\mathbf{1\,100}$ |
+
+: Deux écritures, puis un paiement {#tbl-mo-four tbl-colwidths="[32,17,17,17,17]"}
+
+*(a)* La banque écrit deux nombres. À l'actif, une créance sur Yamina : $+100$. Au passif, un dépôt pour Yamina : $+100$. Aucun autre compte n'a bougé.
+
+*(b)* Le vendeur reçoit $100$ sur son compte, dans l'autre banque. La première banque perd le dépôt. Elle doit transférer $100$ à l'autre banque, et elle le fait avec ses **réserves**.
+
+*(c)* À l'étape (a), la monnaie du pays augmente de $100$. À l'étape (b), elle change seulement de mains.
+
+**Résultat.** Le voisin cherchait à qui l'on avait pris les cent dinars. À personne : le prêt les a créés. Mais l'étape (b) montre la limite. Notre banque n'a plus de réserves. Au prochain paiement, elle devra en emprunter. On ne prête donc pas sans compter.
+
+La même histoire se lit dans un tableau des opérations, comme au chapitre 4. Une ligne par type de dette, une colonne par personne ; un $+$ est ce que l'on reçoit ou possède en plus, un $-$ ce que l'on doit en plus ou que l'on perd.
+
+| À la fin de (b) | Yamina | Vendeur | Sa banque | L'autre banque | Somme |
+|:--|--:|--:|--:|--:|--:|
+| Crédit | $-100$ | | $+100$ | | $0$ |
+| Dépôts | | $+100$ | | $-100$ | $0$ |
+| Réserves | | | $-100$ | $+100$ | $0$ |
+| Four, contre argent | $+100$ | $-100$ | | | $0$ |
+| **Somme** | $0$ | $0$ | $0$ | $0$ | $0$ |
+
+: Chaque ligne et chaque colonne ont une somme nulle {#tbl-mo-operations tbl-colwidths="[26,14,15,16,19,10]"}
+
+::: {#exm-mo-rembourse}
+## La monnaie qui disparaît
+
+Deux ans plus tard, Yamina rend les $100$ dinars. Que devient la monnaie ?
+:::
+
+**Résolution.** Son dépôt baisse de $100$. La créance de la banque aussi. Deux nombres sont effacés.
+
+**Résultat.** Un prêt crée de la monnaie. Un remboursement la **détruit**. La monnaie d'un pays n'est pas un tas d'or : c'est une vague de dettes, dont certaines naissent chaque matin pendant que d'autres meurent.
+
+### Tout le pays dans un seul bilan
+
+::: {#thm-mo-contreparties}
+## La monnaie et ses contreparties
+
+On additionne les bilans de la banque centrale et de toutes les banques. On note $A_x$ leurs avoirs en devises, nets de ce qu'elles doivent à l'étranger, $K_E$ leurs crédits à l'État, nets de ses dépôts, $K$ leurs crédits à l'économie, et $Z$ tous leurs autres postes nets. Alors
+$$M = A_x + K_E + K + Z .$$
+:::
+
+::: {.proof}
+Chaque bilan est équilibré, donc leur somme l'est. Les réserves sont un actif des banques et une dette de la banque centrale : dans la somme, elles s'annulent. De même pour les prêts de la banque centrale aux banques, et pour les billets dans les coffres. Il reste, au passif, les billets et les dépôts du public, c'est-à-dire $M$ ; et à l'actif, les postes de droite, $Z$ réunissant tout le reste avec son signe.
+:::
+
+**Lecture.** La monnaie naît par trois portes. La banque achète des **devises** (le pétrole vendu en dollars devient des dinars). Elle prête à l'**État**. Elle prête aux **entreprises et aux familles**. C'est une addition, vraie chaque jour. Elle ne dit pas laquelle des portes a poussé les autres.
+
+Dans l'économie de référence, la banque centrale possède $50$ de titres de l'État, et les banques ont prêté $90$ : $50 + 90 = 140 = M$.
+
+## Jusqu'où ? {#sec-mo-multiplicateur}
+
+### La base
+
+::: {#def-mo-base}
+## Base monétaire
+
+La **base monétaire** $H$ est la monnaie que seule la banque centrale peut créer : les billets chez le public, plus les réserves des banques, billets en coffre compris.
+:::
+
+Dans notre pays, $H = 40 + 10 = 50$. Et $M = 140$. Il y a donc $2{,}8$ fois plus de monnaie que de base.
+
+::: {#thm-mo-multiplicateur}
+## Le multiplicateur monétaire
+
+On note $B$ les billets du public, $D$ les dépôts et $R$ les réserves. On suppose que le public garde $B = c\,D$, et que les banques gardent $R = \theta\,D$, avec $c \geq 0$, $0 < \theta \leq 1$. Alors
+$$M = \frac{1 + c}{c + \theta}\;H .$$
+:::
+
+::: {.proof}
+On cherche $B$ et $D$ à partir de $H$ :
+$$\begin{pmatrix} 1 & -c \\ 1 & \theta \end{pmatrix} \begin{pmatrix} B \\ D \end{pmatrix} = \begin{pmatrix} 0 \\ H \end{pmatrix} .$$
+Le déterminant est $c + \theta > 0$. L'unique solution est $D = \dfrac{H}{c + \theta}$ et $B = \dfrac{c\,H}{c + \theta}$. Donc $M = B + D = \dfrac{(1 + c)\,H}{c + \theta}$.
+:::
+
+::: {#exm-mo-mult}
+## Le pays de référence, et ses voisins
+
+Trois questions. (a) Retrouver $2{,}8$. (b) Les habitants prennent peur et veulent deux fois plus de billets par dinar déposé : $c = 0{,}8$. La base ne change pas. Que devient la monnaie ? (c) Les banques prennent peur à leur tour, et gardent $\theta = 0{,}2$, avec $c = 0{,}4$.
+:::
+
+**Résolution.** *(a)* $c = 40/100 = 0{,}4$ et $\theta = 10/100 = 0{,}1$. Donc $\dfrac{1{,}4}{0{,}5} = 2{,}8$, et $2{,}8 \times 50 = 140$.
+
+*(b)* $\dfrac{1{,}8}{0{,}9} = 2$ : la monnaie tombe à $100$.
+
+*(c)* $\dfrac{1{,}4}{0{,}6} = 2{,}33$ : elle tombe à $116{,}7$.
+
+**Résultat.** La banque centrale n'a rien fait, et $40$ dinars ont disparu dans le cas (b). Un billet gardé dans une armoire est un billet qui ne sert plus de réserve à une banque. Une **panique** fait fondre la monnaie.
+
+On peut aussi voir la formule comme un voyage, celui du chapitre 4. Un dinar de base arrive chez un habitant. Il en dépose $\dfrac{1}{1 + c}$. La banque en garde une part $\theta$ et prête le reste, qui arrive chez un autre habitant. À chaque tour, il reste $e = \dfrac{1 - \theta}{1 + c} = \dfrac{0{,}9}{1{,}4} \approx 0{,}643$. La somme est $\dfrac{1}{1 - e} = 2{,}8$ (@lem-mu-geom et @exr-mo-t4).
+
+### Une limite, non une cause
+
+Ce voyage est une belle image. Est-ce ainsi que cela se passe ? Il suppose que la banque attend des dépôts, puis prête ce qu'elle a. L'@exm-mo-four montre l'ordre inverse.
+
+::: {#exm-mo-inverse}
+## Le prêt d'abord, la base ensuite
+
+Dans le pays de référence, les banques accordent $10$ de crédits de plus. Les habitants gardent $c = 0{,}4$ et les banques $\theta = 0{,}1$. De combien la base doit-elle augmenter ? Qui la fournit ?
+:::
+
+**Résolution.** La monnaie passe à $150$. Il faut $H = 150/2{,}8 = 53{,}57$, soit $3{,}57$ de plus. Les habitants retirent $2{,}86$ en billets, et les banques ont besoin de $0{,}71$ de réserves de plus. Elles empruntent le tout à la banque centrale.
+
+**Résultat.** La formule est la même. Le sens a changé : le crédit vient d'abord, et la base suit. La banque centrale peut refuser, mais alors les banques se disputent les réserves et le taux d'intérêt s'envole. En pratique, elle fournit la base **au taux qu'elle a choisi**.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {.critique titre="Le multiplicateur monétaire existe-t-il ?"}
+**L'objection.** Deux économistes de la banque centrale des États-Unis et de l'université Koç posent la question dans le titre de leur article. Dans leurs données, les changements de réserves ne commandent pas les prêts des banques comme le récit classique le dit [@CarpenterDemiralp2012]. Après 2008, la banque centrale a créé une quantité énorme de réserves, et les prêts n'ont pas suivi : le multiplicateur s'est effondré.
+
+**Ce qui reste.** Le @thm-mo-multiplicateur est exact : c'est une division. Il devient faux quand on y ajoute deux mots, « donc » et « toujours » : *la banque centrale double la base, **donc** la monnaie double*. Rien n'oblige $\theta$ à rester constant.
+
+**Ce qui limite vraiment un prêt.** Il faut un emprunteur qui a un bon projet (chapitre 6). Il faut que la banque pense être remboursée. Il faut qu'elle ait assez de fonds propres pour supporter une perte. Et il faut que l'argent qu'elle va chercher coûte moins cher que celui qu'elle prête. Ce dernier point mène au taux d'intérêt.
+:::
+
+## Pourquoi garder de l'argent qui dort ? {#sec-mo-demande}
+
+Un billet ne rapporte rien. Un livret rapporte $5\,\%$. Pourtant, tout le monde a des billets. Keynes donne trois raisons : on doit **payer** demain matin ; on se **méfie** d'un accident ; on **attend** une bonne occasion de placer. La première se calcule.
+
+### Samia et le guichet
+
+::: {#exm-mo-samia}
+## Combien de fois aller à la banque ?
+
+Samia dépense $360$ dinars dans l'année, un peu chaque jour. Son argent est sur un livret à $5\,\%$. Chaque retrait lui coûte $0{,}25$ dinar de bus et de temps. Si elle retire $n$ fois, elle prend $360/n$ à chaque fois, et garde en moyenne la moitié sur elle. Quel est le meilleur $n$ ?
+:::
+
+**Résolution.** Elle garde en moyenne $\dfrac{360}{2n} = \dfrac{180}{n}$ dinars, et perd sur eux $5\,\%$ d'intérêt.
+
+| Retraits $n$ | $1$ | $2$ | $4$ | $6$ | $9$ | $12$ |
+|:--|--:|--:|--:|--:|--:|--:|
+| Argent gardé, en moyenne | $180$ | $90$ | $45$ | $30$ | $20$ | $15$ |
+| Voyages : $0{,}25\,n$ | $0{,}25$ | $0{,}50$ | $1{,}00$ | $1{,}50$ | $2{,}25$ | $3{,}00$ |
+| Intérêts perdus : $9/n$ | $9{,}00$ | $4{,}50$ | $2{,}25$ | $1{,}50$ | $1{,}00$ | $0{,}75$ |
+| **Coût total** | $9{,}25$ | $5{,}00$ | $3{,}25$ | $\mathbf{3{,}00}$ | $3{,}25$ | $3{,}75$ |
+
+: Trop de voyages, ou trop d'argent qui dort {#tbl-mo-samia tbl-colwidths="[34,11,11,11,11,11,11]"}
+
+**Résultat.** Six retraits, et $30$ dinars en moyenne dans le tiroir. Au meilleur choix, les deux coûts sont **égaux** (@fig-mo-baumol). Ce n'est pas un hasard.
+
+::: {#thm-mo-baumol}
+## La règle de la racine carrée (Baumol)
+
+On dépense $Y$ dans l'année, chaque retrait coûte $b > 0$ et le taux est $r > 0$. Si l'on oublie que $n$ est un nombre entier, le coût est le plus petit pour
+$$n^* = \sqrt{\frac{r\,Y}{2b}}, \qquad \text{et l'argent gardé en moyenne est} \qquad L = \sqrt{\frac{b\,Y}{2r}} .$$
+:::
+
+::: {.proof}
+Le coût est $b\,n + \dfrac{r\,Y}{2n}$. Pour deux nombres positifs, $u + w = (\sqrt u - \sqrt w)^2 + 2\sqrt{u\,w} \geq 2\sqrt{u\,w}$, avec égalité si et seulement si $u = w$. Ici, le produit $u\,w = \dfrac{b\,r\,Y}{2}$ ne dépend pas de $n$. Le coût est donc le plus petit quand $b\,n = \dfrac{r\,Y}{2n}$, soit $n^2 = \dfrac{r\,Y}{2b}$. L'argent gardé est $\dfrac{Y}{2n^*} = \sqrt{\dfrac{b\,Y}{2r}}$.
+:::
+
+::: {#cor-mo-racine}
+## Trois effets
+
+La monnaie que l'on garde augmente avec le revenu, baisse quand le taux monte, et baisse quand retirer devient facile. Un revenu multiplié par $4$ ne la multiplie que par $2$. Un taux multiplié par $4$ la divise par $2$.
+:::
+
+::: {.proof}
+On lit $L = \sqrt{bY/(2r)}$, et $\sqrt 4 = 2$.
+:::
+
+::: {#fig-mo-baumol}
+
+```{=latex}
+\begin{tikzpicture}[x=0.72cm, y=0.62cm, font=\small]
+  \draw[axe] (0,0) -- (13,0) node[right] {retraits $n$}; \draw[axe] (0,0) -- (0,7) node[above] {coût};
+  \draw[bleuA, line width=1.1pt] (0,0) -- (12.4,3.1) node[right] {voyages};
+  \draw[orangeA, line width=1.1pt] plot[domain=1.45:12.4, samples=60] (\x,{9/\x}) node[right] {intérêts perdus};
+  \draw[coulMac, line width=1.5pt] plot[domain=1.55:12.4, samples=60] (\x,{0.25*\x+9/\x}) node[right] {total};
+  \node[pt=coulMac] at (6,3) {}; \draw[repere] (6,3) -- (6,0) node[below] {6}; \draw[repere] (6,3) -- (0,3) node[left] {3};
+  \node[pt=grisA] at (6,1.5) {};
+\end{tikzpicture}
+```
+
+Le coût total est le plus bas là où les deux coûts se croisent.
+
+:::
+
+::: {.vivante titre="Quand le téléphone remplace le bus"}
+**L'expérience.** Au Kenya, depuis 2007, on peut envoyer de l'argent par téléphone chez un petit commerçant. Dans le langage de Baumol, $b$ s'est effondré. Jack et Suri suivent des familles qui ont adopté ce service, et d'autres non.
+
+**Ce que l'on trouve.** Quand un malheur arrive, comme une maladie ou une perte d'emploi, les familles sans ce service baissent leur consommation de $7\,\%$. Celles qui l'utilisent ne la baissent pas. Leurs proches, même éloignés, leur envoient de l'argent.
+
+**Lien avec le chapitre.** Un paiement moins cher ne fait pas seulement gagner un trajet. Il ouvre la porte que la banque fermait à Karim : celle de l'aide des autres au mauvais moment.
+
+::: {.plusloin couleur="vivA"}
+Voir @JackSuri2014.
+:::
+:::
+
+### La demande du pays
+
+En additionnant tous les habitants, on obtient une demande de monnaie $L(Y, r)$, qui monte avec $Y$ et descend avec $r$. Près de la situation de départ, on la remplace par une droite :
+$$L = a\,Y - h\,r, \qquad \text{ici } L = 0{,}5\,Y - 1\,000\,r .$$
+Un point de taux en plus ($0{,}01$) fait garder $10$ dinars de moins. C'est une **approximation**, comme la droite d'investissement du chapitre 6.
+
+## Le taux d'intérêt {#sec-mo-taux}
+
+### Le prix qui met tout le monde d'accord
+
+Il y a $140$ dinars dans le pays. Quelqu'un doit les tenir. Si les habitants en veulent moins, ils cherchent à prêter le surplus, et le taux baisse. S'ils en veulent plus, ils vendent leurs titres pour en avoir, et le taux monte.
+
+::: {#thm-mo-taux}
+## Le taux d'équilibre
+
+On suppose $L = a\,Y - h\,r$, avec $a > 0$ et $h > 0$. Pour un revenu $Y$ et une quantité de monnaie $M$ donnés, un seul taux égalise la monnaie voulue et la monnaie existante :
+$$r = \frac{a\,Y - M}{h} .$$
+Il monte quand le revenu monte, et baisse quand la monnaie augmente.
+:::
+
+::: {.proof}
+$a\,Y - h\,r = M$ est une équation du premier degré en $r$, avec $h \neq 0$. Les signes se lisent sur la formule.
+:::
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exm-mo-taux}
+## Le taux du pays
+
+Trois questions. (a) Calculer le taux d'équilibre. (b) La banque centrale fait passer la monnaie à $150$. (c) La monnaie reste à $140$, mais le revenu monte à $450$. Que devient l'investissement $I = 70 - 500\,r$ dans chaque cas ?
+:::
+
+**Résolution.** *(a)* $r = \dfrac{200 - 140}{1\,000} = 6\,\%$. C'est le taux du chapitre 6, et $I = 40$.
+
+*(b)* $r = \dfrac{200 - 150}{1\,000} = 5\,\%$, et $I = 45$.
+
+*(c)* $r = \dfrac{225 - 140}{1\,000} = 8{,}5\,\%$, et $I = 27{,}5$.
+
+**Résultat.** Voici le lien que nous cherchions. La monnaie ne reste pas dans les banques : par le taux, elle touche les fours et les usines. Et le cas (c) annonce le chapitre suivant. Quand le revenu monte, le taux monte, et l'investissement **recule** (@fig-mo-taux).
+
+::: {#fig-mo-taux}
+
+```{=latex}
+\begin{tikzpicture}[x=0.062cm, y=0.42cm, font=\small]
+  \begin{scope}[shift={(-90,0)}]
+  \draw[axe] (90,0) -- (232,0) node[right] {monnaie}; \draw[axe] (90,0) -- (90,11.4) node[above] {taux (\%)};
+  \draw[bleuA, line width=1.4pt] (96,10.4) -- (200,0); \node[bleuA, below left] at (118,8.0) {$Y = 400$};
+  \draw[orangeA, line width=1.4pt] (118,10.7) -- (225,0); \node[orangeA, right] at (178,5.1) {$Y = 450$};
+  \draw[grisA, line width=1.2pt] (140,0) -- (140,10.6) node[above] {$M = 140$};
+  \draw[grisA, line width=1.2pt, dashed] (150,0) -- (150,9.6) node[above right] {150};
+  \node[pt=coulMac] at (140,6) {}; \node[pt=coulMac] at (150,5) {}; \node[pt=coulMac] at (140,8.5) {};
+  \draw[repere] (140,6) -- (90,6) node[left] {6}; \draw[repere] (150,5) -- (90,5) node[left] {5}; \draw[repere] (140,8.5) -- (90,8.5) node[left] {8,5};
+  \end{scope}
+\end{tikzpicture}
+```
+
+Le taux d'équilibre. Plus de monnaie le fait baisser ; plus de revenu le fait monter.
+
+:::
+
+### Choisir la quantité, ou choisir le prix
+
+::: {#prp-mo-choix}
+## On ne peut pas choisir les deux
+
+Sous les hypothèses du @thm-mo-taux, la banque centrale peut fixer $M$, et elle accepte alors le taux $r = \dfrac{a\,Y - M}{h}$ ; ou elle peut fixer $r$, et elle doit alors laisser exister la monnaie $M = a\,Y - h\,r$. Si le revenu change, elle ne peut pas garder $M$ **et** $r$.
+:::
+
+::: {.proof}
+Les deux nombres sont liés par $M + h\,r = a\,Y$. Si $Y$ change, le membre de gauche doit changer.
+:::
+
+Si le revenu monte de $400$ à $450$ : avec $M$ fixe, le taux passe de $6$ à $8{,}5\,\%$. Avec un taux fixe de $6\,\%$, la monnaie doit passer de $140$ à $225 - 60 = 165$. La plupart des banques centrales choisissent aujourd'hui le **taux**, et laissent la quantité suivre. C'est l'@exm-mo-inverse.
+
+### Du taux de la banque centrale à celui de Yamina
+
+Une banque qui manque de réserves peut les emprunter à une autre banque. La banque centrale encadre ce marché. Elle prête à toute banque à un taux **plafond** : personne ne paiera plus cher ailleurs. Elle reprend l'argent en trop à un taux **plancher** : personne ne le prêtera pour moins. Entre les deux, le **taux directeur** montre la direction. On appelle cela un **corridor**.
+
+Mais Yamina n'est pas une banque.
+
+::: {#prp-mo-risque}
+## Le taux d'un prêt risqué
+
+Une banque se finance au coût $f$, frais compris. Un emprunteur ne rend **rien** avec la probabilité $q$, et rend tout, avec l'intérêt $i$, avec la probabilité $1 - q$. La banque ne perd ni ne gagne en moyenne si
+$$i = \frac{1 + f}{1 - q} - 1 .$$
+:::
+
+::: {.proof}
+Pour un dinar prêté, elle reçoit en moyenne $(1 - q)(1 + i)$ et doit $1 + f$. On égalise.
+:::
+
+::: {#exm-mo-yamina}
+## D'où viennent les 10 % ?
+
+La banque trouve des réserves à $6\,\%$. Ses frais sont de $1{,}8\,\%$. Elle pense que deux boulangeries sur cent ne rembourseront pas. Quel taux demande-t-elle ? Et si elle pense que ce sera dix sur cent ?
+:::
+
+**Résolution.** $f = 6 + 1{,}8 = 7{,}8\,\%$. Donc $i = \dfrac{1{,}078}{0{,}98} - 1 = 10\,\%$. Avec $q = 10\,\%$ : $i = \dfrac{1{,}078}{0{,}9} - 1 = 19{,}8\,\%$.
+
+**Résultat.** Voilà la seconde réponse. Le taux de Yamina a trois étages : le taux de la banque centrale, les frais de la banque, et la **peur** de ne pas être remboursée. La banque centrale ne commande que le premier. Si la peur monte de $2$ à $10$ boulangeries sur cent, baisser le taux directeur ne suffit plus.
+
+À $19{,}8\,\%$, seuls les projets très risqués accepteraient encore d'emprunter. Souvent, la banque préfère alors dire non. C'est la porte fermée de Karim (@thm-co-credit).
+
+::: {.portrait nom="Knut Wicksell" dates="1851 – 1926" lieux="Stockholm, Uppsala, Lund" initiales="KW" image="images/portraits/wicksell.jpg" index="Wicksell, Knut"}
+**Un rebelle tardif.** Knut Wicksell naît à Stockholm en 1851, dernier de six enfants. Ses parents meurent quand il est jeune. Il étudie les mathématiques à Uppsala, puis l'économie grâce à une bourse. Ses conférences sur la population font scandale. Il ne devient professeur à Lund qu'après ses cinquante ans. Une conférence qui se moque d'un dogme religieux lui vaut une condamnation pour blasphème, et deux mois de prison en 1910.
+
+**Deux taux.** Dans *Geldzins und Güterpreise* (1898), il imagine un pays où tout se paie par les livres des banques. Il y distingue le taux que demandent les **banques** et le taux que rapportent les **projets**. Si le premier reste plus bas que le second, tout le monde emprunte, la monnaie grossit, et les prix montent, année après année.
+
+**Lien avec le chapitre.** C'est la rencontre du four (chapitre 6) et de la banque (chapitre 9). Les banques centrales d'aujourd'hui raisonnent encore avec ces deux taux.
+
+::: {.plusloin}
+Voir @Wicksell1898 et la notice de l'*Encyclopedia of Economics* [@EconlibWicksell].
+:::
+:::
+
+## Ce qui résiste {#sec-mo-resiste}
+
+### Le sol
+
+::: {#exm-mo-sol}
+## Quand la monnaie ne pousse plus rien
+
+Une crise fait tomber le revenu à $300$. La banque centrale augmente la monnaie : $140$, puis $150$, puis $200$. Que devient le taux ?
+:::
+
+**Résolution.** $a\,Y = 150$. Avec $M = 140$ : $r = 1\,\%$. Avec $150$ : $r = 0$. Avec $200$, la formule donne $-5\,\%$. Mais personne ne prête à $-5\,\%$ quand un billet rapporte $0$ : on garde le billet. Le taux reste à $0$, et les $50$ dinars de plus restent dans les tiroirs.
+
+**Résultat.** Le taux a un **sol**, proche de zéro. Quand on y est, créer de la monnaie ne fait plus baisser le taux ni monter l'investissement. On parle de **trappe à liquidité**. Le budget de l'État, lui, garde alors toute sa force (chapitre 8).
+
+### Trois façons de prêter à l'État
+
+L'État a un déficit de $20$. Il emprunte $20$, puis les dépense : l'argent arrive sur les comptes des habitants.
+
+| Qui prête ? | Monnaie du public | Base $H$ |
+|:----------------------------|:---------------------------|:-------------------|
+| Des habitants, avec leurs dépôts | $-20$, puis $+20$ : inchangée | inchangée |
+| Des banques | $+20$ : un prêt crée un dépôt | presque inchangée |
+| La banque centrale | $+20$ | $+20$ : des réserves en plus |
+
+: Le même déficit, trois effets sur la monnaie {#tbl-mo-etat tbl-colwidths="[36,38,26]"}
+
+La troisième ligne est la **planche à billets**, même si l'on n'imprime rien. Est-elle toujours mauvaise ? Non. Si des travailleurs et des machines dorment, l'argent peut les réveiller. Si tout tourne déjà, il ne reste que les prix.
+
+### La monnaie et les prix
+
+::: {#prp-mo-quantite}
+## L'égalité des quatre taux
+
+On note $\mu$ la croissance de la monnaie, $\nu$ celle de sa vitesse, $\pi$ celle des prix et $g$ celle de la production en volume. Alors
+$$(1 + \mu)(1 + \nu) = (1 + \pi)(1 + g) .$$
+Pour de petits taux, $\pi \approx \mu + \nu - g$.
+:::
+
+::: {.proof}
+Par définition de la vitesse (@def-ci-vitesse), $M\,v = P\,Q$, où $P$ est le niveau des prix et $Q$ la production en volume. On écrit l'égalité pour deux années et l'on divise.
+:::
+
+::: {.attention titre="Une égalité n'est pas une cause"}
+On lit souvent : « La monnaie augmente de $10\,\%$, la production de $3\,\%$, donc les prix montent de $7\,\%$. » Il manque $\nu$. Si les gens gardent l'argent supplémentaire, la vitesse baisse, et les prix peuvent ne pas bouger. L'égalité est toujours vraie. La phrase, non. La @sec-mo-algerie la met à l'épreuve.
+:::
+
+Sur de très longues périodes, ou quand la monnaie est multipliée par dix, la vitesse ne peut pas suivre, et la monnaie finit dans les prix. D'une année à l'autre, elle décide peu de chose toute seule.
+
+## Application : l'Algérie {#sec-mo-algerie}
+
+La Banque d'Algérie publie chaque année la situation monétaire du pays [@BanqueAlgerie2024].
+
+### Un tiers en billets
+
+::: {.donnees titre="Monnaie et base, Algérie, fin 2021 à fin 2024"}
+
+| Milliards de dinars | 2021 | 2022 | 2023 | 2024 |
+|:---|--:|--:|--:|--:|
+| Billets hors des banques | $6\,712{,}2$ | $7\,392{,}8$ | $8\,030{,}8$ | $8\,894{,}5$ |
+| Dépôts à vue dans les banques | $5\,278{,}2$ | $6\,273{,}9$ | $6\,162{,}0$ | $6\,632{,}4$ |
+| Dépôts au Trésor et à la poste | $1\,599{,}9$ | $1\,712{,}8$ | $2\,126{,}1$ | $2\,214{,}7$ |
+| Dépôts à terme | $6\,463{,}2$ | $7\,584{,}9$ | $8\,012{,}0$ | $8\,787{,}3$ |
+| **Monnaie au sens large, M2** | $\mathbf{20\,053{,}5}$ | $\mathbf{22\,964{,}5}$ | $\mathbf{24\,330{,}8}$ | $\mathbf{26\,528{,}9}$ |
+| Base monétaire $H$ | $8\,142{,}7$ | $9\,219{,}4$ | $9\,477{,}7$ | $10\,290{,}7$ |
+| Part des billets dans M2 | $33{,}5\,\%$ | $32{,}2\,\%$ | $33{,}0\,\%$ | $33{,}5\,\%$ |
+| Multiplicateur, M2 / $H$ | $2{,}46$ | $2{,}49$ | $2{,}57$ | $2{,}58$ |
+
+: La monnaie du pays, à la fin de chaque année {#tbl-mo-algerie tbl-colwidths="[40,15,15,15,15]"}
+
+Source : Banque d'Algérie, rapport annuel 2024, tableaux 8 et 9 [@BanqueAlgerie2024]. Les deux dernières lignes sont calculées par nous.
+:::
+
+**Lecture.** Un dinar sur trois est un billet hors des banques. En 2024, les billets augmentent de $10{,}8\,\%$, plus vite que M2 ($9{,}0\,\%$). Le téléphone et la carte n'ont pas encore remplacé le tiroir (@fig-mo-algerie).
+
+::: {#fig-mo-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.05cm, y=0.185cm, font=\small]
+  \draw[axe] (0,0) -- (5.6,0); \draw[axe] (0,0) -- (0,30) node[above] {milliers de milliards de dinars};
+  \foreach \v in {10,20} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (4.6,\v); \node[left] at (0,\v) {\v};}
+  \foreach \x/\a/\b/\c/\d in {0.5/6.71/13.59/20.05/2021,1.6/7.39/15.38/22.96/2022,2.7/8.03/16.32/24.33/2023,3.8/8.89/17.74/26.53/2024} {
+    \fill[orangeA!60] ({\x-0.32},0) rectangle ({\x+0.32},\a); \fill[bleuA!55] ({\x-0.32},\a) rectangle ({\x+0.32},\b); \fill[vertA!45] ({\x-0.32},\b) rectangle ({\x+0.32},\c);
+    \node[below] at (\x,0) {\d};}
+  \node at (3.8,4.4) {8,9}; \node at (3.8,13.3) {8,8}; \node at (3.8,22.1) {8,8}; \node[above] at (3.8,26.53) {26,5};
+  \node at (0.5,3.3) {6,7}; \node at (0.5,10.1) {6,9}; \node at (0.5,16.8) {6,5}; \node[above] at (0.5,20.05) {20,1};
+  \node[right, orangeA] at (4.2,4.4) {billets}; \node[right, bleuA] at (4.2,13.3) {dépôts à vue}; \node[right, vertA] at (4.2,22.1) {dépôts à terme};
+\end{tikzpicture}
+```
+
+La monnaie en Algérie. Trois parts presque égales. Source : Banque d'Algérie ; regroupement par l'auteur.
+
+:::
+
+::: {#exm-mo-algerie}
+## Le multiplicateur algérien, à la main
+
+Avec les chiffres de 2024, calculer $c$, $\theta$ et le multiplicateur par le @thm-mo-multiplicateur. Que serait-il si les habitants gardaient deux fois moins de billets par dinar déposé ?
+:::
+
+**Résolution.** Dépôts : $26\,528{,}9 - 8\,894{,}5 = 17\,634{,}4$. Donc $c = 8\,894{,}5/17\,634{,}4 = 0{,}504$. Réserves et autres avoirs de base : $10\,290{,}7 - 8\,894{,}5 = 1\,396{,}2$, soit $\theta = 0{,}079$. Le multiplicateur est
+$$\frac{1{,}504}{0{,}504 + 0{,}079} = 2{,}58 .$$
+Avec $c = 0{,}252$ : $\dfrac{1{,}252}{0{,}331} = 3{,}78$.
+
+**Résultat.** Le petit multiplicateur algérien vient des **billets**, non des réserves. Chaque billet dans une armoire est de la base qui ne soutient aucun crédit. Attention pourtant au mot « serait » : rien ne dit que les banques trouveraient de bons emprunteurs pour prêter davantage.
+
+### Par quelle porte la monnaie est-elle entrée ?
+
+| Milliards de dinars, fin d'année | 2023 | 2024 | Variation |
+|:--|--:|--:|--:|
+| Avoirs extérieurs nets | $9\,427{,}3$ | $11\,267{,}4$ | $+1\,840{,}1$ |
+| Crédits à l'État, nets | $13\,298{,}3$ | $15\,639{,}9$ | $+2\,341{,}6$ |
+| Crédits à l'économie | $10\,697{,}9$ | $11\,260{,}2$ | $+562{,}3$ |
+| Autres postes, nets | $-9\,092{,}7$ | $-11\,638{,}6$ | $-2\,545{,}9$ |
+| **M2** | $\mathbf{24\,330{,}8}$ | $\mathbf{26\,528{,}9}$ | $\mathbf{+2\,198{,}1}$ |
+
+: Les contreparties de la monnaie. Source : Banque d'Algérie, tableau 8 ; « autres postes » par différence {#tbl-mo-contreparties tbl-colwidths="[43,19,19,19]"}
+
+En 2024, le crédit à l'**État** augmente quatre fois plus que le crédit à l'**économie**. Cela s'accorde avec le chapitre 8 : l'État a vidé son épargne, et ses dépôts se retranchent de ses crédits. Quand ils fondent, le crédit net monte. Les autres postes sont grands et négatifs ; le tableau ne les détaille pas, et nous ne les expliquons pas.
+
+### La monnaie fait-elle les prix ?
+
+::: {#exm-mo-vitesse}
+## L'année 2022
+
+En 2022, M2 augmente de $14{,}5\,\%$. La production en volume augmente de $3{,}6\,\%$, et le prix du PIB de $22{,}9\,\%$ (ONS n° 1067). Que devient la vitesse ? Que prédisait la règle « monnaie moins production » ?
+:::
+
+**Résolution.** $(1 + \nu) = \dfrac{1{,}229 \times 1{,}036}{1{,}145} = 1{,}112$ : la vitesse **augmente** de $11{,}2\,\%$. La règle prédisait $14{,}5 - 3{,}6 \approx 11\,\%$ de hausse des prix. On a eu $22{,}9$.
+
+**Résultat.** La règle se trompe de moitié. L'année suivante, en 2023, M2 augmente de $5{,}9\,\%$, la production de $4{,}1\,\%$, et le prix du PIB de $1{,}0\,\%$ seulement. Dans ce pays, le prix du PIB dépend d'abord du prix du **pétrole vendu**. Et celui-ci ne se décide pas à la Banque d'Algérie.
+
+### Le taux directeur
+
+| | Jusqu'en août 2025 | Fin août 2025 | Depuis janvier 2026 |
+|:--|--:|--:|--:|
+| Taux directeur | $3{,}00\,\%$ | $2{,}75\,\%$ | $2{,}50\,\%$ |
+| Réserves obligatoires, en part des dépôts retenus | $3\,\%$ | $2\,\%$ | $1\,\%$ |
+
+: Deux baisses en six mois. Source : instructions de la Banque d'Algérie, d'après la presse [@AlgerieEco2026taux] {#tbl-mo-directeur tbl-colwidths="[43,19,19,19]"}
+
+En octobre 2026, le site de la Banque d'Algérie affiche un corridor de $0$ à $4{,}5\,\%$ autour de ces $2{,}5\,\%$ [@BanqueAlgerieTaux]. Le même mois, les prix ont augmenté de $5{,}8\,\%$ en moyenne sur un an, et de $9{,}4\,\%$ par rapport à octobre 2025 [@ONS371]. Le taux directeur **réel** est donc $\dfrac{1{,}025}{1{,}058} - 1 \approx -3{,}1\,\%$ avec la première mesure, et $-6{,}3\,\%$ avec la seconde. Une banque qui emprunte à la banque centrale rend moins de pain qu'elle n'en a reçu.
+
+**Moins de réserves, plus de prêts ?** On pourrait le croire. En octobre 2026, les banques doivent garder $1\,\%$, soit $176$ milliards. Or, à la fin de 2024, elles avaient déjà environ $1\,300$ milliards de liquidités [@BanqueAlgerie2024], alors que la règle de $3\,\%$ ne leur en demandait qu'à peu près $500$, d'après notre calcul sur l'ensemble des dépôts. Baisser une obligation que l'on dépasse déjà change peu de chose (@exr-mo-t7). Ce qui manque n'est peut-être pas l'argent des banques, mais les emprunteurs qu'elles acceptent.
+
+::: {.critique titre="La banque centrale paie-t-elle le déficit ?"}
+**Les faits.** Un relevé de la Banque d'Algérie, d'avril 2025, montre une avance de $750$ milliards de dinars au Trésor, prévue par la loi [@BanqueAlgerieAvril2025]. D'après la presse qui rend compte du rapport du FMI, le financement de l'État par la banque centrale représente $3{,}7\,\%$ du PIB en 2025, et $5{,}5\,\%$ en 2026 [@AlgerieEco2026fmi].
+
+**Un argument contre.** Le FMI demande de réserver ce moyen à des circonstances exceptionnelles. Une facilité ouverte chaque année peut retirer à la banque centrale le choix du taux, et nourrir l'inflation.
+
+**Un argument pour.** Une dette envers sa propre banque centrale n'est pas en dollars. Et si des ressources dorment, la dépense peut les employer.
+
+**Ce que l'on ne sait pas.** L'inflation est remontée en 2026. Est-ce à cause de ce financement, des récoltes, des importations ? Nos chiffres ne permettent pas de le dire. L'@exm-mo-vitesse invite à la prudence, dans les deux sens.
+:::
+
+**Ce qui manque.** Le taux que paient vraiment les entreprises algériennes, et la part des demandes de crédit refusées. Le chapitre 6 s'arrêtait déjà là.
+
+## Vérifier en R, puis en Python {#sec-mo-code}
+
+Les calculs sont faits. Le code les vérifie, puis il fait vivre mille banques qui prêtent, se paient les unes les autres et manquent parfois de réserves. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: mo-multiplicateur-r
+A <- rbind(c(1, -0.4), c(1, 0.1))            # billets et dépôts
+solve(A, c(0, 50))                           # attendu : 40 100
+
+n <- 1:20                                    # Samia au guichet
+which.min(0.25 * n + 0.05 * 360 / (2 * n))   # attendu : 6
+
+taux <- function(Y, M) (0.5 * Y - M) / 1000
+100 * c(taux(400, 140), taux(400, 150), taux(450, 140))  # attendu : 6 5 8.5
+```
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+```{r}
+#| label: mo-algerie-r
+# milliards de dinars, Banque d'Algérie, rapport 2024, tableaux 8 et 9
+billets <- c(6712.2, 7392.8, 8030.8, 8894.5)
+m2      <- c(20053.5, 22964.5, 24330.8, 26528.9)
+base    <- c(8142.7, 9219.4, 9477.7, 10290.7)
+depots  <- m2 - billets
+c1    <- billets / depots
+theta <- (base - billets) / depots
+round((1 + c1) / (c1 + theta), 2)            # attendu : 2.46 2.49 2.57 2.58
+round(100 * billets / m2, 1)                 # attendu : 33.5 32.2 33.0 33.5
+round(100 * (m2[-1] / m2[-4] - 1), 1)        # attendu : 14.5 5.9 9.0
+```
+
+### En Python
+
+```{python}
+#| label: mo-tours-python
+import numpy as np
+
+e = (1 - 0.1) / (1 + 0.4)                    # le voyage d'un dinar de base
+print(round(sum(e**t for t in range(200)), 2))        # attendu : 2.8
+print(round((1 + .078) / (1 - .02) - 1, 3))           # attendu : 0.1
+```
+
+```{python}
+#| label: mo-banques-python
+rng = np.random.default_rng(2026)
+n = 1000                                     # mille banques
+reserves = np.full(n, 10.0)
+monnaie = 100.0 * n
+for _ in range(100_000):                     # cent mille prêts d'un dinar
+    i, j = rng.integers(n, size=2)           # la banque i prête,
+    monnaie += 1                             # un dépôt est créé,
+    reserves[i] -= 1                         # l'emprunteur paie
+    reserves[j] += 1                         # un client de la banque j
+print(monnaie, reserves.sum())               # attendu : 200000.0 10000.0
+print(round(float(np.mean(reserves < 0)), 2))         # attendu : 0.24
+```
+
+La monnaie a doublé. Les réserves du pays n'ont pas bougé d'un dinar : elles ont seulement voyagé. Mais près d'une banque sur quatre est à découvert. Elle doit emprunter aux autres, ou à la banque centrale, au taux que celle-ci a fixé. Voilà où se tient le vrai robinet.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-mo-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| D'où vient la monnaie ? | $M = A_x + K_E + K + Z$ | aucune : une addition | @thm-mo-contreparties |
+| Combien pour un dinar de base ? | $\frac{1 + c}{c + \theta}$ | $c$ et $\theta$ connus | @thm-mo-multiplicateur |
+| Combien en garder ? | $\sqrt{\frac{b\,Y}{2r}}$ | dépense régulière | @thm-mo-baumol |
+| Quel taux ? | $r = \frac{a\,Y - M}{h}$ | demande en ligne droite | @thm-mo-taux |
+| Quantité ou taux ? | l'un ou l'autre | les mêmes | @prp-mo-choix |
+| Et pour Yamina ? | $\frac{1 + f}{1 - q} - 1$ | tout ou rien, sans bénéfice | @prp-mo-risque |
+| Et les prix ? | $(1+\mu)(1+\nu) = (1+\pi)(1+g)$ | aucune : une définition | @prp-mo-quantite |
+
+: Les résultats du chapitre et leurs conditions {#tbl-mo-synthese tbl-colwidths="[27,27,27,19]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- La monnaie, ce sont des billets et surtout des dépôts. Un dépôt est une dette de la banque.
+- Un prêt crée un dépôt. Un remboursement le détruit.
+- Le multiplicateur monétaire est une division exacte. Ce n'est pas un bouton.
+- On garde moins de monnaie quand le taux monte. C'est ce qui permet au taux de se fixer.
+- La banque centrale choisit un taux. La peur et les frais de la banque font le reste.
+:::
+
+**Retour au problème.** Les cent dinars de Yamina ne viennent de personne. Le banquier les a écrits, et ils disparaîtront quand elle remboursera. Ses $10\,\%$ viennent de trois endroits : $6$ de la banque centrale, $1{,}8$ des frais, et le reste du risque. Et la question du chapitre 8 ? Quand l'État emprunte, il ne vide pas une caisse où Yamina aurait dû puiser : il n'y a pas de caisse. Mais il peut faire monter le revenu, donc le taux, donc décourager le four. Reste à savoir de combien.
+
+**Ce qui n'est pas établi.** On a pris le revenu comme il venait pour trouver le taux. Au chapitre 7, on avait pris le taux comme il venait pour trouver le revenu. Les deux se tiennent. Il faut les trouver **ensemble**. C'est l'objet du chapitre 10, « L'équilibre IS-LM ».
+
+## Questions de compréhension {#sec-mo-questions}
+
+1. Une banque a prêté $90$ et reçu $100$ de dépôts. Lequel des deux est venu en premier ?
+2. Tous les habitants remboursent leurs dettes le même jour. Que devient la monnaie ?
+3. Pourquoi une banque qui crée de l'argent peut-elle faire faillite ?
+4. La banque centrale double la base. La monnaie double-t-elle ?
+5. Le paiement par téléphone se répand. Que devient la demande de billets ?
+6. Le taux directeur baisse, et le taux de Yamina ne baisse pas. Pourquoi ?
+
+**Réponses.**
+
+1. Le bilan ne le dit pas. Mais un prêt crée un dépôt, alors qu'un dépôt ne crée pas un prêt (@exm-mo-four).
+2. Presque toute la monnaie née des crédits disparaît (@exm-mo-rembourse et @thm-mo-contreparties).
+3. Elle crée une dette envers son client. Si celui-ci paie quelqu'un d'une autre banque, il faut des réserves ; si l'emprunteur ne rembourse pas, la dette reste.
+4. Seulement si $c$ et $\theta$ ne changent pas. Après 2008, $\theta$ a beaucoup augmenté (@thm-mo-multiplicateur).
+5. Le coût $b$ baisse, donc l'argent gardé aussi (@cor-mo-racine).
+6. La banque a peut-être plus peur, ou plus de frais (@prp-mo-risque). Ou bien elle garde la différence.
+
+## Exercices corrigés {#sec-mo-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-mo-t1}
+## L'intérêt détruit-il de la monnaie ?
+
+Yamina a emprunté $C$ au taux $i$ pour un an. Elle rend $(1 + i)\,C$. Montrer que, le jour du remboursement, la monnaie baisse de $(1 + i)\,C$, dont $C$ pour de bon. Que devient le reste ?
+:::
+
+**Solution.** Son dépôt baisse de $(1 + i)\,C$. À l'actif de la banque, le crédit de $C$ disparaît. La différence $i\,C$ augmente ce que la banque possède en propre. Quand elle paie ses employés ou ses actionnaires, elle inscrit des dépôts sur leurs comptes : la monnaie remonte de ce montant. Les emprunteurs peuvent donc payer les intérêts, si cet argent revient jusqu'à eux.
+
+::: {#exr-mo-t2}
+## Deux peurs, un effet
+
+On note $m = \dfrac{1 + c}{c + \theta}$ avec $0 < \theta < 1$. Montrer que $m > 1$, que $m$ baisse quand $\theta$ augmente, et que $m$ baisse aussi quand $c$ augmente.
+:::
+
+**Solution.** $1 + c > c + \theta$ car $\theta < 1$ : donc $m > 1$. Quand $\theta$ augmente, le dénominateur augmente. Pour $c$, on écrit $m = 1 + \dfrac{1 - \theta}{c + \theta}$ : la fraction est positive et son dénominateur augmente avec $c$.
+
+::: {#exr-mo-t3}
+## Deux pays extrêmes
+
+Calculer $m$ dans un pays sans billets ($c = 0$), puis dans un pays où les banques gardent tous les dépôts en réserve ($\theta = 1$). Que peuvent prêter les banques du second ?
+:::
+
+**Solution.** Sans billets : $m = 1/\theta$. Avec $\theta = 1$ : $m = 1$. La monnaie est tout entière créée par la banque centrale, et les banques sont de simples coffres. Elles ne prêtent que leurs fonds propres, ou de l'argent bloqué par leurs clients. Fisher a défendu ce système dans les années 1930.
+
+::: {#exr-mo-t4}
+## Le voyage et la division
+
+Montrer que la somme $1 + e + e^2 + \dots$, avec $e = \dfrac{1 - \theta}{1 + c}$, est égale au multiplicateur monétaire. Quelle hypothèse de ce voyage est la plus fragile ?
+:::
+
+**Solution.** $0 \leq e < 1$, donc la somme est $\dfrac{1}{1 - e} = \dfrac{1 + c}{1 + c - 1 + \theta} = \dfrac{1 + c}{c + \theta}$. L'hypothèse fragile est que la banque prête aussitôt **tout** ce qui dépasse $\theta$. Il lui faut des emprunteurs à qui elle fait confiance.
+
+::: {#exr-mo-t5}
+## Un nombre entier de voyages
+
+Dans le @thm-mo-baumol, on ne peut pas aller $4{,}5$ fois à la banque. Montrer que passer de $n$ à $n + 1$ retraits fait baisser le coût si et seulement si $n\,(n + 1) < \dfrac{r\,Y}{2b}$. Vérifier que Samia choisit bien $6$.
+:::
+
+**Solution.** La variation du coût est $b + \dfrac{rY}{2}\left( \dfrac{1}{n+1} - \dfrac{1}{n} \right) = b - \dfrac{rY}{2\,n(n+1)}$. Elle est négative si $n(n+1) < \dfrac{rY}{2b}$. Pour Samia, le membre de droite est $36$. $5 \times 6 = 30 < 36$ : passer de $5$ à $6$ est utile. $6 \times 7 = 42 > 36$ : passer à $7$ ne l'est pas.
+
+::: {#exr-mo-t6}
+## La vitesse n'est pas une constante
+
+Dans le modèle de Baumol, calculer la vitesse $v = Y/L$. De quoi dépend-elle ? Le revenu et le coût d'un retrait sont multipliés par $2$ parce que tous les prix doublent. Que devient la monnaie gardée ?
+:::
+
+**Solution.** $v = \sqrt{\dfrac{2\,r\,Y}{b}}$ : elle augmente avec le taux et le revenu réel, et quand retirer coûte moins cher. Si $Y$ et $b$ doublent, $L = \sqrt{\dfrac{2b \times 2Y}{2r}}$ double, et $v$ ne change pas. On garde deux fois plus de dinars pour acheter les mêmes choses.
+
+::: {#exr-mo-t7}
+## Une obligation qui n'oblige pas
+
+La règle impose des réserves d'au moins $\rho\,D$. Les banques en veulent $\theta\,D$, avec $\theta > \rho$. Montrer qu'une baisse de $\rho$ ne change ni la monnaie ni le multiplicateur, si $c$, $\theta$ et $H$ ne changent pas. Quand une **hausse** de $\rho$ a-t-elle un effet ?
+:::
+
+**Solution.** Le @thm-mo-multiplicateur contient $\theta$, non $\rho$. La part des réserves appelée « obligatoire » baisse, celle appelée « libre » monte, et le total ne bouge pas. Une hausse agit quand $\rho$ dépasse $\theta$ : les banques doivent alors garder $\rho$, et $m$ baisse. Une règle est comme une corde : elle peut retenir, elle ne peut pas pousser.
+
+::: {#exr-mo-t8}
+## Fixer la quantité ou le taux ?
+
+La demande de monnaie est $L = a\,Y - h\,r + u$, où $u$ est un changement d'humeur imprévu (une fête, une panique). Le revenu est donné. Calculer l'effet de $u$ sur $r$ si $M$ est fixe, puis sur $M$ si $r$ est fixe. Dans quel cas l'investissement est-il protégé ?
+:::
+
+**Solution.** $M$ fixe : $r = \dfrac{aY + u - M}{h}$, donc $\Delta r = u/h$, et l'investissement subit l'humeur des gens. $r$ fixe : $\Delta M = u$, et ni $r$ ni $I$ ne bougent. Quand les chocs viennent de la demande de monnaie, mieux vaut fixer le taux. Le chapitre 10 montrera que c'est l'inverse quand ils viennent de la demande de biens.
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-mo-t9}
+## Combien rapporte la planche à billets ?
+
+L'État finance une part $s$ du revenu en faisant créer de la base, qui croît du taux $x$ : $s\,Y = x\,H$. Montrer que $s = x\,\dfrac{H}{Y}$. Si, à long terme, les prix montent au taux $x$ (production et vitesse constantes), qui paie ? Application : $H/Y = 0{,}25$ et $s = 5\,\%$.
+:::
+
+**Solution.** On divise par $Y$. Celui qui garde un billet perd du pouvoir d'achat au rythme des prix : c'est une sorte d'impôt sur les billets. Application : $x = 0{,}05/0{,}25 = 20\,\%$ par an. Et si les gens fuient les billets, $H/Y$ baisse, et il faut un $x$ encore plus grand pour la même somme. Le moyen s'use quand on s'en sert.
+
+### Calculer
+
+::: {#exr-mo-n1}
+## Compter la monnaie
+
+Dans un pays : billets dans le public $60$, billets dans les coffres des banques $5$, dépôts à vue $90$, dépôts à la poste $20$, dépôts à terme $50$, réserves des banques à la banque centrale $8$. Calculer la monnaie au sens étroit, au sens large (M2), et la base.
+:::
+
+**Solution.** Sens étroit : $60 + 90 + 20 = 170$. M2 : $220$. Base : $60 + 5 + 8 = 73$.
+
+::: {#exr-mo-n2}
+## Trois écritures
+
+Une banque a $4\,000$ de crédits, $500$ de réserves et $4\,500$ de dépôts. Elle prête $500$ à un client. Il paie $300$ à un client d'une autre banque, et retire $50$ en billets. Donner le bilan final. De combien la monnaie du pays a-t-elle augmenté ?
+:::
+
+**Solution.** Prêt : crédits $4\,500$, dépôts $5\,000$. Paiement : dépôts $4\,700$, réserves $200$. Retrait : dépôts $4\,650$, réserves $150$. Actif : $4\,500 + 150 = 4\,650$. La monnaie a augmenté de $500$ : le paiement et le retrait n'ont fait que la déplacer.
+
+::: {#exr-mo-n3}
+## Une panique
+
+$c = 0{,}25$, $\theta = 0{,}05$ et $H = 60$. Calculer $m$, $M$, $D$, $B$ et $R$. La peur fait passer $c$ à $0{,}5$. De combien la monnaie baisse-t-elle ? Quelle base faut-il pour l'éviter ?
+:::
+
+**Solution.** $m = 1{,}25/0{,}30 = 4{,}17$ ; $M = 250$ ; $D = 200$ ; $B = 50$ ; $R = 10$. Après : $m = 1{,}5/0{,}55 = 2{,}73$ et $M = 163{,}6$, soit $-35\,\%$. Pour garder $250$, il faut $H = 250/2{,}727 = 91{,}7$ : la banque centrale doit créer $31{,}7$ de base. C'est son rôle de **prêteur en dernier ressort**.
+
+::: {#exr-mo-n4}
+## Deux clients de banque
+
+Un commerçant dépense $900$ par an, un retrait lui coûte $1$ dinar et le taux est de $8\,\%$. Calculer le nombre de retraits, l'argent gardé et le coût. Recommencer avec un taux de $2\,\%$.
+:::
+
+**Solution.** $n = \sqrt{0{,}08 \times 900/2} = 6$ ; argent gardé $900/12 = 75$ ; coût $6 + 6 = 12$. À $2\,\%$ : $n = 3$ ; argent $150$ ; coût $6$. Le taux est divisé par $4$, l'argent gardé est multiplié par $2$.
+
+::: {#exr-mo-n5}
+## Un autre pays
+
+$L = 0{,}25\,Y - 500\,r$, $Y = 800$ et $M = 160$. Calculer le taux. Que devient-il si $M = 180$ ? Si $Y = 880$ et $M = 160$ ? Quelle monnaie faut-il alors pour garder le premier taux ?
+:::
+
+**Solution.** $r = 40/500 = 8\,\%$. Avec $180$ : $4\,\%$. Avec $Y = 880$ : $60/500 = 12\,\%$. Pour rester à $8\,\%$ : $M = 220 - 40 = 180$.
+
+::: {#exr-mo-n6}
+## Le prix de la peur
+
+Une banque se finance à $5\,\%$, frais compris. Quel taux demande-t-elle si $4$ emprunteurs sur $100$ ne remboursent pas ? Si ce sont $10$ sur $100$ ? Le taux de la banque centrale baisse d'un point : de combien baisse le taux du premier prêt ?
+:::
+
+**Solution.** $1{,}05/0{,}96 - 1 = 9{,}4\,\%$. $1{,}05/0{,}9 - 1 = 16{,}7\,\%$. Avec $f = 4\,\%$ : $1{,}04/0{,}96 - 1 = 8{,}3\,\%$, soit une baisse de $1{,}04$ point.
+
+::: {#exr-mo-n7}
+## Payer un déficit de 30
+
+Dans l'économie de référence, l'État dépense $30$ de plus. Donner $M$ et $H$ selon que le prêteur est un groupe d'habitants, les banques ou la banque centrale. Calculer à chaque fois le taux, en gardant $Y = 400$. Pourquoi ce calcul est-il incomplet ?
+:::
+
+**Solution.** Habitants : $M = 140$, $H = 50$, $r = 6\,\%$. Banques : $M = 170$, $r = 3\,\%$. Banque centrale : $M = 170$, $H = 80$, $r = 3\,\%$. C'est incomplet, car la dépense augmente aussi $Y$, donc la demande de monnaie et le taux. Il faut le chapitre 10.
+
+::: {#exr-mo-n8}
+## Base ou multiplicateur ?
+
+En Algérie, M2 passe de $17\,659{,}6$ milliards fin 2020 à $26\,528{,}9$ fin 2024, et la base de $6\,878{,}9$ à $10\,290{,}7$. Par combien chacune est-elle multipliée ? La hausse de la monnaie accompagne-t-elle surtout la base ou le multiplicateur ?
+:::
+
+**Solution.** M2 : $\times 1{,}502$. Base : $\times 1{,}496$. Multiplicateur : $2{,}567$, puis $2{,}578$, soit $\times 1{,}004$. Les deux grandeurs ont grandi ensemble, et le multiplicateur n'a presque pas bougé. Cela ne dit pas laquelle a entraîné l'autre : une banque centrale qui fournit les billets que l'on demande donnerait le même tableau.
+
+::: {#exr-mo-n9}
+## La vitesse en 2023 et 2024
+
+En 2023, M2 augmente de $5{,}9\,\%$, la production de $4{,}1\,\%$ et le prix du PIB de $1{,}0\,\%$. En 2024 : $9{,}0$ ; $3{,}7$ et $3{,}4\,\%$. Calculer la variation de la vitesse. Que donnerait la règle « prix = monnaie moins production » ?
+:::
+
+**Solution.** 2023 : $1{,}041 \times 1{,}010/1{,}059 = 0{,}993$, soit $-0{,}7\,\%$. 2024 : $1{,}037 \times 1{,}034/1{,}090 = 0{,}984$, soit $-1{,}6\,\%$. La règle donnerait $1{,}8$ et $5{,}3\,\%$, au lieu de $1{,}0$ et $3{,}4$. Elle est moins fausse qu'en 2022, parce que le prix du pétrole a moins bougé vers le haut.
+
+### Sujets d'examen
+
+::: {#exr-mo-s1}
+## Sujet 1 (1 heure)
+
+Dans un pays, le public a $60$ de billets et $240$ de dépôts. Les banques ont $15$ de réserves. La demande de monnaie est $L = 0{,}6\,Y - 2\,000\,r$, le revenu $Y = 600$ et l'investissement $I = 90 - 1\,000\,r$.
+
+1. Calculer $M$, $H$, $c$, $\theta$ et le multiplicateur. Vérifier.
+2. Calculer le taux et l'investissement.
+3. La banque centrale achète $5$ de titres aux banques. Si $c$ et $\theta$ ne changent pas, que deviennent $M$, $r$ et $I$ ?
+4. En fait, les banques ont peur et gardent les $5$ en réserve. Reprendre la question 3.
+:::
+
+**Solution.** *1.* $M = 300$, $H = 75$, $c = 0{,}25$, $\theta = 0{,}0625$ ; $m = 1{,}25/0{,}3125 = 4$, et $4 \times 75 = 300$.
+
+*2.* $r = (360 - 300)/2\,000 = 3\,\%$ ; $I = 60$.
+
+*3.* $H = 80$, $M = 320$, $r = 2\,\%$, $I = 70$.
+
+*4.* Les crédits et les dépôts ne bougent pas : $M = 300$, $r = 3\,\%$, $I = 60$. Les réserves passent à $20$, donc $\theta = 0{,}083$ et $m = 300/80 = 3{,}75$. La banque centrale a poussé sur une corde.
+
+::: {#exr-mo-s2}
+## Sujet 2 : commentaire (1 heure)
+
+« De 2025 à 2026, la Banque d'Algérie a divisé par trois les réserves obligatoires. Les banques vont donc prêter trois fois plus. » Discuter.
+:::
+
+**Éléments de solution.** *a.* Le fait est exact : de $3\,\%$ à $1\,\%$ (@tbl-mo-directeur). *b.* Le calcul du journaliste suppose que les réserves commandent les prêts, et que les banques n'en gardent que le minimum. *c.* À la fin de 2024, elles en avaient bien plus que demandé : la règle ne les retenait pas (@exr-mo-t7). *d.* Même avec $\theta$ divisé par trois, le multiplicateur ne triplerait pas : avec $c = 0{,}504$, passer de $\theta = 0{,}079$ à $0{,}026$ donne $1{,}504/0{,}530 = 2{,}84$ au lieu de $2{,}58$. Les billets font l'essentiel. *e.* Une banque prête si elle trouve un bon projet, et si elle n'a pas trop peur (@prp-mo-risque). *f.* Une grande part du crédit va à l'État (@tbl-mo-contreparties). *g.* La mesure peut aider certaines banques, à court de liquidités, même si le total est abondant. *h.* Conclusion : la mesure ouvre un peu une porte qui n'était pas fermée. Pour la juger, il faudrait suivre les crédits aux entreprises, banque par banque, avant et après.
