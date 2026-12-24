@@ -1,6 +1,7 @@
-# Données du chapitre 1
+# Données des chapitres 1 et 2
 
 - `niveaux_2000_2019.csv` : PIB par habitant à parité de pouvoir d'achat, dollars internationaux de 2021, 191 pays, 2000 et 2019. Banque mondiale, indicateur NY.GDP.PCAP.PP.KD, licence CC BY 4.0, arrondi à l'unité.
 - `algerie_1974_2019.csv` : PIB et formation brute de capital fixe en milliards de dollars constants de 2015 (NY.GDP.MKTP.KD, NE.GDI.FTOT.KD) ; emploi en millions, calculé comme le taux d'emploi des 15 ans et plus (SL.EMP.TOTL.SP.ZS) multiplié par la population de 15 ans et plus. Banque mondiale, licence CC BY 4.0.
+- `investissement_143_pays.csv` : formation brute de capital fixe en % du PIB (NE.GDI.FTOT.ZS), moyenne de 2000, 2010 et 2019, et PIB par habitant du premier fichier. Pays dont les trois années sont publiées ; le Venezuela est écarté, ses valeurs de 2000 et 2010 étant nulles. Banque mondiale, licence CC BY 4.0.
 
 Séries consultées en décembre 2026.

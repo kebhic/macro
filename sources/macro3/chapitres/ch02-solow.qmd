@@ -1,0 +1,843 @@
+# Le modèle de Solow {#sec-so}
+
+::: {.epigraphe}
+« On peut remplir plus vite un seau percé. Il finit toujours par s'arrêter de monter. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le conseil de Samia {#ouverture-so .unnumbered}
+
+Le chapitre 1 a laissé une question ouverte. Notre pays gagne $400$. Le voisin gagne $4\,000$. Samia a une réponse, et presque tout le monde la partage :
+
+« C'est simple. Il faut épargner. Aujourd'hui, nous mettons de côté $15\,\%$ de notre revenu. Doublons ! Avec $30\,\%$, nous achèterons deux fois plus de machines chaque année. Nous grandirons deux fois plus vite. Dans un siècle, nous aurons rattrapé le voisin. »
+
+Le conseil est sérieux. Des gouvernements l'ont suivi. Et la première année, il marche.
+
+> **Faut-il épargner davantage pour grandir plus vite ?**
+
+Ce chapitre répond avec un modèle qui tient en une ligne. Robert Solow l'a écrit en 1956. Il a trois idées : les machines s'usent, une machine de plus rapporte moins que la précédente, et l'on ne peut pas investir ce que l'on n'a pas épargné.
+
+::: {.enonce titre="Le fil rouge"}
+**La production.** $Y = A\,K^{1/3}L^{2/3}$, comme au chapitre 1. Le travail $L$ et les méthodes $A$ ne changent pas. Au départ, $K = 1\,200$ et $Y = 400$.
+
+**L'usure.** Chaque année, $\delta = 5\,\%$ des machines sont hors d'usage. Au départ, cela fait $60$.
+
+**L'épargne.** Le pays met de côté une part $s = 15\,\%$ de son revenu, soit $60$. Tout ce qui est épargné est investi. Le reste, $340$, est consommé.
+
+**La règle.** $K_{t+1} = K_t - 0{,}05\,K_t + s\,Y_t$.
+
+Ces nombres sont **fictifs**. La @sec-so-algerie emploie des chiffres publiés.
+:::
+
+Regardez bien les deux nombres $60$. Le pays achète chaque année juste ce qui se casse. Il ne grandit plus.
+
+**Les moyens du chapitre.** Une fonction concave, une suite récurrente, une équation différentielle linéaire, une régression.
+
+**Statut des résultats.** Quatre théorèmes et deux propositions, tous démontrés. L'épargne est une part **fixe** du revenu : personne ne la choisit. Le chapitre 4 demandera à Samia pourquoi elle épargne.
+
+La @fig-so-carte donne le plan.
+
+::: {#fig-so-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faCog\\[2pt]
+        \textbf{\ref*{sec-so-rendement} Une de plus}\\ rapporte\\ un peu moins};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faAnchor\\[2pt]
+        \textbf{\ref*{sec-so-etat} L'arrêt}\\ un seul,\\ et stable};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faPiggyBank\\[2pt]
+        \textbf{\ref*{sec-so-epargne} Épargner}\\ plus haut,\\ pas plus vite};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-so-or} Trop ?}\\ la règle d'or};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-so-resiste} Le doute}\\ vitesse, écarts,\\ argent};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-so-algerie} Algérie}\\ un tiers investi};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-so-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-so-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Une machine, un pays, un siècle.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1939" lieu="Oxford"}
+Roy Harrod montre une croissance en équilibre sur un fil : au moindre écart, elle s'emballe ou s'effondre [@Harrod1939]. Evsey Domar arrive à une idée voisine en 1946.
+:::
+
+::: {.jalon an="1956" lieu="Cambridge et Canberra"}
+Robert Solow [@Solow1956], puis Trevor Swan [@Swan1956], laissent les entreprises changer de méthode. Le fil devient une vallée : on y revient toujours.
+:::
+
+::: {.jalon an="1961" lieu="New Haven"}
+Edmund Phelps cherche la meilleure épargne. Il raconte sa réponse comme une fable [@Phelps1961].
+:::
+
+::: {.jalon an="1990" lieu="Chicago"}
+Robert Lucas demande pourquoi l'argent des pays riches ne coule pas vers les pays pauvres [@Lucas1990].
+:::
+
+::: {.jalon an="1992" lieu="Cambridge, États-Unis"}
+Gregory Mankiw, David Romer et David Weil confrontent le modèle aux chiffres d'une centaine de pays [@MankiwRomerWeil1992].
+:::
+
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Une machine de plus {#sec-so-rendement}
+
+### Le deuxième four
+
+Yamina a deux mains et un four. Un second four l'aide beaucoup : pendant qu'un pain cuit, elle en prépare un autre. Un troisième l'aide un peu. Un dixième ne sert qu'à encombrer la boutique. Il manque des mains.
+
+Un pays est comme cette boutique. Faisons le calcul, avec toujours autant de travailleurs.
+
+| Capital $K$ | $0$ | $400$ | $800$ | $1\,200$ | $1\,600$ | $2\,000$ | $2\,400$ |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| Production $Y$ | $0$ | $277$ | $349$ | $400$ | $440$ | $474$ | $504$ |
+| Ce qu'ajoutent les $400$ derniers | | $277$ | $72$ | $51$ | $40$ | $34$ | $30$ |
+
+: Le même achat, de moins en moins utile {#tbl-so-rendement tbl-colwidths="[30,8,10,10,10,11,11,10]"}
+
+Chaque achat coûte autant. Chacun rapporte moins que le précédent. C'est la loi des **rendements décroissants**. Elle ne dit pas qu'une machine de plus est inutile. Elle dit qu'elle est **moins** utile que la précédente.
+
+### Compter par tête
+
+Pour comparer des pays, on divise tout par le nombre de travailleurs. On note $k = K/L$ le capital par travailleur, et $y = Y/L$ la production par travailleur.
+
+::: {#def-so-f}
+## La production par tête
+
+La production par travailleur ne dépend que du capital par travailleur : $y = f(k)$. On suppose :
+
+1. $f(0) = 0$ : sans machine, pas de production ;
+2. $f$ est croissante et strictement concave : une machine de plus aide, mais de moins en moins ;
+3. $f(k)/k$ tend vers l'infini quand $k$ tend vers $0$, et vers $0$ quand $k$ tend vers l'infini.
+:::
+
+L'exemple de tout le chapitre est $f(k) = A\,k^{\alpha}$, avec $0 < \alpha < 1$. On a $f(k)/k = A\,k^{\alpha - 1}$, et les trois points sont vrais.
+
+Un résultat simple servira partout : quand $f$ est strictement concave et $f(0) = 0$, le rapport $f(k)/k$ est **décroissant** (@exr-so-t1). Plus un pays a de machines, moins chaque machine produit, en moyenne.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Le pays s'arrête {#sec-so-etat}
+
+### Une équation
+
+Le travail grandit au taux $n$ : $L_{t+1} = (1 + n)\,L_t$. On écrit la règle du capital, et l'on divise par $L_{t+1}$ :
+$$k_{t+1} = \frac{(1 - \delta)\,k_t + s\,f(k_t)}{1 + n} .$$
+
+Tout le modèle est là. Une seule grandeur, $k$. Elle monte grâce à l'épargne. Elle baisse pour deux raisons : les machines s'usent, et il faut équiper les nouveaux venus. En retranchant $k_t$ :
+$$k_{t+1} - k_t = \frac{1}{1 + n}\,\Big( \underbrace{s\,f(k_t)}_{\text{ce que l'on ajoute}} - \underbrace{(n + \delta)\,k_t}_{\text{ce qu'il faut pour rester}} \Big) .$$
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-so-etat}
+## L'état stationnaire : il existe, il est unique, il attire
+
+On suppose $0 < s < 1$, $n \geq 0$ et $0 < \delta < 1$. Alors :
+
+1. il existe un et un seul $k^* > 0$ tel que $s\,f(k^*) = (n + \delta)\,k^*$ ;
+2. depuis tout départ $k_0 > 0$, la suite $k_t$ tend vers $k^*$, sans jamais le dépasser ;
+3. plus $k$ est petit, plus il grandit vite, en pour cent.
+
+Avec $f(k) = A\,k^{\alpha}$ : $\quad k^* = \left(\dfrac{s\,A}{n + \delta}\right)^{\frac{1}{1 - \alpha}}$ et $\dfrac{k^*}{y^*} = \dfrac{s}{n + \delta}$.
+:::
+
+::: {.proof}
+*Existence et unicité.* On cherche $f(k)/k = (n + \delta)/s$. Le membre de gauche est continu et strictement décroissant, de l'infini à $0$. Il prend donc cette valeur une fois, et une seule.
+
+*Convergence.* On note $\varphi(k) = \dfrac{(1 - \delta)\,k + s\,f(k)}{1 + n}$. C'est une fonction croissante, et $\varphi(k^*) = k^*$. Si $k < k^*$, alors $f(k)/k > (n+\delta)/s$, donc $\varphi(k) > k$. Et comme $\varphi$ est croissante, $\varphi(k) < \varphi(k^*) = k^*$. Ainsi $k < \varphi(k) < k^*$ : la suite monte et reste sous $k^*$. Elle converge. Sa limite $\ell$ vérifie $\varphi(\ell) = \ell$ avec $\ell > 0$, donc $\ell = k^*$. Si $k_0 > k^*$, le même raisonnement donne une suite qui descend vers $k^*$.
+
+*Vitesse.* $\dfrac{k_{t+1} - k_t}{k_t} = \dfrac{1}{1+n}\left( s\,\dfrac{f(k_t)}{k_t} - (n + \delta) \right)$, et $f(k)/k$ est décroissant.
+
+*Formule.* $s\,A\,k^{\alpha} = (n + \delta)\,k$ donne $k^{1 - \alpha} = s\,A/(n + \delta)$. La première égalité s'écrit aussi $s\,y^* = (n + \delta)\,k^*$.
+:::
+
+Le mot « stationnaire » trompe un peu. Les gens travaillent, des machines cassent, d'autres arrivent. Mais les deux flux se compensent. C'est le niveau d'un seau percé où l'eau coule toujours.
+
+::: {#exm-so-depart}
+## Pourquoi le pays ne bouge pas
+
+(Le pays du livre, $n = 0$.) Vérifier que $K = 1\,200$ est l'état stationnaire pour $s = 15\,\%$. Que se passe-t-il si une inondation détruit la moitié des machines ?
+:::
+
+**Résolution.** $s\,Y = 0{,}15 \times 400 = 60$ et $\delta K = 0{,}05 \times 1\,200 = 60$. Avec $K = 600$ : $Y = 400 \times (1/2)^{1/3} = 317{,}5$. L'épargne est de $47{,}6$, l'usure de $30$ seulement. Le capital gagne $17{,}6$, soit $2{,}9\,\%$ en un an.
+
+**Résultat.** La moitié des machines manque, mais la production ne baisse que d'un cinquième. Et le pays grandit, sans que personne ait changé de comportement. Il ne court pas parce qu'il est devenu meilleur. Il court parce qu'il est **en dessous** de sa place.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-so-croix fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.35cm, y=0.034cm, font=\small]
+  \draw[axe] (0,0) -- (5,0) node[below, xshift=-4mm, yshift=-4mm] {capital $K$, en milliers}; \draw[axe] (0,0) -- (0,205) node[above, xshift=10mm] {par an};
+  \foreach \x/\t in {1.2/{1{,}2},3.394/{3{,}4}} \node[below] at (\x,0) {$\t$};
+  \foreach \y in {60,120,170} \node[left] at (0,\y) {$\y$};
+  \draw[grisA, line width=1.3pt] (0,0) -- (4,200) node[right] {usure, $5\,\%$ de $K$};
+  \draw[orangeA, line width=1.4pt] plot[domain=0.001:4.5, samples=90] (\x,{60*(\x/1.2)^(1/3)}); \node[orangeA, below right] at (3.85,88) {épargne de $15\,\%$};
+  \draw[vertA, line width=1.4pt] plot[domain=0.001:4.5, samples=90] (\x,{120*(\x/1.2)^(1/3)}); \node[vertA, below right] at (4.05,178) {épargne de $30\,\%$};
+  \draw[coulMac, dashed] (1.2,0) -- (1.2,120); \draw[coulMac, -{Stealth}, line width=1pt] (1.2,64) -- (1.2,116) node[midway, right] {$+60$};
+  \fill[orangeA] (1.2,60) circle (2.2pt); \fill[vertA] (3.394,169.7) circle (2.2pt); \draw[vertA, dashed] (3.394,0) -- (3.394,169.7);
+  \draw[grisA!60, dashed] (0,60) -- (1.2,60); \draw[grisA!60, dashed] (0,169.7) -- (3.394,169.7); \draw[grisA!60, dashed] (0,120) -- (1.2,120);
+\end{tikzpicture}
+```
+
+Là où l'épargne coupe l'usure, le pays s'arrête. Doubler l'épargne déplace le point d'arrêt. Il ne le supprime pas.
+
+:::
+
+## Épargner davantage {#sec-so-epargne}
+
+### Le conseil, année après année
+
+Suivons Samia. Le 1er janvier, le pays passe de $15$ à $30\,\%$. Le revenu est encore de $400$. On épargne donc $120$. La consommation tombe de $340$ à $280$. L'usure est toujours de $60$. Le capital gagne $60$.
+
+::: {#exm-so-chemin}
+## La première année
+
+(Le pays du livre, $s = 30\,\%$.) Calculer le capital, la production et la croissance après un an.
+:::
+
+**Résolution.** $K_1 = 1\,200 - 60 + 120 = 1\,260$. Le capital a grandi de $5\,\%$. La production est multipliée par $1{,}05^{1/3} = 1{,}0164$ : $Y_1 = 406{,}6$. La croissance est de $1{,}6\,\%$.
+
+**Résultat.** Samia a raison : un pays arrêté se remet à grandir. On continue le calcul.
+
+| Année | $0$ | $1$ | $5$ | $10$ | $20$ | $50$ | $100$ | fin |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|
+| Production | $400$ | $407$ | $430$ | $454$ | $488$ | $539$ | $561$ | $566$ |
+| Croissance l'année suivante, en % | $1{,}6$ | $1{,}5$ | $1{,}2$ | $0{,}9$ | $0{,}6$ | $0{,}2$ | $0{,}0$ | $0$ |
+| Consommation | $280$ | $285$ | $301$ | $318$ | $342$ | $377$ | $393$ | $396$ |
+
+: Un pays qui suit le conseil {#tbl-so-chemin tbl-colwidths="[27,10,10,11,11,11,10,10]"}
+
+La croissance fond. Elle ne vient pas de l'épargne élevée. Elle vient de ce que l'épargne est **plus** élevée qu'avant. Une fois le nouveau palier atteint, toute l'épargne, deux fois plus grande, sert à remplacer deux fois plus de machines usées.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#thm-so-epargne}
+## Plus haut, pas plus vite
+
+À l'état stationnaire, la production par travailleur est **constante**, et la production totale grandit au taux $n$. Aucun des deux taux ne dépend de $s$. L'épargne ne change que le **niveau**. Avec $f(k) = A\,k^{\alpha}$ :
+$$y^* = A^{\frac{1}{1 - \alpha}} \left(\frac{s}{n + \delta}\right)^{\frac{\alpha}{1 - \alpha}} .$$
+Si $s$ est multiplié par $m$, alors $y^*$ est multiplié par $m^{\alpha/(1 - \alpha)}$.
+:::
+
+::: {.proof}
+À l'état stationnaire, $k = k^*$ est constant, donc $y = f(k^*)$ aussi, et $Y = L\,y$ grandit comme $L$, au taux $n$. Pour la formule, on prend $y^* = A\,(k^*)^{\alpha}$ avec le $k^*$ du @thm-so-etat : l'exposant de $A$ est $1 + \frac{\alpha}{1 - \alpha} = \frac{1}{1 - \alpha}$.
+:::
+
+::: {#exm-so-dix}
+## Rattraper le voisin
+
+(Avec $\alpha = 1/3$.) Par combien est multiplié le revenu final si l'épargne double ? Quelle épargne faudrait-il pour doubler le revenu ? Et pour le multiplier par dix ?
+:::
+
+**Résolution.** L'exposant est $\dfrac{1/3}{2/3} = \dfrac{1}{2}$. Pour $m = 2$ : $\sqrt{2} = 1{,}41$, donc $400 \times 1{,}41 = 566$. Pour doubler le revenu, il faut $m = 4$ : une épargne de $60\,\%$. Pour le multiplier par dix, il faut $m = 100$ : une épargne de $1\,500\,\%$ du revenu.
+
+**Résultat.** Aucun pays ne peut épargner quinze fois ce qu'il gagne. L'épargne, même héroïque, ne mène pas de $400$ à $4\,000$. La réponse au problème de ce livre n'est pas là.
+
+### Combien de temps ?
+
+Il a fallu $20$ ans pour que la consommation retrouve ses $340$. Vingt ans de privation avant le premier bénéfice. Peut-on prévoir ces durées ? Oui, et exactement. L'astuce est de suivre non pas $k$, mais le rapport $v = K/Y$, le nombre d'années de production que représentent les machines.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-so-vitesse}
+## Le chemin exact
+
+En temps continu, avec $f(k) = A\,k^{\alpha}$, le rapport $v = k/y$ suit une équation **linéaire** :
+$$v(t) = v^* + (v_0 - v^*)\,e^{-\lambda t}, \qquad v^* = \frac{s}{n + \delta}, \qquad \lambda = (1 - \alpha)(n + \delta) .$$
+L'écart à l'arrivée fond de moitié tous les $\ln 2/\lambda$ ans, quel que soit le départ, et quelle que soit l'épargne.
+:::
+
+::: {.proof}
+En temps continu, $\dot k = s\,y - (n + \delta)\,k$. Or $v = k/y = k^{1 - \alpha}/A$. On dérive : $\dfrac{\dot v}{v} = (1 - \alpha)\,\dfrac{\dot k}{k} = (1 - \alpha)\left(\dfrac{s}{v} - (n + \delta)\right)$. On multiplie par $v$ :
+$$\dot v = (1 - \alpha)\,s - \lambda\,v = -\lambda\,(v - v^*) .$$
+C'est une équation linéaire. L'écart $v - v^*$ est donc multiplié par $e^{-\lambda t}$.
+:::
+
+::: {#exm-so-vitesse}
+## Une demi-vie de vingt ans
+
+(Le pays du livre.) Calculer $\lambda$ et le temps pour faire la moitié du chemin. Retrouver la production de l'année $20$, quand l'épargne passe à $30\,\%$.
+:::
+
+**Résolution.** $\lambda = \frac{2}{3} \times 0{,}05 = 0{,}0333$. La moitié du chemin prend $0{,}693/0{,}0333 = 20{,}8$ ans. On part de $v_0 = 3$ et l'on va vers $v^* = 0{,}30/0{,}05 = 6$. Après $20$ ans, $e^{-0{,}667} = 0{,}513$, donc $v = 6 - 3 \times 0{,}513 = 4{,}46$. Comme $y$ varie comme $v^{\alpha/(1-\alpha)} = \sqrt{v}$, on trouve $Y = 400 \times \sqrt{4{,}46/3} = 488$.
+
+**Résultat.** C'est le nombre du tableau, à moins d'une unité près : le tableau compte par années, le théorème en continu. Une politique d'épargne se juge à l'échelle d'une **génération**. Celui qui la paie n'est pas celui qui en profite.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.portrait nom="Robert Solow" dates="1924 – 2023" lieux="Brooklyn, Cambridge" initiales="RS" image="images/portraits/solow.jpg" index="Solow, Robert"}
+**Un enfant de la crise.** Robert Solow naît à Brooklyn. Ses parents, enfants d'immigrés, ont travaillé dès la fin du lycée. Il grandit pendant les années 1930, et se demande ce qui fait marcher une société. Une bourse l'envoie à Harvard en 1940.
+
+**Trois ans de guerre.** À dix-huit ans, il s'engage. Il passe par l'Afrique du Nord et la Sicile, puis fait toute la campagne d'Italie. Il dira que ces trois années ont formé son caractère. Au retour, il choisit l'économie, presque par hasard. Son professeur est Wassily Leontief.
+
+**Une statistique ouverte.** Il entre au MIT en 1949 pour enseigner la statistique. Son bureau est voisin de celui de Paul Samuelson. Ils se parlent presque chaque jour, pendant des décennies.
+
+**Deux articles.** En 1956, il écrit le modèle de ce chapitre. En 1957, il mesure la croissance américaine et trouve que les machines en expliquent peu. Il a montré à la fois la force de son modèle et ce qui lui manque. Le prix Nobel vient trente ans plus tard, en 1987.
+
+**Lien avec le chapitre.** Un modèle simple est utile quand il dit clairement où il s'arrête.
+
+::: {.plusloin}
+Voir @Solow1956, et le récit qu'il fait de sa vie pour la Fondation Nobel [@NobelSolow].
+:::
+:::
+
+## Peut-on trop épargner ? {#sec-so-or}
+
+### Le but n'est pas de produire
+
+On ne mange pas des machines. Ce qui compte pour Karim, c'est la **consommation**, ce qui reste après l'épargne. Regardons les paliers d'arrivée.
+
+| Épargne $s$ | $5\,\%$ | $15\,\%$ | $30\,\%$ | $33\,\%$ | $40\,\%$ | $60\,\%$ | $80\,\%$ |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| Production finale | $231$ | $400$ | $566$ | $596$ | $653$ | $800$ | $924$ |
+| Consommation finale | $219$ | $340$ | $396$ | $\mathbf{398}$ | $392$ | $320$ | $185$ |
+
+: Produire plus, et vivre moins bien {#tbl-so-or tbl-colwidths="[23,11,11,11,11,11,11,11]"}
+
+Avec $60\,\%$ d'épargne, le pays produit deux fois plus qu'avec $15\,\%$. Et ses habitants consomment **moins** : $320$, au lieu de $340$. Ils travaillent pour entretenir leurs machines.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#thm-so-or}
+## La règle d'or
+
+Parmi tous les états stationnaires, la consommation par travailleur est la plus grande quand une machine de plus rapporte juste ce qu'elle coûte à entretenir :
+$$f'(k_{or}) = n + \delta .$$
+Avec $f(k) = A\,k^{\alpha}$, l'épargne qui y mène est $s = \alpha$.
+:::
+
+::: {.proof}
+À l'état stationnaire, $c = f(k) - s\,f(k) = f(k) - (n + \delta)\,k$. Cette fonction de $k$ est strictement concave. Elle est maximale là où sa dérivée est nulle : $f'(k) = n + \delta$. Avec $f(k) = A\,k^{\alpha}$, $f'(k) = \alpha\,f(k)/k$. Or, à l'état stationnaire, $f(k)/k = (n + \delta)/s$. L'égalité devient $\alpha\,(n + \delta)/s = n + \delta$, donc $s = \alpha$.
+:::
+
+Edmund Phelps a donné ce nom à la règle en pensant à une très vieille phrase : faire pour les autres ce que l'on voudrait que l'on fasse pour soi. Ici, les autres sont les générations qui viennent.
+
+### Deux côtés qui ne se ressemblent pas
+
+En dessous de la règle d'or, épargner plus demande un sacrifice. Vingt ans, dans notre exemple. On peut hésiter, et des gens raisonnables peuvent ne pas être d'accord. Au-dessus, il n'y a **rien** à discuter.
+
+::: {#prp-so-trop}
+## Trop épargner est un gâchis
+
+Un pays est à un état stationnaire avec $s > \alpha$. S'il ramène son épargne à $\alpha$, sa consommation est plus grande qu'avant **chaque année**, tout de suite et pour toujours.
+:::
+
+::: {.proof}
+Le capital part de $k_0 > k_{or}$ et descend vers $k_{or}$ sans passer dessous (@thm-so-etat). Chaque année, la consommation est donc $c_t = (1 - \alpha)\,f(k_t) \geq (1 - \alpha)\,f(k_{or}) = c_{or}$. Et $c_{or}$ est plus grand que l'ancienne consommation, d'après le @thm-so-or.
+:::
+
+::: {#exm-so-trop}
+## Rendre l'argent
+
+(Le pays du livre, installé avec $s = 50\,\%$.) Il produit $730$ et consomme $365$. Il ramène son épargne à un tiers. Que consomme-t-il la première année ? À la fin ?
+:::
+
+**Résolution.** La première année, la production n'a pas changé : $\frac{2}{3} \times 730 = 487$. À la fin, $398$.
+
+**Résultat.** On gagne $122$ tout de suite, et $32$ pour toujours. Personne n'y perd, ni les grands-parents, ni les petits-enfants. C'est rare, en économie.
+
+::: {.attention titre="« Un tiers » n'est pas une recette"}
+La règle $s = \alpha$ suppose que l'on ne choisit qu'entre des paliers. Elle ne dit pas comment y aller, ni si les vivants doivent se priver pour leurs descendants. Elle dépend de $\alpha$, que l'on connaît mal. Et elle compte toute machine comme utile. Une route qui ne mène nulle part est aussi de l'investissement, dans les comptes.
+:::
+
+## Ce qui résiste {#sec-so-resiste}
+
+### Première épreuve : l'épargne explique-t-elle les écarts ?
+
+Le modèle prédit un lien précis : sur un graphique en logarithmes, une pente de $\alpha/(1 - \alpha) = 0{,}5$ entre le taux d'investissement et le revenu. Allons voir.
+
+::: {.donnees titre="Investir autant, gagner dix fois moins"}
+
+| Pays | Investissement, en % du PIB | PIB par habitant en 2019 |
+|:---|--:|--:|
+| Tanzanie | $30{,}7$ | $3\,485$ |
+| Corée du Sud | $30{,}7$ | $49\,792$ |
+| Algérie | $32{,}5$ | $15\,199$ |
+| Niger | $26{,}5$ | $1\,605$ |
+| France | $21{,}6$ | $53\,449$ |
+| États-Unis | $20{,}9$ | $69\,121$ |
+| Royaume-Uni | $17{,}9$ | $53\,608$ |
+
+: Sept pays parmi cent quarante-trois {#tbl-so-pays tbl-colwidths="[30,36,34]"}
+
+Source : Banque mondiale [@WDI2026]. Investissement : moyenne des années 2000, 2010 et 2019. PIB à pouvoir d'achat égal, en dollars de 2021.
+:::
+
+::: {#exm-so-regression}
+## La droite des moindres carrés
+
+(Sur $143$ pays.) On note $x$ le logarithme du taux d'investissement, en %, et $z$ celui du revenu. Les sommes sont : $\sum x = 440{,}62$, $\sum x^2 = 1\,365{,}12$, $\sum z = 1\,390{,}06$, $\sum x z = 4\,288{,}42$. Calculer la pente.
+:::
+
+**Résolution.** On écrit les équations normales, $X'X\,\beta = X'z$ :
+$$\begin{pmatrix} 143 & 440{,}62 \\ 440{,}62 & 1\,365{,}12 \end{pmatrix} \begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} 1\,390{,}06 \\ 4\,288{,}42 \end{pmatrix} .$$
+Par la règle de Cramer, $b = \dfrac{143 \times 4\,288{,}42 - 440{,}62 \times 1\,390{,}06}{143 \times 1\,365{,}12 - 440{,}62^2} = \dfrac{756}{1\,066} = 0{,}71$.
+
+**Résultat.** La pente a le bon signe et le bon ordre de grandeur. Mais le $R^2$ est de $0{,}02$. Le taux d'investissement explique **deux centièmes** des écarts de revenu entre pays. Entre un pays qui investit peu et un pays qui investit beaucoup, le modèle attend un revenu de $1{,}3$ fois plus. Entre un pays pauvre et un pays riche, on observe $18$ fois plus. (On compare ici les pays situés à $10$ et à $90\,\%$ du classement.)
+
+### Deuxième épreuve : le rattrapage
+
+Le chapitre 1 avait trouvé un rattrapage très lent. Le modèle dit pourquoi il ne faut pas s'étonner. Un pays pauvre ne court pas parce qu'il est pauvre. Il court s'il est en dessous de **son propre** palier. Un pays qui investit peu peut être pauvre et déjà arrivé.
+
+On doit donc comparer des pays qui investissent autant. Sur les $143$ pays, de 2000 à 2019, on trouve, en points de croissance par an :
+$$\bar g = -2{,}2 + 2{,}9\,\ln s - 0{,}49\,\ln y_{2000}, \qquad R^2 = 0{,}22 .$$
+Les statistiques $t$ des deux pentes sont $4{,}9$ et $-4{,}2$. À revenu égal, un pays qui investit plus grandit plus vite. À investissement égal, un pays pauvre grandit plus vite. C'est la **convergence conditionnelle**. Le modèle réussit cette épreuve. En signe, du moins : sa vitesse théorique, $3{,}3\,\%$ de l'écart par an, est bien plus grande que ce que l'on observe.
+
+### Troisième épreuve : où va l'argent ?
+
+::: {#prp-so-lucas}
+## Le paradoxe de Lucas
+
+Deux pays ont la même fonction $f(k) = A\,k^{\alpha}$, avec le même $A$. Si le premier est $m$ fois plus riche par travailleur, une machine de plus rapporte $m^{(1 - \alpha)/\alpha}$ fois plus dans le **second**.
+:::
+
+::: {.proof}
+$f'(k) = \alpha\,A\,k^{\alpha - 1}$ et $k = (y/A)^{1/\alpha}$, donc $f'(k) = \alpha\,A^{1/\alpha}\,y^{(\alpha - 1)/\alpha}$. On fait le rapport : $A$ disparaît.
+:::
+
+Avec $\alpha = 1/3$ et un voisin dix fois plus riche, une machine rapporterait $10^2 = 100$ fois plus chez nous. Tout l'argent du monde devrait traverser la frontière. En 1990, Robert Lucas a fait ce calcul pour l'Inde et les États-Unis. Il trouvait $58$ fois. Or les capitaux n'affluent pas [@Lucas1990].
+
+::: {.critique titre="Que reste-t-il du modèle ?"}
+**L'échec.** Trois épreuves, et le même coupable. On a supposé que tous les pays ont le même $A$, les mêmes méthodes. Avec cette hypothèse, tout écart doit venir des machines. Les machines n'y suffisent pas.
+
+**Une première réparation.** Mankiw, Romer et Weil ajoutent un second capital : les **années d'école**. L'exposant de l'épargne grandit, et les écarts expliqués aussi (@exr-so-t9). Leur modèle rend compte d'une grande part des différences de revenu [@MankiwRomerWeil1992]. D'autres auteurs trouvent cette part trop belle.
+
+**Ce que l'on garde.** Le modèle répond clairement à la question de Samia, et sa réponse est **non**. Il explique les reprises après une destruction. Il dit que la croissance durable vient d'ailleurs. Il ne dit pas d'où. C'est un échec utile : il montre la porte suivante.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {.vivante titre="L'Allemagne après la guerre"}
+**Les faits.** En 1946, le revenu par habitant est de $3\,534$ dollars, moins que la moitié de celui de 1938. En 1960, il est de $12\,282$. Cela fait presque $9\,\%$ par an, pendant quatorze ans. On a parlé de miracle.
+
+**Ce que dit le modèle.** Un pays jeté très loin sous son palier grandit très vite. Puis il ralentit. De 1960 à 1973, ce n'est plus que $3{,}4\,\%$ par an.
+
+**Ce qu'il ne dit pas.** En 1946, il manquait surtout de l'ordre : du charbon, des trains, une monnaie. Beaucoup d'usines étaient encore debout. Avec les seuls nombres du modèle, un rattrapage si rapide est impossible (@exr-so-n5).
+
+**Lien avec le chapitre.** Une croissance très forte peut être un **retour**, et non un exploit.
+
+::: {.plusloin}
+Chiffres : @BoltZanden2020, en dollars de 2011. Croissances en logarithme.
+:::
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie, un tiers de son revenu {#sec-so-algerie}
+
+### Un pays qui a suivi le conseil
+
+L'Algérie a presque fait ce que Samia propose. Au début des années 2000, elle investissait un quart de son revenu. Elle en investit maintenant plus du tiers.
+
+::: {.donnees titre="Investir davantage, grandir moins"}
+
+| | 2000–2009 | 2010–2018 | 2019–2025 |
+|:---|--:|--:|--:|
+| Investissement, en % du PIB (moyenne) | $27$ | $38$ | $36$ |
+| Croissance du PIB, en % par an | $3{,}8$ | $2{,}5$ | $2{,}3$ |
+| Capital, en années de production, au début | $3{,}8$ | $3{,}4$ | $4{,}4$ |
+
+: Vingt-cinq ans d'épargne algérienne {#tbl-so-dz tbl-colwidths="[46,18,18,18]"}
+
+Source : Banque mondiale [@WDI2026]. Croissance de la première année de chaque période à la première de la suivante (2025 pour la dernière). Capital : construit au chapitre 1.
+:::
+
+L'investissement a gagné onze points. La croissance en a perdu plus d'un. Est-ce une surprise ? Pour le modèle, non. Une hausse de l'épargne donne un élan, et l'élan fond. Mais il faut être honnête : beaucoup d'autres choses ont changé, à commencer par l'emploi, qui a beaucoup ralenti après 2010 (chapitre 1).
+
+### Courir pour rester sur place
+
+En 2024, le capital vaut environ $4{,}8$ années de production. L'emploi grandit de $1{,}3\,\%$ par an.
+
+::: {#exm-so-dz}
+## Où passent trente-six points de PIB ?
+
+(Avec $\delta = 5\,\%$ et $n = 1{,}3\,\%$.) Quelle part du PIB faut-il investir pour simplement garder $K/Y = 4{,}8$, si la productivité ne change pas ? Où va le reste ? Vers quel rapport $K/Y$ marche le pays, s'il continue à investir $36\,\%$ ?
+:::
+
+**Résolution.** Remplacer ce qui s'use : $0{,}05 \times 4{,}8 = 24\,\%$ du PIB. Équiper les nouveaux travailleurs : $0{,}013 \times 4{,}8 = 6\,\%$. En tout, $30\,\%$. Il reste $6$ points pour donner plus de machines à chacun. Le palier est $v^* = 0{,}36/0{,}063 = 5{,}7$.
+
+**Résultat.** Sur six dinars investis, cinq servent à ne pas reculer. Et le gain qui reste à prendre est petit : la production par travailleur peut encore monter de $\sqrt{5{,}7/4{,}8} - 1 = 9\,\%$. La moitié de ce gain demande environ $16$ ans, car $\lambda = \frac{2}{3} \times 0{,}063 = 0{,}042$. Ensuite, sans progrès, plus rien.
+
+Ce dernier mot est important. Le chapitre 1 avait trouvé un reste proche de zéro entre 2000 et 2019. Si ce zéro dure, le modèle est sans pitié : le revenu par travailleur finira par s'arrêter, **quel que soit** l'effort d'investissement.
+
+### Trop d'investissement ?
+
+Trente-six pour cent, c'est plus que $\alpha = 1/3$. Le pays a-t-il dépassé la règle d'or ? On ne peut pas le conclure. Si $\alpha$ vaut $0{,}4$, la réponse change. Andrew Abel et ses coauteurs proposent un test plus solide : comparer ce que le capital **rapporte** à ce que l'on y **investit** [@AbelEtAl1989]. S'il rapporte moins qu'il ne coûte, on accumule trop (@exr-so-t6). Pour l'Algérie, il faudrait séparer les revenus du capital de la rente du pétrole. À notre connaissance, ce calcul reste à faire.
+
+::: {.interpretation}
+**Ce que cela apprend.** Le débat public demande souvent : « combien investit-on ? ». Le modèle répond que l'essentiel du chemin est déjà fait de ce côté. La bonne question est devenue : « que produit chaque dinar investi ? ».
+
+**Ce que cela ne dit pas.** Qu'il faut arrêter d'investir. Sans ces trente points de PIB, le capital fond. Et le modèle ne distingue pas un chantier utile d'un chantier abandonné. Il ne connaît ni le pétrole, ni l'emprunt à l'étranger, ni la différence entre l'État et les entreprises.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-so-code}
+
+Les calculs sont faits. Le code suit le pays année par année, sans aucune formule, puis compare avec les théorèmes. On peut aussi manipuler le modèle sur le site : <https://kebhic.github.io/macro/modeles/solow.html>.
+
+### En R
+
+```{r}
+#| label: so-chemin-r
+A <- 400 / 1200^(1/3)
+pays <- function(s, K = 1200, ans = 100) {
+  for (t in 1:ans) K[t + 1] <- 0.95 * K[t] + s * A * K[t]^(1/3)
+  data.frame(an = 0:ans, Y = A * K^(1/3), C = (1 - s) * A * K^(1/3))
+}
+p <- pays(0.30)
+round(p[c(1, 2, 6, 11, 21, 51, 101), ])
+p$an[which(p$C >= 340)[1]]                     # attendu : année 20
+```
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+```{r}
+#| label: so-or-r
+palier <- function(s) {                        # trois mille ans plus tard
+  x <- pays(s, ans = 3000)
+  x[nrow(x), "C"]
+}
+round(sapply(c(.05, .15, .30, .60, .80), palier))   # 219 340 396 320 185
+optimize(palier, c(.05, .95), maximum = TRUE)$maximum  # attendu : 1/3
+```
+
+Personne n'a donné la règle d'or à l'ordinateur. Il a essayé des taux d'épargne, et il a trouvé un tiers.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+```{r}
+#| label: so-regressions-r
+d <- read.csv("../code/investissement_143_pays.csv")
+m1 <- lm(log(pib2019) ~ log(invest), d)
+round(c(pente = coef(m1)[[2]], R2 = summary(m1)$r.squared), 2)
+d$g <- 100 * log(d$pib2019 / d$pib2000) / 19
+m2 <- lm(g ~ log(invest) + log(pib2000), d)
+round(summary(m2)$coefficients[, c(1, 3)], 2)
+```
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### En Python
+
+On vérifie le @thm-so-vitesse, puis l'exemple algérien.
+
+```{python}
+#| label: so-vitesse-python
+import numpy as np
+
+def Y_exact(t, s, v0=3, delta=.05, n=0, a=1/3, Y0=400):
+    lam, but = (1 - a) * (n + delta), s / (n + delta)
+    v = but + (v0 - but) * np.exp(-lam * t)
+    return Y0 * (v / v0) ** (a / (1 - a))
+
+print(Y_exact(np.array([1, 10, 20, 50]), .30).round())  # proche du tableau
+
+X = np.array([[143, 440.62], [440.62, 1365.12]])
+print(np.linalg.solve(X, [1390.06, 4288.42]).round(2))  # pente : 0.71
+
+v, delta, n, s = 4.8, .05, .013, .36
+print(round(delta * v, 2), round(n * v, 2))             # attendu : .24 .06
+print(round(s / (n + delta), 1), round(np.sqrt(s / (n + delta) / v), 2))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-so-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Un pays grandit-il toujours ? | non, il s'arrête en $k^*$ | rendements décroissants | @thm-so-etat |
+| Épargner plus fait-il grandir plus vite ? | un temps ; à la fin, plus haut seulement | $A$ constant | @thm-so-epargne |
+| Combien de temps ? | la moitié du chemin en $\ln 2/\lambda$ | Cobb-Douglas | @thm-so-vitesse |
+| Quelle est la meilleure épargne ? | $f'(k) = n + \delta$, soit $s = \alpha$ | on compare des paliers | @thm-so-or |
+| Peut-on trop épargner ? | oui, et tout le monde y perd | $s > \alpha$ | @prp-so-trop |
+| L'argent va-t-il vers les pauvres ? | il devrait, il ne le fait pas | même $A$ | @prp-so-lucas |
+
+: Les résultats du chapitre et leurs conditions {#tbl-so-synthese tbl-colwidths="[30,30,22,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Les machines s'usent. Plus on en a, plus il faut en remplacer.
+- Épargner plus élève le niveau. Cela n'accélère la croissance qu'un temps.
+- Une politique d'épargne se juge sur une génération.
+- On peut trop épargner : on travaille alors pour ses machines.
+- L'épargne n'explique presque pas les écarts entre pays riches et pauvres.
+:::
+
+**Retour au problème.** Le conseil de Samia n'est pas mauvais. Il fait passer le pays de $400$ à $566$, au prix de vingt ans de patience. Mais il ne rend pas la croissance plus rapide pour toujours, et il ne mène pas à $4\,000$. Pour y arriver, il faudrait épargner quinze fois le revenu.
+
+**Ce qui n'est pas établi.** Dans ce modèle, la croissance par travailleur finit toujours par mourir. Pourtant, depuis deux siècles, les pays riches n'ont pas cessé de grandir. Il manque donc quelque chose qui repousse sans cesse le palier. Le modèle a une lettre pour cela, $A$, et il n'en dit rien. D'où vient ce que les machines n'expliquent pas ? C'est l'objet du chapitre 3.
+
+## Questions de compréhension {#sec-so-questions}
+
+1. Pourquoi un pays qui investit beaucoup peut-il ne pas grandir du tout ?
+2. Une inondation détruit des machines. Pourquoi la croissance est-elle forte l'année d'après ?
+3. Deux pays identiques ont des épargnes différentes. Au bout de très longtemps, lequel grandit le plus vite ?
+4. Pourquoi la règle d'or n'est-elle pas « épargner le plus possible » ?
+5. Un pays pauvre doit-il grandir plus vite qu'un pays riche, d'après le modèle ?
+6. Que signifierait un taux d'usure de zéro ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Parce que son investissement remplace seulement ce qui s'use. Plus il a de machines, plus l'usure est grande.
+2. Parce que le pays est en dessous de son palier : l'épargne dépasse l'usure. Il est plus pauvre, et il grandit. Le niveau a baissé, le rythme a monté.
+3. Aucun. Ils grandissent au même taux, $n$. Celui qui épargne le plus est plus **riche**.
+4. Parce que le but est de consommer. Au-delà d'un certain point, chaque machine demande plus d'entretien qu'elle ne rapporte.
+5. Seulement s'il va vers le même palier. Sinon, il peut être pauvre et arrivé.
+6. Sans usure ni croissance du travail, rien n'arrêterait l'accumulation. Le pays grandirait toujours, mais de plus en plus lentement.
+
+## Exercices corrigés {#sec-so-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-so-t1}
+## Un rapport qui baisse
+
+$f$ est strictement concave, dérivable sur $]0, +\infty[$, et $f(0) = 0$. Montrer que $f(k)/k$ est strictement décroissant, et que $f'(k) < f(k)/k$. Que signifie cette inégalité pour les machines ?
+:::
+
+**Solution.** La courbe d'une fonction strictement concave est sous ses tangentes. En $0$ : $f(0) < f(k) + f'(k)\,(0 - k)$, donc $k\,f'(k) < f(k)$. La dérivée de $f(k)/k$ est $\dfrac{k\,f'(k) - f(k)}{k^2} < 0$. La dernière machine rapporte moins que la moyenne des machines.
+
+::: {#exr-so-t2}
+## La croissance qui fond
+
+Dans le modèle en temps continu, montrer que le taux de croissance de $y$ est $\alpha(k) \left( s\,\dfrac{f(k)}{k} - (n + \delta) \right)$, où $\alpha(k) = \dfrac{k\,f'(k)}{f(k)}$. En déduire que, dans le cas Cobb-Douglas, la croissance baisse à mesure que le pays approche de son palier par le bas.
+:::
+
+**Solution.** $\dot y/y = f'(k)\,\dot k/f(k) = \alpha(k)\,\dot k/k$, et $\dot k/k = s\,f(k)/k - (n + \delta)$. Pour Cobb-Douglas, $\alpha(k) = \alpha$ est constant. Quand $k$ monte vers $k^*$, $f(k)/k$ baisse, donc la croissance baisse, jusqu'à zéro.
+
+::: {#exr-so-t3}
+## Le pays qui ne s'arrête jamais
+
+On suppose $f(k) = A\,k$, sans rendements décroissants. Montrer que la croissance par travailleur est constante, et qu'elle dépend de $s$. Que devient le conseil de Samia ?
+:::
+
+**Solution.** En temps continu, $\dot k/k = s\,A - (n + \delta)$, constant. Et $y = A\,k$ grandit au même taux. Si $s$ augmente, la croissance augmente **pour toujours**. Samia a alors raison. Tout dépend donc d'une seule hypothèse : une machine de plus rapporte-t-elle vraiment de moins en moins ? Ce modèle, dit « AK », ouvre la porte des théories de la croissance endogène.
+
+::: {#exr-so-t4}
+## Le pays qui disparaît
+
+$f$ est concave, mais $f(k)/k$ reste toujours plus petit qu'un nombre $B$. Montrer que si $s\,B < n + \delta$, le capital par travailleur tend vers $0$ depuis tout départ. Quelle hypothèse du @thm-so-etat a disparu ?
+:::
+
+**Solution.** $\dfrac{k_{t+1}}{k_t} = \dfrac{1 - \delta + s\,f(k_t)/k_t}{1 + n} \leq \dfrac{1 - \delta + s\,B}{1 + n} < 1$. La suite est plus petite qu'une suite géométrique qui tend vers $0$. On a perdu $f(k)/k \to \infty$ en $0$ : même la première machine ne rapporte pas assez pour se remplacer.
+
+::: {#exr-so-t5}
+## Plus d'enfants
+
+Avec $f(k) = A\,k^{\alpha}$, calculer l'élasticité de $y^*$ par rapport à $n + \delta$. Un pays où le travail grandit vite est-il plus pauvre, d'après le modèle ? Sa production totale grandit-elle moins vite ?
+:::
+
+**Solution.** $\ln y^* = \text{constante} - \dfrac{\alpha}{1 - \alpha}\,\ln(n + \delta)$ : l'élasticité est $-\alpha/(1 - \alpha)$. Oui, par travailleur, il est plus pauvre : une part de l'épargne sert à équiper les nouveaux. Mais sa production totale grandit **plus** vite, au taux $n$. Il ne faut pas confondre les deux. Et le modèle ignore ce que les nouveaux apportent d'idées.
+
+::: {#exr-so-t6}
+## Le test d'Abel
+
+Le capital est payé $f'(k)$ par machine. Montrer qu'à l'état stationnaire, le capital rapporte plus que l'on n'investit si et seulement si $k^* < k_{or}$. Pourquoi ce test est-il plus commode que $s < \alpha$ ?
+:::
+
+**Solution.** Le revenu du capital par travailleur est $k\,f'(k)$, et l'investissement $s\,f(k^*) = (n + \delta)\,k^*$. Le premier dépasse le second si et seulement si $f'(k^*) > n + \delta = f'(k_{or})$, donc $k^* < k_{or}$, puisque $f'$ est décroissante. Ce test n'a besoin ni de la forme de $f$, ni de $n$, ni de $\delta$. Il compare deux nombres des comptes nationaux.
+
+::: {#exr-so-t7}
+## La vitesse, près de l'arrivée
+
+$f$ est quelconque. On note $\alpha^* = k^* f'(k^*)/f(k^*)$. Montrer que, près de $k^*$, l'écart fond à la vitesse $\lambda = (1 - \alpha^*)(n + \delta)$.
+:::
+
+**Solution.** On développe $\dot k = s\,f(k) - (n + \delta)\,k$ au premier ordre : $\dot k \approx \big(s\,f'(k^*) - (n + \delta)\big)(k - k^*)$. Or $s = (n + \delta)\,k^*/f(k^*)$, donc $s\,f'(k^*) = \alpha^*(n + \delta)$. La parenthèse vaut $-(1 - \alpha^*)(n + \delta) = -\lambda$.
+
+::: {#exr-so-t8}
+## Ni gâchis, ni famine
+
+Avec $f(k) = A\,k^{\alpha}$, montrer que la consommation finale $c^*(s)$ est proportionnelle à $(1 - s)\,s^{\alpha/(1 - \alpha)}$. Retrouver son maximum. Pour $\alpha = 1/3$, trouver l'autre épargne qui donne la même consommation que $s = 15\,\%$.
+:::
+
+**Solution.** $c^* = (1 - s)\,y^*$ et $y^*$ est proportionnel à $s^{\alpha/(1-\alpha)}$. La dérivée du logarithme est $-\dfrac{1}{1 - s} + \dfrac{\alpha}{(1 - \alpha)\,s}$, nulle pour $s = \alpha$. Pour $\alpha = 1/3$, on cherche $(1 - s)\sqrt{s} = 0{,}85\sqrt{0{,}15}$. On élève au carré : $s\,(1 - s)^2 = 0{,}1084$. On met $(s - 0{,}15)$ en facteur : il reste $s^2 - 1{,}85\,s + 0{,}7225 = 0$, d'où $s = 0{,}56$. Un pays qui épargne $56\,\%$ ne vit pas mieux qu'un pays qui épargne $15\,\%$.
+
+::: {#exr-so-t9}
+## Les machines et l'école
+
+On ajoute un second capital, les connaissances $h$ : $y = A\,k^{\alpha} h^{\beta}$, avec $\alpha + \beta < 1$. On y consacre les parts $s_k$ et $s_h$ du revenu, avec la même usure. Trouver $y^*$ à une constante près. Que devient l'effet de l'épargne si $\alpha = \beta = 1/3$ ?
+:::
+
+**Solution.** Au palier, $k = s_k\,y/(n+\delta)$ et $h = s_h\,y/(n + \delta)$. On remplace : $y^{1 - \alpha - \beta} = A\,\dfrac{s_k^{\alpha}\,s_h^{\beta}}{(n + \delta)^{\alpha + \beta}}$. L'exposant de $s_k$ est $\dfrac{\alpha}{1 - \alpha - \beta} = 1$, au lieu de $1/2$. Doubler l'épargne double alors le revenu, et doubler les **deux** efforts le multiplie par quatre. Les écarts entre pays deviennent plus faciles à expliquer. Le retour est aussi plus lent, car $\lambda = (1 - \alpha - \beta)(n + \delta)$.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-so-n1}
+## Un pays très simple
+
+$f(k) = \sqrt{k}$, $s = 20\,\%$, $\delta = 10\,\%$, $n = 0$. Calculer $k^*$, $y^*$ et $c^*$. Quelle épargne donne la plus grande consommation ? Combien vaut-elle ?
+:::
+
+**Solution.** $0{,}2\sqrt{k} = 0{,}1\,k$ donne $\sqrt{k} = 2$ : $k^* = 4$, $y^* = 2$, $c^* = 1{,}6$. La règle d'or est $s = \alpha = 1/2$ : $\sqrt{k} = 5$, $y = 5$, $c = 2{,}5$.
+
+::: {#exr-so-n2}
+## Deux pas
+
+Le même pays part de $k_0 = 1$, avec $s = 20\,\%$. Calculer $k_1$ et $k_2$, et la croissance du capital chaque année. Commenter.
+:::
+
+**Solution.** $k_1 = 0{,}9 + 0{,}2 = 1{,}1$ : $+10\,\%$. $k_2 = 0{,}99 + 0{,}2 \times 1{,}0488 = 1{,}200$ : $+9{,}1\,\%$. La croissance baisse déjà, comme le prévoit le @thm-so-etat.
+
+::: {#exr-so-n3}
+## La moitié du chemin
+
+Le même pays encore. Calculer $\lambda$ et le temps pour que $k/y$ fasse la moitié de son chemin. Partant de $k_0 = 1$, combien vaut $y$ à cette date ?
+:::
+
+**Solution.** $\lambda = \frac{1}{2} \times 0{,}1 = 0{,}05$, et $\ln 2/0{,}05 = 13{,}9$ ans. Le rapport $v = k/y$ part de $1$ et va vers $2$. À mi-chemin, $v = 1{,}5$. Comme $v = \sqrt{k} = y$ ici, $y = 1{,}5$.
+
+::: {#exr-so-n4}
+## Le prix de la patience
+
+Dans l'exemple de Samia, la consommation est sous $340$ de l'année $0$ à l'année $19$. La somme de ce qui manque est de $524$. À la fin, on gagne $56$ par an. En combien d'années de palier rembourse-t-on la privation ? Qui paie ? Qui reçoit ?
+:::
+
+**Solution.** $524/56 = 9{,}4$ ans, mais au palier seulement, que l'on n'atteint presque qu'après un siècle. Ceux qui ont quarante ans aujourd'hui paient. Leurs petits-enfants reçoivent. Le modèle fait le compte. Il ne dit pas si c'est juste.
+
+::: {#exr-so-n5}
+## Après la guerre
+
+Le pays du livre, avec $s = 15\,\%$, perd $40\,\%$ de son capital. Calculer la baisse de la production, puis la croissance de la première année. Avec le @thm-so-vitesse, en combien de temps revient-il à $95\,\%$ de son niveau ? Comparer avec l'Allemagne.
+:::
+
+**Solution.** $Y = 400 \times 0{,}6^{1/3} = 337$ : $-16\,\%$. $K_1 = 0{,}95 \times 720 + 0{,}15 \times 337{,}4 = 734{,}6$, donc la production grandit de $(734{,}6/720)^{1/3} - 1 = 0{,}7\,\%$. Au départ, $v_0 = 720/337{,}4 = 2{,}134$. À $95\,\%$, $v = 3 \times 0{,}95^2 = 2{,}708$. L'écart passe de $0{,}866$ à $0{,}292$ : $t = \ln(0{,}866/0{,}292)/0{,}0333 = 33$ ans. Le vrai pays a mis moins de dix ans, et partait de bien plus bas. Reconstruire des machines n'explique donc pas tout. Il a aussi fallu remettre en marche ce qui existait.
+
+::: {#exr-so-n6}
+## De nouveaux bras
+
+Dans le pays du livre, le travail se met à grandir de $1\,\%$ par an, pour toujours. L'épargne reste à $15\,\%$. Vers combien va la production par travailleur, si elle valait $400$ au départ ? À quel rythme grandit la production totale ?
+:::
+
+**Solution.** $n + \delta$ passe de $5$ à $6\,\%$. $400 \times \sqrt{5/6} = 365$, soit $-9\,\%$ par travailleur. La production totale grandit de $1\,\%$ par an, au lieu de $0$.
+
+::: {#exr-so-n7}
+## La Chine devrait être plus riche que la France
+
+La Chine investit $39{,}5\,\%$ de son revenu, la France $21{,}6\,\%$. On prend $n = 0{,}5\,\%$ et $\delta = 5\,\%$ pour les deux, avec $\alpha = 1/3$ et le même $A$. Quel rapport de revenus le modèle prévoit-il ? En 2019, on observe $18\,821$ et $53\,449$ dollars. Quel rapport des $A$ faut-il pour s'accorder avec les faits ?
+:::
+
+**Solution.** $\sqrt{39{,}5/21{,}6} = 1{,}35$ : la Chine serait $35\,\%$ plus riche. On observe $0{,}352$. L'écart à expliquer est $0{,}352/1{,}35 = 0{,}26$. Comme $y^*$ varie comme $A^{1/(1-\alpha)} = A^{1{,}5}$, il faut $A_{\text{Chine}}/A_{\text{France}} = 0{,}26^{2/3} = 0{,}41$. Une part vient aussi de ce que la Chine n'est pas encore à son palier.
+
+::: {#exr-so-n8}
+## Ce que rapporte une machine
+
+Dans le pays du livre, calculer $f'(k) = \alpha\,Y/K$, puis ce qui reste après l'usure, pour les paliers $s = 15\,\%$, $s = 30\,\%$ et $s = 1/3$.
+:::
+
+**Solution.** Au palier, $Y/K = \delta/s$. Pour $15\,\%$ : $\frac{1}{3} \times \frac{1}{3} = 11{,}1\,\%$, et $6{,}1\,\%$ après usure. Pour $30\,\%$ : $5{,}6$ et $0{,}6\,\%$. Pour un tiers : $5$ et $0\,\%$. À la règle d'or, une machine de plus ne rapporte **rien** de net. C'est bien là qu'il faut s'arrêter.
+
+::: {#exr-so-n9}
+## L'effort de l'Algérie
+
+Avec $K/Y = 4{,}8$, $\delta = 5\,\%$ et $n = 1{,}3\,\%$, on veut que la production **par travailleur** grandisse de $2\,\%$ par an cette année, sans progrès des méthodes. Quelle croissance du capital faut-il ? Quel taux d'investissement ? Et avec un progrès de $1\,\%$ par an ?
+:::
+
+**Solution.** $g_y = \frac{1}{3}(g_K - n)$, donc $g_K = 3 \times 2 + 1{,}3 = 7{,}3\,\%$. L'investissement est $(g_K + \delta)\,K/Y = 0{,}123 \times 4{,}8 = 59\,\%$ du PIB. Impossible. Avec un progrès de $1\,\%$ : $g_K = 3 \times 1 + 1{,}3 = 4{,}3\,\%$, et $0{,}093 \times 4{,}8 = 45\,\%$. C'est encore énorme. Un point de productivité vaut ici quatorze points de PIB d'investissement.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-so-s1}
+## Sujet A : épargner, ou faire mieux ?
+
+La production est $Y = 10\sqrt{K}$. Le travail ne change pas. L'usure est de $10\,\%$, l'épargne de $20\,\%$.
+
+1. Calculer $K$, $Y$ et la consommation $C$ à l'état stationnaire.
+2. L'épargne passe à $30\,\%$. Calculer le nouvel état stationnaire.
+3. Calculer la consommation la première année, puis la deuxième. Commenter.
+4. L'épargne revient à $20\,\%$, mais de meilleures méthodes donnent $Y = 12\sqrt{K}$. Calculer l'état stationnaire. Pourquoi $Y$ monte-t-il de plus de $20\,\%$ ?
+5. Un ministre peut choisir l'une des deux politiques. Que lui dites-vous ?
+:::
+
+**Solution.**
+
+1. $0{,}2 \times 10\sqrt{K} = 0{,}1\,K$ donne $\sqrt{K} = 20$ : $K = 400$, $Y = 200$, $C = 160$.
+2. $\sqrt{K} = 30$ : $K = 900$, $Y = 300$, $C = 210$.
+3. Première année : $0{,}7 \times 200 = 140$. Puis $K = 360 + 60 = 420$, $Y = 204{,}9$, $C = 143{,}5$. On consomme moins qu'avant pendant plusieurs années.
+4. $\sqrt{K} = 24$ : $K = 576$, $Y = 288$, $C = 230{,}4$. Le revenu monte de $44\,\%$ : $20\,\%$ directement, et le reste parce qu'un pays plus riche épargne plus, donc achète plus de machines. C'est l'exposant $1/(1 - \alpha) = 2$ : $1{,}2^2 = 1{,}44$.
+5. La seconde donne une consommation plus grande, et tout de suite : $0{,}8 \times 240 = 192$ dès la première année. Mais on sait voter une hausse de l'épargne. On ne sait pas voter de meilleures méthodes. Le modèle montre ce qui compte. Il ne dit pas comment l'obtenir.
+
+::: {#exr-so-s2}
+## Sujet B : le pays qui aimait trop les usines
+
+La production est $Y = A\,K^{1/3}L^{2/3}$, le travail est constant, et l'usure est de $5\,\%$. Le pays épargne $50\,\%$ depuis longtemps. Il produit $730$.
+
+1. Que vaut $K$ ? Que consomme-t-il ?
+2. Énoncer et démontrer la règle d'or pour ce pays.
+3. Il ramène son épargne à un tiers. Calculer la consommation l'année $0$ et l'année $1$.
+4. Démontrer que la consommation dépasse toujours l'ancienne.
+5. Un journal écrit : « la production baisse, la réforme est un échec ». Répondre en trois lignes.
+:::
+
+**Solution.**
+
+1. $K = s\,Y/\delta = 0{,}5 \times 730/0{,}05 = 7\,300$. Il consomme $365$.
+2. C'est le @thm-so-or avec $n = 0$ : $C = Y - 0{,}05\,K$ est maximale si $\alpha\,Y/K = 0{,}05$, donc $K/Y = \alpha/0{,}05$. Or $K/Y = s/0{,}05$ au palier : $s = \alpha = 1/3$.
+3. Année $0$ : $\frac{2}{3} \times 730 = 487$. Puis $K = 0{,}95 \times 7\,300 + 243 = 7\,178$. La production est $730 \times (7\,178/7\,300)^{1/3} = 726$, et la consommation $484$.
+4. C'est la @prp-so-trop : $K$ descend vers son nouveau palier sans passer dessous, donc $C_t \geq \frac{2}{3} \times 596 = 398 > 365$.
+5. La production baisse, en effet : c'était le but. Une partie servait seulement à entretenir des machines de trop. Les gens consomment plus, cette année et toutes les suivantes.
