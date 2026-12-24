@@ -1,0 +1,923 @@
+# L'équilibre IS-LM {#sec-is}
+
+::: {.epigraphe}
+« Un gadget de salle de classe. »
+
+Expression de John Hicks, en 1981, à propos d'un modèle célèbre : le sien [@Hicks1981]
+:::
+
+## Le problème : deux experts au téléphone {#ouverture-is .unnumbered}
+
+Le gouvernement veut construire une route. Il dépensera $20$ dinars de plus. Il interroge deux experts.
+
+Le premier a lu le chapitre 7. « Le multiplicateur est $2{,}5$. Le revenu montera de $50$, jusqu'à $450$. »
+
+La seconde a lu le chapitre 9. Elle rappelle aussitôt. « À $450$, les gens ont besoin de plus de monnaie. Le taux montera à $8{,}5\,\%$. »
+
+Le premier soupire. « Alors Yamina et les autres investiront moins. Le revenu ne sera que de $418{,}75$. »
+
+« Dans ce cas, le taux ne sera que de $6{,}94\,\%$. » « Alors le revenu… »
+
+> **Vont-ils se mettre d'accord ? Et sur quel nombre ?**
+
+Le chapitre 7 trouve le revenu quand on connaît le taux. Le chapitre 9 trouve le taux quand on connaît le revenu. Chacun attend l'autre.
+
+::: {.enonce titre="Le fil rouge"}
+**Les biens (chapitres 5 à 8).** $C = 20 + 0{,}8\,(Y - T)$, avec $T = 0{,}25\,Y$. Les entreprises investissent $I = 70 - 500\,r$. L'État dépense $G = 100$.
+
+**La monnaie (chapitre 9).** Il y a $M = 140$ dinars. Les habitants veulent en garder $L = 0{,}5\,Y - 1\,000\,r$.
+
+**Les prix ne bougent pas**, et il reste des bras et des machines sans travail.
+
+Tous ces nombres sont **fictifs**. La @sec-is-algerie revient au pays réel.
+:::
+
+**Les moyens du chapitre.** Deux droites, un système de deux équations à deux inconnues, une suite géométrique. Aucune dérivée.
+
+**Statut des résultats.** Tous les énoncés sont démontrés, sous des hypothèses écrites.
+
+La @fig-is-carte donne le plan.
+
+::: {#fig-is-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faShoppingCart\\[2pt]
+        \textbf{\ref*{sec-is-is} IS}\\ les biens};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faCoins\\[2pt]
+        \textbf{\ref*{sec-is-lm} LM}\\ la monnaie};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faHandshake\\[2pt]
+        \textbf{\ref*{sec-is-equilibre} Accord}\\ un seul point};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faRoad\\[2pt]
+        \textbf{\ref*{sec-is-budget} Budget}\\ $30{,}8$ au lieu\\ de $50$};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faUniversity\\[2pt]
+        \textbf{\ref*{sec-is-monnaie} Banque}\\ quantité\\ ou taux};
+  \node[boite=rougeA, text width=24mm, below=of c] (f) {\faLock\\[2pt]
+        \textbf{\ref*{sec-is-resiste} Limites}\\ le sol, les prix};
+  \node[boite=orA, text width=24mm, below=of b] (g) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-is-algerie} Algérie}\\ qui écoute\\ le taux ?};
+  \node[boite=grisA, text width=24mm, below=of a] (h) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-is-code} Vérifier}\\ R, puis Python};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Deux droites, leur rencontre, puis ce qui les déplace.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1936" lieu="Cambridge"}
+Keynes relie, avec des mots, la dépense, le taux d'intérêt et la monnaie [@Keynes1936].
+:::
+
+::: {.jalon an="1937" lieu="Cambridge"}
+John Hicks les réunit sur un seul dessin. Ses deux courbes s'appellent alors IS et LL [@Hicks1937].
+:::
+
+::: {.jalon an="1953" lieu="États-Unis"}
+Alvin Hansen écrit un guide de lecture de Keynes. Le dessin entre dans les salles de cours [@Hansen1953].
+:::
+
+::: {.jalon an="1970" lieu="Washington"}
+William Poole demande ce qu'une banque centrale doit fixer, la monnaie ou le taux, quand l'avenir est incertain [@Poole1970].
+:::
+
+::: {.jalon an="2000" lieu="Berkeley"}
+David Romer propose d'enseigner la macroéconomie sans la courbe LM : les banques centrales fixent un taux [@Romer2000].
+:::
+
+:::
+
+## Le marché des biens : la droite IS {#sec-is-is}
+
+### Un revenu pour chaque taux
+
+::: {#exm-is-is}
+## Trois taux, trois revenus
+
+Calculer l'investissement et le revenu d'équilibre du chapitre 7 pour un taux de $4\,\%$, de $6\,\%$ et de $8\,\%$.
+:::
+
+**Résolution.** Le revenu est la somme des dépenses :
+$$Y = 20 + 0{,}8 \times 0{,}75\,Y + (70 - 500\,r) + 100 .$$
+On garde les $Y$ à gauche : $0{,}4\,Y = 190 - 500\,r$, donc $Y = 475 - 1\,250\,r$.
+
+| Taux $r$ | $4\,\%$ | $6\,\%$ | $8\,\%$ |
+|:--|--:|--:|--:|
+| Investissement $I$ | $50$ | $40$ | $30$ |
+| Revenu $Y$ | $425$ | $\mathbf{400}$ | $375$ |
+
+: Un taux plus haut, un revenu plus bas {#tbl-is-is tbl-colwidths="[46,18,18,18]"}
+
+**Résultat.** Quand le taux monte de $2$ points, l'investissement perd $10$ et le revenu perd $25$ : c'est le multiplicateur $2{,}5$. Le chapitre 7 avait donc raison, mais pour **un** taux à la fois.
+
+::: {#def-is-is}
+## La droite IS
+
+La droite **IS** réunit tous les couples $(Y, r)$ pour lesquels le revenu est égal à la dépense. Son nom vient de l'anglais *Investment* et *Saving* : sur cette droite, les injections sont égales aux fuites (chapitre 4).
+:::
+
+On regroupe les notations.
+
+- $s = 1 - c\,(1 - t)$ : la part d'un dinar de revenu qui **fuit** dans l'épargne ou l'impôt. Ici $s = 0{,}4$. Le multiplicateur du chapitre 7 est $1/s$.
+- $A = C_0 + I_0 + G$ : la dépense qui ne dépend ni du revenu ni du taux. Ici $A = 20 + 70 + 100 = 190$.
+- $d$ : ce que l'investissement perd quand le taux augmente. Ici $d = 500$, soit $5$ dinars par point.
+
+::: {#thm-is-is}
+## L'équation de IS
+
+Si $C = C_0 + c\,(1-t)\,Y$ et $I = I_0 - d\,r$, avec $0 < s \leq 1$ et $d > 0$, l'équilibre des biens s'écrit
+$$s\,Y + d\,r = A \qquad\text{ou}\qquad Y = \frac{A - d\,r}{s} .$$
+La droite descend. Un dinar de dépense en plus la déplace de $1/s$ vers la droite.
+:::
+
+::: {.proof}
+$Y = C_0 + c\,(1-t)\,Y + I_0 - d\,r + G$. On passe les $Y$ à gauche : $\big(1 - c\,(1-t)\big)\,Y = A - d\,r$. Quand $r$ augmente de $1$, $Y$ perd $d/s > 0$. À taux donné, quand $A$ augmente de $1$, $Y$ gagne $1/s$.
+:::
+
+::: {.attention titre="Le long de la droite, ou la droite elle-même"}
+Si le **taux** change, on se déplace **sur** IS. Si $G$, $C_0$ ou $I_0$ change, c'est IS **tout entière** qui se déplace. La moitié des erreurs d'examen vient de cette confusion.
+:::
+
+## Le marché de la monnaie : la droite LM {#sec-is-lm}
+
+::: {#exm-is-lm}
+## Trois revenus, trois taux
+
+La monnaie est fixée à $140$. Calculer le taux d'équilibre du chapitre 9 pour un revenu de $380$, de $400$ et de $450$.
+:::
+
+**Résolution.** $r = \dfrac{0{,}5\,Y - 140}{1\,000}$ donne $5\,\%$, $6\,\%$ et $8{,}5\,\%$.
+
+**Résultat.** Un revenu plus haut demande plus de monnaie pour payer les achats. Or il n'y en a pas plus. Le taux monte jusqu'à ce que les gens acceptent de s'en passer.
+
+::: {#def-is-lm}
+## La droite LM
+
+La droite **LM** réunit tous les couples $(Y, r)$ pour lesquels la monnaie voulue $L$ est égale à la monnaie existante $M$.
+:::
+
+::: {#thm-is-lm}
+## L'équation de LM
+
+Si $L = a\,Y - h\,r$, avec $a > 0$ et $h > 0$, l'équilibre de la monnaie s'écrit
+$$a\,Y - h\,r = M \qquad\text{ou}\qquad r = \frac{a\,Y - M}{h} .$$
+La droite monte. Une hausse de $M$ la fait descendre.
+:::
+
+::: {.proof}
+C'est le @thm-mo-taux, où l'on laisse maintenant $Y$ varier. Quand $Y$ augmente de $1$, $r$ gagne $a/h > 0$. À revenu donné, quand $M$ augmente de $1$, $r$ perd $1/h$.
+:::
+
+## La rencontre {#sec-is-equilibre}
+
+### Un point, et un seul
+
+::: {#thm-is-equilibre}
+## L'équilibre IS-LM
+
+On suppose $s, d, a, h > 0$. Il existe un seul couple $(Y^*, r^*)$ qui équilibre à la fois les biens et la monnaie :
+$$Y^* = \frac{h\,A + d\,M}{s\,h + a\,d}, \qquad r^* = \frac{a\,A - s\,M}{s\,h + a\,d} .$$
+:::
+
+::: {.proof}
+Les deux conditions forment un système :
+$$\begin{pmatrix} s & d \\ a & -h \end{pmatrix} \begin{pmatrix} Y \\ r \end{pmatrix} = \begin{pmatrix} A \\ M \end{pmatrix} .$$
+Son déterminant est $-(s\,h + a\,d)$. Il est négatif, donc non nul : il y a une solution et une seule. L'inverse de la matrice est
+$$\frac{1}{s\,h + a\,d} \begin{pmatrix} h & d \\ a & -s \end{pmatrix},$$
+et le produit par $(A, M)$ donne les deux formules.
+:::
+
+::: {#exm-is-equilibre}
+## Le pays de référence
+
+Calculer $Y^*$ et $r^*$, puis vérifier les deux marchés.
+:::
+
+**Résolution.** $s\,h + a\,d = 0{,}4 \times 1\,000 + 0{,}5 \times 500 = 650$. Donc
+$$\begin{pmatrix} Y^* \\ r^* \end{pmatrix} = \frac{1}{650} \begin{pmatrix} 1\,000 & 500 \\ 0{,}5 & -0{,}4 \end{pmatrix} \begin{pmatrix} 190 \\ 140 \end{pmatrix} = \frac{1}{650} \begin{pmatrix} 260\,000 \\ 39 \end{pmatrix} = \begin{pmatrix} 400 \\ 0{,}06 \end{pmatrix} .$$
+
+*Biens.* $C = 20 + 0{,}6 \times 400 = 260$, $I = 40$, $G = 100$ : la somme est $400$. *Monnaie.* $200 - 60 = 140$.
+
+**Résultat.** Le revenu $400$ et le taux $6\,\%$ nous accompagnent depuis plusieurs chapitres. Nous savons enfin d'où ils viennent : ils sont le **seul** point commun à deux droites (@fig-is-croix).
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#fig-is-croix fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.05cm, y=0.5cm, font=\small]
+  \begin{scope}[shift={(-300,0)}]
+  \draw[axe] (300,0) -- (492,0) node[right] {revenu $Y$}; \draw[axe] (300,0) -- (300,11.2) node[above] {taux (\%)};
+  \draw[bleuA, line width=1.4pt] (345,10.4) -- (470,0.4); \node[bleuA, right] at (352,10.2) {IS : les biens};
+  \draw[orangeA, line width=1.4pt] (300,1) -- (482,10.1); \node[orangeA, below right] at (455,8.5) {LM : la monnaie};
+  \draw[repere] (400,0) node[below] {400} -- (400,6) -- (300,6) node[left] {6}; \node[pt=coulMac] at (400,6) {};
+  \end{scope}
+\end{tikzpicture}
+```
+
+Un seul point satisfait les deux marchés.
+
+:::
+
+### Le téléphone
+
+Revenons aux deux experts. Chacun répond au dernier nombre de l'autre.
+
+::: {#exm-is-telephone}
+## Quatre appels
+
+L'État dépense $20$ de plus : IS devient $Y = 525 - 1\,250\,r$. On part du taux de $6\,\%$. Calculer les quatre premières réponses de chacun.
+:::
+
+**Résolution.** Le premier emploie $Y = 525 - 1\,250\,r$. La seconde emploie $r = (0{,}5\,Y - 140)/1\,000$.
+
+| Appel | 1 | 2 | 3 | 4 | à la fin |
+|:--|--:|--:|--:|--:|--:|
+| Revenu annoncé | $450$ | $418{,}75$ | $438{,}28$ | $426{,}07$ | $\mathbf{430{,}77}$ |
+| Taux annoncé | $8{,}50\,\%$ | $6{,}94\,\%$ | $7{,}91\,\%$ | $7{,}30\,\%$ | $\mathbf{7{,}54\,\%}$ |
+
+: Les deux experts se rapprochent {#tbl-is-telephone tbl-colwidths="[30,14,14,14,14,14]"}
+
+**Résultat.** Ils se trompent tour à tour dans un sens puis dans l'autre, et de moins en moins. Le revenu monte de $30{,}77$, et non de $50$.
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#thm-is-telephone}
+## Quand les experts se mettent d'accord
+
+On note $Y_n$ le revenu annoncé au $n$-ième appel, et $q = \dfrac{a\,d}{s\,h}$. Alors
+$$Y_{n+1} - Y^* = -\,q\,\big(Y_n - Y^*\big) .$$
+La conversation converge vers $Y^*$, quel que soit le départ, si et seulement si $q < 1$.
+:::
+
+::: {.proof}
+La seconde experte répond $r_n = (a\,Y_n - M)/h$, et le premier $Y_{n+1} = (A - d\,r_n)/s$. L'équilibre vérifie les mêmes égalités sans indice. On soustrait : $Y_{n+1} - Y^* = -\dfrac{d}{s}\,(r_n - r^*) = -\dfrac{d}{s} \times \dfrac{a}{h}\,(Y_n - Y^*)$. L'écart est donc multiplié à chaque fois par $-q$. Il tend vers $0$ si et seulement si $q < 1$.
+:::
+
+Ici $q = \dfrac{0{,}5 \times 500}{0{,}4 \times 1\,000} = 0{,}625$ : après huit appels, il reste moins de $3\,\%$ de l'écart.
+
+Si $q$ dépassait $1$, les deux experts s'éloigneraient à chaque appel. L'équilibre existerait pourtant toujours, d'après le @thm-is-equilibre. Il faudrait simplement le chercher autrement : en posant les deux équations **ensemble**. Cette conversation est une façon de calculer. Ce n'est pas l'histoire de l'économie, mois après mois.
+
+## Le budget : trente au lieu de cinquante {#sec-is-budget}
+
+::: {#thm-is-multiplicateurs}
+## Les quatre effets
+
+Sous les hypothèses du @thm-is-equilibre, on note $N = s\,h + a\,d$.
+
+Un dinar de $G$ en plus change le revenu de $\dfrac{h}{N}$ et le taux de $\dfrac{a}{N}$. Un dinar de $M$ en plus change le revenu de $\dfrac{d}{N}$ et le taux de $-\dfrac{s}{N}$ :
+$$\begin{pmatrix} \Delta Y \\ \Delta r \end{pmatrix} = \frac{1}{N} \begin{pmatrix} h & d \\ a & -s \end{pmatrix} \begin{pmatrix} \Delta G \\ \Delta M \end{pmatrix} .$$
+
+De plus,
+$$\frac{h}{N} = \frac{1}{s + \dfrac{a\,d}{h}} = \frac{1/s}{1 + q} \;<\; \frac{1}{s} .$$
+:::
+
+::: {.proof}
+Les quatre nombres sont ceux de la matrice inverse. Pour la dernière égalité, on divise le haut et le bas par $h$, puis par $s$. Comme $q > 0$, le résultat est plus petit que $1/s$.
+:::
+
+Le multiplicateur du chapitre 7 est donc divisé par $1 + q$. Dans notre pays, $\dfrac{2{,}5}{1{,}625} = 1{,}538$.
+
+::: {#exm-is-route}
+## La route, ligne par ligne
+
+$G$ passe de $100$ à $120$. Comparer toute l'économie avant et après. Qui a perdu quelque chose ?
+:::
+
+**Résolution.** $\Delta Y = 20 \times \dfrac{1\,000}{650} = 30{,}77$ et $\Delta r = 20 \times \dfrac{0{,}5}{650} = 1{,}54$ point.
+
+| | Avant | Après, taux bloqué | Après, taux libre |
+|:--|--:|--:|--:|
+| Revenu $Y$ | $400$ | $450$ | $\mathbf{430{,}8}$ |
+| Taux $r$ | $6\,\%$ | $6\,\%$ | $\mathbf{7{,}54\,\%}$ |
+| Consommation $C$ | $260$ | $290$ | $278{,}5$ |
+| Investissement $I$ | $40$ | $40$ | $\mathbf{32{,}3}$ |
+| Dépense de l'État $G$ | $100$ | $120$ | $120$ |
+| Solde de l'État $T - G$ | $0$ | $-7{,}5$ | $-12{,}3$ |
+
+: Le même chantier, avec et sans réaction du taux {#tbl-is-route tbl-colwidths="[34,18,26,22]"}
+
+**Résultat.** L'État ajoute $20$. L'investissement en retire $7{,}7$. Il reste $12{,}3$ de dépense nouvelle, que le multiplicateur transforme en $2{,}5 \times 12{,}3 = 30{,}8$.
+
+::: {#def-is-eviction}
+## L'effet d'éviction
+
+On appelle **effet d'éviction** la baisse de l'investissement privé causée par la hausse du taux qui suit une dépense publique.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-is-route fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.05cm, y=0.5cm, font=\small]
+  \begin{scope}[shift={(-300,0)}]
+  \draw[axe] (300,0) -- (508,0) node[right] {revenu $Y$}; \draw[axe] (300,0) -- (300,11.2) node[above] {taux (\%)};
+  \draw[bleuA!55, line width=1.1pt] (350,10) -- (472,0.24); \node[bleuA!70, left] at (350,9.6) {IS};
+  \draw[bleuA, line width=1.4pt] (395,10.4) -- (500,2); \node[bleuA, right] at (400,10.2) {IS, avec la route};
+  \draw[orangeA, line width=1.4pt] (300,1) -- (482,10.1); \node[orangeA, right] at (478,9.6) {LM};
+  \draw[repere] (400,6) -- (450,6); \draw[repere] (400,0) node[below] {400} -- (400,6);
+  \draw[repere] (450,0) node[below] {450} -- (450,6); \draw[repere] (430.77,0) node[below] {431} -- (430.77,7.54) -- (300,7.54) node[left] {7,5}; \draw[repere] (400,6) -- (300,6) node[left] {6};
+  \node[pt=grisA] at (400,6) {}; \node[pt=grisA] at (450,6) {}; \node[pt=coulMac] at (430.77,7.54) {};
+  \end{scope}
+\end{tikzpicture}
+```
+
+La route pousse IS vers la droite de $50$. Mais l'économie monte aussi le long de LM, et s'arrête à $431$.
+
+:::
+
+**Et le four de Yamina ?** Son taux suit celui du pays (@prp-mo-risque) : il passe de $10$ à $\dfrac{1 + 0{,}0754 + 0{,}018}{0{,}98} - 1 = 11{,}6\,\%$. Au chapitre 6, son four rapportait environ $13{,}1\,\%$. Elle l'achète encore. D'autres, dont le projet rapportait $11\,\%$, renoncent. L'éviction n'est pas un malheur pour tous : elle frappe d'abord les projets les plus fragiles.
+
+::: {.critique titre="L'État prend-il la place des entreprises ?"}
+**Ceux qui le craignent.** Chaque dinar dépensé par l'État fait monter le taux. Des usines ne sont pas construites. Le pays paie la route deux fois.
+
+**Ceux qui en doutent.** Dans notre exemple, l'investissement perd $7{,}7$, mais le revenu gagne $30{,}8$. Et si les ventes montent, les entreprises veulent **plus** de machines : c'est l'accélérateur du chapitre 6, que notre droite $I = 70 - 500\,r$ oublie. Il peut l'emporter sur le taux.
+
+**Ce que dit le modèle.** L'éviction existe dès que $a\,d > 0$. Sa taille dépend de $q$. Ce n'est donc pas une question de principe. C'est une question de **mesure**, dans un pays et à une date donnés.
+:::
+
+## La banque centrale entre en scène {#sec-is-monnaie}
+
+### Créer de la monnaie
+
+::: {#exm-is-monnaie}
+## Dix dinars de plus
+
+La banque centrale fait passer la monnaie de $140$ à $150$. Que deviennent le revenu, le taux et l'investissement ?
+:::
+
+**Résolution.** $\Delta Y = 10 \times \dfrac{500}{650} = 7{,}69$. $\Delta r = -10 \times \dfrac{0{,}4}{650} = -0{,}615$ point. $\Delta I = -500 \times (-0{,}00615) = 3{,}08$.
+
+**Résultat.** Le chapitre 9 annonçait un taux de $5\,\%$, soit un point de moins. Il oubliait la suite : le revenu monte, on a besoin de plus de monnaie, et le taux remonte un peu. Il s'arrête à $5{,}38\,\%$.
+
+La route agit **directement** : l'État achète. La monnaie agit par un **détour** : le taux, puis l'investissement, puis le revenu. Si un maillon casse, tout s'arrête. La @sec-is-algerie y revient.
+
+### Accompagner la route
+
+::: {#exm-is-dosage}
+## Garder le taux à 6 %
+
+L'État dépense $20$ de plus. La banque centrale ne veut pas que le taux monte. Quelle monnaie doit-elle laisser exister ?
+:::
+
+**Résolution.** Au taux de $6\,\%$, le revenu est $450$. Les habitants veulent alors $0{,}5 \times 450 - 60 = 165$. La monnaie doit augmenter de $25$.
+
+**Résultat.** On retrouve tout l'effet du chapitre 7 : $+50$. Le multiplicateur $2{,}5$ n'était donc pas faux. Il supposait, sans le dire, une banque centrale qui **suit**.
+
+::: {#prp-is-taux}
+## Quand la banque centrale fixe le taux
+
+Si la banque centrale maintient le taux $\bar r$ et laisse la monnaie suivre, le revenu est $Y = \dfrac{A - d\,\bar r}{s}$. L'effet d'un dinar de dépense est $\dfrac{1}{s}$, et la monnaie augmente de $\dfrac{a}{s}$.
+:::
+
+::: {.proof}
+Le taux est connu : IS suffit pour trouver $Y$. Puis $M = a\,Y - h\,\bar r$ donne la monnaie. Quand $A$ augmente de $1$, $Y$ gagne $1/s$ et $M$ gagne $a/s$.
+:::
+
+Sur le dessin, LM devient une ligne **horizontale**. C'est la situation la plus proche des banques centrales d'aujourd'hui.
+
+### Quantité ou taux ? La réponse de Poole
+
+Au chapitre 9, on avait promis une réponse. La voici. Deux surprises peuvent frapper le pays :
+
+- $u$, une surprise sur les **biens** : les entreprises investissent $u$ de plus que prévu ;
+- $v$, une surprise sur la **monnaie** : les habitants veulent garder $v$ de plus que prévu.
+
+La banque centrale choisit **avant** de les connaître.
+
+::: {#prp-is-poole}
+## Fixer la quantité ou le taux
+
+L'effet des surprises sur le revenu est
+$$\text{à monnaie fixée :}\quad \Delta Y = \frac{h\,u - d\,v}{s\,h + a\,d} ; \qquad \text{à taux fixé :}\quad \Delta Y = \frac{u}{s} .$$
+Si seuls les biens surprennent, fixer la **monnaie** secoue moins le revenu. Si seule la monnaie surprend, fixer le **taux** le protège entièrement.
+:::
+
+::: {.proof}
+Une surprise $u$ s'ajoute à $A$. Une surprise $v$ change la condition en $a\,Y - h\,r + v = M$ : c'est comme si la monnaie baissait de $v$. Le @thm-is-multiplicateurs donne la première formule. À taux fixé, IS décide seule, et $v$ n'y figure pas. Avec $v = 0$, on compare $\dfrac{h}{s\,h + a\,d}$ et $\dfrac{1}{s}$ : le premier est plus petit. Avec $u = 0$, la seconde formule vaut $0$.
+:::
+
+::: {#exm-is-poole}
+## Deux surprises
+
+Calculer l'effet sur le revenu de $u = 20$, puis de $v = 10$, sous les deux règles.
+:::
+
+**Résolution.** On applique les formules, avec $s\,h + a\,d = 650$.
+
+| | Monnaie fixée | Taux fixé |
+|:--|--:|--:|
+| Les entreprises investissent $20$ de plus | $\mathbf{+30{,}8}$ | $+50$ |
+| Les habitants gardent $10$ de plus | $-7{,}7$ | $\mathbf{0}$ |
+
+: En gras, la règle qui secoue le moins le pays {#tbl-is-poole tbl-colwidths="[52,24,24]"}
+
+**Résultat.** Il n'y a pas de meilleure règle en soi. Il faut savoir **d'où viennent les surprises**. Quand les habitudes de paiement changent vite, avec les cartes et les téléphones, la demande de monnaie devient difficile à prévoir. C'est l'une des raisons pour lesquelles beaucoup de banques centrales ont choisi le taux.
+
+::: {.portrait nom="John Hicks" dates="1904 – 1989" lieux="Warwick, Londres, Manchester, Oxford" initiales="JH" image="images/portraits/hicks.jpg" index="Hicks, John"}
+**Un mathématicien qui change de route.** John Hicks naît à Warwick, en Angleterre, en 1904. Son père est journaliste dans un journal local. Des bourses de mathématiques lui ouvrent Oxford, mais il passe en 1923 à la philosophie, à la politique et à l'économie. Il enseigne à la London School of Economics, puis à Cambridge, à Manchester et à Oxford. En 1935, il épouse l'économiste Ursula Webb. En 1972, il partage le prix Nobel d'économie avec Kenneth Arrow.
+
+**Un dessin.** En 1937, il veut comparer Keynes et ceux que Keynes appelle les « classiques ». Il écrit quelques équations et trace deux courbes [@Hicks1937]. Des générations d'étudiants connaîtront Keynes par ce dessin, plus que par son livre.
+
+**Lien avec le chapitre.** Plus de quarante ans après, il revient sur son modèle, avec distance [@Hicks1981]. Il lui reproche surtout de mettre sur la même image deux marchés qui n'ont pas le même **temps**. Un savant peut critiquer sa propre découverte.
+
+::: {.plusloin}
+Voir @Hicks1937 et la notice de la Fondation Nobel [@NobelHicks].
+:::
+:::
+
+## Ce qui résiste {#sec-is-resiste}
+
+### Le sol
+
+::: {#exm-is-trappe}
+## Une grande crise
+
+Les entreprises ont peur. L'investissement devient $I = 20 - 500\,r$ : la dépense $A$ tombe de $190$ à $140$. (a) Que deviennent le revenu et le taux, avec $M = 140$ ? (b) La banque centrale crée de la monnaie. Jusqu'où peut-elle relever le revenu ? (c) L'État dépense alors $20$ de plus, et la banque centrale porte la monnaie à $200$. Que se passe-t-il ?
+:::
+
+**Résolution.** *(a)* $Y = \dfrac{140\,000 + 70\,000}{650} = 323{,}1$ et $r = \dfrac{70 - 56}{650} = 2{,}15\,\%$.
+
+*(b)* Le taux ne descend pas sous zéro (chapitre 9). À $r = 0$, IS donne $Y = 140/0{,}4 = 350$. Il faut pour cela $M = 0{,}5 \times 350 = 175$. Au-delà, chaque dinar de plus reste dans un tiroir : le revenu reste à $350$.
+
+*(c)* $A = 160$, et à $r = 0$ le revenu est $160/0{,}4 = 400$. La monnaie voulue est alors $200$. Le revenu gagne $50$ : tout l'effet du chapitre 7.
+
+**Résultat.** Au sol, la monnaie ne pousse plus, et la dépense publique retrouve toute sa force, car le taux ne monte pas (@fig-is-trappe).
+
+::: {#prp-is-sol}
+## La trappe
+
+Le taux ne peut pas être négatif. Si $M \geq \dfrac{a\,A}{s}$, le taux est $0$, le revenu est $\dfrac{A}{s}$, et une nouvelle hausse de $M$ ne change rien.
+:::
+
+::: {.proof}
+À $r = 0$, les biens donnent $Y = A/s$, et les habitants ont besoin de $a\,A/s$ de monnaie pour leurs achats. S'il y en a davantage, le @thm-is-equilibre donnerait $r^* = \dfrac{a\,A - s\,M}{N} \leq 0$, ce qui est exclu. À taux nul, un billet et un prêt rapportent autant : les habitants gardent le surplus. Le revenu ne contient plus $M$.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#fig-is-trappe fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.05cm, y=0.62cm, font=\small]
+  \begin{scope}[shift={(-280,0)}]
+  \draw[axe] (280,0) -- (482,0) node[right] {revenu $Y$}; \draw[axe] (280,0) -- (280,6.4) node[above] {taux (\%)};
+  \draw[bleuA!55, line width=1.1pt] (287.5,5) -- (350,0); \node[bleuA!80, right] at (289,5.1) {IS, crise};
+  \draw[bleuA, line width=1.4pt] (331,5.52) -- (400,0); \node[bleuA, right] at (334,5.5) {IS, avec la dépense};
+  \draw[orangeA, line width=1.6pt] (280,0) -- (400,0) -- (470,3.5) node[right] {LM, $M = 200$};
+  \node[pt=grisA] at (350,0) {}; \node[pt=coulMac] at (400,0) {}; \node[below] at (350,0) {350}; \node[below] at (400,0) {400};
+  \end{scope}
+\end{tikzpicture}
+```
+
+Au sol, LM est plate. La dépense déplace le revenu sans faire bouger le taux.
+
+:::
+
+::: {.vivante titre="Le Japon, à taux nul"}
+**Le terrain.** Le taux du Japon est resté près de zéro pendant de longues années. Miyamoto, Nguyen et Sergeyev comparent deux périodes : celle où le taux touche le sol, et celle où il est normal.
+
+**L'idée.** Une dépense publique annoncée d'avance a déjà changé les décisions. Ils regardent donc les dépenses qui ont **surpris** les prévisionnistes.
+
+**Ce que l'on trouve.** Au moment du choc, le multiplicateur est d'environ $1{,}5$ au sol, et de $0{,}6$ en temps normal. L'investissement privé monte dans le premier cas. Il recule dans le second.
+
+**Lien avec le chapitre.** C'est le sens prévu par la @prp-is-sol. Mais leur modèle passe aussi par l'inflation attendue, que IS-LM ne contient pas.
+
+::: {.plusloin}
+Voir @Miyamoto2018.
+:::
+:::
+
+### Quand tout tourne déjà
+
+Jusqu'ici, les prix ne bougeaient pas. Cela suppose des bras et des machines disponibles.
+
+::: {#exm-is-prix}
+## Le pays est plein
+
+On suppose que le pays ne peut pas produire plus de $400$. L'État dépense quand même $20$ de plus. Les prix montent, et avec eux la monnaie nécessaire. Quel niveau des prix $P$ ramène la demande à $400$ ? Que devient l'investissement ?
+:::
+
+**Résolution.** Quand les prix sont multipliés par $P$, les $140$ dinars n'achètent plus que $140/P$. C'est cette monnaie **réelle** qui entre dans LM. On cherche $P$ tel que
+$$\frac{1\,000 \times 210 + 500 \times (140/P)}{650} = 400 .$$
+On trouve $140/P = 100$, donc $P = 1{,}4$. Le taux est $\dfrac{200 - 100}{1\,000} = 10\,\%$, et $I = 70 - 50 = 20$.
+
+**Résultat.** Le revenu n'a pas bougé. Les prix ont monté de $40\,\%$. L'investissement a perdu exactement $20$ : l'éviction est **totale**. Le taux de Yamina serait de $\dfrac{1{,}118}{0{,}98} - 1 = 14{,}1\,\%$. Cette fois, elle renonce au four.
+
+La même route peut donc ajouter $50$, $30{,}8$ ou $0$. Cela dépend de la banque centrale et des bras disponibles. Le volume suivant de la bibliothèque étudiera le chemin des prix entre ces situations.
+
+::: {.critique titre="Faut-il encore enseigner IS-LM ?"}
+**Contre.** Les banques centrales ne fixent pas la quantité de monnaie. Romer propose donc de remplacer LM par une **règle de taux** : quand le revenu ou l'inflation monte, la banque centrale relève le taux [@Romer2000]. Et Hicks lui-même doutait. IS décrit une année, LM un instant. Peut-on les mettre sur le même dessin ?
+
+**Pour.** Le dessin apprend une chose rare : **raisonner sur deux marchés à la fois**. Et une règle de taux qui monte avec le revenu ressemble beaucoup à LM : l'@exr-is-t9 montre que le calcul est le même.
+
+**Notre position.** C'est une carte, à grande échelle. On n'y lit ni les prix, ni le reste du monde, ni les attentes. On la quitte quand il le faut, en sachant ce qu'on ajoute.
+:::
+
+## Application : l'Algérie {#sec-is-algerie}
+
+On pourrait estimer IS et LM avec les comptes du pays. Nous ne le ferons pas. Quatre années de données ne suffisent pas, et la question vient avant : **les conditions du modèle sont-elles réunies ?**
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### Cinq conditions, cinq regards
+
+| Le modèle suppose… | Ce que l'on observe | Source |
+|:---------------------------|:-------------------------------------------|:-----------------|
+| L'investissement écoute le taux | Aucun effet mesurable du taux de la banque centrale sur le crédit à l'économie, 2002–2024 | FMI [@PlebaniGbohoui2025] |
+| Un seul taux pour tous | Une part importante des prêts des banques publiques a un taux aidé par l'État | FMI [@PlebaniGbohoui2025] |
+| La monnaie est fixée | La Banque d'Algérie annonce un taux, et agit surtout sur la liquidité des banques | FMI [@PlebaniGbohoui2025] |
+| Les prix ne bougent pas | $+5{,}8\,\%$ en moyenne sur un an, en octobre 2026 | ONS [@ONS371] |
+| Pas de reste du monde | $17\,\%$ des dépenses finales sont importées | chapitre 4 |
+
+: Le modèle face au pays {#tbl-is-algerie tbl-colwidths="[29,50,21]"}
+
+**Lecture.** La première ligne est la plus importante. L'étude du Fonds monétaire international porte sur des données trimestrielles, de 2002 à 2024. Elle conclut que le canal du taux d'intérêt est **faible**. Quand la Banque d'Algérie retire des liquidités aux banques, elle trouve un effet sur l'inflation, mais pas sur la production.
+
+::: {.attention titre="« Aucun effet mesurable » ne veut pas dire « aucun effet »"}
+Le taux directeur algérien change rarement. Quand une cause bouge peu, son effet est difficile à voir. L'étude dit que l'on ne **distingue** pas d'effet dans ces données. Elle ne prouve pas qu'il n'y en aurait jamais.
+:::
+
+### Un pays où l'investissement n'écoute pas
+
+::: {#exm-is-raide}
+## Dix fois moins sensible
+
+On reprend le pays de référence, mais avec $I = 43 - 50\,r$. L'équilibre de départ est le même : $Y = 400$, $r = 6\,\%$, $I = 40$. Comparer l'effet de $20$ de dépense publique et de $10$ de monnaie.
+:::
+
+**Résolution.** $N = 0{,}4 \times 1\,000 + 0{,}5 \times 50 = 425$.
+
+| Effet sur le revenu | $d = 500$ | $d = 50$ |
+|:--|--:|--:|
+| L'État dépense $20$ de plus | $+30{,}8$ | $\mathbf{+47{,}1}$ |
+| La monnaie augmente de $10$ | $+7{,}7$ | $\mathbf{+1{,}2}$ |
+
+: Quand l'investissement n'écoute plus le taux {#tbl-is-raide tbl-colwidths="[52,24,24]"}
+
+**Résultat.** La politique monétaire perd presque toute sa force. L'éviction **par le taux** disparaît presque aussi. Ces nombres restent fictifs : ils montrent un sens, pas une mesure de l'Algérie.
+
+### D'autres portes pour l'éviction
+
+Une éviction faible par le taux ne veut pas dire que la dépense publique ne coûte rien à personne. Elle peut passer par d'autres portes.
+
+1. **Les importations.** Un dinar dépensé en machines étrangères quitte le pays (chapitre 7).
+2. **Le crédit.** À la fin de 2024, les banques et la banque centrale prêtent $15\,639{,}9$ milliards à l'État et $11\,260{,}2$ à l'économie (@tbl-mo-contreparties). L'État en reçoit donc $58\,\%$. De ce qui s'ajoute en 2024, il reçoit $81\,\%$. Cela ne prouve pas une éviction : les banques ont de la liquidité en trop. Mais une banque qui prête facilement à l'État a moins de raisons d'étudier le dossier de Karim.
+3. **Les bras et les machines.** Si le ciment manque, la route de l'État prend celui des maisons.
+
+Le modèle ne contient aucune de ces portes. Il nous a appris où regarder.
+
+**Ce qui manque.** Une mesure de $d$ : que feraient les entreprises algériennes si leur taux baissait d'un point ? Une enquête directe auprès d'elles dirait plus que quatre années de comptes.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-is-code}
+
+Les calculs sont faits. Le code les vérifie, puis il écoute les deux experts, et met à l'épreuve la règle de Poole avec cent mille surprises. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: is-systeme-r
+S <- rbind(c(0.4, 500), c(0.5, -1000))       # biens, puis monnaie
+cat(solve(S, c(190, 140)), "\n")             # attendu : 400 0.06
+round(solve(S, c(210, 140)), 4)              # la route
+# attendu : 430.7692 0.0754
+round(solve(S, c(190, 150)), 4)              # dix dinars de plus
+# attendu : 407.6923 0.0538
+round(solve(S), 5)                           # les quatre effets
+```
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+```{r}
+#| label: is-telephone-r
+r <- 0.06
+for (n in 1:4) {                             # quatre appels
+  Y <- 525 - 1250 * r
+  r <- (0.5 * Y - 140) / 1000
+  cat(round(Y, 2), round(100 * r, 2), "\n")
+}                                            # dernier : 426.07 7.3
+```
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: is-sol-python
+def equilibre(A, M, s=.4, d=500, a=.5, h=1000):
+    r = (a * A - s * M) / (s * h + a * d)
+    r = max(r, 0)                            # le sol
+    return round((A - d * r) / s, 1), round(100 * r, 2)
+
+print(equilibre(140, 140))                   # attendu : (323.1, 2.15)
+print(equilibre(140, 175), equilibre(140, 300))
+# attendu : (350.0, 0.0) (350.0, 0)
+print(equilibre(160, 200))                   # attendu : (400.0, 0.0)
+```
+
+```{python}
+#| label: is-poole-python
+import numpy as np
+
+rng = np.random.default_rng(2026)
+for ecart_v in (10, 40):                     # monnaie calme, puis agitée
+    u = rng.normal(0, 10, 100_000)           # surprises sur les biens
+    v = rng.normal(0, ecart_v, 100_000)      # surprises sur la monnaie
+    quantite = (1000 * u - 500 * v) / 650
+    taux = u / 0.4
+    print(round(quantite.std()), round(taux.std()))
+# attendu : 17 25, puis 34 25
+```
+
+Quand la demande de monnaie est calme, fixer la quantité secoue moins le pays : $17$ contre $25$. Quand elle devient agitée, c'est l'inverse : $34$ contre $25$. L'@exr-is-t7 calcule le point où l'on bascule.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-is-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Quel revenu pour un taux ? | $Y = \frac{A - d\,r}{s}$ | prix fixes | @thm-is-is |
+| Quel taux pour un revenu ? | $r = \frac{a\,Y - M}{h}$ | monnaie fixée | @thm-is-lm |
+| Les deux ensemble ? | $Y^* = \frac{h\,A + d\,M}{s\,h + a\,d}$ | $s, d, a, h > 0$ | @thm-is-equilibre |
+| L'effet de la dépense ? | $\frac{1/s}{1 + q}$ | monnaie fixée | @thm-is-multiplicateurs |
+| Si le taux est fixé ? | $\frac{1}{s}$ | la monnaie suit | @prp-is-taux |
+| Quantité ou taux ? | selon les surprises | choix avant de savoir | @prp-is-poole |
+| Et à taux nul ? | $M$ ne pousse plus | $M \geq a\,A/s$ | @prp-is-sol |
+
+: Les résultats du chapitre et leurs conditions {#tbl-is-synthese tbl-colwidths="[27,27,27,19]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Le revenu et le taux se fixent **ensemble**, sur deux marchés à la fois.
+- Une dépense publique fait monter le taux, sauf si la banque centrale suit.
+- La même route ajoute $50$, $30{,}8$ ou $0$ au revenu, selon les conditions.
+- La monnaie agit par un détour. Si l'investissement n'écoute pas le taux, elle n'agit presque pas.
+- Un modèle simple sert à poser les bonnes questions, non à donner le chiffre d'un pays.
+:::
+
+**Retour au problème.** Les deux experts se mettent d'accord : $430{,}8$ et $7{,}5\,\%$. Aucun n'avait tort. Chacun ne voyait qu'un marché. Et avant de prédire l'effet d'une route, il faut poser trois questions. Que fera la banque centrale ? Reste-t-il des bras et des machines ? Les entreprises écoutent-elles le taux ?
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+### Le livre en une page
+
+Ce chapitre est le dernier de Macroéconomie 1. Au début, une question : pourquoi une économie peut-elle produire **durablement moins** que ce qu'elle pourrait ? Voici le chemin parcouru.
+
+| | Chapitre | Ce que l'on a gagné |
+|:-:|:-------------------------------|:-------------------------------------------------|
+| 1 | Qu'est-ce que la macroéconomie ? | Ce qui est vrai pour un seul peut être faux pour tous. |
+| 2 | Mesurer la production | Une somme de valeurs ajoutées, avec ses oublis. |
+| 3 | Mesurer les prix et l'emploi | Un indice est un panier ; un taux de chômage, une définition. |
+| 4 | Le circuit et ses fuites | La dépense de l'un est le revenu de l'autre. |
+| 5 | La consommation | Un dinar n'a pas le même effet chez Nadia et chez Karim. |
+| 6 | L'investissement | Il regarde les ventes, le taux et la peur. |
+| 7 | Le multiplicateur | Un dinar dépensé fait plusieurs tours. |
+| 8 | L'État et son budget | Couper une dépense, c'est aussi couper un revenu. |
+| 9 | La monnaie et le taux d'intérêt | Un prêt crée un dépôt ; la banque centrale fixe un taux. |
+| 10 | L'équilibre IS-LM | Tout se tient, et l'équilibre peut être trop bas. |
+
+: Dix chapitres, une seule question {#tbl-is-livre tbl-colwidths="[6,38,56]"}
+
+**La réponse.** L'équilibre est le point où personne n'a de raison de changer. Rien, dans nos équations, ne dit que tout le monde y travaille. Dans la crise de l'@exm-is-trappe, le revenu reste à $350$, avec un taux nul, et il y resterait. Voilà ce que nous cherchions.
+
+**Ce qui n'est pas établi.** Nous avons bloqué les prix, fermé les frontières et oublié les attentes. À long terme, les prix ramènent-ils l'économie au plein emploi ? À quelle vitesse ? Ces questions ouvrent les volumes suivants.
+
+## Questions de compréhension {#sec-is-questions}
+
+1. Le taux monte. Se déplace-t-on sur IS, ou IS se déplace-t-elle ?
+2. Pourquoi LM monte-t-elle ?
+3. La dépense publique fait monter le revenu et baisser l'investissement. Est-ce une contradiction ?
+4. À quelle condition le multiplicateur du chapitre 7 est-il exact ?
+5. Pourquoi une banque centrale peut-elle préférer fixer le taux ?
+6. Le taux est nul, et le revenu trop bas. Que peut faire la banque centrale ? Que peut faire l'État ?
+
+**Réponses.**
+
+1. On se déplace sur IS. Elle ne bouge que si $A$ ou $s$ change.
+2. Un revenu plus haut demande plus de monnaie. Si la quantité est fixée, il faut un taux plus haut pour que l'on s'en passe (@thm-is-lm).
+3. Non. L'État ajoute plus que l'investissement ne retire (@exm-is-route).
+4. Si le taux ne bouge pas : la banque centrale le fixe (@prp-is-taux), ou il est déjà au sol (@prp-is-sol).
+5. Si les surprises viennent surtout de la demande de monnaie (@prp-is-poole).
+6. Dans ce modèle, la monnaie n'agit plus. La dépense publique agit pleinement (@exm-is-trappe).
+
+## Exercices corrigés {#sec-is-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le livre.
+
+### Démontrer
+
+::: {#exr-is-t1}
+## L'impôt et la pente
+
+Montrer que, si le taux d'imposition $t$ augmente, le revenu devient moins sensible au taux d'intérêt. Interpréter.
+:::
+
+**Solution.** $s = 1 - c\,(1 - t)$ augmente avec $t$. Quand le taux monte de $1$, le revenu perd $d/s$ (@thm-is-is) : ce nombre baisse. L'impôt est un amortisseur (chapitre 8) : il protège aussi le revenu contre les mouvements du taux.
+
+::: {#exr-is-t2}
+## Trois cas extrêmes
+
+Dans l'effet d'un dinar de $G$, soit $\dfrac{h}{s\,h + a\,d}$, étudier : (a) $d = 0$ ; (b) $h$ très grand ; (c) $h$ très proche de $0$. Donner un sens à chacun.
+:::
+
+**Solution.** On écrit l'effet $\dfrac{1}{s + a\,d/h}$. *(a)* $1/s$ : l'investissement ignore le taux, pas d'éviction. *(b)* $a\,d/h$ tend vers $0$, donc l'effet tend vers $1/s$ : un tout petit mouvement du taux suffit à accorder la monnaie. *(c)* $a\,d/h$ devient immense, et l'effet tend vers $0$. Si les gens ne peuvent pas se passer de monnaie, la quantité $M$ commande le revenu : $Y = M/a$. L'éviction est totale.
+
+::: {#exr-is-t3}
+## L'éviction en part
+
+L'État dépense $\Delta G$ de plus. Montrer que l'investissement perd la part $\dfrac{q}{1 + q}$ de cette dépense. Vérifier sur la route.
+:::
+
+**Solution.** $\Delta I = -d\,\Delta r = -\dfrac{a\,d}{s\,h + a\,d}\,\Delta G$. On divise en haut et en bas par $s\,h$ : la part est $\dfrac{q}{1 + q}$. Ici $0{,}625/1{,}625 = 38{,}5\,\%$, et $0{,}385 \times 20 = 7{,}7$.
+
+::: {#exr-is-t4}
+## Haavelmo avec de la monnaie
+
+L'impôt est maintenant une somme fixe $T$, donc $s = 1 - c$. L'État augmente $G$ et $T$ de la même somme $x$. Montrer que le revenu augmente de moins que $x$. Calculer avec $c = 0{,}8$, $a = 0{,}5$, $d = 500$, $h = 1\,000$.
+:::
+
+**Solution.** $A = C_0 - c\,T + I_0 + G$ augmente de $(1 - c)\,x$. Donc $\Delta Y = \dfrac{h\,(1 - c)}{h\,(1-c) + a\,d}\,x < x$. Avec les nombres : $\dfrac{200}{450}\,x = 0{,}44\,x$. Au chapitre 7, on trouvait exactement $x$ : le taux ne réagissait pas.
+
+::: {#exr-is-t5}
+## Changer le partage sans changer le total
+
+Le gouvernement veut plus d'investissement, avec le même revenu. Montrer qu'il doit choisir $\Delta G = -\dfrac{d}{h}\,\Delta M$ avec $\Delta M > 0$, et que l'investissement gagne alors ce que l'État retire.
+:::
+
+**Solution.** $\Delta Y = \dfrac{h\,\Delta G + d\,\Delta M}{N} = 0$ donne la relation. Comme $Y$ ne bouge pas, LM donne $\Delta r = -\Delta M/h$, donc $\Delta I = \dfrac{d}{h}\,\Delta M = -\Delta G$. Budget serré et monnaie facile : le total est le même, le partage change.
+
+::: {#exr-is-t6}
+## Le total des appels
+
+Dans la conversation du @thm-is-telephone, avec $q < 1$, l'annonce du premier expert change à chaque appel. Montrer que ces changements sont $\dfrac{\Delta G}{s}$, puis $-q\,\dfrac{\Delta G}{s}$, puis $q^2\,\dfrac{\Delta G}{s}$, et ainsi de suite. Retrouver l'effet du @thm-is-multiplicateurs.
+:::
+
+**Solution.** Au premier appel, le taux n'a pas bougé : $\Delta G/s$. Ensuite $Y_{n+1} - Y_n = -q\,(Y_n - Y_{n-1})$, car les deux experts répondent par des droites. La somme géométrique de raison $-q$ est $\dfrac{\Delta G/s}{1 + q}$ : c'est l'effet cherché. Ici $50 - 31{,}25 + 19{,}53 - \dots = 30{,}77$.
+
+::: {#exr-is-t7}
+## Le point de bascule de Poole
+
+Les surprises $u$ et $v$ sont indépendantes, de moyenne nulle, d'écarts-types $\sigma_u$ et $\sigma_v$. Montrer que fixer la quantité donne un revenu moins variable si et seulement si
+$$\frac{\sigma_v^2}{\sigma_u^2} < \frac{1}{d^2}\left[ \frac{(s\,h + a\,d)^2}{s^2} - h^2 \right].$$
+Calculer le seuil de $\sigma_v/\sigma_u$ dans le pays de référence.
+:::
+
+**Solution.** Pour des variables indépendantes, les variances s'ajoutent. À quantité fixée : $\dfrac{h^2 \sigma_u^2 + d^2 \sigma_v^2}{(s\,h + a\,d)^2}$. À taux fixé : $\dfrac{\sigma_u^2}{s^2}$. On écrit que la première est plus petite, et l'on isole $\sigma_v^2/\sigma_u^2$. Ici $\dfrac{1\,625^2 - 1\,000^2}{500^2} = 6{,}56$, soit $\sigma_v/\sigma_u < 2{,}56$. La simulation prenait $1$, puis $4$ : de chaque côté du seuil.
+
+::: {#exr-is-t8}
+## Le pays importe
+
+On ajoute des importations $m\,Y$, avec $m > 0$. Montrer que l'effet d'un dinar de $G$ sur le revenu baisse, et que la part évincée baisse aussi. Pourquoi ?
+:::
+
+**Solution.** La fuite devient $s + m$. L'effet $\dfrac{1}{s + m + a\,d/h}$ baisse. La part évincée est $\dfrac{a\,d}{(s + m)\,h + a\,d}$ : elle baisse. Une partie de la dépense quitte le pays. Le revenu monte moins, donc la monnaie manque moins, et le taux monte moins. Le reste du monde prend la place de l'éviction.
+
+::: {#exr-is-t9}
+## LM sans la monnaie
+
+La banque centrale ne fixe plus $M$. Elle suit une règle : $r = \bar r + \lambda\,(Y - \bar Y)$, avec $\lambda > 0$. Calculer l'effet d'un dinar de $G$. Quelle valeur de $\lambda$ donne exactement le résultat de LM ? Que se passe-t-il si $\lambda = 0$ ?
+:::
+
+**Solution.** On remplace dans IS : $(s + d\,\lambda)\,Y = A - d\,(\bar r - \lambda \bar Y)$. L'effet est $\dfrac{1}{s + d\,\lambda}$. Avec $\lambda = a/h$, c'est celui de LM. Ici $\lambda = 0{,}0005$ : le taux monte de $0{,}05$ point par dinar. Avec $\lambda = 0$, le taux est fixe et l'on retrouve $1/s$. La critique de Romer change donc le **récit** de LM, non l'algèbre de ce chapitre.
+
+### Calculer
+
+::: {#exr-is-n1}
+## Un autre pays
+
+$C = 30 + 0{,}75\,(Y - T)$, $T = 0{,}2\,Y$, $I = 98 - 600\,r$, $G = 120$, $L = 0{,}4\,Y - 800\,r$ et $M = 136$. Écrire IS et LM. Trouver $Y$, $r$, $C$ et $I$. Vérifier.
+:::
+
+**Solution.** $s = 1 - 0{,}75 \times 0{,}8 = 0{,}4$ et $A = 248$. IS : $0{,}4\,Y + 600\,r = 248$. LM : $0{,}4\,Y - 800\,r = 136$. On soustrait : $1\,400\,r = 112$, donc $r = 8\,\%$ et $Y = 500$. $C = 30 + 0{,}6 \times 500 = 330$, $I = 50$ : $330 + 50 + 120 = 500$.
+
+::: {#exr-is-n2}
+## Un hôpital
+
+Dans ce même pays, $G$ augmente de $28$. Calculer les effets sur $Y$, $r$ et $I$. Comparer avec l'effet à taux bloqué.
+:::
+
+**Solution.** $N = 0{,}4 \times 800 + 0{,}4 \times 600 = 560$. $\Delta Y = 28 \times 800/560 = 40$ ; $\Delta r = 28 \times 0{,}4/560 = 2$ points ; $\Delta I = -12$. À taux bloqué : $28/0{,}4 = 70$.
+
+::: {#exr-is-n3}
+## Plus de monnaie
+
+Toujours dans ce pays, $M$ augmente de $14$. Calculer les effets sur $Y$, $r$ et $I$, puis vérifier avec le multiplicateur $1/s$.
+:::
+
+**Solution.** $\Delta Y = 14 \times 600/560 = 15$ ; $\Delta r = -14 \times 0{,}4/560 = -1$ point ; $\Delta I = 6$. Et $6/0{,}4 = 15$.
+
+::: {#exr-is-n4}
+## Quarante de plus, sans toucher au taux
+
+Dans ce pays, quelle dépense et quelle monnaie faut-il pour gagner $40$ de revenu en gardant $8\,\%$ ?
+:::
+
+**Solution.** À taux fixe, $\Delta G = s\,\Delta Y = 16$ et $\Delta M = a\,\Delta Y = 16$. Il fallait $28$ de dépense quand la banque centrale ne suivait pas.
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-is-n5}
+## Baisser l'impôt
+
+Dans le pays de référence, $t$ passe de $25\,\%$ à $20\,\%$. Calculer $Y$, $r$, $I$ et le solde de l'État.
+:::
+
+**Solution.** $s = 1 - 0{,}8 \times 0{,}8 = 0{,}36$ et $N = 360 + 250 = 610$. $Y = 260\,000/610 = 426{,}2$ ; $r = (0{,}5 \times 190 - 0{,}36 \times 140)/610 = 7{,}31\,\%$ ; $I = 33{,}4$. L'impôt rapporte $85{,}2$ : le solde est $-14{,}8$. Le revenu monte, mais pas assez pour que la baisse d'impôt se paie toute seule.
+
+::: {#exr-is-n6}
+## Un vent de peur
+
+Dans le pays de référence, $I_0$ tombe de $70$ à $44$. Calculer $Y$, $r$ et $I$ à monnaie fixée. De combien le revenu baisserait-il à taux fixé ? Quelle monnaie ramènerait le revenu à $400$ ?
+:::
+
+**Solution.** $\Delta A = -26$ : $\Delta Y = -40$, donc $Y = 360$ ; $\Delta r = -2$ points, donc $r = 4\,\%$ ; $I = 44 - 20 = 24$. À taux fixé : $-65$. Pour revenir à $400$ : IS demande $160 = 164 - 500\,r$, soit $r = 0{,}8\,\%$, et LM demande $M = 200 - 8 = 192$.
+
+::: {#exr-is-n7}
+## Jusqu'au sol
+
+Dans le pays de référence, $A$ tombe à $150$. À partir de quelle monnaie le taux est-il nul ? Quel est alors le revenu ? Quelle dépense publique ramène $400$, si la monnaie est assez abondante ? Combien en faut-il ?
+:::
+
+**Solution.** $M \geq 0{,}5 \times 150/0{,}4 = 187{,}5$ ; $Y = 375$. Il faut $\Delta G = 0{,}4 \times 25 = 10$, et $M \geq 200$. Si la monnaie restait à $187{,}5$, le taux remonterait à $0{,}77\,\%$ et le revenu ne serait que de $390{,}4$.
+
+::: {#exr-is-n8}
+## Des prix plus hauts
+
+Dans le pays de référence, un choc extérieur multiplie les prix par $1{,}2$, sans changer $M = 140$ ni les dépenses réelles. Calculer $Y$, $r$ et $I$.
+:::
+
+**Solution.** La monnaie réelle est $116{,}7$. $Y = (190\,000 + 58\,333)/650 = 382{,}1$ ; $r = (191{,}0 - 116{,}7)/1\,000 = 7{,}44\,\%$ ; $I = 32{,}8$. Des prix plus hauts agissent comme une monnaie plus rare.
+
+::: {#exr-is-n9}
+## Qui appelle, et combien de fois ?
+
+Calculer $q$ dans le pays de l'@exr-is-n1, puis dans un pays où $s = 0{,}3$, $a = 0{,}5$, $d = 900$ et $h = 1\,000$. Dans chacun, la conversation des experts converge-t-elle ? L'équilibre existe-t-il ?
+:::
+
+**Solution.** Premier pays : $q = 240/320 = 0{,}75$ : elle converge. Second : $q = 450/300 = 1{,}5$ : elle diverge. L'équilibre existe dans les deux cas, car $N > 0$.
+
+### Sujets d'examen
+
+::: {#exr-is-s1}
+## Sujet 1 (1 h 30)
+
+Dans un pays, $C = 40 + 0{,}8\,(Y - T)$, $T = 0{,}25\,Y$, $I = 100 - 1\,000\,r$, $G = 160$, $L = 0{,}5\,Y - 2\,000\,r$ et $M = 245$.
+
+1. Écrire le système sous forme de matrice. Pourquoi a-t-il une seule solution ?
+2. Calculer $Y$, $r$, $I$ et le solde de l'État.
+3. L'État dépense $26$ de plus. Reprendre la question 2. Quelle part de la dépense est évincée ?
+4. Quelle monnaie aurait gardé le taux de départ ? Quel serait alors le revenu ?
+5. On apprend que le pays ne peut pas produire plus de $650$. Que devient la réponse à la question 4 ?
+:::
+
+**Solution.** *1.* $s = 0{,}4$ et $A = 300$ : $\begin{pmatrix} 0{,}4 & 1\,000 \\ 0{,}5 & -2\,000 \end{pmatrix} \begin{pmatrix} Y \\ r \end{pmatrix} = \begin{pmatrix} 300 \\ 245 \end{pmatrix}$. Le déterminant est $-1\,300 \neq 0$.
+
+*2.* $Y = (600\,000 + 245\,000)/1\,300 = 650$ ; $r = (150 - 98)/1\,300 = 4\,\%$ ; $I = 60$ ; $T = 162{,}5$, donc le solde est $+2{,}5$.
+
+*3.* $\Delta Y = 26 \times 2\,000/1\,300 = 40$ et $\Delta r = 26 \times 0{,}5/1\,300 = 1$ point. $Y = 690$, $r = 5\,\%$, $I = 50$, solde $172{,}5 - 186 = -13{,}5$. L'investissement perd $10$ sur $26$, soit $38{,}5\,\%$.
+
+*4.* $\Delta Y = 26/0{,}4 = 65$, donc $Y = 715$, et $\Delta M = 32{,}5$ : $M = 277{,}5$.
+
+*5.* La demande de $715$ ne peut pas être produite. Les prix montent. La monnaie réelle baisse, le taux monte, et l'investissement recule jusqu'à ce que la demande revienne à $650$. Créer de la monnaie ne ferait qu'ajouter à la hausse des prix.
+
+::: {#exr-is-s2}
+## Sujet 2 : commentaire (1 h 30)
+
+« Pour relancer l'investissement en Algérie, il suffit que la Banque d'Algérie baisse son taux. » Discuter à l'aide du modèle IS-LM et du @tbl-is-algerie.
+:::
+
+**Éléments de solution.** *a.* Dans le modèle, la phrase est juste : un taux plus bas fait monter $I$ de $d$ fois la baisse, puis le revenu de $1/s$. *b.* Tout repose sur $d$. S'il est petit, l'effet l'est aussi (@exm-is-raide). *c.* Entre le taux directeur et celui de l'entreprise, il y a les frais et la peur de la banque (@prp-mo-risque). *d.* L'étude du FMI ne trouve pas d'effet mesurable sur le crédit, de 2002 à 2024. Cela ne prouve pas l'absence d'effet : le taux bouge rarement. *e.* Les prêts à taux aidé ne suivent pas le taux directeur. *f.* Le taux réel est déjà négatif (chapitre 9) : le prix de l'argent n'est peut-être pas l'obstacle. *g.* Il faut chercher ailleurs : les ventes attendues, l'incertitude, l'accès au crédit, l'importation des machines (chapitre 6). *h.* Conclusion : « il suffit » est de trop. La baisse peut aider, si les autres portes sont ouvertes.
