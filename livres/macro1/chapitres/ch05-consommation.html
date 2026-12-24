@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -188,8 +272,57 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-co" id="toc-ouverture-co" class="nav-link active" data-scroll-target="#ouverture-co">Le problème : vingt dinars, deux familles</a></li>
+  <li><a href="#sec-co-keynes" id="toc-sec-co-keynes" class="nav-link" data-scroll-target="#sec-co-keynes"><span class="header-section-number">5.1</span> La règle de Keynes</a>
+  <ul class="collapse">
+  <li><a href="#deux-questions-sur-le-même-dinar" id="toc-deux-questions-sur-le-même-dinar" class="nav-link" data-scroll-target="#deux-questions-sur-le-même-dinar"><span class="header-section-number">5.1.1</span> Deux questions sur le même dinar</a></li>
+  </ul></li>
+  <li><a href="#sec-co-familles" id="toc-sec-co-familles" class="nav-link" data-scroll-target="#sec-co-familles"><span class="header-section-number">5.2</span> Qui reçoit le dinar ?</a></li>
+  <li><a href="#sec-co-enigme" id="toc-sec-co-enigme" class="nav-link" data-scroll-target="#sec-co-enigme"><span class="header-section-number">5.3</span> L’énigme de Kuznets</a></li>
+  <li><a href="#sec-co-deux" id="toc-sec-co-deux" class="nav-link" data-scroll-target="#sec-co-deux"><span class="header-section-number">5.4</span> Aujourd’hui et demain</a>
+  <ul class="collapse">
+  <li><a href="#une-seule-contrainte-pour-deux-périodes" id="toc-une-seule-contrainte-pour-deux-périodes" class="nav-link" data-scroll-target="#une-seule-contrainte-pour-deux-périodes"><span class="header-section-number">5.4.1</span> Une seule contrainte pour deux périodes</a></li>
+  <li><a href="#pourquoi-lisser" id="toc-pourquoi-lisser" class="nav-link" data-scroll-target="#pourquoi-lisser"><span class="header-section-number">5.4.2</span> Pourquoi lisser</a></li>
+  <li><a href="#une-prime-ou-une-augmentation" id="toc-une-prime-ou-une-augmentation" class="nav-link" data-scroll-target="#une-prime-ou-une-augmentation"><span class="header-section-number">5.4.3</span> Une prime, ou une augmentation ?</a></li>
+  </ul></li>
+  <li><a href="#sec-co-vie" id="toc-sec-co-vie" class="nav-link" data-scroll-target="#sec-co-vie"><span class="header-section-number">5.5</span> Une vie entière</a></li>
+  <li><a href="#sec-co-permanent" id="toc-sec-co-permanent" class="nav-link" data-scroll-target="#sec-co-permanent"><span class="header-section-number">5.6</span> L’énigme résolue</a>
+  <ul class="collapse">
+  <li><a href="#le-revenu-que-lon-voit-et-celui-qui-compte" id="toc-le-revenu-que-lon-voit-et-celui-qui-compte" class="nav-link" data-scroll-target="#le-revenu-que-lon-voit-et-celui-qui-compte"><span class="header-section-number">5.6.1</span> Le revenu que l’on voit et celui qui compte</a></li>
+  <li><a href="#les-trois-faits-réunis" id="toc-les-trois-faits-réunis" class="nav-link" data-scroll-target="#les-trois-faits-réunis"><span class="header-section-number">5.6.2</span> Les trois faits, réunis</a></li>
+  </ul></li>
+  <li><a href="#sec-co-resiste" id="toc-sec-co-resiste" class="nav-link" data-scroll-target="#sec-co-resiste"><span class="header-section-number">5.7</span> Ce qui résiste</a>
+  <ul class="collapse">
+  <li><a href="#le-crédit-refusé" id="toc-le-crédit-refusé" class="nav-link" data-scroll-target="#le-crédit-refusé"><span class="header-section-number">5.7.1</span> Le crédit refusé</a></li>
+  <li><a href="#la-peur-du-lendemain" id="toc-la-peur-du-lendemain" class="nav-link" data-scroll-target="#la-peur-du-lendemain"><span class="header-section-number">5.7.2</span> La peur du lendemain</a></li>
+  <li><a href="#lhabitude" id="toc-lhabitude" class="nav-link" data-scroll-target="#lhabitude"><span class="header-section-number">5.7.3</span> L’habitude</a></li>
+  </ul></li>
+  <li><a href="#sec-co-algerie" id="toc-sec-co-algerie" class="nav-link" data-scroll-target="#sec-co-algerie"><span class="header-section-number">5.8</span> Application : l’Algérie</a>
+  <ul class="collapse">
+  <li><a href="#quatre-années-de-comptes" id="toc-quatre-années-de-comptes" class="nav-link" data-scroll-target="#quatre-années-de-comptes"><span class="header-section-number">5.8.1</span> Quatre années de comptes</a></li>
+  <li><a href="#une-droite-dans-quatre-points" id="toc-une-droite-dans-quatre-points" class="nav-link" data-scroll-target="#une-droite-dans-quatre-points"><span class="header-section-number">5.8.2</span> Une droite dans quatre points</a></li>
+  <li><a href="#qui-consomme-quoi" id="toc-qui-consomme-quoi" class="nav-link" data-scroll-target="#qui-consomme-quoi"><span class="header-section-number">5.8.3</span> Qui consomme quoi ?</a></li>
+  </ul></li>
+  <li><a href="#sec-co-code" id="toc-sec-co-code" class="nav-link" data-scroll-target="#sec-co-code"><span class="header-section-number">5.9</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">5.9.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">5.9.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-co-synthese" id="toc-sec-co-synthese" class="nav-link" data-scroll-target="#sec-co-synthese"><span class="header-section-number">5.10</span> Synthèse</a></li>
+  <li><a href="#sec-co-questions" id="toc-sec-co-questions" class="nav-link" data-scroll-target="#sec-co-questions"><span class="header-section-number">5.11</span> Questions de compréhension</a></li>
+  <li><a href="#sec-co-exercices" id="toc-sec-co-exercices" class="nav-link" data-scroll-target="#sec-co-exercices"><span class="header-section-number">5.12</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">5.12.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">5.12.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">5.12.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -201,7 +334,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">La consommation</span></h1>
+<h1 class="title"><span id="sec-co" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">La consommation</span></span></h1>
 </div>
 
 
@@ -218,10 +351,1088 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>De quoi dépend ce que les ménages dépensent ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Quand leur revenu augmente, les gens consomment plus, mais pas autant que la hausse de leur revenu. »</p>
+<p>D’après J. M. Keynes, <em>Théorie générale</em>, chapitre 8 (1936) ; reformulation libre</p>
+</div>
+<section id="ouverture-co" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-co">Le problème : vingt dinars, deux familles</h2>
+<p>L’État verse une prime de <span class="math inline">\(20\)</span> dinars à chaque famille, une seule fois.</p>
+<p>Karim n’a pas d’emploi et n’a rien à la banque. Le soir même, il a dépensé les <span class="math inline">\(20\)</span> dinars. Sa voisine Samia a un salaire sûr et des économies. Un an plus tard, sa prime est presque entière sur son compte.</p>
+<blockquote class="blockquote">
+<p><strong>Le même dinar, dans deux familles, n’a pas le même effet. De quoi dépend donc ce que l’on consomme : du revenu d’aujourd’hui, de celui de demain, ou de ce que la banque accepte de prêter ?</strong></p>
+</blockquote>
+<p>Le chapitre 4 a suivi un dinar en supposant que tout le monde en dépense <span class="math inline">\(60\)</span> centimes. Ce nombre tombait du ciel. Ce chapitre cherche d’où il vient. La question n’est pas petite : en Algérie, la consommation des ménages fait <span class="math inline">\(41\,\%\)</span> de la production de 2024.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le pays.</strong> On garde l’économie de référence. Le <strong>revenu disponible</strong> est le revenu après impôt : <span class="math inline">\(Y_d = Y - T = 300\)</span>. La consommation est <span class="math inline">\(C = 20 + 0{,}8\,Y_d = 260\)</span>.</p>
+<p><strong>Les familles.</strong> On suit Karim et Samia sur deux périodes, <em>aujourd’hui</em> et <em>demain</em>, puis sur une vie entière.</p>
+<p>Tous ces nombres sont <strong>fictifs</strong>. La <a href="#sec-co-algerie" class="quarto-xref"><span>section 5.8</span></a> emploie les chiffres de l’Office national des statistiques (ONS).</p>
+</div>
+<p><strong>Les moyens du chapitre.</strong> Une droite, une moyenne, une racine carrée et, pour une section, la pente d’une régression. Aucune dérivée.</p>
+<p><strong>Statut des résultats.</strong> Tous les énoncés sont démontrés, sous des hypothèses écrites.</p>
+<p>La <a href="#fig-co-carte" class="quarto-xref">figure&nbsp;<span>5.1</span></a> donne le plan.</p>
+<div id="fig-co-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-co-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/a986dd715f.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-co-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Carte du chapitre. Une règle simple, une énigme, une explication, puis les faits qui résistent.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1936</span> <span class="lieu">Cambridge</span>
+</div>
+<p>Keynes fait de la consommation une fonction du revenu, et de sa pente une pièce centrale de sa théorie <span class="citation" data-cites="Keynes1936">(<a href="../references.html#ref-Keynes1936" role="doc-biblioref">Keynes, 1936</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1946</span> <span class="lieu">New York</span>
+</div>
+<p>Kuznets reconstitue le produit des États-Unis depuis 1869. Sur cette longue durée, la part consommée ne baisse pas comme la règle de Keynes le prévoit <span class="citation" data-cites="Kuznets1946">(<a href="../references.html#ref-Kuznets1946" role="doc-biblioref">Kuznets, 1946</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1954</span> <span class="lieu">États-Unis</span>
+</div>
+<p>Modigliani et Brumberg expliquent l’épargne par le cycle de la vie : on épargne pour ses vieux jours <span class="citation" data-cites="ModiglianiBrumberg1954">(<a href="../references.html#ref-ModiglianiBrumberg1954" role="doc-biblioref">Modigliani et Brumberg, 1954</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1957</span> <span class="lieu">Chicago</span>
+</div>
+<p>Friedman sépare le revenu durable et le revenu de passage <span class="citation" data-cites="Friedman1957">(<a href="../references.html#ref-Friedman1957" role="doc-biblioref">Friedman, 1957</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1989</span> <span class="lieu">Princeton</span>
+</div>
+<p>Campbell et Mankiw décrivent deux sortes de ménages : ceux qui regardent loin, et ceux qui dépensent ce qu’ils gagnent <span class="citation" data-cites="CampbellMankiw1989">(<a href="../references.html#ref-CampbellMankiw1989" role="doc-biblioref">Campbell et Mankiw, 1989</a>)</span>.</p>
+</div>
+<div class="sources">
+<em>Sources</em>
+<p>Textes cités et leurs notices.</p>
+</div>
+</div>
+</section>
+<section id="sec-co-keynes" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-co-keynes"><span class="header-section-number">5.1</span> La règle de Keynes</h2>
+<section id="deux-questions-sur-le-même-dinar" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="deux-questions-sur-le-même-dinar"><span class="header-section-number">5.1.1</span> Deux questions sur le même dinar</h3>
+<div id="def-co-propensions" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 5.1 (Fonction de consommation, propensions)</strong></span> La <strong>fonction de consommation</strong> de Keynes est <span class="math display">\[C = C_0 + c\,Y_d, \qquad C_0 &gt; 0, \quad 0 &lt; c &lt; 1 .\]</span></p>
+<ul>
+<li>La <strong>propension marginale à consommer</strong> est <span class="math inline">\(c\)</span> : la part dépensée d’un dinar <strong>de plus</strong>.</li>
+<li>La <strong>propension moyenne à consommer</strong> est <span class="math inline">\(C/Y_d\)</span> : la part dépensée de <strong>tout</strong> le revenu.</li>
+<li>L’<strong>épargne</strong> est ce qui reste : <span class="math inline">\(S = Y_d - C\)</span>.</li>
+</ul>
+</div>
+<p>La première question regarde le prochain dinar. La seconde regarde tous les dinars à la fois. Les confondre est l’erreur la plus fréquente de ce chapitre.</p>
+<div id="thm-co-keynes" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.1 (Trois propriétés de la règle de Keynes)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>La propension moyenne est <span class="math inline">\(c + \dfrac{C_0}{Y_d}\)</span>. Elle est toujours plus grande que <span class="math inline">\(c\)</span>, et elle baisse quand le revenu monte.</li>
+<li>L’épargne est nulle au <strong>seuil</strong> <span class="math inline">\(Y_d = \dfrac{C_0}{1 - c}\)</span>. En dessous, la famille dépense plus que son revenu.</li>
+<li>La part épargnée du revenu augmente avec le revenu.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>1.</em> On divise <span class="math inline">\(C_0 + c\,Y_d\)</span> par <span class="math inline">\(Y_d\)</span>. Comme <span class="math inline">\(C_0 &gt; 0\)</span>, le terme <span class="math inline">\(C_0/Y_d\)</span> est positif et décroissant.</p>
+<p><em>2.</em> <span class="math inline">\(S = Y_d - C_0 - c\,Y_d = (1 - c)\,Y_d - C_0\)</span>. Elle est nulle quand <span class="math inline">\(Y_d = C_0/(1 - c)\)</span>.</p>
+<p><em>3.</em> La part épargnée est <span class="math inline">\(1 - C/Y_d\)</span>. Elle monte quand la propension moyenne baisse.</p>
+</div>
+<div id="exm-co-table" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.1 (La règle, à la main)</strong></span> Avec <span class="math inline">\(C = 20 + 0{,}8\,Y_d\)</span>, calculer la consommation, l’épargne et la propension moyenne pour <span class="math inline">\(Y_d = 50\)</span>, <span class="math inline">\(100\)</span>, <span class="math inline">\(300\)</span> et <span class="math inline">\(400\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong></p>
+<div id="tbl-co-keynes" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[36,16,16,16,16]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-co-keynes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.1: Une même droite, deux propensions
+</figcaption>
+<div aria-describedby="tbl-co-keynes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Revenu disponible</th>
+<th style="text-align: right;"><span class="math inline">\(50\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(100\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(300\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(400\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Consommation</td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(260\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(340\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Épargne</td>
+<td style="text-align: right;"><span class="math inline">\(-10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Propension moyenne</td>
+<td style="text-align: right;"><span class="math inline">\(1{,}20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}00\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}87\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}85\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Propension marginale</td>
+<td style="text-align: right;"><span class="math inline">\(0{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}8\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> La pente ne change jamais. La moyenne baisse à chaque colonne. Entre <span class="math inline">\(300\)</span> et <span class="math inline">\(400\)</span>, le revenu augmente de <span class="math inline">\(100\)</span>, la consommation de <span class="math inline">\(80\)</span> et l’épargne de <span class="math inline">\(20\)</span> : un dinar de plus se partage toujours en <span class="math inline">\(0{,}80\)</span> et <span class="math inline">\(0{,}20\)</span> (<a href="#fig-co-keynes" class="quarto-xref">figure&nbsp;<span>5.2</span></a>).</p>
+<div id="fig-co-keynes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-co-keynes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/e4a65166cd.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-co-keynes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: La règle de Keynes. L’épargne est la distance entre la droite et la diagonale.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Deux lectures à éviter
+</div>
+<p><strong>« Sans revenu, on consomme 20. »</strong> Personne n’a observé un pays sans revenu. <span class="math inline">\(C_0\)</span> est l’endroit où la droite coupe l’axe. Elle est faite pour décrire des revenus voisins de <span class="math inline">\(300\)</span>, non pour voyager jusqu’à zéro.</p>
+<p><strong>« Les riches dépensent moins. »</strong> Non. Ils dépensent <strong>plus</strong>, mais une plus petite <strong>part</strong> de leur revenu.</p>
+</div>
+</section>
+</section>
+<section id="sec-co-familles" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-co-familles"><span class="header-section-number">5.2</span> Qui reçoit le dinar ?</h2>
+<p>Le chapitre 1 a montré que la propension d’un pays est une moyenne de familles différentes (<a href="ch01-macroeconomie.html#prp-ma-parts" class="quarto-xref">proposition&nbsp;<span>1.3</span></a>). Cela change tout pour une prime.</p>
+<p>Supposons que les familles comme celle de Karim dépensent tout ce qu’elles reçoivent en plus : <span class="math inline">\(c_1 = 1\)</span>. Celles qui ressemblent à Samia en dépensent la moitié : <span class="math inline">\(c_2 = 0{,}5\)</span>. Les premières reçoivent <span class="math inline">\(60\,\%\)</span> du revenu disponible, les secondes <span class="math inline">\(40\,\%\)</span>. La propension du pays est <span class="math display">\[0{,}6 \times 1 + 0{,}4 \times 0{,}5 = 0{,}8 .\]</span></p>
+<div id="exm-co-prime" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.2 (Trois façons de donner 20)</strong></span> L’État a <span class="math inline">\(20\)</span> à distribuer. Il hésite : tout aux premières, tout aux secondes, ou selon les parts actuelles. Comparer les effets sur la consommation.</p>
+</div>
+<p><strong>Résolution.</strong> On range les trois politiques dans une matrice, une ligne par politique, et on la multiplie par la colonne des propensions : <span class="math display">\[\begin{pmatrix} 20 &amp; 0 \\ 0 &amp; 20 \\ 12 &amp; 8 \end{pmatrix} \begin{pmatrix} 1 \\ 0{,}5 \end{pmatrix} = \begin{pmatrix} 20 \\ 10 \\ 16 \end{pmatrix} .\]</span></p>
+<p><strong>Résultat.</strong> La même somme fait dépenser <span class="math inline">\(20\)</span>, <span class="math inline">\(10\)</span> ou <span class="math inline">\(16\)</span>. La propension du pays, <span class="math inline">\(0{,}8\)</span>, ne prévoit bien que le troisième cas (<span class="math inline">\(0{,}8 \times 20 = 16\)</span>), celui où la répartition ne change pas. Pour les deux autres, il faut savoir <strong>qui</strong> reçoit.</p>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Des gagnants du loto pour mesurer la propension
+</div>
+<p><strong>Pourquoi le loto ?</strong> Pour mesurer <span class="math inline">\(c\)</span>, il faudrait donner de l’argent au hasard. Le loto le fait. Fagereng, Holm et Natvik suivent des gagnants norvégiens dans les registres de l’administration.</p>
+<p><strong>Ce qu’ils trouvent.</strong> La dépense est la plus forte l’année du gain, puis revient à la normale en cinq ans. Ceux qui ont peu d’argent disponible et gagnent une petite somme dépensent presque tout dans l’année. Ceux qui ont beaucoup d’argent disponible et gagnent une grosse somme en dépensent un peu moins de la moitié.</p>
+<p><strong>Lien avec le chapitre.</strong> Karim et Samia existent. Ce qui les sépare n’est pas seulement le revenu : c’est l’<strong>argent disponible</strong> sur le compte. La <a href="#sec-co-resiste" class="quarto-xref"><span>section 5.7</span></a> dira pourquoi.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="FagerengHolmNatvik2021">Fagereng et al. (<a href="../references.html#ref-FagerengHolmNatvik2021" role="doc-biblioref">2021</a>)</span> ; et, pour une vue d’ensemble des mesures, <span class="citation" data-cites="JappelliPistaferri2014">Jappelli et Pistaferri (<a href="../references.html#ref-JappelliPistaferri2014" role="doc-biblioref">2014</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-co-enigme" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-co-enigme"><span class="header-section-number">5.3</span> L’énigme de Kuznets</h2>
+<p>La règle de Keynes fait une prévision pour l’avenir. Si le pays s’enrichit, la propension moyenne doit baisser, et la part épargnée monter.</p>
+<div id="exm-co-siecle" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.3 (Ce que la règle prévoit pour un siècle)</strong></span> Avec <span class="math inline">\(C = 20 + 0{,}8\,Y_d\)</span>, le revenu passe de <span class="math inline">\(100\)</span> à <span class="math inline">\(1\,000\)</span> en un siècle. Que devient la part épargnée ?</p>
+</div>
+<p><strong>Résolution.</strong> Pour <span class="math inline">\(100\)</span> : <span class="math inline">\(C = 100\)</span>, on épargne <span class="math inline">\(0\,\%\)</span>. Pour <span class="math inline">\(1\,000\)</span> : <span class="math inline">\(C = 820\)</span>, on épargne <span class="math inline">\(18\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> La règle annonce un pays qui épargne une part de plus en plus grande. Dans les années 1940, des économistes s’en inquiètent : si personne n’investit toute cette épargne, le circuit ralentit (<a href="ch04-circuit.html#exm-ci-retour" class="quarto-xref">exemple&nbsp;<span>4.6</span></a>).</p>
+<p>Or les séries de Kuznets ne montrent pas cela. De la fin du dix-neuvième siècle au vingtième, le revenu des États-Unis est multiplié plusieurs fois, et la part consommée reste à peu près la même <span class="citation" data-cites="Kuznets1946">(<a href="../references.html#ref-Kuznets1946" role="doc-biblioref">Kuznets, 1946</a>)</span>. Voici donc trois faits, difficiles à réunir :</p>
+<ol type="1">
+<li><strong>Une même année</strong>, les familles riches épargnent une plus grande part de leur revenu que les familles pauvres.</li>
+<li><strong>D’une année à l’autre</strong>, la consommation bouge moins que le revenu.</li>
+<li><strong>Sur un siècle</strong>, la part consommée ne baisse pas.</li>
+</ol>
+<p>La règle de Keynes explique les deux premiers et se trompe sur le troisième. La règle <span class="math inline">\(C = k\,Y_d\)</span>, sans <span class="math inline">\(C_0\)</span>, explique le troisième et se trompe sur les deux premiers. Il manque une idée. Elle tient en une question : <em>de quel revenu parle-t-on ?</em></p>
+</section>
+<section id="sec-co-deux" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-co-deux"><span class="header-section-number">5.4</span> Aujourd’hui et demain</h2>
+<section id="une-seule-contrainte-pour-deux-périodes" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="une-seule-contrainte-pour-deux-périodes"><span class="header-section-number">5.4.1</span> Une seule contrainte pour deux périodes</h3>
+<p>Samia sait qu’il y aura un demain. Elle peut placer son argent, ou emprunter, au taux d’intérêt réel <span class="math inline">\(r\)</span> (<a href="ch03-prix-emploi.html#prp-pe-reel" class="quarto-xref">proposition&nbsp;<span>3.2</span></a>).</p>
+<div id="thm-co-budget" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.2 (La contrainte de budget sur deux périodes)</strong></span> Samia reçoit <span class="math inline">\(Y_1\)</span> aujourd’hui et <span class="math inline">\(Y_2\)</span> demain. Elle consomme <span class="math inline">\(C_1\)</span> puis <span class="math inline">\(C_2\)</span>, et ne laisse ni dette ni reste. Si elle peut prêter et emprunter au même taux <span class="math inline">\(r\)</span>, alors <span class="math display">\[C_1 + \frac{C_2}{1 + r} = Y_1 + \frac{Y_2}{1 + r} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Elle épargne <span class="math inline">\(Y_1 - C_1\)</span> (un nombre négatif est un emprunt). Demain, cette somme est devenue <span class="math inline">\((1 + r)(Y_1 - C_1)\)</span>. Donc <span class="math inline">\(C_2 = Y_2 + (1 + r)(Y_1 - C_1)\)</span>. On divise par <span class="math inline">\(1 + r\)</span> et l’on range.</p>
+</div>
+<p>Le membre de droite est sa <strong>richesse</strong> : tout ce qu’elle recevra, compté en dinars d’aujourd’hui. La date des revenus ne compte plus. Seul compte leur total.</p>
+</section>
+<section id="pourquoi-lisser" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="pourquoi-lisser"><span class="header-section-number">5.4.2</span> Pourquoi lisser</h3>
+<p>Entre toutes les dépenses possibles, laquelle choisir ? On suppose que le premier dinar du mois fait plus de bien que le centième.</p>
+<div id="def-co-lisser" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 5.2 (Satisfaction, goût du lissage)</strong></span> On note <span class="math inline">\(s(C)\)</span> la satisfaction que donne une consommation <span class="math inline">\(C\)</span>. On dit que la famille <strong>préfère lisser</strong> si, pour deux consommations différentes <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span>, le milieu vaut mieux que la moyenne : <span class="math display">\[s\!\left(\frac{a + b}{2}\right) &gt; \frac{s(a) + s(b)}{2} .\]</span></p>
+</div>
+<p>Un exemple est <span class="math inline">\(s(C) = \sqrt{C}\)</span>. Avec <span class="math inline">\(a = 100\)</span> et <span class="math inline">\(b = 400\)</span> : <span class="math inline">\(\sqrt{250} \approx 15{,}8\)</span>, alors que la moyenne de <span class="math inline">\(10\)</span> et de <span class="math inline">\(20\)</span> est <span class="math inline">\(15\)</span>.</p>
+<div id="thm-co-lissage" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.3 (Partager en parts égales)</strong></span> On suppose <span class="math inline">\(r = 0\)</span>, une famille qui préfère lisser et qui compte autant demain qu’aujourd’hui : elle cherche le plus grand <span class="math inline">\(s(C_1) + s(C_2)\)</span>. Avec la richesse <span class="math inline">\(W = Y_1 + Y_2\)</span>, le meilleur choix est unique : <span class="math display">\[C_1 = C_2 = \frac{W}{2} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Soit un autre partage, avec <span class="math inline">\(C_1 + C_2 = W\)</span> et <span class="math inline">\(C_1 \neq C_2\)</span>. Le milieu de <span class="math inline">\(C_1\)</span> et <span class="math inline">\(C_2\)</span> est <span class="math inline">\(W/2\)</span>. Par définition du goût du lissage, <span class="math inline">\(s(C_1) + s(C_2) &lt; 2\,s(W/2)\)</span>. Tout autre partage est donc moins bon.</p>
+</div>
+<div id="exm-co-deux" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.4 (Samia choisit)</strong></span> Samia reçoit <span class="math inline">\(300\)</span> aujourd’hui et <span class="math inline">\(100\)</span> demain, avec <span class="math inline">\(r = 0\)</span> et <span class="math inline">\(s(C) = \sqrt{C}\)</span>. Comparer trois plans, puis donner le meilleur.</p>
+</div>
+<p><strong>Résolution.</strong> Sa richesse est <span class="math inline">\(400\)</span>.</p>
+<div id="tbl-co-plans" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,18,18,34]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-co-plans-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.2: Trois plans pour la même richesse
+</figcaption>
+<div aria-describedby="tbl-co-plans-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Plan</th>
+<th style="text-align: right;"><span class="math inline">\(C_1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(C_2\)</span></th>
+<th style="text-align: right;">Satisfaction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Tout de suite</td>
+<td style="text-align: right;"><span class="math inline">\(400\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20{,}0 + 0 = 20{,}0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Au jour le jour</td>
+<td style="text-align: right;"><span class="math inline">\(300\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17{,}3 + 10{,}0 = 27{,}3\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Lisser</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{200}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{200}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{14{,}1 + 14{,}1 = 28{,}3}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Elle consomme <span class="math inline">\(200\)</span> et met <span class="math inline">\(100\)</span> de côté (<a href="#fig-co-deux" class="quarto-xref">figure&nbsp;<span>5.3</span></a>). Elle n’épargne pas parce qu’elle est riche. Elle épargne parce que son revenu va <strong>baisser</strong>.</p>
+<div id="fig-co-deux" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-co-deux-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/d76d8df830.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-co-deux-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: La droite montre les plans possibles. La courbe réunit les plans qui donnent la même satisfaction que le choix de Samia. Elle ne touche la droite qu’en un point.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="une-prime-ou-une-augmentation" class="level3" data-number="5.4.3">
+<h3 data-number="5.4.3" class="anchored" data-anchor-id="une-prime-ou-une-augmentation"><span class="header-section-number">5.4.3</span> Une prime, ou une augmentation ?</h3>
+<div id="cor-co-prime" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollaire 5.1 (De passage ou durable)</strong></span> On garde <span class="math inline">\(r = 0\)</span> et une famille qui lisse sur <span class="math inline">\(n\)</span> périodes.</p>
+<ol type="1">
+<li>Une <strong>prime</strong> <span class="math inline">\(P\)</span>, reçue une seule fois, augmente la consommation de chaque période de <span class="math inline">\(\dfrac{P}{n}\)</span>.</li>
+<li>Une <strong>hausse durable</strong> <span class="math inline">\(H\)</span>, reçue à chaque période, augmente la consommation de chaque période de <span class="math inline">\(H\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Le partage égal sur <span class="math inline">\(n\)</span> périodes (<a href="#exr-co-t4" class="quarto-xref">exercice&nbsp;<span>5.4</span></a>) donne <span class="math inline">\(C = W/n\)</span>. La prime ajoute <span class="math inline">\(P\)</span> à <span class="math inline">\(W\)</span>, donc <span class="math inline">\(P/n\)</span> à <span class="math inline">\(C\)</span>. La hausse durable ajoute <span class="math inline">\(n\,H\)</span> à <span class="math inline">\(W\)</span>, donc <span class="math inline">\(H\)</span> à <span class="math inline">\(C\)</span>.</p>
+</div>
+<div id="exm-co-samia" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.5 (La réponse de Samia)</strong></span> Samia pense vivre encore <span class="math inline">\(40\)</span> ans. Elle reçoit une prime unique de <span class="math inline">\(20\)</span>. Combien dépense-t-elle de plus par an ? Et si son salaire augmentait de <span class="math inline">\(20\)</span> par an ?</p>
+</div>
+<p><strong>Résolution.</strong> Prime : <span class="math inline">\(20/40 = 0{,}5\)</span> par an. Si l’augmentation dure toute la vie : <span class="math inline">\(20\)</span> par an.</p>
+<p><strong>Résultat.</strong> Sa propension à dépenser la prime est <span class="math inline">\(2{,}5\,\%\)</span> la première année. Sa propension à dépenser une hausse durable est <span class="math inline">\(100\,\%\)</span>. C’est la <strong>même</strong> personne. Il n’y a donc pas <strong>une</strong> propension marginale : il y en a une par sorte de revenu.</p>
+</section>
+</section>
+<section id="sec-co-vie" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-co-vie"><span class="header-section-number">5.5</span> Une vie entière</h2>
+<p>Un revenu disparaît toujours un jour : celui du travail. Modigliani et Brumberg en font le centre de leur théorie.</p>
+<div id="thm-co-vie" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.4 (Le cycle de vie)</strong></span> Une famille a encore <span class="math inline">\(n\)</span> années à vivre, dont <span class="math inline">\(R\)</span> années de travail payées <span class="math inline">\(Y\)</span> chacune. Elle possède <span class="math inline">\(A\)</span>. Avec <span class="math inline">\(r = 0\)</span> et le goût de lisser, elle consomme chaque année <span class="math display">\[C = \frac{A + R\,Y}{n} = \frac{1}{n}\,A + \frac{R}{n}\,Y .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Sa richesse est <span class="math inline">\(W = A + R\,Y\)</span>. Elle la partage en <span class="math inline">\(n\)</span> parts égales.</p>
+</div>
+<p><strong>Lecture.</strong> La consommation dépend du revenu <strong>et</strong> de ce que l’on possède. Et l’on retrouve la forme de Keynes : une partie qui ne dépend pas du revenu, <span class="math inline">\(A/n\)</span>, et une pente, <span class="math inline">\(R/n\)</span>. Mais <span class="math inline">\(A/n\)</span> n’est pas fixe. Quand un pays s’enrichit, ses familles possèdent davantage, et la droite <strong>monte</strong>.</p>
+<div id="exm-co-vie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.6 (Quarante ans de travail, vingt ans de repos)</strong></span> Une famille sans fortune travaille <span class="math inline">\(40\)</span> ans à <span class="math inline">\(300\)</span> par an, puis vit <span class="math inline">\(20\)</span> ans sans salaire. Calculer sa consommation, son épargne et sa plus grande fortune.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(C = \dfrac{40 \times 300}{60} = 200\)</span>. Pendant le travail, elle épargne <span class="math inline">\(100\)</span> par an. Au départ à la retraite, elle possède <span class="math inline">\(40 \times 100 = 4\,000\)</span>. Ensuite, elle dépense <span class="math inline">\(200\)</span> par an, pendant <span class="math inline">\(20\)</span> ans : <span class="math inline">\(4\,000\)</span>. Il ne reste rien (<a href="#fig-co-vie" class="quarto-xref">figure&nbsp;<span>5.4</span></a>).</p>
+<p><strong>Résultat.</strong> Un jeune travailleur et un retraité ont la même consommation. L’un semble économe, l’autre dépensier. C’est la même famille, vue à deux âges.</p>
+<div id="fig-co-vie" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-co-vie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/d7c6f6052c.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-co-vie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.4: Le cycle de vie. Les deux surfaces colorées sont égales : <span class="math inline">\(4\,000\)</span>.
+</figcaption>
+</figure>
+</div>
+<p><strong>Pour un pays entier.</strong> Imaginons une famille de chaque âge, de <span class="math inline">\(1\)</span> à <span class="math inline">\(60\)</span> ans de vie adulte. Les <span class="math inline">\(40\)</span> plus jeunes épargnent chacune <span class="math inline">\(100\)</span>. Les <span class="math inline">\(20\)</span> plus âgées dépensent chacune <span class="math inline">\(200\)</span> de leurs économies. Le total est <span class="math inline">\(4\,000 - 4\,000 = 0\)</span>. Un pays où <strong>chaque</strong> famille épargne pour sa retraite peut donc avoir une épargne nulle. Pour qu’elle soit positive, il faut que les jeunes soient plus nombreux, ou mieux payés, que ne l’étaient leurs aînés (<a href="#exr-co-t6" class="quarto-xref">exercice&nbsp;<span>5.6</span></a>).</p>
+</section>
+<section id="sec-co-permanent" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-co-permanent"><span class="header-section-number">5.6</span> L’énigme résolue</h2>
+<section id="le-revenu-que-lon-voit-et-celui-qui-compte" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="le-revenu-que-lon-voit-et-celui-qui-compte"><span class="header-section-number">5.6.1</span> Le revenu que l’on voit et celui qui compte</h3>
+<div id="def-co-permanent" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 5.3 (Revenu permanent, revenu transitoire)</strong></span> Friedman écrit le revenu d’une année comme une somme : <span class="math inline">\(Y = Y^P + Y^T\)</span>.</p>
+<ul>
+<li>Le <strong>revenu permanent</strong> <span class="math inline">\(Y^P\)</span> est ce que la famille pense pouvoir gagner durablement.</li>
+<li>Le <strong>revenu transitoire</strong> <span class="math inline">\(Y^T\)</span> est l’accident de l’année : une prime, une maladie, une bonne récolte. Il est nul en moyenne.</li>
+</ul>
+<p>Son hypothèse est que la consommation suit le seul revenu permanent : <span class="math inline">\(C = k\,Y^P\)</span>.</p>
+</div>
+<p>Personne n’observe <span class="math inline">\(Y^P\)</span>. Le statisticien voit <span class="math inline">\(Y\)</span> et <span class="math inline">\(C\)</span>. Que trouve-t-il quand il trace la droite de régression ?</p>
+<div id="thm-co-friedman" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.5 (La pente que l’on mesure)</strong></span> On suppose <span class="math inline">\(C = k\,Y^P\)</span> et <span class="math inline">\(Y = Y^P + Y^T\)</span>, avec <span class="math inline">\(Y^T\)</span> de moyenne nulle et sans lien statistique avec <span class="math inline">\(Y^P\)</span> (covariance nulle). La droite de régression de <span class="math inline">\(C\)</span> sur <span class="math inline">\(Y\)</span> a pour pente <span class="math display">\[b = k\,\frac{V(Y^P)}{V(Y^P) + V(Y^T)} .\]</span> Si <span class="math inline">\(V(Y^T) &gt; 0\)</span>, <span class="math inline">\(V(Y^P) &gt; 0\)</span> et <span class="math inline">\(k &gt; 0\)</span>, elle est plus petite que <span class="math inline">\(k\)</span>, et la droite coupe l’axe au-dessus de zéro quand le revenu moyen est positif.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>La pente est <span class="math inline">\(b = \dfrac{\operatorname{Cov}(C, Y)}{V(Y)}\)</span>. Au numérateur, <span class="math inline">\(\operatorname{Cov}(k\,Y^P,\ Y^P + Y^T) = k\,V(Y^P)\)</span>, car la covariance de <span class="math inline">\(Y^P\)</span> et <span class="math inline">\(Y^T\)</span> est nulle. Pour la même raison, <span class="math inline">\(V(Y) = V(Y^P) + V(Y^T)\)</span>.</p>
+<p>La droite passe par le point moyen. Comme <span class="math inline">\(\bar C = k\,\bar Y\)</span>, l’ordonnée à l’origine est <span class="math inline">\(\bar C - b\,\bar Y = (k - b)\,\bar Y &gt; 0\)</span>.</p>
+</div>
+<div id="exm-co-friedman" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.7 (Quatre familles)</strong></span> Deux familles ont un revenu permanent de <span class="math inline">\(100\)</span>, deux autres de <span class="math inline">\(200\)</span>. Dans chaque paire, l’une a eu une mauvaise année (<span class="math inline">\(-20\)</span>) et l’autre une bonne (<span class="math inline">\(+20\)</span>). Toutes consomment <span class="math inline">\(90\,\%\)</span> de leur revenu <strong>permanent</strong>. Calculer la droite de régression.</p>
+</div>
+<p><strong>Résolution.</strong></p>
+<div id="tbl-co-friedman" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,14,14,14,14,14]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-co-friedman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.3: Quatre familles et leur accident de l’année
+</figcaption>
+<div aria-describedby="tbl-co-friedman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">F2</th>
+<th style="text-align: right;">F3</th>
+<th style="text-align: right;">F4</th>
+<th style="text-align: right;">Moyenne</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Revenu permanent</td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(150\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Revenu observé <span class="math inline">\(Y\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(80\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(120\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(180\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(220\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(150\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Consommation <span class="math inline">\(C\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(90\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(90\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(180\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(180\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(135\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Écart de <span class="math inline">\(Y\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+70\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Écart de <span class="math inline">\(C\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-45\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-45\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+45\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+45\)</span></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Somme des produits : <span class="math inline">\(3\,150 + 1\,350 + 1\,350 + 3\,150 = 9\,000\)</span>. Somme des carrés de <span class="math inline">\(Y\)</span> : <span class="math inline">\(4\,900 + 900 + 900 + 4\,900 = 11\,600\)</span>. Pente : <span class="math inline">\(b = 9\,000/11\,600 \approx 0{,}776\)</span>. Ordonnée à l’origine : <span class="math inline">\(135 - 0{,}776 \times 150 \approx 18{,}6\)</span>.</p>
+<p><em>Par le théorème.</em> <span class="math inline">\(V(Y^P) = 2\,500\)</span> et <span class="math inline">\(V(Y^T) = 400\)</span>, donc <span class="math inline">\(b = 0{,}9 \times 2\,500/2\,900 \approx 0{,}776\)</span>.</p>
+<p><strong>Résultat.</strong> Le statisticien écrit <span class="math inline">\(C = 18{,}6 + 0{,}776\,Y\)</span>. Cela ressemble beaucoup à la règle de Keynes. Pourtant, <strong>aucune</strong> de ces familles ne la suit : toutes consomment exactement <span class="math inline">\(0{,}9\,Y^P\)</span> (<a href="#fig-co-friedman" class="quarto-xref">figure&nbsp;<span>5.5</span></a>).</p>
+<div id="fig-co-friedman" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-co-friedman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/dfffc7f018.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-co-friedman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.5: Les accidents de l’année écartent les points vers la gauche et vers la droite. La droite de régression se couche.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="les-trois-faits-réunis" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="les-trois-faits-réunis"><span class="header-section-number">5.6.2</span> Les trois faits, réunis</h3>
+<ol type="1">
+<li><strong>Une même année.</strong> Parmi ceux qui gagnent beaucoup <strong>cette année</strong>, beaucoup ont eu de la chance. Leur consommation ne suit pas : ils semblent économes.</li>
+<li><strong>D’une année à l’autre.</strong> Une partie de la hausse du revenu est de passage. La consommation bouge moins que le revenu.</li>
+<li><strong>Sur un siècle.</strong> Les accidents se compensent. Il ne reste que le revenu permanent, et <span class="math inline">\(C/Y\)</span> est proche de <span class="math inline">\(k\)</span>. La part consommée ne baisse pas.</li>
+</ol>
+<p>La règle de Keynes n’est donc pas fausse. C’est une <strong>photographie</strong> à court terme. La prendre pour une loi de longue durée est l’erreur.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+MF
+</div>
+<div class="p-nom">
+Milton Friedman
+</div>
+<div class="p-dates">
+1912 – 2006
+</div>
+<div class="p-lieux">
+New York, San Francisco
+</div>
+</div>
+<div class="p-texte">
+<p><strong>De l’enquête à la théorie.</strong> Milton Friedman naît à Brooklyn en 1912, de parents immigrés qui tiennent un petit commerce. Son père meurt quand il est lycéen. Il paie ses études en travaillant. En 1935, il participe à une grande enquête sur les budgets des familles ; deux ans plus tard, il devient l’assistant de Kuznets. Ces deux expériences se rejoignent en 1957 dans <em>A Theory of the Consumption Function</em>. Il reçoit le prix Nobel d’économie en 1976, en partie pour ce travail, et meurt en 2006.</p>
+<p><strong>Lien avec le chapitre.</strong> Le <a href="#thm-co-friedman" class="quarto-xref">théorème&nbsp;<span>5.5</span></a> est le cœur de son livre. Ses idées sur la monnaie et sur l’État, très discutées, sont une autre histoire.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Friedman1957">Friedman (<a href="../references.html#ref-Friedman1957" role="doc-biblioref">1957</a>)</span> et l’autobiographie publiée par la Fondation Nobel <span class="citation" data-cites="NobelFriedman">(<a href="../references.html#ref-NobelFriedman" role="doc-biblioref">Fondation Nobel, 1976</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-co-resiste" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-co-resiste"><span class="header-section-number">5.7</span> Ce qui résiste</h2>
+<p>La théorie explique Samia. Elle n’explique pas encore Karim. Il a, lui aussi, un lendemain. Pourquoi dépense-t-il tout ?</p>
+<section id="le-crédit-refusé" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="le-crédit-refusé"><span class="header-section-number">5.7.1</span> Le crédit refusé</h3>
+<div id="thm-co-credit" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.6 (La contrainte de crédit)</strong></span> On garde les hypothèses du <a href="#thm-co-lissage" class="quarto-xref">théorème&nbsp;<span>5.3</span></a>, mais la famille <strong>ne peut pas emprunter</strong> : <span class="math inline">\(C_1 \leq Y_1\)</span>. Si <span class="math inline">\(Y_1 &lt; Y_2\)</span>, alors :</p>
+<ol type="1">
+<li>elle consomme tout son revenu : <span class="math inline">\(C_1 = Y_1\)</span> et <span class="math inline">\(C_2 = Y_2\)</span> ;</li>
+<li>une petite prime reçue aujourd’hui, telle que <span class="math inline">\(Y_1 + P \leq Y_2\)</span>, est dépensée <strong>en entier</strong> aujourd’hui.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>1.</em> Soit un plan possible avec <span class="math inline">\(C_1 &lt; Y_1\)</span>. Alors <span class="math inline">\(C_2 = W - C_1 &gt; Y_2 &gt; Y_1 &gt; C_1\)</span>. On compare au plan <span class="math inline">\((Y_1, Y_2)\)</span>, qui a le même total et un écart plus petit entre les deux périodes. Le goût du lissage donne l’avantage au plan le moins inégal (<a href="#exr-co-t4" class="quarto-xref">exercice&nbsp;<span>5.4</span></a>, seconde partie).</p>
+<p><em>2.</em> Après la prime, le revenu d’aujourd’hui, <span class="math inline">\(Y_1 + P\)</span>, est encore inférieur ou égal à celui de demain. Le même argument donne <span class="math inline">\(C_1 = Y_1 + P\)</span> ; en cas d’égalité, c’est le <a href="#thm-co-lissage" class="quarto-xref">théorème&nbsp;<span>5.3</span></a>.</p>
+</div>
+<div id="exm-co-karim" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.8 (La réponse de Karim)</strong></span> Karim reçoit <span class="math inline">\(100\)</span> aujourd’hui et sait qu’il aura <span class="math inline">\(300\)</span> demain, avec un nouvel emploi. (a) Que voudrait-il consommer ? (b) La banque refuse de lui prêter. Que consomme-t-il ? (c) Il reçoit la prime de <span class="math inline">\(20\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> <em>(a)</em> Sa richesse est <span class="math inline">\(400\)</span> : il voudrait <span class="math inline">\(200\)</span> aujourd’hui, donc emprunter <span class="math inline">\(100\)</span>. <em>(b)</em> Il ne peut pas : <span class="math inline">\(C_1 = 100\)</span>. <em>(c)</em> <span class="math inline">\(C_1 = 120\)</span>. Il dépense toute la prime.</p>
+<p><strong>Résultat.</strong> Karim et Samia ont la <strong>même</strong> richesse, <span class="math inline">\(400\)</span>, et les mêmes goûts. Leur différence est ailleurs : Samia possède de quoi attendre, Karim non. Sa propension de <span class="math inline">\(1\)</span> n’est pas de l’imprévoyance. C’est le signe d’une porte fermée.</p>
+</section>
+<section id="la-peur-du-lendemain" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="la-peur-du-lendemain"><span class="header-section-number">5.7.2</span> La peur du lendemain</h3>
+<div id="exm-co-prudence" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.9 (Le même revenu moyen, mais incertain)</strong></span> Samia reçoit <span class="math inline">\(200\)</span> aujourd’hui, avec <span class="math inline">\(r = 0\)</span> et <span class="math inline">\(s(C) = \sqrt{C}\)</span>. Demain, elle aura <span class="math inline">\(200\)</span> de façon sûre ; ou bien <span class="math inline">\(100\)</span> ou <span class="math inline">\(300\)</span>, avec une chance sur deux. Que fait-elle dans chaque cas ?</p>
+</div>
+<p><strong>Résolution.</strong> <em>Revenu sûr.</em> <span class="math inline">\(C_1 = C_2 = 200\)</span> : elle n’épargne rien. <em>Revenu incertain.</em> Si elle épargne <span class="math inline">\(x\)</span>, sa satisfaction moyenne est <span class="math inline">\(\sqrt{200 - x} + \frac{1}{2}\sqrt{100 + x} + \frac{1}{2}\sqrt{300 + x}\)</span>.</p>
+<div id="tbl-co-prudence" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,14,14,14,14,14]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-co-prudence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.4: Mettre de côté parce que l’on a peur
+</figcaption>
+<div aria-describedby="tbl-co-prudence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Épargne <span class="math inline">\(x\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(10\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(18\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(30\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(40\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Satisfaction moyenne</td>
+<td style="text-align: right;"><span class="math inline">\(27{,}802\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(27{,}832\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{27{,}838}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(27{,}822\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(27{,}785\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Elle met environ <span class="math inline">\(18\)</span> de côté, alors que son revenu moyen n’a pas changé. C’est l’<strong>épargne de précaution</strong>. Quand le chômage menace, tout le monde fait comme elle le même mois. La consommation baisse <strong>avant</strong> que les revenus ne baissent.</p>
+</section>
+<section id="lhabitude" class="level3" data-number="5.7.3">
+<h3 data-number="5.7.3" class="anchored" data-anchor-id="lhabitude"><span class="header-section-number">5.7.3</span> L’habitude</h3>
+<p>On ne change pas de niveau de vie en un jour. Une famille dont le revenu durable augmente peut mettre des mois à changer de logement, de voiture ou de repas. La consommation suit alors le revenu permanent <strong>avec retard</strong>. Les modèles d’habitude sont étudiés dans les volumes suivants.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Qui a raison, Keynes ou Friedman ?
+</div>
+<p><strong>Un test.</strong> Si tout le monde lisse, la consommation ne doit pas réagir à une hausse de revenu que l’on attendait déjà. Campbell et Mankiw constatent que, dans les données des États-Unis, elle réagit <span class="citation" data-cites="CampbellMankiw1989">(<a href="../references.html#ref-CampbellMankiw1989" role="doc-biblioref">Campbell et Mankiw, 1989</a>)</span>.</p>
+<p><strong>Leur proposition.</strong> Il y aurait deux groupes. Les uns regardent loin ; les autres dépensent leur revenu du moment. Dans leurs données, chaque groupe compte pour environ la moitié.</p>
+<p><strong>Ce que l’on en retient.</strong> Si une part <span class="math inline">\(\lambda\)</span> du revenu va à des ménages qui dépensent tout, et le reste à des ménages qui lissent sur <span class="math inline">\(n\)</span> années, la propension à dépenser une prime est <span class="math inline">\(\lambda + \dfrac{1 - \lambda}{n}\)</span>. Avec <span class="math inline">\(\lambda = 0{,}5\)</span> et <span class="math inline">\(n = 40\)</span>, elle est d’environ <span class="math inline">\(0{,}51\)</span>. Avec une hausse durable, elle est de <span class="math inline">\(1\)</span>. Demander « combien vaut <span class="math inline">\(c\)</span> ? » n’a pas de réponse tant que l’on n’a pas dit <strong>quel</strong> revenu et <strong>quels</strong> ménages. La valeur d’un demi ne se transporte pas d’un pays à l’autre.</p>
+</div>
+</section>
+</section>
+<section id="sec-co-algerie" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-co-algerie"><span class="header-section-number">5.8</span> Application : l’Algérie</h2>
+<p>Deux sources répondent à deux questions. Les <strong>comptes nationaux</strong> disent combien le pays consomme chaque année <span class="citation" data-cites="ONS1067">(<a href="../references.html#ref-ONS1067" role="doc-biblioref">Office national des statistiques, 2025</a>)</span>. Une <strong>enquête</strong> de 2022 dit qui consomme quoi <span class="citation" data-cites="ONS1031">(<a href="../references.html#ref-ONS1031" role="doc-biblioref">Office national des statistiques, 2024</a>)</span>.</p>
+<section id="quatre-années-de-comptes" class="level3" data-number="5.8.1">
+<h3 data-number="5.8.1" class="anchored" data-anchor-id="quatre-années-de-comptes"><span class="header-section-number">5.8.1</span> Quatre années de comptes</h3>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Consommation des ménages et revenu disponible, Algérie, 2021 à 2024
+</div>
+<div id="tbl-co-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[36,16,16,16,16]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-co-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.5: Prix courants. Les comptes de 2024 sont provisoires
+</figcaption>
+<div aria-describedby="tbl-co-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Milliards de dinars</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Revenu national brut disponible</td>
+<td style="text-align: right;"><span class="math inline">\(25\,010{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(31\,661{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(33\,545{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35\,762{,}8\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Consommation des ménages</td>
+<td style="text-align: right;"><span class="math inline">\(10\,658{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12\,162{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13\,685{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14\,901{,}7\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Part consommée par les ménages</td>
+<td style="text-align: right;"><span class="math inline">\(42{,}6\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38{,}4\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40{,}8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(41{,}7\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hausse du revenu</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><span class="math inline">\(+6\,651{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1\,883{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+2\,217{,}1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hausse de la consommation</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><span class="math inline">\(+1\,503{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1\,523{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1\,215{,}9\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rapport des deux hausses</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}23\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}81\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}55\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Source : ONS n° 1067, page 18 <span class="citation" data-cites="ONS1067">(<a href="../references.html#ref-ONS1067" role="doc-biblioref">Office national des statistiques, 2025</a>)</span>. Les quatre dernières lignes sont calculées par nous.</p>
+</div>
+<p><strong>Lecture.</strong> En 2022, le revenu du pays augmente de <span class="math inline">\(6\,651\)</span> milliards, avec le prix des hydrocarbures (<a href="ch02-production.html#sec-pi-algerie" class="quarto-xref"><span>section 2.9</span></a>). La consommation des ménages n’augmente que de <span class="math inline">\(1\,504\)</span> milliards. Sa part tombe de <span class="math inline">\(42{,}6\,\%\)</span> à <span class="math inline">\(38{,}4\,\%\)</span>, puis remonte (<a href="#fig-co-algerie" class="quarto-xref">figure&nbsp;<span>5.6</span></a>).</p>
+<p>Ce mouvement <strong>ressemble</strong> à la théorie du revenu permanent : une recette exceptionnelle est surtout épargnée. Mais prudence. Cette recette arrive d’abord dans les comptes de l’État et des entreprises, non chez les familles. Il peut donc y avoir une explication plus simple : les ménages n’ont pas reçu cet argent. Le tableau ne permet pas de choisir.</p>
+<div id="fig-co-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-co-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/9afb45a9d4.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-co-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.6: La part consommée baisse l’année où le revenu bondit. L’axe vertical ne commence pas à zéro. Source : ONS n° 1067 ; calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="une-droite-dans-quatre-points" class="level3" data-number="5.8.2">
+<h3 data-number="5.8.2" class="anchored" data-anchor-id="une-droite-dans-quatre-points"><span class="header-section-number">5.8.2</span> Une droite dans quatre points</h3>
+<p>Peut-on estimer la règle de Keynes avec ces quatre années ? L’ordinateur accepte toujours. La régression donne <span class="math inline">\(C \approx 855 + 0{,}38\,Y\)</span>, en milliards de dinars. Avant de la croire, il faut connaître ses trois pièges.</p>
+<p><strong>Piège 1 : le revenu de passage.</strong> Il couche la droite (<a href="#thm-co-friedman" class="quarto-xref">théorème&nbsp;<span>5.5</span></a>). Une seule année exceptionnelle sur quatre suffit ici à faire baisser la pente.</p>
+<p><strong>Piège 2 : la consommation est dans le revenu.</strong> Le revenu contient la consommation : <span class="math inline">\(Y = C + \dots\)</span>. Quand les ménages dépensent plus <strong>par humeur</strong>, le revenu monte aussi. La régression prend cette humeur pour un effet du revenu.</p>
+<div id="exm-co-simultane" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.10 (Une pente trop forte)</strong></span> La vraie règle est <span class="math inline">\(C = 20 + 0{,}8\,Y + h\)</span>, où <span class="math inline">\(h\)</span> est l’humeur : <span class="math inline">\(-5\)</span> ou <span class="math inline">\(+5\)</span>. Le revenu est <span class="math inline">\(Y = C + I\)</span>, avec <span class="math inline">\(I = 60\)</span> ou <span class="math inline">\(80\)</span>. Calculer les quatre points, puis la pente de la régression.</p>
+</div>
+<p><strong>Résolution.</strong> On résout : <span class="math inline">\(Y = 5\,(20 + h + I)\)</span>. Les quatre couples <span class="math inline">\((Y ; C)\)</span> sont <span class="math inline">\((375 ; 315)\)</span>, <span class="math inline">\((425 ; 365)\)</span>, <span class="math inline">\((475 ; 395)\)</span> et <span class="math inline">\((525 ; 445)\)</span>. Moyennes : <span class="math inline">\(450\)</span> et <span class="math inline">\(380\)</span>. Somme des produits des écarts : <span class="math inline">\(4\,875 + 375 + 375 + 4\,875 = 10\,500\)</span>. Somme des carrés de <span class="math inline">\(Y\)</span> : <span class="math inline">\(12\,500\)</span>. Pente : <span class="math inline">\(0{,}84\)</span>.</p>
+<p><strong>Résultat.</strong> La vraie pente est <span class="math inline">\(0{,}8\)</span> et la régression donne <span class="math inline">\(0{,}84\)</span>. L’erreur va cette fois dans l’autre sens. Ajouter des années ne la corrige pas : ce n’est pas un manque de données, c’est une mauvaise question posée aux données. L’économétrie enseigne comment la corriger.</p>
+<p><strong>Piège 3 : tout monte.</strong> Ces nombres sont en dinars courants. Les prix montent chaque année (<a href="ch03-prix-emploi.html" class="quarto-xref"><span>chapitre 3</span></a>) et la population aussi. Deux séries qui montent semblent toujours liées.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Ce que vaut le nombre 0,38
+</div>
+<p>Rien, comme estimation de la propension des familles algériennes. On a quatre points ; le revenu est celui de tout le pays, non celui des ménages ; et les trois pièges sont présents. Nous le montrons parce que l’étudiant rencontrera un jour un nombre calculé ainsi, avec trois décimales et aucun avertissement.</p>
+</div>
+</section>
+<section id="qui-consomme-quoi" class="level3" data-number="5.8.3">
+<h3 data-number="5.8.3" class="anchored" data-anchor-id="qui-consomme-quoi"><span class="header-section-number">5.8.3</span> Qui consomme quoi ?</h3>
+<p>En 2022, l’ONS a interrogé <span class="math inline">\(3\,500\)</span> ménages, et classé la population en dix groupes égaux, les <strong>déciles</strong>, du plus modeste au plus aisé selon la dépense par personne. Nous n’avons pas pu lire tout le document ; les chiffres viennent du compte rendu de la presse <span class="citation" data-cites="TransactionAlgerie2024">(<a href="../references.html#ref-TransactionAlgerie2024" role="doc-biblioref">Transaction d’Algérie, 2024</a>)</span>.</p>
+<div id="tbl-co-deciles" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[52,24,24]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-co-deciles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.6: Prix courants. Sources : ONS n° 1031, d’après la presse ; part de 2011, enquête précédente, d’après la presse <span class="citation" data-cites="VitamineDZ2013">(<a href="../references.html#ref-VitamineDZ2013" role="doc-biblioref">Vitamine DZ, 2013</a>)</span> ; rapports calculés par nous
+</figcaption>
+<div aria-describedby="tbl-co-deciles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 52%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Dépense annuelle par ménage, en dinars</th>
+<th style="text-align: right;">2011</th>
+<th style="text-align: right;">2022</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ensemble</td>
+<td style="text-align: right;"><span class="math inline">\(716\,591\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(870\,279\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Premier décile (le plus modeste)</td>
+<td style="text-align: right;"><span class="math inline">\(324\,300\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(369\,647\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dixième décile (le plus aisé)</td>
+<td style="text-align: right;"><span class="math inline">\(1\,488\,990\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,865\,758\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Rapport du dixième au premier</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{4{,}6}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{5{,}0}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Part de l’alimentation, ensemble</td>
+<td style="text-align: right;"><span class="math inline">\(41{,}8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34\,\%\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Lecture.</strong> Trois choses à retenir.</p>
+<ul>
+<li><em>L’écart s’élargit</em> : un ménage du dixième décile dépense cinq fois plus qu’un ménage du premier.</li>
+<li><em>L’alimentation recule</em> dans le budget. Le statisticien Ernst Engel avait décrit au dix-neuvième siècle une règle voisine : plus une famille est aisée, plus la <strong>part</strong> de la nourriture est petite.</li>
+<li><em>L’alimentation et le logement</em> prennent ensemble plus de <span class="math inline">\(70\,\%\)</span> du budget du premier décile, et environ <span class="math inline">\(54\,\%\)</span> de celui du dixième. Il reste donc peu de place aux plus modestes pour ajuster, ou pour épargner.</li>
+</ul>
+<div class="enc enc-critique">
+<div class="enc-titre">
+8 016 ou 12 162 milliards ?
+</div>
+<p><strong>Les faits.</strong> Pour 2022, l’enquête donne une dépense totale des ménages de <span class="math inline">\(8\,016\)</span> milliards de dinars. Les comptes nationaux donnent <span class="math inline">\(12\,162\)</span> milliards. L’enquête ne trouve que <span class="math inline">\(66\,\%\)</span> du total des comptes.</p>
+<p><strong>Des raisons possibles.</strong> Un tel écart est fréquent dans le monde. Les familles oublient des dépenses. Les plus riches répondent moins. Et les deux sources n’ont pas la même définition : les comptes ajoutent des dépenses que personne ne paie, comme le loyer qu’un propriétaire se verserait à lui-même. Nous n’avons pas trouvé de document qui explique l’écart algérien ligne par ligne.</p>
+<p><strong>La leçon.</strong> On ne mélange pas les deux sources. L’enquête sert à comparer des <strong>familles</strong>. Les comptes servent à suivre le <strong>total</strong>.</p>
+</div>
+<p><strong>Ce qui manque.</strong> Aucune de ces sources ne donne le revenu et la consommation des <strong>mêmes</strong> familles, ni deux années de suite. On ne peut donc pas mesurer la propension marginale des ménages algériens avec ces documents.</p>
+</section>
+</section>
+<section id="sec-co-code" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="sec-co-code"><span class="header-section-number">5.9</span> Vérifier en R, puis en Python</h2>
+<p>Les calculs sont faits. Le code les vérifie, puis montre les pièges sur un grand nombre de familles inventées. R n’a besoin d’aucun paquet ; Python n’utilise que NumPy.</p>
+<section id="en-r" class="level3" data-number="5.9.1">
+<h3 data-number="5.9.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">5.9.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>politiques <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">20</span>,  <span class="dv">0</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                        <span class="dv">0</span>, <span class="dv">20</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                       <span class="dv">12</span>,  <span class="dv">8</span>), <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">drop</span>(politiques <span class="sc">%*%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.5</span>))           <span class="co"># attendu : 20 10 16</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 20 10 16</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Yp <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">200</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Y  <span class="ot">&lt;-</span> Yp <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">20</span>, <span class="dv">20</span>, <span class="sc">-</span><span class="dv">20</span>, <span class="dv">20</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>C  <span class="ot">&lt;-</span> <span class="fl">0.9</span> <span class="sc">*</span> Yp</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(C <span class="sc">~</span> Y)), <span class="dv">3</span>)                <span class="co"># attendu : 18.621 0.776</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">0.9</span> <span class="sc">*</span> <span class="dv">2500</span> <span class="sc">/</span> (<span class="dv">2500</span> <span class="sc">+</span> <span class="dv">400</span>), <span class="dv">3</span>)      <span class="co"># attendu : 0.776</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)           Y 
+     18.621       0.776 
+[1] 0.776</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># milliards de dinars, ONS n° 1067, page 18</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>rev  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">25010.576</span>, <span class="fl">31661.840</span>, <span class="fl">33545.704</span>, <span class="fl">35762.840</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>cons <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">10658.276</span>, <span class="fl">12162.009</span>, <span class="fl">13685.809</span>, <span class="fl">14901.716</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> cons <span class="sc">/</span> rev, <span class="dv">1</span>)               <span class="co"># attendu : 42.6 38.4 40.8 41.7</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">diff</span>(cons) <span class="sc">/</span> <span class="fu">diff</span>(rev), <span class="dv">2</span>)         <span class="co"># attendu : 0.23 0.81 0.55</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(cons <span class="sc">~</span> rev)), <span class="dv">2</span>)           <span class="co"># attendu : 854.75 0.38</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 42.6 38.4 40.8 41.7
+[1] 0.23 0.81 0.55
+(Intercept)         rev 
+     854.75        0.38 </code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="5.9.2">
+<h3 data-number="5.9.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">5.9.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>c1 <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">401</span>)                   <span class="co"># Samia : richesse 400</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(c1[np.argmax(np.sqrt(c1) <span class="op">+</span> np.sqrt(<span class="dv">400</span> <span class="op">-</span> c1))])     <span class="co"># attendu : 200</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">100</span>)                    <span class="co"># épargne de précaution</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> np.sqrt(<span class="dv">200</span> <span class="op">-</span> x) <span class="op">+</span> (np.sqrt(<span class="dv">100</span> <span class="op">+</span> x) <span class="op">+</span> np.sqrt(<span class="dv">300</span> <span class="op">+</span> x)) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x[np.argmax(u)])                                    <span class="co"># attendu : 18</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>200
+18</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">100_000</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>yp <span class="op">=</span> rng.normal(<span class="dv">150</span>, <span class="dv">50</span>, n)              <span class="co"># revenu permanent</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> yp <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="dv">20</span>, n)            <span class="co"># plus l'accident de l'année</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(np.polyfit(y, <span class="fl">0.9</span> <span class="op">*</span> yp, <span class="dv">1</span>)[<span class="dv">0</span>], <span class="dv">2</span>))            <span class="co"># attendu : 0.78</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> rng.choice([<span class="op">-</span><span class="dv">5</span>, <span class="dv">5</span>], n)               <span class="co"># l'humeur</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>inv <span class="op">=</span> rng.choice([<span class="dv">60</span>, <span class="dv">80</span>], n)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">5</span> <span class="op">*</span> (<span class="dv">20</span> <span class="op">+</span> h <span class="op">+</span> inv)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(np.polyfit(y, y <span class="op">-</span> inv, <span class="dv">1</span>)[<span class="dv">0</span>], <span class="dv">2</span>))             <span class="co"># attendu : 0.84</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.78
+0.84</code></pre>
+</div>
+</div>
+<p>Avec cent mille familles, les deux pentes sont toujours fausses : <span class="math inline">\(0{,}78\)</span> au lieu de <span class="math inline">\(0{,}9\)</span>, et <span class="math inline">\(0{,}84\)</span> au lieu de <span class="math inline">\(0{,}8\)</span>. Beaucoup de données ne guérissent pas un piège.</p>
+</section>
+</section>
+<section id="sec-co-synthese" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="sec-co-synthese"><span class="header-section-number">5.10</span> Synthèse</h2>
+<div id="tbl-co-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[27,27,27,19]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-co-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.7: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-co-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Que devient la part consommée ?</td>
+<td style="text-align: left;"><span class="math inline">\(c + C_0/Y_d\)</span>, décroissante</td>
+<td style="text-align: left;"><span class="math inline">\(C_0 &gt; 0\)</span></td>
+<td style="text-align: left;"><a href="#thm-co-keynes" class="quarto-xref">théorème&nbsp;<span>5.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Que peut-on consommer ?</td>
+<td style="text-align: left;"><span class="math inline">\(C_1 + \frac{C_2}{1+r} = W\)</span></td>
+<td style="text-align: left;">même taux pour prêter et emprunter</td>
+<td style="text-align: left;"><a href="#thm-co-budget" class="quarto-xref">théorème&nbsp;<span>5.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Comment répartir ?</td>
+<td style="text-align: left;">parts égales</td>
+<td style="text-align: left;"><span class="math inline">\(r = 0\)</span>, goût de lisser</td>
+<td style="text-align: left;"><a href="#thm-co-lissage" class="quarto-xref">théorème&nbsp;<span>5.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prime ou hausse durable ?</td>
+<td style="text-align: left;"><span class="math inline">\(P/n\)</span> contre <span class="math inline">\(H\)</span></td>
+<td style="text-align: left;">mêmes hypothèses</td>
+<td style="text-align: left;"><a href="#cor-co-prime" class="quarto-xref">corollaire&nbsp;<span>5.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Et sur une vie ?</td>
+<td style="text-align: left;"><span class="math inline">\(C = \frac{A + R\,Y}{n}\)</span></td>
+<td style="text-align: left;">pas d’incertitude</td>
+<td style="text-align: left;"><a href="#thm-co-vie" class="quarto-xref">théorème&nbsp;<span>5.4</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Que mesure la régression ?</td>
+<td style="text-align: left;"><span class="math inline">\(k\,\frac{V(Y^P)}{V(Y)}\)</span></td>
+<td style="text-align: left;">accidents sans lien avec <span class="math inline">\(Y^P\)</span></td>
+<td style="text-align: left;"><a href="#thm-co-friedman" class="quarto-xref">théorème&nbsp;<span>5.5</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pourquoi tout dépenser ?</td>
+<td style="text-align: left;"><span class="math inline">\(C_1 = Y_1\)</span></td>
+<td style="text-align: left;">crédit refusé, <span class="math inline">\(Y_1 &lt; Y_2\)</span></td>
+<td style="text-align: left;"><a href="#thm-co-credit" class="quarto-xref">théorème&nbsp;<span>5.6</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>La propension marginale regarde le prochain dinar ; la moyenne regarde tous les dinars.</li>
+<li>Une famille qui peut attendre lisse : elle dépense peu d’une prime, et beaucoup d’une hausse durable.</li>
+<li>Une famille à qui l’on refuse le crédit dépense tout, même si elle a les mêmes goûts.</li>
+<li>La règle de Keynes décrit bien une année. Elle se trompe sur un siècle.</li>
+<li>Une droite de régression peut être très nette et répondre à une autre question.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Samia compte sur quarante ans : elle dépense cinquante centimes par an. Karim ne peut pas emprunter : il dépense tout. Ce que l’on consomme dépend du revenu d’aujourd’hui <strong>et</strong> de celui de demain, et la porte de la banque décide lequel des deux compte.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Dans la suite du livre, on écrira de nouveau <span class="math inline">\(C = 20 + 0{,}8\,Y_d\)</span>. On sait maintenant ce que cela suppose : un horizon court, une répartition stable, et beaucoup de Karim. Il reste une autre dépense, bien plus nerveuse. Pourquoi une entreprise achète-t-elle une machine aujourd’hui, et pas l’an prochain ? C’est l’objet du chapitre 6, « L’investissement ».</p>
+</section>
+<section id="sec-co-questions" class="level2" data-number="5.11">
+<h2 data-number="5.11" class="anchored" data-anchor-id="sec-co-questions"><span class="header-section-number">5.11</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Une famille dépense <span class="math inline">\(95\,\%\)</span> de son revenu. Sa propension marginale est-elle <span class="math inline">\(0{,}95\)</span> ?</li>
+<li>Un footballeur gagne beaucoup pendant dix ans. Que doit faire sa consommation, d’après le cycle de vie ?</li>
+<li>Le gouvernement annonce une baisse d’impôt « pour un an seulement ». Que prévoit Friedman ? Et qui pourrait quand même dépenser ?</li>
+<li>Pourquoi la consommation peut-elle baisser avant que les revenus ne baissent ?</li>
+<li>En 2022, la part de la consommation dans le revenu de l’Algérie a baissé. Les familles sont-elles devenues plus économes ?</li>
+<li>Un étudiant estime une droite avec dix mille familles et trouve une pente de <span class="math inline">\(0{,}776\)</span> « très précise ». A-t-il mesuré la propension marginale ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>On ne peut pas le savoir. <span class="math inline">\(95\,\%\)</span> est la propension <strong>moyenne</strong> (<a href="#def-co-propensions" class="quarto-xref">définition&nbsp;<span>5.1</span></a>).</li>
+<li>Rester bien au-dessous de son revenu pendant dix ans : il doit partager ce revenu sur toute sa vie (<a href="#thm-co-vie" class="quarto-xref">théorème&nbsp;<span>5.4</span></a>).</li>
+<li>Un petit effet, car le revenu permanent change peu (<a href="#cor-co-prime" class="quarto-xref">corollaire&nbsp;<span>5.1</span></a>). Mais les familles sans épargne ni crédit dépenseront (<a href="#thm-co-credit" class="quarto-xref">théorème&nbsp;<span>5.6</span></a>).</li>
+<li>Parce que la peur suffit : c’est l’épargne de précaution (<a href="#exm-co-prudence" class="quarto-xref">exemple&nbsp;<span>5.9</span></a>).</li>
+<li>On ne peut pas le conclure. Le revenu qui a bondi est celui du pays, non celui des familles (<a href="#sec-co-algerie" class="quarto-xref"><span>section 5.8</span></a>).</li>
+<li>Pas forcément. La précision dit que la <strong>pente de la droite</strong> est bien mesurée. Elle ne dit pas que cette pente est la propension (<a href="#thm-co-friedman" class="quarto-xref">théorème&nbsp;<span>5.5</span></a>).</li>
+</ol>
+</section>
+<section id="sec-co-exercices" class="level2" data-number="5.12">
+<h2 data-number="5.12" class="anchored" data-anchor-id="sec-co-exercices"><span class="header-section-number">5.12</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="5.12.1">
+<h3 data-number="5.12.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">5.12.1</span> Démontrer</h3>
+<div id="exr-co-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.1 (Consommer ou épargner, il faut choisir)</strong></span> On appelle propension marginale à épargner la pente de <span class="math inline">\(S\)</span> en fonction de <span class="math inline">\(Y_d\)</span>. Montrer que les deux propensions marginales ont pour somme <span class="math inline">\(1\)</span>, et les deux propensions moyennes aussi.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(S = Y_d - C = -C_0 + (1 - c)\,Y_d\)</span> : la pente est <span class="math inline">\(1 - c\)</span>. En divisant <span class="math inline">\(C + S = Y_d\)</span> par <span class="math inline">\(Y_d\)</span>, on obtient <span class="math inline">\(C/Y_d + S/Y_d = 1\)</span>.</p>
+<div id="exr-co-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.2 (Déplacer un dinar)</strong></span> L’État prend <span class="math inline">\(x\)</span> à des familles de propension <span class="math inline">\(c_2\)</span> et le donne à des familles de propension <span class="math inline">\(c_1\)</span>. Montrer que la consommation totale varie de <span class="math inline">\((c_1 - c_2)\,x\)</span>. Quand l’effet est-il nul ?</p>
+</div>
+<p><strong>Solution.</strong> Les premières dépensent <span class="math inline">\(c_1\,x\)</span> de plus, les secondes <span class="math inline">\(c_2\,x\)</span> de moins. L’effet est nul si les propensions sont égales : c’est le <a href="ch01-macroeconomie.html#thm-ma-agregation" class="quarto-xref">théorème&nbsp;<span>1.4</span></a>. Il ne dépend pas des propensions <strong>moyennes</strong>.</p>
+<div id="exr-co-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.3 (La droite qui tourne)</strong></span> Montrer que la contrainte du <a href="#thm-co-budget" class="quarto-xref">théorème&nbsp;<span>5.2</span></a> passe toujours par le point <span class="math inline">\((Y_1, Y_2)\)</span>, quel que soit <span class="math inline">\(r\)</span>. Une hausse de <span class="math inline">\(r\)</span> ouvre-t-elle de nouveaux plans à celui qui prête ? À celui qui emprunte ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(C_1 = Y_1\)</span> et <span class="math inline">\(C_2 = Y_2\)</span> vérifient l’égalité pour tout <span class="math inline">\(r\)</span>. On écrit <span class="math inline">\(C_2 = Y_2 + (1 + r)(Y_1 - C_1)\)</span>. Si <span class="math inline">\(C_1 &lt; Y_1\)</span> (prêteur), une hausse de <span class="math inline">\(r\)</span> augmente <span class="math inline">\(C_2\)</span> : il peut faire mieux. Si <span class="math inline">\(C_1 &gt; Y_1\)</span> (emprunteur), elle diminue <span class="math inline">\(C_2\)</span> : son plan devient trop cher.</p>
+<div id="exr-co-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.4 (Lisser sur n périodes)</strong></span> On suppose que la famille préfère lisser. (a) Montrer que, si un plan <span class="math inline">\((C_1, \dots, C_n)\)</span> de total <span class="math inline">\(W\)</span> est le meilleur, alors toutes les consommations sont égales à <span class="math inline">\(W/n\)</span>. (b) Pour deux périodes, on suppose de plus que <span class="math inline">\(s\)</span> est concave, c’est-à-dire <span class="math inline">\(s(ta + (1-t)b) \geq t\,s(a) + (1-t)\,s(b)\)</span> pour <span class="math inline">\(0 \leq t \leq 1\)</span>. Montrer que, de deux plans de même total, celui dont l’écart est le plus petit donne une satisfaction au moins aussi grande.</p>
+</div>
+<p><strong>Solution.</strong> (a) Si deux consommations étaient différentes, on les remplacerait toutes les deux par leur milieu. Le total ne change pas et la satisfaction augmente : le plan n’était pas le meilleur. Toutes sont donc égales, et leur somme est <span class="math inline">\(W\)</span>. (b) Soit <span class="math inline">\(a &lt; a' \leq b' &lt; b\)</span> avec <span class="math inline">\(a + b = a' + b'\)</span>. On écrit <span class="math inline">\(a' = ta + (1-t)b\)</span> ; alors <span class="math inline">\(b' = (1-t)a + tb\)</span>. On additionne les deux inégalités : <span class="math inline">\(s(a') + s(b') \geq s(a) + s(b)\)</span>. Si <span class="math inline">\(s\)</span> préfère strictement le milieu, l’inégalité est stricte. <em>Remarque.</em> La racine carrée est concave ; toutes les fonctions <span class="math inline">\(s\)</span> du chapitre le sont.</p>
+<div id="exr-co-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.5 (L’impôt repoussé)</strong></span> L’État donne <span class="math inline">\(D\)</span> aujourd’hui à une famille, et lui reprendra <span class="math inline">\((1 + r)\,D\)</span> demain. Montrer que, si elle peut prêter et emprunter au taux <span class="math inline">\(r\)</span>, son choix de consommation ne change pas. Et si elle ne peut pas emprunter ?</p>
+</div>
+<p><strong>Solution.</strong> Sa richesse devient <span class="math inline">\(Y_1 + D + \dfrac{Y_2 - (1 + r)\,D}{1 + r} = Y_1 + \dfrac{Y_2}{1 + r}\)</span> : elle est inchangée, donc ses plans possibles aussi. Elle épargne <span class="math inline">\(D\)</span> pour payer l’impôt de demain. Une famille bloquée par le crédit, elle, dépense tout ou partie de <span class="math inline">\(D\)</span> : l’État lui a fait le prêt que la banque refusait. Le chapitre 8 reprendra cette question.</p>
+<div id="exr-co-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.6 (L’épargne d’un pays jeune)</strong></span> On reprend l’<a href="#exm-co-vie" class="quarto-xref">exemple&nbsp;<span>5.6</span></a>, avec une famille de chaque âge. Mais les revenus croissent : chaque génération gagne pendant toute sa carrière <span class="math inline">\((1 + g)\)</span> fois ce que gagnait la génération née un an plus tôt. Montrer que, si <span class="math inline">\(g &gt; 0\)</span>, l’épargne du pays est positive.</p>
+</div>
+<p><strong>Solution.</strong> La famille d’âge <span class="math inline">\(j\)</span> est née <span class="math inline">\(j\)</span> années plus tôt que la plus jeune, donc son revenu, son épargne et ses retraits sont divisés par <span class="math inline">\((1 + g)^j\)</span>. Le total est <span class="math inline">\(\sum_{j=1}^{40} \dfrac{100}{(1+g)^j} - \sum_{j=41}^{60} \dfrac{200}{(1+g)^j}\)</span>. Chaque terme de la première somme est au moins <span class="math inline">\(\dfrac{100}{(1+g)^{40}}\)</span> : elle vaut au moins <span class="math inline">\(\dfrac{4\,000}{(1+g)^{40}}\)</span>. La seconde vaut au plus <span class="math inline">\(\dfrac{4\,000}{(1+g)^{41}}\)</span>, qui est plus petit. La différence est positive. Ce n’est pas la richesse d’un pays qui le fait épargner, dans ce modèle : c’est sa <strong>croissance</strong>.</p>
+<div id="exr-co-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.7 (Pourquoi les décennies disent autre chose)</strong></span> On remplace le revenu de chaque année par une moyenne de <span class="math inline">\(m\)</span> années. On suppose que le revenu permanent est constant sur ces <span class="math inline">\(m\)</span> années, et que les accidents ont la même variance et sont sans lien entre eux. Montrer que la pente devient <span class="math inline">\(k\,\dfrac{V(Y^P)}{V(Y^P) + V(Y^T)/m}\)</span>. Conclure.</p>
+</div>
+<p><strong>Solution.</strong> La moyenne de <span class="math inline">\(m\)</span> accidents sans lien a pour variance <span class="math inline">\(V(Y^T)/m\)</span>. On applique le <a href="#thm-co-friedman" class="quarto-xref">théorème&nbsp;<span>5.5</span></a>. Quand <span class="math inline">\(m\)</span> grandit, la pente tend vers <span class="math inline">\(k\)</span> et l’ordonnée à l’origine vers <span class="math inline">\(0\)</span>. Avec des moyennes sur de longues périodes, comme celles de Kuznets, on voit donc la règle proportionnelle ; avec des années isolées, celle de Keynes.</p>
+<div id="exr-co-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.8 (Deux groupes de ménages)</strong></span> Une part <span class="math inline">\(\lambda\)</span> d’une prime va à des ménages qui dépensent tout ; le reste, à des ménages qui lissent sur <span class="math inline">\(n\)</span> années. Montrer que la propension du pays est <span class="math inline">\(\lambda + \dfrac{1 - \lambda}{n}\)</span>, et qu’elle augmente avec <span class="math inline">\(\lambda\)</span> si <span class="math inline">\(n &gt; 1\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Sur un dinar, <span class="math inline">\(\lambda\)</span> est dépensé en entier et <span class="math inline">\(1 - \lambda\)</span> à hauteur de <span class="math inline">\(1/n\)</span> (<a href="#cor-co-prime" class="quarto-xref">corollaire&nbsp;<span>5.1</span></a>). La somme s’écrit <span class="math inline">\(\dfrac{1}{n} + \lambda \left( 1 - \dfrac{1}{n} \right)\)</span>, et la parenthèse est positive.</p>
+<div id="exr-co-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.9 (Le biais de l’humeur)</strong></span> Dans l’<a href="#exm-co-simultane" class="quarto-xref">exemple&nbsp;<span>5.10</span></a>, on écrit <span class="math inline">\(C = C_0 + c\,Y + h\)</span> et <span class="math inline">\(Y = C + I\)</span>, avec <span class="math inline">\(h\)</span> et <span class="math inline">\(I\)</span> sans lien. Montrer que la pente de la régression est <span class="math inline">\(\dfrac{c\,V(I) + V(h)}{V(I) + V(h)}\)</span>. En déduire qu’elle dépasse <span class="math inline">\(c\)</span> si <span class="math inline">\(V(h) &gt; 0\)</span> et <span class="math inline">\(c &lt; 1\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(Y = \dfrac{C_0 + I + h}{1 - c}\)</span> et <span class="math inline">\(C = Y - I = \dfrac{C_0 + c\,I + h}{1 - c}\)</span>. Donc <span class="math inline">\(\operatorname{Cov}(C, Y) = \dfrac{c\,V(I) + V(h)}{(1 - c)^2}\)</span> et <span class="math inline">\(V(Y) = \dfrac{V(I) + V(h)}{(1 - c)^2}\)</span>. Le quotient est une moyenne pondérée de <span class="math inline">\(c\)</span> et de <span class="math inline">\(1\)</span> : il est plus grand que <span class="math inline">\(c\)</span>. Vérification : <span class="math inline">\(V(I) = 100\)</span>, <span class="math inline">\(V(h) = 25\)</span>, soit <span class="math inline">\((80 + 25)/125 = 0{,}84\)</span>.</p>
+</section>
+<section id="calculer" class="level3" data-number="5.12.2">
+<h3 data-number="5.12.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">5.12.2</span> Calculer</h3>
+<div id="exr-co-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.10 (Une autre règle)</strong></span> <span class="math inline">\(C = 60 + 0{,}7\,Y_d\)</span>. Calculer le seuil d’épargne nulle, puis la consommation, l’épargne et la propension moyenne pour <span class="math inline">\(Y_d = 150\)</span> et <span class="math inline">\(Y_d = 600\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Seuil : <span class="math inline">\(60/0{,}3 = 200\)</span>. Pour <span class="math inline">\(150\)</span> : <span class="math inline">\(C = 165\)</span>, <span class="math inline">\(S = -15\)</span>, propension moyenne <span class="math inline">\(1{,}1\)</span>. Pour <span class="math inline">\(600\)</span> : <span class="math inline">\(C = 480\)</span>, <span class="math inline">\(S = 120\)</span>, propension moyenne <span class="math inline">\(0{,}8\)</span>.</p>
+<div id="exr-co-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.11 (Trois groupes, deux primes)</strong></span> Trois groupes ont pour propensions <span class="math inline">\(0{,}95\)</span>, <span class="math inline">\(0{,}7\)</span> et <span class="math inline">\(0{,}3\)</span>. L’État peut verser <span class="math inline">\(90\)</span> en parts égales entre les groupes, ou bien <span class="math inline">\(60\)</span>, <span class="math inline">\(30\)</span> et <span class="math inline">\(0\)</span>. Comparer par un produit matriciel.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\begin{pmatrix} 30 &amp; 30 &amp; 30 \\ 60 &amp; 30 &amp; 0 \end{pmatrix} \begin{pmatrix} 0{,}95 \\ 0{,}7 \\ 0{,}3 \end{pmatrix} = \begin{pmatrix} 58{,}5 \\ 78{,}0 \end{pmatrix}\)</span>. La seconde fait dépenser un tiers de plus, pour la même somme.</p>
+<div id="exr-co-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.12 (Un étudiant et ses parents)</strong></span> Un étudiant reçoit <span class="math inline">\(80\)</span> aujourd’hui et <span class="math inline">\(320\)</span> demain ; ses parents <span class="math inline">\(320\)</span>, puis <span class="math inline">\(80\)</span>. Avec <span class="math inline">\(r = 0\)</span> et le goût de lisser, calculer la consommation et l’épargne de chacun, avec puis sans accès au crédit. Que se passe-t-il si chacun reçoit <span class="math inline">\(40\)</span> aujourd’hui ?</p>
+</div>
+<p><strong>Solution.</strong> Richesse : <span class="math inline">\(400\)</span> pour tous. Avec crédit : <span class="math inline">\(C_1 = 200\)</span> ; l’étudiant emprunte <span class="math inline">\(120\)</span>, les parents placent <span class="math inline">\(120\)</span>. Sans crédit : l’étudiant consomme <span class="math inline">\(80\)</span>, les parents toujours <span class="math inline">\(200\)</span>. Prime de <span class="math inline">\(40\)</span> : l’étudiant bloqué dépense <span class="math inline">\(40\)</span> ; les parents, <span class="math inline">\(20\)</span> aujourd’hui et <span class="math inline">\(20\)</span> demain.</p>
+<div id="exr-co-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.13 (Avec un taux d’intérêt)</strong></span> <span class="math inline">\(Y_1 = 210\)</span>, <span class="math inline">\(Y_2 = 105\)</span>, <span class="math inline">\(r = 5\,\%\)</span>. Calculer la richesse. Si Samia veut la même consommation aux deux périodes, combien consomme-t-elle ? Vérifier.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(W = 210 + 105/1{,}05 = 310\)</span>. On cherche <span class="math inline">\(C\,(1 + 1/1{,}05) = 310\)</span>, soit <span class="math inline">\(C = 310 \times 1{,}05/2{,}05 \approx 158{,}8\)</span>. Vérification : elle place <span class="math inline">\(51{,}2\)</span>, qui deviennent <span class="math inline">\(53{,}8\)</span> ; demain, <span class="math inline">\(105 + 53{,}8 = 158{,}8\)</span>.</p>
+<div id="exr-co-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.14 (La retraite plus tard)</strong></span> Dans l’<a href="#exm-co-vie" class="quarto-xref">exemple&nbsp;<span>5.6</span></a>, la famille travaille <span class="math inline">\(45\)</span> ans et se repose <span class="math inline">\(15\)</span> ans. Calculer la consommation, l’épargne annuelle et la plus grande fortune. Comparer.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(C = 45 \times 300/60 = 225\)</span>. Épargne : <span class="math inline">\(75\)</span> par an. Fortune : <span class="math inline">\(45 \times 75 = 3\,375 = 15 \times 225\)</span>. Elle consomme plus et épargne moins : elle a moins d’années à préparer.</p>
+<div id="exr-co-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.15 (De passage ou durable ?)</strong></span> Une famille a encore <span class="math inline">\(25\)</span> ans à vivre et travaille encore <span class="math inline">\(15\)</span> ans. Avec <span class="math inline">\(r = 0\)</span>, calculer la hausse de sa consommation annuelle pour (a) une prime de <span class="math inline">\(100\)</span> ; (b) une hausse de salaire de <span class="math inline">\(100\)</span> par an jusqu’à la retraite ; (c) un héritage de <span class="math inline">\(1\,000\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> (a) <span class="math inline">\(100/25 = 4\)</span>. (b) <span class="math inline">\(15 \times 100/25 = 60\)</span>. (c) <span class="math inline">\(1\,000/25 = 40\)</span>. Une hausse « durable » de salaire n’est pas dépensée en entier, car elle s’arrête à la retraite.</p>
+<div id="exr-co-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.16 (La régression, à la main)</strong></span> Quatre familles ont pour revenu permanent <span class="math inline">\(200\)</span>, <span class="math inline">\(200\)</span>, <span class="math inline">\(400\)</span> et <span class="math inline">\(400\)</span>, et pour accident <span class="math inline">\(-50\)</span>, <span class="math inline">\(+50\)</span>, <span class="math inline">\(-50\)</span> et <span class="math inline">\(+50\)</span>. Elles consomment <span class="math inline">\(0{,}8\,Y^P\)</span>. Calculer la pente et l’ordonnée à l’origine de la régression de <span class="math inline">\(C\)</span> sur <span class="math inline">\(Y\)</span>, par les données puis par le théorème.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(Y\)</span> : <span class="math inline">\(150\)</span>, <span class="math inline">\(250\)</span>, <span class="math inline">\(350\)</span>, <span class="math inline">\(450\)</span> ; moyenne <span class="math inline">\(300\)</span>. <span class="math inline">\(C\)</span> : <span class="math inline">\(160\)</span>, <span class="math inline">\(160\)</span>, <span class="math inline">\(320\)</span>, <span class="math inline">\(320\)</span> ; moyenne <span class="math inline">\(240\)</span>. Produits : <span class="math inline">\(12\,000 + 4\,000 + 4\,000 + 12\,000 = 32\,000\)</span>. Carrés : <span class="math inline">\(22\,500 + 2\,500 + 2\,500 + 22\,500 = 50\,000\)</span>. Pente : <span class="math inline">\(0{,}64\)</span>. Ordonnée : <span class="math inline">\(240 - 192 = 48\)</span>. Théorème : <span class="math inline">\(0{,}8 \times 10\,000/12\,500 = 0{,}64\)</span>.</p>
+<div id="exr-co-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.17 (Toute la consommation de l’Algérie)</strong></span> La consommation publique est <span class="math inline">\(4\,635{,}4\)</span> milliards de dinars en 2021 et <span class="math inline">\(5\,298{,}0\)</span> en 2022 (ONS n° 1067). Avec le <a href="#tbl-co-algerie" class="quarto-xref">tableau&nbsp;<span>5.5</span></a>, calculer la part consommée par les ménages et l’État réunis, et la part de la hausse du revenu de 2022 qui a été épargnée par le pays.</p>
+</div>
+<p><strong>Solution.</strong> 2021 : <span class="math inline">\(15\,293{,}7/25\,010{,}6 \approx 61{,}1\,\%\)</span>. 2022 : <span class="math inline">\(17\,460{,}0/31\,661{,}8 \approx 55{,}1\,\%\)</span>. Hausse de la consommation totale : <span class="math inline">\(2\,166{,}4\)</span>, pour une hausse du revenu de <span class="math inline">\(6\,651{,}3\)</span>, soit <span class="math inline">\(32{,}6\,\%\)</span>. Le pays a donc épargné <span class="math inline">\(67{,}4\,\%\)</span> de la hausse. Cette épargne est celle de la nation entière (<a href="ch04-circuit.html#sec-ci-algerie" class="quarto-xref"><span>section 4.7</span></a>).</p>
+<div id="exr-co-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.18 (Deux ménages de l’enquête)</strong></span> D’après le <a href="#tbl-co-deciles" class="quarto-xref">tableau&nbsp;<span>5.6</span></a>, calculer la hausse en pourcentage de la dépense par ménage de 2011 à 2022, pour l’ensemble et pour les deux déciles extrêmes. Peut-on dire que le niveau de vie a augmenté d’autant ?</p>
+</div>
+<p><strong>Solution.</strong> Ensemble : <span class="math inline">\(+21{,}4\,\%\)</span>. Premier décile : <span class="math inline">\(+14{,}0\,\%\)</span>. Dixième : <span class="math inline">\(+25{,}3\,\%\)</span>. Non : ce sont des dinars courants. Il faudrait diviser par la hausse des prix entre les deux années (<a href="ch03-prix-emploi.html#sec-pe-reel" class="quarto-xref"><span>section 3.4</span></a>), qui n’est pas dans ce tableau, et tenir compte de la taille des ménages.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="5.12.3">
+<h3 data-number="5.12.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">5.12.3</span> Sujets d’examen</h3>
+<div id="exr-co-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.19 (Sujet 1 (1 heure))</strong></span> Un pays a deux groupes de ménages. Les ménages du groupe A ne peuvent pas emprunter et dépensent tout leur revenu. Ceux du groupe B lissent sur <span class="math inline">\(20\)</span> ans, avec <span class="math inline">\(r = 0\)</span>. Chaque groupe reçoit la moitié du revenu.</p>
+<ol type="1">
+<li>L’État verse une prime unique de <span class="math inline">\(100\)</span>, partagée en deux. De combien la consommation augmente-t-elle la première année ?</li>
+<li>Même question si la prime va tout entière au groupe A, puis au groupe B.</li>
+<li>L’État verse maintenant <span class="math inline">\(100\)</span> <strong>chaque année</strong>, pour toujours, partagés en deux. Que devient la réponse ?</li>
+<li>Un statisticien observe seulement la prime de la question 1 et conclut : « La propension marginale à consommer de ce pays est <span class="math inline">\(0{,}525\)</span>. » Que lui répondre ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> <em>1.</em> Groupe A : <span class="math inline">\(50\)</span>. Groupe B : <span class="math inline">\(50/20 = 2{,}5\)</span>. Total : <span class="math inline">\(52{,}5\)</span>.</p>
+<p><em>2.</em> <span class="math inline">\(100\)</span> ; puis <span class="math inline">\(100/20 = 5\)</span>.</p>
+<p><em>3.</em> Groupe A : <span class="math inline">\(50\)</span>. Groupe B : <span class="math inline">\(50\)</span>, car la hausse est durable. Total : <span class="math inline">\(100\)</span>.</p>
+<p><em>4.</em> Son nombre est juste pour une prime unique, partagée en deux. Il change avec la répartition (<span class="math inline">\(1\)</span> ou <span class="math inline">\(0{,}05\)</span>) et avec la durée (<span class="math inline">\(1\)</span>). Une propension n’est pas une constante du pays.</p>
+<div id="exr-co-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.20 (Sujet 2 : commentaire (1 heure))</strong></span> « Pour relancer l’économie, il suffit de verser la même prime à tout le monde. Les gens dépenseront, puisque la propension marginale est <span class="math inline">\(0{,}8\)</span>. » Discuter à l’aide du chapitre.</p>
+</div>
+<p><strong>Éléments de solution.</strong> <em>a.</em> <span class="math inline">\(0{,}8\)</span> est une moyenne, valable si la répartition ne change pas (<a href="#exm-co-prime" class="quarto-xref">exemple&nbsp;<span>5.2</span></a>). <em>b.</em> Une prime unique est un revenu de passage : ceux qui peuvent attendre en dépensent très peu (<a href="#cor-co-prime" class="quarto-xref">corollaire&nbsp;<span>5.1</span></a>). <em>c.</em> Ceux qui n’ont ni épargne ni crédit la dépensent presque en entier (<a href="#thm-co-credit" class="quarto-xref">théorème&nbsp;<span>5.6</span></a>) ; des mesures en Norvège vont dans ce sens <span class="citation" data-cites="FagerengHolmNatvik2021">(<a href="../references.html#ref-FagerengHolmNatvik2021" role="doc-biblioref">Fagereng et al., 2021</a>)</span>. <em>d.</em> La même somme, versée aux seconds, a donc plus d’effet. <em>e.</em> Mais d’autres buts existent, comme la justice ou la simplicité : verser à tous évite d’oublier quelqu’un. C’est un choix politique. <em>f.</em> Enfin, dépenser plus n’augmente la production que si des travailleurs et des machines sont inemployés ; sinon, ce sont les prix ou les importations qui montent. <em>g.</em> Conclusion : demander à qui, pour combien de temps, et dans quelle situation.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-CampbellMankiw1989" class="csl-entry" role="listitem">
+Campbell, J. Y., et Mankiw, N. G. (1989). <span>Consumption, Income, and Interest Rates: Reinterpreting the Time Series Evidence</span>. Dans <em><span>NBER Macroeconomics Annual 1989</span></em> (Vol. 4, p. 185‑246). MIT Press. <a href="https://www.nber.org/chapters/c10965">https://www.nber.org/chapters/c10965</a>
+</div>
+<div id="ref-FagerengHolmNatvik2021" class="csl-entry" role="listitem">
+Fagereng, A., Holm, M. B., et Natvik, G. J. (2021). <span>MPC Heterogeneity and Household Balance Sheets</span>. <em>American Economic Journal: Macroeconomics</em>, <em>13</em>(4), 1‑54. <a href="https://doi.org/10.1257/mac.20190211">https://doi.org/10.1257/mac.20190211</a>
+</div>
+<div id="ref-NobelFriedman" class="csl-entry" role="listitem">
+Fondation Nobel. (1976). <em><span>Milton Friedman : Biographical</span></em>. <a href="https://www.nobelprize.org/prizes/economic-sciences/1976/friedman/biographical/">https://www.nobelprize.org/prizes/economic-sciences/1976/friedman/biographical/</a>
+</div>
+<div id="ref-Friedman1957" class="csl-entry" role="listitem">
+Friedman, M. (1957). <em><span>A Theory of the Consumption Function</span></em>. Princeton University Press. <a href="https://www.nber.org/books-and-chapters/theory-consumption-function">https://www.nber.org/books-and-chapters/theory-consumption-function</a>
+</div>
+<div id="ref-JappelliPistaferri2014" class="csl-entry" role="listitem">
+Jappelli, T., et Pistaferri, L. (2014). <span>Fiscal Policy and MPC Heterogeneity</span>. <em>American Economic Journal: Macroeconomics</em>, <em>6</em>(4), 107‑136. <a href="https://doi.org/10.1257/mac.6.4.107">https://doi.org/10.1257/mac.6.4.107</a>
+</div>
+<div id="ref-Keynes1936" class="csl-entry" role="listitem">
+Keynes, J. M. (1936). <em><span>The General Theory of Employment, Interest and Money</span></em>. Macmillan.
+</div>
+<div id="ref-Kuznets1946" class="csl-entry" role="listitem">
+Kuznets, S. (1946). <em><span>National Product since 1869</span></em>. National Bureau of Economic Research.
+</div>
+<div id="ref-ModiglianiBrumberg1954" class="csl-entry" role="listitem">
+Modigliani, F., et Brumberg, R. (1954). <span>Utility Analysis and the Consumption Function: An Interpretation of Cross-Section Data</span>. Dans K. K. Kurihara (Éd.), <em><span>Post-Keynesian Economics</span></em> (p. 388‑436). Rutgers University Press.
+</div>
+<div id="ref-ONS1031" class="csl-entry" role="listitem">
+Office national des statistiques. (2024). <em><span>Résultats de l’enquête légère sur les dépenses de consommation des ménages, 2022</span></em> (N° 1031). ONS, Alger. <a href="https://www.ons.dz/IMG/pdf/Consom_menage2022.pdf">https://www.ons.dz/IMG/pdf/Consom_menage2022.pdf</a>
+</div>
+<div id="ref-ONS1067" class="csl-entry" role="listitem">
+Office national des statistiques. (2025). <em><span>Les comptes économiques de 2021 à 2024</span></em> (N° 1067). ONS, Alger. <a href="https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf">https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf</a>
+</div>
+<div id="ref-TransactionAlgerie2024" class="csl-entry" role="listitem">
+Transaction d’Algérie. (2024). <em><span>Dépenses de consommation des ménages : ce que révèle une enquête de l’ONS</span></em>. 22 octobre. <a href="https://transactiondalgerie.com/depenses-de-consommation-des-menages-ce-que-revele-une-enquete-de-lons/">https://transactiondalgerie.com/depenses-de-consommation-des-menages-ce-que-revele-une-enquete-de-lons/</a>
+</div>
+<div id="ref-VitamineDZ2013" class="csl-entry" role="listitem">
+Vitamine DZ. (2013). <em><span>Une enquête de l’ONS révèle de larges disparités entre les ménages</span></em>. Revue de presse en ligne. <a href="https://www.vitaminedz.com/fr/Alger/une-enquete-de-l-ons-revele-de-2567257-Articles-16-18300-1.html">https://www.vitaminedz.com/fr/Alger/une-enquete-de-l-ons-revele-de-2567257-Articles-16-18300-1.html</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
