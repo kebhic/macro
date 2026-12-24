@@ -1,0 +1,925 @@
+# L'État et son budget {#sec-et}
+
+::: {.epigraphe}
+« Le poids de la dette est un problème de revenu national qui grandit. »
+
+D'après E. D. Domar, « The 'Burden of the Debt' and the National Income » (1944) ; reformulation libre
+:::
+
+## Le problème : un déficit que personne n'a voulu {#ouverture-et .unnumbered}
+
+L'État de notre économie dépense $100$ et reçoit $100$. Son budget est équilibré. La ministre des Finances en est fière.
+
+Une crise arrive. Les entreprises coupent leur investissement de moitié. À la fin de l'année, l'État a dépensé $100$, comme prévu. Mais il n'a reçu que $87{,}5$. Il manque $12{,}5$ dinars.
+
+Au Parlement, un député se lève : « La ministre a perdu le contrôle. Il faut couper $12{,}5$ dinars de dépenses, tout de suite. »
+
+> **La ministre a-t-elle mal géré ? Et si elle coupe $12{,}5$, le trou sera-t-il bouché ?**
+
+La réponse aux deux questions est non. La seconde surprend toujours. Ce chapitre l'explique, puis il regarde plus loin : que devient un pays qui laisse un trou chaque année ?
+
+::: {.enonce titre="Le fil rouge"}
+**Le pays.** On garde l'économie de référence : $Y = 400$, $C = 20 + 0{,}8\,(Y - T)$, $I = 40$, $G = 100$ et $T = 0{,}25\,Y = 100$. Une dépense de plus est multipliée par $2{,}5$ (@thm-mu-etat).
+
+**Le budget, en détail.** L'État a une dette de $200$, et paie $5\,\%$ d'intérêt : $10$ par an. Il prélève $110$ d'impôts. Il verse les $10$ d'intérêts à des ménages du pays. L'impôt **net** est donc $T = 110 - 10 = 100$.
+
+Tous ces nombres sont **fictifs**. La @sec-et-algerie emploie des chiffres publiés pour l'Algérie.
+:::
+
+**Les moyens du chapitre.** Le multiplicateur du chapitre 7, une suite géométrique, et une petite matrice. Aucune dérivée.
+
+**Statut des résultats.** Tous les énoncés sont démontrés, sous des hypothèses écrites.
+
+La @fig-et-carte donne le plan.
+
+::: {#fig-et-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faBook\\[2pt]
+        \textbf{\ref*{sec-et-lire} Lire}\\ recettes, dépenses,\\ deux soldes};
+  \node[boite=vertA, text width=24mm, right=of a] (b) {\faArrowDown\\[2pt]
+        \textbf{\ref*{sec-et-seul} Subir}\\ le déficit qui\\ vient tout seul};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-et-voulu} Séparer}\\ la crise\\ et la décision};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-et-dette} La dette}\\ croissance\\ contre intérêt};
+  \node[boite=orangeA, text width=24mm, below=of d] (e) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-et-demain} Demain}\\ qui paiera ?};
+  \node[boite=tealA, text width=24mm, below=of c] (f) {\faLock\\[2pt]
+        \textbf{\ref*{sec-et-resiste} Obstacles}\\ délais, devises};
+  \node[boite=orA, text width=24mm, below=of b] (g) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-et-algerie} Algérie}\\ le pétrole\\ et l'épargne};
+  \node[boite=grisA, text width=24mm, below=of a] (h) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-et-code} Vérifier}\\ R, puis Python};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Une année d'abord, puis beaucoup d'années.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1936" lieu="Cambridge"}
+Keynes défend l'idée que l'État peut soutenir la dépense quand le privé s'arrête [@Keynes1936].
+:::
+
+::: {.jalon an="1944" lieu="Washington"}
+Domar montre que le poids d'une dette dépend de la croissance du revenu [@Domar1944].
+:::
+
+::: {.jalon an="1945" lieu="États-Unis"}
+Haavelmo étudie une dépense entièrement payée par l'impôt [@Haavelmo1945].
+:::
+
+::: {.jalon an="1974" lieu="Chicago"}
+Barro demande si les ménages épargnent aujourd'hui pour payer l'impôt de demain [@Barro1974].
+:::
+
+::: {.jalon an="2019" lieu="Washington"}
+Blanchard rappelle que, dans l'histoire des États-Unis, l'intérêt a souvent été plus bas que la croissance [@Blanchard2019].
+:::
+
+::: {.sources}
+Textes cités et leurs notices.
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Lire un budget {#sec-et-lire}
+
+::: {#def-et-soldes}
+## Solde budgétaire, solde primaire, dette
+
+Pour une année donnée :
+
+- le **solde budgétaire** est la différence entre toutes les recettes et toutes les dépenses, intérêts compris. S'il est négatif, c'est un **déficit** ;
+- le **solde primaire** est le même calcul **sans les intérêts** ;
+- la **dette** est ce que l'État doit à une date. C'est un stock ; le déficit est un flux (@def-ma-flux).
+
+Si l'État couvre son déficit par l'emprunt seul, la dette augmente du déficit de l'année.
+:::
+
+Le solde primaire répond à la question : *l'État vit-il au-dessus de ses moyens cette année ?* Les intérêts, eux, viennent des décisions passées.
+
+::: {#exm-et-lire}
+## Deux soldes pour le même budget
+
+Un État reçoit $300$. Il achète pour $240$, verse $50$ de transferts et paie $30$ d'intérêts sur une dette de $500$. Calculer les deux soldes, la dette de fin d'année et le taux d'intérêt.
+:::
+
+**Résolution.** Dépenses : $240 + 50 + 30 = 320$. Solde : $300 - 320 = -20$. Solde primaire : $300 - 290 = +10$. Dette : $500 + 20 = 520$. Taux : $30/500 = 6\,\%$.
+
+**Résultat.** L'État est en déficit, et pourtant il dépense **moins** qu'il ne reçoit si l'on oublie le passé. Tout son déficit, et même plus, vient de la dette ancienne. Les deux phrases « il est en déficit » et « il fait des économies » sont vraies en même temps.
+
+Pour l'économie de référence, le solde est $110 - 100 - 10 = 0$ et le solde primaire $110 - 100 = +10$.
+
+## Le déficit qui vient tout seul {#sec-et-seul}
+
+### La crise, à la main
+
+::: {#exm-et-crise}
+## L'investissement tombe de moitié
+
+L'investissement passe de $40$ à $20$. L'État ne change rien : ni ses achats, ni ses taux d'impôt. Calculer le revenu, l'impôt net et le solde.
+:::
+
+**Résolution.** $\Delta Y = 2{,}5 \times (-20) = -50$, donc $Y = 350$. L'impôt net est $0{,}25 \times 350 = 87{,}5$. Le solde est $87{,}5 - 100 = -12{,}5$.
+
+**Résultat.** Personne n'a rien décidé, et le déficit est là. Il ne vient pas d'une dépense en plus. Il vient d'une recette en moins. C'est la première réponse : la ministre n'a pas mal géré.
+
+Ce déficit rend même un service. Si l'impôt était resté à $100$ quand le revenu tombait, les ménages auraient perdu davantage, et la chute aurait été de $100$ au lieu de $50$ (@exm-mu-amortit). L'État amortit le choc en acceptant de recevoir moins.
+
+### Courir après l'équilibre
+
+Le député demande de couper $12{,}5$. Essayons.
+
+::: {#exm-et-course}
+## Le trou qui recule
+
+La ministre coupe $12{,}5$ de dépenses pour boucher le trou. Puis elle recommence l'année suivante, avec le trou qui reste. Suivre le revenu et le solde.
+:::
+
+**Résolution.** Couper $12{,}5$ fait baisser le revenu de $2{,}5 \times 12{,}5 = 31{,}25$. L'impôt baisse alors de $0{,}25 \times 31{,}25 = 7{,}81$. Le solde ne s'améliore que de $12{,}5 - 7{,}81 = 4{,}69$. Il reste un trou de $7{,}81$. On recommence.
+
+| | Crise | 1^re^ coupe | 2^e^ coupe | 3^e^ coupe | À la fin |
+|:--|--:|--:|--:|--:|--:|
+| Dépenses $G$ | $100$ | $87{,}5$ | $79{,}7$ | $74{,}8$ | $66{,}7$ |
+| Revenu $Y$ | $350$ | $318{,}8$ | $299{,}2$ | $287{,}0$ | $266{,}7$ |
+| Impôt net $T$ | $87{,}5$ | $79{,}7$ | $74{,}8$ | $71{,}8$ | $66{,}7$ |
+| **Solde** | $\mathbf{-12{,}5}$ | $\mathbf{-7{,}8}$ | $\mathbf{-4{,}9}$ | $\mathbf{-3{,}1}$ | $\mathbf{0}$ |
+
+: Chaque coupe agrandit la crise {#tbl-et-course tbl-colwidths="[25,15,15,15,15,15]"}
+
+**Résultat.** Pour boucher un trou de $12{,}5$, il faut couper $33{,}3$ en tout. Le revenu tombe à $266{,}7$. La crise de départ coûtait $50$ de revenu ; avec les coupes, elle en coûte $133{,}3$ (@fig-et-course).
+
+::: {#fig-et-course}
+
+```{=latex}
+\begin{tikzpicture}[x=1.65cm, y=0.0245cm, font=\small]
+  \draw[axe] (-0.3,240) -- (6.6,240) node[right] {coupes}; \draw[axe] (-0.3,240) -- (-0.3,418) node[above] {revenu};
+  \foreach \v in {250,300,350,400} {\draw[grisA!30, line width=0.3pt] (-0.3,\v) -- (6.2,\v); \node[left] at (-0.3,\v) {\v};}
+  \draw[vertA, line width=1.4pt] (0,400) -- (1,350) -- (6,350) node[right, align=left] {on laisse\\ le déficit};
+  \draw[coulMac, line width=1.4pt] (1,350) -- (2,318.75) -- (3,299.22) -- (4,287.01) -- (5,279.38) -- (6,274.61); \node[coulMac, right] at (3.1,309) {on coupe chaque année};
+  \foreach \x/\y in {2/318.75,3/299.22,4/287.01,5/279.38,6/274.61} \node[pt=coulMac] at (\x,\y) {};
+  \node[pt=bleuA] at (0,400) {}; \node[pt=bleuA] at (1,350) {}; \node[above right] at (1,350) {crise};
+  \draw[dashed, grisA] (1,266.7) -- (6.2,266.7) node[right] {266,7};
+\end{tikzpicture}
+```
+
+Le même choc, deux politiques. La première accepte le déficit ; la seconde court après l'équilibre.
+
+:::
+
+::: {#thm-et-regle}
+## Le prix d'un budget toujours équilibré
+
+On suppose l'économie fermée, $C = C_0 + c\,(Y - T)$ et $T = t\,Y$, avec $0 < c < 1$ et $0 < t < 1$. Si l'État s'oblige à garder $G = T$ chaque année, le multiplicateur d'un choc d'investissement est
+$$k_R = \frac{1}{(1 - c)(1 - t)} .$$
+Il est plus grand que $k_G = \dfrac{1}{1 - c(1 - t)}$, le multiplicateur quand $G$ est fixe.
+:::
+
+::: {.proof}
+Avec $G = t\,Y$, l'équilibre est $Y = C_0 + c(1 - t)\,Y + I + t\,Y$. Donc $Y\,\big(1 - t - c(1 - t)\big) = C_0 + I$, et $1 - t - c(1 - t) = (1 - c)(1 - t)$. Ce nombre est positif. On compare les dénominateurs : $1 - c(1 - t) - (1 - c)(1 - t) = t > 0$. Celui de $k_R$ est plus petit, donc $k_R$ est plus grand.
+:::
+
+Ici, $k_R = \dfrac{1}{0{,}2 \times 0{,}75} \approx 6{,}67$ au lieu de $2{,}5$. Et $6{,}67 \times (-20) = -133{,}3$ : on retrouve le tableau.
+
+**Lecture.** Une loi qui impose l'équilibre **chaque année** semble prudente. Elle oblige pourtant l'État à couper quand tout va mal, et à dépenser quand tout va bien. Elle transforme un amortisseur en accélérateur.
+
+```{=latex}
+\needspace{9\baselineskip}
+```
+
+::: {.attention titre="Ce que ce calcul ne dit pas"}
+Il ne dit pas qu'un déficit est toujours bon. Il suppose des travailleurs et des machines inemployés, des prix et un taux d'intérêt fixes, et quelqu'un qui prête à l'État. Si l'une de ces conditions tombe, la conclusion change (@sec-mu-limites). Et il ne regarde qu'une année. La dette vient ensuite.
+:::
+
+## Séparer la crise et la décision {#sec-et-voulu}
+
+### Deux déficits qui se ressemblent
+
+Un journal écrit : « Les pays A et B ont le même déficit : $12{,}5$. » Le pays A traverse une crise et n'a rien décidé. Le pays B va très bien, et son gouvernement a augmenté ses achats. Le chiffre est le même. La situation, non. Il faut un instrument pour les séparer.
+
+::: {#def-et-structurel}
+## Solde structurel, solde conjoncturel
+
+On note $\bar Y$ le **revenu normal** : celui que le pays produit sans crise et sans surchauffe. Pour un taux d'impôt $t$ et des achats $G$ :
+
+- le **solde structurel** est celui que l'on aurait au revenu normal : $B_s = t\,\bar Y - G$ ;
+- le **solde conjoncturel** est la part due à l'écart de revenu : $B_c = t\,(Y - \bar Y)$.
+:::
+
+::: {#thm-et-decomposition}
+## Le solde coupé en deux
+
+Avec $T = t\,Y$, le solde observé est la somme des deux : $B = B_s + B_c$. De plus, si $\bar Y$ et $t$ ne changent pas, un changement de $G$ de $\Delta G$ modifie $B_s$ d'exactement $-\Delta G$, alors qu'un choc d'investissement ne modifie pas $B_s$.
+:::
+
+::: {.proof}
+$B = t\,Y - G = (t\,\bar Y - G) + t\,(Y - \bar Y)$. La première parenthèse contient $G$, et pas $Y$. Un choc d'investissement change $Y$, donc seulement la seconde partie.
+:::
+
+::: {#exm-et-separer}
+## Trois pays, trois histoires
+
+Dans les trois pays, $t = 0{,}25$ et $\bar Y = 400$. Pays A : $Y = 350$, $G = 100$. Pays B : $Y = 400$, $G = 112{,}5$. Pays C : l'investissement a baissé de $20$, et l'État dépense $10$ de plus pour aider. Séparer les soldes.
+:::
+
+**Résolution.** Pour le pays C, le revenu est $400 + 2{,}5 \times (-20 + 10) = 375$, et l'impôt net $93{,}75$.
+
+| | Solde observé | Dû à la crise | Dû à la décision |
+|:--|--:|--:|--:|
+| Pays A | $87{,}5 - 100 = -12{,}5$ | $0{,}25 \times (-50) = -12{,}5$ | $100 - 100 = 0$ |
+| Pays B | $100 - 112{,}5 = -12{,}5$ | $0$ | $100 - 112{,}5 = -12{,}5$ |
+| Pays C | $93{,}75 - 110 = -16{,}25$ | $0{,}25 \times (-25) = -6{,}25$ | $100 - 110 = -10$ |
+
+: Le même déficit peut dire deux choses {#tbl-et-separer tbl-colwidths="[16,28,30,26]"}
+
+**Résultat.** Quand la crise finira, le déficit de A disparaîtra tout seul. Celui de B restera. Dans le pays C, l'aide de $10$ n'a augmenté le déficit que de $3{,}75$, car elle a fait revenir des impôts (@fig-et-droites).
+
+::: {#fig-et-droites}
+
+```{=latex}
+\begin{tikzpicture}[x=0.075cm, y=0.13cm, font=\small]
+  \begin{scope}[shift={(-320,0)}]
+  \draw[axe] (320,0) -- (438,0) node[right] {revenu $Y$}; \draw[axe] (320,-23) -- (320,12) node[above] {solde $B$};
+  \draw[bleuA, line width=1.4pt] (324,-19) -- (432,8) node[right] {$G = 100$};
+  \draw[orangeA, line width=1.4pt] (354,-21.5) -- (424,-4) node[right, yshift=-3pt] {$G = 110$};
+  \draw[repere] (400,0) -- (400,-10); \node[above] at (400,0.4) {400};
+  \node[pt=bleuA] at (400,0) {}; \node[pt=bleuA] at (350,-12.5) {}; \node[above left] at (350,-12.5) {A};
+  \node[pt=orangeA] at (375,-16.25) {}; \node[below right] at (375,-16.25) {C};
+  \node[pt=orangeA] at (400,-10) {}; \draw[<->, coulMac, line width=0.9pt] (402.5,-0.4) -- (402.5,-9.6); \node[right, coulMac] (dc) at (408,-15) {décision : 10}; \draw[coulMac, line width=0.4pt] (dc.west) -- (403,-7);
+  \draw[->, grisA] (396,-2.6) -- (356,-12.6); \node[grisA, left] at (374,-5) {crise};
+  \foreach \v in {-20,-10,0} \node[left] at (320,\v) {$\v$};
+  \end{scope}
+\end{tikzpicture}
+```
+
+Une crise fait glisser **le long** de la droite. Une décision **déplace** la droite. Le solde structurel se lit à la verticale de $400$.
+
+:::
+
+::: {.attention titre="Personne n'a jamais vu le revenu normal"}
+$\bar Y$ n'est dans aucun document. On l'estime. Reprenons le pays A avec $\bar Y = 380$ au lieu de $400$. La part de la crise devient $0{,}25 \times (-30) = -7{,}5$, et la décision semble responsable de $-5$. Le même pays devient « imprudent », sans avoir rien fait. Un débat sur le solde structurel est souvent un débat sur $\bar Y$.
+:::
+
+## La dette, d'année en année {#sec-et-dette}
+
+### Le bon chiffre à regarder
+
+Un déficit de temps en temps ne pose pas de question. Et un déficit chaque année ?
+
+::: {#exm-et-ratio}
+## La dette monte, son poids baisse
+
+La dette est de $200$ et le revenu de $400$. L'État a un déficit de $10$. Le revenu en dinars courants augmente de $6\,\%$. Que devient la dette, et combien pèse-t-elle ?
+:::
+
+**Résolution.** Dette : $210$. Revenu : $424$. Rapport : $200/400 = 50\,\%$, puis $210/424 = 49{,}5\,\%$.
+
+**Résultat.** La dette augmente, et elle pèse **moins**. Une dette de $210$ est lourde pour un petit revenu et légère pour un grand. Ce qu'il faut suivre est le rapport de la dette au revenu.
+
+::: {#thm-et-dette}
+## L'équation de la dette
+
+On note $D_t$ la dette en fin d'année, $Y_t$ le revenu en dinars courants et $d_t = D_t/Y_t$. Le taux d'intérêt sur la dette est $i$, la croissance de $Y$ en dinars courants est $\gamma > -1$, et le **déficit primaire** de l'année est $p_t\,Y_t$. Si l'emprunt est la seule façon de couvrir le déficit, alors
+$$d_t = \frac{1 + i}{1 + \gamma}\,d_{t-1} + p_t .$$
+:::
+
+::: {.proof}
+La dette de l'an dernier grossit des intérêts, puis du déficit primaire : $D_t = (1 + i)\,D_{t-1} + p_t\,Y_t$. On divise par $Y_t = (1 + \gamma)\,Y_{t-1}$.
+:::
+
+**Lecture.** Deux forces se combattent. L'intérêt $i$ gonfle le haut de la fraction. La croissance $\gamma$ gonfle le bas. Le déficit primaire ajoute sa part.
+
+### La course entre l'intérêt et la croissance
+
+::: {#thm-et-domar}
+## La condition de Domar
+
+On suppose $i$, $\gamma$ et $p$ constants, et l'on pose $\rho = \dfrac{1 + i}{1 + \gamma} > 0$.
+
+1. Si $i < \gamma$, la dette rapportée au revenu tend vers
+$$d^* = \frac{p\,(1 + \gamma)}{\gamma - i} ,$$
+quel que soit son niveau de départ.
+2. Si $i = \gamma$, elle augmente de $p$ chaque année.
+3. Si $i > \gamma$, elle s'éloigne de $d^*$ de plus en plus vite, sauf si elle y est déjà. En particulier, avec $p \geq 0$ et $d_0 > 0$, elle grandit sans limite.
+:::
+
+::: {.proof}
+Si $\rho \neq 1$, le nombre $d^* = \dfrac{p}{1 - \rho}$ vérifie $d^* = \rho\,d^* + p$. Et $1 - \rho = \dfrac{\gamma - i}{1 + \gamma}$, ce qui donne la formule. On retranche : $d_t - d^* = \rho\,(d_{t-1} - d^*)$, donc
+$$d_t - d^* = \rho^t\,(d_0 - d^*) .$$
+*1.* $i < \gamma$ donne $0 < \rho < 1$, et $\rho^t$ tend vers $0$. *2.* $\rho = 1$ : $d_t = d_{t-1} + p$. *3.* $\rho > 1$ : $\rho^t$ devient très grand. Si $p \geq 0$, alors $d^* \leq 0 < d_0$ : l'écart est positif et grandit sans limite.
+:::
+
+::: {#exm-et-deux}
+## Deux pays, le même budget
+
+Deux pays ont une dette de $50\,\%$ du revenu et un déficit primaire de $1\,\%$ chaque année. Dans le premier, $i = 4\,\%$ et $\gamma = 6\,\%$. Dans le second, c'est l'inverse. Suivre leur dette.
+:::
+
+**Résolution.** *Premier pays.* $\rho = 1{,}04/1{,}06 = 0{,}9811$. Après un an : $0{,}9811 \times 50 + 1 = 50{,}06$. La limite est $d^* = \dfrac{1 \times 1{,}06}{0{,}02} = 53\,\%$.
+
+*Second pays.* $\rho = 1{,}06/1{,}04 = 1{,}0192$. Après un an : $50{,}96 + 1 = 51{,}96$. Ensuite, l'écart grandit.
+
+| Dette, en % du revenu | Départ | 5 ans | 10 ans | 20 ans | 30 ans | Limite |
+|:--|--:|--:|--:|--:|--:|--:|
+| $i = 4\,\%$, $\gamma = 6\,\%$ | $50$ | $50{,}3$ | $50{,}5$ | $51{,}0$ | $51{,}3$ | $53$ |
+| $i = 6\,\%$, $\gamma = 4\,\%$ | $50$ | $60{,}2$ | $71{,}4$ | $97{,}3$ | $128{,}6$ | aucune |
+
+: Deux points d'écart, trente ans après {#tbl-et-deux tbl-colwidths="[28,12,12,12,12,12,12]"}
+
+**Résultat.** Les deux ministres font la même chose. L'un est félicité, l'autre est accusé. La différence n'est pas dans leur budget : elle est dans la course entre l'intérêt et la croissance (@fig-et-domar).
+
+::: {#fig-et-domar}
+
+```{=latex}
+\begin{tikzpicture}[x=0.29cm, y=0.042cm, font=\small]
+  \draw[axe] (0,30) -- (32.5,30) node[right] {années}; \draw[axe] (0,30) -- (0,140) node[above] {dette, en \% du revenu};
+  \foreach \v in {50,100} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (30,\v); \node[left] at (0,\v) {\v};}
+  \draw[coulMac, line width=1.4pt] plot[domain=0:30, samples=61] (\x,{(50+52)*(1.0192308^\x)-52}); \node[coulMac, left, align=right] at (24.4,120) {$i = 6\,\%$, $\gamma = 4\,\%$};
+  \draw[vertA, line width=1.4pt] plot[domain=0:30, samples=31] (\x,{53-3*(0.9811321^\x)}); \node[vertA, below] at (23,50) {$i = 4\,\%$, $\gamma = 6\,\%$};
+  \draw[dashed, grisA] (0,53) -- (30,53) node[right] {53};
+  \foreach \x in {10,20,30} \node[below] at (\x,30) {\x};
+\end{tikzpicture}
+```
+
+Le même déficit primaire de $1\,\%$. Au départ, on ne voit presque aucune différence.
+
+:::
+
+::: {#cor-et-stabiliser}
+## L'effort qui stabilise
+
+Pour que la dette rapportée au revenu ne bouge pas, il faut un **excédent** primaire égal à $\dfrac{i - \gamma}{1 + \gamma}\,d$. Si $i < \gamma$, ce nombre est négatif : un petit déficit primaire est possible.
+:::
+
+::: {.proof}
+On veut $d = \rho\,d + p$, donc $-p = (\rho - 1)\,d = \dfrac{i - \gamma}{1 + \gamma}\,d$.
+:::
+
+Pour le second pays : $\dfrac{0{,}02}{1{,}04} \times 50 = 0{,}96\,\%$ du revenu. Avec une dette de $100\,\%$, il faudrait $1{,}92\,\%$. Plus on attend, plus l'effort est grand.
+
+### La même histoire dans une matrice
+
+::: {#exm-et-matrice}
+## La dette et le revenu, ensemble
+
+Le revenu croît de $\gamma = 6\,\%$, l'intérêt est $i = 4\,\%$ et le déficit primaire $p = 1\,\%$ du revenu de l'année. Écrire le passage d'une année à l'autre comme un produit de matrices. Que disent les valeurs propres ?
+:::
+
+**Résolution.** $Y_t = 1{,}06\,Y_{t-1}$, et $D_t = 1{,}04\,D_{t-1} + 0{,}01 \times 1{,}06\,Y_{t-1}$. Donc
+$$\begin{pmatrix} D_t \\ Y_t \end{pmatrix} = \begin{pmatrix} 1{,}04 & 0{,}0106 \\ 0 & 1{,}06 \end{pmatrix} \begin{pmatrix} D_{t-1} \\ Y_{t-1} \end{pmatrix}, \qquad \begin{pmatrix} 1{,}04 & 0{,}0106 \\ 0 & 1{,}06 \end{pmatrix} \begin{pmatrix} 200 \\ 400 \end{pmatrix} = \begin{pmatrix} 212{,}24 \\ 424 \end{pmatrix} .$$
+Le rapport est $212{,}24/424 = 50{,}06\,\%$, comme plus haut.
+
+La matrice est triangulaire : ses valeurs propres se lisent sur la diagonale. Ce sont $1 + i = 1{,}04$ et $1 + \gamma = 1{,}06$. Pour la seconde, le vecteur propre vérifie $1{,}04\,D + 0{,}0106\,Y = 1{,}06\,D$, donc $D/Y = 0{,}0106/0{,}02 = 53\,\%$.
+
+**Résultat.** À long terme, la plus grande valeur propre commande. Si c'est celle du revenu, la dette finit par suivre le revenu, et leur rapport est donné par le vecteur propre : c'est $d^*$. Si c'est celle de l'intérêt, la dette court devant et ne se retourne pas.
+
+::: {.portrait nom="Evsey Domar" dates="1914 – 1997" lieux="Łódź, Harbin, Cambridge (Massachusetts)" initiales="ED" image="images/portraits/domar.jpg" index="Domar, Evsey"}
+**De la Mandchourie à Washington.** Evsey Domashevitsky naît en 1914 à Łódź, alors en Russie, aujourd'hui en Pologne. Il grandit à Harbin, en Mandchourie, où sa famille s'installe en 1916. Il part pour les États-Unis en 1936. Il étudie en Californie, au Michigan, puis à Harvard. De 1943 à 1946, il travaille à la banque centrale des États-Unis. Il enseigne ensuite dans plusieurs universités, et au MIT de 1958 à sa retraite. Il meurt en 1997.
+
+**Une question de guerre.** En 1944, la dette des États-Unis est énorme, et beaucoup ont peur de l'après-guerre. Domar répond que la bonne question n'est pas « Combien doit-on ? » mais « Le revenu va-t-il grandir ? ».
+
+**Lien avec le chapitre.** Le @thm-et-domar porte son nom. De la même réflexion sur la croissance est sorti le modèle dit de Harrod et Domar, étudié dans un autre volume.
+
+::: {.plusloin}
+Voir @Domar1944 ; sur sa vie, la notice du MIT [@MITDomar].
+:::
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.critique titre="Au-dessus de 90 %, la croissance s'effondre-t-elle ?"}
+**L'affirmation.** En 2010, Reinhart et Rogoff publient un article très cité. Au-delà d'une dette de $90\,\%$ du revenu, la croissance moyenne des pays riches deviendrait à peu près nulle : $-0{,}1\,\%$ par an [@ReinhartRogoff2010].
+
+**La vérification.** Trois ans plus tard, Herndon, Ash et Pollin refont le calcul avec le fichier des auteurs. Ils y trouvent une erreur de formule, des années laissées de côté et une façon discutable de faire la moyenne. Leur résultat est $+2{,}2\,\%$ [@HerndonAshPollin2014].
+
+**Ce qui reste.** Les pays très endettés croissent en moyenne un peu moins vite. Mais une dette élevée peut ralentir la croissance, et une croissance faible fait monter $d$ : c'est le bas de la fraction. La corrélation ne dit pas dans quel sens va l'effet. Aucun théorème de ce chapitre ne contient le nombre $90$.
+
+**La leçon.** Refaire le calcul d'un article célèbre est un travail d'étudiant, et il peut changer un débat mondial.
+:::
+
+::: {.attention titre="« L'intérêt est plus bas que la croissance, donc tout va bien »"}
+C'est vrai tant que cela dure. Or $i$ n'est pas fixé par la nature. Des prêteurs inquiets demandent plus. Et une croissance peut s'arrêter en un an. Blanchard, qui a rappelé que $i < \gamma$ est fréquent aux États-Unis, ne conclut pas qu'il faut emprunter sans limite [@Blanchard2019]. L'@exr-et-n5 montre combien l'effort change quand la croissance tombe.
+:::
+
+## Qui paiera demain ? {#sec-et-demain}
+
+### L'impôt repoussé
+
+L'État baisse l'impôt aujourd'hui et emprunte. Il devra bien rembourser, donc lever plus d'impôt demain. Un ménage qui regarde loin le sait. Que fait-il ?
+
+::: {#thm-et-ricardo}
+## L'équivalence ricardienne
+
+On garde les deux périodes du chapitre 5. L'État baisse aujourd'hui de $x$ un impôt forfaitaire, emprunte $x$ au taux $r$, et relève demain le même impôt de $(1 + r)\,x$. Ses achats ne changent pas. Si le **même** ménage paie les deux impôts et peut prêter et emprunter au taux $r$, alors sa consommation ne change à aucune des deux dates, et l'épargne totale du pays non plus.
+:::
+
+::: {.proof}
+La richesse du ménage gagne $x$ aujourd'hui et perd $(1 + r)\,x$ demain, soit $\dfrac{(1 + r)\,x}{1 + r} = x$ en dinars d'aujourd'hui. Elle est inchangée. Par le @thm-co-budget, ses plans possibles sont les mêmes : il garde son plan. Il a reçu $x$ et ne consomme pas plus, donc il épargne $x$. L'État, lui, épargne $x$ de moins. La somme est nulle.
+:::
+
+L'idée est discutée par Ricardo dès 1820, qui doutait lui-même que les gens raisonnent ainsi. Barro l'a remise au centre du débat en 1974 : même si l'impôt tombe sur les enfants, des parents qui les aiment peuvent leur laisser de quoi le payer [@Barro1974].
+
+::: {#exm-et-ricardo}
+## Samia, Karim, et la baisse d'impôt
+
+L'État baisse l'impôt de $20$ pour tous, et l'augmentera de $21$ dans un an, avec $r = 5\,\%$. Samia a des économies. Karim n'a rien, et la banque lui refuse le crédit (@thm-co-credit). Que font-ils ? Si la moitié de la baisse va à des ménages comme Karim, quelle part est dépensée ?
+:::
+
+**Résolution.** Samia place les $20$ dinars. Dans un an, elle a $21$, et elle paie l'impôt. Sa vie n'a pas changé. Karim dépense les $20$. L'État lui a fait le prêt que la banque refusait. Pour le pays : $0{,}5 \times 0 + 0{,}5 \times 20 = 10$, soit la moitié.
+
+**Résultat.** Le théorème est vrai **pour Samia**. Il tombe dès qu'une hypothèse tombe : crédit refusé, impôt payé par quelqu'un d'autre, impôt qui dépend du revenu, ou simple oubli.
+
+::: {.vivante titre="Le chèque de 2008"}
+**L'expérience.** En 2008, les États-Unis envoient un chèque à la plupart des ménages. La date d'envoi dépend des derniers chiffres d'un numéro administratif. C'est presque un tirage au sort : on peut comparer ceux qui ont déjà reçu et ceux qui attendent.
+
+**Ce que l'on trouve.** Dans les trois mois, les ménages dépensent de $12$ à $30\,\%$ du chèque en biens courants. En ajoutant les achats durables, surtout des voitures, on arrive entre $50$ et $90\,\%$. La réaction est forte chez les ménages modestes.
+
+**Lien avec le chapitre.** Si l'équivalence était vraie pour tous, la réponse serait $0$. Elle ne l'est pas. Mais elle n'est pas de $100\,\%$ non plus : une partie des ménages ressemble à Samia.
+
+::: {.plusloin couleur="vivA"}
+Voir @ParkerEtAl2013.
+:::
+:::
+
+### Le vrai coût d'une dépense
+
+L'équivalence, même fausse, apprend une chose. Ce que l'État **prend** au pays, ce sont les travailleurs et le ciment qu'il emploie. L'impôt et l'emprunt ne sont que deux façons de payer. Une école construite à crédit et une école payée par l'impôt utilisent le même ciment.
+
+Alors qui paie une dette intérieure ? Demain, des habitants paieront l'impôt, et d'autres habitants recevront le remboursement. Le pays ne se rend pas pauvre en se payant à lui-même. Mais ce ne sont pas les **mêmes** personnes. Si la dette a payé une route utile, les enfants héritent de la dette et de la route. Si elle a payé une fête, ils n'héritent que de la dette.
+
+## Ce qui résiste {#sec-et-resiste}
+
+### Le temps
+
+::: {#exm-et-delai}
+## L'aide qui arrive après la bataille
+
+Une crise retire $50$ de revenu la première année, $25$ la deuxième, puis elle est finie. L'État vote $20$ de dépenses de plus. Il faut du temps pour voir la crise, voter la loi et ouvrir le chantier : l'argent sort la troisième année. Que voit-on ?
+:::
+
+**Résolution.** Écarts au revenu normal, sans l'aide : $-50$, $-25$, $0$. L'aide ajoute $2{,}5 \times 20 = 50$ la troisième année : $-50$, $-25$, $+50$.
+
+**Résultat.** L'aide n'a pas soigné la crise. Elle a créé une surchauffe. L'amortisseur automatique, lui, n'attend aucun vote : l'impôt baisse le mois même.
+
+### Ce que l'on peut couper vite
+
+Un budget de $100$ se partage ainsi : salaires $40$, transferts $35$, intérêts $5$, investissement $20$. Il faut économiser $10$ avant la fin de l'année. Les salaires sont dus. Les intérêts aussi. Les transferts nourrissent des familles. Reste l'investissement : il perd $10$ sur $20$, soit la **moitié**. Une coupe de $10\,\%$ du total devient une coupe de $50\,\%$ des routes et des écoles. On coupe ce qui ne proteste pas.
+
+### Devoir dans une monnaie que l'on ne fabrique pas
+
+::: {#prp-et-devises}
+## La dette en devises
+
+Une dette comprend $D_n$ dinars et $X$ dollars. Un dollar vaut $e$ dinars. Si le dollar monte de $\varepsilon$ (par exemple $20\,\%$), la dette totale en dinars augmente de $\varepsilon\,e\,X$, sans aucun nouvel emprunt.
+:::
+
+::: {.proof}
+La dette est $D_n + e\,X$, puis $D_n + (1 + \varepsilon)\,e\,X$. On soustrait.
+:::
+
+Une dette de $200$, dont la moitié en dollars, passe à $220$ quand le dollar monte de $20\,\%$. Et le dollar monte souvent **pendant** la crise. C'est une grande différence avec une dette en monnaie du pays. Les crises de dette, qui naissent souvent là, sont étudiées dans un autre volume.
+
+### Demander à la banque centrale
+
+L'État peut aussi se faire prêter par sa banque centrale, qui crée la monnaie. L'équation de la dette ne change pas. Ce qui change est la quantité de monnaie, et peut-être les prix. C'est le sujet du chapitre 9.
+
+## Application : l'Algérie {#sec-et-algerie}
+
+Nous n'avons pas eu accès aux lois de règlement du budget. Les chiffres viennent d'un rapport du Fonds monétaire international, qui reprend les comptes de l'administration centrale en milliards de dinars encaissés et payés [@FMI2025].
+
+### Quatre budgets
+
+::: {.donnees titre="Budget de l'administration centrale, Algérie, 2021 à 2024"}
+
+| Milliards de dinars | 2021 | 2022 | 2023 | 2024 |
+|:---|--:|--:|--:|--:|
+| Recettes | $6\,598$ | $9\,524$ | $10\,735$ | $8\,302$ |
+| dont hydrocarbures | $2\,609$ | $5\,658$ | $6\,425$ | $4\,133$ |
+| Dépenses (prêts nets compris) | $8\,186$ | $10\,473$ | $12\,593$ | $13\,281$ |
+| dont intérêts | $144$ | $365$ | $396$ | $406$ |
+| **Solde global** | $\mathbf{-1\,589}$ | $\mathbf{-949}$ | $\mathbf{-1\,858}$ | $\mathbf{-4\,979}$ |
+| Solde, en % du PIB | $-6{,}3$ | $-3{,}0$ | $-5{,}5$ | $-13{,}9$ |
+| Solde sans les hydrocarbures | $-4\,198$ | $-6\,607$ | $-8\,283$ | $-9\,112$ |
+| Prix du baril exporté, en dollars | $72{,}3$ | $103{,}9$ | $83{,}9$ | $82{,}0$ |
+
+: Quatre budgets et le prix du pétrole {#tbl-et-algerie tbl-colwidths="[40,15,15,15,15]"}
+
+Source : FMI, rapport n° 25/270, tableau 3a et tableau des principaux indicateurs [@FMI2025]. PIB du même rapport. Le solde sans les hydrocarbures est calculé par nous.
+:::
+
+**Un faux progrès.** De 2021 à 2022, le déficit passe de $1\,589$ à $949$ milliards. On pourrait féliciter le ministre. Regardons l'avant-dernière ligne. Sans les hydrocarbures, le solde se **dégrade** de $2\,409$ milliards. Le pétrole a plus que caché le changement. C'est la leçon de la @sec-et-voulu : dans ce pays, le solde hors hydrocarbures joue le rôle du solde structurel. Il montre la part des décisions.
+
+::: {#exm-et-chute}
+## D'où vient le déficit de 2024 ?
+
+De 2023 à 2024, le solde se dégrade de $3\,121$ milliards. Partager cette somme entre les hydrocarbures, les autres recettes et les dépenses.
+:::
+
+**Résolution.** Hydrocarbures : $4\,133 - 6\,425 = -2\,292$. Autres recettes : $(8\,302 - 4\,133) - (10\,735 - 6\,425) = 4\,169 - 4\,310 = -141$. Dépenses en plus : $13\,281 - 12\,593 = 688$, qui comptent en moins. Total : $-2\,292 - 141 - 688 = -3\,121$.
+
+**Résultat.** Près des trois quarts ($73\,\%$) viennent des recettes d'hydrocarbures, et $22\,\%$ des dépenses en plus. Le budget reçoit le choc, et il n'a pas de quoi l'amortir : quand le pétrole baisse, le revenu d'un pays pétrolier baisse aussi.
+
+::: {.attention titre="Le prix du baril n'explique pas tout"}
+En 2022, le prix monte de $44\,\%$, et la recette fait plus que doubler. En 2024, le prix ne perd que $2\,\%$, et la recette perd $36\,\%$. Le FMI cite une production plus faible et des exportations en baisse, en volume comme en prix. Cela ne semble pas suffire pour une chute de cette taille. Nous n'avons pas trouvé d'explication complète. Dire « le budget suit le baril » est une bonne première phrase, et une mauvaise dernière phrase.
+:::
+
+### Une dette qui ne bouge pas
+
+Un déficit de $13{,}9\,\%$ du PIB est énorme. Pourtant, la dette publique passe seulement de $47{,}7$ à $48{,}5\,\%$ du PIB. Comment est-ce possible ?
+
+::: {#exm-et-puzzle}
+## L'équation de la dette, à l'épreuve
+
+La dette publique est de $55{,}1$ ; $48{,}1$ ; $47{,}7$ et $48{,}5\,\%$ du PIB de 2021 à 2024. Le PIB du rapport est de $25\,153$ ; $32\,040$ ; $33\,638$ et $35\,788$ milliards. Appliquer le @thm-et-dette à chaque année, et comparer.
+:::
+
+**Résolution, pour 2024.** Dette de fin 2023 : $0{,}477 \times 33\,638 = 16\,045$. Taux d'intérêt : $406/16\,045 = 2{,}5\,\%$. Croissance en dinars : $35\,788/33\,638 - 1 = 6{,}4\,\%$. Déficit primaire : $(4\,979 - 406)/35\,788 = 12{,}8\,\%$. Donc
+$$d = \frac{1{,}0253}{1{,}0639} \times 47{,}7 + 12{,}8 \approx 45{,}97 + 12{,}78 \approx 58{,}7 .$$
+
+| En % du PIB, sauf les taux | 2022 | 2023 | 2024 |
+|:--|--:|--:|--:|
+| Intérêt $i$ | $2{,}6\,\%$ | $2{,}6\,\%$ | $2{,}5\,\%$ |
+| Croissance $\gamma$ en dinars | $27{,}4\,\%$ | $5{,}0\,\%$ | $6{,}4\,\%$ |
+| Déficit primaire $p$ | $1{,}8$ | $4{,}3$ | $12{,}8$ |
+| Dette prévue par l'équation | $46{,}2$ | $51{,}3$ | $58{,}7$ |
+| Dette observée | $48{,}1$ | $47{,}7$ | $48{,}5$ |
+| **Écart** | $\mathbf{+1{,}9}$ | $\mathbf{-3{,}6}$ | $\mathbf{-10{,}2}$ |
+
+: Une équation juste, une hypothèse fausse {#tbl-et-puzzle tbl-colwidths="[43,19,19,19]"}
+
+**Résultat.** En 2024, il manque dix points de dette. L'équation est pourtant une simple addition : elle ne peut pas se tromper. C'est son **hypothèse** qui tombe : « l'emprunt est la seule façon de couvrir le déficit ». L'État a fait autre chose. Il a mangé ses économies.
+
+Le **Fonds de régulation des recettes** garde l'argent du pétrole des bonnes années. D'après la Banque mondiale, il contenait environ $2\,660$ milliards de dinars à la fin de 2023. En 2024, il a reçu $328$ milliards et en a donné $2\,988$. Il est vide [@BanqueMondiale2026]. Cela fait $2\,660$ milliards de moins, soit $7{,}4\,\%$ du PIB : l'essentiel des $10{,}2$ points. Le reste, environ trois points, n'est pas expliqué par les documents que nous avons (@fig-et-epargne).
+
+::: {#fig-et-epargne}
+
+```{=latex}
+\begin{tikzpicture}[x=1.42cm, y=0.074cm, font=\small]
+  \draw[axe] (0,0) -- (8.6,0); \draw[axe] (0,0) -- (0,68) node[above] {\% du PIB, 2024};
+  \foreach \v in {20,40,60} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (8.4,\v); \node[left] at (0,\v) {\v};}
+  \fill[bleuA!55] (0.4,0) rectangle (1.6,46); \node at (1,23) {46,0};
+  \fill[coulMac!55] (2.0,46) rectangle (3.2,58.7); \node at (2.6,52.4) {$+$12,8};
+  \fill[orA!65] (3.6,51.3) rectangle (4.8,58.7); \node at (4.2,55.1) {$-$7,4};
+  \fill[grisA!45] (5.2,48.5) rectangle (6.4,51.3); \node[above] at (5.8,51.3) {$-$2,8};
+  \fill[bleuA!75] (6.8,0) rectangle (8,48.5); \node[white] at (7.4,24) {48,5};
+  \node[below, align=center, font=\footnotesize] at (1,0) {dette passée,\\ intérêt et\\ croissance}; \node[below, align=center, font=\footnotesize] at (2.6,0) {déficit\\ primaire};
+  \node[below, align=center, font=\footnotesize] at (4.2,0) {épargne\\ du pétrole}; \node[below, align=center, font=\footnotesize] at (5.8,0) {non\\ expliqué}; \node[below, align=center, font=\footnotesize] at (7.4,0) {dette\\ observée};
+\end{tikzpicture}
+```
+
+Pourquoi la dette algérienne n'a presque pas bougé en 2024. Sources : FMI et Banque mondiale ; calculs de l'auteur.
+
+:::
+
+::: {.interpretation titre="La dette ne dit pas tout"}
+Un ménage peut dépenser trop de deux façons : emprunter, ou vider son compte. Dans les deux cas, il devient plus pauvre. Qui ne regarde que sa dette ne voit pas la seconde. Pour un État, il faut suivre la dette **moins** les économies. En 2024, la dette nette de l'Algérie a beaucoup augmenté, alors que la dette brute semblait calme. Et l'on ne peut vider un compte qu'une fois.
+:::
+
+### Et la condition de Domar ?
+
+En Algérie, $i$ est bien plus petit que $\gamma$ : environ $2{,}5\,\%$ contre $5$ à $6\,\%$. La course est favorable. Est-ce assez ? Le @thm-et-domar donne la limite. Avec $p = 7\,\%$, $\gamma = 6\,\%$ et $i = 2{,}5\,\%$ :
+$$d^* = \frac{7 \times 1{,}06}{3{,}5} = 212\,\% .$$
+La dette ne part pas à l'infini. Mais elle se dirige vers plus de deux années de PIB. Une condition favorable ne rend pas supportable un déficit très élevé.
+
+Pour 2025, le FMI annonce un déficit de $10{,}5\,\%$ du PIB, plus petit qu'en 2024 [@FMI2026]. D'après la presse qui rend compte de son rapport de septembre 2026, la dette serait de $52{,}1\,\%$ du PIB en 2025 et irait vers $79\,\%$ en 2031 si rien ne change [@EconomieAlgerie2026]. L'@exr-et-n9 retrouve cet ordre de grandeur à la main. C'est une **projection**, non une prévision certaine : elle dépend du prix du pétrole, que personne ne connaît.
+
+**Ce qui manque.** La liste exacte des moyens qui ont payé le déficit de 2024. La dette des entreprises publiques garantie par l'État. Et un solde calculé au « revenu normal », qui demanderait un prix normal du pétrole.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {.critique titre="Un seul pays, plusieurs déficits"}
+Pour 2023, la Banque d'Algérie publie un déficit budgétaire de $1\,003$ milliards de dinars, soit $3{,}1\,\%$ du PIB [@BanqueAlgerie2023]. Le tableau du FMI donne $1\,407$ milliards pour le solde budgétaire, et $1\,858$ pour le solde **global**, qui ajoute les prêts accordés par l'État.
+
+Personne ne ment. Les listes ne sont pas les mêmes, et les comptes de 2023 ont pu être révisés entre les deux documents. Pour 2022, les deux sources donnent d'ailleurs le même nombre, $411$ milliards. Avant de comparer deux déficits, on demande toujours : *qu'a-t-on mis dedans, et à quelle date ?*
+:::
+
+## Vérifier en R, puis en Python {#sec-et-code}
+
+Les calculs sont faits. Le code les vérifie, puis fait vivre cent mille pays imaginaires où la croissance est incertaine. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: et-course-r
+equilibre <- function(I, G) (20 + I + G) / (1 - 0.8 * 0.75)
+G <- 100
+for (n in 0:3) {
+  Y <- equilibre(20, G); B <- 0.25 * Y - G
+  cat(n, round(c(G, Y, B), 1), "\n")
+  G <- G + B                      # on coupe le trou qui reste
+}                                 # attendu, coupe 1 : 87.5 318.8 -7.8
+round(40 / (0.2 * 0.75), 1)       # toujours équilibré. attendu : 266.7
+```
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+```{r}
+#| label: et-algerie-r
+# milliards de dinars, FMI n° 25/270, tableau 3a ; dette en % du PIB
+pib   <- c(25153, 32040, 33638, 35788)
+dette <- c(55.1, 48.1, 47.7, 48.5)
+inter <- c(144, 365, 396, 406)
+solde <- c(-1589, -949, -1858, -4979)
+i <- inter[-1] / (dette[-4] / 100 * pib[-4])
+g <- pib[-1] / pib[-4] - 1
+p <- 100 * (-solde[-1] - inter[-1]) / pib[-1]
+prevue <- (1 + i) / (1 + g) * dette[-4] + p
+round(prevue, 1)                  # attendu : 46.2 51.3 58.7
+round(dette[-1] - prevue, 1)      # attendu : 1.9 -3.6 -10.2
+```
+
+### En Python
+
+```{python}
+#| label: et-domar-python
+import numpy as np
+
+def dette(i, g, p=1, d=50, n=30):
+    for _ in range(n):
+        d = (1 + i) / (1 + g) * d + p
+    return round(d, 1)
+
+print(dette(.04, .06), dette(.06, .04))   # attendu : 51.3 128.6
+M = np.array([[1.04, .0106], [0, 1.06]])
+val, vec = np.linalg.eig(M)
+v = vec[:, np.argmax(val.real)].real
+print(round(100 * v[0] / v[1], 1))        # attendu : 53.0
+```
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+```{python}
+#| label: et-incertain-python
+rng = np.random.default_rng(2026)
+d = np.full(100_000, 50.0)                # cent mille pays, dette 50 %
+for _ in range(20):
+    g = rng.normal(.06, .04, d.size)      # croissance incertaine
+    d = 1.04 / (1 + g) * d + 1
+# attendu : 52.1 et 0.14
+print(round(d.mean(), 1), round(np.mean(d > 60), 2))
+```
+
+En moyenne, la dette est de $52\,\%$, tout près des $51\,\%$ du calcul sans hasard. Mais avec une croissance incertaine, un pays sur sept environ dépasse $60\,\%$ au bout de vingt ans. Tous avaient pourtant le même budget.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-et-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Que coûte l'équilibre chaque année ? | $k_R = \frac{1}{(1-c)(1-t)}$ | économie fermée, $G = T$ | @thm-et-regle |
+| Crise ou décision ? | $B = B_s + B_c$ | revenu normal connu | @thm-et-decomposition |
+| Que devient la dette ? | $d_t = \frac{1+i}{1+\gamma}\,d_{t-1} + p_t$ | tout déficit est emprunté | @thm-et-dette |
+| S'arrête-t-elle de monter ? | oui si $i < \gamma$, vers $d^*$ | taux et déficit constants | @thm-et-domar |
+| Quel effort ? | $\frac{i - \gamma}{1 + \gamma}\,d$ | les mêmes | @cor-et-stabiliser |
+| Baisser l'impôt à crédit ? | aucun effet | même ménage, crédit libre | @thm-et-ricardo |
+| Et si l'on doit en dollars ? | la dette monte de $\varepsilon\,e\,X$ | aucune | @prp-et-devises |
+
+: Les résultats du chapitre et leurs conditions {#tbl-et-synthese tbl-colwidths="[27,27,27,19]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Une crise crée un déficit sans aucune décision. Ce déficit amortit la chute.
+- Couper pour boucher le trou agrandit la crise, et le trou recule.
+- Même déficit ne veut pas dire même politique : il faut séparer la crise et la décision.
+- Une dette se juge par rapport au revenu. La course entre l'intérêt et la croissance décide de la suite.
+- Une dette calme peut cacher une épargne qui se vide.
+:::
+
+**Retour au problème.** La ministre n'a rien fait de mal : son solde structurel est toujours nul. Si elle coupe $12{,}5$, le trou ne se bouche pas ; il en reste $7{,}8$, et le pays a perdu $31$ dinars de revenu en plus. Le député a confondu l'État et une famille : quand une famille coupe ses dépenses, son salaire ne baisse pas.
+
+**Ce qui n'est pas établi.** On a supposé que l'État trouve toujours un prêteur, et que son emprunt ne fait pas monter le taux d'intérêt. Est-ce vrai ? Si l'État emprunte beaucoup, reste-t-il de l'argent pour le four de Yamina ? Pour répondre, il faut enfin demander d'où vient l'argent, et qui fixe son prix. C'est l'objet du chapitre 9, « La monnaie et le taux d'intérêt ».
+
+## Questions de compréhension {#sec-et-questions}
+
+1. Un État a un solde primaire positif, et sa dette augmente. Est-ce possible ?
+2. Pendant une forte croissance, le déficit disparaît. Le gouvernement a-t-il fait des efforts ?
+3. Pourquoi une règle « jamais de déficit » peut-elle aggraver une crise ?
+4. Deux pays ont une dette de $60\,\%$ du revenu. Pourquoi l'un peut-il être inquiet, et l'autre non ?
+5. L'État baisse les impôts à crédit, et rien ne se passe. Comment expliquer cela ?
+6. Le déficit de l'Algérie a beaucoup augmenté en 2024, et sa dette presque pas. Qui a payé ?
+
+**Réponses.**
+
+1. Oui, si les intérêts dépassent le solde primaire (@exm-et-lire).
+2. On ne peut pas le dire. Il faut regarder le solde structurel (@thm-et-decomposition).
+3. Elle oblige à couper quand le revenu baisse, et le revenu baisse encore (@thm-et-regle).
+4. À cause de l'écart entre intérêt et croissance, de la monnaie de la dette et du solde primaire (@thm-et-domar et @prp-et-devises).
+5. Les ménages ont peut-être épargné pour payer l'impôt futur (@thm-et-ricardo). Ou bien la baisse est allée à ceux qui dépensent peu.
+6. Surtout l'épargne des bonnes années, le Fonds de régulation des recettes (@exm-et-puzzle).
+
+## Exercices corrigés {#sec-et-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-et-t1}
+## Combien couper en tout ?
+
+Dans l'@exm-et-course, chaque coupe est égale au trou qui reste. On pose $a = \dfrac{(1 - c)(1 - t)}{1 - c(1 - t)}$ (voir la @prp-mu-deficit). Montrer que le trou après $n$ coupes est $(1 - a)^n\,B_0$, où $B_0$ est le trou de départ, et que le total des coupes tend vers $B_0/a$.
+:::
+
+**Solution.** Une coupe de $x$ améliore le solde de $a\,x$. Si $x$ est le trou, il en reste $(1 - a)\,x$. On répète $n$ fois. Le total des coupes est $B_0\,(1 + (1 - a) + (1 - a)^2 + \dots) = B_0/a$, car $0 < a < 1$. Ici $a = 0{,}375$ et $12{,}5/0{,}375 = 33{,}3$.
+
+::: {#exr-et-t2}
+## Trois pour cent et soixante pour cent
+
+On suppose que le déficit **total**, intérêts compris, est une part constante $b$ du revenu. Montrer que, si $\gamma > 0$, la dette rapportée au revenu tend vers $\dfrac{b\,(1 + \gamma)}{\gamma}$, quel que soit $i$. Application : $b = 3\,\%$ et $\gamma = 5\,\%$.
+:::
+
+**Solution.** $D_t = D_{t-1} + b\,Y_t$, donc $d_t = \dfrac{d_{t-1}}{1 + \gamma} + b$. Le facteur est entre $0$ et $1$, et le point fixe vérifie $d\,\dfrac{\gamma}{1 + \gamma} = b$. Application : $63\,\%$. L'Union européenne a choisi les seuils de $3\,\%$ et $60\,\%$ : ils vont à peu près ensemble quand le revenu en monnaie courante croît de $5\,\%$, et ne vont plus ensemble quand il croît de $2\,\%$ (la limite devient $153\,\%$).
+
+::: {#exr-et-t3}
+## La décision et son reflet
+
+Dans le modèle du chapitre 7, l'État augmente ses achats de $\Delta G$. Montrer que le solde structurel baisse de $\Delta G$, mais que le solde observé ne baisse que de $a\,\Delta G$, avec le $a$ de l'@exr-et-t1. Où est passée la différence ?
+:::
+
+**Solution.** $B_s = t\,\bar Y - G$ baisse de $\Delta G$. La @prp-mu-deficit donne $\Delta B = -a\,\Delta G$. La différence, $(1 - a)\,\Delta G = t\,k_G\,\Delta G$, est la hausse du solde conjoncturel : la dépense a augmenté le revenu, donc l'impôt. Pour le pays C : $10$ contre $3{,}75$.
+
+::: {#exr-et-t4}
+## De combien la dette bouge-t-elle ?
+
+Montrer que $d_t - d_{t-1} = \dfrac{i - \gamma}{1 + \gamma}\,d_{t-1} + p_t$. En déduire la règle rapide « variation $\approx (i - \gamma)\,d + p$ », et la tester avec $i = 6\,\%$, $\gamma = 4\,\%$, $d = 50\,\%$ et $p = 1\,\%$.
+:::
+
+**Solution.** On retranche $d_{t-1}$ de l'équation de la dette, et $\dfrac{1 + i}{1 + \gamma} - 1 = \dfrac{i - \gamma}{1 + \gamma}$. Quand $\gamma$ est petit, $1 + \gamma$ est proche de $1$. Test : exact, $0{,}96 + 1 = 1{,}96$ point ; règle rapide, $2$ points.
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-et-t5}
+## L'inflation que l'on n'attendait pas
+
+Une dette rapporte un intérêt $i$ fixé d'avance. Les prix montent de $\pi$ de plus que prévu, et le revenu en dinars courants aussi : il est multiplié par $1 + \pi$. Montrer que la dette rapportée au revenu est divisée par $1 + \pi$ (sans déficit primaire). Qui perd ce que l'État gagne ?
+:::
+
+**Solution.** $d = \dfrac{(1 + i)\,D}{(1 + \gamma)(1 + \pi)\,Y}$ : le facteur $1 + \pi$ est au dénominateur seulement. La dette est remboursée avec des dinars qui achètent moins : ce sont les prêteurs qui perdent (@prp-pe-reel). Ils s'en souviendront, et demanderont un $i$ plus élevé la fois suivante. L'arme sert une fois.
+
+::: {#exr-et-t6}
+## La dette vaut les excédents à venir
+
+On note $s_t = -p_t\,Y_t$ l'excédent primaire de l'année $t$. Montrer que, pour tout $n$,
+$$D_0 = \sum_{t=1}^{n} \frac{s_t}{(1 + i)^t} + \frac{D_n}{(1 + i)^n} .$$
+Que devient cette égalité si la dette finit par croître moins vite que $1 + i$ ?
+:::
+
+**Solution.** $D_t = (1 + i)\,D_{t-1} - s_t$, donc $\dfrac{D_{t-1}}{(1+i)^{t-1}} = \dfrac{D_t}{(1+i)^t} + \dfrac{s_t}{(1+i)^t}$. On additionne de $1$ à $n$. Si le dernier terme tend vers $0$, la dette d'aujourd'hui est la valeur actuelle des excédents futurs : c'est le calcul du four de Yamina, vu par le prêteur (@def-in-va). Attention : quand $i < \gamma$, ce terme peut ne pas tendre vers $0$, et la dette peut être reconduite.
+
+::: {#exr-et-t7}
+## Un multiplicateur pour la baisse d'impôt à crédit
+
+Une part $\lambda$ d'une baisse d'impôt $x$, remboursée plus tard, va à des ménages sans crédit, qui dépensent tout ce qu'ils reçoivent. Le reste va à des ménages comme Samia. Les tours suivants se font avec le multiplicateur $k$. Montrer que $\Delta Y = \lambda\,k\,x$. Comparer $\lambda = 0$, $0{,}5$ et $1$ pour $x = 20$ et $k = 2{,}5$.
+:::
+
+**Solution.** Premier tour : $\lambda\,x$ pour les premiers, $0$ pour les seconds (@thm-et-ricardo). Puis $k$. On obtient $0$, $25$ et $50$. Le multiplicateur d'une baisse d'impôt n'est pas un nombre du pays : il dépend de **qui** la reçoit, comme au chapitre 5.
+
+::: {#exr-et-t8}
+## Les deux vecteurs propres
+
+On considère $M = \begin{pmatrix} 1 + i & q \\ 0 & 1 + \gamma \end{pmatrix}$ avec $q = p\,(1 + \gamma)$ et $i \neq \gamma$. Trouver ses valeurs propres et ses vecteurs propres. Montrer que tout départ $(D_0, Y_0)$ avec $Y_0 > 0$ s'écrit avec ces deux vecteurs, et retrouver le @thm-et-domar.
+:::
+
+**Solution.** Valeurs propres : $1 + i$, avec le vecteur $(1, 0)$, et $1 + \gamma$, avec $(d^*, 1)$, où $d^* = q/(\gamma - i)$. On écrit $(D_0, Y_0) = Y_0\,(d^*, 1) + (D_0 - d^* Y_0)\,(1, 0)$. Après $t$ années : $Y_t = (1 + \gamma)^t\,Y_0$ et $D_t = (1 + \gamma)^t\,d^* Y_0 + (1 + i)^t\,(D_0 - d^* Y_0)$. En divisant : $d_t = d^* + \rho^t\,(d_0 - d^*)$.
+
+::: {#exr-et-t9}
+## Une dette dans deux monnaies
+
+Une part $x$ de la dette est en dollars, à l'intérêt $i^*$. Le reste est en dinars, à l'intérêt $i$. Le dollar monte de $\varepsilon$ dans l'année. Montrer que l'équation de la dette garde sa forme, avec $\rho = \dfrac{(1 - x)(1 + i) + x\,(1 + i^*)(1 + \varepsilon)}{1 + \gamma}$. Calculer $\rho$ pour $x = 0{,}5$, $i = 4\,\%$, $i^* = 3\,\%$, $\varepsilon = 20\,\%$ et $\gamma = 6\,\%$.
+:::
+
+**Solution.** Les dinars deviennent $(1 - x)(1 + i)\,D$. Les dollars deviennent $x\,(1 + i^*)\,D$ au cours ancien, puis sont multipliés par $1 + \varepsilon$. On additionne et on divise par $(1 + \gamma)\,Y$. Ici, $\rho = (0{,}52 + 0{,}618)/1{,}06 = 1{,}074$. Sans la hausse du dollar, $\rho = 0{,}976$ : le pays passe du bon côté au mauvais côté de la course, alors que l'intérêt en dollars est le plus bas.
+
+### Calculer
+
+::: {#exr-et-n1}
+## Lire un budget
+
+Un État reçoit $820$. Il paie $400$ de salaires, $250$ de transferts, $120$ d'équipements et $90$ d'intérêts. Sa dette était de $1\,500$. Calculer le solde, le solde primaire, la dette de fin d'année et le taux d'intérêt.
+:::
+
+**Solution.** Dépenses : $860$. Solde : $-40$. Solde primaire : $820 - 770 = +50$. Dette : $1\,540$. Taux : $90/1\,500 = 6\,\%$.
+
+::: {#exr-et-n2}
+## Avec ou sans la règle
+
+$c = 0{,}75$ et $t = 0{,}2$. L'investissement baisse de $40$. Calculer la baisse du revenu et du solde si $G$ est fixe, puis la baisse du revenu si le budget doit rester équilibré.
+:::
+
+**Solution.** $G$ fixe : $k = 1/(1 - 0{,}6) = 2{,}5$, donc $\Delta Y = -100$ et $\Delta B = -20$. Budget équilibré : $k_R = 1/(0{,}25 \times 0{,}8) = 5$, donc $\Delta Y = -200$. La règle double la crise.
+
+::: {#exr-et-n3}
+## Séparer
+
+$t = 0{,}3$, $G = 310$, $Y = 950$ et $\bar Y = 1\,000$. Calculer le solde observé, le solde conjoncturel et le solde structurel. Recommencer avec $\bar Y = 1\,040$.
+:::
+
+**Solution.** $B = 285 - 310 = -25$. Avec $1\,000$ : $B_c = -15$ et $B_s = -10$. Avec $1\,040$ : $B_c = -27$ et $B_s = +2$. Selon l'estimation, le gouvernement est imprudent ou prudent.
+
+::: {#exr-et-n4}
+## Trois années
+
+La dette est de $300$ et le revenu de $500$. Le déficit primaire est de $10$ dinars chaque année, $i = 5\,\%$ et $\gamma = 5\,\%$. Calculer la dette et son poids pendant trois ans.
+:::
+
+**Solution.** Dettes : $325$ ; $351{,}25$ ; $378{,}81$. Revenus : $525$ ; $551{,}25$ ; $578{,}81$. Poids : $60\,\%$, puis $61{,}9$ ; $63{,}7$ ; $65{,}4\,\%$. Comme $i = \gamma$, seul le déficit primaire fait monter le poids.
+
+::: {#exr-et-n5}
+## L'effort nécessaire
+
+La dette est de $80\,\%$ du revenu et $i = 7\,\%$. Calculer l'excédent primaire qui la stabilise si $\gamma = 4\,\%$, puis si $\gamma = 2\,\%$, puis si $\gamma = 8\,\%$.
+:::
+
+**Solution.** $\dfrac{0{,}03}{1{,}04} \times 80 = 2{,}3\,\%$ du revenu. Avec $2\,\%$ : $\dfrac{0{,}05}{1{,}02} \times 80 = 3{,}9\,\%$. Avec $8\,\%$ : $-0{,}7\,\%$, un petit déficit est possible. Deux points de croissance en moins demandent presque deux fois plus d'effort, au moment où il est le plus dur.
+
+::: {#exr-et-n6}
+## Très loin, très lentement
+
+$p = 2\,\%$, $\gamma = 5\,\%$ et $i = 3\,\%$. Calculer $d^*$. Combien d'années faut-il pour faire la moitié du chemin ?
+:::
+
+**Solution.** $d^* = 2 \times 1{,}05/0{,}02 = 105\,\%$. L'écart est multiplié chaque année par $\rho = 1{,}03/1{,}05 = 0{,}981$. On cherche $0{,}981^t = 0{,}5$ : $t = \ln 0{,}5/\ln \rho \approx 36$ ans. Une dette peut sembler sage pendant une génération.
+
+::: {#exr-et-n7}
+## Le dollar monte
+
+Une dette vaut $500$, dont $40\,\%$ en dollars. Le revenu est $1\,000$. Le dollar monte de $25\,\%$. Calculer la nouvelle dette et son poids. L'État reçoit aussi $120$ de recettes en dollars : que gagne-t-il ? Quel pays est ainsi protégé ?
+:::
+
+**Solution.** Dette : $300 + 200 \times 1{,}25 = 550$, soit $55\,\%$ au lieu de $50\,\%$. Recettes : $120 \times 1{,}25 = 150$, donc $+30$ par an. Un pays qui vend du pétrole en dollars reçoit plus de dinars quand le dollar monte. C'est une protection, tant que le baril ne baisse pas en même temps.
+
+::: {#exr-et-n8}
+## Derrière le pétrole
+
+Avec le @tbl-et-algerie, calculer pour chaque année la part des hydrocarbures dans les recettes. Puis calculer, de 2021 à 2024, la hausse des dépenses et la hausse des recettes hors hydrocarbures. Conclure.
+:::
+
+**Solution.** Parts : $39{,}5$ ; $59{,}4$ ; $59{,}9$ ; $49{,}8\,\%$. Dépenses : $+5\,095$ milliards, soit $+62\,\%$. Recettes hors hydrocarbures : de $3\,989$ à $4\,169$, soit $+180$ milliards ($+4{,}5\,\%$). Presque toute la hausse des dépenses repose donc sur le pétrole ou sur le déficit. Ce sont des dinars courants : une partie de la hausse n'est que des prix.
+
+```{=latex}
+\needspace{9\baselineskip}
+```
+
+::: {#exr-et-n9}
+## Vers 2031
+
+La dette est de $52{,}1\,\%$ du PIB en 2025. On **suppose** $i = 2{,}5\,\%$ et $\gamma = 6\,\%$. Calculer la dette de 2031 pour un déficit primaire de $6\,\%$, $7\,\%$ ou $8\,\%$ du PIB chaque année, sans aucune épargne à utiliser. Comparer à la projection de $79\,\%$.
+:::
+
+**Solution.** $\rho = 1{,}025/1{,}06 = 0{,}96698$ et $\rho^6 = 0{,}8175$. La dette de départ devient $52{,}1 \times 0{,}8175 = 42{,}6$. Un déficit d'un point pendant six ans ajoute $\dfrac{1 - 0{,}8175}{1 - 0{,}96698} \approx 5{,}526$ points. On obtient $75{,}7$ ; $81{,}3$ ; $86{,}8\,\%$. La projection citée est dans cette zone. Elle repose sur d'autres hypothèses, plus détaillées ; notre calcul montre seulement que son ordre de grandeur est raisonnable.
+
+### Sujets d'examen
+
+::: {#exr-et-s1}
+## Sujet 1 (1 heure)
+
+Une économie fermée est décrite par $C = 50 + 0{,}75\,(Y - T)$, $T = 0{,}2\,Y$, $I = 100$ et $G = 250$. Le revenu normal est $\bar Y = 1\,000$.
+
+1. Calculer le revenu, l'impôt et le solde. Quelle part du solde est structurelle ?
+2. L'investissement tombe à $60$. Recommencer.
+3. Le gouvernement veut supprimer le déficit en coupant ses achats du montant de ce déficit. Que se passe-t-il ?
+4. On suppose $i = 4\,\%$, $\gamma = 5\,\%$ et un déficit primaire de $3\,\%$ du revenu chaque année. Vers quoi va la dette ? Commenter.
+:::
+
+**Solution.** *1.* $e = 0{,}75 \times 0{,}8 = 0{,}6$ ; $Y = 400/0{,}4 = 1\,000$ ; $T = 200$ ; $B = -50$. Le revenu est normal : tout le solde est structurel.
+
+*2.* $\Delta Y = -100$, $Y = 900$, $T = 180$, $B = -70$. Solde conjoncturel : $-20$. Structurel : $-50$, inchangé.
+
+*3.* $\Delta G = -70$, donc $\Delta Y = -175$ et $Y = 725$. $T = 145$, $G = 180$, $B = -35$. La moitié du déficit reste, et le revenu a perdu $175$ de plus.
+
+*4.* $i < \gamma$, donc la dette tend vers $3 \times 1{,}05/0{,}01 = 315\,\%$ du revenu. La condition de Domar est remplie, et pourtant cette limite n'est pas crédible : bien avant, les prêteurs demanderaient un intérêt plus élevé, et l'inégalité $i < \gamma$ se retournerait.
+
+::: {#exr-et-s2}
+## Sujet 2 : commentaire (1 heure)
+
+« La dette publique de l'Algérie est restée proche de $48\,\%$ du PIB de 2022 à 2024. Le budget de l'État n'est donc pas un problème. » Discuter à l'aide du chapitre.
+:::
+
+**Éléments de solution.** *a.* Le fait est exact : $48{,}1$ ; $47{,}7$ ; $48{,}5\,\%$. *b.* La conclusion ne suit pas. Le déficit est passé de $3{,}0$ à $13{,}9\,\%$ du PIB (@tbl-et-algerie). *c.* L'équation de la dette prévoyait $58{,}7\,\%$ en 2024. L'écart vient surtout de l'épargne du pétrole, utilisée jusqu'au bout (@exm-et-puzzle). On ne peut pas la vider deux fois. *d.* Le solde hors hydrocarbures se dégrade chaque année : le pétrole le cachait. *e.* Des éléments rassurent : l'intérêt est plus bas que la croissance, et la dette est presque entièrement intérieure [@BanqueMondiale2026], donc peu sensible au dollar. *f.* Mais une condition favorable ne suffit pas quand le déficit primaire est très grand (@thm-et-domar). *g.* Couper brutalement n'est pas non plus sans danger : le revenu baisserait, et une partie du trou resterait (@exm-et-course). *h.* Conclusion : la dette brute est un mauvais thermomètre pour un pays qui a une épargne. Il faut regarder ensemble la dette, l'épargne et le solde hors hydrocarbures. Le **choix** des dépenses, lui, relève du débat politique.
