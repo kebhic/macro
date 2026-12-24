@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -176,8 +260,63 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-dl" id="toc-ouverture-dl" class="nav-link active" data-scroll-target="#ouverture-dl">Le problème : une route finie deux ans plus tard</a></li>
+  <li><a href="#sec-dl-retards" id="toc-sec-dl-retards" class="nav-link" data-scroll-target="#sec-dl-retards"><span class="header-section-number">8.1</span> Trois retards</a>
+  <ul class="collapse">
+  <li><a href="#voir-décider-agir" id="toc-voir-décider-agir" class="nav-link" data-scroll-target="#voir-décider-agir"><span class="header-section-number">8.1.1</span> Voir, décider, agir</a></li>
+  <li><a href="#ce-que-lon-sait-des-durées" id="toc-ce-que-lon-sait-des-durées" class="nav-link" data-scroll-target="#ce-que-lon-sait-des-durées"><span class="header-section-number">8.1.2</span> Ce que l’on sait des durées</a></li>
+  </ul></li>
+  <li><a href="#sec-dl-tard" id="toc-sec-dl-tard" class="nav-link" data-scroll-target="#sec-dl-tard"><span class="header-section-number">8.2</span> Le remède qui arrive trop tard</a>
+  <ul class="collapse">
+  <li><a href="#avoir-raison-ne-suffit-pas" id="toc-avoir-raison-ne-suffit-pas" class="nav-link" data-scroll-target="#avoir-raison-ne-suffit-pas"><span class="header-section-number">8.2.1</span> Avoir raison ne suffit pas</a></li>
+  <li><a href="#le-théorème-de-friedman" id="toc-le-théorème-de-friedman" class="nav-link" data-scroll-target="#le-théorème-de-friedman"><span class="header-section-number">8.2.2</span> Le théorème de Friedman</a></li>
+  <li><a href="#et-le-retard" id="toc-et-le-retard" class="nav-link" data-scroll-target="#et-le-retard"><span class="header-section-number">8.2.3</span> Et le retard ?</a></li>
+  </ul></li>
+  <li><a href="#sec-dl-doute" id="toc-sec-dl-doute" class="nav-link" data-scroll-target="#sec-dl-doute"><span class="header-section-number">8.3</span> Quand on n’est pas sûr de son remède</a>
+  <ul class="collapse">
+  <li><a href="#deux-sortes-de-doute" id="toc-deux-sortes-de-doute" class="nav-link" data-scroll-target="#deux-sortes-de-doute"><span class="header-section-number">8.3.1</span> Deux sortes de doute</a></li>
+  </ul></li>
+  <li><a href="#sec-dl-outils" id="toc-sec-dl-outils" class="nav-link" data-scroll-target="#sec-dl-outils"><span class="header-section-number">8.4</span> Autant d’outils que de buts</a>
+  <ul class="collapse">
+  <li><a href="#un-seul-marteau" id="toc-un-seul-marteau" class="nav-link" data-scroll-target="#un-seul-marteau"><span class="header-section-number">8.4.1</span> Un seul marteau</a></li>
+  </ul></li>
+  <li><a href="#sec-dl-resiste" id="toc-sec-dl-resiste" class="nav-link" data-scroll-target="#sec-dl-resiste"><span class="header-section-number">8.5</span> Ce qui résiste</a>
+  <ul class="collapse">
+  <li><a href="#le-remède-qui-nattend-personne" id="toc-le-remède-qui-nattend-personne" class="nav-link" data-scroll-target="#le-remède-qui-nattend-personne"><span class="header-section-number">8.5.1</span> Le remède qui n’attend personne</a></li>
+  <li><a href="#la-douche" id="toc-la-douche" class="nav-link" data-scroll-target="#la-douche"><span class="header-section-number">8.5.2</span> La douche</a></li>
+  <li><a href="#les-chiffres-dhier" id="toc-les-chiffres-dhier" class="nav-link" data-scroll-target="#les-chiffres-dhier"><span class="header-section-number">8.5.3</span> Les chiffres d’hier</a></li>
+  <li><a href="#faut-il-donc-ne-jamais-agir" id="toc-faut-il-donc-ne-jamais-agir" class="nav-link" data-scroll-target="#faut-il-donc-ne-jamais-agir"><span class="header-section-number">8.5.4</span> Faut-il donc ne jamais agir ?</a></li>
+  </ul></li>
+  <li><a href="#sec-dl-algerie" id="toc-sec-dl-algerie" class="nav-link" data-scroll-target="#sec-dl-algerie"><span class="header-section-number">8.6</span> Application : l’Algérie</a>
+  <ul class="collapse">
+  <li><a href="#voir" id="toc-voir" class="nav-link" data-scroll-target="#voir"><span class="header-section-number">8.6.1</span> Voir</a></li>
+  <li><a href="#agir" id="toc-agir" class="nav-link" data-scroll-target="#agir"><span class="header-section-number">8.6.2</span> Agir</a></li>
+  <li><a href="#lamortisseur" id="toc-lamortisseur" class="nav-link" data-scroll-target="#lamortisseur"><span class="header-section-number">8.6.3</span> L’amortisseur</a></li>
+  <li><a href="#une-politique-qui-stabilise" id="toc-une-politique-qui-stabilise" class="nav-link" data-scroll-target="#une-politique-qui-stabilise"><span class="header-section-number">8.6.4</span> Une politique qui stabilise ?</a></li>
+  </ul></li>
+  <li><a href="#sec-dl-code" id="toc-sec-dl-code" class="nav-link" data-scroll-target="#sec-dl-code"><span class="header-section-number">8.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">8.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">8.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-dl-synthese" id="toc-sec-dl-synthese" class="nav-link" data-scroll-target="#sec-dl-synthese"><span class="header-section-number">8.8</span> Synthèse</a>
+  <ul class="collapse">
+  <li><a href="#le-livre-en-une-page" id="toc-le-livre-en-une-page" class="nav-link" data-scroll-target="#le-livre-en-une-page">Le livre en une page</a></li>
+  </ul></li>
+  <li><a href="#sec-dl-questions" id="toc-sec-dl-questions" class="nav-link" data-scroll-target="#sec-dl-questions"><span class="header-section-number">8.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-dl-exercices" id="toc-sec-dl-exercices" class="nav-link" data-scroll-target="#sec-dl-exercices"><span class="header-section-number">8.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">8.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">8.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">8.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -189,7 +328,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Politiques économiques et délais</span></h1>
+<h1 class="title"><span id="sec-dl" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Politiques économiques et délais</span></span></h1>
 </div>
 
 
@@ -206,10 +345,993 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Que vaut un bon remède qui arrive trop tard ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Un parapluie qui s’ouvre une heure après la pluie ne protège pas. Il gêne. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-dl" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-dl">Le problème : une route finie deux ans plus tard</h2>
+<p>En janvier, le pays va mal. Il manque <span class="math inline">\(40\)</span> de revenu. Karim a perdu son emploi. L’État décide d’agir : il votera une route, et cette route ajoutera exactement <span class="math inline">\(40\)</span>.</p>
+<p>Le calcul est juste. Mais il a fallu du temps pour voir la crise, pour voter, pour choisir l’entreprise, pour amener les machines. Quand les ouvriers arrivent enfin, deux ans ont passé. Le pays s’est guéri tout seul. Il a même <span class="math inline">\(40\)</span> de trop : on s’arrache les maçons, et les prix montent. La route ajoute ses <span class="math inline">\(40\)</span>. Cela fait <span class="math inline">\(80\)</span> de trop.</p>
+<blockquote class="blockquote">
+<p><strong>Un bon remède, à la bonne dose, donné trop tard : est-il inutile, ou fait-il du mal ?</strong></p>
+</blockquote>
+<p><em>Macroéconomie 1</em> avait montré une aide qui arrive « après la bataille ». Ce chapitre, le dernier du livre, répond en général : à partir de quel retard vaut-il mieux ne rien faire ? Et que fait-on quand on n’est sûr ni du mal, ni du remède ?</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>L’écart.</strong> On note <span class="math inline">\(x_t\)</span> l’écart entre le revenu de l’année <span class="math inline">\(t\)</span> et le revenu souhaité, <strong>si l’État ne fait rien</strong>. En moyenne, <span class="math inline">\(x\)</span> est nul. Sa variance est <span class="math inline">\(\sigma^2\)</span>.</p>
+<p><strong>La mémoire.</strong> Une mauvaise année est souvent suivie d’une année un peu moins mauvaise : <span class="math inline">\(x_{t} = 0{,}6\,x_{t-1}\)</span>, plus un choc nouveau que personne ne prévoit.</p>
+<p><strong>Le remède.</strong> L’État ajoute <span class="math inline">\(z_t\)</span>. Le pays vit donc <span class="math inline">\(x_t + z_t\)</span>.</p>
+<p><strong>La dose.</strong> Un dinar de route ajoute <span class="math inline">\(2\)</span> au revenu, en moyenne.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-dl-algerie" class="quarto-xref"><span>section 8.6</span></a> emploie des chiffres publiés.</p>
+</div>
+<p><strong>Les moyens du chapitre.</strong> La variance d’une somme, un minimum de fonction du second degré, un système linéaire et une équation à deux retards.</p>
+<p><strong>Statut des résultats.</strong> Quatre théorèmes, tous démontrés. On mesure le mal par la <strong>variance</strong> : un écart de <span class="math inline">\(80\)</span> y pèse quatre fois plus qu’un écart de <span class="math inline">\(40\)</span>, et un excès y pèse autant qu’un manque. C’est un choix, que l’on discutera.</p>
+<p>La <a href="#fig-dl-carte" class="quarto-xref">figure&nbsp;<span>8.1</span></a> donne le plan.</p>
+<div id="fig-dl-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dl-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/b4e2414332.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dl-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: Carte du chapitre. Le temps, puis le doute, puis les outils.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1952</span> <span class="lieu">La Haye</span>
+</div>
+<p>Jan Tinbergen écrit la théorie de la politique économique : des buts, des outils, et un système d’équations <span class="citation" data-cites="Tinbergen1952">(<a href="../references.html#ref-Tinbergen1952" role="doc-biblioref">Tinbergen, 1952</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1953</span> <span class="lieu">Chicago</span>
+</div>
+<p>Milton Friedman demande à quelle condition une politique <strong>stabilise</strong> vraiment. Sa réponse tient en une formule de variance <span class="citation" data-cites="Friedman1953">(<a href="../references.html#ref-Friedman1953" role="doc-biblioref">Friedman, 1953</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1954</span> <span class="lieu">Londres</span>
+</div>
+<p>A. W. Phillips, l’ingénieur du chapitre 2, montre qu’une politique trop forte et en retard fait osciller l’économie <span class="citation" data-cites="Phillips1954">(<a href="../references.html#ref-Phillips1954" role="doc-biblioref">Phillips, 1954</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1967</span> <span class="lieu">Yale</span>
+</div>
+<p>William Brainard prouve qu’il faut agir moins quand on connaît mal l’effet de son remède <span class="citation" data-cites="Brainard1967">(<a href="../references.html#ref-Brainard1967" role="doc-biblioref">Brainard, 1967</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2001</span> <span class="lieu">Washington</span>
+</div>
+<p>Athanasios Orphanides refait les décisions d’hier avec les chiffres d’hier, et non avec ceux d’aujourd’hui. Beaucoup changent de sens <span class="citation" data-cites="Orphanides2001">(<a href="../references.html#ref-Orphanides2001" role="doc-biblioref">Orphanides, 2001</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-dl-retards" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-dl-retards"><span class="header-section-number">8.1</span> Trois retards</h2>
+<section id="voir-décider-agir" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="voir-décider-agir"><span class="header-section-number">8.1.1</span> Voir, décider, agir</h3>
+<div id="def-dl-retards" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 8.1 (Les trois retards d’une politique)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>Le retard pour <strong>voir</strong> : du début du mal au jour où les chiffres le montrent.</li>
+<li>Le retard pour <strong>décider</strong> : le débat, le vote, le décret.</li>
+<li>Le retard pour <strong>agir</strong> : du décret au jour où le revenu bouge.</li>
+</ol>
+</div>
+<p>Les deux grandes politiques n’ont pas le même point faible. Une banque centrale décide en un matin, mais son taux met longtemps à agir : il faut que des entreprises empruntent, puis achètent, puis embauchent. L’État décide lentement, mais son argent agit dès qu’il est dépensé. Encore faut-il que le chantier soit prêt.</p>
+</section>
+<section id="ce-que-lon-sait-des-durées" class="level3" data-number="8.1.2">
+<h3 data-number="8.1.2" class="anchored" data-anchor-id="ce-que-lon-sait-des-durées"><span class="header-section-number">8.1.2</span> Ce que l’on sait des durées</h3>
+<p><em>Voir.</em> Aux États-Unis, un comité d’économistes date les récessions. Il publie sa décision quand il est sûr.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Quand apprend-on que la crise a commencé ?
+</div>
+<div id="tbl-dl-nber" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,25,22,28]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dl-nber-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;8.1: Cinq récessions américaines
+</figcaption>
+<div aria-describedby="tbl-dl-nber-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 22%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Début de la récession</th>
+<th style="text-align: left;">Annoncé le</th>
+<th style="text-align: right;">Retard, en mois</th>
+<th style="text-align: right;">Durée de la récession, en mois</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">juillet 1981</td>
+<td style="text-align: left;">6 janvier 1982</td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">juillet 1990</td>
+<td style="text-align: left;">25 avril 1991</td>
+<td style="text-align: right;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mars 2001</td>
+<td style="text-align: left;">26 novembre 2001</td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">décembre 2007</td>
+<td style="text-align: left;">1er décembre 2008</td>
+<td style="text-align: right;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">février 2020</td>
+<td style="text-align: left;">8 juin 2020</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Source : National Bureau of Economic Research, comité de datation <span class="citation" data-cites="NBER2021">(<a href="../references.html#ref-NBER2021" role="doc-biblioref">National Bureau of Economic Research, 2021</a>)</span>.</p>
+</div>
+<p>En moyenne, on attend près de <span class="math inline">\(8\)</span> mois. Trois fois sur cinq, le jour de l’annonce, la récession était finie, ou finissait le mois même. Bien sûr, un gouvernement n’attend pas ce comité, qui préfère être sûr plutôt que rapide. Mais ses premiers chiffres sont fragiles, on le verra.</p>
+<p><em>Agir.</em> Tomáš Havránek et Marek Rusnák ont réuni des dizaines d’études sur la politique monétaire. En moyenne, les prix répondent le plus fort <strong>vingt-neuf mois</strong> après la décision <span class="citation" data-cites="HavranekRusnak2013">(<a href="../references.html#ref-HavranekRusnak2013" role="doc-biblioref">Havránek et Rusnák, 2013</a>)</span>. Plus de deux ans.</p>
+</section>
+</section>
+<section id="sec-dl-tard" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="sec-dl-tard"><span class="header-section-number">8.2</span> Le remède qui arrive trop tard</h2>
+<section id="avoir-raison-ne-suffit-pas" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="avoir-raison-ne-suffit-pas"><span class="header-section-number">8.2.1</span> Avoir raison ne suffit pas</h3>
+<p>On commence par un cas simple, sans mémoire. Chaque année, l’écart vaut <span class="math inline">\(+40\)</span> ou <span class="math inline">\(-40\)</span>, une fois sur deux. L’État répond par <span class="math inline">\(-40\)</span> ou <span class="math inline">\(+40\)</span>. Il a raison avec la probabilité <span class="math inline">\(p\)</span>.</p>
+<div id="exm-dl-trois" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 8.1 (Avoir raison trois fois sur quatre)</strong></span> (Un État qui se trompe parfois.) À partir de quelle valeur de <span class="math inline">\(p\)</span> fait-il mieux que de ne rien faire ?</p>
+</div>
+<p><strong>Résolution.</strong> S’il a raison, il reste <span class="math inline">\(0\)</span>. S’il se trompe, il reste <span class="math inline">\(\pm 80\)</span>. Le mal moyen est <span class="math inline">\((1 - p) \times 80^2 = 6\,400\,(1 - p)\)</span>. Sans rien faire, il est <span class="math inline">\(40^2 = 1\,600\)</span>. Il faut <span class="math inline">\(6\,400\,(1 - p) &lt; 1\,600\)</span>, donc <span class="math inline">\(p &gt; 0{,}75\)</span>.</p>
+<p><strong>Résultat.</strong> Un État qui a raison deux fois sur trois aggrave les choses, alors qu’il a <strong>plus souvent raison que tort</strong>. Une erreur coûte quatre fois le mal que l’on voulait soigner.</p>
+</section>
+<section id="le-théorème-de-friedman" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="le-théorème-de-friedman"><span class="header-section-number">8.2.2</span> Le théorème de Friedman</h3>
+<div id="thm-dl-friedman" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 8.1 (Quand une politique stabilise-t-elle ?)</strong></span> On note <span class="math inline">\(\sigma_x\)</span> et <span class="math inline">\(\sigma_z\)</span> les écarts types de <span class="math inline">\(x\)</span> et de <span class="math inline">\(z\)</span>, et <span class="math inline">\(r\)</span> leur corrélation. La politique réduit la variance du revenu si et seulement si <span class="math display">\[r &lt; -\frac{\sigma_z}{2\,\sigma_x} .\]</span> La meilleure taille est <span class="math inline">\(\sigma_z = -r\,\sigma_x\)</span>. Il reste alors une part <span class="math inline">\(1 - r^2\)</span> de la variance.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><span class="math inline">\(V(x + z) = \sigma_x^2 + \sigma_z^2 + 2\,r\,\sigma_x\,\sigma_z\)</span>. C’est plus petit que <span class="math inline">\(\sigma_x^2\)</span> si et seulement si <span class="math inline">\(\sigma_z\,(\sigma_z + 2\,r\,\sigma_x) &lt; 0\)</span>, ce qui donne la condition. En fonction de <span class="math inline">\(\sigma_z\)</span>, c’est un trinôme, minimal en <span class="math inline">\(\sigma_z = -r\,\sigma_x\)</span> (si <span class="math inline">\(r &lt; 0\)</span>). On remplace : <span class="math inline">\(\sigma_x^2 + r^2 \sigma_x^2 - 2\,r^2 \sigma_x^2 = \sigma_x^2\,(1 - r^2)\)</span>.</p>
+</div>
+<p>On lit la condition. Si l’État veut effacer <strong>tout</strong> l’écart, il prend <span class="math inline">\(\sigma_z = \sigma_x\)</span>, et il lui faut <span class="math inline">\(r &lt; -0{,}5\)</span>. Il ne suffit pas que la corrélation soit négative. Plus on frappe fort, plus il faut viser juste.</p>
+</section>
+<section id="et-le-retard" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="et-le-retard"><span class="header-section-number">8.2.3</span> Et le retard ?</h3>
+<p>Le retard abîme la visée. L’État voit <span class="math inline">\(x_{t-L}\)</span>, l’écart d’il y a <span class="math inline">\(L\)</span> années, et répond <span class="math inline">\(z_t = -k\,x_{t-L}\)</span>, où <span class="math inline">\(k\)</span> est la dose.</p>
+<div id="thm-dl-retard" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 8.2 (Le prix d’un retard)</strong></span> L’écart a la mémoire <span class="math inline">\(\rho\)</span>, avec <span class="math inline">\(0 &lt; \rho &lt; 1\)</span> : <span class="math inline">\(x_t = \rho\,x_{t-1} + u_t\)</span>, où <span class="math inline">\(u_t\)</span> est un choc sans lien avec le passé. Alors une réponse de dose <span class="math inline">\(k\)</span>, en retard de <span class="math inline">\(L\)</span> années, laisse la part <span class="math display">\[v(k) = 1 - 2\,k\,\rho^L + k^2\]</span> de la variance. Elle aide si et seulement si <span class="math inline">\(k &lt; 2\,\rho^L\)</span>. La meilleure dose est <span class="math inline">\(k = \rho^L\)</span>, et il reste <span class="math inline">\(1 - \rho^{2L}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On remonte <span class="math inline">\(L\)</span> fois : <span class="math inline">\(x_t = \rho^L x_{t-L} + (\text{des chocs venus après } t - L)\)</span>. Ces chocs n’ont pas de lien avec <span class="math inline">\(x_{t-L}\)</span>, donc <span class="math inline">\(\operatorname{cov}(x_t, x_{t-L}) = \rho^L \sigma^2\)</span>. Ainsi <span class="math inline">\(V(x_t - k\,x_{t-L}) = \sigma^2 - 2\,k\,\rho^L \sigma^2 + k^2 \sigma^2\)</span>. Le trinôme <span class="math inline">\(v(k)\)</span> est plus petit que <span class="math inline">\(1\)</span> pour <span class="math inline">\(0 &lt; k &lt; 2\,\rho^L\)</span>, et minimal au milieu.</p>
+</div>
+<div id="exm-dl-retard" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 8.2 (La même route, de plus en plus tard)</strong></span> (Avec <span class="math inline">\(\rho = 0{,}6\)</span>.) Calculer ce qui reste de la variance avec la dose complète, <span class="math inline">\(k = 1\)</span>, puis avec la meilleure dose, pour un retard de <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span> et <span class="math inline">\(3\)</span> ans.</p>
+</div>
+<p><strong>Résolution.</strong> Dose complète : <span class="math inline">\(v = 2\,(1 - 0{,}6^L)\)</span>. Meilleure dose : <span class="math inline">\(k = 0{,}6^L\)</span> et <span class="math inline">\(v = 1 - 0{,}36^L\)</span>.</p>
+<div id="tbl-dl-retard" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[40,15,15,15,15]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dl-retard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;8.2: Ce que le retard fait au remède
+</figcaption>
+<div aria-describedby="tbl-dl-retard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Retard <span class="math inline">\(L\)</span>, en années</th>
+<th style="text-align: right;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Reste avec la dose complète</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(80\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{128\,\%}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{157\,\%}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Meilleure dose <span class="math inline">\(k\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}22\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Reste avec la meilleure dose</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(64\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(87\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(95\,\%\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> À l’heure, la route efface tout. Avec un an de retard, elle aide encore un peu. Avec <strong>deux</strong> ans, la même route, à la même dose, rend le pays <strong>plus</strong> instable que si l’on n’avait rien fait. Et même la dose la plus sage n’y peut presque plus rien : on ne soigne plus que <span class="math inline">\(13\,\%\)</span> du mal (<a href="#fig-dl-dose" class="quarto-xref">figure&nbsp;<span>8.2</span></a>).</p>
+<div id="fig-dl-dose" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dl-dose-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/d638fc7c12.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dl-dose-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: Une dose, trois retards. Sous la ligne pointillée, la politique aide ; au-dessus, elle fait du mal. Les points marquent la meilleure dose.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-dl-doute" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-dl-doute"><span class="header-section-number">8.3</span> Quand on n’est pas sûr de son remède</h2>
+<section id="deux-sortes-de-doute" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="deux-sortes-de-doute"><span class="header-section-number">8.3.1</span> Deux sortes de doute</h3>
+<p>L’État ne connaît pas l’avenir. Mais il ne connaît pas non plus <strong>sa propre force</strong>. Un dinar de route ajoute-t-il <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span> ou <span class="math inline">\(3\)</span> ? Au chapitre 7, l’effet allait de <span class="math inline">\(0\)</span> à <span class="math inline">\(2\)</span> selon une porte ouverte ou fermée.</p>
+<p>Ces deux doutes n’ont pas le même effet. Si le doute porte seulement sur l’avenir, on agit comme si l’on était sûr, avec la meilleure prévision (<a href="#exr-dl-t4" class="quarto-xref">exercice&nbsp;<span>8.4</span></a>). Si le doute porte sur le remède, il faut agir <strong>moins</strong>.</p>
+<div id="thm-dl-brainard" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 8.3 (Le principe de Brainard)</strong></span> Il manque <span class="math inline">\(e\)</span> au revenu. Un dinar de dépense ajoute <span class="math inline">\(m\)</span>, un nombre inconnu, de moyenne <span class="math inline">\(\mu &gt; 0\)</span> et d’écart type <span class="math inline">\(\sigma_m\)</span>. La dépense qui rend l’écart restant le plus petit en moyenne quadratique est <span class="math display">\[G^* = \frac{\mu\,e}{\mu^2 + \sigma_m^2} = \frac{e}{\mu} \times \frac{1}{1 + (\sigma_m/\mu)^2} .\]</span> Elle est <strong>plus petite</strong> que <span class="math inline">\(e/\mu\)</span>, et d’autant plus que le doute est grand.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><span class="math inline">\(\mathbb{E}\big[(e - m\,G)^2\big] = e^2 - 2\,\mu\,e\,G + (\mu^2 + \sigma_m^2)\,G^2\)</span>, car <span class="math inline">\(\mathbb{E}[m^2] = \mu^2 + \sigma_m^2\)</span>. C’est un trinôme en <span class="math inline">\(G\)</span>, minimal en <span class="math inline">\(G = \dfrac{\mu\,e}{\mu^2 + \sigma_m^2}\)</span>. On met <span class="math inline">\(\mu^2\)</span> en facteur au dénominateur.</p>
+</div>
+<div id="exm-dl-brainard" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 8.3 (Seize, et non vingt)</strong></span> (Il manque <span class="math inline">\(40\)</span>.) L’effet moyen est <span class="math inline">\(\mu = 2\)</span> et l’écart type <span class="math inline">\(\sigma_m = 1\)</span>. Quelle dépense choisir ? Comparer le mal attendu avec <span class="math inline">\(G = 0\)</span>, <span class="math inline">\(16\)</span> et <span class="math inline">\(20\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(G^* = \dfrac{2 \times 40}{4 + 1} = 16\)</span>. Le mal attendu est <span class="math inline">\((40 - 2G)^2 + G^2\)</span> : <span class="math inline">\(1\,600\)</span> pour <span class="math inline">\(G = 0\)</span> ; <span class="math inline">\(64 + 256 = 320\)</span> pour <span class="math inline">\(G = 16\)</span> ; <span class="math inline">\(0 + 400 = 400\)</span> pour <span class="math inline">\(G = 20\)</span>.</p>
+<p><strong>Résultat.</strong> Le ministre <strong>sait</strong> qu’en moyenne il manquera encore <span class="math inline">\(8\)</span>. Il s’arrête pourtant à <span class="math inline">\(16\)</span>. Un dinar de plus rapprocherait du but en moyenne, mais il porterait aussi le doute. Un médecin qui essaie un remède nouveau fait de même : il commence par une petite dose, et il regarde.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+« Agir moins » n’est pas « ne rien faire »
+</div>
+<p>Dans l’exemple, ne rien faire coûte cinq fois plus que la bonne dose. Et le principe a une limite : si un mal que l’on laisse <strong>grandit</strong> tout seul, la prudence peut demander d’agir plus fort. Ulf Söderström l’a montré quand le doute porte sur la mémoire de l’inflation <span class="citation" data-cites="Soderstrom2002">(<a href="../references.html#ref-Soderstrom2002" role="doc-biblioref">Söderström, 2002</a>)</span>.</p>
+</div>
+</section>
+</section>
+<section id="sec-dl-outils" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-dl-outils"><span class="header-section-number">8.4</span> Autant d’outils que de buts</h2>
+<section id="un-seul-marteau" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="un-seul-marteau"><span class="header-section-number">8.4.1</span> Un seul marteau</h3>
+<p>Un gouvernement n’a pas un but, mais plusieurs : du travail, des prix calmes, un coffre plein, des usines. Peut-on tout viser avec la même route ?</p>
+<div id="def-dl-buts" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 8.2 (Buts et outils)</strong></span> Un <strong>but</strong> est une grandeur que l’on veut amener à une valeur choisie. Un <strong>outil</strong> est une grandeur que l’on fixe soi-même. On note <span class="math inline">\(y\)</span> la liste des <span class="math inline">\(n\)</span> buts, <span class="math inline">\(u\)</span> celle des <span class="math inline">\(p\)</span> outils, et <span class="math inline">\(A\)</span> le tableau des effets : <span class="math inline">\(y = A\,u + y_0\)</span>, où <span class="math inline">\(y_0\)</span> est ce qui arriverait sans rien faire.</p>
+</div>
+<div id="thm-dl-tinbergen" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 8.4 (Le théorème de Tinbergen)</strong></span> On peut atteindre <strong>n’importe quels</strong> buts si et seulement si la matrice <span class="math inline">\(A\)</span> est de rang <span class="math inline">\(n\)</span>. Il faut donc au moins autant d’outils que de buts, et des outils qui agissent <strong>différemment</strong>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On cherche <span class="math inline">\(u\)</span> tel que <span class="math inline">\(A\,u = y^* - y_0\)</span>, pour tout <span class="math inline">\(y^*\)</span>. C’est possible pour tout second membre si et seulement si les colonnes de <span class="math inline">\(A\)</span> engendrent <span class="math inline">\(\mathbb{R}^n\)</span>, donc si le rang est <span class="math inline">\(n\)</span>. Or le rang ne dépasse pas le nombre de colonnes, <span class="math inline">\(p\)</span>. Il faut <span class="math inline">\(p \geq n\)</span>.</p>
+</div>
+<div id="exm-dl-outils" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 8.4 (Du revenu et des usines)</strong></span> (Pays fermé de <em>Macroéconomie 1</em>, où la banque centrale fixe le taux.) On a <span class="math inline">\(\Delta Y = 2{,}5\,\Delta G - 1\,250\,\Delta r\)</span> et <span class="math inline">\(\Delta I = -500\,\Delta r\)</span>. On veut <span class="math inline">\(20\)</span> de revenu en plus <strong>et</strong> <span class="math inline">\(10\)</span> d’investissement en plus. Quels outils ? Et si l’on ne peut que construire des routes ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math display">\[\begin{pmatrix} 2{,}5 &amp; -1\,250 \\ 0 &amp; -500 \end{pmatrix} \begin{pmatrix} \Delta G \\ \Delta r \end{pmatrix} = \begin{pmatrix} 20 \\ 10 \end{pmatrix} .\]</span> La seconde ligne donne <span class="math inline">\(\Delta r = -2\)</span> points. La première : <span class="math inline">\(2{,}5\,\Delta G + 25 = 20\)</span>, donc <span class="math inline">\(\Delta G = -2\)</span>.</p>
+<p>Avec les routes seules, <span class="math inline">\(\Delta I = 0\)</span> quoi que l’on fasse : le second but est hors d’atteinte.</p>
+<p><strong>Résultat.</strong> La réponse surprend : il faut dépenser un peu <strong>moins</strong>. Le taux travaille pour les deux buts, et il fait trop pour le premier. On ne règle pas les outils l’un après l’autre. On les règle <strong>ensemble</strong>.</p>
+<p>Et si l’État dit : « nous avons deux outils, les routes et les ponts » ? La matrice devient <span class="math inline">\(\begin{pmatrix} 2{,}5 &amp; 2{,}5 \\ 0 &amp; 0 \end{pmatrix}\)</span>, de rang <span class="math inline">\(1\)</span>. Deux marteaux ne font pas un tournevis.</p>
+<p>Ce théorème éclaire les deux derniers chapitres. Un change fixe avec un argent libre <strong>retire</strong> un outil, le taux. Le nombre de buts, lui, ne baisse pas.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+JT
+</div>
+<div class="p-nom">
+Jan Tinbergen
+</div>
+<div class="p-dates">
+1903 – 1994
+</div>
+<div class="p-lieux">
+La Haye, Leyde, Rotterdam
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Un physicien.</strong> Jan Tinbergen naît à La Haye, aîné de cinq enfants. À Leyde, il étudie la physique avec Paul Ehrenfest. Il est là quand Einstein et Bohr passent en visite. Mais il pense qu’il sera plus utile à la société comme économiste.</p>
+<p><strong>Un refus.</strong> Il ne veut pas porter les armes. À la place du service militaire, on l’envoie travailler quinze mois dans les bureaux d’une prison, à Rotterdam.</p>
+<p><strong>Une machine d’équations.</strong> En 1936, il écrit pour son pays l’un des premiers modèles chiffrés d’une économie entière. Il ne demande pas « que va-t-il se passer ? », mais « que faut-il <strong>faire</strong> pour que cela arrive ? ». De 1945 à 1955, il dirige le Bureau central du plan. Puis il se consacre aux pays pauvres.</p>
+<p><strong>Deux frères.</strong> En 1969, il partage avec Ragnar Frisch le premier prix d’économie en mémoire d’Alfred Nobel. Quatre ans plus tard, son frère Nikolaas reçoit le Nobel de médecine, pour ses travaux sur les animaux.</p>
+<p><strong>Lien avec le chapitre.</strong> Compter les outils avant de promettre les buts.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Tinbergen1952">Tinbergen (<a href="../references.html#ref-Tinbergen1952" role="doc-biblioref">1952</a>)</span>, et le portrait des deux frères par la Fondation Nobel <span class="citation" data-cites="NobelTinbergen">(<a href="../references.html#ref-NobelTinbergen" role="doc-biblioref">Fondation Nobel, 1999</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-dl-resiste" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-dl-resiste"><span class="header-section-number">8.5</span> Ce qui résiste</h2>
+<section id="le-remède-qui-nattend-personne" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="le-remède-qui-nattend-personne"><span class="header-section-number">8.5.1</span> Le remède qui n’attend personne</h3>
+<p>Il existe une politique sans retard. Quand le revenu baisse, l’impôt baisse le même mois, sans vote. C’est le <strong>stabilisateur automatique</strong> de <em>Macroéconomie 1</em>.</p>
+<div id="prp-dl-auto" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.1 (L’automatique contre la décision)</strong></span> Un amortisseur automatique absorbe une part <span class="math inline">\(a\)</span> de chaque écart. Il laisse <span class="math inline">\((1 - a)^2\)</span> de la variance. Il fait mieux que la meilleure décision prise avec <span class="math inline">\(L\)</span> années de retard si et seulement si <span class="math display">\[(1 - a)^2 &lt; 1 - \rho^{2L} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Il reste l’écart <span class="math inline">\((1 - a)\,x_t\)</span>, de variance <span class="math inline">\((1 - a)^2 \sigma^2\)</span>. On compare avec le <a href="#thm-dl-retard" class="quarto-xref">théorème&nbsp;<span>8.2</span></a>.</p>
+</div>
+<p>Dans notre pays de référence, un impôt de <span class="math inline">\(25\,\%\)</span> divisait le choc par deux : <span class="math inline">\(a = 0{,}5\)</span>, et il reste <span class="math inline">\(25\,\%\)</span> de la variance. La meilleure décision, avec un an de retard, en laissait <span class="math inline">\(64\,\%\)</span>. L’impôt n’est pas plus intelligent. Il est <strong>à l’heure</strong>.</p>
+</section>
+<section id="la-douche" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="la-douche"><span class="header-section-number">8.5.2</span> La douche</h3>
+<p>Jusqu’ici, l’État répondait à un écart qu’il n’avait pas modifié. En vérité, il voit un revenu qui contient déjà ses anciens remèdes. Son retard peut alors créer une <strong>oscillation</strong>.</p>
+<div id="prp-dl-douche" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 8.2 (Trop fort et trop tard)</strong></span> L’écart observé est <span class="math inline">\(x_t = \rho\,x_{t-1} - k\,x_{t-2}\)</span>, avec <span class="math inline">\(0 &lt; \rho &lt; 1\)</span> et <span class="math inline">\(k &gt; 0\)</span> : l’État répond à l’écart d’il y a deux ans, remèdes compris. L’écart revient vers zéro si et seulement si <span class="math inline">\(k &lt; 1\)</span>. Il oscille dès que <span class="math inline">\(k &gt; \rho^2/4\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On cherche <span class="math inline">\(x_t = \lambda^t\)</span> : <span class="math inline">\(\lambda^2 - \rho\,\lambda + k = 0\)</span>. Le produit des deux racines est <span class="math inline">\(k\)</span>. Si <span class="math inline">\(k &gt; \rho^2/4\)</span>, elles sont complexes conjuguées, de module <span class="math inline">\(\sqrt{k}\)</span> : le mouvement oscille, et s’éteint si et seulement si <span class="math inline">\(k &lt; 1\)</span>. Si <span class="math inline">\(k \leq \rho^2/4\)</span>, elles sont réelles, positives, de somme <span class="math inline">\(\rho &lt; 1\)</span> : toutes deux plus petites que <span class="math inline">\(1\)</span>, donc le mouvement s’éteint.</p>
+</div>
+<div id="tbl-dl-douche" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,11,11,12,12,12,12]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dl-douche-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;8.3: Un pays qui va mal, trois façons de répondre
+</figcaption>
+<div aria-describedby="tbl-dl-douche-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Année</th>
+<th style="text-align: right;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ne rien faire, <span class="math inline">\(k = 0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-14{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-8{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3{,}1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dose moyenne, <span class="math inline">\(k = 0{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+5{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+15{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+6{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3{,}8\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dose forte, <span class="math inline">\(k = 1{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-24\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+33{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+49{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-10{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-65{,}3\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+L’homme sous la douche
+</div>
+<p><strong>La scène.</strong> L’eau est froide. L’homme tourne le robinet vers le chaud. Rien ne vient. Il tourne encore. Soudain, l’eau brûle. Il tourne à fond vers le froid. Rien ne change. Il attend, et l’eau devient glacée.</p>
+<p><strong>Le sens.</strong> L’image est attribuée à Milton Friedman. L’homme n’est pas bête : à chaque instant, il corrige dans le bon sens. Son erreur est d’oublier l’eau qui est <strong>déjà dans le tuyau</strong>.</p>
+<p><strong>La même idée, en équations.</strong> Dès 1954, A. W. Phillips, qui savait construire des machines hydrauliques, l’écrit pour une économie entière. Une réponse trop forte et en retard crée des cycles que le pays n’avait pas.</p>
+<p><strong>Lien avec le chapitre.</strong> Dans le tableau, la dose forte transforme une crise de <span class="math inline">\(40\)</span>, qui guérissait seule, en une crise de <span class="math inline">\(65\)</span>, cinq ans plus tard.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Phillips1954">Phillips (<a href="../references.html#ref-Phillips1954" role="doc-biblioref">1954</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="les-chiffres-dhier" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="les-chiffres-dhier"><span class="header-section-number">8.5.3</span> Les chiffres d’hier</h3>
+<div class="enc enc-critique">
+<div class="enc-titre">
+« Ils auraient dû voir »
+</div>
+<p><strong>L’erreur.</strong> On prend les chiffres publiés aujourd’hui, on regarde une vieille décision, et l’on conclut : « ils se sont trompés ».</p>
+<p><strong>Pourquoi c’est une erreur.</strong> Ils n’avaient pas ces chiffres. Les comptes d’un pays sont publiés, puis corrigés, pendant des années. Athanasios Orphanides a retrouvé ce que la banque centrale américaine lisait vraiment au moment de décider. La même règle, nourrie avec les chiffres de l’époque ou avec ceux d’aujourd’hui, ne donne pas le même taux <span class="citation" data-cites="Orphanides2001">(<a href="../references.html#ref-Orphanides2001" role="doc-biblioref">Orphanides, 2001</a>)</span>.</p>
+<p><strong>Ce que l’on garde.</strong> Pour juger une décision, il faut les chiffres du jour de la décision. Et pour décider, il faut savoir que les chiffres du jour bougeront. C’est une raison de plus de choisir la petite dose de Brainard.</p>
+</div>
+</section>
+<section id="faut-il-donc-ne-jamais-agir" class="level3" data-number="8.5.4">
+<h3 data-number="8.5.4" class="anchored" data-anchor-id="faut-il-donc-ne-jamais-agir"><span class="header-section-number">8.5.4</span> Faut-il donc ne jamais agir ?</h3>
+<p>Non. Friedman en a tiré une règle : une monnaie qui grandit d’un pas régulier, et rien d’autre. D’autres en tirent des outils plus rapides : des projets étudiés <strong>avant</strong> la crise, prêts à partir ; des aides qui se déclenchent seules quand le chômage passe un seuil ; des dépenses qui s’arrêtent d’elles-mêmes. Et quand la crise est longue, le retard pèse moins : avec une mémoire de <span class="math inline">\(0{,}9\)</span>, une réponse en retard de deux ans efface encore <span class="math inline">\(66\,\%\)</span> de la variance. Le théorème ne dit pas « n’agissez pas ». Il dit : <strong>comparez la durée du mal et celle du remède</strong>.</p>
+</section>
+</section>
+<section id="sec-dl-algerie" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="sec-dl-algerie"><span class="header-section-number">8.6</span> Application : l’Algérie</h2>
+<section id="voir" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="voir"><span class="header-section-number">8.6.1</span> Voir</h3>
+<p>Au printemps 2025, la Banque mondiale prévoyait pour l’année en cours un déficit budgétaire de <span class="math inline">\(14{,}5\,\%\)</span> du PIB <span class="citation" data-cites="BM2025printemps">(<a href="../references.html#ref-BM2025printemps" role="doc-biblioref">Banque mondiale, 2025</a>)</span>. À l’automne 2026, elle l’estime à <span class="math inline">\(10{,}4\,\%\)</span> <span class="citation" data-cites="BM2026">(<a href="../references.html#ref-BM2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>. L’écart est de plus de quatre points, et la même estimation bougera peut-être encore. Personne n’a mal travaillé : des dividendes exceptionnels d’entreprises publiques sont arrivés, que l’on ne pouvait pas connaître. Un ministre qui aurait réglé ses dépenses au dixième près, au printemps, aurait réglé sur du sable.</p>
+</section>
+<section id="agir" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="agir"><span class="header-section-number">8.6.2</span> Agir</h3>
+<p>Voir une crise ne suffit pas. Il faut que le chantier commence, et qu’il finisse. Voici ce que l’on sait des chantiers de l’État.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Des chantiers plus longs et plus chers que prévu
+</div>
+<div id="tbl-dl-projets" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[72,28]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dl-projets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;8.4: Le prix des retards
+</figcaption>
+<div aria-describedby="tbl-dl-projets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 72%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Coût des réévaluations de projets publics</th>
+<th style="text-align: right;">Milliards de dinars</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">De 2005 à 2020, en tout</td>
+<td style="text-align: right;"><span class="math inline">\(8\,908\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dont, de 2010 à 2020</td>
+<td style="text-align: right;"><span class="math inline">\(5\,296\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Un groupe d’opérations contrôlées : budget de départ</td>
+<td style="text-align: right;"><span class="math inline">\(1\,247\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Les mêmes, après réévaluation</td>
+<td style="text-align: right;"><span class="math inline">\(2\,626\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Sources : ministre des Finances, puis Premier ministre, en 2021 <span class="citation" data-cites="ObservAlgerie2021 VingtQuatreHDZ2021">(<a href="../references.html#ref-VingtQuatreHDZ2021" role="doc-biblioref">24H DZ, 2021</a>; <a href="../references.html#ref-ObservAlgerie2021" role="doc-biblioref">ObservAlgérie, 2021</a>)</span> ; rapport de la Cour des comptes sur 2019, d’après la presse <span class="citation" data-cites="Liberte2021">(<a href="../references.html#ref-Liberte2021" role="doc-biblioref">Liberté, 2021</a>)</span>. Tous ces chiffres sont cités par la presse ; nous n’avons pas pu lire les documents eux-mêmes.</p>
+</div>
+<div id="exm-dl-projets" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 8.5 (Doubler le prix)</strong></span> (Les opérations contrôlées par la Cour des comptes.) De combien leur coût a-t-il augmenté, en pour cent ? Si les prix montent de <span class="math inline">\(5\,\%\)</span> par an, de combien trois ans de retard augmentent-ils un devis ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(2\,626/1\,247 = 2{,}11\)</span> : une hausse de <span class="math inline">\(111\,\%\)</span>. Trois ans de hausse des prix : <span class="math inline">\(1{,}05^3 = 1{,}16\)</span>, soit <span class="math inline">\(16\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Le retard seul n’explique donc pas le doublement. Le Premier ministre de l’époque donnait deux raisons : des projets mal étudiés au départ, et des délais mal maîtrisés. Pour notre sujet, la conséquence est simple. Un chantier que l’on n’a pas étudié ne peut pas servir à soigner une crise : il arrivera trop tard. Une étude faite d’avance est la vraie politique de relance.</p>
+</section>
+<section id="lamortisseur" class="level3" data-number="8.6.3">
+<h3 data-number="8.6.3" class="anchored" data-anchor-id="lamortisseur"><span class="header-section-number">8.6.3</span> L’amortisseur</h3>
+<p>Le stabilisateur automatique marche mal ici. En Algérie, une grande part des recettes vient du pétrole et du gaz : <span class="math inline">\(47\,\%\)</span> entre 2014 et 2024 <span class="citation" data-cites="BM2026">(<a href="../references.html#ref-BM2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>. Cet argent ne suit pas le revenu de Karim. Il suit un prix mondial. Le pays a donc construit un autre amortisseur : le <strong>Fonds de régulation des recettes</strong>. On y met l’argent des bonnes années.</p>
+<div id="exm-dl-fonds" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 8.6 (Un fonds rempli, puis vidé)</strong></span> (En milliards de dinars.) Fin 2022, le fonds contient <span class="math inline">\(1\,966\)</span>. En 2023, il reçoit <span class="math inline">\(1\,721\)</span> et donne <span class="math inline">\(1\,027\)</span>. En 2024, il reçoit <span class="math inline">\(328\)</span> et donne <span class="math inline">\(2\,988\)</span>. Combien reste-t-il à chaque fin d’année ?</p>
+</div>
+<p><strong>Résolution.</strong> Fin 2023 : <span class="math inline">\(1\,966 + 1\,721 - 1\,027 = 2\,660\)</span>. Fin 2024 : <span class="math inline">\(2\,660 + 328 - 2\,988 = 0\)</span>.</p>
+<p><strong>Résultat.</strong> Le fonds a fait son travail : sans lui, une grande part du déficit de 2024, <span class="math inline">\(14\,\%\)</span> du PIB, aurait dû être empruntée. Mais il l’a fait en une fois. L’année suivante, il n’y avait presque plus rien. La Banque mondiale note que ce fonds a surtout été utilisé au cas par cas, et recommande des <strong>règles</strong> : combien l’on met, combien l’on retire, et à quel prix du pétrole <span class="citation" data-cites="BM2026">(<a href="../references.html#ref-BM2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>. C’est l’idée de ce chapitre. Une règle est une décision prise d’avance. Elle n’a pas de retard.</p>
+</section>
+<section id="une-politique-qui-stabilise" class="level3" data-number="8.6.4">
+<h3 data-number="8.6.4" class="anchored" data-anchor-id="une-politique-qui-stabilise"><span class="header-section-number">8.6.4</span> Une politique qui stabilise ?</h3>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+L’investissement de l’État et le pétrole
+</div>
+<div id="tbl-dl-capital" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[45,11,11,11,11,11]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dl-capital-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;8.5: Cinq années
+</figcaption>
+<div aria-describedby="tbl-dl-capital-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Baril de Brent, en dollars</td>
+<td style="text-align: right;"><span class="math inline">\(69{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(97{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(80{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(78{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(67{,}4\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dépenses de capital, en % du PIB</td>
+<td style="text-align: right;"><span class="math inline">\(7{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10{,}5\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Croissance du PIB, en %</td>
+<td style="text-align: right;"><span class="math inline">\(3{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}8\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Source : Banque mondiale, automne 2026 <span class="citation" data-cites="BM2026">(<a href="../references.html#ref-BM2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>. 2025 : estimation.</p>
+</div>
+<p>La corrélation entre le prix du baril et la part de l’investissement public est <span class="math inline">\(r = -0{,}75\)</span>. L’État investit donc plus quand le pétrole baisse. Est-ce la preuve, d’après Friedman, qu’il stabilise ? <strong>Non</strong>, pour trois raisons.</p>
+<ol type="1">
+<li>Cinq points ne prouvent rien : avec cinq années tirées au hasard, on trouverait une corrélation aussi forte à peu près une fois sur sept.</li>
+<li>Quand le pétrole monte, le PIB monte, et une même dépense devient une plus petite <strong>part</strong> du PIB. La corrélation peut naître du dénominateur seul.</li>
+<li>Friedman parle de l’écart du revenu <strong>sans</strong> la politique. On ne l’observe jamais. On ne voit que le résultat.</li>
+</ol>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que cela apprend.</strong> Les trois retards du début du chapitre sont visibles : des chiffres qui bougent de quatre points, des projets dont le prix double, un fonds qui se vide en un an. Aucun ne se corrige avec plus d’argent. Ils se corrigent avec des études, des règles et des chiffres publiés vite.</p>
+<p><strong>Ce que cela ne dit pas.</strong> Que l’État algérien stabilise ou non son économie. Il faudrait des données plus longues, trimestrielles, et une façon de savoir ce qui serait arrivé sans lui. C’est un vrai sujet de mémoire.</p>
+</div>
+</section>
+</section>
+<section id="sec-dl-code" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="sec-dl-code"><span class="header-section-number">8.7</span> Vérifier en R, puis en Python</h2>
+<p>Les calculs sont faits. Le code les vérifie, puis il fabrique cent mille années d’une économie qui a de la mémoire, pour voir si le <a href="#thm-dl-retard" class="quarto-xref">théorème&nbsp;<span>8.2</span></a> dit vrai. R n’a besoin d’aucun paquet ; Python n’utilise que NumPy.</p>
+<section id="en-r" class="level3" data-number="8.7.1">
+<h3 data-number="8.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">8.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>L <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">complete  =</span> <span class="fu">round</span>(<span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> .<span class="dv">6</span><span class="sc">^</span>L), <span class="dv">2</span>),     <span class="co"># attendu : 0 .8 1.28 1.57</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>      <span class="at">dose      =</span> <span class="fu">round</span>(.<span class="dv">6</span><span class="sc">^</span>L, <span class="dv">2</span>),               <span class="co"># attendu : 1 .6 .36 .22</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>      <span class="at">meilleure =</span> <span class="fu">round</span>(<span class="dv">1</span> <span class="sc">-</span> .<span class="dv">36</span><span class="sc">^</span>L, <span class="dv">2</span>))          <span class="co"># attendu : 0 .64 .87 .95</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          [,1] [,2] [,3] [,4]
+complete     0 0.80 1.28 1.57
+dose         1 0.60 0.36 0.22
+meilleure    0 0.64 0.87 0.95</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1967</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fl">1e5</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">arima.sim</span>(<span class="fu">list</span>(<span class="at">ar =</span> .<span class="dv">6</span>), n))   <span class="co"># cent mille années</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>reste <span class="ot">&lt;-</span> <span class="cf">function</span>(k, L) {                      <span class="co"># x aujourd'hui, x il y a L ans</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  auj <span class="ot">&lt;-</span> x[(L <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span>n]; hier <span class="ot">&lt;-</span> x[<span class="dv">1</span><span class="sc">:</span>(n <span class="sc">-</span> L)]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">var</span>(auj <span class="sc">-</span> k <span class="sc">*</span> hier) <span class="sc">/</span> <span class="fu">var</span>(x)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">reste</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="fu">reste</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="fu">reste</span>(.<span class="dv">36</span>, <span class="dv">2</span>)), <span class="dv">2</span>)  <span class="co"># théorie : .8 1.28 .87</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.81 1.28 0.87</code></pre>
+</div>
+</div>
+<p>La simulation donne les mêmes nombres, à un centième près. Personne n’a dit à l’ordinateur la formule du théorème.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>brent   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">69.1</span>, <span class="fl">97.1</span>, <span class="fl">80.8</span>, <span class="fl">78.7</span>, <span class="fl">67.4</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>capital <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">7.7</span>, <span class="fl">6.1</span>, <span class="fl">8.6</span>, <span class="fl">9.3</span>, <span class="fl">10.5</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>test <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(brent, capital)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">r =</span> <span class="fu">unname</span>(test<span class="sc">$</span>estimate), <span class="at">p =</span> test<span class="sc">$</span>p.value), <span class="dv">2</span>)  <span class="co"># attendu : -.75 .15</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    r     p 
+-0.75  0.15 </code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="8.7.2">
+<h3 data-number="8.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">8.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mal(G, e<span class="op">=</span><span class="dv">40</span>, mu<span class="op">=</span><span class="dv">2</span>, sd<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Écart restant au carré, en moyenne."""</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (e <span class="op">-</span> mu <span class="op">*</span> G) <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> sd <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> G <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(mal(<span class="dv">0</span>), mal(<span class="dv">16</span>), mal(<span class="dv">20</span>))               <span class="co"># attendu : 1600 320 400</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">2.5</span>, <span class="op">-</span><span class="dv">1250</span>], [<span class="dv">0</span>, <span class="op">-</span><span class="dv">500</span>]])       <span class="co"># buts : revenu, investissement</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.solve(A, [<span class="dv">20</span>, <span class="dv">10</span>]))           <span class="co"># attendu : -2 et -0.02</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> np.array([[<span class="fl">2.5</span>, <span class="fl">2.5</span>], [<span class="dv">0</span>, <span class="dv">0</span>]])            <span class="co"># routes et ponts</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.matrix_rank(R))               <span class="co"># attendu : 1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1600 320 400
+[-2.   -0.02]
+1</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> douche(k, annees<span class="op">=</span><span class="dv">6</span>, rho<span class="op">=</span><span class="fl">.6</span>):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> [<span class="dv">0</span>, <span class="op">-</span><span class="dv">40</span>]</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(annees <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        x.append(rho <span class="op">*</span> x[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> k <span class="op">*</span> x[<span class="op">-</span><span class="dv">2</span>])</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">round</span>(x[<span class="dv">1</span>:], <span class="dv">1</span>).tolist()</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> (<span class="dv">0</span>, <span class="fl">.5</span>, <span class="fl">1.2</span>):</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(k, douche(k))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0 [-40.0, -24.0, -14.4, -8.6, -5.2, -3.1]
+0.5 [-40.0, -24.0, 5.6, 15.4, 6.4, -3.8]
+1.2 [-40.0, -24.0, 33.6, 49.0, -10.9, -65.3]</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-dl-synthese" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="sec-dl-synthese"><span class="header-section-number">8.8</span> Synthèse</h2>
+<div id="tbl-dl-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[29,29,23,19]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dl-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;8.6: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-dl-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 23%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Quand agir aide-t-il ?</td>
+<td style="text-align: left;">si <span class="math inline">\(r &lt; -\sigma_z/(2\sigma_x)\)</span></td>
+<td style="text-align: left;">on mesure par la variance</td>
+<td style="text-align: left;"><a href="#thm-dl-friedman" class="quarto-xref">théorème&nbsp;<span>8.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Que coûte un retard ?</td>
+<td style="text-align: left;">il reste <span class="math inline">\(1 - \rho^{2L}\)</span> au mieux</td>
+<td style="text-align: left;">mémoire <span class="math inline">\(\rho\)</span></td>
+<td style="text-align: left;"><a href="#thm-dl-retard" class="quarto-xref">théorème&nbsp;<span>8.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Et si l’on doute du remède ?</td>
+<td style="text-align: left;">on agit moins</td>
+<td style="text-align: left;">effet incertain</td>
+<td style="text-align: left;"><a href="#thm-dl-brainard" class="quarto-xref">théorème&nbsp;<span>8.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Combien d’outils ?</td>
+<td style="text-align: left;">autant que de buts</td>
+<td style="text-align: left;">effets différents</td>
+<td style="text-align: left;"><a href="#thm-dl-tinbergen" class="quarto-xref">théorème&nbsp;<span>8.4</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Décider, ou laisser faire l’impôt ?</td>
+<td style="text-align: left;">l’impôt est à l’heure</td>
+<td style="text-align: left;">il est assez fort</td>
+<td style="text-align: left;"><a href="#prp-dl-auto" class="quarto-xref">proposition&nbsp;<span>8.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Trop fort et trop tard ?</td>
+<td style="text-align: left;">le pays oscille</td>
+<td style="text-align: left;"><span class="math inline">\(k &gt; \rho^2/4\)</span></td>
+<td style="text-align: left;"><a href="#prp-dl-douche" class="quarto-xref">proposition&nbsp;<span>8.2</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Un bon remède donné trop tard peut faire du mal.</li>
+<li>Avoir raison plus souvent que tort ne suffit pas.</li>
+<li>Quand on doute de son remède, on commence par une petite dose.</li>
+<li>Un outil par but, et des outils différents.</li>
+<li>La meilleure politique est souvent celle que l’on a préparée avant.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> La route n’était pas mauvaise, et le calcul était juste. Mais elle répondait à une crise de deux ans d’âge. Le remède n’était pas inutile : il a ajouté <span class="math inline">\(40\)</span> à un excès de <span class="math inline">\(40\)</span>. Il aurait fallu une route déjà dessinée, une dose plus petite, ou un impôt qui baisse tout seul.</p>
+<section id="le-livre-en-une-page" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="le-livre-en-une-page">Le livre en une page</h3>
+<p><em>Macroéconomie 2</em> s’ouvrait sur une question : que se passe-t-il quand les prix bougent et que les frontières s’ouvrent ? Voici ce que l’on peut répondre.</p>
+<div id="tbl-dl-livre" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[12,38,50]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dl-livre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;8.7: Huit questions, huit réponses
+</figcaption>
+<div aria-describedby="tbl-dl-livre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 38%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Chapitre</th>
+<th style="text-align: left;">La question</th>
+<th style="text-align: left;">La réponse courte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Où est passé l’effet de la route ?</td>
+<td style="text-align: left;">dans les prix, quand les bras manquent</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Choisir un peu plus d’inflation ?</td>
+<td style="text-align: left;">un temps, pas pour toujours</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Tromper tout le monde, toujours ?</td>
+<td style="text-align: left;">non ; la confiance est un capital</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Pourquoi des chômeurs et des postes vides ?</td>
+<td style="text-align: left;">parce qu’il faut se chercher</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Que doit un pays au monde ?</td>
+<td style="text-align: left;">ce qu’il dépense de plus que son revenu</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Que vaut un dollar ?</td>
+<td style="text-align: left;">ce que l’on croit qu’il vaudra</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">La même route, frontières ouvertes ?</td>
+<td style="text-align: left;">cela dépend du change, et de la porte</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Un bon remède, trop tard ?</td>
+<td style="text-align: left;">parfois pire que rien</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Une idée revient partout. Dans <em>Macroéconomie 1</em>, l’État appuyait sur un bouton et le revenu montait. Ici, il y a <strong>quelqu’un en face</strong> : Nadia qui négocie son salaire, Samia qui place son argent, un vendeur de dattes, un étranger, et le temps. Chacun répond. Une politique n’est pas un bouton. C’est une conversation.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Pendant deux livres, le revenu <strong>souhaité</strong> est resté à <span class="math inline">\(400\)</span>. On a appris à ne pas s’en éloigner. Mais pourquoi <span class="math inline">\(400\)</span>, et pas <span class="math inline">\(4\,000\)</span> ? Pourquoi un pays devient-il riche, et un autre non ? Aucune politique de ce livre ne répond, car toutes parlent de l’écart, et aucune du niveau. C’est l’objet de <em>Macroéconomie 3 : croissance et choix dans le temps</em>.</p>
+</section>
+</section>
+<section id="sec-dl-questions" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="sec-dl-questions"><span class="header-section-number">8.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Quelle politique a le plus long retard pour décider ? Et pour agir ?</li>
+<li>Un ministre a eu raison six fois sur dix. A-t-il aidé le pays ?</li>
+<li>Pourquoi la meilleure dose diminue-t-elle quand le retard augmente ?</li>
+<li>Le doute sur l’avenir et le doute sur le remède ont-ils le même effet ?</li>
+<li>Un pays entre dans une union monétaire. Que dit Tinbergen ?</li>
+<li>Pourquoi un fonds pétrolier sans règle amortit-il moins bien ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Le budget pour décider, la monnaie pour agir, en général.</li>
+<li>Dans l’<a href="#exm-dl-trois" class="quarto-xref">exemple&nbsp;<span>8.1</span></a>, non : il faut plus de trois fois sur quatre, s’il frappe à pleine dose.</li>
+<li>Parce que l’écart d’hier ressemble de moins en moins à celui d’aujourd’hui. La dose suit la ressemblance, <span class="math inline">\(\rho^L\)</span>.</li>
+<li>Non. Le premier ne change pas la dose ; le second la réduit.</li>
+<li>Il perd deux outils, le taux et le change. Il doit renoncer à un but, ou trouver un autre outil : un budget commun, par exemple.</li>
+<li>Parce qu’on y puise quand le besoin est là, sans limite. Il se vide au premier choc, et il manque au second.</li>
+</ol>
+</section>
+<section id="sec-dl-exercices" class="level2" data-number="8.10">
+<h2 data-number="8.10" class="anchored" data-anchor-id="sec-dl-exercices"><span class="header-section-number">8.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre, et le livre.</p>
+<section id="démontrer" class="level3" data-number="8.10.1">
+<h3 data-number="8.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">8.10.1</span> Démontrer</h3>
+<div id="exr-dl-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.1 (Trois fois sur quatre, encore)</strong></span> Dans l’<a href="#exm-dl-trois" class="quarto-xref">exemple&nbsp;<span>8.1</span></a>, montrer que la corrélation est <span class="math inline">\(r = 1 - 2p\)</span>. Retrouver la condition <span class="math inline">\(p &gt; 0{,}75\)</span> avec le <a href="#thm-dl-friedman" class="quarto-xref">théorème&nbsp;<span>8.1</span></a>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(x\)</span> et <span class="math inline">\(z\)</span> valent <span class="math inline">\(\pm 40\)</span>, de moyenne nulle. <span class="math inline">\(x\,z = -1\,600\)</span> avec la probabilité <span class="math inline">\(p\)</span>, et <span class="math inline">\(+1\,600\)</span> sinon : <span class="math inline">\(r = -p + (1 - p) = 1 - 2p\)</span>. Comme <span class="math inline">\(\sigma_z = \sigma_x\)</span>, il faut <span class="math inline">\(1 - 2p &lt; -0{,}5\)</span>, donc <span class="math inline">\(p &gt; 0{,}75\)</span>.</p>
+<div id="exr-dl-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.2 (Le retard à ne pas dépasser)</strong></span> On répond à pleine dose, <span class="math inline">\(k = 1\)</span>. Montrer que la politique aide si et seulement si <span class="math inline">\(L &lt; \dfrac{\ln 2}{-\ln \rho}\)</span>. Calculer cette limite pour <span class="math inline">\(\rho = 0{,}6\)</span> et <span class="math inline">\(\rho = 0{,}9\)</span>. Quel est son sens ?</p>
+</div>
+<p><strong>Solution.</strong> Il faut <span class="math inline">\(1 &lt; 2\,\rho^L\)</span>, donc <span class="math inline">\(\rho^L &gt; 1/2\)</span> ; on prend le logarithme, avec <span class="math inline">\(\ln \rho &lt; 0\)</span>. Pour <span class="math inline">\(0{,}6\)</span> : <span class="math inline">\(1{,}4\)</span> an. Pour <span class="math inline">\(0{,}9\)</span> : <span class="math inline">\(6{,}6\)</span> ans. C’est la <strong>demi-vie</strong> de l’écart, le temps qu’il met à fondre de moitié. La pleine dose n’aide que si l’on agit avant que la moitié du mal soit partie toute seule.</p>
+<div id="exr-dl-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.3 (Prévoir au lieu d’attendre)</strong></span> Au lieu de répondre à l’écart passé, l’État répond à une prévision <span class="math inline">\(f_t\)</span> : <span class="math inline">\(z_t = -f_t\)</span>, avec <span class="math inline">\(x_t = f_t + \varepsilon_t\)</span> et <span class="math inline">\(\operatorname{cov}(f, \varepsilon) = 0\)</span>. Que reste-t-il de la variance ? Comparer avec un retard de <span class="math inline">\(L\)</span> ans.</p>
+</div>
+<p><strong>Solution.</strong> Il reste <span class="math inline">\(V(\varepsilon) = (1 - R^2)\,\sigma^2\)</span>, où <span class="math inline">\(R^2\)</span> est la qualité de la prévision. La meilleure réponse au passé correspond à la prévision <span class="math inline">\(f_t = \rho^L x_{t-L}\)</span>, de <span class="math inline">\(R^2 = \rho^{2L}\)</span>. Un bon modèle de prévision est donc une façon de <strong>raccourcir le retard</strong>. Il n’aide que s’il fait mieux que le simple souvenir.</p>
+<div id="exr-dl-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.4 (Le doute qui ne change rien)</strong></span> L’effet <span class="math inline">\(m\)</span> est connu, mais l’écart <span class="math inline">\(e\)</span> ne l’est pas : on sait seulement que sa moyenne est <span class="math inline">\(\bar e\)</span> et sa variance <span class="math inline">\(v\)</span>. Montrer que la meilleure dépense est <span class="math inline">\(\bar e/m\)</span>, comme si l’on était sûr.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\mathbb{E}\big[(e - m\,G)^2\big] = v + (\bar e - m\,G)^2\)</span>. La variance <span class="math inline">\(v\)</span> ne dépend pas de <span class="math inline">\(G\)</span>. Le minimum est en <span class="math inline">\(G = \bar e/m\)</span>. Ce doute fait du mal, mais agir n’y ajoute rien. Chez Brainard, au contraire, chaque dinar <strong>apporte</strong> du doute avec lui.</p>
+<div id="exr-dl-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.5 (Ne pas mettre tous ses œufs dans le même panier)</strong></span> Deux outils ont chacun un effet de moyenne <span class="math inline">\(\mu\)</span> et d’écart type <span class="math inline">\(\sigma_m\)</span>, sans lien entre eux. Montrer que l’on doit dépenser autant dans les deux, <span class="math inline">\(G = \dfrac{\mu\,e}{2\mu^2 + \sigma_m^2}\)</span> chacun, et que le mal restant est plus petit qu’avec un seul outil.</p>
+</div>
+<p><strong>Solution.</strong> Le mal est <span class="math inline">\((e - \mu(G_1 + G_2))^2 + \sigma_m^2(G_1^2 + G_2^2)\)</span>. À somme donnée, <span class="math inline">\(G_1^2 + G_2^2\)</span> est minimal si <span class="math inline">\(G_1 = G_2\)</span>. On minimise ensuite en <span class="math inline">\(G\)</span>. Le mal restant est <span class="math inline">\(\dfrac{\sigma_m^2\,e^2}{2\mu^2 + \sigma_m^2}\)</span>, au lieu de <span class="math inline">\(\dfrac{\sigma_m^2\,e^2}{\mu^2 + \sigma_m^2}\)</span>. Tinbergen demandait <strong>au moins</strong> autant d’outils que de buts. Quand on doute, un outil de trop n’est pas de trop.</p>
+<div id="exr-dl-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.6 (Un outil de trop)</strong></span> On a un but et deux outils : <span class="math inline">\(y = a_1 u_1 + a_2 u_2\)</span>, avec <span class="math inline">\(a_1, a_2 \neq 0\)</span>. Décrire toutes les solutions de <span class="math inline">\(y = y^*\)</span>. Comment choisir ?</p>
+</div>
+<p><strong>Solution.</strong> Une droite : <span class="math inline">\(u_2 = (y^* - a_1 u_1)/a_2\)</span>, avec <span class="math inline">\(u_1\)</span> libre. Le but ne suffit pas à choisir. On ajoute alors un second but, comme le coût ou l’inégalité. L’abondance d’outils n’est pas un problème, c’est une liberté.</p>
+<div id="exr-dl-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.7 (La dose qui ne fait pas osciller)</strong></span> Dans la <a href="#prp-dl-douche" class="quarto-xref">proposition&nbsp;<span>8.2</span></a>, l’écart part de <span class="math inline">\(x_0 &lt; 0\)</span> et <span class="math inline">\(x_1 = \rho\,x_0\)</span>. Montrer que si <span class="math inline">\(k \leq \rho^2/4\)</span>, il ne change jamais de signe.</p>
+</div>
+<p><strong>Solution.</strong> On pose <span class="math inline">\(q_t = x_{t}/x_{t-1}\)</span>, avec <span class="math inline">\(q_1 = \rho\)</span> et <span class="math inline">\(q_{t+1} = \rho - k/q_t\)</span>. Si <span class="math inline">\(q_t \geq \rho/2\)</span>, alors <span class="math inline">\(q_{t+1} \geq \rho - \dfrac{2k}{\rho} \geq \rho - \dfrac{\rho}{2} = \dfrac{\rho}{2}\)</span>. Comme <span class="math inline">\(q_1 = \rho \geq \rho/2\)</span>, tous les rapports sont positifs. Avec <span class="math inline">\(\rho = 0{,}6\)</span>, la limite est <span class="math inline">\(k = 0{,}09\)</span> : très petite.</p>
+<div id="exr-dl-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.8 (Le budget de l’amortisseur)</strong></span> Un impôt automatique prend <span class="math inline">\(t\)</span> sur chaque dinar de revenu. Montrer que le déficit qu’il crée pendant la crise est rendu pendant l’excès, si l’écart est nul en moyenne. Que se passe-t-il si le revenu normal baisse sans qu’on le sache ?</p>
+</div>
+<p><strong>Solution.</strong> L’écart de recettes est <span class="math inline">\(t\,x_t\)</span>, de somme <span class="math inline">\(t\sum x_t\)</span>, nulle en moyenne. Si le revenu normal a baissé, les <span class="math inline">\(x_t\)</span> mesurés avec l’ancien sont négatifs en moyenne : le déficit reste, année après année, et devient une dette. L’automatique est à l’heure, mais il ne sait pas distinguer une crise d’un déclin.</p>
+<div id="exr-dl-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.9 (Fausse alerte)</strong></span> Un signal annonce une crise de <span class="math inline">\(40\)</span>. Elle est vraie avec la probabilité <span class="math inline">\(p\)</span> ; sinon, l’écart est nul. L’État ajoute <span class="math inline">\(z\)</span> au revenu. Quelle valeur de <span class="math inline">\(z\)</span> rend le mal moyen le plus petit ?</p>
+</div>
+<p><strong>Solution.</strong> Mal : <span class="math inline">\(p\,(z - 40)^2 + (1 - p)\,z^2 = z^2 - 80\,p\,z + 1\,600\,p\)</span>. Minimum en <span class="math inline">\(z = 40\,p\)</span>. La dose est proportionnelle à la <strong>confiance</strong> que l’on a dans le signal. À <span class="math inline">\(50\,\%\)</span>, on ajoute <span class="math inline">\(20\)</span>, et l’on attend le chiffre suivant.</p>
+</section>
+<section id="calculer" class="level3" data-number="8.10.2">
+<h3 data-number="8.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">8.10.2</span> Calculer</h3>
+<div id="exr-dl-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.10 (Le comité)</strong></span> Avec le <a href="#tbl-dl-nber" class="quarto-xref">tableau&nbsp;<span>8.1</span></a>, calculer le retard moyen. Dans combien de cas la récession était-elle finie le jour de l’annonce, ou le mois même ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\((6 + 9 + 8 + 12 + 4)/5 = 7{,}8\)</span> mois. Trois cas : 1990 (huit mois de récession, neuf de retard), 2001 (huit et huit) et 2020 (deux et quatre).</p>
+<div id="exr-dl-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.11 (Six fois sur dix, huit fois sur dix)</strong></span> Dans l’<a href="#exm-dl-trois" class="quarto-xref">exemple&nbsp;<span>8.1</span></a>, calculer la part de la variance qui reste pour <span class="math inline">\(p = 0{,}6\)</span>, <span class="math inline">\(0{,}8\)</span> et <span class="math inline">\(0{,}95\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(4\,(1 - p)\)</span> : <span class="math inline">\(160\,\%\)</span>, <span class="math inline">\(80\,\%\)</span>, <span class="math inline">\(20\,\%\)</span>. Entre un ministre qui a raison six fois sur dix et un autre huit fois sur dix, il n’y a pas une petite différence : le premier nuit, le second aide.</p>
+<div id="exr-dl-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.12 (Une crise plus longue)</strong></span> <span class="math inline">\(\rho = 0{,}8\)</span>. Refaire le <a href="#tbl-dl-retard" class="quarto-xref">tableau&nbsp;<span>8.2</span></a> pour <span class="math inline">\(L = 1\)</span> et <span class="math inline">\(L = 2\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Dose complète : <span class="math inline">\(40\,\%\)</span> et <span class="math inline">\(72\,\%\)</span>. Meilleures doses : <span class="math inline">\(0{,}8\)</span> et <span class="math inline">\(0{,}64\)</span> ; il reste <span class="math inline">\(36\,\%\)</span> et <span class="math inline">\(59\,\%\)</span>. Quand le mal dure, même un remède en retard est utile.</p>
+<div id="exr-dl-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.13 (Une autre dose)</strong></span> Il manque <span class="math inline">\(30\)</span> ; <span class="math inline">\(\mu = 1{,}5\)</span> et <span class="math inline">\(\sigma_m = 0{,}5\)</span>. Calculer <span class="math inline">\(G^*\)</span>, l’écart moyen qui reste, et le mal attendu. Comparer avec <span class="math inline">\(G = 20\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(G^* = 45/2{,}5 = 18\)</span> ; il reste <span class="math inline">\(30 - 27 = 3\)</span> en moyenne ; mal : <span class="math inline">\(9 + 0{,}25 \times 324 = 90\)</span>. Avec <span class="math inline">\(20\)</span> : <span class="math inline">\(0 + 0{,}25 \times 400 = 100\)</span>.</p>
+<div id="exr-dl-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.14 (Deux buts, encore)</strong></span> Avec la matrice de l’<a href="#exm-dl-outils" class="quarto-xref">exemple&nbsp;<span>8.4</span></a>, trouver <span class="math inline">\(\Delta G\)</span> et <span class="math inline">\(\Delta r\)</span> pour : (a) <span class="math inline">\(+10\)</span> de revenu, investissement inchangé ; (b) <span class="math inline">\(+15\)</span> d’investissement, revenu inchangé.</p>
+</div>
+<p><strong>Solution.</strong> <em>(a)</em> <span class="math inline">\(\Delta r = 0\)</span>, <span class="math inline">\(\Delta G = 4\)</span>. <em>(b)</em> <span class="math inline">\(\Delta r = -3\)</span> points ; <span class="math inline">\(2{,}5\,\Delta G + 37{,}5 = 0\)</span>, donc <span class="math inline">\(\Delta G = -15\)</span>. Pour plus d’usines sans surchauffe, il faut moins de routes.</p>
+<div id="exr-dl-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.15 (Sous la douche)</strong></span> <span class="math inline">\(\rho = 0{,}6\)</span>, <span class="math inline">\(k = 0{,}8\)</span>, <span class="math inline">\(x_0 = -40\)</span> et <span class="math inline">\(x_1 = -24\)</span>. Calculer <span class="math inline">\(x_2\)</span>, <span class="math inline">\(x_3\)</span> et <span class="math inline">\(x_4\)</span>. L’écart finira-t-il par s’éteindre ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(x_2 = -14{,}4 + 32 = 17{,}6\)</span> ; <span class="math inline">\(x_3 = 10{,}6 + 19{,}2 = 29{,}8\)</span> ; <span class="math inline">\(x_4 = 17{,}9 - 14{,}1 = 3{,}8\)</span>. Oui, car <span class="math inline">\(k &lt; 1\)</span>, mais lentement : l’ampleur est multipliée par <span class="math inline">\(\sqrt{0{,}8} = 0{,}89\)</span> chaque année, contre <span class="math inline">\(0{,}6\)</span> si l’on ne fait rien.</p>
+<div id="exr-dl-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.16 (Deux outils incertains)</strong></span> Il manque <span class="math inline">\(40\)</span>. On a deux outils, chacun avec <span class="math inline">\(\mu = 2\)</span> et <span class="math inline">\(\sigma_m = 1\)</span>. Combien dépenser dans chacun ? Quel mal reste-t-il ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(G = 80/9 = 8{,}9\)</span> dans chacun, soit <span class="math inline">\(17{,}8\)</span> en tout. Il reste <span class="math inline">\(1\,600/9 = 178\)</span>, au lieu de <span class="math inline">\(320\)</span> avec un seul outil.</p>
+<div id="exr-dl-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.17 (La règle d’un fonds)</strong></span> Un pays vend <span class="math inline">\(500\)</span> millions de barils par an. Sa règle : au-dessus de <span class="math inline">\(60\)</span> dollars, l’écart va au fonds ; au-dessous, le fonds paie. Les prix sont <span class="math inline">\(97\)</span>, <span class="math inline">\(81\)</span>, <span class="math inline">\(79\)</span>, <span class="math inline">\(67\)</span> puis <span class="math inline">\(55\)</span> dollars. Combien contient le fonds après cinq ans, en milliards ? Combien d’années à <span class="math inline">\(40\)</span> dollars peut-il couvrir ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(18{,}5 + 10{,}5 + 9{,}5 + 3{,}5 - 2{,}5 = 39{,}5\)</span> milliards. À <span class="math inline">\(40\)</span> dollars, il paie <span class="math inline">\(10\)</span> par an : presque quatre ans. (Le prix de référence de <span class="math inline">\(60\)</span> dollars est celui du budget algérien d’après la Banque mondiale ; les barils sont inventés.)</p>
+<div id="exr-dl-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.18 (L’automatique d’abord, la décision ensuite)</strong></span> Un impôt absorbe la moitié de chaque écart. Sur ce qui reste, l’État répond avec un an de retard et la meilleure dose (<span class="math inline">\(\rho = 0{,}6\)</span>). Quelle part de la variance reste-t-il ? Et si l’État agissait seul ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(0{,}25 \times 0{,}64 = 0{,}16\)</span>. L’État seul laissait <span class="math inline">\(0{,}64\)</span>. L’impôt seul, <span class="math inline">\(0{,}25\)</span>. Ce n’est pas l’un <strong>ou</strong> l’autre : le premier travaille pendant que le second réfléchit.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="8.10.3">
+<h3 data-number="8.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">8.10.3</span> Sujets d’examen</h3>
+<div id="exr-dl-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.19 (Sujet 1 (1 h 30))</strong></span> L’écart du revenu a la mémoire <span class="math inline">\(\rho = 0{,}7\)</span>.</p>
+<ol type="1">
+<li>L’État répond à pleine dose, avec un an, puis deux ans de retard. Que reste-t-il de la variance ? Conclure.</li>
+<li>Calculer les meilleures doses et ce qu’elles laissent.</li>
+<li>Il manque <span class="math inline">\(60\)</span>. Un dinar de dépense ajoute <span class="math inline">\(2\)</span> en moyenne, avec un écart type de <span class="math inline">\(0{,}5\)</span>. Quelle dépense choisir ?</li>
+<li><span class="math inline">\(\Delta Y = 2\,\Delta G - 800\,\Delta r\)</span> et <span class="math inline">\(\Delta I = -400\,\Delta r\)</span>. On veut <span class="math inline">\(\Delta Y = 10\)</span> et <span class="math inline">\(\Delta I = 8\)</span>. Trouver les outils.</li>
+<li>Un impôt absorbe <span class="math inline">\(30\,\%\)</span> de chaque écart. Fait-il mieux que la meilleure décision prise deux ans trop tard ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> <em>1.</em> <span class="math inline">\(2\,(1 - 0{,}7) = 60\,\%\)</span> ; <span class="math inline">\(2\,(1 - 0{,}49) = 102\,\%\)</span>. À un an, la route aide. À deux ans, elle nuit, de peu.</p>
+<p><em>2.</em> <span class="math inline">\(0{,}7\)</span> et <span class="math inline">\(0{,}49\)</span> ; il reste <span class="math inline">\(51\,\%\)</span> et <span class="math inline">\(76\,\%\)</span>.</p>
+<p><em>3.</em> <span class="math inline">\(G^* = 120/4{,}25 = 28{,}2\)</span>, au lieu de <span class="math inline">\(30\)</span>. Le doute est petit, la prudence aussi.</p>
+<p><em>4.</em> <span class="math inline">\(\Delta r = -2\)</span> points ; <span class="math inline">\(2\,\Delta G + 16 = 10\)</span>, donc <span class="math inline">\(\Delta G = -3\)</span>.</p>
+<p><em>5.</em> Oui : <span class="math inline">\(0{,}7^2 = 49\,\%\)</span>, contre <span class="math inline">\(76\,\%\)</span>. Un petit amortisseur à l’heure bat une bonne décision en retard.</p>
+<div id="exr-dl-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 8.20 (Sujet 2 : commentaire (1 h 30))</strong></span> « Le plan de relance a été voté en trois semaines. Les retards dont parlent les manuels n’existent donc plus. » Discuter, avec des exemples algériens.</p>
+</div>
+<p><strong>Éléments de solution.</strong> <em>a.</em> Le vote n’est qu’un retard sur trois (<a href="#def-dl-retards" class="quarto-xref">définition&nbsp;<span>8.1</span></a>). <em>b.</em> Avant le vote, il a fallu voir la crise : aux États-Unis, on la date avec huit mois de retard en moyenne, et les premiers chiffres sont corrigés ensuite ; en Algérie, la prévision du déficit de 2025 a bougé de quatre points. <em>c.</em> Après le vote, il faut des projets prêts. Les réévaluations ont coûté <span class="math inline">\(8\,908\)</span> milliards de dinars de 2005 à 2020, et le gouvernement lui-même a cité des études insuffisantes et des délais mal maîtrisés. <em>d.</em> Le <a href="#thm-dl-retard" class="quarto-xref">théorème&nbsp;<span>8.2</span></a> : ce qui compte est la somme des retards, comparée à la mémoire du mal. <em>e.</em> Trois semaines au lieu de six mois, c’est donc un vrai progrès si le reste suit. <em>f.</em> Que faire ? Des projets étudiés d’avance, une dose prudente (<a href="#thm-dl-brainard" class="quarto-xref">théorème&nbsp;<span>8.3</span></a>), un fonds avec une règle, des amortisseurs automatiques. <em>g.</em> Tous les plans ne sont pas des chantiers : un virement aux familles agit vite. <em>h.</em> Conclusion : voter vite est nécessaire, et ne suffit pas.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-VingtQuatreHDZ2021" class="csl-entry" role="listitem">
+24H DZ. (2021). <em><span>La réévaluation des projets publics a coûté plus de 8&nbsp;900 milliards de dinars en seize ans</span></em>. Septembre. <a href="https://www.24hdz.dz/reevaluation-projets-publics-seize-ans/">https://www.24hdz.dz/reevaluation-projets-publics-seize-ans/</a>
+</div>
+<div id="ref-BM2025printemps" class="csl-entry" role="listitem">
+Banque mondiale. (2025). <em><span>Algérie : rapport de suivi de la situation économique, printemps 2025</span></em>. Banque mondiale, Washington. <a href="https://us-algeria.org/pdf/25-World%20Bank%20Algeria%20Economic%20Report%202025.pdf">https://us-algeria.org/pdf/25-World%20Bank%20Algeria%20Economic%20Report%202025.pdf</a>
+</div>
+<div id="ref-BM2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Algérie : rapport de suivi de la situation économique, automne 2026</span></em>. Banque mondiale, Washington. <a href="https://documents1.worldbank.org/curated/en/099808311172622288/pdf/IDU-db65407d-7545-4922-bc83-0d9fc34ee3be.pdf">https://documents1.worldbank.org/curated/en/099808311172622288/pdf/IDU-db65407d-7545-4922-bc83-0d9fc34ee3be.pdf</a>
+</div>
+<div id="ref-Brainard1967" class="csl-entry" role="listitem">
+Brainard, W. C. (1967). <span>Uncertainty and the Effectiveness of Policy</span>. <em>American Economic Review</em>, <em>57</em>(2), 411‑425.
+</div>
+<div id="ref-NobelTinbergen" class="csl-entry" role="listitem">
+Fondation Nobel. (1999). <em><span>The Tinbergen brothers</span></em>. Par Auke R. Leen, en ligne. <a href="https://www.nobelprize.org/prizes/themes/the-tinbergen-brothers/">https://www.nobelprize.org/prizes/themes/the-tinbergen-brothers/</a>
+</div>
+<div id="ref-Friedman1953" class="csl-entry" role="listitem">
+Friedman, M. (1953). <span>The Effects of a Full-Employment Policy on Economic Stability: A Formal Analysis</span>. Dans <em><span>Essays in Positive Economics</span></em> (p. 117‑132). University of Chicago Press.
+</div>
+<div id="ref-HavranekRusnak2013" class="csl-entry" role="listitem">
+Havránek, T., et Rusnák, M. (2013). <span>Transmission Lags of Monetary Policy: A Meta-Analysis</span>. <em>International Journal of Central Banking</em>, <em>9</em>(4), 39‑75.
+</div>
+<div id="ref-Liberte2021" class="csl-entry" role="listitem">
+Liberté. (2021). <em><span>Rapport de la Cour des comptes : des projets d’équipement réévalués à 900&nbsp;%</span></em>. Presse. <a href="https://liberte-algerie.com/actualite/des-projets-d-equipement-reevalues-a-900-369404">https://liberte-algerie.com/actualite/des-projets-d-equipement-reevalues-a-900-369404</a>
+</div>
+<div id="ref-NBER2021" class="csl-entry" role="listitem">
+National Bureau of Economic Research. (2021). <em><span>Business Cycle Dating Committee Announcements</span></em>. <a href="https://www.nber.org/research/business-cycle-dating/business-cycle-dating-committee-announcements">https://www.nber.org/research/business-cycle-dating/business-cycle-dating-committee-announcements</a>
+</div>
+<div id="ref-ObservAlgerie2021" class="csl-entry" role="listitem">
+ObservAlgérie. (2021). <em><span>Algérie : la réévaluation des projets a coûté plus de 5&nbsp;200 milliards au Trésor public</span></em>. 31 janvier. <a href="https://observalgerie.com/2021/01/31/economie/algerie-la-reevaluation-des-projets-a-coute-plus-de-5200-milliards-au-tresor-public/">https://observalgerie.com/2021/01/31/economie/algerie-la-reevaluation-des-projets-a-coute-plus-de-5200-milliards-au-tresor-public/</a>
+</div>
+<div id="ref-Orphanides2001" class="csl-entry" role="listitem">
+Orphanides, A. (2001). <span>Monetary Policy Rules Based on Real-Time Data</span>. <em>American Economic Review</em>, <em>91</em>(4), 964‑985. <a href="https://doi.org/10.1257/aer.91.4.964">https://doi.org/10.1257/aer.91.4.964</a>
+</div>
+<div id="ref-Phillips1954" class="csl-entry" role="listitem">
+Phillips, A. W. (1954). <span>Stabilisation Policy in a Closed Economy</span>. <em>The Economic Journal</em>, <em>64</em>(254), 290‑323. <a href="https://doi.org/10.2307/2226835">https://doi.org/10.2307/2226835</a>
+</div>
+<div id="ref-Soderstrom2002" class="csl-entry" role="listitem">
+Söderström, U. (2002). <span>Monetary Policy with Uncertain Parameters</span>. <em>Scandinavian Journal of Economics</em>, <em>104</em>(1), 125‑145. <a href="https://doi.org/10.1111/1467-9442.00275">https://doi.org/10.1111/1467-9442.00275</a>
+</div>
+<div id="ref-Tinbergen1952" class="csl-entry" role="listitem">
+Tinbergen, J. (1952). <em><span>On the Theory of Economic Policy</span></em>. North-Holland.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

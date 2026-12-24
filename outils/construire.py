@@ -171,7 +171,7 @@ for c, v in V.items():
     dd = "".join(f'<h3>Chapitre {d["chapitre"]} : {e(d["titre"])}</h3>{exposes(d, "../")}' for d in DIA if d["volume"] == c)
     if dd: dd = "<h2>En classe</h2>" + dd
     page(v["url"], v["titre"], v["question"], f"""<div class="cadre page"><p class="fil"><a href="../volumes.html">Tous les volumes</a></p><div class="fiche {v.get("horizon", "")}"><div><h1>{e(v["titre"])}</h1><p class="chapo">{e(v["question"])}</p>{b}
-<h2>Plan prévu</h2><ol class="plan-ch">{pl}</ol><p class="note">Plan provisoire. Le plan détaillé de chaque chapitre est arrêté avant sa rédaction.</p>
+<h2>{"Les chapitres" if v.get("etat") == "ligne" else "Plan prévu"}</h2><ol class="plan-ch">{pl}</ol>{"" if v.get("etat") == "ligne" else '<p class="note">Plan provisoire. Le plan détaillé de chaque chapitre est arrêté avant sa rédaction.</p>'}
 {dd}{"<h2>Déjà en ligne pour ce volume</h2>" + mm if mm else ""}</div>
 <div><div class="cote-page"><dl><dt>État</dt><dd>{ETAT[v.get("etat", "projet")]}</dd><dt>Domaine</dt><dd>{rang(v)}</dd><dt>Niveau</dt><dd>{NOMNIV.get(v["niveau"], v["niveau"])}</dd><dt>À lire avant</dt><dd>{"".join(map(lien, v["pre"])) or "aucun volume"}</dd><dt>Ouvre sur</dt><dd>{"".join(map(lien, suite)) or "aucun autre volume"}</dd></dl>
 <p style="margin:1.1rem 0 .3rem"><a class="btn" href="../parcours.html#{c}">Voir le parcours</a></p></div></div></div></div>""", actif="volumes.html")

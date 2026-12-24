@@ -1,0 +1,841 @@
+# Politiques économiques et délais {#sec-dl}
+
+::: {.epigraphe}
+« Un parapluie qui s'ouvre une heure après la pluie ne protège pas. Il gêne. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : une route finie deux ans plus tard {#ouverture-dl .unnumbered}
+
+En janvier, le pays va mal. Il manque $40$ de revenu. Karim a perdu son emploi. L'État décide d'agir : il votera une route, et cette route ajoutera exactement $40$.
+
+Le calcul est juste. Mais il a fallu du temps pour voir la crise, pour voter, pour choisir l'entreprise, pour amener les machines. Quand les ouvriers arrivent enfin, deux ans ont passé. Le pays s'est guéri tout seul. Il a même $40$ de trop : on s'arrache les maçons, et les prix montent. La route ajoute ses $40$. Cela fait $80$ de trop.
+
+> **Un bon remède, à la bonne dose, donné trop tard : est-il inutile, ou fait-il du mal ?**
+
+*Macroéconomie 1* avait montré une aide qui arrive « après la bataille ». Ce chapitre, le dernier du livre, répond en général : à partir de quel retard vaut-il mieux ne rien faire ? Et que fait-on quand on n'est sûr ni du mal, ni du remède ?
+
+::: {.enonce titre="Le fil rouge"}
+**L'écart.** On note $x_t$ l'écart entre le revenu de l'année $t$ et le revenu souhaité, **si l'État ne fait rien**. En moyenne, $x$ est nul. Sa variance est $\sigma^2$.
+
+**La mémoire.** Une mauvaise année est souvent suivie d'une année un peu moins mauvaise : $x_{t} = 0{,}6\,x_{t-1}$, plus un choc nouveau que personne ne prévoit.
+
+**Le remède.** L'État ajoute $z_t$. Le pays vit donc $x_t + z_t$.
+
+**La dose.** Un dinar de route ajoute $2$ au revenu, en moyenne.
+
+Ces nombres sont **fictifs**. La @sec-dl-algerie emploie des chiffres publiés.
+:::
+
+**Les moyens du chapitre.** La variance d'une somme, un minimum de fonction du second degré, un système linéaire et une équation à deux retards.
+
+**Statut des résultats.** Quatre théorèmes, tous démontrés. On mesure le mal par la **variance** : un écart de $80$ y pèse quatre fois plus qu'un écart de $40$, et un excès y pèse autant qu'un manque. C'est un choix, que l'on discutera.
+
+La @fig-dl-carte donne le plan.
+
+::: {#fig-dl-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faClock\\[2pt]
+        \textbf{\ref*{sec-dl-retards} Retards}\\ voir, décider,\\ agir};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faUmbrella\\[2pt]
+        \textbf{\ref*{sec-dl-tard} Trop tard}\\ quand le remède\\ fait du mal};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-dl-doute} Doute}\\ agir moins};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faTools\\[2pt]
+        \textbf{\ref*{sec-dl-outils} Outils}\\ autant que\\ de buts};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-dl-resiste} Mieux ?}\\ sans décider ;\\ la douche};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-dl-algerie} Algérie}\\ les chantiers\\ et le fonds};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-dl-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-dl-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Le temps, puis le doute, puis les outils.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1952" lieu="La Haye"}
+Jan Tinbergen écrit la théorie de la politique économique : des buts, des outils, et un système d'équations [@Tinbergen1952].
+:::
+
+::: {.jalon an="1953" lieu="Chicago"}
+Milton Friedman demande à quelle condition une politique **stabilise** vraiment. Sa réponse tient en une formule de variance [@Friedman1953].
+:::
+
+::: {.jalon an="1954" lieu="Londres"}
+A. W. Phillips, l'ingénieur du chapitre 2, montre qu'une politique trop forte et en retard fait osciller l'économie [@Phillips1954].
+:::
+
+::: {.jalon an="1967" lieu="Yale"}
+William Brainard prouve qu'il faut agir moins quand on connaît mal l'effet de son remède [@Brainard1967].
+:::
+
+::: {.jalon an="2001" lieu="Washington"}
+Athanasios Orphanides refait les décisions d'hier avec les chiffres d'hier, et non avec ceux d'aujourd'hui. Beaucoup changent de sens [@Orphanides2001].
+:::
+
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Trois retards {#sec-dl-retards}
+
+### Voir, décider, agir
+
+::: {#def-dl-retards}
+## Les trois retards d'une politique
+
+1. Le retard pour **voir** : du début du mal au jour où les chiffres le montrent.
+2. Le retard pour **décider** : le débat, le vote, le décret.
+3. Le retard pour **agir** : du décret au jour où le revenu bouge.
+:::
+
+Les deux grandes politiques n'ont pas le même point faible. Une banque centrale décide en un matin, mais son taux met longtemps à agir : il faut que des entreprises empruntent, puis achètent, puis embauchent. L'État décide lentement, mais son argent agit dès qu'il est dépensé. Encore faut-il que le chantier soit prêt.
+
+### Ce que l'on sait des durées
+
+*Voir.* Aux États-Unis, un comité d'économistes date les récessions. Il publie sa décision quand il est sûr.
+
+::: {.donnees titre="Quand apprend-on que la crise a commencé ?"}
+
+| Début de la récession | Annoncé le | Retard, en mois | Durée de la récession, en mois |
+|:---|:---|--:|--:|
+| juillet 1981 | 6 janvier 1982 | $6$ | $16$ |
+| juillet 1990 | 25 avril 1991 | $9$ | $8$ |
+| mars 2001 | 26 novembre 2001 | $8$ | $8$ |
+| décembre 2007 | 1er décembre 2008 | $12$ | $18$ |
+| février 2020 | 8 juin 2020 | $4$ | $2$ |
+
+: Cinq récessions américaines {#tbl-dl-nber tbl-colwidths="[25,25,22,28]"}
+
+Source : National Bureau of Economic Research, comité de datation [@NBER2021].
+:::
+
+En moyenne, on attend près de $8$ mois. Trois fois sur cinq, le jour de l'annonce, la récession était finie, ou finissait le mois même. Bien sûr, un gouvernement n'attend pas ce comité, qui préfère être sûr plutôt que rapide. Mais ses premiers chiffres sont fragiles, on le verra.
+
+*Agir.* Tomáš Havránek et Marek Rusnák ont réuni des dizaines d'études sur la politique monétaire. En moyenne, les prix répondent le plus fort **vingt-neuf mois** après la décision [@HavranekRusnak2013]. Plus de deux ans.
+
+## Le remède qui arrive trop tard {#sec-dl-tard}
+
+### Avoir raison ne suffit pas
+
+On commence par un cas simple, sans mémoire. Chaque année, l'écart vaut $+40$ ou $-40$, une fois sur deux. L'État répond par $-40$ ou $+40$. Il a raison avec la probabilité $p$.
+
+::: {#exm-dl-trois}
+## Avoir raison trois fois sur quatre
+
+(Un État qui se trompe parfois.) À partir de quelle valeur de $p$ fait-il mieux que de ne rien faire ?
+:::
+
+**Résolution.** S'il a raison, il reste $0$. S'il se trompe, il reste $\pm 80$. Le mal moyen est $(1 - p) \times 80^2 = 6\,400\,(1 - p)$. Sans rien faire, il est $40^2 = 1\,600$. Il faut $6\,400\,(1 - p) < 1\,600$, donc $p > 0{,}75$.
+
+**Résultat.** Un État qui a raison deux fois sur trois aggrave les choses, alors qu'il a **plus souvent raison que tort**. Une erreur coûte quatre fois le mal que l'on voulait soigner.
+
+### Le théorème de Friedman
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-dl-friedman}
+## Quand une politique stabilise-t-elle ?
+
+On note $\sigma_x$ et $\sigma_z$ les écarts types de $x$ et de $z$, et $r$ leur corrélation. La politique réduit la variance du revenu si et seulement si
+$$r < -\frac{\sigma_z}{2\,\sigma_x} .$$
+La meilleure taille est $\sigma_z = -r\,\sigma_x$. Il reste alors une part $1 - r^2$ de la variance.
+:::
+
+::: {.proof}
+$V(x + z) = \sigma_x^2 + \sigma_z^2 + 2\,r\,\sigma_x\,\sigma_z$. C'est plus petit que $\sigma_x^2$ si et seulement si $\sigma_z\,(\sigma_z + 2\,r\,\sigma_x) < 0$, ce qui donne la condition. En fonction de $\sigma_z$, c'est un trinôme, minimal en $\sigma_z = -r\,\sigma_x$ (si $r < 0$). On remplace : $\sigma_x^2 + r^2 \sigma_x^2 - 2\,r^2 \sigma_x^2 = \sigma_x^2\,(1 - r^2)$.
+:::
+
+On lit la condition. Si l'État veut effacer **tout** l'écart, il prend $\sigma_z = \sigma_x$, et il lui faut $r < -0{,}5$. Il ne suffit pas que la corrélation soit négative. Plus on frappe fort, plus il faut viser juste.
+
+### Et le retard ?
+
+Le retard abîme la visée. L'État voit $x_{t-L}$, l'écart d'il y a $L$ années, et répond $z_t = -k\,x_{t-L}$, où $k$ est la dose.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-dl-retard}
+## Le prix d'un retard
+
+L'écart a la mémoire $\rho$, avec $0 < \rho < 1$ : $x_t = \rho\,x_{t-1} + u_t$, où $u_t$ est un choc sans lien avec le passé. Alors une réponse de dose $k$, en retard de $L$ années, laisse la part
+$$v(k) = 1 - 2\,k\,\rho^L + k^2$$
+de la variance. Elle aide si et seulement si $k < 2\,\rho^L$. La meilleure dose est $k = \rho^L$, et il reste $1 - \rho^{2L}$.
+:::
+
+::: {.proof}
+On remonte $L$ fois : $x_t = \rho^L x_{t-L} + (\text{des chocs venus après } t - L)$. Ces chocs n'ont pas de lien avec $x_{t-L}$, donc $\operatorname{cov}(x_t, x_{t-L}) = \rho^L \sigma^2$. Ainsi $V(x_t - k\,x_{t-L}) = \sigma^2 - 2\,k\,\rho^L \sigma^2 + k^2 \sigma^2$. Le trinôme $v(k)$ est plus petit que $1$ pour $0 < k < 2\,\rho^L$, et minimal au milieu.
+:::
+
+::: {#exm-dl-retard}
+## La même route, de plus en plus tard
+
+(Avec $\rho = 0{,}6$.) Calculer ce qui reste de la variance avec la dose complète, $k = 1$, puis avec la meilleure dose, pour un retard de $0$, $1$, $2$ et $3$ ans.
+:::
+
+**Résolution.** Dose complète : $v = 2\,(1 - 0{,}6^L)$. Meilleure dose : $k = 0{,}6^L$ et $v = 1 - 0{,}36^L$.
+
+| Retard $L$, en années | $0$ | $1$ | $2$ | $3$ |
+|:--|--:|--:|--:|--:|
+| Reste avec la dose complète | $0$ | $80\,\%$ | $\mathbf{128\,\%}$ | $\mathbf{157\,\%}$ |
+| Meilleure dose $k$ | $1$ | $0{,}60$ | $0{,}36$ | $0{,}22$ |
+| Reste avec la meilleure dose | $0$ | $64\,\%$ | $87\,\%$ | $95\,\%$ |
+
+: Ce que le retard fait au remède {#tbl-dl-retard tbl-colwidths="[40,15,15,15,15]"}
+
+**Résultat.** À l'heure, la route efface tout. Avec un an de retard, elle aide encore un peu. Avec **deux** ans, la même route, à la même dose, rend le pays **plus** instable que si l'on n'avait rien fait. Et même la dose la plus sage n'y peut presque plus rien : on ne soigne plus que $13\,\%$ du mal (@fig-dl-dose).
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-dl-dose fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=7.2cm, y=2.7cm, font=\small]
+  \draw[axe] (0,0) -- (1.24,0) node[right] {dose $k$}; \draw[axe] (0,0) -- (0,1.72) node[above] {part de la variance qui reste};
+  \foreach \v/\t in {0.5/50\,\%,1/100\,\%,1.5/150\,\%} \node[left] at (0,\v) {$\t$};
+  \foreach \v/\t in {0.36/{0{,}36},0.6/{0{,}6},1/{1}} \node[below] at (\v,0) {$\t$};
+  \draw[grisA, dashed] (0,1) -- (1.2,1) node[above, xshift=-13mm] {ne rien faire};
+  \draw[vertA, line width=1.5pt] plot[domain=0:1.2, samples=50] (\x,{1-2*\x+\x*\x}); \node[vertA] at (0.28,0.24) {à l'heure};
+  \draw[orangeA, line width=1.5pt] plot[domain=0:1.2, samples=50] (\x,{1-1.2*\x+\x*\x}); \node[orangeA] at (0.88,0.58) {un an};
+  \draw[coulMac, line width=1.5pt] plot[domain=0:1.2, samples=50] (\x,{1-0.72*\x+\x*\x}); \node[coulMac] at (0.86,1.36) {deux ans};
+  \fill[orangeA] (0.6,0.64) circle (2pt); \fill[coulMac] (0.36,0.8704) circle (2pt); \fill[vertA] (1,0) circle (2pt);
+\end{tikzpicture}
+```
+
+Une dose, trois retards. Sous la ligne pointillée, la politique aide ; au-dessus, elle fait du mal. Les points marquent la meilleure dose.
+
+:::
+
+## Quand on n'est pas sûr de son remède {#sec-dl-doute}
+
+### Deux sortes de doute
+
+L'État ne connaît pas l'avenir. Mais il ne connaît pas non plus **sa propre force**. Un dinar de route ajoute-t-il $1$, $2$ ou $3$ ? Au chapitre 7, l'effet allait de $0$ à $2$ selon une porte ouverte ou fermée.
+
+Ces deux doutes n'ont pas le même effet. Si le doute porte seulement sur l'avenir, on agit comme si l'on était sûr, avec la meilleure prévision (@exr-dl-t4). Si le doute porte sur le remède, il faut agir **moins**.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-dl-brainard}
+## Le principe de Brainard
+
+Il manque $e$ au revenu. Un dinar de dépense ajoute $m$, un nombre inconnu, de moyenne $\mu > 0$ et d'écart type $\sigma_m$. La dépense qui rend l'écart restant le plus petit en moyenne quadratique est
+$$G^* = \frac{\mu\,e}{\mu^2 + \sigma_m^2} = \frac{e}{\mu} \times \frac{1}{1 + (\sigma_m/\mu)^2} .$$
+Elle est **plus petite** que $e/\mu$, et d'autant plus que le doute est grand.
+:::
+
+::: {.proof}
+$\mathbb{E}\big[(e - m\,G)^2\big] = e^2 - 2\,\mu\,e\,G + (\mu^2 + \sigma_m^2)\,G^2$, car $\mathbb{E}[m^2] = \mu^2 + \sigma_m^2$. C'est un trinôme en $G$, minimal en $G = \dfrac{\mu\,e}{\mu^2 + \sigma_m^2}$. On met $\mu^2$ en facteur au dénominateur.
+:::
+
+::: {#exm-dl-brainard}
+## Seize, et non vingt
+
+(Il manque $40$.) L'effet moyen est $\mu = 2$ et l'écart type $\sigma_m = 1$. Quelle dépense choisir ? Comparer le mal attendu avec $G = 0$, $16$ et $20$.
+:::
+
+**Résolution.** $G^* = \dfrac{2 \times 40}{4 + 1} = 16$. Le mal attendu est $(40 - 2G)^2 + G^2$ : $1\,600$ pour $G = 0$ ; $64 + 256 = 320$ pour $G = 16$ ; $0 + 400 = 400$ pour $G = 20$.
+
+**Résultat.** Le ministre **sait** qu'en moyenne il manquera encore $8$. Il s'arrête pourtant à $16$. Un dinar de plus rapprocherait du but en moyenne, mais il porterait aussi le doute. Un médecin qui essaie un remède nouveau fait de même : il commence par une petite dose, et il regarde.
+
+::: {.attention titre="« Agir moins » n'est pas « ne rien faire »"}
+Dans l'exemple, ne rien faire coûte cinq fois plus que la bonne dose. Et le principe a une limite : si un mal que l'on laisse **grandit** tout seul, la prudence peut demander d'agir plus fort. Ulf Söderström l'a montré quand le doute porte sur la mémoire de l'inflation [@Soderstrom2002].
+:::
+
+## Autant d'outils que de buts {#sec-dl-outils}
+
+### Un seul marteau
+
+Un gouvernement n'a pas un but, mais plusieurs : du travail, des prix calmes, un coffre plein, des usines. Peut-on tout viser avec la même route ?
+
+::: {#def-dl-buts}
+## Buts et outils
+
+Un **but** est une grandeur que l'on veut amener à une valeur choisie. Un **outil** est une grandeur que l'on fixe soi-même. On note $y$ la liste des $n$ buts, $u$ celle des $p$ outils, et $A$ le tableau des effets : $y = A\,u + y_0$, où $y_0$ est ce qui arriverait sans rien faire.
+:::
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#thm-dl-tinbergen}
+## Le théorème de Tinbergen
+
+On peut atteindre **n'importe quels** buts si et seulement si la matrice $A$ est de rang $n$. Il faut donc au moins autant d'outils que de buts, et des outils qui agissent **différemment**.
+:::
+
+::: {.proof}
+On cherche $u$ tel que $A\,u = y^* - y_0$, pour tout $y^*$. C'est possible pour tout second membre si et seulement si les colonnes de $A$ engendrent $\mathbb{R}^n$, donc si le rang est $n$. Or le rang ne dépasse pas le nombre de colonnes, $p$. Il faut $p \geq n$.
+:::
+
+::: {#exm-dl-outils}
+## Du revenu et des usines
+
+(Pays fermé de *Macroéconomie 1*, où la banque centrale fixe le taux.) On a $\Delta Y = 2{,}5\,\Delta G - 1\,250\,\Delta r$ et $\Delta I = -500\,\Delta r$. On veut $20$ de revenu en plus **et** $10$ d'investissement en plus. Quels outils ? Et si l'on ne peut que construire des routes ?
+:::
+
+**Résolution.**
+$$\begin{pmatrix} 2{,}5 & -1\,250 \\ 0 & -500 \end{pmatrix} \begin{pmatrix} \Delta G \\ \Delta r \end{pmatrix} = \begin{pmatrix} 20 \\ 10 \end{pmatrix} .$$
+La seconde ligne donne $\Delta r = -2$ points. La première : $2{,}5\,\Delta G + 25 = 20$, donc $\Delta G = -2$.
+
+Avec les routes seules, $\Delta I = 0$ quoi que l'on fasse : le second but est hors d'atteinte.
+
+**Résultat.** La réponse surprend : il faut dépenser un peu **moins**. Le taux travaille pour les deux buts, et il fait trop pour le premier. On ne règle pas les outils l'un après l'autre. On les règle **ensemble**.
+
+Et si l'État dit : « nous avons deux outils, les routes et les ponts » ? La matrice devient $\begin{pmatrix} 2{,}5 & 2{,}5 \\ 0 & 0 \end{pmatrix}$, de rang $1$. Deux marteaux ne font pas un tournevis.
+
+Ce théorème éclaire les deux derniers chapitres. Un change fixe avec un argent libre **retire** un outil, le taux. Le nombre de buts, lui, ne baisse pas.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {.portrait nom="Jan Tinbergen" dates="1903 – 1994" lieux="La Haye, Leyde, Rotterdam" initiales="JT" image="images/portraits/tinbergen.jpg" index="Tinbergen, Jan"}
+**Un physicien.** Jan Tinbergen naît à La Haye, aîné de cinq enfants. À Leyde, il étudie la physique avec Paul Ehrenfest. Il est là quand Einstein et Bohr passent en visite. Mais il pense qu'il sera plus utile à la société comme économiste.
+
+**Un refus.** Il ne veut pas porter les armes. À la place du service militaire, on l'envoie travailler quinze mois dans les bureaux d'une prison, à Rotterdam.
+
+**Une machine d'équations.** En 1936, il écrit pour son pays l'un des premiers modèles chiffrés d'une économie entière. Il ne demande pas « que va-t-il se passer ? », mais « que faut-il **faire** pour que cela arrive ? ». De 1945 à 1955, il dirige le Bureau central du plan. Puis il se consacre aux pays pauvres.
+
+**Deux frères.** En 1969, il partage avec Ragnar Frisch le premier prix d'économie en mémoire d'Alfred Nobel. Quatre ans plus tard, son frère Nikolaas reçoit le Nobel de médecine, pour ses travaux sur les animaux.
+
+**Lien avec le chapitre.** Compter les outils avant de promettre les buts.
+
+::: {.plusloin}
+Voir @Tinbergen1952, et le portrait des deux frères par la Fondation Nobel [@NobelTinbergen].
+:::
+:::
+
+## Ce qui résiste {#sec-dl-resiste}
+
+### Le remède qui n'attend personne
+
+Il existe une politique sans retard. Quand le revenu baisse, l'impôt baisse le même mois, sans vote. C'est le **stabilisateur automatique** de *Macroéconomie 1*.
+
+::: {#prp-dl-auto}
+## L'automatique contre la décision
+
+Un amortisseur automatique absorbe une part $a$ de chaque écart. Il laisse $(1 - a)^2$ de la variance. Il fait mieux que la meilleure décision prise avec $L$ années de retard si et seulement si
+$$(1 - a)^2 < 1 - \rho^{2L} .$$
+:::
+
+::: {.proof}
+Il reste l'écart $(1 - a)\,x_t$, de variance $(1 - a)^2 \sigma^2$. On compare avec le @thm-dl-retard.
+:::
+
+Dans notre pays de référence, un impôt de $25\,\%$ divisait le choc par deux : $a = 0{,}5$, et il reste $25\,\%$ de la variance. La meilleure décision, avec un an de retard, en laissait $64\,\%$. L'impôt n'est pas plus intelligent. Il est **à l'heure**.
+
+### La douche
+
+Jusqu'ici, l'État répondait à un écart qu'il n'avait pas modifié. En vérité, il voit un revenu qui contient déjà ses anciens remèdes. Son retard peut alors créer une **oscillation**.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-dl-douche}
+## Trop fort et trop tard
+
+L'écart observé est $x_t = \rho\,x_{t-1} - k\,x_{t-2}$, avec $0 < \rho < 1$ et $k > 0$ : l'État répond à l'écart d'il y a deux ans, remèdes compris. L'écart revient vers zéro si et seulement si $k < 1$. Il oscille dès que $k > \rho^2/4$.
+:::
+
+::: {.proof}
+On cherche $x_t = \lambda^t$ : $\lambda^2 - \rho\,\lambda + k = 0$. Le produit des deux racines est $k$. Si $k > \rho^2/4$, elles sont complexes conjuguées, de module $\sqrt{k}$ : le mouvement oscille, et s'éteint si et seulement si $k < 1$. Si $k \leq \rho^2/4$, elles sont réelles, positives, de somme $\rho < 1$ : toutes deux plus petites que $1$, donc le mouvement s'éteint.
+:::
+
+| Année | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|:--|--:|--:|--:|--:|--:|--:|
+| Ne rien faire, $k = 0$ | $-40$ | $-24$ | $-14{,}4$ | $-8{,}6$ | $-5{,}2$ | $-3{,}1$ |
+| Dose moyenne, $k = 0{,}5$ | $-40$ | $-24$ | $+5{,}6$ | $+15{,}4$ | $+6{,}4$ | $-3{,}8$ |
+| Dose forte, $k = 1{,}2$ | $-40$ | $-24$ | $+33{,}6$ | $+49{,}0$ | $-10{,}9$ | $-65{,}3$ |
+
+: Un pays qui va mal, trois façons de répondre {#tbl-dl-douche tbl-colwidths="[30,11,11,12,12,12,12]"}
+
+::: {.vivante titre="L'homme sous la douche"}
+**La scène.** L'eau est froide. L'homme tourne le robinet vers le chaud. Rien ne vient. Il tourne encore. Soudain, l'eau brûle. Il tourne à fond vers le froid. Rien ne change. Il attend, et l'eau devient glacée.
+
+**Le sens.** L'image est attribuée à Milton Friedman. L'homme n'est pas bête : à chaque instant, il corrige dans le bon sens. Son erreur est d'oublier l'eau qui est **déjà dans le tuyau**.
+
+**La même idée, en équations.** Dès 1954, A. W. Phillips, qui savait construire des machines hydrauliques, l'écrit pour une économie entière. Une réponse trop forte et en retard crée des cycles que le pays n'avait pas.
+
+**Lien avec le chapitre.** Dans le tableau, la dose forte transforme une crise de $40$, qui guérissait seule, en une crise de $65$, cinq ans plus tard.
+
+::: {.plusloin}
+Voir @Phillips1954.
+:::
+:::
+
+### Les chiffres d'hier
+
+::: {.critique titre="« Ils auraient dû voir »"}
+**L'erreur.** On prend les chiffres publiés aujourd'hui, on regarde une vieille décision, et l'on conclut : « ils se sont trompés ».
+
+**Pourquoi c'est une erreur.** Ils n'avaient pas ces chiffres. Les comptes d'un pays sont publiés, puis corrigés, pendant des années. Athanasios Orphanides a retrouvé ce que la banque centrale américaine lisait vraiment au moment de décider. La même règle, nourrie avec les chiffres de l'époque ou avec ceux d'aujourd'hui, ne donne pas le même taux [@Orphanides2001].
+
+**Ce que l'on garde.** Pour juger une décision, il faut les chiffres du jour de la décision. Et pour décider, il faut savoir que les chiffres du jour bougeront. C'est une raison de plus de choisir la petite dose de Brainard.
+:::
+
+### Faut-il donc ne jamais agir ?
+
+Non. Friedman en a tiré une règle : une monnaie qui grandit d'un pas régulier, et rien d'autre. D'autres en tirent des outils plus rapides : des projets étudiés **avant** la crise, prêts à partir ; des aides qui se déclenchent seules quand le chômage passe un seuil ; des dépenses qui s'arrêtent d'elles-mêmes. Et quand la crise est longue, le retard pèse moins : avec une mémoire de $0{,}9$, une réponse en retard de deux ans efface encore $66\,\%$ de la variance. Le théorème ne dit pas « n'agissez pas ». Il dit : **comparez la durée du mal et celle du remède**.
+
+## Application : l'Algérie {#sec-dl-algerie}
+
+### Voir
+
+Au printemps 2025, la Banque mondiale prévoyait pour l'année en cours un déficit budgétaire de $14{,}5\,\%$ du PIB [@BM2025printemps]. À l'automne 2026, elle l'estime à $10{,}4\,\%$ [@BM2026]. L'écart est de plus de quatre points, et la même estimation bougera peut-être encore. Personne n'a mal travaillé : des dividendes exceptionnels d'entreprises publiques sont arrivés, que l'on ne pouvait pas connaître. Un ministre qui aurait réglé ses dépenses au dixième près, au printemps, aurait réglé sur du sable.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+### Agir
+
+Voir une crise ne suffit pas. Il faut que le chantier commence, et qu'il finisse. Voici ce que l'on sait des chantiers de l'État.
+
+::: {.donnees titre="Des chantiers plus longs et plus chers que prévu"}
+
+| Coût des réévaluations de projets publics | Milliards de dinars |
+|:---|--:|
+| De 2005 à 2020, en tout | $8\,908$ |
+| dont, de 2010 à 2020 | $5\,296$ |
+| Un groupe d'opérations contrôlées : budget de départ | $1\,247$ |
+| Les mêmes, après réévaluation | $2\,626$ |
+
+: Le prix des retards {#tbl-dl-projets tbl-colwidths="[72,28]"}
+
+Sources : ministre des Finances, puis Premier ministre, en 2021 [@ObservAlgerie2021 ; @VingtQuatreHDZ2021] ; rapport de la Cour des comptes sur 2019, d'après la presse [@Liberte2021]. Tous ces chiffres sont cités par la presse ; nous n'avons pas pu lire les documents eux-mêmes.
+:::
+
+::: {#exm-dl-projets}
+## Doubler le prix
+
+(Les opérations contrôlées par la Cour des comptes.) De combien leur coût a-t-il augmenté, en pour cent ? Si les prix montent de $5\,\%$ par an, de combien trois ans de retard augmentent-ils un devis ?
+:::
+
+**Résolution.** $2\,626/1\,247 = 2{,}11$ : une hausse de $111\,\%$. Trois ans de hausse des prix : $1{,}05^3 = 1{,}16$, soit $16\,\%$.
+
+**Résultat.** Le retard seul n'explique donc pas le doublement. Le Premier ministre de l'époque donnait deux raisons : des projets mal étudiés au départ, et des délais mal maîtrisés. Pour notre sujet, la conséquence est simple. Un chantier que l'on n'a pas étudié ne peut pas servir à soigner une crise : il arrivera trop tard. Une étude faite d'avance est la vraie politique de relance.
+
+### L'amortisseur
+
+Le stabilisateur automatique marche mal ici. En Algérie, une grande part des recettes vient du pétrole et du gaz : $47\,\%$ entre 2014 et 2024 [@BM2026]. Cet argent ne suit pas le revenu de Karim. Il suit un prix mondial. Le pays a donc construit un autre amortisseur : le **Fonds de régulation des recettes**. On y met l'argent des bonnes années.
+
+```{=latex}
+\needspace{10\baselineskip}
+```
+
+::: {#exm-dl-fonds}
+## Un fonds rempli, puis vidé
+
+(En milliards de dinars.) Fin 2022, le fonds contient $1\,966$. En 2023, il reçoit $1\,721$ et donne $1\,027$. En 2024, il reçoit $328$ et donne $2\,988$. Combien reste-t-il à chaque fin d'année ?
+:::
+
+**Résolution.** Fin 2023 : $1\,966 + 1\,721 - 1\,027 = 2\,660$. Fin 2024 : $2\,660 + 328 - 2\,988 = 0$.
+
+**Résultat.** Le fonds a fait son travail : sans lui, une grande part du déficit de 2024, $14\,\%$ du PIB, aurait dû être empruntée. Mais il l'a fait en une fois. L'année suivante, il n'y avait presque plus rien. La Banque mondiale note que ce fonds a surtout été utilisé au cas par cas, et recommande des **règles** : combien l'on met, combien l'on retire, et à quel prix du pétrole [@BM2026]. C'est l'idée de ce chapitre. Une règle est une décision prise d'avance. Elle n'a pas de retard.
+
+### Une politique qui stabilise ?
+
+::: {.donnees titre="L'investissement de l'État et le pétrole"}
+
+| | 2021 | 2022 | 2023 | 2024 | 2025 |
+|:---|--:|--:|--:|--:|--:|
+| Baril de Brent, en dollars | $69{,}1$ | $97{,}1$ | $80{,}8$ | $78{,}7$ | $67{,}4$ |
+| Dépenses de capital, en % du PIB | $7{,}7$ | $6{,}1$ | $8{,}6$ | $9{,}3$ | $10{,}5$ |
+| Croissance du PIB, en % | $3{,}8$ | $3{,}6$ | $4{,}1$ | $3{,}7$ | $3{,}8$ |
+
+: Cinq années {#tbl-dl-capital tbl-colwidths="[45,11,11,11,11,11]"}
+
+Source : Banque mondiale, automne 2026 [@BM2026]. 2025 : estimation.
+:::
+
+La corrélation entre le prix du baril et la part de l'investissement public est $r = -0{,}75$. L'État investit donc plus quand le pétrole baisse. Est-ce la preuve, d'après Friedman, qu'il stabilise ? **Non**, pour trois raisons.
+
+1. Cinq points ne prouvent rien : avec cinq années tirées au hasard, on trouverait une corrélation aussi forte à peu près une fois sur sept.
+2. Quand le pétrole monte, le PIB monte, et une même dépense devient une plus petite **part** du PIB. La corrélation peut naître du dénominateur seul.
+3. Friedman parle de l'écart du revenu **sans** la politique. On ne l'observe jamais. On ne voit que le résultat.
+
+::: {.interpretation}
+**Ce que cela apprend.** Les trois retards du début du chapitre sont visibles : des chiffres qui bougent de quatre points, des projets dont le prix double, un fonds qui se vide en un an. Aucun ne se corrige avec plus d'argent. Ils se corrigent avec des études, des règles et des chiffres publiés vite.
+
+**Ce que cela ne dit pas.** Que l'État algérien stabilise ou non son économie. Il faudrait des données plus longues, trimestrielles, et une façon de savoir ce qui serait arrivé sans lui. C'est un vrai sujet de mémoire.
+:::
+
+```{=latex}
+\needspace{27\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-dl-code}
+
+Les calculs sont faits. Le code les vérifie, puis il fabrique cent mille années d'une économie qui a de la mémoire, pour voir si le @thm-dl-retard dit vrai. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: dl-retard-r
+L <- 0:3
+rbind(complete  = round(2 * (1 - .6^L), 2),     # attendu : 0 .8 1.28 1.57
+      dose      = round(.6^L, 2),               # attendu : 1 .6 .36 .22
+      meilleure = round(1 - .36^L, 2))          # attendu : 0 .64 .87 .95
+```
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+```{r}
+#| label: dl-simulation-r
+set.seed(1967)
+n <- 1e5
+x <- as.numeric(arima.sim(list(ar = .6), n))   # cent mille années
+reste <- function(k, L) {                      # x aujourd'hui, x il y a L ans
+  auj <- x[(L + 1):n]; hier <- x[1:(n - L)]
+  var(auj - k * hier) / var(x)
+}
+round(c(reste(1, 1), reste(1, 2), reste(.36, 2)), 2)  # théorie : .8 1.28 .87
+```
+
+La simulation donne les mêmes nombres, à un centième près. Personne n'a dit à l'ordinateur la formule du théorème.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: dl-algerie-r
+brent   <- c(69.1, 97.1, 80.8, 78.7, 67.4)
+capital <- c(7.7, 6.1, 8.6, 9.3, 10.5)
+test <- cor.test(brent, capital)
+round(c(r = unname(test$estimate), p = test$p.value), 2)  # attendu : -.75 .15
+```
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: dl-brainard-python
+import numpy as np
+
+def mal(G, e=40, mu=2, sd=1):
+    """Écart restant au carré, en moyenne."""
+    return (e - mu * G) ** 2 + sd ** 2 * G ** 2
+
+print(mal(0), mal(16), mal(20))               # attendu : 1600 320 400
+
+A = np.array([[2.5, -1250], [0, -500]])       # buts : revenu, investissement
+print(np.linalg.solve(A, [20, 10]))           # attendu : -2 et -0.02
+R = np.array([[2.5, 2.5], [0, 0]])            # routes et ponts
+print(np.linalg.matrix_rank(R))               # attendu : 1
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{python}
+#| label: dl-douche-python
+def douche(k, annees=6, rho=.6):
+    x = [0, -40]
+    for _ in range(annees - 1):
+        x.append(rho * x[-1] - k * x[-2])
+    return np.round(x[1:], 1).tolist()
+
+for k in (0, .5, 1.2):
+    print(k, douche(k))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-dl-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Quand agir aide-t-il ? | si $r < -\sigma_z/(2\sigma_x)$ | on mesure par la variance | @thm-dl-friedman |
+| Que coûte un retard ? | il reste $1 - \rho^{2L}$ au mieux | mémoire $\rho$ | @thm-dl-retard |
+| Et si l'on doute du remède ? | on agit moins | effet incertain | @thm-dl-brainard |
+| Combien d'outils ? | autant que de buts | effets différents | @thm-dl-tinbergen |
+| Décider, ou laisser faire l'impôt ? | l'impôt est à l'heure | il est assez fort | @prp-dl-auto |
+| Trop fort et trop tard ? | le pays oscille | $k > \rho^2/4$ | @prp-dl-douche |
+
+: Les résultats du chapitre et leurs conditions {#tbl-dl-synthese tbl-colwidths="[29,29,23,19]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Un bon remède donné trop tard peut faire du mal.
+- Avoir raison plus souvent que tort ne suffit pas.
+- Quand on doute de son remède, on commence par une petite dose.
+- Un outil par but, et des outils différents.
+- La meilleure politique est souvent celle que l'on a préparée avant.
+:::
+
+**Retour au problème.** La route n'était pas mauvaise, et le calcul était juste. Mais elle répondait à une crise de deux ans d'âge. Le remède n'était pas inutile : il a ajouté $40$ à un excès de $40$. Il aurait fallu une route déjà dessinée, une dose plus petite, ou un impôt qui baisse tout seul.
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### Le livre en une page {.unnumbered}
+
+*Macroéconomie 2* s'ouvrait sur une question : que se passe-t-il quand les prix bougent et que les frontières s'ouvrent ? Voici ce que l'on peut répondre.
+
+| Chapitre | La question | La réponse courte |
+|:-:|:----------------------------|:------------------------------------------------|
+| 1 | Où est passé l'effet de la route ? | dans les prix, quand les bras manquent |
+| 2 | Choisir un peu plus d'inflation ? | un temps, pas pour toujours |
+| 3 | Tromper tout le monde, toujours ? | non ; la confiance est un capital |
+| 4 | Pourquoi des chômeurs et des postes vides ? | parce qu'il faut se chercher |
+| 5 | Que doit un pays au monde ? | ce qu'il dépense de plus que son revenu |
+| 6 | Que vaut un dollar ? | ce que l'on croit qu'il vaudra |
+| 7 | La même route, frontières ouvertes ? | cela dépend du change, et de la porte |
+| 8 | Un bon remède, trop tard ? | parfois pire que rien |
+
+: Huit questions, huit réponses {#tbl-dl-livre tbl-colwidths="[12,38,50]"}
+
+Une idée revient partout. Dans *Macroéconomie 1*, l'État appuyait sur un bouton et le revenu montait. Ici, il y a **quelqu'un en face** : Nadia qui négocie son salaire, Samia qui place son argent, un vendeur de dattes, un étranger, et le temps. Chacun répond. Une politique n'est pas un bouton. C'est une conversation.
+
+**Ce qui n'est pas établi.** Pendant deux livres, le revenu **souhaité** est resté à $400$. On a appris à ne pas s'en éloigner. Mais pourquoi $400$, et pas $4\,000$ ? Pourquoi un pays devient-il riche, et un autre non ? Aucune politique de ce livre ne répond, car toutes parlent de l'écart, et aucune du niveau. C'est l'objet de *Macroéconomie 3 : croissance et choix dans le temps*.
+
+## Questions de compréhension {#sec-dl-questions}
+
+1. Quelle politique a le plus long retard pour décider ? Et pour agir ?
+2. Un ministre a eu raison six fois sur dix. A-t-il aidé le pays ?
+3. Pourquoi la meilleure dose diminue-t-elle quand le retard augmente ?
+4. Le doute sur l'avenir et le doute sur le remède ont-ils le même effet ?
+5. Un pays entre dans une union monétaire. Que dit Tinbergen ?
+6. Pourquoi un fonds pétrolier sans règle amortit-il moins bien ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Le budget pour décider, la monnaie pour agir, en général.
+2. Dans l'@exm-dl-trois, non : il faut plus de trois fois sur quatre, s'il frappe à pleine dose.
+3. Parce que l'écart d'hier ressemble de moins en moins à celui d'aujourd'hui. La dose suit la ressemblance, $\rho^L$.
+4. Non. Le premier ne change pas la dose ; le second la réduit.
+5. Il perd deux outils, le taux et le change. Il doit renoncer à un but, ou trouver un autre outil : un budget commun, par exemple.
+6. Parce qu'on y puise quand le besoin est là, sans limite. Il se vide au premier choc, et il manque au second.
+
+## Exercices corrigés {#sec-dl-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre, et le livre.
+
+### Démontrer
+
+::: {#exr-dl-t1}
+## Trois fois sur quatre, encore
+
+Dans l'@exm-dl-trois, montrer que la corrélation est $r = 1 - 2p$. Retrouver la condition $p > 0{,}75$ avec le @thm-dl-friedman.
+:::
+
+**Solution.** $x$ et $z$ valent $\pm 40$, de moyenne nulle. $x\,z = -1\,600$ avec la probabilité $p$, et $+1\,600$ sinon : $r = -p + (1 - p) = 1 - 2p$. Comme $\sigma_z = \sigma_x$, il faut $1 - 2p < -0{,}5$, donc $p > 0{,}75$.
+
+::: {#exr-dl-t2}
+## Le retard à ne pas dépasser
+
+On répond à pleine dose, $k = 1$. Montrer que la politique aide si et seulement si $L < \dfrac{\ln 2}{-\ln \rho}$. Calculer cette limite pour $\rho = 0{,}6$ et $\rho = 0{,}9$. Quel est son sens ?
+:::
+
+**Solution.** Il faut $1 < 2\,\rho^L$, donc $\rho^L > 1/2$ ; on prend le logarithme, avec $\ln \rho < 0$. Pour $0{,}6$ : $1{,}4$ an. Pour $0{,}9$ : $6{,}6$ ans. C'est la **demi-vie** de l'écart, le temps qu'il met à fondre de moitié. La pleine dose n'aide que si l'on agit avant que la moitié du mal soit partie toute seule.
+
+::: {#exr-dl-t3}
+## Prévoir au lieu d'attendre
+
+Au lieu de répondre à l'écart passé, l'État répond à une prévision $f_t$ : $z_t = -f_t$, avec $x_t = f_t + \varepsilon_t$ et $\operatorname{cov}(f, \varepsilon) = 0$. Que reste-t-il de la variance ? Comparer avec un retard de $L$ ans.
+:::
+
+**Solution.** Il reste $V(\varepsilon) = (1 - R^2)\,\sigma^2$, où $R^2$ est la qualité de la prévision. La meilleure réponse au passé correspond à la prévision $f_t = \rho^L x_{t-L}$, de $R^2 = \rho^{2L}$. Un bon modèle de prévision est donc une façon de **raccourcir le retard**. Il n'aide que s'il fait mieux que le simple souvenir.
+
+::: {#exr-dl-t4}
+## Le doute qui ne change rien
+
+L'effet $m$ est connu, mais l'écart $e$ ne l'est pas : on sait seulement que sa moyenne est $\bar e$ et sa variance $v$. Montrer que la meilleure dépense est $\bar e/m$, comme si l'on était sûr.
+:::
+
+**Solution.** $\mathbb{E}\big[(e - m\,G)^2\big] = v + (\bar e - m\,G)^2$. La variance $v$ ne dépend pas de $G$. Le minimum est en $G = \bar e/m$. Ce doute fait du mal, mais agir n'y ajoute rien. Chez Brainard, au contraire, chaque dinar **apporte** du doute avec lui.
+
+::: {#exr-dl-t5}
+## Ne pas mettre tous ses œufs dans le même panier
+
+Deux outils ont chacun un effet de moyenne $\mu$ et d'écart type $\sigma_m$, sans lien entre eux. Montrer que l'on doit dépenser autant dans les deux, $G = \dfrac{\mu\,e}{2\mu^2 + \sigma_m^2}$ chacun, et que le mal restant est plus petit qu'avec un seul outil.
+:::
+
+**Solution.** Le mal est $(e - \mu(G_1 + G_2))^2 + \sigma_m^2(G_1^2 + G_2^2)$. À somme donnée, $G_1^2 + G_2^2$ est minimal si $G_1 = G_2$. On minimise ensuite en $G$. Le mal restant est $\dfrac{\sigma_m^2\,e^2}{2\mu^2 + \sigma_m^2}$, au lieu de $\dfrac{\sigma_m^2\,e^2}{\mu^2 + \sigma_m^2}$. Tinbergen demandait **au moins** autant d'outils que de buts. Quand on doute, un outil de trop n'est pas de trop.
+
+::: {#exr-dl-t6}
+## Un outil de trop
+
+On a un but et deux outils : $y = a_1 u_1 + a_2 u_2$, avec $a_1, a_2 \neq 0$. Décrire toutes les solutions de $y = y^*$. Comment choisir ?
+:::
+
+**Solution.** Une droite : $u_2 = (y^* - a_1 u_1)/a_2$, avec $u_1$ libre. Le but ne suffit pas à choisir. On ajoute alors un second but, comme le coût ou l'inégalité. L'abondance d'outils n'est pas un problème, c'est une liberté.
+
+::: {#exr-dl-t7}
+## La dose qui ne fait pas osciller
+
+Dans la @prp-dl-douche, l'écart part de $x_0 < 0$ et $x_1 = \rho\,x_0$. Montrer que si $k \leq \rho^2/4$, il ne change jamais de signe.
+:::
+
+**Solution.** On pose $q_t = x_{t}/x_{t-1}$, avec $q_1 = \rho$ et $q_{t+1} = \rho - k/q_t$. Si $q_t \geq \rho/2$, alors $q_{t+1} \geq \rho - \dfrac{2k}{\rho} \geq \rho - \dfrac{\rho}{2} = \dfrac{\rho}{2}$. Comme $q_1 = \rho \geq \rho/2$, tous les rapports sont positifs. Avec $\rho = 0{,}6$, la limite est $k = 0{,}09$ : très petite.
+
+::: {#exr-dl-t8}
+## Le budget de l'amortisseur
+
+Un impôt automatique prend $t$ sur chaque dinar de revenu. Montrer que le déficit qu'il crée pendant la crise est rendu pendant l'excès, si l'écart est nul en moyenne. Que se passe-t-il si le revenu normal baisse sans qu'on le sache ?
+:::
+
+**Solution.** L'écart de recettes est $t\,x_t$, de somme $t\sum x_t$, nulle en moyenne. Si le revenu normal a baissé, les $x_t$ mesurés avec l'ancien sont négatifs en moyenne : le déficit reste, année après année, et devient une dette. L'automatique est à l'heure, mais il ne sait pas distinguer une crise d'un déclin.
+
+::: {#exr-dl-t9}
+## Fausse alerte
+
+Un signal annonce une crise de $40$. Elle est vraie avec la probabilité $p$ ; sinon, l'écart est nul. L'État ajoute $z$ au revenu. Quelle valeur de $z$ rend le mal moyen le plus petit ?
+:::
+
+**Solution.** Mal : $p\,(z - 40)^2 + (1 - p)\,z^2 = z^2 - 80\,p\,z + 1\,600\,p$. Minimum en $z = 40\,p$. La dose est proportionnelle à la **confiance** que l'on a dans le signal. À $50\,\%$, on ajoute $20$, et l'on attend le chiffre suivant.
+
+```{=latex}
+\needspace{10\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-dl-n1}
+## Le comité
+
+Avec le @tbl-dl-nber, calculer le retard moyen. Dans combien de cas la récession était-elle finie le jour de l'annonce, ou le mois même ?
+:::
+
+**Solution.** $(6 + 9 + 8 + 12 + 4)/5 = 7{,}8$ mois. Trois cas : 1990 (huit mois de récession, neuf de retard), 2001 (huit et huit) et 2020 (deux et quatre).
+
+::: {#exr-dl-n2}
+## Six fois sur dix, huit fois sur dix
+
+Dans l'@exm-dl-trois, calculer la part de la variance qui reste pour $p = 0{,}6$, $0{,}8$ et $0{,}95$.
+:::
+
+**Solution.** $4\,(1 - p)$ : $160\,\%$, $80\,\%$, $20\,\%$. Entre un ministre qui a raison six fois sur dix et un autre huit fois sur dix, il n'y a pas une petite différence : le premier nuit, le second aide.
+
+::: {#exr-dl-n3}
+## Une crise plus longue
+
+$\rho = 0{,}8$. Refaire le @tbl-dl-retard pour $L = 1$ et $L = 2$.
+:::
+
+**Solution.** Dose complète : $40\,\%$ et $72\,\%$. Meilleures doses : $0{,}8$ et $0{,}64$ ; il reste $36\,\%$ et $59\,\%$. Quand le mal dure, même un remède en retard est utile.
+
+::: {#exr-dl-n4}
+## Une autre dose
+
+Il manque $30$ ; $\mu = 1{,}5$ et $\sigma_m = 0{,}5$. Calculer $G^*$, l'écart moyen qui reste, et le mal attendu. Comparer avec $G = 20$.
+:::
+
+**Solution.** $G^* = 45/2{,}5 = 18$ ; il reste $30 - 27 = 3$ en moyenne ; mal : $9 + 0{,}25 \times 324 = 90$. Avec $20$ : $0 + 0{,}25 \times 400 = 100$.
+
+::: {#exr-dl-n5}
+## Deux buts, encore
+
+Avec la matrice de l'@exm-dl-outils, trouver $\Delta G$ et $\Delta r$ pour : (a) $+10$ de revenu, investissement inchangé ; (b) $+15$ d'investissement, revenu inchangé.
+:::
+
+**Solution.** *(a)* $\Delta r = 0$, $\Delta G = 4$. *(b)* $\Delta r = -3$ points ; $2{,}5\,\Delta G + 37{,}5 = 0$, donc $\Delta G = -15$. Pour plus d'usines sans surchauffe, il faut moins de routes.
+
+::: {#exr-dl-n6}
+## Sous la douche
+
+$\rho = 0{,}6$, $k = 0{,}8$, $x_0 = -40$ et $x_1 = -24$. Calculer $x_2$, $x_3$ et $x_4$. L'écart finira-t-il par s'éteindre ?
+:::
+
+**Solution.** $x_2 = -14{,}4 + 32 = 17{,}6$ ; $x_3 = 10{,}6 + 19{,}2 = 29{,}8$ ; $x_4 = 17{,}9 - 14{,}1 = 3{,}8$. Oui, car $k < 1$, mais lentement : l'ampleur est multipliée par $\sqrt{0{,}8} = 0{,}89$ chaque année, contre $0{,}6$ si l'on ne fait rien.
+
+::: {#exr-dl-n7}
+## Deux outils incertains
+
+Il manque $40$. On a deux outils, chacun avec $\mu = 2$ et $\sigma_m = 1$. Combien dépenser dans chacun ? Quel mal reste-t-il ?
+:::
+
+**Solution.** $G = 80/9 = 8{,}9$ dans chacun, soit $17{,}8$ en tout. Il reste $1\,600/9 = 178$, au lieu de $320$ avec un seul outil.
+
+::: {#exr-dl-n8}
+## La règle d'un fonds
+
+Un pays vend $500$ millions de barils par an. Sa règle : au-dessus de $60$ dollars, l'écart va au fonds ; au-dessous, le fonds paie. Les prix sont $97$, $81$, $79$, $67$ puis $55$ dollars. Combien contient le fonds après cinq ans, en milliards ? Combien d'années à $40$ dollars peut-il couvrir ?
+:::
+
+**Solution.** $18{,}5 + 10{,}5 + 9{,}5 + 3{,}5 - 2{,}5 = 39{,}5$ milliards. À $40$ dollars, il paie $10$ par an : presque quatre ans. (Le prix de référence de $60$ dollars est celui du budget algérien d'après la Banque mondiale ; les barils sont inventés.)
+
+::: {#exr-dl-n9}
+## L'automatique d'abord, la décision ensuite
+
+Un impôt absorbe la moitié de chaque écart. Sur ce qui reste, l'État répond avec un an de retard et la meilleure dose ($\rho = 0{,}6$). Quelle part de la variance reste-t-il ? Et si l'État agissait seul ?
+:::
+
+**Solution.** $0{,}25 \times 0{,}64 = 0{,}16$. L'État seul laissait $0{,}64$. L'impôt seul, $0{,}25$. Ce n'est pas l'un **ou** l'autre : le premier travaille pendant que le second réfléchit.
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-dl-s1}
+## Sujet 1 (1 h 30)
+
+L'écart du revenu a la mémoire $\rho = 0{,}7$.
+
+1. L'État répond à pleine dose, avec un an, puis deux ans de retard. Que reste-t-il de la variance ? Conclure.
+2. Calculer les meilleures doses et ce qu'elles laissent.
+3. Il manque $60$. Un dinar de dépense ajoute $2$ en moyenne, avec un écart type de $0{,}5$. Quelle dépense choisir ?
+4. $\Delta Y = 2\,\Delta G - 800\,\Delta r$ et $\Delta I = -400\,\Delta r$. On veut $\Delta Y = 10$ et $\Delta I = 8$. Trouver les outils.
+5. Un impôt absorbe $30\,\%$ de chaque écart. Fait-il mieux que la meilleure décision prise deux ans trop tard ?
+:::
+
+**Solution.** *1.* $2\,(1 - 0{,}7) = 60\,\%$ ; $2\,(1 - 0{,}49) = 102\,\%$. À un an, la route aide. À deux ans, elle nuit, de peu.
+
+*2.* $0{,}7$ et $0{,}49$ ; il reste $51\,\%$ et $76\,\%$.
+
+*3.* $G^* = 120/4{,}25 = 28{,}2$, au lieu de $30$. Le doute est petit, la prudence aussi.
+
+*4.* $\Delta r = -2$ points ; $2\,\Delta G + 16 = 10$, donc $\Delta G = -3$.
+
+*5.* Oui : $0{,}7^2 = 49\,\%$, contre $76\,\%$. Un petit amortisseur à l'heure bat une bonne décision en retard.
+
+::: {#exr-dl-s2}
+## Sujet 2 : commentaire (1 h 30)
+
+« Le plan de relance a été voté en trois semaines. Les retards dont parlent les manuels n'existent donc plus. » Discuter, avec des exemples algériens.
+:::
+
+**Éléments de solution.** *a.* Le vote n'est qu'un retard sur trois (@def-dl-retards). *b.* Avant le vote, il a fallu voir la crise : aux États-Unis, on la date avec huit mois de retard en moyenne, et les premiers chiffres sont corrigés ensuite ; en Algérie, la prévision du déficit de 2025 a bougé de quatre points. *c.* Après le vote, il faut des projets prêts. Les réévaluations ont coûté $8\,908$ milliards de dinars de 2005 à 2020, et le gouvernement lui-même a cité des études insuffisantes et des délais mal maîtrisés. *d.* Le @thm-dl-retard : ce qui compte est la somme des retards, comparée à la mémoire du mal. *e.* Trois semaines au lieu de six mois, c'est donc un vrai progrès si le reste suit. *f.* Que faire ? Des projets étudiés d'avance, une dose prudente (@thm-dl-brainard), un fonds avec une règle, des amortisseurs automatiques. *g.* Tous les plans ne sont pas des chantiers : un virement aux familles agit vite. *h.* Conclusion : voter vite est nécessaire, et ne suffit pas.
