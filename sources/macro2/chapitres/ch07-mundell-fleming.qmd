@@ -1,0 +1,884 @@
+# Mundell-Fleming {#sec-mf}
+
+::: {.epigraphe}
+« Quand la porte est ouverte, le taux d'intérêt du voisin entre sans frapper. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : la même route, deux pays {#ouverture-mf .unnumbered}
+
+Deux pays se ressemblent en tout. Même revenu, mêmes entreprises, même quantité de monnaie. Dans les deux, l'argent passe la frontière comme il veut. Et dans les deux, la même année, l'État construit la même route, qui coûte $20$.
+
+Dans le premier, Karim trouve du travail, Yamina vend plus de pain, et le revenu monte beaucoup.
+
+Dans le second, il ne se passe **rien**. La route est là, mais les dattes ne se vendent plus, et le revenu n'a pas bougé d'un dinar.
+
+> **Pourquoi la même route réussit-elle dans un pays, et échoue-t-elle dans l'autre ?**
+
+Une seule chose les sépare. Le premier a un change fixe, le second un change flottant. Ce chapitre montre pourquoi cela suffit.
+
+::: {.enonce titre="Le fil rouge"}
+**Les biens.** C'est le pays de *Macroéconomie 1*, chapitre 10 : $C = 20 + 0{,}6\,Y$, $I = 70 - 500\,r$, $G = 100$.
+
+**La monnaie.** $M = 140$, et les habitants veulent garder $0{,}5\,Y - 1\,000\,r$.
+
+**Le commerce.** On note $e$ le prix du dollar, en **indice** : $e = 100$ au départ. Les ventes à l'étranger moins les achats font
+$$B = 40 - 0{,}1\,Y + (e - 100) .$$
+Un revenu plus grand fait acheter plus. Un dollar plus cher aide à vendre.
+
+**Le monde.** Le taux d'intérêt étranger est $r^* = 6\,\%$.
+
+Ces nombres sont **fictifs**. La @sec-mf-algerie emploie des chiffres publiés.
+:::
+
+**Les moyens du chapitre.** Trois droites, et des systèmes de deux équations à deux inconnues.
+
+**Statut des résultats.** Tous les énoncés sont démontrés, sous quatre hypothèses : les prix du pays ne bougent pas ; il reste des bras sans travail ; le pays est petit, donc $r^*$ ne dépend pas de lui ; et les gens attendent pour demain le change d'aujourd'hui. La @sec-mf-resiste les relâche.
+
+La @fig-mf-carte donne le plan.
+
+::: {#fig-mf-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faDoorOpen\\[2pt]
+        \textbf{\ref*{sec-mf-porte} Porte}\\ la troisième\\ droite};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faLock\\[2pt]
+        \textbf{\ref*{sec-mf-fixe} Fixe}\\ la route marche};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faWater\\[2pt]
+        \textbf{\ref*{sec-mf-flottant} Flottant}\\ la monnaie\\ marche};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faPlay\\[2pt]
+        \textbf{\ref*{sec-mf-triangle} Triangle}\\ deux sur trois};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-mf-resiste} Entre-deux}\\ une porte\\ entrouverte};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-mf-algerie} Algérie}\\ le côté fermé};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-mf-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-mf-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. On ouvre la porte en grand, puis on la referme un peu.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1951" lieu="Londres"}
+James Meade pose le problème : un gouvernement a deux équilibres à tenir, dedans et dehors [@Meade1951].
+:::
+
+::: {.jalon an="1962" lieu="Washington"}
+Au Fonds monétaire international, Marcus Fleming compare la dépense de l'État en change fixe et en change flottant [@Fleming1962].
+:::
+
+::: {.jalon an="1963" lieu="Montréal"}
+Robert Mundell pousse l'idée au bout : l'argent circule **parfaitement**. Les résultats deviennent très nets [@Mundell1963].
+:::
+
+::: {.jalon an="2002" lieu="Washington"}
+Guillermo Calvo et Carmen Reinhart regardent les pays qui disent « flotter ». Beaucoup ne flottent pas : ils ont peur [@CalvoReinhart2002].
+:::
+
+::: {.jalon an="2005" lieu="Berkeley"}
+Obstfeld, Shambaugh et Taylor suivent les taux d'intérêt sur plus d'un siècle. Le triangle se voit dans les données [@ObstfeldShambaughTaylor2005].
+:::
+
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Une troisième droite {#sec-mf-porte}
+
+### Ouvrir la porte aux marchandises
+
+*Macroéconomie 1* a construit deux droites. IS : les couples (revenu, taux) où les **biens** s'équilibrent. LM : ceux où la **monnaie** s'équilibre. On garde les lettres du chapitre 10 : $s = 0{,}4$ est la part d'un dinar qui n'est pas dépensée, $d = 500$ mesure l'effet du taux sur l'investissement, $a = 0{,}5$ et $h = 1\,000$ décrivent la monnaie. On ajoute $m = 0{,}1$, la part d'un dinar dépensée **à l'étranger**, et $b = 1$, l'effet d'un point de change sur le commerce.
+
+::: {#prp-mf-is}
+## IS avec une porte ouverte
+
+Si le solde extérieur est $B = X_0 - m\,Y + b\,(e - 100)$, l'équilibre des biens s'écrit
+$$(s + m)\,Y + d\,r = A + X_0 + b\,(e - 100) .$$
+La droite est plus raide que celle du pays fermé, et un dollar plus cher la déplace vers la **droite**.
+:::
+
+::: {.proof}
+Dans un pays fermé, $s\,Y + d\,r = A$. On ajoute aux dépenses ce que les étrangers achètent, moins ce que l'on achète chez eux : $s\,Y + d\,r = A + B$. On remplace $B$, et l'on passe $m\,Y$ à gauche. À taux donné, un point de change ajoute $b$ à droite.
+:::
+
+Avec nos nombres, $A = 20 + 70 + 100 = 190$ et $X_0 = 40$ :
+$$0{,}5\,Y + 500\,r = 230 + (e - 100), \qquad 0{,}5\,Y - 1\,000\,r = 140 .$$
+
+::: {#exm-mf-depart}
+## Le point de départ
+
+Vérifier que $Y = 400$, $r = 6\,\%$ et $e = 100$ équilibrent les biens et la monnaie. Que vaut $B$ ?
+:::
+
+**Résolution.** Biens : $200 + 30 = 230$. Monnaie : $200 - 60 = 140$. Commerce : $B = 40 - 40 + 0 = 0$.
+
+**Résultat.** On part d'un pays en ordre : il vend autant qu'il achète, et son taux est celui du monde. Ce n'est pas un hasard. La suite dit pourquoi.
+
+### Ouvrir la porte à l'argent
+
+::: {#def-mf-mobilite}
+## Mobilité parfaite des capitaux
+
+L'argent est **parfaitement mobile** si les épargnants placent là où le taux est le plus élevé, sans frais, sans limite et sans crainte du risque.
+:::
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#prp-mf-bp}
+## Le taux du voisin
+
+Si l'argent est parfaitement mobile, et si l'on attend pour demain le change d'aujourd'hui, alors
+$$r = r^* .$$
+:::
+
+::: {.proof}
+C'est la parité non couverte du chapitre 6 (@prp-tc-uip), avec $E^a = E$ : il reste $1 + r = 1 + r^*$. Sinon, tout l'argent entrerait, ou tout l'argent sortirait.
+:::
+
+Sur le dessin, c'est une ligne **horizontale**, à la hauteur $r^*$. On la note BP, comme balance des paiements. Au-dessus d'elle, l'argent se presse pour entrer. Au-dessous, il s'enfuit.
+
+Nous avons maintenant **trois** droites. Mais il n'y a que deux inconnues, $Y$ et $r$. Trois droites ne se coupent pas au même point, sauf par miracle. Il faut donc que l'une d'elles **bouge toute seule**. Laquelle ? C'est toute la question, et c'est le régime de change qui répond :
+
+- en change **fixe**, c'est LM : la quantité de monnaie $M$ devient une inconnue ;
+- en change **flottant**, c'est IS : le prix du dollar $e$ devient une inconnue.
+
+## Change fixe : la route marche {#sec-mf-fixe}
+
+### L'histoire
+
+L'État construit la route. Le revenu monte, et le taux aussi : au premier instant, les biens et la monnaie s'équilibrent à $Y = 426{,}7$ et $r = 7{,}33\,\%$. Mais $7{,}33 > 6$. Les épargnants du monde entier veulent des dinars. Le dinar devrait monter.
+
+La banque centrale a promis que non. Pour tenir son prix, elle **vend** des dinars et **achète** des dollars. Son coffre grossit, et la monnaie du pays aussi. LM glisse vers la droite. Le taux baisse. Cela dure tant que le taux dépasse $6\,\%$.
+
+La banque centrale n'a rien décidé. Elle a seulement tenu sa promesse. Et sa promesse l'a obligée à **accompagner** la route.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-mf-fixe}
+## Change fixe, argent libre
+
+Le change est fixé et l'argent est parfaitement mobile. Les effets d'une dépense $\Delta G$ et d'une hausse $\Delta r^*$ du taux étranger sont donnés par
+$$\begin{pmatrix} s + m & 0 \\ a & -1 \end{pmatrix} \begin{pmatrix} \Delta Y \\ \Delta M \end{pmatrix} = \begin{pmatrix} \Delta G - d\,\Delta r^* \\ h\,\Delta r^* \end{pmatrix} .$$
+En particulier, $\Delta Y = \dfrac{\Delta G}{s + m}$ : la route a **tout** son effet. Et $M$ n'est plus un choix : la banque centrale ne peut pas agir sur le revenu.
+:::
+
+::: {.proof}
+$e$ est fixe et $r = r^*$. IS donne $(s + m)\,\Delta Y + d\,\Delta r^* = \Delta G$ : c'est la première ligne. LM donne $a\,\Delta Y - h\,\Delta r^* = \Delta M$ : c'est la seconde. La première ligne contient $\Delta Y$ seul. $M$ ne figure donc pas dans la détermination du revenu : il s'y **adapte**.
+:::
+
+::: {#exm-mf-fixe}
+## La route, change fixe
+
+(Premier pays.) $G$ augmente de $20$. Calculer $Y$, $M$, $B$ et l'argent qui entre. Puis la banque centrale essaie de créer $10$ dinars, sans route : que se passe-t-il ?
+:::
+
+**Résolution.** $\Delta Y = 20/0{,}5 = 40$, donc $Y = 440$. $\Delta M = 0{,}5 \times 40 = 20$, donc $M = 160$. Commerce : $B = 40 - 44 = -4$. Le coffre a grossi de $20$, alors que le commerce lui a coûté $4$ : il est donc entré $20 + 4 = 24$ d'argent étranger ($B + F = \Delta R$).
+
+Sans route, avec $10$ dinars de plus : le taux tombe sous $6\,\%$, l'argent sort, les gens rendent leurs dinars à la banque centrale contre des dollars. Elle perd $10$ de son coffre, et $M$ revient à $140$. $\Delta Y = 0$.
+
+**Résultat.** Dans le pays fermé, la même route donnait $30{,}8$, car le taux montait et chassait des investissements. Ici, l'éviction a disparu : c'est l'épargne du monde qui paie. La monnaie, elle, ne sert plus à rien. On remplit une baignoire sans bouchon.
+
+## Change flottant : la monnaie marche {#sec-mf-flottant}
+
+### L'histoire
+
+Second pays, même route. Le taux monte encore à $7{,}33\,\%$, et les épargnants du monde veulent encore des dinars. Mais ici, la banque centrale n'a rien promis. Elle ne vend pas de dinars. Alors le dinar **monte**, et le dollar baisse.
+
+Avec un dollar moins cher, les dattes deviennent chères pour les étrangers, et la farine étrangère devient bon marché. Le commerce se creuse. IS, que la route avait poussée à droite, revient vers la gauche. Jusqu'où ? Jusqu'à ce que le taux soit revenu à $6\,\%$. Or, à ce taux et avec $140$ dinars, il n'y a qu'**un** revenu possible : $400$.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#thm-mf-flottant}
+## Change flottant, argent libre
+
+Le change flotte et l'argent est parfaitement mobile. Alors
+$$\begin{pmatrix} s + m & -b \\ a & 0 \end{pmatrix} \begin{pmatrix} \Delta Y \\ \Delta e \end{pmatrix} = \begin{pmatrix} \Delta G - d\,\Delta r^* \\ \Delta M + h\,\Delta r^* \end{pmatrix} .$$
+En particulier, $\Delta Y = \dfrac{\Delta M}{a}$ : la monnaie a **tout** son effet. La route n'en a aucun sur le revenu : $\Delta e = -\dfrac{\Delta G}{b}$.
+:::
+
+::: {.proof}
+$r = r^*$ et $M$ est choisi. LM donne $a\,\Delta Y = \Delta M + h\,\Delta r^*$ : c'est la seconde ligne, et elle contient $\Delta Y$ seul. $G$ n'y figure pas. La première ligne est IS ; elle donne ensuite $\Delta e = \dfrac{(s + m)\,\Delta Y + d\,\Delta r^* - \Delta G}{b}$. Avec $\Delta M = \Delta r^* = 0$ : $\Delta Y = 0$ et $\Delta e = -\Delta G/b$.
+:::
+
+On compare les deux matrices. Dans la première, le zéro est en haut : les **biens** décident du revenu. Dans la seconde, il est en bas : c'est la **monnaie**. Tout le chapitre tient dans la place de ce zéro.
+
+::: {#exm-mf-flottant}
+## La route, change flottant
+
+(Second pays.) $G$ augmente de $20$. Calculer $Y$, $e$ et $B$. Puis, sans route, la banque centrale crée $10$ dinars.
+:::
+
+**Résolution.** *La route.* $\Delta Y = 0$ et $\Delta e = -20$ : le dollar passe de $100$ à $80$. $B = 40 - 40 - 20 = -20$. *La monnaie.* $\Delta Y = 10/0{,}5 = 20$, donc $Y = 420$. $\Delta e = 0{,}5 \times 20 = 10$ : $e = 110$. $B = 40 - 42 + 10 = +8$.
+
+**Résultat.** La route coûte $20$, et le commerce perd exactement $20$. L'État n'a pas chassé des investissements : il a chassé des **dattes**. La monnaie, au contraire, agit bien plus fort que dans le pays fermé, où $10$ dinars donnaient $7{,}7$. Elle fait baisser le dinar, et c'est l'étranger qui achète.
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+::: {#fig-mf-deux fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.052cm, y=0.44cm, font=\small]
+  \begin{scope}[shift={(-350,0)}]
+    \node[font=\small\bfseries] at (408,11.6) {Change fixe};
+    \draw[axe] (350,0) -- (474,0) node[below left] {$Y$}; \draw[axe] (350,0) -- (350,10.6) node[left] {$r$ (\%)};
+    \draw[tealA, line width=1.2pt] (350,6) -- (468,6) node[above left] {BP};
+    \draw[bleuA!50, line width=1.1pt] (365,9.5) node[above] {IS} -- (445,1.5); \draw[bleuA, line width=1.5pt] (405,9.5) -- (468,3.2) node[below] {route};
+    \draw[orangeA!55, line width=1.1pt] (365,4.25) -- (455,8.75) node[above] {LM}; \draw[orangeA, line width=1.5pt] (370,2.5) -- (468,7.4) node[above] {LM$'$};
+    \draw[fleche, grisA] (430,7.1) -- (438,6.4);
+    \draw[repere] (400,0) node[below] {400} -- (400,6); \draw[repere] (440,0) node[below] {440} -- (440,6);
+    \node[pt=grisA] at (400,6) {}; \node[pt=grisA] at (426.67,7.333) {}; \node[pt=coulMac] at (440,6) {};
+  \end{scope}
+  \begin{scope}[shift={(-200,0)}]
+    \node[font=\small\bfseries] at (408,11.6) {Change flottant};
+    \draw[axe] (350,0) -- (474,0) node[below left] {$Y$}; \draw[axe] (350,0) -- (350,10.6) node[left] {$r$ (\%)};
+    \draw[tealA, line width=1.2pt] (350,6) -- (468,6) node[above left] {BP};
+    \draw[bleuA, line width=1.5pt] (365,9.5) node[above] {IS} -- (445,1.5); \draw[bleuA!50, line width=1.1pt] (405,9.5) -- (468,3.2) node[below] {route};
+    \draw[orangeA, line width=1.5pt] (365,4.25) -- (455,8.75) node[above] {LM};
+    \draw[fleche, grisA] (419,7.6) -- (404,6.7);
+    \draw[repere] (400,0) node[below] {400} -- (400,6);
+    \node[pt=grisA] at (426.67,7.333) {}; \node[pt=coulMac] at (400,6) {};
+  \end{scope}
+\end{tikzpicture}
+```
+
+La même route. À gauche, LM suit, et le revenu va à $440$. À droite, IS revient sur ses pas, et le revenu reste à $400$.
+
+:::
+
+### Quand le taux du monde monte
+
+::: {#exm-mf-monde}
+## Une décision prise ailleurs
+
+(La banque centrale du grand voisin monte son taux.) $r^*$ passe de $6$ à $7\,\%$. Calculer $\Delta Y$ dans les deux pays.
+:::
+
+**Résolution.** *Fixe.* $\Delta Y = -\dfrac{500 \times 0{,}01}{0{,}5} = -10$ et $\Delta M = 0{,}5 \times (-10) - 10 = -15$. *Flottant.* $\Delta Y = \dfrac{1\,000 \times 0{,}01}{0{,}5} = +20$ et $\Delta e = 0{,}5 \times 20 + 5 = +15$.
+
+**Résultat.** Le pays à change fixe **importe** la rigueur du voisin : l'argent sort, le coffre perd $15$, le revenu baisse. Le pays à change flottant laisse filer sa monnaie : le dollar monte de $15$, et ses ventes augmentent. Ce second résultat est trop beau. La @sec-mf-resiste dira ce qu'il oublie.
+
+::: {.portrait nom="Robert A. Mundell" dates="1932 – 2021" lieux="Kingston, New York, Sienne" initiales="RM" image="images/portraits/mundell.jpg" index="Mundell, Robert A."}
+**Une petite école.** Robert Mundell naît à Kingston, au Canada. Il grandit à la campagne. Son école n'a qu'une seule salle, et une douzaine d'élèves.
+
+**Une mauvaise réponse.** Au lycée, il demande à son professeur ce que veut dire « dévaluation ». L'explication est si confuse qu'elle éveille sa curiosité. Il ne lâchera plus la question.
+
+**Deux ans à Washington.** Docteur en 1956, il entre au Fonds monétaire international en 1961, où travaille déjà Marcus Fleming. En quelques années, il écrit sur les capitaux mobiles, sur les zones monétaires, sur le partage des rôles entre l'État et la banque centrale. Il n'a pas trente-cinq ans.
+
+**Une chanson.** Prix Nobel en 1999, il termine son discours, au banquet, en chantant quelques vers de *My Way*. L'argent du prix répare un vieux palais près de Sienne, où il meurt en 2021.
+
+**Un homme discuté.** On l'appelle « le père de l'euro ». Il a aussi défendu de fortes baisses d'impôts aux États-Unis, que beaucoup d'économistes ont contestées.
+
+**Lien avec le chapitre.** Il a placé le zéro dans la matrice.
+
+::: {.plusloin}
+Voir @Mundell1963, et la notice de l'Encyclopédie canadienne [@CanadienneMundell].
+:::
+:::
+
+## Le triangle {#sec-mf-triangle}
+
+### Deux sur trois
+
+Un ministre des finances voudrait trois choses. Un change **fixe**, pour que Yamina connaisse le prix de sa farine. Un argent **libre**, pour que les entreprises trouvent des fonds. Et un taux d'intérêt **choisi**, pour aider le pays quand il va mal.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#thm-mf-triangle}
+## Le triangle d'incompatibilité
+
+Un petit pays ne peut pas avoir en même temps :
+
+1. un change fixe auquel tout le monde croit ;
+2. un argent parfaitement mobile ;
+3. un taux d'intérêt différent de celui du monde.
+
+En revanche, deux de ces trois choses sont toujours possibles ensemble.
+:::
+
+::: {.proof}
+*Les trois ensemble.* Si le change est fixe et cru, $E^a = E$. Si l'argent est parfaitement mobile, la @prp-tc-uip donne $1 + r = 1 + r^*$, donc $r = r^*$ : la troisième chose est perdue.
+
+*Deux à deux.* *1 et 2* : on accepte $r = r^*$, et le @thm-mf-fixe décrit ce pays. *2 et 3* : on laisse le change bouger, et l'on choisit $M$ ; le @thm-mf-flottant décrit ce pays. *1 et 3* : on ferme la porte à l'argent ; la parité n'a plus de raison de tenir, et le taux est celui d'IS et de LM, comme dans le pays fermé.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-mf-triangle fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[font=\small]
+  \coordinate (F) at (0,0); \coordinate (L) at (8,0); \coordinate (T) at (4,4.3);
+  \draw[line width=1.6pt, coulMac] (F) -- (L) -- (T) -- cycle;
+  \node[boite=bleuA, text width=26mm] at (T) {\textbf{Un taux choisi}};
+  \node[boite=orangeA, text width=26mm] at (F) {\textbf{Un change fixe}};
+  \node[boite=violetA, text width=26mm] at (L) {\textbf{Un argent libre}};
+  \node[text width=36mm, align=center] at (4,-0.75) {\textbf{Hong Kong}\\ un taux importé};
+  \node[text width=36mm, align=right] at (-0.5,2.5) {\textbf{Algérie}\\ une porte presque\\ fermée à l'argent};
+  \node[text width=36mm, align=left] at (8.4,2.5) {\textbf{États-Unis, zone euro}\\ un change qui bouge};
+\end{tikzpicture}
+```
+
+Chaque côté est un choix possible. Le côté choisi, on renonce au sommet d'en face.
+
+:::
+
+### Le triangle dans les faits
+
+::: {.donnees titre="Trois pays, quatre dates"}
+
+| Taux directeur, en % | janv. 2025 | oct. 2025 | mars 2026 | oct. 2026 |
+|:---|--:|--:|--:|--:|
+| États-Unis, bas de la fourchette | $4{,}25$ | $3{,}75$ | $3{,}50$ | $3{,}75$ |
+| Hong Kong | $4{,}75$ | $4{,}25$ | $4{,}00$ | $4{,}25$ |
+| Écart Hong Kong – États-Unis | $0{,}50$ | $0{,}50$ | $0{,}50$ | $0{,}50$ |
+| Algérie | $3{,}00$ | $2{,}75$ | $2{,}50$ | $2{,}50$ |
+
+: Un taux qui suit, un taux qui ne suit pas {#tbl-mf-taux tbl-colwidths="[40,15,15,15,15]"}
+
+Sources : Hong Kong, presse financière d'après l'Autorité monétaire [@TradingEconomicsHK2026 ; @InvestingLiveHK2026] ; États-Unis, historique des décisions de la Réserve fédérale [@FedHistorique2026] ; Algérie, Banque d'Algérie d'après la presse et la Banque mondiale [@AlgerieEco2026taux ; @BM2026].
+:::
+
+À Hong Kong, la monnaie est liée au dollar américain depuis 1983, entre $7{,}75$ et $7{,}85$ pour un dollar, et l'argent entre et sort librement. Le résultat est écrit dans une **formule** : le taux de base est celui du bas de la fourchette américaine, plus un demi-point. À Hong Kong, on ne décide pas du taux. On le lit dans le journal.
+
+L'Algérie fait autrement. Elle dirige son change **et** choisit son taux. En 2026, elle l'a baissé ; la même année, les États-Unis ont monté le leur. Le théorème dit alors ce qu'elle doit avoir abandonné. La @sec-mf-algerie le vérifie.
+
+Obstfeld, Shambaugh et Taylor ont fait ce travail sur plus de cent ans : là où le change est fixe et l'argent libre, le taux du pays suit de près celui du pays de référence ; ailleurs, beaucoup moins [@ObstfeldShambaughTaylor2005].
+
+## Ce qui résiste {#sec-mf-resiste}
+
+### Une porte entrouverte
+
+« Parfaitement mobile » n'existe pas. L'argent a peur du risque, et des règles l'arrêtent. On remplace la ligne horizontale par une porte plus ou moins ouverte : l'argent qui entre en un an est
+$$F = \kappa\,(r - r^*) .$$
+Si $\kappa = 0$, la porte est fermée. Si $\kappa$ est immense, on retrouve la mobilité parfaite. On prend un équilibre **durable** : le coffre ne bouge plus, donc $B + F = 0$.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#thm-mf-porte}
+## L'effet de la route, selon la porte
+
+Quand le coffre ne bouge plus, un dinar de dépense publique change le revenu de
+$$\text{change fixe :}\quad \frac{1}{s + m + \dfrac{d\,m}{\kappa}} \; ; \qquad \text{change flottant :}\quad \frac{h}{s\,h + a\,(d + \kappa)} .$$
+Le premier **augmente** avec $\kappa$, le second **diminue**.
+:::
+
+::: {.proof}
+*Fixe.* $e$ ne bouge pas. $B + F = 0$ donne $-m\,\Delta Y + \kappa\,\Delta r = 0$, donc $\Delta r = m\,\Delta Y/\kappa$. On porte dans IS : $(s + m)\,\Delta Y + d\,m\,\Delta Y/\kappa = \Delta G$.
+
+*Flottant.* On écrit IS avec $B$ : $s\,\Delta Y + d\,\Delta r = \Delta G + \Delta B$, et $\Delta B = -\kappa\,\Delta r$. Donc $s\,\Delta Y + (d + \kappa)\,\Delta r = \Delta G$. LM donne $\Delta r = a\,\Delta Y/h$. On remplace.
+:::
+
+::: {#exm-mf-porte}
+## La même route, quatre portes
+
+(Une route de $20$.) Calculer $\Delta Y$ dans les deux régimes pour $\kappa = 0$, $200$, $1\,000$ et une porte grande ouverte.
+:::
+
+**Résolution.** Fixe : $\dfrac{20}{0{,}5 + 50/\kappa}$. Flottant : $\dfrac{20\,000}{650 + 0{,}5\,\kappa}$.
+
+| Porte $\kappa$ | $0$ | $200$ | $1\,000$ | $\infty$ |
+|:--|--:|--:|--:|--:|
+| Change fixe | $0$ | $26{,}7$ | $36{,}4$ | $40$ |
+| Change flottant | $30{,}8$ | $26{,}7$ | $17{,}4$ | $0$ |
+
+: L'effet de la route sur le revenu {#tbl-mf-porte tbl-colwidths="[32,17,17,17,17]"}
+
+**Résultat.** Porte fermée, tout s'**inverse** : c'est en change flottant que la route marche, et en change fixe qu'elle finit par échouer, car elle fait importer, et le coffre se vide. Dans notre pays, les deux régimes se valent quand $\kappa = 200$ (@fig-mf-porte). « La dépense publique est efficace en change fixe » n'est donc pas une loi. C'est une phrase à laquelle il manque la moitié.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-mf-porte fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.0068cm, y=0.105cm, font=\small]
+  \draw[axe] (0,0) -- (1600,0) node[right] {porte $\kappa$}; \draw[axe] (0,0) -- (0,44) node[above] {effet de la route sur le revenu};
+  \foreach \v in {10,20,30,40} {\draw[grisA!25, line width=0.3pt] (0,\v) -- (1550,\v); \node[left] at (0,\v) {$\v$};}
+  \foreach \v in {200,500,1000,1500} \node[below] at (\v,0) {$\v$};
+  \draw[coulMac, line width=1.5pt] (0,0) -- plot[domain=4:1550, samples=200] (\x,{40/(1+100/\x)}); \draw[bleuA, line width=1.5pt] plot[domain=0:1550, samples=60] (\x,{40/(1.3+\x/1000)});
+  \draw[repere] (200,0) -- (200,26.67); \node[pt=grisA] at (200,26.67) {};
+  \node[coulMac] at (900,31.6) {change fixe}; \node[bleuA] at (900,23.2) {change flottant};
+\end{tikzpicture}
+```
+
+Les deux courbes se croisent. À gauche, le flottement protège la route ; à droite, il l'annule.
+
+:::
+
+### Deux buts, deux outils
+
+James Meade voulait tenir deux équilibres à la fois. On sait maintenant comment.
+
+::: {#prp-mf-deux}
+## Servir le dedans et le dehors
+
+En change fixe, avec $0 < \kappa < \infty$, on veut un revenu plus grand de $\Delta Y$ **et** un coffre stable. Il existe une seule façon d'y arriver :
+$$\Delta r = \frac{m\,\Delta Y}{\kappa}, \qquad \Delta G = (s + m)\,\Delta Y + d\,\Delta r .$$
+:::
+
+::: {.proof}
+Le coffre est stable si $-m\,\Delta Y + \kappa\,\Delta r = 0$ : cela fixe $\Delta r$. IS donne alors $\Delta G$, et LM la monnaie $\Delta M = a\,\Delta Y - h\,\Delta r$. Deux buts, deux outils : une solution, et une seule.
+:::
+
+::: {#exm-mf-deux}
+## Quarante de plus, sans toucher au coffre
+
+(Avec $\kappa = 1\,000$.) On veut $Y = 440$. Trouver $r$, $\Delta G$ et $M$.
+:::
+
+**Résolution.** $\Delta r = 0{,}1 \times 40/1\,000 = 0{,}4$ point : $r = 6{,}4\,\%$. $\Delta G = 20 + 2 = 22$. $M = 220 - 64 = 156$.
+
+**Résultat.** La dépense tire le revenu, et le taux attire l'argent qui paie les importations. Chacun son métier. Mundell a montré que si l'on inverse les rôles, l'État occupé du coffre et la banque centrale du revenu, on peut s'éloigner du but à chaque pas.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### La peur de flotter
+
+::: {.vivante titre="Ils disent flotter, et ils ont peur"}
+**L'énigme.** D'après la théorie, laisser flotter sa monnaie est une bonne affaire : on garde la main sur son taux. Beaucoup de pays déclarent donc officiellement qu'ils flottent.
+
+**L'enquête.** Guillermo Calvo et Carmen Reinhart ne lisent pas les déclarations. Ils regardent les chiffres : le change bouge-t-il vraiment ? Les réserves bougent-elles ? Les taux ?
+
+**La réponse.** Dans beaucoup de ces pays, le change bouge peu, et ce sont les réserves et les taux qui bougent beaucoup. Ils tiennent leur monnaie sans le dire.
+
+**Pourquoi ?** Parce qu'un dollar plus cher ne fait pas que vendre des dattes. Il renchérit la farine. Et si l'État et les entreprises doivent des dollars, leur dette grossit en un jour.
+
+**Lien avec le chapitre.** C'est ce que notre calcul oubliait quand le dollar montait de $15$ et que tout semblait aller mieux.
+
+::: {.plusloin}
+Voir @CalvoReinhart2002.
+:::
+:::
+
+::: {.critique titre="Trois sommets, ou seulement deux ?"}
+**La thèse.** Pour Hélène Rey, le triangle promet trop. Quand les grandes banques centrales changent leur politique, le crédit et les prix des actions bougent ensemble dans le monde entier, y compris là où le change flotte. Flotter ne suffit donc pas pour être libre. Il faudrait choisir entre **deux** choses : un argent libre, ou une politique à soi [@Rey2015].
+
+**La réponse.** D'autres notent que les pays à change flottant suivent tout de même **moins** les taux du centre que les autres. Le change amortit une partie du choc. Il n'arrête pas tout.
+
+**Ce que l'on garde.** Le théorème est vrai, et il parle du taux court. La vie d'une entreprise dépend aussi du crédit, du risque et du dollar qu'elle doit. Là, aucun mur n'est étanche.
+:::
+
+**La route dans les données.** Ethan Ilzetzki, Enrique Mendoza et Carlos Végh ont mesuré l'effet de la dépense publique dans de nombreux pays. Il est plutôt grand là où le change est tenu d'avance, et nul là où il flotte ; il est plus petit dans les pays ouverts que dans les pays fermés [@IlzetzkiMendozaVegh2013]. Pour un modèle à trois droites, c'est un beau résultat.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+## Application : l'Algérie {#sec-mf-algerie}
+
+### Quel côté du triangle ?
+
+L'Algérie dirige son change (chapitre 6) et choisit son taux (@tbl-mf-taux). D'après le @thm-mf-triangle, son argent ne peut pas être libre. On vérifie.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.donnees titre="Une porte presque fermée"}
+
+| Ouverture aux capitaux, indice Chinn-Ito, 2023 | Valeur |
+|:---|--:|
+| La plus élevée du monde | $2{,}28$ |
+| Moyenne de $174$ pays | $0{,}28$ |
+| **Algérie** | $\mathbf{-1{,}25}$ |
+| La plus basse | $-1{,}94$ |
+
+: L'Algérie parmi les pays les moins ouverts {#tbl-mf-ouverture tbl-colwidths="[72,28]"}
+
+Source : indice de Chinn et Ito [@ChinnIto2006], valeurs de 2023 relevées sur TheGlobalEconomy [@GlobalEconomy2023]. L'indice compte les **règles** écrites, non l'argent qui passe malgré elles.
+:::
+
+Le théorème tient. Un épargnant algérien ne peut pas envoyer librement ses dinars à New York, et un fonds étranger ne vient pas placer les siens à Alger. C'est cette règle, plus que les réserves, qui permet à la Banque d'Algérie d'avoir un taux de $2{,}5\,\%$ quand les États-Unis sont, depuis décembre 2026, entre $4{,}00$ et $4{,}25\,\%$ [@FedHistorique2026].
+
+::: {#exm-mf-prime}
+## Et si la porte s'ouvrait ?
+
+(Une expérience de pensée.) Avec un taux de $2{,}5\,\%$ en Algérie et de $4{,}14\,\%$ aux États-Unis, quel changement attendu du dollar rendrait un épargnant indifférent ?
+:::
+
+**Résolution.** D'après le chapitre 6, $E^a/E = 1{,}025/1{,}0414 = 0{,}984$. Il faudrait que l'on attende un dollar **moins cher** de $1{,}6\,\%$ dans un an.
+
+**Résultat.** Or la prime du marché parallèle, $82\,\%$ en décembre 2026, dit que beaucoup préfèrent des dollars. Si la porte s'ouvrait d'un coup, l'argent sortirait. Le taux devrait monter, ou le dinar baisser.
+
+### La route, version algérienne
+
+Quelle case du @tbl-mf-porte est la nôtre ? Change dirigé, porte presque fermée. L'argent étranger n'entre pas pour payer la route. Tant que la banque centrale garde la même monnaie, on reste au **premier instant** de l'histoire.
+
+::: {#exm-mf-algerie}
+## Une route, et un coffre qui paie
+
+(Le pays fictif, avec $\kappa = 0$, change fixe et $M = 140$.) $G$ augmente de $20$. Calculer $Y$, $r$ et $B$. Si le coffre contient $45$, combien de temps tient-il ?
+:::
+
+**Résolution.** $\Delta Y = \dfrac{h\,\Delta G}{(s + m)\,h + a\,d} = \dfrac{20\,000}{750} = 26{,}7$ ; $r = 7{,}33\,\%$. $B = 40 - 42{,}7 = -2{,}7$ par an. Le coffre tient $45/2{,}67 = 17$ ans.
+
+**Résultat.** La route marche, et Karim travaille. Mais chaque année, un peu du coffre paie la farine et les fours en plus. L'effet n'est pas durable : c'est le zéro du @tbl-mf-porte, qui arrive lentement.
+
+Voilà le lien entre les trois derniers chapitres. Dans un pays qui dirige son change et ferme sa porte, l'État **peut** soutenir le revenu, et la banque centrale **peut** choisir son taux. La limite n'est ni le taux ni le change. C'est le **coffre** : $68{,}4$ milliards de dollars fin 2024, $52{,}5$ fin 2025, $42{,}2$ en juillet 2026 [@BM2026].
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {.interpretation}
+**Ce que cela apprend.** Le côté choisi par l'Algérie donne deux libertés, le change et le taux. Il coûte trois choses : peu d'épargne étrangère pour financer les fours et les usines ; un marché parallèle ; et une dépendance au prix du pétrole, qui seul remplit le coffre.
+
+**Ce que cela ne dit pas.** Quel côté est le meilleur ? Hong Kong a gagné l'argent libre et perdu son taux. Les pays qui flottent ont gagné leur taux et perdu un prix stable. Le théorème interdit d'avoir tout. Il ne choisit pas à la place d'un pays.
+:::
+
+**Une limite à garder en tête.** Notre modèle vend des dattes : un dollar plus cher aide à vendre, avec $b = 1$. Pour un pays qui vend du pétrole, le chapitre 6 a montré que $b$ est presque nul du côté des ventes, et que tout passe par des achats en moins. Le @thm-mf-flottant serait alors bien moins aimable : il faudrait un très grand mouvement du dollar pour ramener l'équilibre.
+
+```{=latex}
+\needspace{27\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-mf-code}
+
+Les calculs sont faits. Le code résout les deux systèmes, puis il joue l'histoire du change fixe pas à pas, pour voir la monnaie s'adapter toute seule. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: mf-regimes-r
+s <- .4; m <- .1; d <- 500; a <- .5; h <- 1000; b <- 1
+fixe     <- matrix(c(s + m, a, 0, -1), 2)   # inconnues : Y et M
+flottant <- matrix(c(s + m, a, -b, 0), 2)   # inconnues : Y et e
+choc <- function(dG = 0, dM = 0, dr = 0)
+  cbind(fixe     = solve(fixe,     c(dG - d * dr, h * dr)),
+        flottant = solve(flottant, c(dG - d * dr, dM + h * dr)))
+choc(dG = 20)               # attendu : 40 et 20 ; 0 et -20
+choc(dM = 10)               # attendu : 0 et 0 ; 20 et 10
+choc(dr = .01)              # attendu : -10 et -15 ; 20 et 15
+```
+
+Dans chaque tableau, la première ligne est $\Delta Y$. La seconde est $\Delta M$ en change fixe, et $\Delta e$ en change flottant.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+```{r}
+#| label: mf-porte-r
+f_fixe  <- function(k) 20 / (s + m + d * m / k)
+f_flott <- function(k) 20 * h / (s * h + a * (d + k))
+k <- c(1e-9, 200, 1000, 1e9)
+round(rbind(f_fixe(k), f_flott(k)), 1)
+uniroot(function(k) f_fixe(k) - f_flott(k), c(10, 900))$root
+```
+
+Les deux courbes se croisent bien en $\kappa = 200$.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: mf-histoire-python
+import numpy as np
+
+def equilibre(M, G=120, e=100):
+    """Biens et monnaie, sans regarder le taux du monde."""
+    A = np.array([[.5, 500], [.5, -1000]])
+    return np.linalg.solve(A, [130 + G + (e - 100), M])
+
+M = 140                                      # la route est faite, change fixe
+for mois in range(60):
+    Y, r = equilibre(M)
+    if mois in (0, 3, 12, 59):
+        print(mois, round(Y, 1), round(100 * r, 2), round(M, 1))
+    M += 300 * (r - .06)                     # l'argent entre si r > 6 %
+```
+
+Au premier mois, on lit $426{,}7$ et $7{,}33\,\%$. À la fin, $440$, $6\,\%$ et $160$ dinars. Personne n'a commandé ces $20$ dinars. La promesse les a fait venir.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{python}
+#| label: mf-flottant-python
+e = 100                                      # même route, change flottant
+for mois in range(80):
+    Y, r = equilibre(140, e=e)
+    e -= 300 * (r - .06)                     # le dinar monte
+print(round(Y, 1), round(100 * r, 2), round(e, 1))    # attendu : 400 6 80
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-mf-synthese}
+
+| Question | Change fixe | Change flottant | Référence |
+|:----------------------|:---------------------|:---------------------|:---------------|
+| Qu'est-ce qui bouge tout seul ? | la monnaie $M$ | le dollar $e$ | @prp-mf-bp |
+| Une route de $20$ | $+40$ | $0$ | @thm-mf-fixe, @thm-mf-flottant |
+| Dix dinars de plus | $0$ | $+20$ | les mêmes |
+| Le taux du monde monte d'un point | $-10$ | $+20$ | les mêmes |
+| La route, porte fermée | $0$ à la fin | $+30{,}8$ | @thm-mf-porte |
+| Ce à quoi l'on renonce | au taux | à un prix stable | @thm-mf-triangle |
+
+: Les résultats du chapitre {#tbl-mf-synthese tbl-colwidths="[33,20,20,27]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Trois droites, deux inconnues : quelque chose doit bouger tout seul.
+- Change fixe et argent libre : la dépense agit, la monnaie n'agit plus.
+- Change flottant et argent libre : c'est l'inverse.
+- Change fixe, argent libre, taux choisi : deux sur trois, jamais trois.
+- Porte fermée, les conclusions s'inversent. Toujours demander si l'argent circule.
+:::
+
+**Retour au problème.** Les deux pays ont la même route. Dans le premier, tenir le change a obligé la banque centrale à créer la monnaie dont la route avait besoin. Dans le second, la monnaie n'a pas bougé ; c'est le dinar qui a monté, et les acheteurs de dattes sont partis. La route n'a pas échoué. Elle a changé de place dans l'économie.
+
+**Ce qui n'est pas établi.** On a supposé que tout arrivait en même temps. Mais une route se décide, se vote, se construit. Entre le jour où le pays va mal et celui où Karim touche son salaire, il peut passer deux ans. Un bon remède donné trop tard peut-il faire du mal ? C'est l'objet du chapitre 8, « Politiques économiques et délais ».
+
+## Questions de compréhension {#sec-mf-questions}
+
+1. En change fixe, pourquoi le taux ne monte-t-il pas quand l'État dépense plus ?
+2. En change flottant, qui « paie » la route ?
+3. Une banque centrale à change fixe achète des titres pour créer de la monnaie. Que voit-on dans son coffre ?
+4. Un pays annonce un change fixe, un argent libre, et un taux de $3\,\%$ quand le monde est à $6\,\%$. Que va-t-il se passer ?
+5. Pourquoi la porte fermée inverse-t-elle les conclusions ?
+6. La France, dans la zone euro, a-t-elle un taux d'intérêt à elle ?
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+**Réponses.**
+
+1. Parce que l'argent étranger entre, que la banque centrale l'achète avec des dinars neufs, et que la monnaie augmente jusqu'à ce que $r = r^*$.
+2. Ceux qui vendent à l'étranger, ou en concurrence avec l'étranger. Le dinar monte, et ils perdent des clients.
+3. Il se vide du même montant (@exm-mf-fixe).
+4. L'argent sort, le coffre se vide, et la course du chapitre 6 commence. L'une des trois promesses tombera.
+5. Sans argent étranger, rien ne paie les importations de plus. En change fixe, c'est le coffre, donc cela ne dure pas. En change flottant, le dollar monte et rétablit le commerce.
+6. Non. Elle a un change fixe pour toujours avec ses voisins, et un argent libre : elle a donc renoncé au taux. Il est choisi pour toute la zone.
+
+## Exercices corrigés {#sec-mf-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-mf-t1}
+## Le voisin monte son taux
+
+Mobilité parfaite. Trouver les formules de $\Delta Y$ quand $r^*$ augmente, dans les deux régimes. Les signes sont-ils sûrs ?
+:::
+
+**Solution.** Fixe : $\Delta Y = -\dfrac{d}{s + m}\,\Delta r^* < 0$. Flottant : $\Delta Y = \dfrac{h}{a}\,\Delta r^* > 0$. Oui, dans ce modèle. Le second vient de la seule LM : à taux plus élevé, on garde moins de monnaie dans sa poche, et les mêmes $140$ dinars suffisent à un revenu plus grand.
+
+::: {#exr-mf-t2}
+## Dévaluer pour de bon
+
+En change fixe, l'État porte le prix du dollar de $e$ à $e + \Delta e$, et tout le monde croit au nouveau prix. Calculer $\Delta Y$ et $\Delta M$. Pourquoi la dévaluation remplace-t-elle la politique monétaire ?
+:::
+
+**Solution.** $\Delta Y = \dfrac{b\,\Delta e}{s + m}$ et $\Delta M = a\,\Delta Y$. Le dollar plus cher fait vendre ; l'argent entre et la monnaie suit. C'est le même résultat que si le change avait flotté après une création de $\Delta M$ dinars : ce que l'un choisit, l'autre le subit.
+
+::: {#exr-mf-t3}
+## Une taxe sur la farine étrangère
+
+En change flottant et argent libre, une taxe réduit les importations de $z$ à revenu donné. Montrer que ni le revenu ni le solde $B$ ne changent.
+:::
+
+**Solution.** LM fixe $Y$. IS s'écrit $s\,Y + d\,r^* = A + B$ : comme $Y$ ne change pas, $B$ non plus. Le dollar baisse de $z/b$, et l'on vend pour $z$ de moins à l'étranger. La taxe a protégé le meunier, et puni le vendeur de dattes. C'est la leçon du chapitre 5, avec le mécanisme en plus.
+
+::: {#exr-mf-t4}
+## Le prix du pétrole tombe
+
+Les ventes autonomes $X_0$ baissent de $x$. Mobilité parfaite. Comparer $\Delta Y$, $\Delta M$ et $\Delta e$ dans les deux régimes. Qui amortit le choc ?
+:::
+
+**Solution.** Fixe : $\Delta Y = -\dfrac{x}{s + m}$ et $\Delta M = -\dfrac{a\,x}{s + m}$ : le revenu prend tout, et la monnaie se resserre au pire moment. Flottant : $\Delta Y = 0$ et $\Delta e = x/b$ : le dollar monte et remplace les ventes perdues. C'est l'argument classique en faveur du flottement quand les chocs viennent des **ventes**. Il suppose que d'autres biens peuvent prendre la place du pétrole, donc que $b$ n'est pas minuscule.
+
+::: {#exr-mf-t5}
+## Une promesse à laquelle on ne croit qu'à moitié
+
+Le change est fixe, mais les gens attendent une hausse du dollar de $\delta$ dans l'année. Montrer que $r \approx r^* + \delta$. Calculer l'effet de $\delta$ sur le revenu. Conclure.
+:::
+
+**Solution.** La parité donne $1 + r = (1 + r^*)(1 + \delta)$, donc $r \approx r^* + \delta$. C'est comme si $r^*$ montait de $\delta$ : $\Delta Y = -\dfrac{d\,\delta}{s + m}$. Le doute coûte du revenu **avant** toute dévaluation. Une promesse fragile est plus chère qu'une promesse solide, et aussi plus chère que pas de promesse.
+
+::: {#exr-mf-t6}
+## Les deux courbes se croisent
+
+Avec le @thm-mf-porte, montrer que si $m > 0$, il existe une valeur de $\kappa$, et une seule, où les deux effets sont égaux.
+:::
+
+**Solution.** L'effet fixe croît de $0$ à $\dfrac{1}{s + m}$. L'effet flottant décroît de $\dfrac{h}{s\,h + a\,d}$ à $0$. Leur différence est continue et strictement croissante, négative en $0$, positive à l'infini : elle s'annule une fois. Pour notre pays, $0{,}5\,\kappa^2 + 150\,\kappa - 50\,000 = 0$, donc $\kappa = -150 + 350 = 200$.
+
+::: {#exr-mf-t7}
+## Refuser d'acheter les dollars avec des dinars
+
+Après la route, la banque centrale à change fixe achète les dollars qui entrent, mais vend en même temps des titres pour garder $M = 140$. On dit qu'elle **stérilise**. Montrer que c'est impossible si l'argent est parfaitement mobile. Et si $\kappa$ est fini ?
+:::
+
+**Solution.** Avec $M = 140$ et $e$ fixe, IS et LM donnent $r = 7{,}33\,\%$. Si la mobilité est parfaite, l'argent entre sans fin tant que $r > r^*$ : il n'y a pas d'équilibre. Si $\kappa$ est fini, il entre chaque année $\kappa \times 1{,}33\,\%$, moins le déficit de $2{,}7$. C'est possible, un certain temps : le coffre grossit, et la banque centrale paie $7{,}33\,\%$ sur les titres qu'elle a vendus, pour des dollars qui en rapportent $6$.
+
+::: {#exr-mf-t8}
+## Une machine à perdre
+
+Un pays tient un change fixe, un argent libre et un taux de $5\,\%$, quand le monde est à $6\,\%$. Un épargnant emprunte $1\,000$ au pays et les place dehors. Que gagne-t-il ? Que lui faut-il pour gagner dix fois plus ? Conclure.
+:::
+
+**Solution.** Il gagne $60 - 50 = 10$ en un an, sans mettre un dinar à lui. Pour gagner dix fois plus, il lui suffit d'emprunter dix fois plus. Chaque dinar emprunté est changé contre une devise du coffre. La demande n'a pas de limite, le coffre en a une. C'est une autre preuve du @thm-mf-triangle.
+
+::: {#exr-mf-t9}
+## La farine moins chère
+
+En change flottant, une part $\theta$ des prix suit le dollar : ce que la monnaie peut acheter est $M\left(1 - \theta\,\dfrac{\Delta e}{100}\right)$. Montrer que la route a de nouveau un effet positif. Calculer avec $\theta = 0{,}2$ et $\Delta G = 20$.
+:::
+
+**Solution.** LM : $a\,\Delta Y = -\dfrac{\theta\,M}{100}\,\Delta e$. IS : $(s + m)\,\Delta Y = \Delta G + b\,\Delta e$. On élimine $\Delta e$ : $\Delta Y = \dfrac{\Delta G}{s + m + \dfrac{100\,a\,b}{\theta\,M}}$. Avec les nombres : $\dfrac{100 \times 0{,}5}{28} = 1{,}79$, donc $\Delta Y = 20/2{,}29 = 8{,}75$ et $\Delta e = -15{,}6$. Le dinar monte, la farine baisse, et chaque dinar achète un peu plus. Le zéro du @thm-mf-flottant n'est donc exact que si aucun prix ne suit le dollar.
+
+```{=latex}
+\needspace{10\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-mf-n1}
+## Une demi-route
+
+$\Delta G = 10$, mobilité parfaite. Calculer $Y$, $M$, $B$ et l'argent entré en change fixe, puis $e$ et $B$ en change flottant.
+:::
+
+**Solution.** Fixe : $Y = 420$, $M = 150$, $B = -2$, argent entré $10 + 2 = 12$. Flottant : $Y = 400$, $e = 90$, $B = -10$.
+
+::: {#exr-mf-n2}
+## Serrer la monnaie
+
+La banque centrale retire $14$ dinars. Mobilité parfaite. Que se passe-t-il dans les deux régimes ?
+:::
+
+**Solution.** Fixe : l'argent entre, la banque centrale doit racheter les dollars avec $14$ dinars. Le coffre gagne $14$, et rien d'autre ne change. Flottant : $\Delta Y = -28$, et $\Delta e = 0{,}5 \times (-28) = -14$ : $Y = 372$, $e = 86$.
+
+::: {#exr-mf-n3}
+## Le voisin baisse son taux
+
+$r^*$ passe de $6$ à $5\,\%$. Calculer $\Delta Y$, $\Delta M$ et $\Delta e$.
+:::
+
+**Solution.** Fixe : $\Delta Y = +10$, $\Delta M = 5 + 10 = +15$. Flottant : $\Delta Y = -20$, $\Delta e = -10 - 5 = -15$.
+
+::: {#exr-mf-n4}
+## Une porte à trois cents
+
+$\kappa = 300$, $\Delta G = 20$, équilibre durable. Calculer $\Delta Y$ dans les deux régimes. Quel régime choisirait un ministre qui aime les routes ?
+:::
+
+**Solution.** Fixe : $20/(0{,}5 + 0{,}167) = 30$. Flottant : $20\,000/800 = 25$. Le fixe, de peu. Avec $\kappa = 100$, ce serait le flottant : $20$ contre $28{,}6$.
+
+::: {#exr-mf-n5}
+## Deux buts
+
+Change fixe, $\kappa = 500$. On veut $Y = 420$ et un coffre stable. Trouver $r$, $\Delta G$ et $M$.
+:::
+
+**Solution.** $\Delta r = 0{,}1 \times 20/500 = 0{,}4$ point, donc $r = 6{,}4\,\%$. $\Delta G = 10 + 2 = 12$. $M = 210 - 64 = 146$.
+
+::: {#exr-mf-n6}
+## Dévaluer de dix
+
+Change fixe, argent libre. Le dollar est porté de $100$ à $110$, une fois pour toutes. Calculer $Y$, $M$ et $B$.
+:::
+
+**Solution.** $\Delta Y = 10/0{,}5 = 20$ : $Y = 420$. $M = 150$. $B = 40 - 42 + 10 = +8$. On retrouve l'@exm-mf-flottant.
+
+::: {#exr-mf-n7}
+## Moins de dattes
+
+Les ventes baissent de $10$. Mobilité parfaite. Calculer $Y$, $M$ et $e$ dans les deux régimes.
+:::
+
+**Solution.** Fixe : $Y = 380$, $M = 130$. Flottant : $Y = 400$, $e = 110$.
+
+::: {#exr-mf-n8}
+## Lire le taux de Hong Kong
+
+Le 9 décembre 2026, les États-Unis portent leur fourchette à $4{,}00$ – $4{,}25\,\%$. Que devient le taux de base de Hong Kong, d'après sa formule ? Et si les États-Unis montent encore de deux fois un quart de point ?
+:::
+
+**Solution.** $4{,}00 + 0{,}50 = 4{,}50\,\%$, puis $5{,}00\,\%$. Ce sont des calculs avec la formule, non des chiffres relevés. L'économie de Hong Kong peut aller bien ou mal : elle n'entre pas dans le calcul.
+
+::: {#exr-mf-n9}
+## Ouvrir la porte algérienne, un peu
+
+On prend la formule $F = \kappa\,(r - r^*)$, avec $r - r^* = 2{,}5 - 4{,}14$ points. Si $\kappa = 200$ milliards de dollars, combien sort-il par an ? Combien d'années de sorties le coffre de juillet 2026, $42{,}2$ milliards, supporte-t-il ?
+:::
+
+**Solution.** $F = 200 \times (-0{,}0164) = -3{,}3$ milliards par an. Seul, ce flux viderait le coffre en près de $13$ ans. Il s'ajoute au déficit courant. Le nombre $\kappa$ est **inventé** : personne ne l'a mesuré pour l'Algérie, et la crainte d'une dévaluation compterait plus que le taux.
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-mf-s1}
+## Sujet 1 (1 h 30)
+
+Un petit pays : $s = 0{,}3$ ; $m = 0{,}2$ ; $d = 400$ ; $a = 0{,}4$ ; $h = 800$. Dépenses autonomes du pays : $A = 170$. Commerce : $B = 100 - 0{,}2\,Y + 2\,(e - 100)$. $M = 160$, $r^* = 5\,\%$, et $e = 100$ au départ.
+
+1. Vérifier que $Y = 500$ et $r = 5\,\%$ équilibrent les biens, la monnaie et le commerce.
+2. Mobilité parfaite, change fixe : $\Delta G = 15$. Calculer $Y$, $M$, $B$ et l'argent entré.
+3. Mobilité parfaite, change flottant : $\Delta G = 15$, puis, à part, $\Delta M = 8$. Calculer $Y$ et $e$.
+4. $\kappa = 800$. Reprendre $\Delta G = 15$ dans les deux régimes, à l'équilibre durable.
+5. Le ministre veut un change fixe, un argent libre et un taux de $4\,\%$. Que lui répondre ?
+:::
+
+**Solution.** *1.* Biens : $0{,}5 \times 500 + 20 = 270 = 170 + 100$. Monnaie : $200 - 40 = 160$. $B = 100 - 100 = 0$.
+
+*2.* $\Delta Y = 30$ : $Y = 530$. $M = 172$. $B = -6$. Argent entré : $12 + 6 = 18$.
+
+*3.* Route : $Y = 500$, $e = 100 - 15/2 = 92{,}5$. Monnaie : $\Delta Y = 8/0{,}4 = 20$, $\Delta e = 0{,}5 \times 20/2 = 5$ : $Y = 520$, $e = 105$.
+
+*4.* Fixe : $15/(0{,}5 + 0{,}1) = 25$. Flottant : $15 \times 800/(240 + 0{,}4 \times 1\,200) = 16{,}7$.
+
+*5.* C'est le triangle : emprunter à $4$ et placer à $5$ vide le coffre. Il doit choisir : accepter $5\,\%$, laisser flotter, ou fermer la porte. Chaque choix a un prix, qu'on lui dira.
+
+::: {#exr-mf-s2}
+## Sujet 2 : commentaire (1 h 30)
+
+« En 2026, la Banque d'Algérie a baissé son taux à $2{,}5\,\%$ alors que la Réserve fédérale montait le sien, et le dinar officiel n'a pas bougé. Le triangle d'incompatibilité est donc faux. » Discuter.
+:::
+
+**Éléments de solution.** *a.* Les faits sur les taux sont exacts (@tbl-mf-taux). *b.* Le théorème a **trois** conditions. Il ne dit pas qu'un change dirigé et un taux choisi sont incompatibles ; il dit qu'ils demandent un argent qui ne circule pas librement. *c.* C'est le cas : l'indice Chinn-Ito de l'Algérie est de $-1{,}25$, contre une moyenne de $0{,}28$. L'exemple confirme donc le théorème. *d.* « N'a pas bougé » est à vérifier : le dollar officiel valait $130{,}3$ dinars fin 2025 et $139{,}9$ le 23 décembre 2026. C'est une hausse de $7\,\%$. *e.* La porte n'est pas étanche : le marché parallèle, avec une prime de $82\,\%$, montre une partie de la pression que le prix officiel cache. *f.* Le vrai coût se lit ailleurs : peu d'épargne étrangère, et un coffre qui paie seul les importations. *g.* La comparaison utile est Hong Kong : change fixe, argent libre, et un taux qui suit à un demi-point près. *h.* Conclusion : pour réfuter un théorème, il faut un pays qui remplit ses conditions et non son résultat. L'Algérie n'en remplit pas les conditions.
