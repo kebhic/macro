@@ -1,0 +1,780 @@
+# La courbe de Phillips {#sec-ph}
+
+::: {.epigraphe}
+« Entre l'inflation et le chômage, on peut choisir pour un temps. On ne peut pas choisir pour toujours. »
+
+D'après Milton Friedman (1968) ; reformulation libre
+:::
+
+## Le problème : le ministre et sa courbe {#ouverture-ph .unnumbered}
+
+Dans un pays, dix actifs sur cent cherchent un emploi. Les prix ne bougent pas. Un conseiller apporte au ministre une courbe. « Monsieur le ministre, choisissez. À $9\,\%$ de chômage, vous aurez $4\,\%$ d'inflation. »
+
+Le ministre réfléchit. Quatre pour cent, ce n'est pas terrible. Et un chômeur de moins sur cent, c'est beaucoup. Il choisit $9\,\%$. Karim est embauché.
+
+La première année, tout se passe comme prévu : $4\,\%$. La deuxième, l'inflation est à $8$. La troisième, à $12$. Le ministre prend peur et freine. Le chômage revient à $10\,\%$. Karim perd son emploi. Et l'inflation **reste** à $12\,\%$.
+
+> **Le conseiller avait une bonne courbe. Pourquoi le ministre a-t-il fini avec les deux maux ? Et que faut-il payer pour revenir au départ ?**
+
+Le chapitre 1 a mis les prix en marche. Il parlait de niveau des prix et de revenu. Celui-ci parle la langue des journaux : l'**inflation** et le **chômage**.
+
+::: {.enonce titre="Le fil rouge"}
+**Le pays.** On garde le revenu potentiel $\bar Y = 400$, et l'offre du chapitre 1 : un revenu plus haut de $1\,\%$ fait monter les prix de $2\,\%$ de plus que prévu ($\varphi = 2$).
+
+**Le chômage.** Quand le revenu est à son potentiel, il est de $u_n = 10\,\%$.
+
+**Le lien.** Un revenu plus haut de $1\,\%$ fait baisser le chômage de $0{,}5$ point ($\gamma = 0{,}5$).
+
+Tous ces nombres sont **fictifs**. La @sec-ph-cout emploie des chiffres des États-Unis, et la @sec-ph-algerie ceux de l'Algérie.
+:::
+
+**Les moyens du chapitre.** Des additions, une somme de proche en proche, le minimum d'un trinôme, et une droite de régression calculée à la main.
+
+**Statut des résultats.** Tous les énoncés sont démontrés, sous des hypothèses écrites.
+
+La @fig-ph-carte donne le plan.
+
+::: {#fig-ph-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-ph-okun} Okun}\\ du revenu\\ au chômage};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-ph-courbe} Courbe}\\ des prix\\ à l'inflation};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faArrowsAltV\\[2pt]
+        \textbf{\ref*{sec-ph-bouge} Elle bouge}\\ Nadia apprend};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faReceipt\\[2pt]
+        \textbf{\ref*{sec-ph-cout} Facture}\\ faire baisser\\ l'inflation};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faEyeSlash\\[2pt]
+        \textbf{\ref*{sec-ph-resiste} Pièges}\\ une courbe\\ qui se cache};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-ph-algerie} Algérie}\\ neuf points};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-ph-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-ph-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. On construit la courbe, puis on la voit bouger, puis on paie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1958" lieu="Londres"}
+Phillips rassemble presque cent ans de chiffres britanniques. Quand le chômage est bas, les salaires montent vite [@Phillips1958].
+:::
+
+::: {.jalon an="1962" lieu="Washington"}
+Arthur Okun mesure le lien entre la production et le chômage aux États-Unis [@Okun1962].
+:::
+
+::: {.jalon an="1967" lieu="États-Unis"}
+Edmund Phelps, puis Milton Friedman l'année suivante, annoncent que la courbe va bouger. Les gens apprennent à attendre l'inflation [@Phelps1967; @Friedman1968].
+:::
+
+::: {.jalon an="1980" lieu="États-Unis"}
+L'inflation dépasse $13\,\%$. La banque centrale freine très fort. Le chômage approche $10\,\%$.
+:::
+
+::: {.jalon an="2022" lieu="États-Unis"}
+Hazell, Herreño, Nakamura et Steinsson trouvent une courbe très plate, et disent qu'elle l'était déjà [@Hazell2022].
+:::
+
+:::
+
+## Du revenu au chômage {#sec-ph-okun}
+
+Quand les ventes montent de $1\,\%$, l'entreprise de Nadia n'embauche pas $1\,\%$ de salariés de plus. Elle fait d'abord faire des heures supplémentaires. Et quand elle embauche, des personnes qui ne cherchaient plus se remettent à chercher. Le chômage baisse donc **moins** que le revenu ne monte.
+
+::: {#def-ph-okun}
+## La loi d'Okun
+
+On note $x = \dfrac{Y - \bar Y}{\bar Y}$ l'écart de revenu, et $u$ le taux de chômage. La **loi d'Okun** est la relation
+$$u - u_n = -\,\gamma\,x, \qquad \gamma > 0,$$
+où $u_n$ est le chômage quand le revenu est à son potentiel.
+:::
+
+Ce n'est pas une loi de la nature. C'est une régularité, que l'on observe. Ball, Leigh et Loungani l'ont étudiée dans vingt pays riches : elle tient bien dans la plupart, mais $\gamma$ change beaucoup d'un pays à l'autre [@BallLeighLoungani2017].
+
+::: {#prp-ph-okun}
+## D'où vient $\gamma$ ?
+
+La population active est constante. Quand le revenu dépasse son potentiel d'une part $x$, l'emploi dépasse son niveau normal de $\varepsilon\,x$, avec $0 < \varepsilon \leq 1$. Alors $\gamma = \varepsilon\,(1 - u_n)$.
+:::
+
+::: {.proof}
+On note $L$ la population active et $E$ l'emploi. Le taux de chômage est $u = 1 - E/L$. L'emploi normal est $E_n = (1 - u_n)\,L$. Avec $E = E_n\,(1 + \varepsilon\,x)$, on trouve $u = 1 - (1 - u_n)(1 + \varepsilon\,x) = u_n - \varepsilon\,(1 - u_n)\,x$.
+:::
+
+Avec $u_n = 0{,}10$, notre $\gamma = 0{,}5$ correspond à $\varepsilon = 0{,}56$ : un peu plus de la moitié de l'activité nouvelle passe par l'emploi.
+
+::: {#exm-ph-okun}
+## Le ministre et le revenu
+
+On cherche deux nombres. (a) Au chapitre 1, la route portait le revenu à $420$ : que devenait le chômage ? (b) Quel revenu faut-il pour $9\,\%$ de chômage ?
+:::
+
+**Résolution.** *(a)* $x = 20/400 = 5\,\%$, donc $u = 10 - 0{,}5 \times 5 = 7{,}5\,\%$.
+
+*(b)* Il faut $0{,}5\,x = 1$ point, soit $x = 2\,\%$ et $Y = 408$.
+
+**Résultat.** Pour un point de chômage en moins, il faut deux points de revenu en plus.
+
+## Des prix à l'inflation {#sec-ph-courbe}
+
+::: {#def-ph-inflation}
+## Inflation, inflation attendue
+
+L'**inflation** est la hausse des prix d'une année à l'autre : $1 + \pi = \dfrac{P}{P_{-1}}$. L'**inflation attendue** est celle que l'on imagine en signant son contrat : $1 + \pi^e = \dfrac{P^e}{P_{-1}}$.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-ph-phillips}
+## La courbe de Phillips
+
+On prend l'offre globale du chapitre 1 et la loi d'Okun. Alors
+$$1 + \pi = (1 + \pi^e)(1 + \varphi\,x),$$
+et pour de petits nombres
+$$\pi \approx \pi^e - \alpha\,(u - u_n), \qquad \alpha = \frac{\varphi}{\gamma} .$$
+:::
+
+::: {.proof}
+L'offre est $P = P^e\,(1 + \varphi\,x)$ (@thm-oa-offre). On divise par $P_{-1}$ : c'est la première égalité. On développe : $\pi = \pi^e + \varphi\,x + \pi^e\,\varphi\,x$. Le dernier terme est le produit de deux petits nombres ; on le néglige. La loi d'Okun donne $x = -(u - u_n)/\gamma$.
+:::
+
+Dans tout le chapitre, on emploie la seconde forme, avec $\alpha = 2/0{,}5 = 4$. Un point de chômage en moins donne quatre points d'inflation de plus **que prévu**. Notre pays est très nerveux : dans les pays où l'on a mesuré $\alpha$, il est souvent bien plus petit (@sec-ph-cout).
+
+::: {#exm-ph-conseiller}
+## La courbe du conseiller
+
+Depuis longtemps, les prix ne bougent pas : $\pi^e = 0$. Calculer l'inflation pour un chômage de $8$, $9$, $10$, $11$ et $12\,\%$.
+:::
+
+**Résolution.** $\pi = -4\,(u - 10)$.
+
+| Chômage $u$ | $8\,\%$ | $9\,\%$ | $10\,\%$ | $11\,\%$ | $12\,\%$ |
+|:--|--:|--:|--:|--:|--:|
+| Inflation $\pi$ | $8\,\%$ | $\mathbf{4\,\%}$ | $0\,\%$ | $-4\,\%$ | $-8\,\%$ |
+
+: Ce que le conseiller a montré au ministre {#tbl-ph-conseiller tbl-colwidths="[30,14,14,14,14,14]"}
+
+**Résultat.** On dirait un menu. Chaque plat a son prix. Mais en haut de la carte, une phrase était écrite en petit : « si personne n'attend d'inflation ».
+
+Phillips aussi avait trouvé une courbe qui semblait stable. Il l'avait tracée sur les années 1861 à 1913. En ce temps-là, les prix montaient, puis baissaient. Il était raisonnable de ne pas en attendre.
+
+::: {.portrait nom="Bill Phillips" dates="1914 – 1975" lieux="Te Rehunga, Londres, Auckland" initiales="BP" image="images/portraits/phillips.jpg" index="Phillips, Alban William"}
+**Un électricien.** Alban William Phillips naît en 1914 dans une ferme laitière de Nouvelle-Zélande. À quinze ans, il quitte l'école et devient apprenti électricien. Il part pour l'Australie, où il chasse même le crocodile. Pendant la guerre, il est fait prisonnier par l'armée japonaise. Dans le camp, il fabrique une radio secrète.
+
+**Une machine.** Après la guerre, il étudie à la London School of Economics. L'économie l'intrigue. Il la comprend à sa façon : en 1949, il construit une machine où l'eau représente l'argent. Elle ouvre le site de cette bibliothèque.
+
+**Une courbe.** En 1958, il publie l'article qui le rend célèbre. Il parle des **salaires**, non des prix. Et il écrit lui-même qu'une forte hausse des prix importés peut brouiller le lien [@Phillips1958].
+
+**Lien avec le chapitre.** D'autres ont transformé sa courbe en menu. Il ne l'aurait jamais appelée par son nom, d'après Nicholas Barr, qui fut son élève [@BarrPhillips].
+
+::: {.plusloin}
+Voir @Phillips1958 et le souvenir de Nicholas Barr [@BarrPhillips].
+:::
+:::
+
+## La courbe bouge {#sec-ph-bouge}
+
+### Nadia apprend
+
+La première année, Nadia attendait $0$, et elle a eu $4\,\%$. Elle ne se laisse pas prendre deux fois. En signant son deuxième contrat, elle compte $4\,\%$ d'inflation. On suppose que chacun attend l'inflation de l'an passé :
+$$\pi^e_t = \pi_{t-1} .$$
+
+C'est un pas de plus qu'au chapitre 1. On y attendait les **prix** d'hier. Quand l'inflation dure, on attend l'**inflation** d'hier.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#thm-ph-acceleration}
+## Le chômage fait accélérer l'inflation
+
+Si $\pi^e_t = \pi_{t-1}$, alors
+$$\pi_t - \pi_{t-1} = -\,\alpha\,(u_t - u_n) .$$
+
+1. Si $u_t < u_n$, l'inflation augmente.
+2. Si $u_t > u_n$, elle diminue.
+3. Si $u_t = u_n$, elle ne change pas, **quel que soit son niveau**.
+:::
+
+::: {.proof}
+On remplace $\pi^e_t$ par $\pi_{t-1}$ dans la courbe de Phillips. Les trois points se lisent sur le signe du membre de droite, car $\alpha > 0$.
+:::
+
+::: {#def-ph-un}
+## Chômage d'équilibre
+
+Le **chômage d'équilibre** $u_n$ est le seul taux de chômage qui laisse l'inflation constante. On l'appelle aussi NAIRU, d'un sigle anglais.
+:::
+
+::: {#exm-ph-film}
+## Le film du ministre
+
+Le ministre tient le chômage à $9\,\%$ pendant trois ans, puis revient à $10\,\%$. Calculer l'inflation chaque année.
+:::
+
+**Résolution.** À $9\,\%$, l'inflation gagne $4$ points par an.
+
+| Année | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|:--|--:|--:|--:|--:|--:|--:|
+| Chômage | $10\,\%$ | $9\,\%$ | $9\,\%$ | $9\,\%$ | $10\,\%$ | $10\,\%$ |
+| Inflation attendue | $0$ | $0$ | $4\,\%$ | $8\,\%$ | $12\,\%$ | $12\,\%$ |
+| Inflation | $0$ | $4\,\%$ | $8\,\%$ | $12\,\%$ | $\mathbf{12\,\%}$ | $\mathbf{12\,\%}$ |
+
+: Trois ans de bonnes nouvelles, puis la suite {#tbl-ph-film tbl-colwidths="[28,12,12,12,12,12,12]"}
+
+**Résultat.** À la quatrième année, le ministre a rendu tout le chômage qu'il avait gagné. Mais il a gardé toute l'inflation. La courbe était juste. Elle a **monté** chaque année (@fig-ph-film).
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-ph-film fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.0cm, y=0.31cm, font=\small]
+  \begin{scope}[shift={(-7,0)}]
+  \draw[axe] (7,0) -- (12.6,0) node[right] {chômage (\%)}; \draw[axe] (7,0) -- (7,17.5) node[above] {inflation (\%)};
+  \draw[vertA, dashed, line width=1.2pt] (10,0) -- (10,16.8) node[above] {$u_n$};
+  \foreach \e/\o/\n in {0/100/{année 1, $\pi^e = 0$},4/75/{année 2, $\pi^e = 4$},8/55/{année 3, $\pi^e = 8$}} {
+    \draw[bleuA!\o, line width=1.2pt] ({max(7.35,10-(16-\e)/4)},{min(16,\e+10.6)}) -- ({10+\e/4},0); }
+  \node[bleuA, right] at (7.4,10.7) {$\pi^e = 0$}; \node[bleuA!80, right] at (7.45,14.6) {$\pi^e = 4$}; \node[bleuA!65, right] at (8.05,16.2) {$\pi^e = 8$};
+  \draw[coulMac, ->, line width=1.3pt] (10,0) -- (9.04,3.8); \draw[coulMac, ->, line width=1.3pt] (9,4) -- (9,7.6); \draw[coulMac, ->, line width=1.3pt] (9,8) -- (9,11.6); \draw[coulMac, ->, line width=1.3pt] (9,12) -- (9.93,12);
+  \foreach \x/\y in {10/0,9/4,9/8,9/12,10/12} \node[pt=coulMac] at (\x,\y) {};
+  \foreach \v in {8,9,10,11,12} \node[below] at (\v,0) {\v}; \foreach \v in {4,8,12} {\draw[grisA!40, line width=0.3pt] (7,\v) -- (7.06,\v); \node[left] at (7,\v) {\v};}
+  \node[right] at (10.05,12.4) {année 4};
+  \end{scope}
+\end{tikzpicture}
+```
+
+Le ministre croyait se déplacer sur une courbe. La courbe montait sous ses pieds.
+
+:::
+
+### Une droite verticale
+
+À long terme, on ne peut pas se tromper toujours : $\pi = \pi^e$. Alors $u = u_n$, pour n'importe quelle inflation. La courbe de Phillips de **long terme** est verticale. C'est l'offre verticale du chapitre 1, écrite dans une autre langue.
+
+### Ce qui déplace $u_n$
+
+::: {#prp-ph-marge}
+## Des demandes moins compatibles
+
+On suppose que les entreprises augmentent leur marge, ou les salariés leurs exigences, de façon durable : chaque année, à chômage donné, les prix montent de $m$ de plus que prévu. Le nouveau chômage d'équilibre est
+$$u_n' = u_n + \frac{m}{\alpha} .$$
+:::
+
+::: {.proof}
+La courbe devient $\pi_t = \pi_{t-1} + m - \alpha\,(u_t - u_n)$. L'inflation est constante si $\alpha\,(u_t - u_n) = m$.
+:::
+
+Avec $m = 2\,\%$, $u_n$ passe de $10$ à $10{,}5\,\%$. Le chômage fait ici un travail triste : il **calme** des demandes qui, ensemble, dépassent ce que le pays produit. Il n'a rien de naturel, et il n'est pas un but. On peut le faire baisser autrement que par la peur : avec plus de concurrence, de meilleures formations, ou un accord entre salariés et entreprises. Le chapitre 4 y reviendra.
+
+## La facture {#sec-ph-cout}
+
+### Un emprunt, pas un achat
+
+::: {#thm-ph-compte}
+## Le compte est toujours juste
+
+Si $\pi^e_t = \pi_{t-1}$ à chaque date, alors, entre les années $0$ et $T$,
+$$\sum_{t=1}^{T} (u_n - u_t) = \frac{\pi_T - \pi_0}{\alpha} .$$
+En particulier, si l'inflation revient à son départ, les points de chômage **gagnés** et les points **perdus** se compensent exactement.
+:::
+
+::: {.proof}
+On écrit $\pi_t - \pi_{t-1} = \alpha\,(u_n - u_t)$ pour $t = 1, \dots, T$, et l'on additionne. À gauche, tout se simplifie, sauf $\pi_T - \pi_0$. Si $\pi_T = \pi_0$, la somme est nulle.
+:::
+
+Le ministre a gagné trois points : un par an, pendant trois ans. Son inflation est montée de $3 \times 4 = 12$ points. Pour revenir à zéro, il devra rendre trois points. Il n'avait pas **acheté** du chômage en moins. Il l'avait **emprunté**.
+
+::: {#def-ph-sacrifice}
+## Point-année, ratio de sacrifice
+
+Un **point-année** de chômage est un point de chômage au-dessus de $u_n$ pendant un an. Le **ratio de sacrifice** est le nombre de points-années qu'il faut pour faire baisser l'inflation d'un point. Ici, il vaut $\dfrac{1}{\alpha}$.
+:::
+
+::: {#exm-ph-chemins}
+## Trois façons de payer
+
+L'inflation est à $12\,\%$, et l'on veut $0$. Comparer : (a) tout en un an ; (b) en trois ans, au même rythme ; (c) attendre que cela passe.
+:::
+
+**Résolution.** Il faut en tout $12/4 = 3$ points-années.
+
+| | Année 1 | Année 2 | Année 3 | Total au-dessus de $u_n$ |
+|:--|--:|--:|--:|--:|
+| (a) Chômage | $13\,\%$ | $10\,\%$ | $10\,\%$ | $3$ |
+| Inflation | $0\,\%$ | $0\,\%$ | $0\,\%$ | |
+| (b) Chômage | $11\,\%$ | $11\,\%$ | $11\,\%$ | $3$ |
+| Inflation | $8\,\%$ | $4\,\%$ | $0\,\%$ | |
+| (c) Chômage | $10\,\%$ | $10\,\%$ | $10\,\%$ | $0$ |
+| Inflation | $12\,\%$ | $12\,\%$ | $12\,\%$ | |
+
+: La même facture, payée en une fois ou en trois {#tbl-ph-chemins tbl-colwidths="[24,16,16,16,28]"}
+
+**Résultat.** Dans ce modèle, aller vite ou lentement coûte autant. Attendre ne coûte rien, et ne règle rien. Bien sûr, pour Karim, ce n'est pas la même chose. Trois points-années, ce sont trois personnes sur cent au chômage pendant un an, ou une seule pendant trois ans.
+
+### Une facture réelle : les États-Unis, 1980–1985
+
+::: {.donnees titre="La grande désinflation américaine"}
+
+| | 1980 | 1981 | 1982 | 1983 | 1984 | 1985 |
+|:---|--:|--:|--:|--:|--:|--:|
+| Inflation | $13{,}5\,\%$ | $10{,}3\,\%$ | $6{,}1\,\%$ | $3{,}2\,\%$ | $4{,}3\,\%$ | $3{,}5\,\%$ |
+| Chômage | $7{,}1\,\%$ | $7{,}6\,\%$ | $9{,}7\,\%$ | $9{,}6\,\%$ | $7{,}5\,\%$ | $7{,}2\,\%$ |
+
+: Cinq ans pour perdre dix points d'inflation {#tbl-ph-usa tbl-colwidths="[28,12,12,12,12,12,12]"}
+
+Sources : inflation, Banque mondiale [@FREDprixUSA] ; chômage, Bureau of Labor Statistics [@BLSchomage].
+:::
+
+::: {#exm-ph-usa}
+## Calculer le ratio de sacrifice
+
+On prend $u_n = 6{,}2\,\%$, proche de l'estimation officielle pour la fin des années 1970 [@BLSnairu]. Calculer le nombre de points-années de 1981 à 1985, puis le ratio de sacrifice et $\alpha$.
+:::
+
+**Résolution.** Écarts : $1{,}4 + 3{,}5 + 3{,}4 + 1{,}3 + 1{,}0 = 10{,}6$ points-années. L'inflation perd $13{,}5 - 3{,}5 = 10$ points. Ratio : $10{,}6/10 \approx 1{,}06$, donc $\alpha \approx 0{,}94$.
+
+**Résultat.** Il a fallu environ **un point de chômage pendant un an** pour chaque point d'inflation. C'est quatre fois plus cher que dans notre pays fictif.
+
+Ce calcul est fragile. Il suppose que l'on connaît $u_n$. Avec $7\,\%$ au lieu de $6{,}2$, le ratio tombe à $0{,}66$ (@exr-ph-n5). Et il attribue toute la baisse au chômage. Or le prix du pétrole a aussi baissé, et les gens ont peut-être cru la banque centrale.
+
+## Une courbe qui se cache {#sec-ph-resiste}
+
+### Une courbe devenue plate ?
+
+::: {.vivante titre="Cinquante États, une seule banque centrale"}
+**La difficulté.** Quand un pays entier va mal, tout change à la fois : le chômage, le pétrole, la confiance dans la banque centrale. Comment savoir ce qui fait bouger les prix ?
+
+**L'idée.** Hazell, Herreño, Nakamura et Steinsson comparent les États américains **entre eux**. Tous ont la même banque centrale. Si un État a plus de chômage que ses voisins, ses prix montent-ils moins vite ?
+
+**Ce que l'on trouve.** Un peu. La pente est faible, et elle l'était déjà vers 1980. D'après eux, la grande baisse de l'inflation vient surtout d'un changement dans ce que les gens **attendaient** à long terme.
+
+**Lien avec le chapitre.** Si les attentes peuvent bouger toutes seules, la facture n'est pas toujours celle du @thm-ph-compte. C'est l'objet du chapitre 3.
+
+::: {.plusloin}
+Voir @Hazell2022.
+:::
+:::
+
+### Le piège de la droite
+
+Un étudiant prend les chiffres de son pays, place les points, et trace une droite. Elle monte ! « La courbe de Phillips n'existe pas. » Il a peut-être tort. La banque centrale a brouillé les traces.
+
+::: {#prp-ph-piege}
+## Une bonne banque centrale efface la courbe
+
+On note $v = u - u_n$ l'excès de chômage. La courbe est $\pi = -\alpha\,v + z$, où $z$ est un choc d'offre. La banque centrale voit $z$, et choisit $v$ pour rendre $v^2 + \lambda\,\pi^2$ le plus petit possible, avec $\lambda > 0$. Alors
+$$v = \frac{\lambda\,\alpha\,z}{1 + \lambda\,\alpha^2}, \qquad \pi = \frac{z}{1 + \lambda\,\alpha^2} .$$
+Les points observés sont sur la droite $\pi = \dfrac{1}{\lambda\,\alpha}\,v$, qui **monte**.
+:::
+
+::: {.proof}
+On développe $v^2 + \lambda\,(z - \alpha\,v)^2 = (1 + \lambda\,\alpha^2)\,v^2 - 2\,\lambda\,\alpha\,z\,v + \lambda\,z^2$. Ce trinôme en $v$ a un coefficient dominant positif : son minimum est en $v = \dfrac{\lambda\,\alpha\,z}{1 + \lambda\,\alpha^2}$. On remplace dans $\pi = z - \alpha\,v$. Le rapport $\pi/v$ est $\dfrac{1}{\lambda\,\alpha}$, le même pour tout $z$.
+:::
+
+::: {#exm-ph-piege}
+## Trois années, trois chocs
+
+$\alpha = 4$ et $\lambda = 0{,}25$. Calculer $v$ et $\pi$ pour $z = -5$, $0$ et $5$. Quelle droite l'étudiant trace-t-il ?
+:::
+
+**Résolution.** $1 + \lambda\,\alpha^2 = 5$, donc $v = z/5$ et $\pi = z/5$. Les points sont $(-1, -1)$, $(0, 0)$ et $(1, 1)$. La droite a pour pente $+1$.
+
+**Résultat.** La vraie pente est $-4$. L'étudiant trouve $+1$. Il n'a pas fait d'erreur de calcul. Il a mesuré la **réaction** de la banque centrale, non le comportement des prix. McLeay et Tenreyro ont montré que ce piège explique une partie des courbes « disparues » [@McLeayTenreyro2020].
+
+### Un nombre que personne n'a vu
+
+::: {.critique titre="Peut-on gouverner avec $u_n$ ?"}
+**L'usage.** « Le chômage est à $10\,\%$, et l'équilibre à $11$. Il faut freiner. » Cette phrase a décidé de beaucoup de politiques.
+
+**La difficulté.** On ne voit jamais $u_n$. On le déduit de l'inflation. Si l'inflation surprend, on dit que $u_n$ a bougé. Un nombre qui explique toujours tout, après coup, explique peu.
+
+**Une crainte.** Si l'on croit $u_n$ trop haut, on accepte trop de chômage. Et un chômage long peut faire **monter** $u_n$, parce que l'on oublie son métier. L'erreur devient alors vraie.
+
+**Ce que l'on garde.** L'idée que l'inflation accélère quand le pays est trop tendu. Pas un chiffre à la virgule près.
+:::
+
+## Application : l'Algérie {#sec-ph-algerie}
+
+### Neuf points
+
+::: {.donnees titre="Chômage et inflation en Algérie, 2011 à 2019"}
+
+| | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 |
+|:---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| $u$ (%) | $10{,}0$ | $11{,}0$ | $9{,}8$ | $10{,}6$ | $11{,}2$ | $10{,}5$ | $11{,}7$ | $11{,}7$ | $11{,}4$ |
+| $\pi$ (%) | $4{,}5$ | $8{,}9$ | $3{,}3$ | $2{,}9$ | $4{,}8$ | $6{,}4$ | $5{,}6$ | $4{,}3$ | $2{,}0$ |
+
+: Neuf enquêtes, neuf inflations {#tbl-ph-algerie tbl-colwidths="[10,10,10,10,10,10,10,10,10,10]"}
+
+Sources : chômage, enquêtes de l'ONS de septembre, sauf mai pour 2019, d'après la Banque mondiale [@IndexMundiChomage] et la presse [@TSAchomage2019] ; inflation, Banque mondiale [@FREDprix]. L'ONS n'a pas publié d'enquête de 2020 à 2023. Celle d'octobre 2024 donne $12{,}7\,\%$, corrigé ensuite à $9{,}7$ : on ne la mélange pas aux autres.
+:::
+
+::: {#exm-ph-regression}
+## La droite, à la main
+
+Calculer la droite de régression $\pi = a + b\,u$. On donne $\sum u = 97{,}9$ ; $\sum u^2 = 1\,068{,}83$ ; $\sum \pi = 42{,}7$ ; $\sum u\,\pi = 465{,}57$.
+:::
+
+**Résolution.** Les deux équations des moindres carrés s'écrivent
+$$\begin{pmatrix} 9 & 97{,}9 \\ 97{,}9 & 1\,068{,}83 \end{pmatrix} \begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} 42{,}7 \\ 465{,}57 \end{pmatrix} .$$
+Le déterminant est $9 \times 1\,068{,}83 - 97{,}9^2 = 35{,}06$. Donc
+$$b = \frac{9 \times 465{,}57 - 97{,}9 \times 42{,}7}{35{,}06} = \frac{9{,}80}{35{,}06} = 0{,}28, \qquad a = \frac{42{,}7 - 0{,}28 \times 97{,}9}{9} = 1{,}7 .$$
+
+**Résultat.** La pente est **positive** : le mauvais signe. Et elle ne veut rien dire. Son écart-type est de $1{,}1$, quatre fois plus grand qu'elle. La droite explique moins de $1\,\%$ des mouvements de l'inflation (@fig-ph-algerie). Essayer avec la **variation** de l'inflation, comme le demande le @thm-ph-acceleration, ne donne pas mieux (@exr-ph-n8).
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-ph-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=4.4cm, y=0.62cm, font=\small]
+  \begin{scope}[shift={(-9.6,0)}]
+  \draw[axe] (9.6,0) -- (12.05,0) node[right] {chômage (\%)}; \draw[axe] (9.6,0) -- (9.6,10) node[above] {inflation (\%)};
+  \foreach \v in {2,4,6,8} {\draw[grisA!25, line width=0.3pt] (9.6,\v) -- (12,\v); \node[left] at (9.6,\v) {\v};} \foreach \v in {10,10.5,11,11.5} \node[below] at (\v,0) {\pgfmathprintnumber[use comma]{\v}};
+  \draw[grisA, dashed, line width=0.9pt] (9.7,4.41) -- (11.9,5.03);
+  \foreach \x/\y/\n/\p in {10/4.5/2011/{above left},11/8.9/2012/right,9.8/3.3/2013/right,10.6/2.9/2014/right,11.2/4.8/2015/below,10.5/6.4/2016/right,11.7/5.6/2017/right,11.7/4.3/2018/right,11.4/2/2019/right} {\node[pt=coulMac] at (\x,\y) {}; \node[\p, font=\footnotesize] at (\x,\y) {\n};}
+  \end{scope}
+\end{tikzpicture}
+```
+
+Neuf années algériennes. En pointillé, la droite de régression : presque plate, et sans valeur.
+
+:::
+
+### Pourquoi ne voit-on rien ?
+
+Conclure que « la courbe n'existe pas en Algérie » serait aller trop vite. Quatre raisons peuvent la cacher.
+
+1. **Le chômage a très peu bougé.** Il reste entre $9{,}8$ et $11{,}7\,\%$. On ne mesure pas une pente sans marcher.
+2. **L'offre a beaucoup bougé.** Le point le plus haut est 2012. Dans l'économie du pays, les prix des produits frais et des produits importés comptent beaucoup. Ce sont des $z$, non des $u$.
+3. **Des prix sont fixés par l'État.** Le pain, le lait ou l'énergie ne répondent pas à la tension sur le marché du travail.
+4. **Le chômage mesure mal la tension.** Beaucoup de gens travaillent sans contrat, ou ne cherchent plus. Au chapitre 3 de *Macroéconomie 1*, le « halo » était plus grand que le chômage.
+
+::: {.attention titre="Neuf points ne font pas une loi"}
+Avec neuf observations et un chiffre par an, même une vraie courbe resterait invisible. L'absence de preuve n'est pas la preuve d'une absence. Mais elle interdit une chose : **donner un chiffre** au ministre.
+:::
+
+**Ce qui manque.** Des enquêtes régulières, plusieurs fois par an, avec la même méthode. Et une mesure des salaires. Phillips avait commencé par là.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-ph-code}
+
+Les calculs sont faits. Le code les vérifie, puis il fabrique un pays où la vraie pente est $-4$, et regarde ce qu'un étudiant y trouve. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: ph-film-r
+u <- c(9, 9, 9, 10, 10)                      # le ministre
+cumsum(4 * (10 - u))                         # attendu : 4 8 12 12 12
+u <- c(11, 11, 11)                           # la facture
+12 + cumsum(4 * (10 - u))                    # attendu : 8 4 0
+usa <- c(7.6, 9.7, 9.6, 7.5, 7.2)
+sum(usa - 6.2) / (13.5 - 3.5)                # attendu : 1.06
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: ph-algerie-r
+u   <- c(10.0, 11.0, 9.8, 10.6, 11.2, 10.5, 11.7, 11.7, 11.4)
+inf <- c(4.5, 8.9, 3.3, 2.9, 4.8, 6.4, 5.6, 4.3, 2.0)
+S <- rbind(c(9, sum(u)), c(sum(u), sum(u^2)))
+round(solve(S, c(sum(inf), sum(u * inf))), 2)     # attendu : 1.70 0.28
+m <- summary(lm(inf ~ u))
+round(c(m$coefficients[2, 2], m$r.squared), 3)    # attendu : 1.112 0.009
+```
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: ph-piege-python
+import numpy as np
+
+rng = np.random.default_rng(2026)
+n, alpha = 20_000, 4
+z = rng.normal(0, 5, n)                      # chocs d'offre
+g = rng.normal(0, 1, n)                      # chocs de demande
+
+def pente(v):
+    inflation = -alpha * v + z               # la vraie courbe
+    return round(float(np.polyfit(v, inflation, 1)[0]), 1)
+
+print(pente(g))                              # attendu : -4.0
+print(pente(0.2 * z))                        # attendu : 1.0
+print(pente(0.2 * z + g))                    # attendu : -1.5
+```
+
+Dans le premier pays, la banque centrale ne réagit pas : l'étudiant trouve la vraie pente. Dans le deuxième, elle réagit à tous les chocs et efface les autres : il trouve $+1$. Dans le troisième, les deux se mélangent, et il trouve $-1{,}5$. Il dira que la courbe est « devenue plate ». Elle n'a pas bougé.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-ph-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Du revenu au chômage ? | $u - u_n = -\gamma\,x$ | une régularité | @prp-ph-okun |
+| L'inflation d'une année ? | $\pi = \pi^e - \alpha\,(u - u_n)$ | petits nombres | @thm-ph-phillips |
+| Et si elle dure ? | elle accélère sous $u_n$ | on attend celle d'hier | @thm-ph-acceleration |
+| Qu'est-ce qui déplace $u_n$ ? | $+\,m/\alpha$ | hausse durable | @prp-ph-marge |
+| Que coûte le retour ? | $(\pi_0 - \pi_T)/\alpha$ points-années | la même | @thm-ph-compte |
+| Que voit-on dans les données ? | parfois une droite qui monte | la banque réagit | @prp-ph-piege |
+
+: Les résultats du chapitre et leurs conditions {#tbl-ph-synthese tbl-colwidths="[27,29,24,20]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Une inflation **surprise** va avec moins de chômage. Une inflation attendue, non.
+- Si l'on tient le chômage trop bas, l'inflation accélère, année après année.
+- On n'achète pas du chômage en moins : on l'emprunte.
+- Faire baisser l'inflation coûte des points-années de chômage, sauf si les attentes changent toutes seules.
+- Une droite dans un nuage de points peut mesurer la banque centrale, et non les prix.
+:::
+
+**Retour au problème.** La courbe du conseiller était juste, pour des gens qui n'attendaient rien. En s'en servant, le ministre a changé ce que les gens attendaient. Il a gagné trois points de chômage, et devra en rendre trois pour effacer ses $12\,\%$ d'inflation. Ses électeurs se souviendront sans doute mieux de la seconde partie.
+
+**Ce qui n'est pas établi.** Tout repose sur une phrase : « chacun attend l'inflation de l'an passé ». Nadia est-elle si simple ? Si la banque centrale annonce qu'elle va freiner, et si on la croit, faut-il encore payer ? C'est l'objet du chapitre 3, « Les anticipations d'inflation ».
+
+## Questions de compréhension {#sec-ph-questions}
+
+1. Le chômage est à son niveau d'équilibre. L'inflation est-elle nulle ?
+2. Le ministre garde $9\,\%$ de chômage pour toujours. Que voit-on ?
+3. Pourquoi un point de revenu en plus ne donne-t-il pas un point de chômage en moins ?
+4. L'inflation passe de $10$ à $6\,\%$. Les prix baissent-ils ?
+5. Deux pays ont la même baisse d'inflation. L'un a payé deux fois plus de chômage. Que peut-on dire ?
+6. On trace les points, et la droite monte. La courbe de Phillips est-elle fausse ?
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+**Réponses.**
+
+1. Non. Elle est constante, à n'importe quel niveau (@thm-ph-acceleration).
+2. L'inflation gagne $4$ points chaque année, sans fin.
+3. On fait des heures supplémentaires, et des gens reviennent chercher un emploi (@prp-ph-okun).
+4. Non. Ils montent encore, mais moins vite.
+5. Son $\alpha$ est plus petit, ou ses habitants ont moins cru à la baisse (@def-ph-sacrifice).
+6. Pas forcément. La banque centrale a pu réagir aux chocs d'offre (@prp-ph-piege).
+
+## Exercices corrigés {#sec-ph-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-ph-t1}
+## L'erreur de l'approximation
+
+Montrer que l'erreur de la forme simplifiée du @thm-ph-phillips est exactement $\pi^e\,\varphi\,x$. La calculer pour $\pi^e = 10\,\%$, $\varphi = 2$ et $x = 2{,}5\,\%$. Quand devient-elle gênante ?
+:::
+
+**Solution.** Forme exacte : $\pi = \pi^e + \varphi\,x + \pi^e\,\varphi\,x$. Forme simplifiée : $\pi^e + \varphi\,x$. La différence est le dernier terme : $0{,}10 \times 0{,}05 = 0{,}5$ point ($15{,}5$ au lieu de $15$). Elle devient gênante quand l'inflation est forte.
+
+::: {#exr-ph-t2}
+## Des gens qui reviennent
+
+Quand l'emploi augmente d'une part $\eta$ (une petite fraction), la population active augmente de $\kappa\,\eta$, avec $0 \leq \kappa < 1$. Montrer que le chômage baisse à peu près de $(1 - u_n)(1 - \kappa)\,\eta$. Que se passe-t-il si $\kappa$ est proche de $1$ ?
+:::
+
+**Solution.** $u = 1 - \dfrac{E_n (1 + \eta)}{L (1 + \kappa\,\eta)} \approx 1 - (1 - u_n)\,\big(1 + (1 - \kappa)\,\eta\big)$, d'où le résultat. Si $\kappa$ est proche de $1$, chaque emploi nouveau attire presque une personne nouvelle : l'emploi monte, et le chômage ne bouge presque pas. Le chômage seul raconte alors mal ce qui se passe.
+
+::: {#exr-ph-t3}
+## Lire la courbe dans l'autre sens
+
+Montrer qu'à inflation donnée, le chômage est $u = u_n - \dfrac{\pi - \pi^e}{\alpha}$. En déduire que seule la **surprise** compte. Deux pays ont $3\,\%$ et $30\,\%$ d'inflation, parfaitement attendus. Lequel a le moins de chômage ?
+:::
+
+**Solution.** On isole $u$ dans la courbe. Le chômage ne dépend de l'inflation que par $\pi - \pi^e$. Dans les deux pays, la surprise est nulle : $u = u_n$. Ils ont le même chômage, si $u_n$ est le même.
+
+::: {#exr-ph-t4}
+## Une mémoire courte
+
+On suppose $\pi^e_t = \lambda\,\pi_{t-1}$, avec $0 \leq \lambda < 1$ : on n'attend qu'une partie de l'inflation passée. On garde $u$ constant. Montrer que l'inflation tend vers $\dfrac{\alpha\,(u_n - u)}{1 - \lambda}$. Calculer pour $u = 9\,\%$ et $\lambda = 0{,}5$. Le menu du conseiller existe-t-il alors ?
+:::
+
+**Solution.** $\pi_t = \lambda\,\pi_{t-1} + \alpha\,(u_n - u)$. On pose $\pi^* = \dfrac{\alpha\,(u_n - u)}{1 - \lambda}$ : alors $\pi_t - \pi^* = \lambda\,(\pi_{t-1} - \pi^*)$, qui tend vers $0$. Ici, $\pi^* = 8\,\%$. Oui, il existe : on peut garder $9\,\%$ de chômage avec $8\,\%$ d'inflation. Mais il faut que les gens se trompent toujours, et de $4$ points. Combien de temps l'accepteront-ils ?
+
+::: {#exr-ph-t5}
+## L'ordre ne compte pas
+
+Montrer que deux politiques qui ont la même somme $\sum u_t$ sur $T$ années conduisent à la même inflation finale. Laquelle un ministre préfère-t-il avant une élection ?
+:::
+
+**Solution.** D'après le @thm-ph-compte, $\pi_T = \pi_0 + \alpha\,\big(T\,u_n - \sum u_t\big)$ : seule la somme compte. Avant une élection, il préfère le chômage bas maintenant, et le paiement plus tard. L'inflation, elle aussi, arrive avec un peu de retard.
+
+::: {#exr-ph-t6}
+## Une courbe creuse
+
+Dans l'article de Phillips, la courbe n'est pas une droite. On prend $\pi_t = \pi_{t-1} + f(u_t)$ avec $f(u) = 40\left( \dfrac{u_n}{u} - 1 \right)$ et $u_n = 10$. Le ministre fait un an à $9\,\%$, puis un an à $11\,\%$. Montrer que l'inflation ne revient pas à son départ. Quelle leçon ?
+:::
+
+**Solution.** $f(9) = 40/9 = 4{,}44$ et $f(11) = -40/11 = -3{,}64$. La somme est $+0{,}81$ point. Un point gagné coûte plus d'un point à rendre. Avec une courbe creuse, secouer le chômage autour de $u_n$ fait monter l'inflation : mieux vaut un pays calme.
+
+::: {#exr-ph-t7}
+## Un choc d'un an, ou de toujours
+
+Un choc d'offre $z$ ajoute $z$ points d'inflation l'année $1$ seulement. Le chômage reste à $u_n$. Montrer que l'inflation reste plus haute de $z$ pour toujours. Combien de points-années faut-il pour effacer ce choc ?
+:::
+
+**Solution.** $\pi_1 = \pi_0 + z$. Ensuite $\pi_t = \pi_{t-1}$ : la hausse reste. L'effacer demande $z/\alpha$ points-années. Un choc passager devient durable parce que les contrats s'en souviennent.
+
+::: {#exr-ph-t8}
+## Si l'on croit la banque centrale
+
+L'inflation est à $12\,\%$. La banque centrale annonce $0$, et tout le monde la croit : $\pi^e = 0$. Quel chômage faut-il ? Pourquoi le @thm-ph-compte ne s'applique-t-il pas ?
+:::
+
+**Solution.** $0 = 0 - \alpha\,(u - u_n)$, donc $u = u_n$ : la facture est nulle. Le théorème supposait $\pi^e_t = \pi_{t-1}$. Ici, les attentes ont sauté. Tout le problème est d'être cru.
+
+```{=latex}
+\needspace{10\baselineskip}
+```
+
+::: {#exr-ph-t9}
+## Mesurer le piège
+
+La vraie courbe est $\pi = -\alpha\,v + z$. Le chômage est $v = \theta\,z + g$, où $z$ et $g$ sont des chocs sans lien entre eux. Montrer que la pente de régression de $\pi$ sur $v$ est
+$$-\alpha + \frac{\theta\,V(z)}{\theta^2\,V(z) + V(g)} .$$
+Retrouver les trois résultats du code, avec $V(z) = 25$ et $V(g) = 1$.
+:::
+
+**Solution.** La pente est $\dfrac{\operatorname{cov}(v, \pi)}{V(v)} = -\alpha + \dfrac{\operatorname{cov}(v, z)}{V(v)}$. Comme $z$ et $g$ sont sans lien, $\operatorname{cov}(v, z) = \theta\,V(z)$ et $V(v) = \theta^2 V(z) + V(g)$. Avec $\theta = 0$ : $-4$. Avec $\theta = 0{,}2$ sans $g$ : $-4 + 5/1 = +1$. Avec $g$ : $-4 + 5/2 = -1{,}5$.
+
+### Calculer
+
+::: {#exr-ph-n1}
+## Une autre loi d'Okun
+
+Dans un pays, $\gamma = 0{,}4$ et $u_n = 6\,\%$. (a) Le revenu est $3\,\%$ sous son potentiel. Quel est le chômage ? (b) De combien le revenu doit-il monter pour gagner un point de chômage ?
+:::
+
+**Solution.** *(a)* $6 + 0{,}4 \times 3 = 7{,}2\,\%$. *(b)* $1/0{,}4 = 2{,}5\,\%$.
+
+::: {#exr-ph-n2}
+## Trois points de la courbe
+
+Dans ce pays, $\alpha = 1{,}5$ et l'inflation attendue est $2\,\%$. Calculer l'inflation pour $u = 4$, $6$ et $8\,\%$. Que devient le tableau si l'on attend $5\,\%$ ?
+:::
+
+**Solution.** $5$, $2$ et $-1\,\%$. Avec $\pi^e = 5$ : $8$, $5$ et $2\,\%$. Toute la courbe monte de $3$ points.
+
+::: {#exr-ph-n3}
+## Quatre ans trop tendus
+
+Dans ce pays, l'inflation part de $2\,\%$, et chacun attend celle de l'an passé. On tient $u = 5\,\%$ pendant quatre ans. Calculer l'inflation de chaque année.
+:::
+
+**Solution.** Elle gagne $1{,}5$ point par an : $3{,}5$ ; $5$ ; $6{,}5$ ; $8\,\%$.
+
+::: {#exr-ph-n4}
+## Revenir en arrière
+
+On veut ramener cette inflation de $8$ à $2\,\%$. Combien de points-années ? Quel chômage faut-il si l'on veut le faire en deux ans ? En quatre ans ? Que perd-on en revenu, en tout ?
+:::
+
+**Solution.** $6/1{,}5 = 4$ points-années. En deux ans : $8\,\%$ de chômage. En quatre ans : $7\,\%$. Un point de chômage vaut $2{,}5\,\%$ de revenu : on perd en tout $10\,\%$ d'une année de revenu.
+
+::: {#exr-ph-n5}
+## Un seul nombre change tout
+
+Refaire le calcul de l'@exm-ph-usa avec $u_n = 7\,\%$. Que devient $\alpha$ ?
+:::
+
+**Solution.** $0{,}6 + 2{,}7 + 2{,}6 + 0{,}5 + 0{,}2 = 6{,}6$ points-années. Ratio : $0{,}66$, et $\alpha = 1{,}5$. On n'a changé que $u_n$, que personne ne voit.
+
+::: {#exr-ph-n6}
+## Des marges plus fortes
+
+Dans le pays de l'@exr-ph-n1, avec $\alpha = 1{,}5$, les marges montent, et les prix gagnent durablement $1$ point de plus par an à chômage donné. Que devient $u_n$ ? Le gouvernement garde $6\,\%$. Que voit-il ?
+:::
+
+**Solution.** $u_n' = 6 + 1/1{,}5 = 6{,}7\,\%$. À $6\,\%$, l'inflation gagne $1$ point chaque année. Il croit être à l'équilibre, et ne l'est plus.
+
+::: {#exr-ph-n7}
+## Trouver $u_n$ avec cinq points
+
+On relève le chômage $u$ et la variation de l'inflation $\Delta\pi$ : $(4 ; 2{,}5)$, $(5 ; 1)$, $(6 ; 0{,}5)$, $(7 ; -1)$, $(8 ; -3)$. Calculer la droite de régression. En déduire $\alpha$ et $u_n$.
+:::
+
+**Solution.** Moyennes : $6$ et $0$. $\sum (u - 6)\,\Delta\pi = -5 - 1 + 0 - 1 - 6 = -13$, et $\sum (u - 6)^2 = 10$. Pente : $-1{,}3$, donc $\alpha = 1{,}3$. La droite passe par $(6 ; 0)$ : $u_n = 6\,\%$.
+
+::: {#exr-ph-n8}
+## L'Algérie, avec la variation
+
+L'inflation algérienne était de $3{,}9\,\%$ en 2010. Avec le @tbl-ph-algerie, calculer les neuf variations $\Delta\pi$. On donne $\sum (u - \bar u)^2 = 3{,}896$ et $\sum (u - \bar u)\,\Delta\pi = 3{,}238$. Calculer la pente et l'ordonnée à l'origine. Peut-on en déduire $u_n$ ?
+:::
+
+**Solution.** $0{,}6$ ; $4{,}4$ ; $-5{,}6$ ; $-0{,}4$ ; $1{,}9$ ; $1{,}6$ ; $-0{,}8$ ; $-1{,}3$ ; $-2{,}3$, de moyenne $-0{,}21$. Pente : $+0{,}83$. Ordonnée : $-0{,}21 - 0{,}83 \times 10{,}88 = -9{,}25$. La droite coupe l'axe en $11{,}1\,\%$, un nombre qui a l'air raisonnable. Mais la pente a le mauvais signe, et son écart-type est de $1{,}5$. Ce $11{,}1$ ne mesure rien.
+
+::: {#exr-ph-n9}
+## La facture en dinars
+
+Dans le pays du ministre, $\bar Y = 400$. Calculer le revenu de chaque année quand $u = 9\,\%$, puis quand $u = 11\,\%$. Que gagne-t-on, puis que perd-on, sur trois ans et trois ans ?
+:::
+
+**Solution.** $408$ et $392$. On gagne $24$ dinars, puis on en perd $24$. En revenu aussi, c'était un emprunt.
+
+### Sujets d'examen
+
+::: {#exr-ph-s1}
+## Sujet 1 (1 h 30)
+
+Dans un pays, $\bar Y = 1\,000$, $u_n = 8\,\%$, $\gamma = 0{,}5$ et $\alpha = 2$. L'inflation est de $3\,\%$. Chacun attend l'inflation de l'an passé.
+
+1. Quel revenu faut-il pour $7\,\%$ de chômage ?
+2. On garde $7\,\%$ pendant trois ans. Calculer l'inflation de chaque année.
+3. On veut revenir à $3\,\%$ en deux ans, au même rythme. Quel chômage, et quel revenu ? Comparer le revenu gagné et le revenu perdu.
+4. Les marges augmentent, et les prix gagnent durablement $1$ point de plus par an à chômage donné. Que devient $u_n$ ?
+5. On oublie la question 4. L'inflation est à $9\,\%$. La banque centrale annonce $3\,\%$. La moitié des gens la croient : $\pi^e_t = 0{,}5\,\pi_{t-1} + 0{,}5 \times 3$. Quel chômage donne $3\,\%$ dès la première année ? Et la deuxième ? Comparer avec la question 3.
+:::
+
+**Solution.** *1.* $x = 1/0{,}5 = 2\,\%$ : $Y = 1\,020$.
+
+*2.* $5$, $7$ et $9\,\%$.
+
+*3.* $6/2 = 3$ points-années, soit $1{,}5$ point par an : $u = 9{,}5\,\%$, et $x = -3\,\%$, donc $Y = 970$. Gagné : $3 \times 20 = 60$. Perdu : $2 \times 30 = 60$.
+
+*4.* $8 + 1/2 = 8{,}5\,\%$.
+
+*5.* La première année, $\pi^e = 4{,}5 + 1{,}5 = 6$. Il faut $3 = 6 - 2\,(u - 8)$, soit $u = 9{,}5\,\%$. La deuxième, $\pi^e = 3$, et $u = 8\,\%$ suffit. La facture est de $1{,}5$ point-année au lieu de $3$. Être cru par la moitié des gens divise la facture par deux.
+
+::: {#exr-ph-s2}
+## Sujet 2 : commentaire (1 h 30)
+
+« En 2012, l'Algérie avait $11{,}0\,\%$ de chômage et $8{,}9\,\%$ d'inflation. En 2019, $11{,}4\,\%$ et $2{,}0\,\%$. La courbe de Phillips n'existe donc pas en Algérie. » Discuter.
+:::
+
+**Éléments de solution.** *a.* Les chiffres sont exacts (@tbl-ph-algerie). *b.* Deux points ne prouvent rien ; neuf non plus : la pente est de $0{,}28$, avec un écart-type de $1{,}1$. *c.* La théorie ne dit pas « même chômage, même inflation ». Elle dit que l'inflation dépend aussi de ce que l'on attend (@thm-ph-phillips) et des chocs d'offre. *d.* En 2012, la hausse des prix a pu venir de l'offre : le chômage, lui, avait **monté** d'un point. *e.* Une banque centrale qui réagit peut effacer la courbe (@prp-ph-piege). *f.* Des prix fixés par l'État et un emploi sans contrat affaiblissent aussi le lien. *g.* Conclusion : on ne **voit** pas la courbe. Dire qu'elle n'existe pas demanderait d'autres données.
