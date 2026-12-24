@@ -1,0 +1,1003 @@
+# Les faits de la croissance {#sec-fc}
+
+::: {.epigraphe}
+« Un enfant grandit trop lentement pour qu'on le voie. C'est pour cela que l'on fait des marques sur la porte. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : la lettre du cousin {#ouverture-fc .unnumbered}
+
+Yamina reçoit une lettre. Son cousin est boulanger lui aussi, dans un pays voisin. Il se lève à trois heures, comme elle. Il pétrit la même farine. Il vend à peu près autant de pains. Mais il gagne dix fois plus.
+
+Les deux pays ont le même nombre d'habitants. L'un a un revenu de $400$. L'autre, de $4\,000$.
+
+Depuis deux livres, nous soignons les maladies du pays : une crise, une hausse des prix, une fuite de l'argent. Une très grave crise lui enlevait $40$. Une très bonne politique les lui rendait. À côté des $3\,600$ qui manquent, c'est peu.
+
+> **Pourquoi $400$, et pas $4\,000$ ?**
+
+Ce chapitre ne répond pas encore. Il fait ce qu'un médecin fait d'abord : il mesure. Depuis quand certains pays sont-ils riches ? Les autres les rattrapent-ils ? Et de quoi une croissance est-elle faite ?
+
+::: {.enonce titre="Le fil rouge"}
+**Le pays du livre.** Son revenu est $Y = 400$. Ses machines, ses murs et ses routes valent $K = 1\,200$. C'est son **capital**. Ses habitants fournissent un travail $L$.
+
+**Le pays voisin.** Autant d'habitants, et un revenu de $4\,000$.
+
+**Une année.** Le pays du livre passe de $400$ à $412$. Son capital a grandi de $3\,\%$, son travail de $1{,}5\,\%$.
+
+Ces nombres sont **fictifs**. Les revenus des vrais pays, eux, viennent de séries publiées. Ils sont signalés par un encadré gris.
+:::
+
+**Les moyens du chapitre.** Le logarithme, une dérivée, une droite de régression, une variance.
+
+**Statut des résultats.** Quatre théorèmes et cinq propositions, tous démontrés. Aucun ne dit **pourquoi** un pays grandit. Ils disent comment lire les chiffres sans se tromper. Les explications commencent au chapitre 2.
+
+La @fig-fc-carte donne le plan.
+
+::: {#fig-fc-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faRuler\\[2pt]
+        \textbf{\ref*{sec-fc-lire} Lire}\\ un taux, un temps\\ pour doubler};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-fc-siecles} Les siècles}\\ une histoire\\ très récente};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faFlagCheckered\\[2pt]
+        \textbf{\ref*{sec-fc-convergence} Rattraper}\\ et le piège\\ de la liste};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faPuzzlePiece\\[2pt]
+        \textbf{\ref*{sec-fc-decomposer} Partager}\\ bras, machines,\\ et le reste};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-fc-resiste} Comparer ?}\\ des pays,\\ des siècles};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-fc-algerie} Algérie}\\ depuis 1962};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-fc-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-fc-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Lire, regarder, comparer, puis partager.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1957" lieu="Cambridge, États-Unis"}
+Robert Solow décompose quarante ans de croissance américaine. Les machines n'expliquent qu'un huitième de la hausse de la production par heure [@Solow1957].
+:::
+
+::: {.jalon an="1961" lieu="Cambridge, Angleterre"}
+Nicholas Kaldor dresse une liste de régularités que toute théorie de la croissance devra expliquer [@Kaldor1961].
+:::
+
+::: {.jalon an="1986" lieu="Princeton"}
+William Baumol montre que seize pays se sont rejoints en un siècle [@Baumol1986]. Deux ans plus tard, Bradford De Long montre que la liste des seize fabriquait le résultat [@DeLong1988].
+:::
+
+::: {.jalon an="1993" lieu="Londres"}
+Danny Quah rappelle aux économistes une erreur que Francis Galton avait décrite un siècle plus tôt [@Quah1993].
+:::
+
+::: {.jalon an="2001" lieu="Paris"}
+Angus Maddison publie deux mille ans de revenus, pays par pays [@Maddison2001].
+:::
+
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Lire une croissance {#sec-fc-lire}
+
+### Le niveau et le rythme
+
+::: {#def-fc-taux}
+## Taux de croissance
+
+On note $y_t$ le revenu par habitant de l'année $t$.
+
+1. Le **taux annuel** est $g_t = \dfrac{y_t - y_{t-1}}{y_{t-1}}$.
+2. Le **taux en logarithme** est $\ln y_t - \ln y_{t-1}$. Pour de petits taux, les deux sont presque égaux.
+3. Le **taux moyen** entre $0$ et $T$ est $\bar g = \dfrac{\ln y_T - \ln y_0}{T}$.
+:::
+
+Le niveau dit où l'on est. Le rythme dit à quelle vitesse on avance. Un pays pauvre peut avancer vite, un pays riche peut être arrêté. On confond souvent les deux.
+
+Pourquoi le logarithme ? Parce que la croissance **multiplie**, et que le logarithme change les produits en sommes.
+
+::: {#prp-fc-regles}
+## Trois règles de calcul
+
+En logarithme, et sans aucune approximation :
+
+1. le taux d'un produit $X\,Z$ est la **somme** des taux ;
+2. le taux d'un quotient $X/Z$ est leur **différence** ;
+3. le taux d'une puissance $X^a$ est $a$ fois le taux de $X$.
+
+De plus, le taux moyen ne dépend que de la **première** et de la **dernière** année.
+:::
+
+::: {.proof}
+$\ln(XZ) = \ln X + \ln Z$, $\ln(X/Z) = \ln X - \ln Z$ et $\ln X^a = a \ln X$. On prend la différence entre deux années. Pour le taux moyen, la somme des taux annuels en logarithme se simplifie : $\sum_{t=1}^{T} (\ln y_t - \ln y_{t-1}) = \ln y_T - \ln y_0$.
+:::
+
+La deuxième règle sert tous les jours : si le revenu d'un pays monte de $4\,\%$ et sa population de $2\,\%$, le revenu **par habitant** monte de $2\,\%$.
+
+::: {.attention titre="Choisir l'année de départ, c'est choisir le résultat"}
+Le taux moyen oublie tout ce qui se passe entre les deux dates. Il suffit donc de partir d'une année très mauvaise pour obtenir une belle croissance. On en verra un exemple algérien à la @sec-fc-algerie.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### En combien de temps double-t-on ?
+
+::: {#thm-fc-doublement}
+## Le temps de doublement
+
+Un revenu qui grandit au taux constant $g > 0$ double en $T_2 = \dfrac{\ln 2}{\ln(1 + g)}$ années. De plus,
+$$\frac{\ln 2}{g} \;<\; T_2 \;<\; \frac{\ln 2}{g} + \ln 2 .$$
+:::
+
+::: {.proof}
+On cherche $T_2$ tel que $(1 + g)^{T_2} = 2$, et l'on prend le logarithme. Pour l'encadrement, on part de $\ln(1 + g) = \displaystyle\int_1^{1+g} \frac{\mathrm{d}s}{s}$. Sur cet intervalle, $\dfrac{1}{1+g} \leq \dfrac{1}{s} \leq 1$, donc $\dfrac{g}{1 + g} < \ln(1 + g) < g$. On divise $\ln 2$ par ces trois nombres, et l'on remarque que $\dfrac{1+g}{g} = \dfrac{1}{g} + 1$.
+:::
+
+Comme $\ln 2 \approx 0{,}69$, on retient la **règle de 70** : à $g\,\%$ par an, on double en $70/g$ années environ. Le théorème dit que la formule $\ln 2/g$ ne se trompe jamais de plus de $0{,}69$ an, soit un peu plus de huit mois, **quel que soit** le taux.
+
+::: {#exm-fc-rattraper}
+## De $400$ à $4\,000$
+
+(Le pays du livre, seul sur la route.) Combien d'années pour multiplier son revenu par dix, à $1$, $2$, $3$, $5$ et $7\,\%$ par an ?
+:::
+
+**Résolution.** Il faut $(1 + g)^T = 10$, donc $T = \ln 10/\ln(1 + g)$.
+
+| Croissance par an | $1\,\%$ | $2\,\%$ | $3\,\%$ | $5\,\%$ | $7\,\%$ |
+|:--|--:|--:|--:|--:|--:|
+| Pour doubler, en années | $69{,}7$ | $35{,}0$ | $23{,}4$ | $14{,}2$ | $10{,}2$ |
+| Pour multiplier par dix | $231$ | $116$ | $78$ | $47$ | $34$ |
+
+: Le temps que prend une croissance {#tbl-fc-temps tbl-colwidths="[35,13,13,13,13,13]"}
+
+**Résultat.** Entre $1$ et $2\,\%$, il n'y a qu'un petit point. Personne ne le sent dans l'année. Pourtant, au bout de $116$ ans, un pays est dix fois plus riche, et l'autre à peine trois fois. Un point de croissance n'est pas un détail : c'est un siècle.
+
+## Deux mille ans de revenus {#sec-fc-siecles}
+
+### La marque sur la porte
+
+Personne n'a mesuré le PIB en 1820. Le mot n'existait pas. Mais il reste des traces : des récoltes, des impôts, des salaires de maçons, des baptêmes. Pendant quarante ans, un homme a réuni ces traces pour le monde entier. Son équipe continue.
+
+::: {.donnees titre="Le revenu par habitant, de 1820 à 2018"}
+
+| En dollars de 2011 | 1820 | 1870 | 1950 | 2018 | Multiplié par |
+|:---|--:|--:|--:|--:|--:|
+| Monde | $1\,102$ | $1\,498$ | $3\,351$ | $15\,212$ | $14$ |
+| Royaume-Uni | $3\,306$ | $5\,829$ | $11\,061$ | $38\,058$ | $12$ |
+| États-Unis | $2\,674$ | $4\,803$ | $15\,240$ | $55\,335$ | $21$ |
+| Japon | $1\,317$ | $1\,580$ | $3\,062$ | $38\,674$ | $29$ |
+| Chine | $882$ | $945$ | $799$ | $13\,102$ | $15$ |
+| Algérie | $685$ | $1\,140$ | $2\,176$ | $14\,228$ | $21$ |
+
+: Deux siècles, six lignes {#tbl-fc-maddison tbl-colwidths="[24,14,14,14,16,18]"}
+
+Source : base du projet Maddison, version 2020 [@BoltZanden2020]. Les chiffres de 1820 et de 1870 sont des estimations fragiles : la @sec-fc-resiste y revient.
+:::
+
+Trois faits sautent aux yeux.
+
+1. **C'est récent.** Entre 1300 et 1700, le revenu britannique passe de $1\,159$ à $2\,412$ dollars : $0{,}18\,\%$ par an. Un paysan ne voyait aucune différence entre la vie de son grand-père et la sienne. Depuis 1820, c'est $1{,}23\,\%$ par an.
+2. **C'est inégal.** En 1820, un Britannique gagnait $3{,}7$ fois plus qu'un Chinois. En 1950, près de $14$ fois plus.
+3. **Ce n'est pas un destin.** En 1950, le Japon était plus pauvre que le monde en moyenne. En 1980, il avait rejoint l'Europe.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-fc-siecles fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1cm, y=0.95cm, font=\small]
+  \draw[axe] (0,0) -- (12.2,0) node[below] {année}; \draw[axe] (0,0) -- (0,7.3) node[above, xshift=12mm] {dollars de 2011, par habitant};
+  \foreach \k/\t in {0/500,1/1\,000,2/2\,000,3/4\,000,4/8\,000,5/16\,000,6/32\,000,7/64\,000} {\node[left] at (0,\k) {$\t$}; \draw[grisA!25] (0,\k) -- (11.6,\k);}
+  \foreach \x/\t in {0/1820,2.904/1870,5.402/1913,7.551/1950,10.455/2000} \node[below] at (\x,0) {\t};
+  \draw[bleuA, line width=1.3pt] plot coordinates {(0.00,2.419) (2.90,3.264) (4.65,4.007) (5.40,4.337) (7.55,4.930) (9.29,5.888) (10.45,6.520) (11.50,6.790)}; \node[bleuA, right] at (11.5,6.91) {États-Unis};
+  \draw[violetA, line width=1.3pt] plot coordinates {(0.00,2.725) (2.90,3.543) (4.65,3.925) (5.40,4.038) (7.55,4.467) (9.29,5.365) (10.45,5.998) (11.50,6.250)}; \node[violetA, right] at (11.5,6.03) {Royaume-Uni};
+  \draw[orangeA, line width=1.3pt] plot coordinates {(0.00,1.397) (2.90,1.660) (4.65,2.086) (5.40,2.282) (7.55,2.614) (9.29,5.420) (10.45,6.054) (11.50,6.273)}; \node[orangeA, right] at (11.5,6.44) {Japon};
+  \draw[grisA, line width=1.3pt] plot coordinates {(0.00,1.140) (2.90,1.583) (4.65,2.145) (7.55,2.745) (9.29,3.855) (10.45,4.310) (11.50,4.927)}; \node[grisA, right] at (11.5,5.15) {Monde};
+  \draw[coulMac, line width=1.3pt] plot coordinates {(2.90,1.189) (5.40,1.891) (7.55,2.122) (8.13,2.735) (8.71,2.842) (9.29,3.329) (9.87,3.232) (10.45,3.773) (11.50,4.831)}; \node[coulMac, right] at (11.5,4.80) {Algérie};
+  \draw[vertA, line width=1.3pt] plot coordinates {(0.00,0.819) (2.90,0.918) (4.65,0.959) (5.40,0.978) (7.55,0.676) (9.29,1.949) (10.45,3.242) (11.50,4.712)}; \node[vertA, right] at (11.5,4.39) {Chine};
+\end{tikzpicture}
+```
+
+Le même graphique que la porte de la chambre, mais chaque trait double le précédent. Sur cette échelle, une croissance régulière est une **droite**, et sa pente est le taux.
+
+:::
+
+### Pourquoi la croissance est forcément récente
+
+On n'a pas besoin de statistiques pour savoir que cette croissance n'a pas toujours existé. Un raisonnement suffit [@Pritchett1997].
+
+::: {#prp-fc-recent}
+## Une croissance ne peut pas durer depuis toujours
+
+En dessous d'un revenu $s$, une population ne survit pas. Si un pays a aujourd'hui le revenu $y > s$, et s'il a grandi au taux constant $g$ sans jamais passer sous $s$, alors cela dure depuis au plus $\dfrac{1}{g}\,\ln\dfrac{y}{s}$ années.
+:::
+
+::: {.proof}
+Il y a $T$ années, le revenu valait $y\,e^{-gT}$, avec $g$ en logarithme. Il faut $y\,e^{-gT} \geq s$, donc $gT \leq \ln(y/s)$.
+:::
+
+::: {#exm-fc-recent}
+## Remonter le temps
+
+(Le monde de 1820.) Il gagne $1\,102$ dollars par habitant. Depuis, il grandit de $1{,}33\,\%$ par an. Supposons qu'il faille au moins $500$ dollars pour vivre. Depuis quand ce rythme pouvait-il durer, en 1820 ?
+:::
+
+**Résolution.** $\ln(1\,102/500) = 0{,}790$, et $0{,}790/0{,}0133 = 59$ ans.
+
+**Résultat.** Au plus tôt depuis 1760 environ. Avant, le monde grandissait forcément beaucoup plus lentement. La croissance moderne a deux ou trois siècles. À l'échelle de l'histoire, elle a commencé ce matin.
+
+Le même raisonnement mesure la **divergence**. En 2018, les États-Unis gagnaient $89$ fois plus par habitant que la République centrafricaine, $623$ dollars. En 1870, avec $4\,803$ dollars, et si nul ne vivait avec moins de $500$, ils ne pouvaient pas gagner plus de $9{,}6$ fois plus que le pays le plus pauvre. L'écart entre les deux extrêmes s'est donc beaucoup creusé, et on le sait **sans connaître** le pays le plus pauvre de 1870.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.portrait nom="Angus Maddison" dates="1926 – 2010" lieux="Newcastle, Paris, Groningue" initiales="AM" image="images/portraits/maddison.jpg" index="Maddison, Angus"}
+**Une ville au chômage.** Angus Maddison naît à Newcastle, dans le nord de l'Angleterre. Il n'a pas trois ans quand éclate la crise de 1929. Il gardera toute sa vie le souvenir des hommes sans travail de son enfance.
+
+**L'amoureux des chiffres.** Il étudie à Cambridge, puis au Canada et aux États-Unis. Il entre en 1953 à l'organisation européenne qui deviendra l'OCDE, à Paris. Il y compare des pays, tous les jours. En 1978, il devient professeur à Groningue, aux Pays-Bas. Quand on lui demande de raconter sa carrière, il invente un mot pour se décrire : *chiffrephile*.
+
+**Toujours plus loin.** Il commence par 1870. Puis il remonte à 1820, à l'an 1500, à l'an 1. Pour la Chine, il reconstruit des comptes depuis l'an 960. On lui dit que ces chiffres sont fragiles. Il le sait. Il publie ses sources et ses hypothèses, pour que d'autres puissent le corriger.
+
+**Une équipe.** En mars 2010, des historiens fondent le « projet Maddison » pour poursuivre son travail. Il meurt le mois suivant.
+
+**Lien avec le chapitre.** Un chiffre fragile, avec sa source, vaut mieux qu'une certitude sans chiffre.
+
+::: {.plusloin}
+Voir @Maddison1994, @Maddison2001 et la page que lui consacre son université [@GroningueMaddison].
+:::
+:::
+
+## Les pauvres rattrapent-ils les riches ? {#sec-fc-convergence}
+
+### Deux questions que l'on confond
+
+::: {#def-fc-convergence}
+## Rattrapage et resserrement
+
+On observe $n$ pays, aux dates $0$ et $T$.
+
+1. Il y a **rattrapage** si les pays pauvres au départ grandissent plus vite en moyenne. On le lit sur la pente $b$ de la droite $\;\bar g_i = a + b\,\ln y_{i0} + e_i$ : il faut $b < 0$. On dit aussi *convergence bêta*.
+2. Il y a **resserrement** si l'écart type de $\ln y$ diminue entre $0$ et $T$. On dit aussi *convergence sigma*.
+:::
+
+Le second semble suivre du premier : si les pauvres courent plus vite, l'écart se réduit. C'est faux.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-fc-sigma}
+## Le rattrapage ne suffit pas
+
+On écrit la droite de régression de $\ln y_T$ sur $\ln y_0$ : $\ln y_{iT} = c + \rho\,\ln y_{i0} + u_i$, avec $\rho > 0$. On note $V_0$, $V_T$ et $V_u$ les variances de $\ln y_0$, $\ln y_T$ et $u$. Alors :
+
+1. $b = -(1 - \rho)/T$ : il y a rattrapage si et seulement si $\rho < 1$ ;
+2. s'il y a resserrement, alors il y a rattrapage ;
+3. s'il y a rattrapage, il n'y a resserrement que si $V_u < (1 - \rho^2)\,V_0$.
+:::
+
+::: {.proof}
+On retranche $\ln y_{i0}$ des deux côtés et l'on divise par $T$ : la pente de $\bar g_i$ est $(\rho - 1)/T$. Dans une régression, le reste $u$ est sans corrélation avec $\ln y_0$, donc $V_T = \rho^2 V_0 + V_u$. Si $V_T < V_0$, alors $\rho^2 V_0 \leq V_T < V_0$, donc $\rho < 1$. Enfin, $V_T < V_0$ équivaut à $V_u < (1 - \rho^2)\,V_0$.
+:::
+
+Une image : dans une classe, les élèves faibles progressent souvent plus que les forts. Mais chaque trimestre a aussi ses surprises, des bonnes et des mauvaises. Ces surprises **recréent** de l'écart. La classe ne se resserre que si les surprises sont petites.
+
+### La plus belle droite de l'économie
+
+En 1986, William Baumol prend seize pays industrialisés et compare 1870 à 1979. Le résultat est superbe : plus un pays était pauvre en 1870, plus il a grandi. Refaisons son calcul avec des chiffres plus récents.
+
+::: {.donnees titre="Quatre listes de pays, quatre réponses"}
+
+| La liste | Pays | Années | Pente $b$ | $R^2$ | Rattrapage ? |
+|:---|--:|:--|--:|--:|:--|
+| Seize pays riches **aujourd'hui** | $16$ | 1870–1980 | $-0{,}86$ | $0{,}93$ | éclatant |
+| Les mêmes, et six qui étaient au même niveau en 1870 | $22$ | 1870–1980 | $-0{,}59$ | $0{,}50$ | bien moins net |
+| Tous les pays connus | $149$ | 1960–2000 | $+0{,}13$ | $0{,}01$ | aucun |
+| Tous les pays connus | $191$ | 2000–2019 | $-0{,}55$ | $0{,}13$ | lent, mais réel |
+
+: Points de croissance par an, pour une unité de logarithme {#tbl-fc-listes tbl-colwidths="[37,9,15,12,9,18]"}
+
+Sources : nos calculs. Lignes 1 à 3 : projet Maddison, version 2020 [@BoltZanden2020]. Ligne 4 : Banque mondiale, en dollars de 2021 à pouvoir d'achat égal [@WDI2026]. Les six pays ajoutés sont l'Argentine, le Chili, l'Espagne, l'Irlande, la Nouvelle-Zélande et le Portugal. Les statistiques $t$ des lignes 3 et 4 sont $0{,}8$ et $-5{,}4$.
+:::
+
+Que s'est-il passé entre la première et la deuxième ligne ? Baumol avait pris des pays riches **à la fin**. Un pays pauvre en 1870 et riche en 1980 a forcément grandi très vite. S'il avait échoué, il ne serait pas sur la liste. Bradford De Long l'a vu tout de suite.
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#prp-fc-liste}
+## La liste qui fabrique son résultat
+
+Si l'on ne garde que des pays qui ont le **même** revenu final, la pente vaut exactement $b = -1/T$, quelle que soit l'histoire de ces pays.
+:::
+
+::: {.proof}
+Si $\ln y_{iT} = c$ pour tous, alors $\bar g_i = \dfrac{c - \ln y_{i0}}{T}$. C'est une droite de pente $-1/T$, sans aucun reste.
+:::
+
+::: {#exm-fc-liste}
+## Un résultat connu d'avance
+
+(De 1870 à 1980.) Quelle pente obtient-on si la liste est parfaitement choisie à la fin ? Comparer avec la première ligne du tableau. Vérifier avec deux pays : le Royaume-Uni, de $5\,829$ à $20\,612$ dollars, et le Japon, de $1\,580$ à $21\,404$.
+:::
+
+**Résolution.** $T = 110$, donc $b = -100/110 = -0{,}91$ point par an. Pour les deux pays, en pour cent par an : $\bar g = 100\,\ln(20\,612/5\,829)/110 = 1{,}15$ pour le premier, et $2{,}37$ pour le second. La pente est $\dfrac{1{,}15 - 2{,}37}{\ln 5\,829 - \ln 1\,580} = \dfrac{-1{,}22}{1{,}306} = -0{,}93$.
+
+**Résultat.** La « loi » trouvée sur seize pays, $-0{,}86$, est presque le nombre que l'on pouvait écrire **avant** d'ouvrir les données. L'Argentine était plus riche que la Suède en 1870. Personne ne savait alors laquelle des deux il fallait mettre sur la liste.
+
+### Le piège de Galton
+
+Il y a un second piège, plus discret. Il vient des erreurs de mesure.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#thm-fc-galton}
+## Un rattrapage qui n'existe pas
+
+Les vrais revenus sont $x^*_0$ et $x^*_T$, en logarithme. La vraie croissance n'a **aucun** lien avec le vrai niveau de départ. Mais on observe $x_0 = x^*_0 + \varepsilon_0$ et $x_T = x^*_T + \varepsilon_T$, où les erreurs n'ont de lien ni entre elles, ni avec les vraies valeurs. Alors la pente mesurée est négative :
+$$b = -\frac{1}{T} \times \frac{\sigma_\varepsilon^2}{\sigma_*^2 + \sigma_\varepsilon^2} ,$$
+où $\sigma_*^2$ est la variance des vrais revenus de départ, et $\sigma_\varepsilon^2$ celle de l'erreur $\varepsilon_0$.
+:::
+
+::: {.proof}
+La croissance observée est $\bar g = \dfrac{x^*_T - x^*_0}{T} + \dfrac{\varepsilon_T - \varepsilon_0}{T}$. Sa covariance avec $x_0 = x^*_0 + \varepsilon_0$ n'a qu'un terme non nul, $-\sigma_\varepsilon^2/T$. La variance de $x_0$ est $\sigma_*^2 + \sigma_\varepsilon^2$. La pente est leur quotient.
+:::
+
+On le comprend sans formule. Un pays dont le revenu de départ a été mesuré **trop bas**, par erreur, semblera pauvre. À la date suivante, l'erreur a disparu : il semblera avoir couru. C'est le hasard qui rentre à la maison. Francis Galton avait vu la même chose avec la taille des enfants de parents très grands. Danny Quah en a averti les économistes [@Quah1993].
+
+### Et depuis l'an 2000 ?
+
+La dernière ligne du tableau est une bonne nouvelle. Sur $191$ pays, sans choisir la liste, la pente est négative. Et l'écart type de $\ln y$ est passé de $1{,}22$ à $1{,}14$ : il y a aussi **resserrement**. Dev Patel, Justin Sandefur et Arvind Subramanian ont décrit ce retournement [@PatelSandefurSubramanian2021].
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-fc-nuage fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.35cm, y=0.52cm, font=\small]
+  \draw[axe] (0,-3) -- (8.4,-3); \node[below] at (4.2,-3.9) {revenu par habitant en 2000, en dollars de 2021}; \draw[axe] (0,-3) -- (0,9) node[above, xshift=16mm] {croissance 2000--2019, en \% par an};
+  \foreach \v in {-2,0,2,4,6,8} \node[left] at (0,\v) {$\v$};
+  \foreach \v/\t in {1/1\,000,3/4\,000,5/16\,000,7/64\,000} \node[below] at (\v,-3) {$\t$};
+  \draw[grisA, dashed] (0,0) -- (8.2,0);
+  \foreach \p in {{(6.23,0.29)},{(1.69,3.12)},{(3.76,1.88)},{(3.72,4.90)},{(6.78,0.75)},{(7.58,-1.42)},{(5.48,0.94)},{(3.20,6.64)},{(5.68,0.78)},{(6.50,1.35)},{(6.74,0.99)},{(3.50,6.67)},{(1.04,0.13)},{(6.66,0.95)},{(2.34,2.22)},{(1.52,2.71)},{(2.44,4.87)},{(4.65,4.48)},{(6.86,-0.11)},{(6.11,-0.09)},{(3.97,4.09)},{(4.48,4.60)},{(4.51,0.18)},{(7.62,-0.14)},{(3.91,2.45)},{(4.81,1.33)},{(5.41,-0.36)},{(7.65,-1.18)},{(3.40,5.33)},{(4.72,1.67)},{(1.32,1.57)},{(6.60,0.91)},{(7.11,0.90)},{(5.13,2.51)},{(3.02,8.06)},{(3.27,1.04)},{(2.93,1.28)},{(0.97,1.85)},{(3.92,-0.46)},{(4.43,2.48)},{(2.54,0.99)},{(3.17,3.70)},{(4.81,2.72)},{(6.10,-0.95)},{(6.17,1.21)},{(5.88,2.55)},{(6.64,1.25)},{(4.81,1.19)},{(6.85,0.78)},{(4.45,3.57)},{(4.20,2.17)},{(4.32,2.15)},{(6.32,0.84)},{(5.36,3.79)},{(0.70,5.80)},{(6.55,1.01)},{(4.18,1.92)},{(6.52,0.80)},{(2.83,0.56)},{(5.44,-0.57)},{(6.45,1.06)},{(3.51,6.03)},{(2.73,3.53)},{(2.24,4.30)},{(2.41,0.18)},{(1.98,1.00)},{(4.56,2.37)},{(5.97,0.39)},{(4.54,2.01)},{(6.49,2.22)},{(4.13,1.41)},{(4.00,2.70)},{(6.32,2.61)},{(3.20,1.65)},{(5.41,2.65)},{(2.70,0.20)},{(5.47,2.80)},{(3.60,3.92)},{(2.59,4.94)},{(6.74,3.08)},{(4.54,1.28)},{(4.67,0.41)},{(6.65,1.44)},{(6.06,1.53)},{(6.65,-0.10)},{(4.27,0.59)},{(4.13,0.77)},{(6.31,0.78)},{(4.69,4.98)},{(2.91,1.68)},{(2.86,2.71)},{(1.94,6.37)},{(2.31,0.87)},{(5.31,2.43)},{(5.72,3.34)},{(6.92,-0.87)},{(2.54,5.39)},{(4.53,1.11)},{(1.90,-0.89)},{(5.15,-1.08)},{(5.22,0.98)},{(3.68,4.33)},{(1.95,1.90)},{(4.98,5.31)},{(7.83,0.79)},{(4.86,4.65)},{(6.81,4.57)},{(3.35,2.85)},{(3.52,4.93)},{(1.77,0.02)},{(4.78,2.44)},{(5.36,0.31)},{(2.92,2.79)},{(4.58,3.29)},{(2.13,1.51)},{(5.96,2.86)},{(1.44,8.28)},{(4.85,2.80)},{(3.54,5.26)},{(0.51,4.02)},{(3.32,1.09)},{(4.74,3.90)},{(1.31,1.62)},{(5.21,2.76)},{(3.97,1.68)},{(1.26,1.54)},{(3.29,2.82)},{(3.29,1.71)},{(6.81,1.01)},{(7.26,0.88)},{(2.23,3.56)},{(4.15,1.23)},{(6.17,1.45)},{(6.40,-0.50)},{(2.82,2.13)},{(4.87,4.33)},{(3.94,3.69)},{(3.24,3.63)},{(4.95,1.29)},{(2.73,1.35)},{(5.21,3.79)},{(6.22,0.58)},{(6.13,0.68)},{(4.32,2.25)},{(3.18,1.72)},{(7.62,0.44)},{(4.89,4.66)},{(5.33,3.26)},{(1.08,5.05)},{(6.81,0.59)},{(2.84,0.07)},{(2.63,2.06)},{(7.11,2.95)},{(2.19,0.82)},{(1.99,1.92)},{(3.92,1.76)},{(7.27,-1.31)},{(0.49,4.00)},{(4.47,3.49)},{(2.95,2.06)},{(5.02,1.83)},{(5.20,3.72)},{(5.91,2.07)},{(6.58,1.28)},{(3.61,2.65)},{(5.37,2.68)},{(4.00,-2.53)},{(1.59,2.88)},{(2.22,1.10)},{(4.54,3.18)},{(1.45,5.18)},{(3.34,5.74)},{(2.92,1.57)},{(3.54,0.88)},{(5.30,2.86)},{(4.19,1.96)},{(4.89,3.47)},{(2.96,1.99)},{(1.88,3.36)},{(1.57,3.12)},{(4.37,2.80)},{(5.23,2.48)},{(6.78,1.20)},{(2.78,5.85)},{(4.32,2.62)},{(2.93,0.24)},{(3.21,2.19)},{(4.48,1.59)},{(2.15,2.53)},{(3.63,-1.11)}} \fill[bleuA!55] \p circle (1.1pt);
+  \draw[orangeA, line width=1.4pt] (0.49,3.636) -- (7.83,0.818);
+  \fill[coulMac] (4.531,1.441) circle (2.6pt); \draw[coulMac] (4.531,1.441) -- (5.6,-1.6) node[below] {Algérie};
+  \node[right] at (3.08,8.35) {Chine};
+\end{tikzpicture}
+```
+
+Un point par pays. La droite descend : les pays pauvres ont grandi un peu plus vite. Mais regardez comme les points sont loin de la droite.
+
+:::
+
+Deux prudences. La pente est **faible** : à cette vitesse, il faut environ $120$ ans pour que l'écart moyen fonde de moitié (@exr-fc-n7). Et le $R^2$ est de $0{,}13$. Le niveau de départ n'explique presque rien. Savoir qu'un pays est pauvre ne dit pas qu'il va courir.
+
+::: {.critique titre="Le livre des secrets de la réussite"}
+**L'erreur.** On prend dix entreprises qui ont réussi. On cherche ce qu'elles ont en commun. On vend le livre.
+
+**Pourquoi c'est une erreur.** C'est la première ligne du tableau. La liste a été faite à la fin. Les entreprises qui ont fait la même chose, et qui ont disparu, n'y sont pas.
+
+**Ce que l'on garde.** Avant de regarder un résultat, demander : **qui a fait la liste, et quand** ? Une bonne liste se fait avec ce que l'on savait au départ.
+:::
+
+## Des bras, des machines, et un reste {#sec-fc-decomposer}
+
+### Le partage de la croissance
+
+Le pays produit plus. Est-ce parce qu'il a plus de machines ? Plus de travailleurs ? Ou parce qu'il s'y prend mieux ?
+
+::: {#def-fc-production}
+## Fonction de production
+
+La production dépend du capital, du travail et des méthodes : $Y = F(K, L, t)$. Les **rendements d'échelle sont constants** si doubler $K$ et $L$ double $Y$. L'exemple le plus utilisé est celui de Cobb et Douglas :
+$$Y = A\,K^{\alpha}\,L^{1 - \alpha}, \qquad 0 < \alpha < 1 .$$
+Le nombre $A$ est la **productivité globale** : ce que l'on tire des mêmes bras et des mêmes machines.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#thm-fc-solow}
+## La décomposition de Solow
+
+Les rendements d'échelle sont constants, et chaque facteur est payé ce que sa dernière unité rapporte. On note $s$ la part du capital dans le revenu. Alors, à chaque instant,
+$$g_Y = s\,g_K + (1 - s)\,g_L + R , \qquad R = \frac{\partial F/\partial t}{F} .$$
+Le **résidu** $R$ est la croissance que l'on aurait eue sans une machine et sans un bras de plus.
+:::
+
+::: {.proof}
+On dérive $Y = F(K, L, t)$ par rapport au temps, et l'on divise par $Y$ :
+$$g_Y = \frac{F_K\,K}{Y}\,g_K + \frac{F_L\,L}{Y}\,g_L + \frac{F_t}{Y} .$$
+Le capital est payé $F_K$ : la première fraction est sa part, $s$. Le travail est payé $F_L$ : la deuxième est la sienne. Comme les rendements sont constants, $F_K\,K + F_L\,L = Y$ (@exr-fc-t7), donc les deux parts ont pour somme $1$.
+:::
+
+Avec Cobb-Douglas, $s = \alpha$ et $R = g_A$. L'idée est belle : on ne **voit** pas $A$, mais on voit tout le reste. On obtient $R$ par soustraction. C'est aussi sa faiblesse.
+
+::: {#exm-fc-solow}
+## Un tiers, un tiers, un tiers
+
+(Le pays du livre.) Le revenu passe de $400$ à $412$, le capital grandit de $3\,\%$, le travail de $1{,}5\,\%$. Le capital reçoit un tiers du revenu. D'où vient la croissance ?
+:::
+
+**Résolution.** $g_Y = 12/400 = 3\,\%$. Capital : $\tfrac{1}{3} \times 3 = 1$. Travail : $\tfrac{2}{3} \times 1{,}5 = 1$. Résidu : $3 - 1 - 1 = 1$.
+
+**Résultat.** Un point pour les machines, un pour les bras, un pour le reste.
+
+En 1957, Robert Solow fait ce calcul pour les États-Unis, de 1909 à 1949. La production par heure de travail a doublé. Les machines n'expliquent qu'**un huitième** de la hausse. Les sept huitièmes restants, c'est le résidu [@Solow1957]. Un an plus tôt, Moses Abramovitz avait trouvé un résultat voisin, et l'avait résumé avec honnêteté : ce résidu mesure surtout notre ignorance [@Abramovitz1956].
+
+### Dix fois plus riche : des machines ?
+
+Revenons au cousin de Yamina. A-t-il seulement dix fois plus de machines ?
+
+::: {#prp-fc-niveaux}
+## Ce que les machines peuvent expliquer
+
+Deux pays ont la même fonction $Y = A\,K^{\alpha} L^{1-\alpha}$, avec le même $A$. Si le premier produit $m$ fois plus par travailleur, il a $m^{1/\alpha}$ fois plus de capital par travailleur.
+:::
+
+::: {.proof}
+On note $y = Y/L$ et $k = K/L$. On divise la fonction par $L$ : $y = A\,k^{\alpha}$. Donc $y_1/y_2 = (k_1/k_2)^{\alpha}$, et $k_1/k_2 = m^{1/\alpha}$.
+:::
+
+Avec $\alpha = 1/3$ et $m = 10$, il faut $10^3 = 1\,000$ fois plus de machines par travailleur. Le pays du livre en a $1\,200$. Le voisin en aurait $1\,200\,000$, pour un revenu de $4\,000$ : trois siècles de production entassés en machines. C'est absurde. Les machines comptent, mais elles ne peuvent pas être toute la réponse. **Il y a autre chose.**
+
+### Les faits de Kaldor
+
+En regardant de longues séries, Nicholas Kaldor avait remarqué des régularités. Dans un pays qui grandit depuis longtemps, le capital par travailleur monte à peu près au rythme de la production par travailleur. Le rapport $K/Y$ ne bouge guère, et la part du capital non plus. Ce ne sont pas des lois. Ce sont des **faits simplifiés**, des repères pour construire une théorie.
+
+::: {#prp-fc-kaldor}
+## Quand les machines suivent
+
+Si $K/Y$ est constant et si la part du capital est $s$, alors le résidu est
+$$R = (1 - s)\,g_y , \qquad \text{où } g_y \text{ est la croissance par travailleur.}$$
+:::
+
+::: {.proof}
+On retranche $g_L$ des deux côtés de la décomposition : $g_y = s\,g_k + R$, avec $g_k = g_K - g_L$. Si $K/Y$ est constant, $g_K = g_Y$, donc $g_k = g_y$, et $R = (1 - s)\,g_y$.
+:::
+
+Avec $s = 1/3$, le tableau dira toujours : « un tiers vient des machines ». Mais demandons **pourquoi** les machines ont augmenté. Si l'on en achète parce que l'on est devenu plus riche, elles sont une conséquence, pas une cause. Décomposer n'est pas expliquer. Une addition n'a pas de flèche. Le chapitre 2 mettra les flèches.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Ce qui résiste : comparer des pays et des siècles {#sec-fc-resiste}
+
+### Le prix d'une coupe de cheveux
+
+Le cousin gagne dix fois plus. Vit-il dix fois mieux ? Dans sa lettre, il ajoute une ligne : « ici, le coiffeur est hors de prix ».
+
+::: {#exm-fc-ppa}
+## Dix fois, ou quatre fois ?
+
+(Deux biens, des fours et des coupes de cheveux.) Les fours voyagent : ils coûtent $10$ partout. Les coiffeurs ne voyagent pas : une coupe coûte $10$ ici, et $40$ chez le voisin. Le pays du livre produit $20$ fours et $20$ coupes. Le voisin produit $100$ fours et $75$ coupes. Comparer.
+:::
+
+**Résolution.** On compte trois fois, avec trois jeux de prix.
+
+| Valeur de la production | Pays du livre | Pays voisin | Rapport |
+|:---|--:|--:|--:|
+| Chacun à ses propres prix | $200 + 200 = 400$ | $1\,000 + 3\,000 = 4\,000$ | $10$ |
+| Tous aux prix du pays du livre | $400$ | $1\,000 + 750 = 1\,750$ | $4{,}4$ |
+| Tous aux prix du voisin | $200 + 800 = 1\,000$ | $4\,000$ | $4$ |
+
+: Le même monde, trois rapports {#tbl-fc-ppa tbl-colwidths="[34,24,28,14]"}
+
+**Résultat.** Le voisin est environ **quatre** fois plus riche, et non dix. Une part de l'écart était une différence de **prix**. Un revenu mesuré avec les mêmes prix pour tous est dit à **parité de pouvoir d'achat**. Et même ainsi, il n'y a pas une réponse, mais deux, $4$ et $4{,}4$ : tout dépend du panier de prix que l'on choisit.
+
+### Un pays, deux passés
+
+Ce choix n'est pas un détail. Voici le revenu par habitant de l'Algérie, dans deux bases sérieuses.
+
+::: {.donnees titre="La même Algérie, dans deux bases de données"}
+
+| | 1990 | 2010 | Croissance par an |
+|:---|--:|--:|--:|
+| Projet Maddison, version 2020 | $4\,697$ | $12\,588$ | $4{,}9\,\%$ |
+| Banque mondiale, à pouvoir d'achat égal | $11\,729$ | $14\,496$ | $1{,}1\,\%$ |
+
+: Vingt années qui ne se ressemblent pas {#tbl-fc-deux tbl-colwidths="[46,16,16,22]"}
+
+Sources : @BoltZanden2020, en dollars de 2011 ; @WDI2026, en dollars de 2021.
+:::
+
+Ces vingt ans contiennent la décennie noire. Une croissance de $4{,}9\,\%$ par an est impossible à croire. D'où vient-elle ? Pas d'une faute de frappe. Le projet Maddison s'appuie sur **deux** comparaisons mondiales des prix, celle de 1990 et celle de 2011. Pour l'Algérie, les deux ne disent pas la même chose du niveau de vie. Il faut bien passer de l'une à l'autre. Les auteurs répartissent l'écart, en parts égales, sur les années qui les séparent [@BoltZanden2024]. La correction se cache dans la croissance.
+
+::: {.attention titre="Une série pour les niveaux, une autre pour les rythmes"}
+Pour comparer **des pays** à une date, on prend une série à pouvoir d'achat égal. Pour mesurer **la croissance** d'un pays, on prend ses propres comptes, à prix constants. Avant de calculer un taux, on lit la notice de la base.
+:::
+
+### Trois pays, un seul nombre
+
+Regardez encore 1820. La base donne $685$ dollars pour l'Algérie. Elle donne aussi $685$ pour le Maroc, et $685$ pour la Tunisie. Trois pays n'ont pas le même revenu au dollar près. Ce nombre n'est pas une mesure. C'est une **hypothèse** faite pour toute une région, faute de sources. Les auteurs l'écrivent eux-mêmes : avant 1900, il n'existe pas de statistiques officielles complètes, et l'on connaît mieux l'Angleterre du Moyen Âge que l'Afrique du XIX^e^ siècle [@BoltZanden2024].
+
+::: {.vivante titre="Mesurer la croissance depuis l'espace"}
+**L'idée.** Quand un pays s'enrichit, il allume des lampes. Des satellites photographient la Terre chaque nuit. Vernon Henderson, Adam Storeygard et David Weil ont comparé la lumière et le PIB de nombreux pays.
+
+**Le résultat.** Les deux avancent ensemble. Là où les comptes nationaux sont faibles, la lumière donne une seconde mesure, qui n'a pas les mêmes défauts. En combinant les deux, on se trompe moins.
+
+**La limite.** Une torchère de gaz brille beaucoup et ne nourrit personne. Un pays pétrolier paraît plus riche qu'il n'est.
+
+**Lien avec le chapitre.** Le @thm-fc-galton montre le mal que fait une erreur de mesure. Deux mesures dont les erreurs n'ont pas de lien sont le meilleur remède.
+
+::: {.plusloin}
+Voir @HendersonStoreygardWeil2012.
+:::
+:::
+
+### Ce que le revenu ne dit pas
+
+Le revenu par habitant est une moyenne. Il ne dit pas qui reçoit. Il ne compte ni le travail fait à la maison, ni l'air, ni les années de vie gagnées. Et un pays qui vend son pétrole compte comme un revenu ce qui est, en partie, la vente d'un héritage. On le garde, parce qu'il est utile, et parce qu'il est lié à beaucoup de choses qui comptent. On ne le confond pas avec le bonheur.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie depuis 1962 {#sec-fc-algerie}
+
+### Les marques sur la porte
+
+::: {.donnees titre="Le revenu réel par habitant"}
+
+| Période | Début | Fin | Croissance par an |
+|:---|--:|--:|--:|
+| 1963 – 1985 | $2\,122$ | $4\,003$ | $+2{,}9\,\%$ |
+| 1985 – 1994 | $4\,003$ | $3\,202$ | $-2{,}5\,\%$ |
+| 1994 – 2016 | $3\,202$ | $4\,769$ | $+1{,}8\,\%$ |
+| 2016 – 2020 | $4\,769$ | $4\,364$ | $-2{,}2\,\%$ |
+| 2020 – 2025 | $4\,364$ | $4\,883$ | $+2{,}2\,\%$ |
+| **1963 – 2025** | $2\,122$ | $4\,883$ | $\mathbf{+1{,}3\,\%}$ |
+
+: En dollars constants de 2015, par habitant {#tbl-fc-dz tbl-colwidths="[31,21,21,27]"}
+
+Source : Banque mondiale, d'après les comptes nationaux [@WDI2026]. Taux en logarithme.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-fc-dz fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.17cm, y=1.25cm, font=\small]
+  \draw[axe] (0,1) -- (68,1); \draw[axe] (0,1) -- (0,5.4) node[above, xshift=20mm] {milliers de dollars de 2015, par habitant};
+  \foreach \v in {1,2,3,4,5} {\node[left] at (0,\v) {$\v$}; \draw[grisA!25] (0,\v) -- (66,\v);}
+  \foreach \x/\t in {2/1962,25/1985,34/1994,56/2016} \node[below] at (\x,1) {\t};
+  \draw[grisA, dashed] (25,4.0026) -- (44,4.0026);
+  \draw[coulMac, line width=1.4pt] plot coordinates {(0,2.388) (1,2.027) (2,1.604) (3,2.122) (4,2.210) (5,2.312) (6,2.161) (7,2.313) (8,2.505) (9,2.655) (10,2.826) (11,2.450) (12,3.051) (13,3.093) (14,3.246) (15,3.291) (16,3.408) (17,3.459) (18,3.672) (19,3.831) (20,3.743) (21,3.732) (22,3.841) (23,3.913) (24,3.993) (25,4.003) (26,3.888) (27,3.746) (28,3.606) (29,3.667) (30,3.606) (31,3.479) (32,3.456) (33,3.303) (34,3.202) (35,3.255) (36,3.323) (37,3.297) (38,3.411) (39,3.471) (40,3.553) (41,3.610) (42,3.755) (43,3.946) (44,4.066) (45,4.224) (46,4.280) (47,4.339) (48,4.368) (49,4.336) (50,4.457) (51,4.501) (52,4.518) (53,4.543) (54,4.634) (55,4.685) (56,4.769) (57,4.743) (58,4.717) (59,4.673) (60,4.364) (61,4.457) (62,4.544) (63,4.660) (64,4.766) (65,4.883)};
+\end{tikzpicture}
+```
+
+Une montée, une chute, un lent retour. Le niveau de 1985 n'est retrouvé qu'en 2004.
+
+:::
+
+::: {#exm-fc-depart}
+## La belle croissance de 1962
+
+(Le même pays, trois départs.) Le revenu par habitant vaut $2\,388$ en 1960, $1\,604$ en 1962, $2\,122$ en 1963 et $4\,883$ en 2025. Calculer la croissance moyenne depuis chacune des trois dates.
+:::
+
+**Résolution.** Depuis 1960 : $\ln(4\,883/2\,388)/65 = 1{,}1\,\%$. Depuis 1962 : $\ln(4\,883/1\,604)/63 = 1{,}8\,\%$. Depuis 1963 : $\ln(4\,883/2\,122)/62 = 1{,}3\,\%$.
+
+**Résultat.** L'année 1962 est celle de la fin de la guerre et du départ massif des Européens. La production s'effondre, puis remonte d'un tiers en un an. Partir de 1962, c'est compter cette remontée comme de la croissance. Les trois nombres sont exacts. Un seul mot a changé : « depuis ».
+
+À $1{,}3\,\%$ par an, on double en $52$ ans. Un Algérien né en 1963 a vu le revenu moyen un peu plus que doubler dans sa vie. Un Coréen né la même année l'a vu multiplier par plus de vingt.
+
+### Que contient la croissance de 2000 à 2019 ?
+
+Appliquons la décomposition de Solow. Il faut trois séries. La production vient des comptes. Le travail, c'est l'emploi estimé par le Bureau international du travail. Le capital, personne ne le publie : on le **construit**.
+
+On suit une règle simple, l'**inventaire permanent**. Chaque année, $5\,\%$ des machines s'usent, et l'on ajoute l'investissement : $K_{t+1} = 0{,}95\,K_t + I_t$. On part de 1974, avec un capital égal à trois ans de production.
+
+::: {#exm-fc-dz}
+## Deux décennies, deux facteurs
+
+(En pour cent par an.) De 2000 à 2010, la production grandit de $3{,}84$, le capital de $2{,}87$ et l'emploi de $4{,}79$. De 2010 à 2019 : $2{,}52$, $5{,}45$ et $0{,}86$. On prend $\alpha = 1/3$. Calculer les deux résidus.
+:::
+
+**Résolution.** On écrit les deux périodes ensemble :
+$$\begin{pmatrix} R_1 \\ R_2 \end{pmatrix} = \begin{pmatrix} 3{,}84 \\ 2{,}52 \end{pmatrix} - \begin{pmatrix} 2{,}87 & 4{,}79 \\ 5{,}45 & 0{,}86 \end{pmatrix} \begin{pmatrix} 1/3 \\ 2/3 \end{pmatrix} = \begin{pmatrix} 3{,}84 - 0{,}96 - 3{,}19 \\ 2{,}52 - 1{,}82 - 0{,}57 \end{pmatrix} = \begin{pmatrix} -0{,}31 \\ 0{,}13 \end{pmatrix} .$$
+
+::: {.donnees titre="Les bras d'abord, les machines ensuite"}
+
+| En points de croissance par an | 2000–2010 | 2010–2019 | 2000–2019 |
+|:---|--:|--:|--:|
+| Croissance de la production | $3{,}8$ | $2{,}5$ | $3{,}2$ |
+| due au capital | $1{,}0$ | $1{,}8$ | $1{,}4$ |
+| due au travail | $3{,}2$ | $0{,}6$ | $2{,}0$ |
+| Le reste | $-0{,}3$ | $0{,}1$ | $-0{,}1$ |
+
+: La croissance algérienne, décomposée {#tbl-fc-dzsolow tbl-colwidths="[43,19,19,19]"}
+
+Source : nos calculs, d'après les séries de la Banque mondiale [@WDI2026]. Les arrondis peuvent décaler les sommes d'un dixième.
+:::
+
+**Résultat.** Pendant dix ans, le pays a mis des gens au travail. Pendant les neuf années suivantes, il a accumulé des machines et des murs. Dans les deux cas, le reste est proche de **zéro**.
+
+Ce zéro est-il solide ? Nous avons refait le calcul avec une usure de $4$, $5$ ou $6\,\%$, un capital de départ de deux, trois ou quatre ans de production, et une part du capital d'un tiers ou de $40\,\%$. Cela fait dix-huit calculs. De 2000 à 2019, le reste va de $-0{,}3$ à $0$ point par an. Il n'est jamais positif. Le FMI, avec une autre méthode, le jugeait négligeable pour les années 2000 [@FMI2013Algerie]. La Banque mondiale le trouve faible de 2004 à 2013, puis négatif de 2014 à 2023 [@BM2025printemps].
+
+::: {.interpretation}
+**Ce que cela apprend.** Le pays a grandi en ajoutant, pas en faisant mieux. Une telle croissance a une limite : on ne peut pas mettre au travail deux fois la même personne. Le chapitre 2 montrera que l'on ne peut pas non plus ajouter des machines sans fin.
+
+**Ce que cela ne dit pas.** Que les Algériens travaillent mal. Le résidu ramasse tout ce que l'on n'a pas mesuré : une route payée deux fois son prix compte deux fois dans le capital, et ne transporte pas deux fois plus de camions. Il dépend du prix et du volume du pétrole. L'emploi est une estimation. Et une soustraction n'a jamais désigné un coupable.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-fc-code}
+
+Les calculs sont faits. Le code les refait. Les deux petits fichiers de données sont dans le dossier `code/` des sources du livre. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: fc-temps-r
+g <- c(1, 2, 3, 5, 7) / 100
+round(log(2) / log(1 + g), 1)   # attendu : 69.7 35 23.4 14.2 10.2
+round(log(10) / log(1 + g))     # attendu : 231 116 78 47 34
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: fc-convergence-r
+d <- read.csv("../code/niveaux_2000_2019.csv")    # 191 pays
+d$g <- 100 * log(d$pib2019 / d$pib2000) / 19
+m <- lm(g ~ log(pib2000), d)
+round(summary(m)$coefficients[2, c(1, 3)], 2)     # attendu : -.55 et t = -5.4
+round(c(sd(log(d$pib2000)), sd(log(d$pib2019))), 2)   # attendu : 1.22 1.14
+```
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+La liste de Baumol, puis la liste élargie. Une ligne par date, en dollars de 2011.
+
+```{r}
+#| label: fc-listes-r
+y1870 <- c(5217, 2970, 4291, 2702, 3193, 1817, 2990, 2931, 2826, 1580,
+           4422, 2177, 2144, 2954, 5829, 4803,    # les seize
+           2340, 1868, 1809, 1554, 2829, 4941)    # les six autres
+y1980 <- c(22972, 21932, 23060, 25784, 24272, 20640, 23537, 22497,
+           20959, 21404, 23438, 24031, 23809, 27406, 20612, 29611,
+           13080, 9024, 14008, 12822, 13614, 19681)
+g <- 100 * log(y1980 / y1870) / 110
+pente <- function(i) coef(lm(g[i] ~ log(y1870[i])))[[2]]
+round(c(pente(1:16), pente(1:22), -100 / 110), 2)   # attendu : -.86 -.59 -.91
+```
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+```{r}
+#| label: fc-algerie-r
+a <- read.csv("../code/algerie_1974_2019.csv")
+K <- 3 * a$pib[1]
+for (t in 2:nrow(a)) K[t] <- 0.95 * K[t - 1] + a$fbcf[t - 1]
+taux <- function(x, u, v) {
+  100 * log(x[a$annee == v] / x[a$annee == u]) / (v - u)
+}
+reste <- function(u, v) taux(a$pib, u, v) -
+  taux(K, u, v) / 3 - 2 * taux(a$emploi, u, v) / 3
+round(c(reste(2000, 2010), reste(2010, 2019), reste(2000, 2019)), 1)
+```
+
+On attendait $-0{,}3$, $0{,}1$ et $-0{,}1$.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+### En Python
+
+On fabrique un monde où **rien** ne converge. Puis on mesure mal le revenu de départ.
+
+```{python}
+#| label: fc-galton-python
+import numpy as np
+
+rng = np.random.default_rng(1886)
+n, T = 100_000, 40
+vrai0 = rng.normal(9, 1, n)                      # vrais revenus de départ
+vraiT = vrai0 + T * rng.normal(.02, .01, n)      # croissance sans lien
+for sigma in (0, .3, .5):
+    x0 = vrai0 + rng.normal(0, 1, n) * sigma     # ce que l'on observe
+    xT = vraiT + rng.normal(0, 1, n) * sigma
+    b = np.polyfit(x0, 100 * (xT - x0) / T, 1)[0]
+    theorie = -100 / T * sigma**2 / (1 + sigma**2)
+    print(sigma, round(b, 2) + 0, round(theorie, 2) + 0)
+```
+
+Avec une bonne mesure, la pente est nulle. Avec une mauvaise, un rattrapage apparaît, et il n'existe pas.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-fc-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| En combien de temps double-t-on ? | $70/g$, à huit mois près | taux constant | @thm-fc-doublement |
+| Depuis quand grandit-on ? | au plus $\ln(y/s)/g$ années | un revenu minimal $s$ | @prp-fc-recent |
+| Le rattrapage resserre-t-il l'écart ? | pas toujours | surprises petites | @thm-fc-sigma |
+| Que vaut une liste faite à la fin ? | rien : $b = -1/T$ | même revenu final | @prp-fc-liste |
+| Et si l'on mesure mal ? | un faux rattrapage | erreurs au départ | @thm-fc-galton |
+| D'où vient la croissance ? | machines, bras, et un reste | facteurs payés à leur prix | @thm-fc-solow |
+| Dix fois plus riche par les machines ? | il en faut mille fois plus | $\alpha = 1/3$, même $A$ | @prp-fc-niveaux |
+
+: Les résultats du chapitre et leurs conditions {#tbl-fc-synthese tbl-colwidths="[31,28,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- La croissance moderne a deux ou trois siècles.
+- Un point de croissance de plus, tenu longtemps, change un pays.
+- Les pays pauvres ne rattrapent pas toujours. Depuis 2000, un peu, et lentement.
+- Toujours demander qui a fait la liste, et quand.
+- Les machines ne suffisent pas à expliquer l'écart entre les pays.
+:::
+
+**Retour au problème.** Pourquoi $400$, et pas $4\,000$ ? On sait maintenant ce que la réponse n'est **pas**. Une part de l'écart est une illusion de prix : quatre fois, plutôt que dix. Le reste ne vient pas seulement des machines, car il en faudrait un nombre absurde. Et l'écart n'est pas éternel : il y a trois siècles, il était bien plus petit. Le voisin n'est pas parti d'ailleurs. Il est parti plus tôt, ou il a couru plus longtemps.
+
+**Ce qui n'est pas établi.** Ce chapitre décrit, il n'explique pas. Il ne dit pas pourquoi un pays accumule des machines, ni si cela peut durer. Faut-il épargner davantage pour grandir plus vite ? Presque tout le monde répond oui. Le chapitre 2, avec le modèle de Solow, montre que la bonne réponse est plus surprenante.
+
+## Questions de compréhension {#sec-fc-questions}
+
+1. Un pays grandit de $1\,\%$ par an, un autre de $3\,\%$. Le second est-il plus riche ?
+2. Pourquoi une croissance régulière est-elle une droite quand l'axe est en logarithme ?
+3. Les pauvres courent plus vite, et pourtant l'écart ne diminue pas. Est-ce possible ?
+4. On étudie les pays « devenus riches ». Quel est le danger ?
+5. Que mesure le résidu de Solow ?
+6. Pourquoi une coupe de cheveux coûte-t-elle plus cher dans un pays riche ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. On ne peut pas le savoir. Le rythme ne dit rien du niveau.
+2. Parce que chaque année ajoute le même nombre, $\ln(1+g)$, au logarithme du revenu.
+3. Oui. Les surprises recréent de l'écart. C'est le @thm-fc-sigma.
+4. La liste est faite à la fin. Les pays pauvres qui n'ont pas réussi n'y sont pas, et le rattrapage paraît certain.
+5. Tout ce que ni le capital ni le travail **mesurés** n'expliquent : de meilleures méthodes, mais aussi nos erreurs.
+6. Le coiffeur ne voyage pas, et il ne coupe guère plus vite qu'ailleurs. Mais il pourrait travailler dans une usine où l'on gagne bien. Il faut le payer autant pour le garder. *Macroéconomie 2*, chapitre 6, donnait le nom de cet effet : Balassa et Samuelson.
+
+## Exercices corrigés {#sec-fc-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-fc-t1}
+## Tripler
+
+Trouver une règle simple, comme celle de $70$, pour le temps qu'il faut pour **tripler**. Généraliser le @thm-fc-doublement à un facteur $m > 1$.
+:::
+
+**Solution.** $T_m = \ln m/\ln(1+g)$. Le même encadrement donne $\dfrac{\ln m}{g} < T_m < \dfrac{\ln m}{g} + \ln m$. Comme $\ln 3 \approx 1{,}10$, on triple en $110/g$ années environ. L'erreur est plus petite que $1{,}1$ an.
+
+::: {#exr-fc-t2}
+## Monter de dix, baisser de dix
+
+Un revenu monte de $10\,\%$, puis baisse de $10\,\%$. Est-il revenu à son point de départ ? Montrer que la moyenne simple des taux annuels est toujours supérieure ou égale au vrai taux moyen en logarithme.
+:::
+
+**Solution.** Non : $1{,}1 \times 0{,}9 = 0{,}99$. Pour tout $g > -1$, $\ln(1 + g) \leq g$. On fait la moyenne sur les années : $\bar g = \frac{1}{T}\sum \ln(1 + g_t) \leq \frac{1}{T}\sum g_t$, avec égalité seulement si tous les taux sont nuls. Plus la route est agitée, plus la moyenne simple ment.
+
+::: {#exr-fc-t3}
+## La somme de deux secteurs
+
+L'agriculture $X$ grandit au taux constant $g_X$, l'industrie $Z$ au taux $g_Z > g_X$. Montrer que le taux de $X + Z$ est une moyenne des deux, pondérée par leurs parts, et qu'il **augmente** avec le temps. Vers quoi tend-il ?
+:::
+
+**Solution.** En temps continu, $\dfrac{(X+Z)'}{X+Z} = \dfrac{X}{X+Z}\,g_X + \dfrac{Z}{X+Z}\,g_Z$. Le rapport $Z/X$ grandit au taux $g_Z - g_X > 0$, donc la part de $Z$ monte vers $1$, et le taux monte vers $g_Z$. La croissance d'un pays peut donc accélérer sans qu'aucun secteur n'accélère.
+
+::: {#exr-fc-t4}
+## La poursuite
+
+Un pays pauvre grandit au taux $g_p$, un pays riche au taux $g_r < g_p$, en logarithme. Le riche gagne $m$ fois plus. Dans combien de temps seront-ils à égalité ? Que se passe-t-il quand $g_p$ s'approche de $g_r$ ?
+:::
+
+**Solution.** Le rapport des revenus vaut $m\,e^{-(g_p - g_r)T}$. Il vaut $1$ pour $T = \dfrac{\ln m}{g_p - g_r}$. Quand les deux taux se rapprochent, $T$ tend vers l'infini. Ce qui compte n'est pas la vitesse, mais la **différence** de vitesse.
+
+::: {#exr-fc-t5}
+## Galton à l'envers
+
+Dans le @thm-fc-sigma, on suppose $0 < \rho < 1$ et $V_T = V_0$. On régresse maintenant la croissance sur le revenu **final**. Montrer que la pente est $+(1 - \rho)/T$. Que peut-on alors dire, à la fois, des pays pauvres et des pays riches ?
+:::
+
+**Solution.** $\operatorname{cov}(\ln y_T - \ln y_0, \ln y_T) = V_T - \rho\,V_0 = (1 - \rho)\,V_0$. On divise par $T$ et par $V_T = V_0$. On peut donc écrire, avec les mêmes données : « les pays pauvres au départ ont grandi plus vite » et « les pays riches à l'arrivée ont grandi plus vite ». Les deux phrases sont vraies. Aucune ne dit que l'écart a changé : il est resté le même.
+
+::: {#exr-fc-t6}
+## L'écart qui reste
+
+La relation $\ln y_{t+1} = c + \rho \ln y_t + u_t$ se répète, avec $0 < \rho < 1$ et une variance $V_u$ constante. Montrer que la variance des revenus tend vers $V^* = \dfrac{V_u}{1 - \rho^2}$. Quand l'écart entre pays augmente-t-il ?
+:::
+
+**Solution.** $V_{t+1} = \rho^2 V_t + V_u$, donc $V_{t+1} - V^* = \rho^2\,(V_t - V^*)$ : l'écart à $V^*$ fond. Si $V_0 < V^*$, la variance **augmente** vers $V^*$, bien qu'il y ait rattrapage à chaque période. Le rattrapage n'efface pas les inégalités entre pays. Il les empêche de grandir sans fin.
+
+::: {#exr-fc-t7}
+## Le théorème d'Euler
+
+$F(\lambda K, \lambda L) = \lambda\,F(K, L)$ pour tout $\lambda > 0$. Montrer que $F_K\,K + F_L\,L = F$. Que signifie cette égalité pour le partage du revenu ?
+:::
+
+**Solution.** On dérive par rapport à $\lambda$ : $K\,F_K(\lambda K, \lambda L) + L\,F_L(\lambda K, \lambda L) = F(K, L)$. On prend $\lambda = 1$. Si chaque facteur est payé ce que sa dernière unité rapporte, le revenu est partagé en entier : il ne reste ni profit, ni perte.
+
+::: {#exr-fc-t8}
+## Le résidu vu par les prix
+
+Le revenu est partagé : $Y = r\,K + w\,L$, où $r$ est la rémunération du capital et $w$ le salaire. Montrer que $R = s\,g_r + (1 - s)\,g_w$. Quel est l'intérêt de cette formule ?
+:::
+
+**Solution.** On prend le taux de la somme : $g_Y = s\,(g_r + g_K) + (1 - s)\,(g_w + g_L)$. On retranche $s\,g_K + (1 - s)\,g_L$. Le résidu est donc la hausse moyenne de ce que gagnent les facteurs. On peut le calculer avec des salaires et des taux, **sans mesurer le capital**. Si les deux calculs ne donnent pas le même nombre, une des données est fausse.
+
+::: {#exr-fc-t9}
+## Une autre façon de compter
+
+Avec $Y = A\,K^{\alpha}L^{1-\alpha}$, montrer que $\;\dfrac{Y}{L} = A^{\frac{1}{1-\alpha}} \left(\dfrac{K}{Y}\right)^{\frac{\alpha}{1-\alpha}}$. Avec $\alpha = 1/3$, par combien faut-il multiplier $K/Y$ pour être dix fois plus riche ? Pourquoi cette écriture est-elle utile ?
+:::
+
+**Solution.** On divise par $Y^{\alpha}$ : $Y^{1-\alpha} = A\,(K/Y)^{\alpha} L^{1-\alpha}$, puis on prend la puissance $1/(1-\alpha)$ et l'on divise par $L$. Ici l'exposant est $1/2$ : il faut multiplier $K/Y$ par $100$. Or on observe des rapports $K/Y$ de deux à cinq dans la plupart des pays. Cette écriture ne compte pas comme « dû aux machines » le capital que l'on achète parce que $A$ a monté.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-fc-n1}
+## Une vie
+
+Un pays grandit de $2{,}5\,\%$ par an. En combien de temps double-t-il ? Par combien son revenu est-il multiplié en $75$ ans, la durée d'une vie ?
+:::
+
+**Solution.** $\ln 2/\ln 1{,}025 = 28{,}1$ ans ; la règle donne $70/2{,}5 = 28$. En $75$ ans : $1{,}025^{75} = 6{,}4$. Une petite fille devenue grand-mère a vu le revenu multiplié par plus de six.
+
+::: {#exr-fc-n2}
+## Deux départs
+
+(Projet Maddison, dollars de 2011.) En 1950, la Corée du Sud gagne $998$ dollars par habitant et le Ghana $1\,788$. En 2018 : $37\,928$ et $4\,267$. Calculer les deux taux moyens, et l'année où la Corée aurait dépassé le Ghana si ces taux avaient été constants.
+:::
+
+**Solution.** Corée : $\ln(37\,928/998)/68 = 5{,}35\,\%$. Ghana : $\ln(4\,267/1\,788)/68 = 1{,}28\,\%$. La poursuite dure $\ln(1\,788/998)/0{,}0407 = 14{,}3$ ans : en 1964. Quatre points d'écart, et en une vie, le plus pauvre devient neuf fois plus riche que l'autre.
+
+::: {#exr-fc-n3}
+## Rejoindre la France
+
+(Banque mondiale, 2019, à pouvoir d'achat égal.) L'Algérie gagne $15\,199$ dollars par habitant, la France $53\,449$. De 2000 à 2019, leurs taux étaient $1{,}44$ et $0{,}80\,\%$. Dans combien de temps l'égalité ? Et si l'Algérie passait à $4\,\%$ ?
+:::
+
+**Solution.** $\ln(53\,449/15\,199) = 1{,}257$. Au rythme passé : $1{,}257/0{,}0064 = 196$ ans. À $4\,\%$ : $1{,}257/0{,}032 = 39$ ans. C'est un calcul, pas une prévision : aucun taux ne reste constant deux siècles.
+
+::: {#exr-fc-n4}
+## Quatre années agitées
+
+Les taux annuels d'un pays sont $+12$, $-8$, $+10$ et $-6\,\%$. Calculer la moyenne simple, puis le vrai taux moyen en logarithme.
+:::
+
+**Solution.** Moyenne simple : $8/4 = 2\,\%$. Produit : $1{,}12 \times 0{,}92 \times 1{,}10 \times 0{,}94 = 1{,}0654$. Taux moyen : $\ln 1{,}0654/4 = 1{,}58\,\%$. La moyenne simple exagère d'un quart.
+
+::: {#exr-fc-n5}
+## Deux miracles ?
+
+Deux pays grandissent de $7\,\%$ par an, avec $\alpha = 0{,}4$. Dans le pays A, le capital grandit de $12\,\%$ et le travail de $3\,\%$. Dans le pays B, de $6\,\%$ et de $1\,\%$. Calculer les deux résidus. Lequel vous inquiète ?
+:::
+
+**Solution.** A : $7 - 4{,}8 - 1{,}8 = 0{,}4$. B : $7 - 2{,}4 - 0{,}6 = 4$. Dans le pays A, presque tout vient de l'accumulation, et le capital court plus vite que la production : $K/Y$ monte de $5\,\%$ par an. Cela ne peut pas durer. Vu de loin, les deux miracles se ressemblent.
+
+::: {#exr-fc-n6}
+## Compter des machines
+
+Le capital de départ est $1\,200$. Il s'use de $5\,\%$ par an. L'investissement est de $80$, $90$ et $100$ les trois premières années. Calculer le capital, année après année. Quel investissement l'aurait gardé à $1\,200$ ?
+:::
+
+**Solution.** $0{,}95 \times 1\,200 + 80 = 1\,220$ ; $0{,}95 \times 1\,220 + 90 = 1\,249$ ; $0{,}95 \times 1\,249 + 100 = 1\,286{,}55$. Pour rester à $1\,200$, il faut $0{,}05 \times 1\,200 = 60$ par an. Avant de grandir, on remplace.
+
+::: {#exr-fc-n7}
+## La vitesse du rattrapage
+
+De 2000 à 2019, la pente est $b = -0{,}554$ point par an, avec $V_0 = 1{,}217^2$ et $V_T = 1{,}137^2$. Calculer $\rho$, puis le temps pour que l'écart attendu fonde de moitié. Calculer $V_u$, puis $V^*$ de l'@exr-fc-t6. Vers quel écart type va-t-on ?
+:::
+
+**Solution.** $\rho = 1 - 19 \times 0{,}00554 = 0{,}895$. L'écart est multiplié par $0{,}895$ tous les $19$ ans : il fond de moitié en $19 \times \ln 2/(-\ln 0{,}895) = 118$ ans environ. $V_u = 1{,}293 - 0{,}801 \times 1{,}481 = 0{,}107$. $V^* = 0{,}107/(1 - 0{,}801) = 0{,}54$, soit un écart type de $0{,}73$, au lieu de $1{,}14$ aujourd'hui. Même si ce rythme durait des siècles, il resterait de grands écarts.
+
+::: {#exr-fc-n8}
+## Est-ce Galton ?
+
+On soupçonne que la pente $-0{,}554$ de 2000 à 2019 n'est qu'une erreur de mesure. Quelle part de la variance observée, $1{,}481$, devrait venir des erreurs ? Quel serait leur écart type ? Conclure.
+:::
+
+**Solution.** D'après le @thm-fc-galton, la part est $T\,|b| = 19 \times 0{,}00554 = 0{,}105$. La variance de l'erreur serait $0{,}156$, et l'écart type $0{,}39$. Il faudrait donc se tromper couramment d'environ $40\,\%$ sur le revenu d'un pays en 2000. C'est possible pour quelques pays, peu crédible pour tous. L'erreur de mesure peut gonfler la pente. Elle ne l'explique sans doute pas toute.
+
+::: {#exr-fc-n9}
+## Du pain et du thé
+
+Ici, un pain coûte $1$ et un thé $1$ ; on produit $100$ pains et $100$ thés. Là-bas, un pain coûte $2$ et un thé $5$ ; on produit $150$ pains et $300$ thés. Comparer les deux pays aux prix d'ici, puis aux prix de là-bas.
+:::
+
+**Solution.** Aux prix d'ici : $450/200 = 2{,}25$. Aux prix de là-bas : $1\,800/700 = 2{,}57$. Le pays voisin est de $2{,}3$ à $2{,}6$ fois plus riche. Chacun à ses prix, on aurait trouvé $1\,800/200 = 9$.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-fc-s1}
+## Sujet A : les seize de Baumol
+
+On suit trois pays de 1900 à 2000. En 1900, A et B ont un revenu de $1\,000$, et C de $4\,000$. En 2000, A gagne $20\,000$, B $3\,000$ et C $20\,000$.
+
+1. Calculer les trois taux moyens, en logarithme.
+2. Un chercheur ne garde que les pays riches en 2000. Quelle pente trouve-t-il ? Montrer qu'il pouvait l'écrire sans données.
+3. Un autre garde les trois pays. Calculer la pente de sa droite.
+4. L'écart type de $\ln y$ entre les trois pays a-t-il diminué ? Relier au @thm-fc-sigma.
+5. « Les pays pauvres rattrapent les riches. » Écrire trois lignes pour corriger cette phrase.
+:::
+
+**Solution.**
+
+1. A : $\ln 20/100 = 3{,}00\,\%$. B : $\ln 3/100 = 1{,}10\,\%$. C : $\ln 5/100 = 1{,}61\,\%$.
+2. Il garde A et C : $(1{,}61 - 3{,}00)/\ln 4 = -1{,}00$ point par an. C'est $-100/T$ avec $T = 100$ : les deux pays ont le même revenu final.
+3. A et B ont le même départ. Leur croissance moyenne est $2{,}05\,\%$. La droite passe par ce point moyen et par C : $(1{,}61 - 2{,}05)/\ln 4 = -0{,}32$.
+4. Au départ, les logarithmes sont $6{,}91$, $6{,}91$ et $8{,}29$ : écart type $0{,}80$. À la fin : $9{,}90$, $8{,}01$ et $9{,}90$ : écart type $1{,}10$. Il a **augmenté**, malgré une pente négative. C'est le troisième point du théorème : les surprises de A et de B sont trop grandes.
+5. Certains pays pauvres rattrapent, d'autres non. Choisir les gagnants à la fin donne l'impression d'une loi. Il faut une liste faite au départ, et regarder aussi l'écart entre les pays.
+
+::: {#exr-fc-s2}
+## Sujet B : un pays qui ajoute
+
+Un pays a $Y = 600$, $K = 1\,800$ et $\alpha = 1/3$. En dix ans, la production grandit de $4\,\%$ par an, le capital de $6\,\%$ et le travail de $3\,\%$, en logarithme.
+
+1. Calculer les contributions du capital et du travail, et le résidu.
+2. Calculer la croissance par travailleur, et sa part due au capital par travailleur.
+3. Que vaut $K/Y$ au bout de dix ans ? Est-ce conforme aux faits de Kaldor ?
+4. Un ministre dit : « la productivité est nulle, donc nos ingénieurs sont mauvais ». Donner deux autres explications.
+5. Le travail ne peut plus grandir que de $1\,\%$. Le capital garde son rythme et le résidu ne change pas. Quelle est la nouvelle croissance ? Que faudrait-il pour revenir à $4\,\%$ ?
+:::
+
+**Solution.**
+
+1. Capital : $2$. Travail : $2$. Résidu : $0$.
+2. $g_y = 4 - 3 = 1$. Capital par travailleur : $6 - 3 = 3$, et $3/3 = 1$. Tout vient des machines.
+3. $K/Y$ passe de $3$ à $3\,e^{0{,}2} = 3{,}66$. Non : Kaldor observait un rapport stable. Ce pays accumule plus vite qu'il ne produit.
+4. Le capital est peut-être surévalué, si les chantiers coûtent plus cher que prévu. L'emploi mesuré peut compter des heures peu occupées. Le résidu ramasse toutes ces erreurs.
+5. $2 + 2/3 + 0 = 2{,}67\,\%$. Il faudrait un résidu de $1{,}33$ point par an : faire mieux avec les mêmes bras et les mêmes machines. Ajouter encore du capital demanderait $10\,\%$ de croissance du capital par an, ce que l'épargne du pays ne permet sans doute pas.
