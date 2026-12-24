@@ -1,0 +1,348 @@
+## {.plain}
+
+```{=latex}
+\couverture{.6}{La monnaie et le taux d'intérêt, exposé 2 sur 3}
+```
+
+## Pourquoi dix pour cent ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Yamina a emprunté 100 dinars. Dans un an, elle rendra 110.
+
+Le \cle{taux d'intérêt} (le prix de l'argent pendant un an) est 10 %.
+
+\onslide<2->
+
+Elle demande au banquier : « Pourquoi 10 ? Pourquoi pas 5 ? »
+
+Il répond : « C'est le marché. »
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+```{=latex}
+\vspace{1mm}\enonce{\cle{La question.} Qui décide du prix de l'argent ?}
+```
+
+\vspace{2mm}
+
+Pour répondre, il faut d'abord comprendre une chose étrange. Pourquoi gardons-nous de l'argent qui ne rapporte rien ?
+:::
+::::
+
+## Samia et le guichet
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Samia dépense 360 dinars dans l'année. Son argent est sur un livret, à 5 %.
+
+- Chaque voyage à la banque coûte 0,25.
+- Chaque dinar gardé à la maison perd 5 % par an.
+:::
+::: {.column width="46%"}
+\onslide<2->
+
+Un seul voyage ? Elle garde beaucoup d'argent, et il dort.
+
+Cent voyages ? Elle passe sa vie dans le bus.
+
+```{=latex}
+\resultat{Entre les deux, il y a un meilleur choix.}
+```
+:::
+::::
+
+## À la main
+
+Avec $n$ voyages, elle garde $180/n$ en moyenne. Elle perd 5 % de cette somme, donc $9/n$.
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{16}\selectfont\begin{tabular}{@{}l@{\hskip 9mm}r@{\hskip 9mm}r@{\hskip 9mm}r@{\hskip 9mm}r@{\hskip 9mm}r@{\hskip 9mm}r@{}}\toprule
+Nombre de voyages & 1 & 2 & 4 & 6 & 9 & 12\\ \midrule
+Voyages & 0,25 & 0,50 & 1,00 & 1,50 & 2,25 & 3,00\\
+Intérêts perdus & 9,00 & 4,50 & 2,25 & 1,50 & 1,00 & 0,75\\ \midrule
+Coût total & 9,25 & 5,00 & 3,25 & \dep{\textbf{3,00}} & 3,25 & 3,75\\ \bottomrule
+\end{tabular}\par}
+```
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}\resultat{Six voyages. Et regardez la colonne : les deux coûts sont \textbf{égaux}. Est-ce un hasard ?}
+```
+
+## Ce n'est pas un hasard
+
+:::: {.columns .onlytextwidth}
+::: {.column width="38%"}
+Une droite monte : les voyages.
+
+\onslide<2->
+
+Une courbe descend : les intérêts perdus.
+
+\onslide<3->
+
+Leur somme est la plus petite là où elles se croisent.
+
+```{=latex}
+\resultat{Samia garde 30 dinars chez elle, en moyenne.}
+```
+:::
+::: {.column width="58%"}
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=5mm,y=5.6mm]
+  \draw[axe] (0,0)--(13,0) node[below left=3mm and -2mm,et]{nombre de voyages}; \draw[axe] (0,0)--(0,7.4) node[right,et]{coût};
+  \draw[bati,line width=1.6pt] (0,0)--(12,3); \node[etg,text=bati,right] at (10.2,2.1){voyages};
+  \onslide<2->{\draw[laiton,line width=1.6pt] plot[domain=1.35:12,samples=60] (\x,{9/\x}); \node[etg,text=laiton,right] at (10.2,.42){intérêts};}
+  \onslide<3->{\draw[eau,line width=1.8pt] plot[domain=1.4:12,samples=60] (\x,{9/\x+.25*\x}); \node[etg,text=eau,above] at (10.6,3.75){total};
+  \draw[encre!50!fond,dashed] (6,0)--(6,3)--(0,3); \fill[eau] (6,3) circle (.9mm); \fill[encre] (6,1.5) circle (.7mm); \node[et,below] at (6,0){6}; \node[et,left] at (0,3){3};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## La règle de la racine
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+```{=latex}
+\enonce{\cle{Théorème (Baumol, 1952).} On dépense $Y$ dans l'année. Un voyage coûte $b$. Le taux est $r$. L'argent gardé est
+\[\dep{L = \sqrt{\frac{b\,Y}{2\,r}}}.\]}
+```
+
+\onslide<2->
+
+```{=latex}
+\formule{\sqrt{\frac{0{,}25\times 360}{2\times 0{,}05}} = \sqrt{900} = \dep{30}}
+```
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+\cle{L'idée de la preuve.} Les deux coûts ont toujours le même produit. Leur somme est la plus petite quand ils sont égaux. $\blacksquare$
+
+\onslide<4->
+
+```{=latex}
+\resultat{Plus de revenu : on garde plus d'argent. Un taux plus haut : on en garde moins.}
+```
+:::
+::::
+
+## Tout un pays
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+On additionne tous les habitants. Près du point de départ, on remplace la courbe par une droite :
+
+```{=latex}
+\formule{\dep{L = 0{,}5\,Y - 1\,000\,r}}
+```
+
+C'est la \cle{demande de monnaie} (l'argent que l'on veut garder).
+:::
+::: {.column width="46%"}
+\onslide<2->
+
+Le revenu est 400. Il y a 140 dinars dans le pays. Quelqu'un doit les tenir.
+
+\onslide<3->
+
+- On en veut moins ? On prête le reste. Le taux baisse.
+- On en veut plus ? On cherche de l'argent. Le taux monte.
+
+```{=latex}
+\resultat{Le taux bouge, jusqu'à ce que tout le monde soit d'accord.}
+```
+:::
+::::
+
+## Le taux d'équilibre
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+```{=latex}
+\enonce{\cle{Théorème.} Si la demande est $L = a\,Y - h\,r$ et si la monnaie est $M$, il existe un seul taux d'équilibre :
+\[\dep{r = \frac{a\,Y - M}{h}}.\]}
+```
+
+\cle{La preuve.} On écrit $a\,Y - h\,r = M$. On cherche $r$. $\blacksquare$
+:::
+::: {.column width="44%"}
+\onslide<2->
+
+Dans notre pays :
+
+```{=latex}
+\formule{\frac{200-140}{1\,000} = \dep{6\,\%}}
+```
+
+\onslide<3->
+
+La banque centrale ajoute 10 de monnaie : $r = \dep{5\,\%}$.
+
+\onslide<4->
+
+Le revenu monte à 450 : $r = \dep{8{,}5\,\%}$.
+:::
+::::
+
+## Trois taux sur un dessin
+
+:::: {.columns .onlytextwidth}
+::: {.column width="36%"}
+La monnaie est 140. Le taux est 6 %.
+
+\onslide<2->
+
+Plus de monnaie : on descend à 5 %. L'investissement monte.
+
+\onslide<3->
+
+Plus de revenu : on monte à 8,5 %. L'investissement \cle{recule}.
+:::
+::: {.column width="60%"}
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=.5mm,y=3.9mm]
+  \draw[axe] (90,0)--(236,0) node[below left=3mm and -2mm,et]{monnaie}; \draw[axe] (90,0)--(90,11.6) node[right,et]{taux (\%)};
+  \draw[bati,line width=1.6pt] (96,10.4)--(200,0); \node[etg,text=bati,right] at (163,1.9){}; \node[etg,text=bati,below left] at (117,8.2){$Y=400$};
+  \draw[encre,line width=1.3pt] (140,0)--(140,10.7) node[above,et]{140};
+  \fill[eau] (140,6) circle (.9mm); \draw[encre!50!fond,dashed] (140,6)--(90,6) node[left,et]{6};
+  \onslide<2->{\draw[encre,dashed,line width=1.1pt] (150,0)--(150,9.4) node[above right,et]{150}; \fill[eau] (150,5) circle (.9mm); \draw[encre!50!fond,dashed] (150,5)--(90,5) node[left,et]{5};}
+  \onslide<3->{\draw[laiton,line width=1.6pt] (118,10.7)--(225,0); \node[etg,text=laiton,right] at (178,5.2){$Y=450$}; \fill[eau] (140,8.5) circle (.9mm); \draw[encre!50!fond,dashed] (140,8.5)--(90,8.5) node[left,et]{8,5};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## La banque centrale choisit
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Elle peut choisir la quantité. Alors elle accepte le taux.
+
+Elle peut choisir le taux. Alors elle accepte la quantité.
+
+\onslide<2->
+
+```{=latex}
+\resultat{Elle ne peut pas choisir les deux.}
+```
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+Le revenu passe de 400 à 450 :
+
+```{=latex}
+{\fontsize{9.5}{16}\selectfont\begin{tabular}{@{}lrr@{}}\toprule
+elle garde & monnaie & taux\\ \midrule
+la quantité & 140 & \dep{\textbf{8,5~\%}}\\
+le taux & \dep{\textbf{165}} & 6~\%\\ \bottomrule
+\end{tabular}\par}
+```
+
+\onslide<4->
+
+Aujourd'hui, la plupart choisissent le taux.
+:::
+::::
+
+## Les trois étages de Yamina
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La banque trouve l'argent à 6 %. Ses frais sont de 1,8 %. En tout : 7,8 %.
+
+\onslide<2->
+
+Elle pense que deux boulangeries sur cent ne rembourseront pas. Les autres doivent payer pour elles :
+
+```{=latex}
+\formule{\frac{1{,}078}{0{,}98} - 1 = \dep{10\,\%}}
+```
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+Le taux de Yamina a trois étages : la banque centrale, les frais, et la \cle{peur}.
+
+\onslide<4->
+
+Et si la banque craint dix boulangeries sur cent ?
+
+```{=latex}
+\formule{\frac{1{,}078}{0{,}9} - 1 = \dep{19{,}8\,\%}}
+\resultat{La banque centrale ne commande que le premier étage.}
+```
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+Il cherche le meilleur nombre de voyages, puis les trois taux.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+n <- 1:12
+cout <- .25 * n + 9 / n
+c(which.min(cout), min(cout))
+
+taux <- function(Y, M)
+  (.5 * Y - M) / 1000 * 100
+taux(c(400, 400, 450),
+     c(140, 150, 140))
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+import numpy as np
+n = np.arange(1, 13)
+cout = .25 * n + 9 / n
+print(n[cout.argmin()], cout.min())
+
+for Y, M in [(400, 140), (400, 150),
+             (450, 140)]:
+    print((.5 * Y - M) / 1000 * 100)
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{Six voyages, pour un coût de 3. Les taux : \textbf{6}, \textbf{5} et \textbf{8,5~\%}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Garder de l'argent a un prix : l'intérêt perdu.
+- Le taux d'équilibre met d'accord la monnaie voulue et la monnaie qui existe.
+- La banque centrale choisit le taux ou la quantité.
+- Le client paie aussi les frais et la peur.
+
+Et en Algérie, qui garde les billets ? C'est le troisième exposé.
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+La demande de monnaie est $0{,}25\,Y - 500\,r$. Le revenu est 800. La monnaie est 160. Quel est le taux ?
+\onslide<2->{\par\ruban{Réponse}
+$(200 - 160)/500 = 0{,}08$. Le taux est 8~\%.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 1}, chapitre 9.}}
+```
+:::
+::::
