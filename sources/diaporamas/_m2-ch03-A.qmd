@@ -1,0 +1,396 @@
+## {.plain}
+
+```{=latex}
+\couverture{.4}{Les anticipations d'inflation, exposé 1 sur 3}
+```
+
+## Deux pays, une annonce
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Deux pays ont 12 % d'inflation. Le même jour, les deux banques centrales disent :
+
+« L'an prochain, ce sera \cle{4 \%}. »
+
+
+\onslide<2->
+
+Et les deux tiennent parole.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Dans le premier pays, personne ne perd son travail.
+
+
+\onslide<4->
+
+Dans le second, le chômage monte de \cle{deux points}. Karim perd le sien.
+
+
+```{=latex}
+\enonce{\cle{La question.} Même annonce, même action. Pourquoi deux résultats ?}
+```
+
+:::
+::::
+
+## La courbe, en une ligne
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+C'est la courbe du chapitre 2 :
+
+
+```{=latex}
+\formule{\pi = \dep{\pi^e} - 4\,(u - 10)}
+```
+
+
+$\pi$ est l'inflation. $u$ est le chômage. $\pi^e$ est l'\cle{inflation attendue} (celle que l'on écrit dans les contrats).
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+Premier pays : Nadia croit, elle signe à 4 %. Alors $u = 10$.
+
+
+\onslide<3->
+
+Second pays : Nadia ne croit pas, elle signe à 12 %. Pour finir à 4 %, il faut $u = 12$.
+
+
+```{=latex}
+\resultat{Tout est dans \textbf{ce que l'on attend}. D'où cela vient-il ?}
+```
+
+:::
+::::
+
+## Regarder hier
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Première idée. Nadia corrige son attente, un peu chaque année.
+
+
+```{=latex}
+\enonce{\cle{Anticipations adaptatives.} \[\dep{\pi^e_t = \pi^e_{t-1} + \lambda\,(\pi_{t-1} - \pi^e_{t-1})}\] On corrige une part $\lambda$ de sa dernière erreur.}
+```
+
+
+:::
+::: {.column width="44%"}
+
+
+\onslide<2->
+
+L'inflation passe de 0 à 8 %, et y reste. Avec $\lambda = 0{,}5$ :
+
+```{=latex}
+{\fontsize{9.5}{16}\selectfont\begin{tabular}{@{}l@{\hskip 5mm}r@{\hskip 5mm}r@{\hskip 5mm}r@{\hskip 5mm}r@{}}\toprule
+Année & 1 & 2 & 3 & 4\\ \midrule
+Attente & 0 & 4 & 6 & 7\\
+Erreur & 8 & 4 & 2 & \dep{\textbf{1}}\\ \bottomrule
+\end{tabular}\par}
+```
+
+
+\onslide<3->
+
+
+```{=latex}
+\resultat{Quand le monde se calme, regarder hier suffit.}
+```
+
+:::
+::::
+
+## Toujours en retard
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} Si l'inflation gagne $g$ points chaque année, l'erreur ne disparaît pas. Elle va vers \[\dep{\frac{g}{\lambda}}.\]}
+```
+
+
+Avec $g = 4$ et $\lambda = 0{,}5$, elle va vers 8 points.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} L'erreur d'une année dépend de celle d'avant :
+
+
+```{=latex}
+\formule{e_t = (1 - \lambda)\,e_{t-1} + g}
+```
+
+
+
+\onslide<3->
+
+Elle s'arrête quand $e = (1 - \lambda)\,e + g$, donc $e = g/\lambda$.
+
+
+\onslide<4->
+
+L'écart à ce point est multiplié par $1 - \lambda$ chaque année. Il fond. $\blacksquare$
+:::
+::::
+
+## Sur le dessin
+
+:::: {.columns .onlytextwidth}
+::: {.column width="34%"}
+L'inflation monte de 4 points par an.
+
+\onslide<2->
+
+Nadia court derrière.
+
+\onslide<3->
+
+L'erreur grandit : 4, 6, 7, 7,5…
+
+\onslide<4->
+
+```{=latex}
+\resultat{Se tromper toujours, et dans le même sens ? Elle va s'en rendre compte.}
+```
+
+:::
+::: {.column width="62%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=14.5mm,y=2.25mm]
+  \draw[axe] (.6,0)--(5.6,0); \draw[axe] (.6,0)--(.6,22) node[right,et]{\%}; \foreach \v in {4,8,12,16,20} \node[et,left] at (.6,\v){\v};
+  \foreach \x in {1,...,5} \node[et,below] at (\x,0){année \x};
+  \draw[eau,line width=1.6pt] (1,4)--(5,20); \foreach \x/\y in {1/4,2/8,3/12,4/16,5/20} \fill[eau] (\x,\y) circle (.9mm); \node[etg,text=eau,above left] at (4,16){inflation};
+  \onslide<2->{\draw[bati,line width=1.6pt] (1,0)--(2,2)--(3,5)--(4,8.5)--(5,12.25); \foreach \x/\y in {1/0,2/2,3/5,4/8.5,5/12.25} \fill[bati] (\x,\y) circle (.9mm); \node[etg,text=bati,below right] at (4,8.3){attente};}
+  \onslide<3->{\foreach \x/\a/\b in {2/2.7/7.3,3/5.7/11.3,4/9.2/15.3,5/13/19.3} \draw[encre,<->] (\x,\a)--(\x,\b); \node[et,right] at (5.02,16){erreur};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## Comprendre demain
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Deuxième idée. Yamina entend à la radio : « mauvaise récolte ». Elle s'attend à payer la farine plus cher.
+
+Elle ne connaît pas l'avenir. Mais elle se sert de ce qu'elle sait.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+
+```{=latex}
+\enonce{\cle{Anticipations rationnelles.} L'attente est la moyenne de l'inflation, compte tenu de tout ce que l'on sait : \[\dep{\pi^e = E(\pi \mid I)}.\]}
+```
+
+
+
+\onslide<3->
+
+Attention. Rationnel ne veut pas dire devin. On se trompe encore.
+:::
+::::
+
+## Se tromper, mais pas toujours pareil
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} L'erreur $e = \pi - \pi^e$ est nulle \textbf{en moyenne} : \[\dep{E(e) = 0}.\]}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} Compte tenu de ce que l'on sait, la moyenne de $\pi$ est $\pi^e$.
+
+
+\onslide<3->
+
+Donc la moyenne de $\pi - \pi^e$ est zéro. C'est vrai quoi que l'on sache. $\blacksquare$
+
+
+\onslide<4->
+
+
+```{=latex}
+\resultat{On peut tromper les gens une fois. Pas toujours, dans le même sens.}
+```
+
+:::
+::::
+
+## Trois chances sur quatre
+
+La banque annonce 4 %. Elle tient parole trois fois sur quatre. Sinon, l'inflation reste à 12 %.
+
+```{=latex}
+\formule{\pi^e = 0{,}75 \times 4 + 0{,}25 \times 12 = \dep{6~\%}}
+```
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{16.5}\selectfont\begin{tabular}{@{}l@{\hskip 14mm}r@{\hskip 14mm}r@{}}\toprule
+& elle tient parole & elle ne tient pas\\ \midrule
+Surprise & $-$2 & +6\\
+Chômage & \dep{\textbf{10,5~\%}} & 8,5~\%\\ \bottomrule
+\end{tabular}\par}
+```
+
+\onslide<3->
+
+```{=latex}
+\resultat{La banque honnête paie pour les promesses que d'autres n'ont pas tenues.}
+```
+
+## Le prix du doute
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La \cle{crédibilité} $c$ est la part des contrats qui croient à l'annonce.
+
+
+```{=latex}
+\enonce{\cle{Théorème.} Pour aller de $\pi_0$ à $\pi^*$ en un an, la facture est \[\dep{F = \frac{(1 - c)\,(\pi_0 - \pi^*)}{\alpha}}.\]}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} Les autres contrats gardent $\pi_0$. En moyenne, l'attente dépasse le but de $(1 - c)(\pi_0 - \pi^*)$.
+
+
+\onslide<3->
+
+La courbe divise cet écart par $\alpha$ : c'est le chômage en trop.
+
+
+\onslide<4->
+
+L'année suivante, l'inflation d'hier est déjà le but. Plus rien à payer. $\blacksquare$
+:::
+::::
+
+## Cinq factures
+
+De 12 à 4 %, avec $\alpha = 4$. La facture est $F = 2\,(1 - c)$.
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{16.5}\selectfont\begin{tabular}{@{}l@{\hskip 8mm}r@{\hskip 8mm}r@{\hskip 8mm}r@{\hskip 8mm}r@{\hskip 8mm}r@{}}\toprule
+Part qui croit & 0 & 25~\% & 50~\% & 75~\% & 100~\%\\ \midrule
+Attente & 12~\% & 10~\% & 8~\% & 6~\% & 4~\%\\
+Chômage & \dep{\textbf{12~\%}} & 11,5~\% & 11~\% & 10,5~\% & \dep{\textbf{10~\%}}\\ \bottomrule
+\end{tabular}\par}
+```
+
+
+\onslide<2->
+
+
+```{=latex}
+\resultat{La politique est la même. La \textbf{confiance} ne l'est pas.}
+```
+
+
+
+\onslide<3->
+
+Une facture se compte en points de chômage pendant un an.
+
+## Le calcul est fait : l'ordinateur vérifie
+
+Il suit l'attente de Nadia, puis il calcule les cinq factures.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+inflation <- c(4, 8, 12, 16, 20)
+a <- numeric(5)
+for (t in 2:5) a[t] <- a[t-1] +
+  .5 * (inflation[t-1] - a[t-1])
+a
+
+part <- c(0, .25, .5, .75, 1)
+(1 - part) * (12 - 4) / 4
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+inflation = [4, 8, 12, 16, 20]
+a = [0]
+for p in inflation[:-1]:
+    a.append(a[-1] + .5*(p - a[-1]))
+print(a)
+
+for c in (0, .25, .5, .75, 1):
+    print((1 - c) * (12 - 4) / 4)
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{Attentes : \textbf{0 ; 2 ; 5 ; 8,5 ; 12,25}. Factures : \textbf{2 ; 1,5 ; 1 ; 0,5 ; 0}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Regarder hier suffit quand rien ne change.
+- On ne se trompe pas toujours dans le même sens.
+- Une promesse crue coûte peu. Le doute se paie.
+- La confiance vient des promesses passées.
+
+Mais une banque crue peut être tentée de tricher. C'est le deuxième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Dans un pays, $\alpha = 2$. L'inflation va de 9 à 3~\%. Un tiers des contrats croient à l'annonce. Quelle est la facture ?
+\onslide<2->{\par\ruban{Réponse}
+$\frac23 \times \frac{9 - 3}{2} = 2$. Deux points de chômage en trop, pendant un an.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 2}, chapitre 3.}}
+```
+:::
+::::
