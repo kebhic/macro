@@ -1,0 +1,934 @@
+# Le taux de change {#sec-tc}
+
+::: {.epigraphe}
+« Le prix d'une monnaie est le seul prix qui change tous les autres. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le même four, un autre prix {#ouverture-tc .unnumbered}
+
+Yamina veut un deuxième four. Elle a gardé l'adresse du vendeur. Il demande toujours la même chose : $1\,000$ dollars. Le four n'a pas changé. Le vendeur non plus.
+
+Pourtant, la dernière fois, elle avait payé $100\,000$ dinars. Aujourd'hui, sa banque lui en demande $120\,000$. Et son voisin lui dit que, dans la rue, un dollar coûte encore bien plus cher.
+
+> **Pourquoi le prix du même four change-t-il d'un mois à l'autre ? Et comment un dollar peut-il avoir deux prix le même jour ?**
+
+Le chapitre 5 a compté les devises. Celui-ci s'occupe de leur **prix**. Le coffre va revenir, car tenir un prix, c'est ouvrir son coffre.
+
+::: {.enonce titre="Le fil rouge"}
+**Le prix.** Au départ, un dollar vaut $E = 100$ dinars.
+
+**Le panier.** Un même panier de courses coûte $6\,000$ dinars au pays, et $80$ dollars à l'étranger.
+
+**L'épargne.** Samia a $100\,000$ dinars à placer pendant un an. Au pays, le taux d'intérêt est $i = 8\,\%$. À l'étranger, il est $i^* = 3\,\%$.
+
+**Le commerce.** Le pays vend pour $40$ de dattes et achète pour $50$ de farine et de fours, comme au chapitre 5. Son coffre contient $45$ et perd $5$ par an.
+
+Ces nombres sont **fictifs**. La @sec-tc-algerie emploie des chiffres publiés.
+:::
+
+**Les moyens du chapitre.** Des règles de trois, une dérivée, une équation différentielle très simple, et un tableau à deux joueurs.
+
+**Statut des résultats.** Au chapitre 5, presque tout était toujours vrai. Ici, presque tout dépend d'une **hypothèse** : que les marchandises voyagent, que l'argent voyage, que les gens voient venir. On dira chaque fois laquelle, et ce qu'il en reste dans les faits.
+
+La @fig-tc-carte donne le plan.
+
+::: {#fig-tc-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faShoppingBasket\\[2pt]
+        \textbf{\ref*{sec-tc-prix} Panier}\\ le même,\\ dans deux pays};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faPercent\\[2pt]
+        \textbf{\ref*{sec-tc-parite} Intérêt}\\ placer ici\\ ou là-bas};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faShip\\[2pt]
+        \textbf{\ref*{sec-tc-devaluer} Dévaluer}\\ vend-on\\ davantage ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faBox\\[2pt]
+        \textbf{\ref*{sec-tc-course} Course}\\ tenir un prix,\\ vider un coffre};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-tc-resiste} Deux prix}\\ ce qui résiste};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-tc-algerie} Algérie}\\ la banque\\ et le square};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-tc-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-tc-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Trois façons d'expliquer un prix, puis ce qui arrive quand on veut le tenir.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1918" lieu="Stockholm"}
+Pendant la guerre, les monnaies se séparent. Gustav Cassel propose une règle simple : le change suit les prix des deux pays [@Cassel1918].
+:::
+
+::: {.jalon an="1923" lieu="Cambridge"}
+John Maynard Keynes explique le lien entre le change à terme et les taux d'intérêt [@Keynes1923].
+:::
+
+::: {.jalon an="1937" lieu="Cambridge"}
+Joan Robinson étudie à quelles conditions une monnaie moins chère améliore le commerce [@Robinson1937].
+:::
+
+::: {.jalon an="1979" lieu="Yale"}
+Paul Krugman montre qu'un coffre ne se vide pas doucement jusqu'au bout : à la fin, tout le monde court [@Krugman1979].
+:::
+
+::: {.jalon an="1983" lieu="Washington"}
+Richard Meese et Kenneth Rogoff comparent les grands modèles de change à une règle sans idée : « demain sera comme aujourd'hui ». La règle gagne [@MeeseRogoff1983].
+:::
+
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Le même panier dans deux pays {#sec-tc-prix}
+
+### Le prix d'une monnaie
+
+::: {#def-tc-nominal}
+## Taux de change nominal
+
+Le **taux de change nominal** $E$ est le nombre de dinars qu'il faut pour un dollar. Quand $E$ monte, le dollar devient plus cher et le dinar moins cher : le dinar se **déprécie**. Quand $E$ baisse, il s'**apprécie**. Si c'est l'État qui change un prix fixé, on dit **dévaluer** et **réévaluer**.
+:::
+
+Le four coûte $1\,000$ dollars. Avec $E = 100$, c'est $100\,000$ dinars. Avec $E = 120$, c'est $120\,000$. Le four n'a pas bougé. C'est la règle qui le mesure qui a changé.
+
+### Le change réel
+
+Yamina ne vit pas de dollars, mais de pain, d'huile et de farine. La bonne question est donc : avec ce que coûte un panier là-bas, combien de paniers aurait-on ici ?
+
+::: {#def-tc-reel}
+## Taux de change réel
+
+On note $P$ le prix du panier au pays, en dinars, et $P^*$ son prix à l'étranger, en dollars. Le **taux de change réel** est
+$$q = \frac{E\,P^*}{P} .$$
+C'est le nombre de paniers du pays que l'on peut acheter avec le prix d'un panier étranger. Si $q$ monte, le pays devient **moins cher** pour les autres.
+:::
+
+::: {.attention titre="Un signe à surveiller, encore"}
+Le FMI et la Banque mondiale publient un indice, le **taux de change effectif réel** (TCER), qui compare le pays à plusieurs partenaires à la fois. Il est compté dans l'autre sens : quand il **monte**, la monnaie nationale se renforce, et le pays devient plus cher.
+:::
+
+::: {#exm-tc-panier}
+## Où vit-on le mieux avec un dollar ?
+
+Le panier coûte $P = 6\,000$ dinars au pays et $P^* = 80$ dollars à l'étranger. Un dollar vaut $100$ dinars. Calculer $q$. À quel prix du dollar les deux paniers coûteraient-ils la même chose ?
+:::
+
+**Résolution.** Le panier étranger coûte $100 \times 80 = 8\,000$ dinars : $q = 8\,000/6\,000 = 1{,}33$. Les deux paniers ont le même prix si $E \times 80 = 6\,000$, donc $E = 75$.
+
+**Résultat.** Un panier là-bas en paie $1{,}33$ ici. Le pays est bon marché, et un visiteur s'y sent riche.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### Une règle, et ses limites
+
+::: {#thm-tc-ppa}
+## La parité des pouvoirs d'achat
+
+**(Version absolue.)** Si le panier voyage sans frais, sans taxe et sans interdiction, alors $q = 1$, c'est-à-dire $E = P/P^*$.
+
+**(Version relative.)** Si $q$ est seulement **constant**, et si les prix montent de $\pi$ au pays et de $\pi^*$ à l'étranger, alors
+$$\frac{E_1}{E_0} = \frac{1 + \pi}{1 + \pi^*} .$$
+:::
+
+::: {.proof}
+Si $q > 1$, le panier est moins cher au pays. Un marchand l'achète ici, le vend là-bas, et gagne sans risque. Il recommence, et les autres avec lui, jusqu'à ce que l'écart disparaisse. De même dans l'autre sens si $q < 1$. Donc $q = 1$. Pour la version relative, $q_1 = q_0$ s'écrit $\dfrac{E_1 P^*_0 (1 + \pi^*)}{P_0 (1 + \pi)} = \dfrac{E_0 P^*_0}{P_0}$, et l'on simplifie.
+:::
+
+::: {#exm-tc-ppa}
+## Deux inflations
+
+Les prix montent de $9\,\%$ au pays et de $4\,\%$ à l'étranger. Que devient $E = 100$ si le change réel ne bouge pas ?
+:::
+
+**Résolution.** $E_1 = 100 \times 1{,}09/1{,}04 = 104{,}8$.
+
+**Résultat.** Le dollar monte d'environ $5\,\%$ : à peu près l'écart entre les deux inflations.
+
+La version absolue est fausse, et l'on voit pourquoi : une coupe de cheveux ne voyage pas. Le coiffeur gagne moins dans un pays pauvre, donc sa coupe est moins chère, et tout le panier aussi. C'est l'idée de Balassa [-@Balassa1964]. La version relative marche mieux, mais **lentement**. Kenneth Rogoff résume les études : un écart met trois à cinq ans pour diminuer de moitié [@Rogoff1996]. Cette règle dit où va le change dans dix ans. Elle ne dit rien sur la semaine prochaine.
+
+## Placer ici, ou placer là-bas {#sec-tc-parite}
+
+### Le calcul de Samia
+
+Samia a $100\,000$ dinars. Au pays, elle aura $108\,000$ dans un an. Elle peut aussi acheter $1\,000$ dollars, les placer à $3\,\%$, et avoir $1\,030$ dollars. Mais combien vaudront-ils en dinars ? Tout dépend du prix du dollar **dans un an**.
+
+::: {#def-tc-terme}
+## Change à terme
+
+Le **change à terme** $F$ est le prix, fixé **aujourd'hui**, d'un dollar livré et payé dans un an.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#thm-tc-couverte}
+## Parité couverte des taux d'intérêt
+
+Si l'argent circule librement, sans frais et sans risque de non-paiement, alors
+$$\frac{F}{E} = \frac{1 + i}{1 + i^*} .$$
+:::
+
+::: {.proof}
+Un dinar placé au pays donne $1 + i$. Un dinar changé en dollars, placé, puis revendu à terme, donne $\dfrac{1}{E}(1 + i^*) F$. Les deux nombres sont connus **aujourd'hui**. Si le second est plus grand, on emprunte au pays et l'on place à l'étranger : le gain est sûr, et ne demande aucun argent. Tout le monde le fait, et l'écart disparaît. Même raisonnement dans l'autre sens. Donc $1 + i = (1 + i^*)\,F/E$.
+:::
+
+C'est un résultat solide, là où l'argent circule. Mais il ne dit pas d'où vient $F$. Il faut un pas de plus, et ce pas est une hypothèse.
+
+::: {#prp-tc-uip}
+## Parité non couverte
+
+On note $E^a$ le prix du dollar que les gens **attendent** dans un an. Si l'argent circule librement et si les épargnants ne regardent que le gain moyen, sans craindre le risque, alors
+$$E = E^a\;\frac{1 + i^*}{1 + i} .$$
+:::
+
+::: {.proof}
+Placer au pays rapporte $1 + i$ ; placer à l'étranger rapporte en moyenne $(1 + i^*)\,E^a/E$. Si l'un des deux rapporte plus, tout l'argent y va. Il ne reste en place que si les deux sont égaux. On isole $E$.
+:::
+
+::: {#exm-tc-uip}
+## Aujourd'hui est plein de demain
+
+(Deux nouvelles.) On garde $i = 8\,\%$ et $i^* = 3\,\%$. Quel prix futur $E^a$ rend Samia indifférente si $E = 100$ ? Que devient $E$ si la banque centrale monte $i$ à $10\,\%$ ? Et si, avec $i = 8\,\%$, on apprend que le dollar vaudra $115$ dans un an ?
+:::
+
+**Résolution.** Indifférence : $E^a = 100 \times 1{,}08/1{,}03 = 104{,}9$. Avec $i = 10\,\%$ : $E = 104{,}85 \times 1{,}03/1{,}10 = 98{,}2$. Avec la nouvelle : $E = 115 \times 1{,}03/1{,}08 = 109{,}7$.
+
+**Résultat.** Un taux plus élevé rend le dinar plus cher **aujourd'hui**. Et une mauvaise nouvelle sur l'an prochain n'attend pas l'an prochain : le dollar monte de presque $10\,\%$ tout de suite. Le change est un prix qui regarde devant lui, comme l'inflation attendue du chapitre 3.
+
+### Ce qu'il en reste dans les faits
+
+La parité couverte se vérifie bien entre grandes monnaies en temps calme. La parité non couverte, non. Elle dit que la monnaie qui rapporte $5$ points de plus doit perdre $5\,\%$ dans l'année. Kenneth Froot et Richard Thaler ont rassemblé des dizaines d'études : en moyenne, cette monnaie a plutôt tendance à **monter** [@FrootThaler1990]. C'est l'une des énigmes les plus tenaces de l'économie [@Engel2014]. On garde donc la formule pour ce qu'elle fait bien : dire dans quel **sens** une nouvelle pousse le change.
+
+## Dévaluer aide-t-il à vendre ? {#sec-tc-devaluer}
+
+### Deux forces contraires
+
+Le pays vend pour $40$ et achète pour $50$. Son déficit est de $10$. Un ministre propose : « Rendons le dinar moins cher. Les étrangers achèteront nos dattes, et nous achèterons moins de fours. »
+
+Il a raison sur les **quantités**. Mais il oublie le **prix** : chaque four, chaque sac de farine coûte maintenant plus de dinars. Lequel des deux gagne ?
+
+On compte tout en dinars. Les dattes ont un prix en dinars ; on en vend $X(q)$, qui augmente avec $q$. On achète $M(q)$ de produits étrangers, qui diminue avec $q$ ; chacun coûte $q$. Le solde est
+$$B(q) = X(q) - q\,M(q) .$$
+
+::: {#def-tc-elasticites}
+## Élasticités du commerce
+
+$\eta_X = \dfrac{q\,X'(q)}{X}$ est la hausse des ventes, en pour cent, quand $q$ monte de $1\,\%$. $\eta_M = -\dfrac{q\,M'(q)}{M}$ est la **baisse** des achats, en pour cent.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#thm-tc-ml}
+## Condition de Marshall-Lerner
+
+On part d'un commerce équilibré : $X = q\,M$. Une petite dévaluation améliore le solde si et seulement si
+$$\eta_X + \eta_M > 1 .$$
+:::
+
+::: {.proof}
+$B'(q) = X' - M - q\,M' = \dfrac{\eta_X X}{q} - M + \eta_M M$. Comme $X = q\,M$, on a $X/q = M$, donc $B'(q) = M\,(\eta_X + \eta_M - 1)$. Son signe est celui de la parenthèse.
+:::
+
+Chaque terme se lit. Le $-1$ est la **facture** : les mêmes achats coûtent $1\,\%$ de plus. Les deux élasticités sont les **quantités** qui bougent. Il faut que les secondes battent la première.
+
+::: {#exm-tc-devaluer}
+## Dévaluer de 10 %
+
+(Le ministre fait ses comptes.) $X = 40$, $M = 50$, et $q$ passe de $1$ à $1{,}1$. Calculer le solde (a) si les quantités ne bougent pas ; (b) si $\eta_X = 0{,}9$ et $\eta_M = 0{,}7$, avec des élasticités constantes.
+:::
+
+**Résolution.** (a) $B = 40 - 1{,}1 \times 50 = -15$. (b) $X = 40 \times 1{,}1^{0{,}9} = 43{,}6$ ; $M = 50 \times 1{,}1^{-0{,}7} = 46{,}8$ ; $B = 43{,}6 - 1{,}1 \times 46{,}8 = -7{,}9$.
+
+**Résultat.** Dans le premier cas, le remède aggrave le mal : $-15$ au lieu de $-10$. Dans le second, il aide un peu. Tout dépend des élasticités. Et elles dépendent du **temps**.
+
+### La courbe en J
+
+Le lendemain d'une dévaluation, les contrats sont signés, les bateaux sont en mer, et personne n'a encore changé de fournisseur. Les quantités sont figées : on est dans le cas (a). Puis, mois après mois, on se tourne vers la farine du pays, et des étrangers goûtent les dattes. On va vers le cas (b). Le solde descend d'abord, puis remonte. Dessiné, cela ressemble à un **J** (@fig-tc-j). Stephen Magee a décrit ce délai après la dévaluation du dollar de 1971 [@Magee1973].
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-tc-j fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.9cm, y=0.42cm, font=\small]
+  \draw[axe] (0,-16.5) -- (0,-5.6) node[above] {solde $B$};
+  \draw[axe] (0,-16.5) -- (5.9,-16.5) node[right] {années};
+  \foreach \v in {-15,-10} \node[left] at (0,\v) {$\v$};
+  \foreach \v in {1,2,3,4,5} {\draw (\v,-16.5) -- (\v,-16.25); \node[below] at (\v,-16.5) {$\v$};}
+  \draw[dashed, grisA] (0,-10) -- (5.6,-10) node[pos=1, below left] {avant la dévaluation};
+  \draw[coulMac, line width=1.5pt] plot[domain=0:5.5, samples=60] (\x,{40*1.1^(0.9*(1-exp(-\x))) - 55*1.1^(-0.7*(1-exp(-\x)))});
+  \fill[coulMac] (0,-15) circle (2pt);
+  \node[right] at (0.15,-15) {la facture monte tout de suite};
+  \node[above] at (4.3,-7.8) {les quantités ont bougé};
+\end{tikzpicture}
+```
+
+Une dévaluation de $10\,\%$. Les élasticités partent de zéro et vont vers $0{,}9$ et $0{,}7$, avec un délai d'un an environ. Le solde ne retrouve son niveau de départ qu'après quatorze mois environ.
+
+:::
+
+Cette forme n'est pas une loi. Bahmani-Oskooee et Ratha ont relu les études : la réponse change d'un pays à l'autre, et beaucoup ne trouvent pas de J net [@BahmaniRatha2004].
+
+### Quand on vend du pétrole
+
+Les dattes ont un prix en dinars. Le pétrole a un prix en **dollars**, fixé sur le marché mondial. Dévaluer ne le rend donc pas moins cher pour l'acheteur, et n'en fait pas vendre un baril de plus.
+
+::: {#prp-tc-petrole}
+## Le pays qui vend en dollars
+
+Toutes les ventes du pays sont en dollars, et leur montant $H$ ne dépend pas de $E$. Alors une dévaluation améliore le solde **en dollars**, $H - M$, dès que $\eta_M > 0$. Mais elle le fait uniquement en réduisant les achats.
+:::
+
+::: {.proof}
+$H$ est constant. Le solde $H - M(q)$ augmente si et seulement si $M$ diminue, c'est-à-dire si $\eta_M > 0$.
+:::
+
+Il n'y a pas de J : la condition est bien plus facile à remplir. Mais le mécanisme est rude. Le pays ne vend pas plus. Il achète moins, parce que la farine est devenue plus chère. L'État, lui, reçoit plus de dinars pour chaque dollar de pétrole. Dévaluer est alors une façon de remplir son budget, payée par ceux qui mangent du pain.
+
+Ce cas est moins rare qu'on ne croit. Une grande partie du commerce mondial est facturée en dollars, même entre pays qui ne l'utilisent pas [@Gopinath2020].
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {.portrait nom="Joan Robinson" dates="1903 – 1983" lieux="Camberley, Cambridge" initiales="JR" image="images/portraits/robinson.jpg" index="Robinson, Joan"}
+**Un diplôme refusé.** Joan Maurice entre à Cambridge en 1922, au collège Girton. Elle réussit ses examens d'économie en 1925. Mais l'université ne donne pas de diplôme aux femmes. Elle repart sans.
+
+**L'Inde, puis l'écriture.** En 1926, elle épouse l'économiste Austin Robinson. Ils vivent deux ans en Inde, où elle enseigne un peu dans une école. De retour à Cambridge, elle publie en 1933 un livre sur la concurrence imparfaite. Il la rend célèbre à trente ans.
+
+**Une longue attente.** Elle travaille auprès de Keynes au moment où il écrit sa *Théorie générale*. En 1937, ses *Essais* étendent la nouvelle méthode à d'autres questions, dont le change. Elle ne devient professeure qu'en 1965. En 1975, beaucoup attendaient pour elle le prix Nobel. Il n'est jamais venu.
+
+**Une manière de vivre.** Elle ne mangeait pas de viande, dormait dans une cabane sans chauffage au fond de son jardin, et n'aimait pas les idées toutes faites. Elle a aussi défendu la Chine de Mao avec une confiance que les faits n'ont pas soutenue.
+
+**Lien avec le chapitre.** Elle a montré que « dévaluer pour vendre plus » n'est pas une évidence, mais une condition à vérifier.
+
+::: {.plusloin}
+Voir @Robinson1937, et les pages du collège Girton [@GirtonRobinson].
+:::
+:::
+
+## Tenir un prix, vider un coffre {#sec-tc-course}
+
+### Fixe ou flottant
+
+::: {#def-tc-regimes}
+## Régimes de change
+
+En change **flottant**, le prix du dollar monte et descend jusqu'à ce que ceux qui en veulent et ceux qui en vendent soient d'accord. En change **fixe**, la banque centrale annonce un prix et le tient : elle vend des dollars de son coffre quand il en manque, elle en achète quand il y en a trop. Entre les deux, on **dirige** le change : pas de promesse, mais une main sur le prix.
+:::
+
+En change fixe, le prix ne bouge pas. C'est donc le **coffre** qui bouge. Notre pays tient $E = 100$ et perd $5$ par an sur $45$. Le chapitre 5 disait : neuf ans. Il annonçait aussi une course. La voici.
+
+### Pourquoi on court
+
+Imaginons que l'on attende la neuvième année. Le dernier dollar sort du coffre. La banque centrale ne peut plus tenir. Le dollar saute d'un coup. Celui qui en a acheté la veille à $100$ vient de gagner beaucoup, sans risque. Tout le monde le sait, donc tout le monde achète la veille. Mais alors le coffre est vide la veille. Et l'avant-veille, on y pense aussi.
+
+Jusqu'où remonte-t-on ? Jusqu'au jour où courir ne rapporte plus rien : le jour où le prix ne ferait **aucun saut**.
+
+On écrit cela. Les gens gardent moins de dinars quand le dollar monte, car un dinar gardé perd sa valeur. La quantité de dinars qu'ils veulent garder est
+$$M = \beta\,\bigl(E - k\,\dot{E}\bigr),$$
+où $\dot{E}$ est la hausse du dollar par an et $k > 0$ une durée, en années, qui mesure cette **méfiance**. D'autre part, les dinars en circulation ont deux contreparties : le coffre $R$ et le crédit $D$ que la banque centrale accorde à l'État : $M = R + D$. Le crédit augmente de $\mu$ par an.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-tc-course}
+## La date de la course
+
+Le change est fixe, le coffre contient $R_0$, et le crédit augmente de $\mu$ par an. Si les gens voient venir la fin, le coffre est vidé d'un seul coup à la date
+$$T = \frac{R_0}{\mu} - k .$$
+Ce jour-là, il contenait encore $k\,\mu$.
+:::
+
+::: {.proof}
+*Avant la course.* $E$ est fixe, donc $\dot{E} = 0$ et $M = \beta E$ est constant. Si $D$ monte de $\mu$ par an, $R$ baisse de $\mu$ par an : $R_t = R_0 - \mu t$.
+
+*Après la course.* $R = 0$, donc $M = D$, qui monte de $\mu$ par an. On cherche un prix qui monte régulièrement : $\dot{E} = \mu/\beta$ convient, avec $\beta E = D + k\,\mu$.
+
+*Le jour de la course.* Le prix ne peut pas sauter : un saut vers le haut serait un gain sûr, et l'on aurait couru plus tôt ; un saut vers le bas serait une perte sûre, et l'on aurait attendu. Donc $\beta E$ est le même avant et après : $R_T + D_T = D_T + k\,\mu$. Ainsi $R_T = k\,\mu$, et $R_0 - \mu T = k\,\mu$ donne $T$.
+:::
+
+::: {#exm-tc-course}
+## Sept ans, pas neuf
+
+(Le coffre du chapitre 5.) $R_0 = 45$, $\mu = 5$ et $k = 2$ ans. Quand court-on ? Que reste-t-il dans le coffre à cet instant ?
+:::
+
+**Résolution.** $T = 45/5 - 2 = 7$ ans. Il reste $k\,\mu = 2 \times 5 = 10$, qui partent en un jour.
+
+**Résultat.** Vu de l'extérieur, c'est une panique : le matin, il y avait encore deux ans de réserves ; le soir, plus rien (@fig-tc-course). Et pourtant, dans ce modèle, personne n'est fou et personne ne complote. Chacun fait un calcul juste. La cause n'est pas la foule. C'est le $5$ par an que personne n'a corrigé.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-tc-course fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[x=0.47cm, y=0.075cm]
+    \draw[axe] (0,0) -- (11.6,0) node[right] {ans}; \draw[axe] (0,0) -- (0,52) node[above] {le coffre $R$};
+    \foreach \v in {10,45} \node[left] at (0,\v) {$\v$}; \foreach \v in {7,9} \node[below] at (\v,0) {$\v$};
+    \draw[coulMac, line width=1.5pt] (0,45) -- (7,10); \draw[coulMac, line width=1.5pt, dotted] (7,10) -- (7,0); \draw[coulMac, line width=1.5pt] (7,0) -- (11,0);
+    \draw[grisA, dashed] (7,10) -- (9,0); \draw[grisA!50] (0,10) -- (7,10);
+    \node[right] at (7.1,14) {la course};
+  \end{scope}
+  \begin{scope}[xshift=7.6cm, x=0.47cm, y=0.12cm]
+    \draw[axe] (0,0) -- (11.6,0) node[right] {ans}; \draw[axe] (0,0) -- (0,32.5) node[above] {le prix du dollar $E$};
+    \node[left] at (0,10) {$100$}; \node[left] at (0,25) {$115$}; \foreach \v in {7,10} \node[below] at (\v,0) {$\v$};
+    \draw[orA, line width=1.5pt] (0,10) -- (7,10) -- (10.6,28); \draw[grisA!50, dashed] (7,0) -- (7,10); \draw[grisA!50, dashed] (0,25) -- (10,25) -- (10,0);
+  \end{scope}
+\end{tikzpicture}
+```
+
+La course de l'année $7$. Le coffre saute de $10$ à $0$. Le prix, lui, ne saute pas : il commence à monter, de $5$ par an.
+
+:::
+
+### Et si l'on courait parce que les autres courent ?
+
+Dans le modèle de Krugman, le coffre finit toujours par se vider. Mais un coffre sain peut-il être emporté ? Maurice Obstfeld a proposé un jeu très simple [@Obstfeld1996].
+
+Le coffre contient $10$ dollars. Deux gros acheteurs peuvent chacun en demander $6$. Demander coûte $100$ dinars de frais. Si le coffre est vidé, le dollar passe de $100$ à $150$ dinars.
+
+::: {#exm-tc-jeu}
+## Courir ou attendre
+
+(Un coffre de $10$.) Écrire le tableau des gains, en centaines de dinars.
+:::
+
+**Résolution.** *Un seul court.* Il prend $6$, il en reste $4$, le prix tient : il a perdu ses frais, $-1$. *Les deux courent.* Chacun obtient $5$ dollars, gagne $5 \times 50 = 250$ dinars et paie $100$ : $+1{,}5$. *Personne ne court.* Zéro.
+
+$$
+\begin{array}{c|cc}
+ & \text{l'autre attend} & \text{l'autre court}\\ \hline
+\text{j'attends} & (0,\;0) & (0,\;-1)\\
+\text{je cours} & (-1,\;0) & (1{,}5,\;1{,}5)
+\end{array}
+$$
+
+**Résultat.** Il y a **deux** équilibres. Si chacun croit que l'autre attend, tout le monde attend, et le coffre tient. Si chacun croit que l'autre court, tout le monde court, et le coffre est vide. Le même pays, le même coffre, les mêmes chiffres. Avec un coffre de $20$, courir perd toujours. Avec un coffre de $6$, un seul suffit à le vider, et l'on court à coup sûr. C'est **entre les deux** que les mots d'un ministre comptent.
+
+## Ce qui résiste {#sec-tc-resiste}
+
+### Prévoir le change
+
+::: {.vivante titre="Battus par une règle sans idée"}
+**L'expérience.** Au début des années 1980, Richard Meese et Kenneth Rogoff prennent les meilleurs modèles de change de l'époque. Ils leur donnent même un avantage : les vraies valeurs futures des prix, des revenus et des taux. Puis ils leur demandent de prévoir le change jusqu'à un an.
+
+**Le concurrent.** Une règle qui tient en une phrase : « le change de demain sera celui d'aujourd'hui ».
+
+**Le résultat.** Aucun modèle ne fait mieux que cette règle. Trente ans plus tard, Barbara Rossi relit tout ce qui a été écrit depuis : on fait parfois mieux, avec certaines variables, dans certains pays, à certaines dates. Mais rien qui marche partout.
+
+**Lien avec le chapitre.** Ce n'est pas si étrange. Si $E$ contient déjà tout ce que l'on sait de demain (@prp-tc-uip), seule une **nouvelle** le fait bouger. Et une nouvelle ne se prévoit pas.
+
+::: {.plusloin}
+Voir @MeeseRogoff1983 et @Rossi2013.
+:::
+:::
+
+### Un dollar, deux prix
+
+Il y a une autre façon de tenir un prix sans vider son coffre : ne pas vendre des dollars à tout le monde. La banque centrale garde le prix **officiel** bas, et choisit qui a le droit d'acheter. Les autres vont ailleurs.
+
+::: {#def-tc-prime}
+## Prime de change parallèle
+
+On note $E^o$ le prix officiel et $E^p$ le prix sur le marché parallèle. La **prime** est $p = \dfrac{E^p}{E^o} - 1$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#prp-tc-parallele}
+## Le prix parallèle n'est pas le « vrai » prix
+
+La demande de dollars $Q(E)$ diminue quand $E$ monte, l'offre $S(E)$ augmente, et elles se croisent en $\bar{E}$. L'État fixe $E^o < \bar{E}$. Si l'offre au prix officiel est la seule source de dollars, et si ceux-ci peuvent être revendus, le prix parallèle dépasse $\bar{E}$ :
+$$E^o < \bar{E} < E^p .$$
+:::
+
+::: {.proof}
+Au prix $E^o$, il n'arrive que $S(E^o) < S(\bar{E}) = Q(\bar{E})$ dollars. Le prix parallèle est celui où la demande égale cette petite quantité : $Q(E^p) = S(E^o) < Q(\bar{E})$. Comme $Q$ est décroissante, $E^p > \bar{E}$.
+:::
+
+::: {#exm-tc-parallele}
+## Trois prix pour un dollar
+
+(En millions de dollars.) $Q = 120 - 0{,}4\,E$ et $S = 0{,}4\,E$. Calculer $\bar{E}$. L'État fixe $E^o = 100$. Quel est le prix parallèle, et la prime ?
+:::
+
+**Résolution.** $120 - 0{,}4\,\bar{E} = 0{,}4\,\bar{E}$ donne $\bar{E} = 150$, avec $60$ millions échangés. À $E^o = 100$, l'offre n'est que de $40$, et la demande de $80$. Prix parallèle : $120 - 0{,}4\,E^p = 40$, donc $E^p = 200$. Prime : $100\,\%$.
+
+**Résultat.** Le prix unique serait $150$ : ni $100$, ni $200$. Le prix officiel bas a découragé ceux qui apportent des dollars, et c'est cette rareté qui rend la rue si chère.
+
+::: {.critique titre="« Le vrai prix du dinar, c'est celui de la rue »"}
+**L'erreur.** Voir une prime de $80\,\%$ et conclure : « le dinar est surévalué de $80\,\%$, il suffit de dévaluer d'autant. »
+
+**Pourquoi c'est une erreur.** D'après la @prp-tc-parallele, le prix de la rue contient aussi la **rareté** que le rationnement crée. Il contient un risque, une marge, et la demande de ceux qui n'ont pas accès à la banque : voyageurs, étudiants, épargnants. Ce marché est petit à côté des importations payées au prix officiel.
+
+**Ce que l'on garde.** Une prime qui dure est un signal : au prix officiel, il n'y a pas assez de devises pour tous. Elle dit qu'il manque quelque chose. Elle ne dit pas combien.
+:::
+
+## Application : l'Algérie {#sec-tc-algerie}
+
+### Le dollar à la banque
+
+La Banque d'Algérie ne laisse pas le dinar flotter seul. Elle dirige son prix. En 2024, écrit-elle, sa politique visait une **appréciation** du dinar [@BA2024].
+
+::: {.donnees titre="Le dollar en Algérie, 2021 à 2025"}
+
+| | 2021 | 2022 | 2023 | 2024 | 2025 |
+|:---|--:|--:|--:|--:|--:|
+| Prix officiel d'un dollar, en dinars (moyenne) | $135{,}1$ | $142{,}0$ | $135{,}8$ | $134{,}1$ | $131{,}6$ |
+| Inflation en Algérie, en % | $7{,}2$ | $9{,}3$ | $9{,}3$ | $4{,}0$ | $1{,}4$ |
+| Indice des prix aux États-Unis | $271{,}0$ | $292{,}7$ | $304{,}7$ | $313{,}7$ | $321{,}9$ |
+| Prix du dollar selon la parité, base 2021 | $135{,}1$ | $136{,}7$ | $143{,}5$ | $145{,}0$ | $143{,}3$ |
+
+: Le dinar face au dollar {#tbl-tc-algerie tbl-colwidths="[45,11,11,11,11,11]"}
+
+Sources : Banque mondiale, automne 2026, pour le change et l'inflation (2025 : estimation) [@BM2026] ; Bureau of Labor Statistics, indice CPI-U, pour les États-Unis [@BLS2026]. Dernière ligne : calcul de l'auteur avec le @thm-tc-ppa.
+:::
+
+```{=latex}
+\needspace{9\baselineskip}
+```
+
+::: {#exm-tc-ppa-algerie}
+## Où serait le dollar, si le change suivait les prix ?
+
+Partir de $135{,}1$ dinars en 2021 et appliquer la parité relative jusqu'en 2025.
+:::
+
+**Résolution.** Prix algériens : $1{,}093 \times 1{,}093 \times 1{,}040 \times 1{,}014 = 1{,}260$. Prix américains : $321{,}9/271{,}0 = 1{,}188$. Donc $135{,}1 \times 1{,}260/1{,}188 = 143{,}3$ dinars.
+
+**Résultat.** Le dollar officiel valait $131{,}6$ : environ $8\,\%$ de moins. Face au dollar, le dinar est donc devenu **plus cher** en termes réels depuis 2021 (@fig-tc-algerie). Attention à la base : on ne sait pas si 2021 était une « bonne » année. La règle mesure un chemin, non un juste prix.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-tc-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.3cm, y=0.22cm, font=\small]
+  \draw[axe] (0,128) -- (0,149) node[above] {dinars pour un dollar}; \draw[axe] (0,128) -- (5,128);
+  \foreach \v in {130,135,140,145} {\draw[grisA!25, line width=0.3pt] (0,\v) -- (4.8,\v); \node[left] at (0,\v) {$\v$};}
+  \foreach \i/\a in {0.5/2021,1.5/2022,2.5/2023,3.5/2024,4.5/2025} \node[below] at (\i,128) {\a};
+  \draw[grisA, dashed, line width=1.2pt] (0.5,135.1) -- (1.5,136.7) -- (2.5,143.5) -- (3.5,145.0) -- (4.5,143.3);
+  \draw[coulMac, line width=1.5pt] (0.5,135.1) -- (1.5,142.0) -- (2.5,135.8) -- (3.5,134.1) -- (4.5,131.6);
+  \node at (2.9,146.6) {selon la parité}; \node at (2.75,132.4) {prix officiel};
+  \foreach \i/\v in {0.5/135.1,1.5/142.0,2.5/135.8,3.5/134.1,4.5/131.6} \fill[coulMac] (\i,\v) circle (2pt);
+\end{tikzpicture}
+```
+
+Le prix officiel et la règle des prix se séparent à partir de 2023.
+
+:::
+
+Face à tous ses partenaires, l'histoire de 2025 est un peu différente. En un an, le dollar officiel est passé de $135{,}6$ à $130{,}3$ dinars, mais l'euro de $140{,}1$ à $151{,}3$. Le taux de change effectif réel est descendu de $108{,}8$ à $104{,}0$ [@BM2026] : dans la convention de la Banque mondiale, le dinar s'est un peu **affaibli**. Une monnaie peut monter et baisser la même année. Il faut dire face à qui.
+
+### Le dollar au square
+
+À Alger, le marché parallèle a une adresse connue de tous : le square Port-Saïd. Il n'est pas autorisé, et ses prix ne sont pas publiés par un organisme officiel. On emploie ici les moyennes de la Banque mondiale et un relevé de presse.
+
+::: {.donnees titre="La banque et la rue"}
+
+| | Prix officiel | Au square, à la vente | Prime |
+|:---|--:|--:|--:|
+| Dollar, moyenne 2024 | — | — | $70\,\%$ |
+| Dollar, moyenne 2025 | — | — | $79\,\%$ |
+| Euro, moyenne 2024 | — | — | $71\,\%$ |
+| Euro, moyenne 2025 | — | — | $72\,\%$ |
+| Dollar, 23 décembre 2026 | $139{,}90$ | $254$ | $82\,\%$ |
+| Euro, 23 décembre 2026 | $149{,}96$ | $278$ | $85\,\%$ |
+
+: Deux prix pour la même monnaie, en dinars {#tbl-tc-square tbl-colwidths="[37,20,25,18]"}
+
+Sources : moyennes, Banque mondiale [@BM2026] ; 23 décembre 2026, Banque d'Algérie pour l'officiel [@BAchange2026], relevé de Maghreb Émergent pour le square [@MaghrebEmergentSquare2026]. Les primes de décembre sont calculées sur le prix de vente.
+:::
+
+::: {#exm-tc-four}
+## Le four de Yamina, au prix de décembre 2026
+
+(Les deux guichets.) Le four coûte $1\,000$ dollars. Combien paie-t-elle à la banque ? Et au square ?
+:::
+
+**Résolution.** À la banque : $1\,000 \times 139{,}90 = 139\,900$ dinars. Au square : $1\,000 \times 254 = 254\,000$.
+
+**Résultat.** L'écart est de $114\,100$ dinars. Si elle a le droit d'importer par sa banque, ce droit vaut presque un second four. Voilà pourquoi une autorisation d'importer est si recherchée, et si surveillée.
+
+La Banque mondiale explique la hausse de la prime par une demande de devises qui dépasse durablement l'offre [@BM2026]. C'est l'histoire de la @prp-tc-parallele. Le même mécanisme peut toucher les envois des émigrés : cent euros valent $27\,600$ dinars au square, et $14\,996$ à la banque. Celui qui les envoie par la rue aide mieux sa mère, et le coffre n'en voit rien. Les transferts officiels sont peut-être plus petits que les vrais pour cette raison ; nous n'avons pas de chiffre pour le mesurer.
+
+### Et si l'on dévaluait ?
+
+La @prp-tc-petrole répond en partie. En 2024, $92\,\%$ des ventes de biens étaient des hydrocarbures, payés en dollars. Une dévaluation ne ferait presque rien vendre de plus. Elle réduirait les achats, en les rendant plus chers. Et chaque dinar ajouté au prix du dollar donnerait environ $45$ milliards de dinars de plus pour les mêmes $45{,}2$ milliards de dollars d'hydrocarbures.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {.interpretation}
+**Ce que cela apprend.** Le coffre du chapitre 5 et le prix de ce chapitre sont une seule histoire. En 2025, les réserves ont perdu $15{,}9$ milliards pendant que le dollar officiel baissait. Quand on garde un prix bas, c'est la quantité qui s'ajuste : le coffre, ou la file d'attente.
+
+**Ce que cela ne dit pas.** Que faut-il faire ? Une dévaluation renchérit la farine, donc le pain. Le rationnement protège certains prix, mais crée une prime et des passe-droits. Le modèle montre les coûts de chaque voie. Le choix entre elles n'est pas une question de calcul seulement.
+:::
+
+**Ce que l'on ne peut pas appliquer.** Les parités de la @sec-tc-parite supposent que l'argent circule librement. En Algérie, un épargnant ne peut pas placer ses dinars à New York. Comparer les taux d'intérêt des deux pays n'explique donc pas le dinar officiel.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-tc-code}
+
+Les calculs sont faits. Le code les vérifie, puis il cherche seul le jour où la courbe en J repasse à son niveau de départ. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: tc-parites-r
+E <- 100; P <- 6000; Petr <- 80
+c(q = E * Petr / P, ppa = P / Petr)       # attendu : 1.33 75
+Ea <- E * 1.08 / 1.03
+round(c(Ea, Ea * 1.03 / 1.10,
+        115 * 1.03 / 1.08), 1)            # attendu : 104.9 98.2 109.7
+```
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+```{r}
+#| label: tc-j-r
+solde <- function(t) {                    # t : années après la dévaluation
+  s <- 1 - exp(-t)                        # part de l'ajustement déjà faite
+  40 * 1.1^(.9 * s) - 1.1 * 50 * 1.1^(-.7 * s)
+}
+round(solde(c(0, .5, 1, 2, 4)), 1)        # attendu : -15 -12.2 -10.5 -8.8 -8
+t0 <- uniroot(function(t) solde(t) + 10, c(0, 5))$root
+round(12 * t0, 1)                         # attendu : 14.5 mois
+```
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+```{r}
+#| label: tc-algerie-r
+officiel <- c(135.1, 142.0, 135.8, 134.1, 131.6)
+dz <- cumprod(c(1, 1.093, 1.093, 1.040, 1.014))
+us <- c(270.970, 292.655, 304.702, 313.689, 321.943) / 270.970
+parite <- 135.1 * dz / us
+round(parite, 1)                   # attendu : 135.1 136.7 143.5 145 143.3
+round(100 * (officiel / parite - 1)[5], 1)      # attendu : -8.1
+```
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: tc-course-python
+import numpy as np
+
+def course(R0, mu, k):
+    """Date de la course, et ce qui restait dans le coffre."""
+    return R0 / mu - k, k * mu
+
+print(course(45, 5, 2))                      # attendu : (7.0, 10)
+
+def jeu(coffre, demande=6, hausse=.5, frais=1):
+    """Gains : seul à courir, puis tous les deux."""
+    seul = demande * hausse * (coffre <= demande) - frais
+    deux = min(demande, coffre / 2)
+    ensemble = deux * hausse * (coffre <= 2 * demande) - frais
+    return seul, ensemble
+
+for coffre in (6, 10, 20):
+    print(coffre, jeu(coffre))
+```
+
+Avec $6$, courir gagne dans les deux cas. Avec $20$, courir perd dans les deux cas. Avec $10$, cela dépend de l'autre.
+
+```{=latex}
+\needspace{10\baselineskip}
+```
+
+```{python}
+#| label: tc-parallele-python
+officiel = 100
+offre = .4 * officiel                        # dollars vendus à la banque
+unique, rue = 120 / .8, (120 - offre) / .4
+print(round(unique), round(rue), f"{rue / officiel - 1:.0%}")
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-tc-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Où va le change en dix ans ? | il suit l'écart des prix | $q$ constant | @thm-tc-ppa |
+| Pourquoi bouge-t-il ce matin ? | parce que demain a changé | l'argent circule | @prp-tc-uip |
+| Dévaluer aide-t-il ? | si $\eta_X + \eta_M > 1$ | commerce équilibré | @thm-tc-ml |
+| Et avec du pétrole ? | oui, en achetant moins | ventes en dollars | @prp-tc-petrole |
+| Quand le coffre lâche-t-il ? | $T = R_0/\mu - k$ | on voit venir | @thm-tc-course |
+| La rue dit-elle le vrai prix ? | non, elle est au-dessus | rationnement | @prp-tc-parallele |
+
+: Les résultats du chapitre et leurs conditions {#tbl-tc-synthese tbl-colwidths="[29,29,23,19]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Le change réel compare des paniers, pas des billets.
+- Le change regarde devant lui : une nouvelle sur demain change le prix d'aujourd'hui.
+- Dévaluer coûte tout de suite et rapporte plus tard, si les quantités bougent assez.
+- Tenir un prix, c'est ouvrir son coffre, ou fermer un guichet.
+- On court avant que le coffre soit vide.
+:::
+
+**Retour au problème.** Le four coûte toujours $1\,000$ dollars. Son prix en dinars change parce que le prix du dollar change : lentement avec les prix des deux pays, vite avec les nouvelles, et d'un coup quand un coffre lâche. Et il a deux prix le même jour parce que, au prix officiel, il n'y a pas assez de dollars pour tout le monde.
+
+**Ce qui n'est pas établi.** On a fait bouger le change sans demander ce que devient le revenu. Si l'État construit une route, le dollar monte-t-il ou baisse-t-il ? La route a-t-elle le même effet quand l'argent traverse les frontières ? Et peut-on tenir son change, laisser circuler l'argent, et choisir son taux d'intérêt, les trois à la fois ? C'est l'objet du chapitre 7, « Mundell-Fleming ».
+
+## Questions de compréhension {#sec-tc-questions}
+
+1. « Le taux de change est passé de $130$ à $140$. » Le dinar est-il plus fort ou plus faible ?
+2. Le dollar monte de $5\,\%$, et les prix du pays aussi. À l'étranger, les prix ne bougent pas. Que devient le change réel ?
+3. Pourquoi une annonce sur l'an prochain fait-elle bouger le change ce matin ?
+4. Un pays dévalue, et son déficit augmente pendant six mois. La politique a-t-elle échoué ?
+5. Dans le modèle de Krugman, qui est responsable de la course ?
+6. La prime du marché parallèle tombe à zéro. Est-ce forcément une bonne nouvelle pour le coffre ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Plus faible : il faut plus de dinars pour un dollar.
+2. Rien : $q = E P^*/P$, et $E$ et $P$ montent ensemble.
+3. Parce que l'on compare aujourd'hui deux placements, et que l'un se termine l'an prochain (@prp-tc-uip).
+4. Pas forcément : c'est la première branche du J. Il faut attendre que les quantités bougent.
+5. Le crédit $\mu$ qui vide le coffre. La course en fixe seulement la date.
+6. Non. Elle peut être nulle parce que le prix officiel a rejoint l'autre, ou parce que le coffre s'est ouvert à tous, et se vide.
+
+## Exercices corrigés {#sec-tc-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-tc-t1}
+## Trois monnaies
+
+Un dollar vaut $E_{d}$ dinars, un euro $E_{e}$ dinars, et un euro $x$ dollars. Montrer que $E_{e} = x\,E_{d}$ si l'on peut tout échanger librement et sans frais.
+:::
+
+**Solution.** Si $E_{e} > x\,E_{d}$, on part de $x$ dollars, qui coûtent $x\,E_{d}$ dinars. On les change contre un euro, que l'on vend $E_{e}$ dinars. Le gain est sûr, et l'on recommence. De même dans l'autre sens. Il ne reste que l'égalité.
+
+::: {#exr-tc-t2}
+## Cinquante n'est pas cinquante
+
+Le dollar monte de $x$ en dinars. Montrer que le dinar perd $\dfrac{x}{1 + x}$ de sa valeur en dollars. Calculer pour $x = 50\,\%$.
+:::
+
+**Solution.** Un dinar valait $1/E$ dollar, il vaut $\dfrac{1}{E(1 + x)}$. La baisse relative est $1 - \dfrac{1}{1 + x} = \dfrac{x}{1 + x}$. Pour $50\,\%$ : $33\,\%$. Un journal peut donc écrire l'un ou l'autre sans mentir.
+
+::: {#exr-tc-t3}
+## Le coiffeur
+
+Un panier contient une part $a$ de biens qui voyagent, au même prix partout, et une part $1 - a$ de services qui ne voyagent pas. Le prix du panier est la moyenne, avec ces poids, des deux prix. En monnaie commune, le bien coûte $1$ partout ; le service coûte $s$ au pays et $s^* > s$ à l'étranger. Montrer que $q > 1$.
+:::
+
+**Solution.** $q = \dfrac{a + (1 - a)\,s^*}{a + (1 - a)\,s} > 1$, car $s^* > s$. Le pays où le travail est moins payé paraît bon marché, sans que rien ne soit déréglé. C'est pourquoi la version absolue du @thm-tc-ppa est fausse même quand le commerce est libre.
+
+::: {#exr-tc-t4}
+## Tout l'avenir en un prix
+
+La parité non couverte tient chaque année, avec des taux constants. Montrer que $E_0 = E^a_n \left(\dfrac{1 + i^*}{1 + i}\right)^{\! n}$. Que fait une hausse de $i$ d'un point pendant $n$ ans ?
+:::
+
+**Solution.** On applique la formule $n$ fois. Si le point d'arrivée $E^a_n$ ne change pas, une hausse d'un point fait baisser $E_0$ d'environ $n\,\%$. Le change réagit donc bien plus à une hausse **durable** qu'à une hausse d'un mois.
+
+::: {#exr-tc-t5}
+## Partir d'un déficit
+
+Le commerce n'est plus équilibré : $X < q\,M$. Montrer que la dévaluation améliore $B$, en dinars, si et seulement si $\eta_X\,\dfrac{X}{q\,M} + \eta_M > 1$. Est-ce plus facile ou plus difficile ?
+:::
+
+**Solution.** $B'(q) = M\left(\eta_X \dfrac{X}{q\,M} + \eta_M - 1\right)$. Plus difficile : la fraction est plus petite que $1$. La facture porte sur tous les achats, et les ventes sont petites. Dans l'@exm-tc-devaluer, $0{,}9 \times 0{,}8 + 0{,}7 = 1{,}42$ : la condition tient.
+
+::: {#exr-tc-t6}
+## Un peu de pétrole
+
+Les ventes sont faites de pétrole, $H$ en dollars, et de dattes, $X(q)$ en dinars. Le solde est $B = q\,H + X(q) - q\,M(q)$. On part de $B = 0$ et l'on note $h = H/M$ la part du pétrole. Trouver la condition pour que dévaluer améliore $B$. Que devient-elle avec $h = 0$ ? $h = 0{,}92$ ?
+:::
+
+**Solution.** $B' = H + \eta_X \dfrac{X}{q} - M + \eta_M M$, et $\dfrac{X}{q} = M - H$. On divise par $M$ : la condition est $h + (1 - h)\,\eta_X + \eta_M > 1$. Avec $h = 0$, c'est Marshall-Lerner. Avec $h = 0{,}92$, il suffit de $\eta_M > 0{,}08\,(1 - \eta_X)$ : presque rien. Mais presque tout vient alors des achats que l'on ne fait plus.
+
+::: {#exr-tc-t7}
+## Emprunter pour tenir
+
+Dans le @thm-tc-course, la banque centrale emprunte $L$ de devises et les met au coffre. De combien la course est-elle retardée ? La taille de la course change-t-elle ?
+:::
+
+**Solution.** $T$ augmente de $L/\mu$. La course emporte toujours $k\,\mu$. Emprunter achète du temps, au prix du marché. Seul $\mu$ change la fin de l'histoire : si $\mu \to 0$, $T \to \infty$.
+
+::: {#exr-tc-t8}
+## Quand un coffre est-il à l'abri ?
+
+Dans le jeu de l'@exm-tc-jeu, le coffre contient $R$, chacun demande $d$, le dollar monte de $g$ (en proportion) si le coffre est vidé, et les frais sont $f$, avec $g\,R/2 > f$. Trouver les valeurs de $R$ qui donnent un seul équilibre, ou deux.
+:::
+
+**Solution.** Si $R > 2d$ : même à deux, on ne le vide pas ; courir donne $-f$ ; seul équilibre, attendre. Si $R \le d$ : un seul suffit, et gagne $g\,R - f > 0$ ; à deux, chacun a $g\,R/2 - f > 0$ ; on court toujours. Si $d < R \le 2d$ : seul, on perd $f$ ; à deux, on gagne $g\,R/2 - f > 0$ ; deux équilibres.
+
+::: {#exr-tc-t9}
+## La facture gonflée
+
+Un importateur a droit au dollar officiel $E^o$. Il déclare $1$ dollar d'achat de trop, paie la taxe de douane $\tau$ sur ce dollar, et revend le dollar au prix $E^p$. Montrer que la fraude rapporte si et seulement si la prime $p$ dépasse $\tau$. Conséquence pour les produits sans taxe ?
+:::
+
+**Solution.** Gain : $E^p - E^o(1 + \tau) = E^o\,(p - \tau)$. Plus la prime est forte, plus la tentation l'est, et elle est la plus forte sur les produits **exonérés**, souvent les plus utiles : médicaments, farine, machines. Une prime élevée oblige donc à contrôler davantage, justement là où l'on voudrait aller vite. Et elle gonfle les importations mesurées.
+
+```{=latex}
+\needspace{10\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-tc-n1}
+## Lire un tableau de change
+
+L'euro passe de $140{,}1$ à $151{,}3$ dinars, et le dollar de $135{,}6$ à $130{,}3$ (fin 2024, fin 2025). Calculer les deux variations du prix des devises, puis le prix d'un euro en dollars aux deux dates.
+:::
+
+**Solution.** Euro : $+8{,}0\,\%$. Dollar : $-3{,}9\,\%$. Un euro valait $140{,}1/135{,}6 = 1{,}03$ dollar, puis $151{,}3/130{,}3 = 1{,}16$. C'est surtout l'euro qui a monté face au dollar, partout dans le monde. Le dinar est resté entre les deux.
+
+::: {#exr-tc-n2}
+## L'euro du square
+
+Le 23 décembre 2026, calculer le prix d'un euro en dollars avec les prix officiels ($149{,}96$ et $139{,}90$), puis avec les prix de vente du square ($278$ et $254$). Au square, on achète l'euro du client à $276$. Combien de dollars obtient-il pour un euro ?
+:::
+
+**Solution.** Officiel : $1{,}072$. Square : $278/254 = 1{,}094$. Avec un euro, le client reçoit $276$ dinars, donc $276/254 = 1{,}087$ dollar : un peu mieux que le cours mondial. L'égalité de l'@exr-tc-t1 ne tient pas tout à fait, car la rue a ses frais, et l'on y préfère l'euro.
+
+::: {#exr-tc-n3}
+## Le prix du pain
+
+Un pain coûte $15$ dinars à Béjaïa et $1{,}20$ euro à Marseille. Un euro vaut $150$ dinars. Calculer le change réel « en pains ». Et si l'euro coûte $277$ ? Pourquoi cet écart ne disparaît-il pas ? (Prix inventés.)
+:::
+
+**Solution.** $150 \times 1{,}2/15 = 12$ pains, puis $22{,}2$. Le pain ne traverse pas la mer, son prix est soutenu par l'État dans un pays et non dans l'autre, et le travail du boulanger n'a pas le même prix.
+
+::: {#exr-tc-n4}
+## À terme
+
+$E = 135$, $i = 6\,\%$, $i^* = 4\,\%$. Calculer le change à terme à un an. Une banque propose $F = 140$. Comment en profiter, sur $1\,000$ dollars ?
+:::
+
+**Solution.** $F = 135 \times 1{,}06/1{,}04 = 137{,}6$. La banque paie trop bien le dollar futur. On emprunte $135\,000$ dinars, on achète $1\,000$ dollars, on les place : $1\,040$ dollars, vendus à terme $145\,600$ dinars. On rend $135\,000 \times 1{,}06 = 143\,100$. Gain sûr : $2\,500$ dinars.
+
+::: {#exr-tc-n5}
+## Trop haut d'abord
+
+Au départ, $i = i^* = 5\,\%$ et $E = 100$. La banque centrale crée de la monnaie. Tout le monde attend un dollar à $110$ dans un an, et le taux $i$ tombe à $3\,\%$ pendant cette année. Calculer $E$ aujourd'hui.
+:::
+
+**Solution.** $E = 110 \times 1{,}05/1{,}03 = 112{,}1$. Le dollar monte **au-delà** de son niveau d'arrivée, puis redescend vers $110$. C'est la surréaction de Dornbusch [-@Dornbusch1976] : les prix des magasins bougent lentement, donc le change bouge trop.
+
+::: {#exr-tc-n6}
+## Un autre ministre
+
+$X = 80$, $M = 80$, $q = 1$. Les élasticités sont $\eta_X = 0{,}3$ et $\eta_M = 0{,}5$. On dévalue de $20\,\%$. Calculer $B$ avec des élasticités constantes. Et avec $\eta_X = 1$, $\eta_M = 0{,}8$ ?
+:::
+
+**Solution.** $X = 80 \times 1{,}2^{0{,}3} = 84{,}5$ ; $q M = 80 \times 1{,}2^{0{,}5} = 87{,}6$ ; $B = -3{,}1$ : pire. Puis $X = 96$, $q M = 80 \times 1{,}2^{0{,}2} = 83{,}0$ ; $B = +13{,}0$ : mieux. Les sommes sont $0{,}8$ et $1{,}8$.
+
+::: {#exr-tc-n7}
+## Une autre course
+
+$R_0 = 60$, $\mu = 8$, $k = 1{,}5$ an. Quand court-on, et combien reste-t-il ? Que se passe-t-il si l'État réduit $\mu$ à $4$ dès le départ ?
+:::
+
+**Solution.** $T = 7{,}5 - 1{,}5 = 6$ ans, et il reste $12$. Avec $\mu = 4$ : $T = 15 - 1{,}5 = 13{,}5$ ans, et il reste $6$. Diviser $\mu$ par deux fait **plus** que doubler le temps.
+
+::: {#exr-tc-n8}
+## Ce que vaut un droit
+
+Un voyageur algérien adulte peut acheter $750$ euros par an au prix officiel. Avec les prix du 23 décembre 2026 (officiel $149{,}96$ ; le square achète à $276$), combien vaut ce droit ? Un million de personnes l'utilisent : combien d'euros sortent du coffre ?
+:::
+
+**Solution.** Il paie $750 \times 149{,}96 = 112\,470$ dinars des euros qui en valent $207\,000$ : le droit vaut environ $94\,500$ dinars. Pour un million de personnes : $750$ millions d'euros. Le montant de $750$ euros est en vigueur depuis juillet 2025, et il est versé sur une carte depuis juillet 2026 [@ExchangeDZ2026]. Le million est inventé.
+
+::: {#exr-tc-n9}
+## Ouvrir un peu le guichet
+
+On reprend $Q = 120 - 0{,}4\,E$ et $S = 0{,}4\,E$, avec $E^o = 100$. L'État porte le prix officiel à $125$. Calculer le nouveau prix parallèle et la prime. Et si l'État garde $100$, mais que des émigrés apportent $10$ millions directement dans la rue ?
+:::
+
+**Solution.** À $125$ : offre $50$, donc $E^p = 175$ et la prime tombe de $100$ à $40\,\%$. Le prix officiel **monte**, et celui de la rue **baisse**. Avec $10$ millions de plus dans la rue : $120 - 0{,}4\,E^p = 50$, donc $175$ aussi, mais la prime est de $75\,\%$, et le coffre ne reçoit rien.
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-tc-s1}
+## Sujet 1 (1 h 30)
+
+Un pays fixe le dollar à $E = 50$. Le même panier y coûte $2\,000$ et vaut $50$ dollars à l'étranger. Le coffre contient $24$ et perd $3$ par an ; la méfiance est $k = 1$ an. Le pays vend pour $30$ et achète pour $30$, avec $q = 1$ comme base des volumes.
+
+1. Calculer le change réel et le change de parité.
+2. Les prix montent de $10\,\%$ au pays et de $2\,\%$ à l'étranger. Que devient le change réel si $E$ reste fixe ?
+3. Quand la course a-t-elle lieu, et que reste-t-il dans le coffre ?
+4. Le pays dévalue de $10\,\%$. Les élasticités sont $\eta_X = 0{,}2$ et $\eta_M = 0{,}2$ la première année, $0{,}8$ et $0{,}6$ ensuite. Calculer le solde commercial aux deux dates.
+5. Le gouvernement hésite entre dévaluer et réduire son crédit. Que lui dire ?
+:::
+
+**Solution.** *1.* $q = 50 \times 50/2\,000 = 1{,}25$ ; parité : $E = 40$.
+
+*2.* $q = 1{,}25 \times 1{,}02/1{,}10 = 1{,}16$ : le pays devient plus cher, et vendra moins.
+
+*3.* $T = 24/3 - 1 = 7$ ans, et il reste $3$.
+
+*4.* Première année : $30 \times 1{,}1^{0{,}2} - 30 \times 1{,}1^{0{,}8} = 30{,}6 - 32{,}4 = -1{,}8$. Ensuite : $30 \times 1{,}1^{0{,}8} - 30 \times 1{,}1^{0{,}4} = 32{,}4 - 31{,}2 = +1{,}2$.
+
+*5.* Dévaluer corrige le prix, avec un délai et une facture au départ. Mais si le crédit continue de vider le coffre, les prix monteront, le change réel reviendra en arrière, et la course sera seulement déplacée. Réduire $\mu$ traite la cause, avec un coût sur la dépense et le revenu. Les deux peuvent aller ensemble.
+
+::: {#exr-tc-s2}
+## Sujet 2 : commentaire (1 h 30)
+
+« Le dollar vaut $140$ dinars à la banque et $254$ dans la rue. Il suffit de fixer le prix officiel à $254$ : le marché parallèle disparaîtra, nos exportations s'envoleront et nos réserves seront sauvées. » Discuter.
+:::
+
+**Éléments de solution.** *a.* Les deux prix sont ceux du 23 décembre 2026 ; la prime est de $82\,\%$. *b.* $254$ n'est pas le prix unique : il contient la rareté créée par le rationnement (@prp-tc-parallele). Le prix d'équilibre est entre les deux, et on ne le connaît pas. *c.* Les exportations : $92\,\%$ d'hydrocarbures en 2024, vendus en dollars. La dévaluation n'en fait pas vendre plus (@prp-tc-petrole). Les autres ventes pourraient monter, mais elles partent de très bas, et il faut du temps. *d.* Les réserves : oui, elles baisseraient moins vite, parce que l'on importerait moins. *e.* Le coût : le prix en dinars des biens importés monterait jusqu'à $82\,\%$. La farine, les médicaments et les pièces de machine sont dedans. L'inflation reprendrait une partie du gain, et le change réel reviendrait en arrière. *f.* Le budget : plus de dinars pour les mêmes dollars de pétrole ; c'est un impôt, qui ne dit pas son nom. *g.* L'attente : annoncer ou laisser deviner une dévaluation fait courir tout de suite. *h.* Conclusion : l'écart entre les deux prix est un vrai problème. Mais le réduire demande de savoir d'où vient le manque de devises, et qui paiera.

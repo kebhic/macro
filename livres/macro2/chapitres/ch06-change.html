@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -176,8 +260,61 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-tc" id="toc-ouverture-tc" class="nav-link active" data-scroll-target="#ouverture-tc">Le problème : le même four, un autre prix</a></li>
+  <li><a href="#sec-tc-prix" id="toc-sec-tc-prix" class="nav-link" data-scroll-target="#sec-tc-prix"><span class="header-section-number">6.1</span> Le même panier dans deux pays</a>
+  <ul class="collapse">
+  <li><a href="#le-prix-dune-monnaie" id="toc-le-prix-dune-monnaie" class="nav-link" data-scroll-target="#le-prix-dune-monnaie"><span class="header-section-number">6.1.1</span> Le prix d’une monnaie</a></li>
+  <li><a href="#le-change-réel" id="toc-le-change-réel" class="nav-link" data-scroll-target="#le-change-réel"><span class="header-section-number">6.1.2</span> Le change réel</a></li>
+  <li><a href="#une-règle-et-ses-limites" id="toc-une-règle-et-ses-limites" class="nav-link" data-scroll-target="#une-règle-et-ses-limites"><span class="header-section-number">6.1.3</span> Une règle, et ses limites</a></li>
+  </ul></li>
+  <li><a href="#sec-tc-parite" id="toc-sec-tc-parite" class="nav-link" data-scroll-target="#sec-tc-parite"><span class="header-section-number">6.2</span> Placer ici, ou placer là-bas</a>
+  <ul class="collapse">
+  <li><a href="#le-calcul-de-samia" id="toc-le-calcul-de-samia" class="nav-link" data-scroll-target="#le-calcul-de-samia"><span class="header-section-number">6.2.1</span> Le calcul de Samia</a></li>
+  <li><a href="#ce-quil-en-reste-dans-les-faits" id="toc-ce-quil-en-reste-dans-les-faits" class="nav-link" data-scroll-target="#ce-quil-en-reste-dans-les-faits"><span class="header-section-number">6.2.2</span> Ce qu’il en reste dans les faits</a></li>
+  </ul></li>
+  <li><a href="#sec-tc-devaluer" id="toc-sec-tc-devaluer" class="nav-link" data-scroll-target="#sec-tc-devaluer"><span class="header-section-number">6.3</span> Dévaluer aide-t-il à vendre ?</a>
+  <ul class="collapse">
+  <li><a href="#deux-forces-contraires" id="toc-deux-forces-contraires" class="nav-link" data-scroll-target="#deux-forces-contraires"><span class="header-section-number">6.3.1</span> Deux forces contraires</a></li>
+  <li><a href="#la-courbe-en-j" id="toc-la-courbe-en-j" class="nav-link" data-scroll-target="#la-courbe-en-j"><span class="header-section-number">6.3.2</span> La courbe en J</a></li>
+  <li><a href="#quand-on-vend-du-pétrole" id="toc-quand-on-vend-du-pétrole" class="nav-link" data-scroll-target="#quand-on-vend-du-pétrole"><span class="header-section-number">6.3.3</span> Quand on vend du pétrole</a></li>
+  </ul></li>
+  <li><a href="#sec-tc-course" id="toc-sec-tc-course" class="nav-link" data-scroll-target="#sec-tc-course"><span class="header-section-number">6.4</span> Tenir un prix, vider un coffre</a>
+  <ul class="collapse">
+  <li><a href="#fixe-ou-flottant" id="toc-fixe-ou-flottant" class="nav-link" data-scroll-target="#fixe-ou-flottant"><span class="header-section-number">6.4.1</span> Fixe ou flottant</a></li>
+  <li><a href="#pourquoi-on-court" id="toc-pourquoi-on-court" class="nav-link" data-scroll-target="#pourquoi-on-court"><span class="header-section-number">6.4.2</span> Pourquoi on court</a></li>
+  <li><a href="#et-si-lon-courait-parce-que-les-autres-courent" id="toc-et-si-lon-courait-parce-que-les-autres-courent" class="nav-link" data-scroll-target="#et-si-lon-courait-parce-que-les-autres-courent"><span class="header-section-number">6.4.3</span> Et si l’on courait parce que les autres courent ?</a></li>
+  </ul></li>
+  <li><a href="#sec-tc-resiste" id="toc-sec-tc-resiste" class="nav-link" data-scroll-target="#sec-tc-resiste"><span class="header-section-number">6.5</span> Ce qui résiste</a>
+  <ul class="collapse">
+  <li><a href="#prévoir-le-change" id="toc-prévoir-le-change" class="nav-link" data-scroll-target="#prévoir-le-change"><span class="header-section-number">6.5.1</span> Prévoir le change</a></li>
+  <li><a href="#un-dollar-deux-prix" id="toc-un-dollar-deux-prix" class="nav-link" data-scroll-target="#un-dollar-deux-prix"><span class="header-section-number">6.5.2</span> Un dollar, deux prix</a></li>
+  </ul></li>
+  <li><a href="#sec-tc-algerie" id="toc-sec-tc-algerie" class="nav-link" data-scroll-target="#sec-tc-algerie"><span class="header-section-number">6.6</span> Application : l’Algérie</a>
+  <ul class="collapse">
+  <li><a href="#le-dollar-à-la-banque" id="toc-le-dollar-à-la-banque" class="nav-link" data-scroll-target="#le-dollar-à-la-banque"><span class="header-section-number">6.6.1</span> Le dollar à la banque</a></li>
+  <li><a href="#le-dollar-au-square" id="toc-le-dollar-au-square" class="nav-link" data-scroll-target="#le-dollar-au-square"><span class="header-section-number">6.6.2</span> Le dollar au square</a></li>
+  <li><a href="#et-si-lon-dévaluait" id="toc-et-si-lon-dévaluait" class="nav-link" data-scroll-target="#et-si-lon-dévaluait"><span class="header-section-number">6.6.3</span> Et si l’on dévaluait ?</a></li>
+  </ul></li>
+  <li><a href="#sec-tc-code" id="toc-sec-tc-code" class="nav-link" data-scroll-target="#sec-tc-code"><span class="header-section-number">6.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">6.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">6.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-tc-synthese" id="toc-sec-tc-synthese" class="nav-link" data-scroll-target="#sec-tc-synthese"><span class="header-section-number">6.8</span> Synthèse</a></li>
+  <li><a href="#sec-tc-questions" id="toc-sec-tc-questions" class="nav-link" data-scroll-target="#sec-tc-questions"><span class="header-section-number">6.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-tc-exercices" id="toc-sec-tc-exercices" class="nav-link" data-scroll-target="#sec-tc-exercices"><span class="header-section-number">6.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">6.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">6.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">6.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -189,7 +326,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Le taux de change</span></h1>
+<h1 class="title"><span id="sec-tc" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Le taux de change</span></span></h1>
 </div>
 
 
@@ -206,10 +343,871 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Pourquoi un dollar vaut-il ce qu’il vaut ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Le prix d’une monnaie est le seul prix qui change tous les autres. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-tc" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-tc">Le problème : le même four, un autre prix</h2>
+<p>Yamina veut un deuxième four. Elle a gardé l’adresse du vendeur. Il demande toujours la même chose : <span class="math inline">\(1\,000\)</span> dollars. Le four n’a pas changé. Le vendeur non plus.</p>
+<p>Pourtant, la dernière fois, elle avait payé <span class="math inline">\(100\,000\)</span> dinars. Aujourd’hui, sa banque lui en demande <span class="math inline">\(120\,000\)</span>. Et son voisin lui dit que, dans la rue, un dollar coûte encore bien plus cher.</p>
+<blockquote class="blockquote">
+<p><strong>Pourquoi le prix du même four change-t-il d’un mois à l’autre ? Et comment un dollar peut-il avoir deux prix le même jour ?</strong></p>
+</blockquote>
+<p>Le chapitre 5 a compté les devises. Celui-ci s’occupe de leur <strong>prix</strong>. Le coffre va revenir, car tenir un prix, c’est ouvrir son coffre.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le prix.</strong> Au départ, un dollar vaut <span class="math inline">\(E = 100\)</span> dinars.</p>
+<p><strong>Le panier.</strong> Un même panier de courses coûte <span class="math inline">\(6\,000\)</span> dinars au pays, et <span class="math inline">\(80\)</span> dollars à l’étranger.</p>
+<p><strong>L’épargne.</strong> Samia a <span class="math inline">\(100\,000\)</span> dinars à placer pendant un an. Au pays, le taux d’intérêt est <span class="math inline">\(i = 8\,\%\)</span>. À l’étranger, il est <span class="math inline">\(i^* = 3\,\%\)</span>.</p>
+<p><strong>Le commerce.</strong> Le pays vend pour <span class="math inline">\(40\)</span> de dattes et achète pour <span class="math inline">\(50\)</span> de farine et de fours, comme au chapitre 5. Son coffre contient <span class="math inline">\(45\)</span> et perd <span class="math inline">\(5\)</span> par an.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-tc-algerie" class="quarto-xref"><span>section 6.6</span></a> emploie des chiffres publiés.</p>
+</div>
+<p><strong>Les moyens du chapitre.</strong> Des règles de trois, une dérivée, une équation différentielle très simple, et un tableau à deux joueurs.</p>
+<p><strong>Statut des résultats.</strong> Au chapitre 5, presque tout était toujours vrai. Ici, presque tout dépend d’une <strong>hypothèse</strong> : que les marchandises voyagent, que l’argent voyage, que les gens voient venir. On dira chaque fois laquelle, et ce qu’il en reste dans les faits.</p>
+<p>La <a href="#fig-tc-carte" class="quarto-xref">figure&nbsp;<span>6.1</span></a> donne le plan.</p>
+<div id="fig-tc-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tc-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/39b77ec944.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tc-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: Carte du chapitre. Trois façons d’expliquer un prix, puis ce qui arrive quand on veut le tenir.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1918</span> <span class="lieu">Stockholm</span>
+</div>
+<p>Pendant la guerre, les monnaies se séparent. Gustav Cassel propose une règle simple : le change suit les prix des deux pays <span class="citation" data-cites="Cassel1918">(<a href="../references.html#ref-Cassel1918" role="doc-biblioref">Cassel, 1918</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1923</span> <span class="lieu">Cambridge</span>
+</div>
+<p>John Maynard Keynes explique le lien entre le change à terme et les taux d’intérêt <span class="citation" data-cites="Keynes1923">(<a href="../references.html#ref-Keynes1923" role="doc-biblioref">Keynes, 1923</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1937</span> <span class="lieu">Cambridge</span>
+</div>
+<p>Joan Robinson étudie à quelles conditions une monnaie moins chère améliore le commerce <span class="citation" data-cites="Robinson1937">(<a href="../references.html#ref-Robinson1937" role="doc-biblioref">Robinson, 1937</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1979</span> <span class="lieu">Yale</span>
+</div>
+<p>Paul Krugman montre qu’un coffre ne se vide pas doucement jusqu’au bout : à la fin, tout le monde court <span class="citation" data-cites="Krugman1979">(<a href="../references.html#ref-Krugman1979" role="doc-biblioref">Krugman, 1979</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1983</span> <span class="lieu">Washington</span>
+</div>
+<p>Richard Meese et Kenneth Rogoff comparent les grands modèles de change à une règle sans idée : « demain sera comme aujourd’hui ». La règle gagne <span class="citation" data-cites="MeeseRogoff1983">(<a href="../references.html#ref-MeeseRogoff1983" role="doc-biblioref">Meese et Rogoff, 1983</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-tc-prix" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-tc-prix"><span class="header-section-number">6.1</span> Le même panier dans deux pays</h2>
+<section id="le-prix-dune-monnaie" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="le-prix-dune-monnaie"><span class="header-section-number">6.1.1</span> Le prix d’une monnaie</h3>
+<div id="def-tc-nominal" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 6.1 (Taux de change nominal)</strong></span> Le <strong>taux de change nominal</strong> <span class="math inline">\(E\)</span> est le nombre de dinars qu’il faut pour un dollar. Quand <span class="math inline">\(E\)</span> monte, le dollar devient plus cher et le dinar moins cher : le dinar se <strong>déprécie</strong>. Quand <span class="math inline">\(E\)</span> baisse, il s’<strong>apprécie</strong>. Si c’est l’État qui change un prix fixé, on dit <strong>dévaluer</strong> et <strong>réévaluer</strong>.</p>
+</div>
+<p>Le four coûte <span class="math inline">\(1\,000\)</span> dollars. Avec <span class="math inline">\(E = 100\)</span>, c’est <span class="math inline">\(100\,000\)</span> dinars. Avec <span class="math inline">\(E = 120\)</span>, c’est <span class="math inline">\(120\,000\)</span>. Le four n’a pas bougé. C’est la règle qui le mesure qui a changé.</p>
+</section>
+<section id="le-change-réel" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="le-change-réel"><span class="header-section-number">6.1.2</span> Le change réel</h3>
+<p>Yamina ne vit pas de dollars, mais de pain, d’huile et de farine. La bonne question est donc : avec ce que coûte un panier là-bas, combien de paniers aurait-on ici ?</p>
+<div id="def-tc-reel" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 6.2 (Taux de change réel)</strong></span> On note <span class="math inline">\(P\)</span> le prix du panier au pays, en dinars, et <span class="math inline">\(P^*\)</span> son prix à l’étranger, en dollars. Le <strong>taux de change réel</strong> est <span class="math display">\[q = \frac{E\,P^*}{P} .\]</span> C’est le nombre de paniers du pays que l’on peut acheter avec le prix d’un panier étranger. Si <span class="math inline">\(q\)</span> monte, le pays devient <strong>moins cher</strong> pour les autres.</p>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Un signe à surveiller, encore
+</div>
+<p>Le FMI et la Banque mondiale publient un indice, le <strong>taux de change effectif réel</strong> (TCER), qui compare le pays à plusieurs partenaires à la fois. Il est compté dans l’autre sens : quand il <strong>monte</strong>, la monnaie nationale se renforce, et le pays devient plus cher.</p>
+</div>
+<div id="exm-tc-panier" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.1 (Où vit-on le mieux avec un dollar ?)</strong></span> Le panier coûte <span class="math inline">\(P = 6\,000\)</span> dinars au pays et <span class="math inline">\(P^* = 80\)</span> dollars à l’étranger. Un dollar vaut <span class="math inline">\(100\)</span> dinars. Calculer <span class="math inline">\(q\)</span>. À quel prix du dollar les deux paniers coûteraient-ils la même chose ?</p>
+</div>
+<p><strong>Résolution.</strong> Le panier étranger coûte <span class="math inline">\(100 \times 80 = 8\,000\)</span> dinars : <span class="math inline">\(q = 8\,000/6\,000 = 1{,}33\)</span>. Les deux paniers ont le même prix si <span class="math inline">\(E \times 80 = 6\,000\)</span>, donc <span class="math inline">\(E = 75\)</span>.</p>
+<p><strong>Résultat.</strong> Un panier là-bas en paie <span class="math inline">\(1{,}33\)</span> ici. Le pays est bon marché, et un visiteur s’y sent riche.</p>
+</section>
+<section id="une-règle-et-ses-limites" class="level3" data-number="6.1.3">
+<h3 data-number="6.1.3" class="anchored" data-anchor-id="une-règle-et-ses-limites"><span class="header-section-number">6.1.3</span> Une règle, et ses limites</h3>
+<div id="thm-tc-ppa" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.1 (La parité des pouvoirs d’achat)</strong></span> <strong>(Version absolue.)</strong> Si le panier voyage sans frais, sans taxe et sans interdiction, alors <span class="math inline">\(q = 1\)</span>, c’est-à-dire <span class="math inline">\(E = P/P^*\)</span>.</p>
+<p><strong>(Version relative.)</strong> Si <span class="math inline">\(q\)</span> est seulement <strong>constant</strong>, et si les prix montent de <span class="math inline">\(\pi\)</span> au pays et de <span class="math inline">\(\pi^*\)</span> à l’étranger, alors <span class="math display">\[\frac{E_1}{E_0} = \frac{1 + \pi}{1 + \pi^*} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Si <span class="math inline">\(q &gt; 1\)</span>, le panier est moins cher au pays. Un marchand l’achète ici, le vend là-bas, et gagne sans risque. Il recommence, et les autres avec lui, jusqu’à ce que l’écart disparaisse. De même dans l’autre sens si <span class="math inline">\(q &lt; 1\)</span>. Donc <span class="math inline">\(q = 1\)</span>. Pour la version relative, <span class="math inline">\(q_1 = q_0\)</span> s’écrit <span class="math inline">\(\dfrac{E_1 P^*_0 (1 + \pi^*)}{P_0 (1 + \pi)} = \dfrac{E_0 P^*_0}{P_0}\)</span>, et l’on simplifie.</p>
+</div>
+<div id="exm-tc-ppa" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.2 (Deux inflations)</strong></span> Les prix montent de <span class="math inline">\(9\,\%\)</span> au pays et de <span class="math inline">\(4\,\%\)</span> à l’étranger. Que devient <span class="math inline">\(E = 100\)</span> si le change réel ne bouge pas ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(E_1 = 100 \times 1{,}09/1{,}04 = 104{,}8\)</span>.</p>
+<p><strong>Résultat.</strong> Le dollar monte d’environ <span class="math inline">\(5\,\%\)</span> : à peu près l’écart entre les deux inflations.</p>
+<p>La version absolue est fausse, et l’on voit pourquoi : une coupe de cheveux ne voyage pas. Le coiffeur gagne moins dans un pays pauvre, donc sa coupe est moins chère, et tout le panier aussi. C’est l’idée de Balassa <span class="citation" data-cites="Balassa1964">(<a href="../references.html#ref-Balassa1964" role="doc-biblioref">1964</a>)</span>. La version relative marche mieux, mais <strong>lentement</strong>. Kenneth Rogoff résume les études : un écart met trois à cinq ans pour diminuer de moitié <span class="citation" data-cites="Rogoff1996">(<a href="../references.html#ref-Rogoff1996" role="doc-biblioref">Rogoff, 1996</a>)</span>. Cette règle dit où va le change dans dix ans. Elle ne dit rien sur la semaine prochaine.</p>
+</section>
+</section>
+<section id="sec-tc-parite" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-tc-parite"><span class="header-section-number">6.2</span> Placer ici, ou placer là-bas</h2>
+<section id="le-calcul-de-samia" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="le-calcul-de-samia"><span class="header-section-number">6.2.1</span> Le calcul de Samia</h3>
+<p>Samia a <span class="math inline">\(100\,000\)</span> dinars. Au pays, elle aura <span class="math inline">\(108\,000\)</span> dans un an. Elle peut aussi acheter <span class="math inline">\(1\,000\)</span> dollars, les placer à <span class="math inline">\(3\,\%\)</span>, et avoir <span class="math inline">\(1\,030\)</span> dollars. Mais combien vaudront-ils en dinars ? Tout dépend du prix du dollar <strong>dans un an</strong>.</p>
+<div id="def-tc-terme" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 6.3 (Change à terme)</strong></span> Le <strong>change à terme</strong> <span class="math inline">\(F\)</span> est le prix, fixé <strong>aujourd’hui</strong>, d’un dollar livré et payé dans un an.</p>
+</div>
+<div id="thm-tc-couverte" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.2 (Parité couverte des taux d’intérêt)</strong></span> Si l’argent circule librement, sans frais et sans risque de non-paiement, alors <span class="math display">\[\frac{F}{E} = \frac{1 + i}{1 + i^*} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Un dinar placé au pays donne <span class="math inline">\(1 + i\)</span>. Un dinar changé en dollars, placé, puis revendu à terme, donne <span class="math inline">\(\dfrac{1}{E}(1 + i^*) F\)</span>. Les deux nombres sont connus <strong>aujourd’hui</strong>. Si le second est plus grand, on emprunte au pays et l’on place à l’étranger : le gain est sûr, et ne demande aucun argent. Tout le monde le fait, et l’écart disparaît. Même raisonnement dans l’autre sens. Donc <span class="math inline">\(1 + i = (1 + i^*)\,F/E\)</span>.</p>
+</div>
+<p>C’est un résultat solide, là où l’argent circule. Mais il ne dit pas d’où vient <span class="math inline">\(F\)</span>. Il faut un pas de plus, et ce pas est une hypothèse.</p>
+<div id="prp-tc-uip" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.1 (Parité non couverte)</strong></span> On note <span class="math inline">\(E^a\)</span> le prix du dollar que les gens <strong>attendent</strong> dans un an. Si l’argent circule librement et si les épargnants ne regardent que le gain moyen, sans craindre le risque, alors <span class="math display">\[E = E^a\;\frac{1 + i^*}{1 + i} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Placer au pays rapporte <span class="math inline">\(1 + i\)</span> ; placer à l’étranger rapporte en moyenne <span class="math inline">\((1 + i^*)\,E^a/E\)</span>. Si l’un des deux rapporte plus, tout l’argent y va. Il ne reste en place que si les deux sont égaux. On isole <span class="math inline">\(E\)</span>.</p>
+</div>
+<div id="exm-tc-uip" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.3 (Aujourd’hui est plein de demain)</strong></span> (Deux nouvelles.) On garde <span class="math inline">\(i = 8\,\%\)</span> et <span class="math inline">\(i^* = 3\,\%\)</span>. Quel prix futur <span class="math inline">\(E^a\)</span> rend Samia indifférente si <span class="math inline">\(E = 100\)</span> ? Que devient <span class="math inline">\(E\)</span> si la banque centrale monte <span class="math inline">\(i\)</span> à <span class="math inline">\(10\,\%\)</span> ? Et si, avec <span class="math inline">\(i = 8\,\%\)</span>, on apprend que le dollar vaudra <span class="math inline">\(115\)</span> dans un an ?</p>
+</div>
+<p><strong>Résolution.</strong> Indifférence : <span class="math inline">\(E^a = 100 \times 1{,}08/1{,}03 = 104{,}9\)</span>. Avec <span class="math inline">\(i = 10\,\%\)</span> : <span class="math inline">\(E = 104{,}85 \times 1{,}03/1{,}10 = 98{,}2\)</span>. Avec la nouvelle : <span class="math inline">\(E = 115 \times 1{,}03/1{,}08 = 109{,}7\)</span>.</p>
+<p><strong>Résultat.</strong> Un taux plus élevé rend le dinar plus cher <strong>aujourd’hui</strong>. Et une mauvaise nouvelle sur l’an prochain n’attend pas l’an prochain : le dollar monte de presque <span class="math inline">\(10\,\%\)</span> tout de suite. Le change est un prix qui regarde devant lui, comme l’inflation attendue du chapitre 3.</p>
+</section>
+<section id="ce-quil-en-reste-dans-les-faits" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="ce-quil-en-reste-dans-les-faits"><span class="header-section-number">6.2.2</span> Ce qu’il en reste dans les faits</h3>
+<p>La parité couverte se vérifie bien entre grandes monnaies en temps calme. La parité non couverte, non. Elle dit que la monnaie qui rapporte <span class="math inline">\(5\)</span> points de plus doit perdre <span class="math inline">\(5\,\%\)</span> dans l’année. Kenneth Froot et Richard Thaler ont rassemblé des dizaines d’études : en moyenne, cette monnaie a plutôt tendance à <strong>monter</strong> <span class="citation" data-cites="FrootThaler1990">(<a href="../references.html#ref-FrootThaler1990" role="doc-biblioref">Froot et Thaler, 1990</a>)</span>. C’est l’une des énigmes les plus tenaces de l’économie <span class="citation" data-cites="Engel2014">(<a href="../references.html#ref-Engel2014" role="doc-biblioref">Engel, 2014</a>)</span>. On garde donc la formule pour ce qu’elle fait bien : dire dans quel <strong>sens</strong> une nouvelle pousse le change.</p>
+</section>
+</section>
+<section id="sec-tc-devaluer" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-tc-devaluer"><span class="header-section-number">6.3</span> Dévaluer aide-t-il à vendre ?</h2>
+<section id="deux-forces-contraires" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="deux-forces-contraires"><span class="header-section-number">6.3.1</span> Deux forces contraires</h3>
+<p>Le pays vend pour <span class="math inline">\(40\)</span> et achète pour <span class="math inline">\(50\)</span>. Son déficit est de <span class="math inline">\(10\)</span>. Un ministre propose : « Rendons le dinar moins cher. Les étrangers achèteront nos dattes, et nous achèterons moins de fours. »</p>
+<p>Il a raison sur les <strong>quantités</strong>. Mais il oublie le <strong>prix</strong> : chaque four, chaque sac de farine coûte maintenant plus de dinars. Lequel des deux gagne ?</p>
+<p>On compte tout en dinars. Les dattes ont un prix en dinars ; on en vend <span class="math inline">\(X(q)\)</span>, qui augmente avec <span class="math inline">\(q\)</span>. On achète <span class="math inline">\(M(q)\)</span> de produits étrangers, qui diminue avec <span class="math inline">\(q\)</span> ; chacun coûte <span class="math inline">\(q\)</span>. Le solde est <span class="math display">\[B(q) = X(q) - q\,M(q) .\]</span></p>
+<div id="def-tc-elasticites" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 6.4 (Élasticités du commerce)</strong></span> <span class="math inline">\(\eta_X = \dfrac{q\,X'(q)}{X}\)</span> est la hausse des ventes, en pour cent, quand <span class="math inline">\(q\)</span> monte de <span class="math inline">\(1\,\%\)</span>. <span class="math inline">\(\eta_M = -\dfrac{q\,M'(q)}{M}\)</span> est la <strong>baisse</strong> des achats, en pour cent.</p>
+</div>
+<div id="thm-tc-ml" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.3 (Condition de Marshall-Lerner)</strong></span> On part d’un commerce équilibré : <span class="math inline">\(X = q\,M\)</span>. Une petite dévaluation améliore le solde si et seulement si <span class="math display">\[\eta_X + \eta_M &gt; 1 .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><span class="math inline">\(B'(q) = X' - M - q\,M' = \dfrac{\eta_X X}{q} - M + \eta_M M\)</span>. Comme <span class="math inline">\(X = q\,M\)</span>, on a <span class="math inline">\(X/q = M\)</span>, donc <span class="math inline">\(B'(q) = M\,(\eta_X + \eta_M - 1)\)</span>. Son signe est celui de la parenthèse.</p>
+</div>
+<p>Chaque terme se lit. Le <span class="math inline">\(-1\)</span> est la <strong>facture</strong> : les mêmes achats coûtent <span class="math inline">\(1\,\%\)</span> de plus. Les deux élasticités sont les <strong>quantités</strong> qui bougent. Il faut que les secondes battent la première.</p>
+<div id="exm-tc-devaluer" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.4 (Dévaluer de 10 %)</strong></span> (Le ministre fait ses comptes.) <span class="math inline">\(X = 40\)</span>, <span class="math inline">\(M = 50\)</span>, et <span class="math inline">\(q\)</span> passe de <span class="math inline">\(1\)</span> à <span class="math inline">\(1{,}1\)</span>. Calculer le solde (a) si les quantités ne bougent pas ; (b) si <span class="math inline">\(\eta_X = 0{,}9\)</span> et <span class="math inline">\(\eta_M = 0{,}7\)</span>, avec des élasticités constantes.</p>
+</div>
+<p><strong>Résolution.</strong> (a) <span class="math inline">\(B = 40 - 1{,}1 \times 50 = -15\)</span>. (b) <span class="math inline">\(X = 40 \times 1{,}1^{0{,}9} = 43{,}6\)</span> ; <span class="math inline">\(M = 50 \times 1{,}1^{-0{,}7} = 46{,}8\)</span> ; <span class="math inline">\(B = 43{,}6 - 1{,}1 \times 46{,}8 = -7{,}9\)</span>.</p>
+<p><strong>Résultat.</strong> Dans le premier cas, le remède aggrave le mal : <span class="math inline">\(-15\)</span> au lieu de <span class="math inline">\(-10\)</span>. Dans le second, il aide un peu. Tout dépend des élasticités. Et elles dépendent du <strong>temps</strong>.</p>
+</section>
+<section id="la-courbe-en-j" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="la-courbe-en-j"><span class="header-section-number">6.3.2</span> La courbe en J</h3>
+<p>Le lendemain d’une dévaluation, les contrats sont signés, les bateaux sont en mer, et personne n’a encore changé de fournisseur. Les quantités sont figées : on est dans le cas (a). Puis, mois après mois, on se tourne vers la farine du pays, et des étrangers goûtent les dattes. On va vers le cas (b). Le solde descend d’abord, puis remonte. Dessiné, cela ressemble à un <strong>J</strong> (<a href="#fig-tc-j" class="quarto-xref">figure&nbsp;<span>6.2</span></a>). Stephen Magee a décrit ce délai après la dévaluation du dollar de 1971 <span class="citation" data-cites="Magee1973">(<a href="../references.html#ref-Magee1973" role="doc-biblioref">Magee, 1973</a>)</span>.</p>
+<div id="fig-tc-j" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tc-j-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/2530380105.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tc-j-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: Une dévaluation de <span class="math inline">\(10\,\%\)</span>. Les élasticités partent de zéro et vont vers <span class="math inline">\(0{,}9\)</span> et <span class="math inline">\(0{,}7\)</span>, avec un délai d’un an environ. Le solde ne retrouve son niveau de départ qu’après quatorze mois environ.
+</figcaption>
+</figure>
+</div>
+<p>Cette forme n’est pas une loi. Bahmani-Oskooee et Ratha ont relu les études : la réponse change d’un pays à l’autre, et beaucoup ne trouvent pas de J net <span class="citation" data-cites="BahmaniRatha2004">(<a href="../references.html#ref-BahmaniRatha2004" role="doc-biblioref">Bahmani-Oskooee et Ratha, 2004</a>)</span>.</p>
+</section>
+<section id="quand-on-vend-du-pétrole" class="level3" data-number="6.3.3">
+<h3 data-number="6.3.3" class="anchored" data-anchor-id="quand-on-vend-du-pétrole"><span class="header-section-number">6.3.3</span> Quand on vend du pétrole</h3>
+<p>Les dattes ont un prix en dinars. Le pétrole a un prix en <strong>dollars</strong>, fixé sur le marché mondial. Dévaluer ne le rend donc pas moins cher pour l’acheteur, et n’en fait pas vendre un baril de plus.</p>
+<div id="prp-tc-petrole" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.2 (Le pays qui vend en dollars)</strong></span> Toutes les ventes du pays sont en dollars, et leur montant <span class="math inline">\(H\)</span> ne dépend pas de <span class="math inline">\(E\)</span>. Alors une dévaluation améliore le solde <strong>en dollars</strong>, <span class="math inline">\(H - M\)</span>, dès que <span class="math inline">\(\eta_M &gt; 0\)</span>. Mais elle le fait uniquement en réduisant les achats.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><span class="math inline">\(H\)</span> est constant. Le solde <span class="math inline">\(H - M(q)\)</span> augmente si et seulement si <span class="math inline">\(M\)</span> diminue, c’est-à-dire si <span class="math inline">\(\eta_M &gt; 0\)</span>.</p>
+</div>
+<p>Il n’y a pas de J : la condition est bien plus facile à remplir. Mais le mécanisme est rude. Le pays ne vend pas plus. Il achète moins, parce que la farine est devenue plus chère. L’État, lui, reçoit plus de dinars pour chaque dollar de pétrole. Dévaluer est alors une façon de remplir son budget, payée par ceux qui mangent du pain.</p>
+<p>Ce cas est moins rare qu’on ne croit. Une grande partie du commerce mondial est facturée en dollars, même entre pays qui ne l’utilisent pas <span class="citation" data-cites="Gopinath2020">(<a href="../references.html#ref-Gopinath2020" role="doc-biblioref">Gopinath et al., 2020</a>)</span>.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+JR
+</div>
+<div class="p-nom">
+Joan Robinson
+</div>
+<div class="p-dates">
+1903 – 1983
+</div>
+<div class="p-lieux">
+Camberley, Cambridge
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Un diplôme refusé.</strong> Joan Maurice entre à Cambridge en 1922, au collège Girton. Elle réussit ses examens d’économie en 1925. Mais l’université ne donne pas de diplôme aux femmes. Elle repart sans.</p>
+<p><strong>L’Inde, puis l’écriture.</strong> En 1926, elle épouse l’économiste Austin Robinson. Ils vivent deux ans en Inde, où elle enseigne un peu dans une école. De retour à Cambridge, elle publie en 1933 un livre sur la concurrence imparfaite. Il la rend célèbre à trente ans.</p>
+<p><strong>Une longue attente.</strong> Elle travaille auprès de Keynes au moment où il écrit sa <em>Théorie générale</em>. En 1937, ses <em>Essais</em> étendent la nouvelle méthode à d’autres questions, dont le change. Elle ne devient professeure qu’en 1965. En 1975, beaucoup attendaient pour elle le prix Nobel. Il n’est jamais venu.</p>
+<p><strong>Une manière de vivre.</strong> Elle ne mangeait pas de viande, dormait dans une cabane sans chauffage au fond de son jardin, et n’aimait pas les idées toutes faites. Elle a aussi défendu la Chine de Mao avec une confiance que les faits n’ont pas soutenue.</p>
+<p><strong>Lien avec le chapitre.</strong> Elle a montré que « dévaluer pour vendre plus » n’est pas une évidence, mais une condition à vérifier.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Robinson1937">Robinson (<a href="../references.html#ref-Robinson1937" role="doc-biblioref">1937</a>)</span>, et les pages du collège Girton <span class="citation" data-cites="GirtonRobinson">(<a href="../references.html#ref-GirtonRobinson" role="doc-biblioref">Girton College, 2025</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-tc-course" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-tc-course"><span class="header-section-number">6.4</span> Tenir un prix, vider un coffre</h2>
+<section id="fixe-ou-flottant" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="fixe-ou-flottant"><span class="header-section-number">6.4.1</span> Fixe ou flottant</h3>
+<div id="def-tc-regimes" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 6.5 (Régimes de change)</strong></span> En change <strong>flottant</strong>, le prix du dollar monte et descend jusqu’à ce que ceux qui en veulent et ceux qui en vendent soient d’accord. En change <strong>fixe</strong>, la banque centrale annonce un prix et le tient : elle vend des dollars de son coffre quand il en manque, elle en achète quand il y en a trop. Entre les deux, on <strong>dirige</strong> le change : pas de promesse, mais une main sur le prix.</p>
+</div>
+<p>En change fixe, le prix ne bouge pas. C’est donc le <strong>coffre</strong> qui bouge. Notre pays tient <span class="math inline">\(E = 100\)</span> et perd <span class="math inline">\(5\)</span> par an sur <span class="math inline">\(45\)</span>. Le chapitre 5 disait : neuf ans. Il annonçait aussi une course. La voici.</p>
+</section>
+<section id="pourquoi-on-court" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="pourquoi-on-court"><span class="header-section-number">6.4.2</span> Pourquoi on court</h3>
+<p>Imaginons que l’on attende la neuvième année. Le dernier dollar sort du coffre. La banque centrale ne peut plus tenir. Le dollar saute d’un coup. Celui qui en a acheté la veille à <span class="math inline">\(100\)</span> vient de gagner beaucoup, sans risque. Tout le monde le sait, donc tout le monde achète la veille. Mais alors le coffre est vide la veille. Et l’avant-veille, on y pense aussi.</p>
+<p>Jusqu’où remonte-t-on ? Jusqu’au jour où courir ne rapporte plus rien : le jour où le prix ne ferait <strong>aucun saut</strong>.</p>
+<p>On écrit cela. Les gens gardent moins de dinars quand le dollar monte, car un dinar gardé perd sa valeur. La quantité de dinars qu’ils veulent garder est <span class="math display">\[M = \beta\,\bigl(E - k\,\dot{E}\bigr),\]</span> où <span class="math inline">\(\dot{E}\)</span> est la hausse du dollar par an et <span class="math inline">\(k &gt; 0\)</span> une durée, en années, qui mesure cette <strong>méfiance</strong>. D’autre part, les dinars en circulation ont deux contreparties : le coffre <span class="math inline">\(R\)</span> et le crédit <span class="math inline">\(D\)</span> que la banque centrale accorde à l’État : <span class="math inline">\(M = R + D\)</span>. Le crédit augmente de <span class="math inline">\(\mu\)</span> par an.</p>
+<div id="thm-tc-course" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.4 (La date de la course)</strong></span> Le change est fixe, le coffre contient <span class="math inline">\(R_0\)</span>, et le crédit augmente de <span class="math inline">\(\mu\)</span> par an. Si les gens voient venir la fin, le coffre est vidé d’un seul coup à la date <span class="math display">\[T = \frac{R_0}{\mu} - k .\]</span> Ce jour-là, il contenait encore <span class="math inline">\(k\,\mu\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Avant la course.</em> <span class="math inline">\(E\)</span> est fixe, donc <span class="math inline">\(\dot{E} = 0\)</span> et <span class="math inline">\(M = \beta E\)</span> est constant. Si <span class="math inline">\(D\)</span> monte de <span class="math inline">\(\mu\)</span> par an, <span class="math inline">\(R\)</span> baisse de <span class="math inline">\(\mu\)</span> par an : <span class="math inline">\(R_t = R_0 - \mu t\)</span>.</p>
+<p><em>Après la course.</em> <span class="math inline">\(R = 0\)</span>, donc <span class="math inline">\(M = D\)</span>, qui monte de <span class="math inline">\(\mu\)</span> par an. On cherche un prix qui monte régulièrement : <span class="math inline">\(\dot{E} = \mu/\beta\)</span> convient, avec <span class="math inline">\(\beta E = D + k\,\mu\)</span>.</p>
+<p><em>Le jour de la course.</em> Le prix ne peut pas sauter : un saut vers le haut serait un gain sûr, et l’on aurait couru plus tôt ; un saut vers le bas serait une perte sûre, et l’on aurait attendu. Donc <span class="math inline">\(\beta E\)</span> est le même avant et après : <span class="math inline">\(R_T + D_T = D_T + k\,\mu\)</span>. Ainsi <span class="math inline">\(R_T = k\,\mu\)</span>, et <span class="math inline">\(R_0 - \mu T = k\,\mu\)</span> donne <span class="math inline">\(T\)</span>.</p>
+</div>
+<div id="exm-tc-course" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.5 (Sept ans, pas neuf)</strong></span> (Le coffre du chapitre 5.) <span class="math inline">\(R_0 = 45\)</span>, <span class="math inline">\(\mu = 5\)</span> et <span class="math inline">\(k = 2\)</span> ans. Quand court-on ? Que reste-t-il dans le coffre à cet instant ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(T = 45/5 - 2 = 7\)</span> ans. Il reste <span class="math inline">\(k\,\mu = 2 \times 5 = 10\)</span>, qui partent en un jour.</p>
+<p><strong>Résultat.</strong> Vu de l’extérieur, c’est une panique : le matin, il y avait encore deux ans de réserves ; le soir, plus rien (<a href="#fig-tc-course" class="quarto-xref">figure&nbsp;<span>6.3</span></a>). Et pourtant, dans ce modèle, personne n’est fou et personne ne complote. Chacun fait un calcul juste. La cause n’est pas la foule. C’est le <span class="math inline">\(5\)</span> par an que personne n’a corrigé.</p>
+<div id="fig-tc-course" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tc-course-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/7defb8052d.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tc-course-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: La course de l’année <span class="math inline">\(7\)</span>. Le coffre saute de <span class="math inline">\(10\)</span> à <span class="math inline">\(0\)</span>. Le prix, lui, ne saute pas : il commence à monter, de <span class="math inline">\(5\)</span> par an.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="et-si-lon-courait-parce-que-les-autres-courent" class="level3" data-number="6.4.3">
+<h3 data-number="6.4.3" class="anchored" data-anchor-id="et-si-lon-courait-parce-que-les-autres-courent"><span class="header-section-number">6.4.3</span> Et si l’on courait parce que les autres courent ?</h3>
+<p>Dans le modèle de Krugman, le coffre finit toujours par se vider. Mais un coffre sain peut-il être emporté ? Maurice Obstfeld a proposé un jeu très simple <span class="citation" data-cites="Obstfeld1996">(<a href="../references.html#ref-Obstfeld1996" role="doc-biblioref">Obstfeld, 1996</a>)</span>.</p>
+<p>Le coffre contient <span class="math inline">\(10\)</span> dollars. Deux gros acheteurs peuvent chacun en demander <span class="math inline">\(6\)</span>. Demander coûte <span class="math inline">\(100\)</span> dinars de frais. Si le coffre est vidé, le dollar passe de <span class="math inline">\(100\)</span> à <span class="math inline">\(150\)</span> dinars.</p>
+<div id="exm-tc-jeu" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.6 (Courir ou attendre)</strong></span> (Un coffre de <span class="math inline">\(10\)</span>.) Écrire le tableau des gains, en centaines de dinars.</p>
+</div>
+<p><strong>Résolution.</strong> <em>Un seul court.</em> Il prend <span class="math inline">\(6\)</span>, il en reste <span class="math inline">\(4\)</span>, le prix tient : il a perdu ses frais, <span class="math inline">\(-1\)</span>. <em>Les deux courent.</em> Chacun obtient <span class="math inline">\(5\)</span> dollars, gagne <span class="math inline">\(5 \times 50 = 250\)</span> dinars et paie <span class="math inline">\(100\)</span> : <span class="math inline">\(+1{,}5\)</span>. <em>Personne ne court.</em> Zéro.</p>
+<p><span class="math display">\[
+\begin{array}{c|cc}
+&amp; \text{l'autre attend} &amp; \text{l'autre court}\\ \hline
+\text{j'attends} &amp; (0,\;0) &amp; (0,\;-1)\\
+\text{je cours} &amp; (-1,\;0) &amp; (1{,}5,\;1{,}5)
+\end{array}
+\]</span></p>
+<p><strong>Résultat.</strong> Il y a <strong>deux</strong> équilibres. Si chacun croit que l’autre attend, tout le monde attend, et le coffre tient. Si chacun croit que l’autre court, tout le monde court, et le coffre est vide. Le même pays, le même coffre, les mêmes chiffres. Avec un coffre de <span class="math inline">\(20\)</span>, courir perd toujours. Avec un coffre de <span class="math inline">\(6\)</span>, un seul suffit à le vider, et l’on court à coup sûr. C’est <strong>entre les deux</strong> que les mots d’un ministre comptent.</p>
+</section>
+</section>
+<section id="sec-tc-resiste" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-tc-resiste"><span class="header-section-number">6.5</span> Ce qui résiste</h2>
+<section id="prévoir-le-change" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="prévoir-le-change"><span class="header-section-number">6.5.1</span> Prévoir le change</h3>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Battus par une règle sans idée
+</div>
+<p><strong>L’expérience.</strong> Au début des années 1980, Richard Meese et Kenneth Rogoff prennent les meilleurs modèles de change de l’époque. Ils leur donnent même un avantage : les vraies valeurs futures des prix, des revenus et des taux. Puis ils leur demandent de prévoir le change jusqu’à un an.</p>
+<p><strong>Le concurrent.</strong> Une règle qui tient en une phrase : « le change de demain sera celui d’aujourd’hui ».</p>
+<p><strong>Le résultat.</strong> Aucun modèle ne fait mieux que cette règle. Trente ans plus tard, Barbara Rossi relit tout ce qui a été écrit depuis : on fait parfois mieux, avec certaines variables, dans certains pays, à certaines dates. Mais rien qui marche partout.</p>
+<p><strong>Lien avec le chapitre.</strong> Ce n’est pas si étrange. Si <span class="math inline">\(E\)</span> contient déjà tout ce que l’on sait de demain (<a href="#prp-tc-uip" class="quarto-xref">proposition&nbsp;<span>6.1</span></a>), seule une <strong>nouvelle</strong> le fait bouger. Et une nouvelle ne se prévoit pas.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="MeeseRogoff1983">Meese et Rogoff (<a href="../references.html#ref-MeeseRogoff1983" role="doc-biblioref">1983</a>)</span> et <span class="citation" data-cites="Rossi2013">Rossi (<a href="../references.html#ref-Rossi2013" role="doc-biblioref">2013</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="un-dollar-deux-prix" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="un-dollar-deux-prix"><span class="header-section-number">6.5.2</span> Un dollar, deux prix</h3>
+<p>Il y a une autre façon de tenir un prix sans vider son coffre : ne pas vendre des dollars à tout le monde. La banque centrale garde le prix <strong>officiel</strong> bas, et choisit qui a le droit d’acheter. Les autres vont ailleurs.</p>
+<div id="def-tc-prime" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 6.6 (Prime de change parallèle)</strong></span> On note <span class="math inline">\(E^o\)</span> le prix officiel et <span class="math inline">\(E^p\)</span> le prix sur le marché parallèle. La <strong>prime</strong> est <span class="math inline">\(p = \dfrac{E^p}{E^o} - 1\)</span>.</p>
+</div>
+<div id="prp-tc-parallele" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.3 (Le prix parallèle n’est pas le « vrai » prix)</strong></span> La demande de dollars <span class="math inline">\(Q(E)\)</span> diminue quand <span class="math inline">\(E\)</span> monte, l’offre <span class="math inline">\(S(E)\)</span> augmente, et elles se croisent en <span class="math inline">\(\bar{E}\)</span>. L’État fixe <span class="math inline">\(E^o &lt; \bar{E}\)</span>. Si l’offre au prix officiel est la seule source de dollars, et si ceux-ci peuvent être revendus, le prix parallèle dépasse <span class="math inline">\(\bar{E}\)</span> : <span class="math display">\[E^o &lt; \bar{E} &lt; E^p .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Au prix <span class="math inline">\(E^o\)</span>, il n’arrive que <span class="math inline">\(S(E^o) &lt; S(\bar{E}) = Q(\bar{E})\)</span> dollars. Le prix parallèle est celui où la demande égale cette petite quantité : <span class="math inline">\(Q(E^p) = S(E^o) &lt; Q(\bar{E})\)</span>. Comme <span class="math inline">\(Q\)</span> est décroissante, <span class="math inline">\(E^p &gt; \bar{E}\)</span>.</p>
+</div>
+<div id="exm-tc-parallele" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.7 (Trois prix pour un dollar)</strong></span> (En millions de dollars.) <span class="math inline">\(Q = 120 - 0{,}4\,E\)</span> et <span class="math inline">\(S = 0{,}4\,E\)</span>. Calculer <span class="math inline">\(\bar{E}\)</span>. L’État fixe <span class="math inline">\(E^o = 100\)</span>. Quel est le prix parallèle, et la prime ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(120 - 0{,}4\,\bar{E} = 0{,}4\,\bar{E}\)</span> donne <span class="math inline">\(\bar{E} = 150\)</span>, avec <span class="math inline">\(60\)</span> millions échangés. À <span class="math inline">\(E^o = 100\)</span>, l’offre n’est que de <span class="math inline">\(40\)</span>, et la demande de <span class="math inline">\(80\)</span>. Prix parallèle : <span class="math inline">\(120 - 0{,}4\,E^p = 40\)</span>, donc <span class="math inline">\(E^p = 200\)</span>. Prime : <span class="math inline">\(100\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Le prix unique serait <span class="math inline">\(150\)</span> : ni <span class="math inline">\(100\)</span>, ni <span class="math inline">\(200\)</span>. Le prix officiel bas a découragé ceux qui apportent des dollars, et c’est cette rareté qui rend la rue si chère.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+« Le vrai prix du dinar, c’est celui de la rue »
+</div>
+<p><strong>L’erreur.</strong> Voir une prime de <span class="math inline">\(80\,\%\)</span> et conclure : « le dinar est surévalué de <span class="math inline">\(80\,\%\)</span>, il suffit de dévaluer d’autant. »</p>
+<p><strong>Pourquoi c’est une erreur.</strong> D’après la <a href="#prp-tc-parallele" class="quarto-xref">proposition&nbsp;<span>6.3</span></a>, le prix de la rue contient aussi la <strong>rareté</strong> que le rationnement crée. Il contient un risque, une marge, et la demande de ceux qui n’ont pas accès à la banque : voyageurs, étudiants, épargnants. Ce marché est petit à côté des importations payées au prix officiel.</p>
+<p><strong>Ce que l’on garde.</strong> Une prime qui dure est un signal : au prix officiel, il n’y a pas assez de devises pour tous. Elle dit qu’il manque quelque chose. Elle ne dit pas combien.</p>
+</div>
+</section>
+</section>
+<section id="sec-tc-algerie" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-tc-algerie"><span class="header-section-number">6.6</span> Application : l’Algérie</h2>
+<section id="le-dollar-à-la-banque" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="le-dollar-à-la-banque"><span class="header-section-number">6.6.1</span> Le dollar à la banque</h3>
+<p>La Banque d’Algérie ne laisse pas le dinar flotter seul. Elle dirige son prix. En 2024, écrit-elle, sa politique visait une <strong>appréciation</strong> du dinar <span class="citation" data-cites="BA2024">(<a href="../references.html#ref-BA2024" role="doc-biblioref">Banque d’Algérie, 2025</a>)</span>.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Le dollar en Algérie, 2021 à 2025
+</div>
+<div id="tbl-tc-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[45,11,11,11,11,11]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tc-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.1: Le dinar face au dollar
+</figcaption>
+<div aria-describedby="tbl-tc-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Prix officiel d’un dollar, en dinars (moyenne)</td>
+<td style="text-align: right;"><span class="math inline">\(135{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(142{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(135{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(134{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(131{,}6\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Inflation en Algérie, en %</td>
+<td style="text-align: right;"><span class="math inline">\(7{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}4\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Indice des prix aux États-Unis</td>
+<td style="text-align: right;"><span class="math inline">\(271{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(292{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(304{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(313{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(321{,}9\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prix du dollar selon la parité, base 2021</td>
+<td style="text-align: right;"><span class="math inline">\(135{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(136{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(143{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(145{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(143{,}3\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Sources : Banque mondiale, automne 2026, pour le change et l’inflation (2025 : estimation) <span class="citation" data-cites="BM2026">(<a href="../references.html#ref-BM2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span> ; Bureau of Labor Statistics, indice CPI-U, pour les États-Unis <span class="citation" data-cites="BLS2026">(<a href="../references.html#ref-BLS2026" role="doc-biblioref">Bureau of Labor Statistics, 2026</a>)</span>. Dernière ligne : calcul de l’auteur avec le <a href="#thm-tc-ppa" class="quarto-xref">théorème&nbsp;<span>6.1</span></a>.</p>
+</div>
+<div id="exm-tc-ppa-algerie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.8 (Où serait le dollar, si le change suivait les prix ?)</strong></span> Partir de <span class="math inline">\(135{,}1\)</span> dinars en 2021 et appliquer la parité relative jusqu’en 2025.</p>
+</div>
+<p><strong>Résolution.</strong> Prix algériens : <span class="math inline">\(1{,}093 \times 1{,}093 \times 1{,}040 \times 1{,}014 = 1{,}260\)</span>. Prix américains : <span class="math inline">\(321{,}9/271{,}0 = 1{,}188\)</span>. Donc <span class="math inline">\(135{,}1 \times 1{,}260/1{,}188 = 143{,}3\)</span> dinars.</p>
+<p><strong>Résultat.</strong> Le dollar officiel valait <span class="math inline">\(131{,}6\)</span> : environ <span class="math inline">\(8\,\%\)</span> de moins. Face au dollar, le dinar est donc devenu <strong>plus cher</strong> en termes réels depuis 2021 (<a href="#fig-tc-algerie" class="quarto-xref">figure&nbsp;<span>6.4</span></a>). Attention à la base : on ne sait pas si 2021 était une « bonne » année. La règle mesure un chemin, non un juste prix.</p>
+<div id="fig-tc-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tc-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/6213c501e2.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tc-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: Le prix officiel et la règle des prix se séparent à partir de 2023.
+</figcaption>
+</figure>
+</div>
+<p>Face à tous ses partenaires, l’histoire de 2025 est un peu différente. En un an, le dollar officiel est passé de <span class="math inline">\(135{,}6\)</span> à <span class="math inline">\(130{,}3\)</span> dinars, mais l’euro de <span class="math inline">\(140{,}1\)</span> à <span class="math inline">\(151{,}3\)</span>. Le taux de change effectif réel est descendu de <span class="math inline">\(108{,}8\)</span> à <span class="math inline">\(104{,}0\)</span> <span class="citation" data-cites="BM2026">(<a href="../references.html#ref-BM2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span> : dans la convention de la Banque mondiale, le dinar s’est un peu <strong>affaibli</strong>. Une monnaie peut monter et baisser la même année. Il faut dire face à qui.</p>
+</section>
+<section id="le-dollar-au-square" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="le-dollar-au-square"><span class="header-section-number">6.6.2</span> Le dollar au square</h3>
+<p>À Alger, le marché parallèle a une adresse connue de tous : le square Port-Saïd. Il n’est pas autorisé, et ses prix ne sont pas publiés par un organisme officiel. On emploie ici les moyennes de la Banque mondiale et un relevé de presse.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+La banque et la rue
+</div>
+<div id="tbl-tc-square" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[37,20,25,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tc-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.2: Deux prix pour la même monnaie, en dinars
+</figcaption>
+<div aria-describedby="tbl-tc-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 20%">
+<col style="width: 25%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Prix officiel</th>
+<th style="text-align: right;">Au square, à la vente</th>
+<th style="text-align: right;">Prime</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dollar, moyenne 2024</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(70\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dollar, moyenne 2025</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(79\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Euro, moyenne 2024</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(71\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Euro, moyenne 2025</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><span class="math inline">\(72\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dollar, 23 décembre 2026</td>
+<td style="text-align: right;"><span class="math inline">\(139{,}90\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(254\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(82\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Euro, 23 décembre 2026</td>
+<td style="text-align: right;"><span class="math inline">\(149{,}96\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(278\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(85\,\%\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Sources : moyennes, Banque mondiale <span class="citation" data-cites="BM2026">(<a href="../references.html#ref-BM2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span> ; 23 décembre 2026, Banque d’Algérie pour l’officiel <span class="citation" data-cites="BAchange2026">(<a href="../references.html#ref-BAchange2026" role="doc-biblioref">Banque d’Algérie, 2026</a>)</span>, relevé de Maghreb Émergent pour le square <span class="citation" data-cites="MaghrebEmergentSquare2026">(<a href="../references.html#ref-MaghrebEmergentSquare2026" role="doc-biblioref">Maghreb Émergent, 2026</a>)</span>. Les primes de décembre sont calculées sur le prix de vente.</p>
+</div>
+<div id="exm-tc-four" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.9 (Le four de Yamina, au prix de décembre 2026)</strong></span> (Les deux guichets.) Le four coûte <span class="math inline">\(1\,000\)</span> dollars. Combien paie-t-elle à la banque ? Et au square ?</p>
+</div>
+<p><strong>Résolution.</strong> À la banque : <span class="math inline">\(1\,000 \times 139{,}90 = 139\,900\)</span> dinars. Au square : <span class="math inline">\(1\,000 \times 254 = 254\,000\)</span>.</p>
+<p><strong>Résultat.</strong> L’écart est de <span class="math inline">\(114\,100\)</span> dinars. Si elle a le droit d’importer par sa banque, ce droit vaut presque un second four. Voilà pourquoi une autorisation d’importer est si recherchée, et si surveillée.</p>
+<p>La Banque mondiale explique la hausse de la prime par une demande de devises qui dépasse durablement l’offre <span class="citation" data-cites="BM2026">(<a href="../references.html#ref-BM2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>. C’est l’histoire de la <a href="#prp-tc-parallele" class="quarto-xref">proposition&nbsp;<span>6.3</span></a>. Le même mécanisme peut toucher les envois des émigrés : cent euros valent <span class="math inline">\(27\,600\)</span> dinars au square, et <span class="math inline">\(14\,996\)</span> à la banque. Celui qui les envoie par la rue aide mieux sa mère, et le coffre n’en voit rien. Les transferts officiels sont peut-être plus petits que les vrais pour cette raison ; nous n’avons pas de chiffre pour le mesurer.</p>
+</section>
+<section id="et-si-lon-dévaluait" class="level3" data-number="6.6.3">
+<h3 data-number="6.6.3" class="anchored" data-anchor-id="et-si-lon-dévaluait"><span class="header-section-number">6.6.3</span> Et si l’on dévaluait ?</h3>
+<p>La <a href="#prp-tc-petrole" class="quarto-xref">proposition&nbsp;<span>6.2</span></a> répond en partie. En 2024, <span class="math inline">\(92\,\%\)</span> des ventes de biens étaient des hydrocarbures, payés en dollars. Une dévaluation ne ferait presque rien vendre de plus. Elle réduirait les achats, en les rendant plus chers. Et chaque dinar ajouté au prix du dollar donnerait environ <span class="math inline">\(45\)</span> milliards de dinars de plus pour les mêmes <span class="math inline">\(45{,}2\)</span> milliards de dollars d’hydrocarbures.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que cela apprend.</strong> Le coffre du chapitre 5 et le prix de ce chapitre sont une seule histoire. En 2025, les réserves ont perdu <span class="math inline">\(15{,}9\)</span> milliards pendant que le dollar officiel baissait. Quand on garde un prix bas, c’est la quantité qui s’ajuste : le coffre, ou la file d’attente.</p>
+<p><strong>Ce que cela ne dit pas.</strong> Que faut-il faire ? Une dévaluation renchérit la farine, donc le pain. Le rationnement protège certains prix, mais crée une prime et des passe-droits. Le modèle montre les coûts de chaque voie. Le choix entre elles n’est pas une question de calcul seulement.</p>
+</div>
+<p><strong>Ce que l’on ne peut pas appliquer.</strong> Les parités de la <a href="#sec-tc-parite" class="quarto-xref"><span>section 6.2</span></a> supposent que l’argent circule librement. En Algérie, un épargnant ne peut pas placer ses dinars à New York. Comparer les taux d’intérêt des deux pays n’explique donc pas le dinar officiel.</p>
+</section>
+</section>
+<section id="sec-tc-code" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="sec-tc-code"><span class="header-section-number">6.7</span> Vérifier en R, puis en Python</h2>
+<p>Les calculs sont faits. Le code les vérifie, puis il cherche seul le jour où la courbe en J repasse à son niveau de départ. R n’a besoin d’aucun paquet ; Python n’utilise que NumPy.</p>
+<section id="en-r" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">6.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>E <span class="ot">&lt;-</span> <span class="dv">100</span>; P <span class="ot">&lt;-</span> <span class="dv">6000</span>; Petr <span class="ot">&lt;-</span> <span class="dv">80</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">q =</span> E <span class="sc">*</span> Petr <span class="sc">/</span> P, <span class="at">ppa =</span> P <span class="sc">/</span> Petr)       <span class="co"># attendu : 1.33 75</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Ea <span class="ot">&lt;-</span> E <span class="sc">*</span> <span class="fl">1.08</span> <span class="sc">/</span> <span class="fl">1.03</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(Ea, Ea <span class="sc">*</span> <span class="fl">1.03</span> <span class="sc">/</span> <span class="fl">1.10</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="dv">115</span> <span class="sc">*</span> <span class="fl">1.03</span> <span class="sc">/</span> <span class="fl">1.08</span>), <span class="dv">1</span>)            <span class="co"># attendu : 104.9 98.2 109.7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        q       ppa 
+ 1.333333 75.000000 
+[1] 104.9  98.2 109.7</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>solde <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {                    <span class="co"># t : années après la dévaluation</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>t)                        <span class="co"># part de l'ajustement déjà faite</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dv">40</span> <span class="sc">*</span> <span class="fl">1.1</span><span class="sc">^</span>(.<span class="dv">9</span> <span class="sc">*</span> s) <span class="sc">-</span> <span class="fl">1.1</span> <span class="sc">*</span> <span class="dv">50</span> <span class="sc">*</span> <span class="fl">1.1</span><span class="sc">^</span>(<span class="sc">-</span>.<span class="dv">7</span> <span class="sc">*</span> s)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">solde</span>(<span class="fu">c</span>(<span class="dv">0</span>, .<span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>)), <span class="dv">1</span>)        <span class="co"># attendu : -15 -12.2 -10.5 -8.8 -8</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>t0 <span class="ot">&lt;-</span> <span class="fu">uniroot</span>(<span class="cf">function</span>(t) <span class="fu">solde</span>(t) <span class="sc">+</span> <span class="dv">10</span>, <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>))<span class="sc">$</span>root</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">12</span> <span class="sc">*</span> t0, <span class="dv">1</span>)                         <span class="co"># attendu : 14.5 mois</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -15.0 -12.2 -10.5  -8.8  -8.0
+[1] 14.5</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>officiel <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">135.1</span>, <span class="fl">142.0</span>, <span class="fl">135.8</span>, <span class="fl">134.1</span>, <span class="fl">131.6</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>dz <span class="ot">&lt;-</span> <span class="fu">cumprod</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">1.093</span>, <span class="fl">1.093</span>, <span class="fl">1.040</span>, <span class="fl">1.014</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>us <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">270.970</span>, <span class="fl">292.655</span>, <span class="fl">304.702</span>, <span class="fl">313.689</span>, <span class="fl">321.943</span>) <span class="sc">/</span> <span class="fl">270.970</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>parite <span class="ot">&lt;-</span> <span class="fl">135.1</span> <span class="sc">*</span> dz <span class="sc">/</span> us</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(parite, <span class="dv">1</span>)                   <span class="co"># attendu : 135.1 136.7 143.5 145 143.3</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (officiel <span class="sc">/</span> parite <span class="sc">-</span> <span class="dv">1</span>)[<span class="dv">5</span>], <span class="dv">1</span>)      <span class="co"># attendu : -8.1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 135.1 136.7 143.5 145.0 143.3
+[1] -8.1</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="6.7.2">
+<h3 data-number="6.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">6.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> course(R0, mu, k):</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Date de la course, et ce qui restait dans le coffre."""</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> R0 <span class="op">/</span> mu <span class="op">-</span> k, k <span class="op">*</span> mu</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(course(<span class="dv">45</span>, <span class="dv">5</span>, <span class="dv">2</span>))                      <span class="co"># attendu : (7.0, 10)</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> jeu(coffre, demande<span class="op">=</span><span class="dv">6</span>, hausse<span class="op">=</span><span class="fl">.5</span>, frais<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Gains : seul à courir, puis tous les deux."""</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    seul <span class="op">=</span> demande <span class="op">*</span> hausse <span class="op">*</span> (coffre <span class="op">&lt;=</span> demande) <span class="op">-</span> frais</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    deux <span class="op">=</span> <span class="bu">min</span>(demande, coffre <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    ensemble <span class="op">=</span> deux <span class="op">*</span> hausse <span class="op">*</span> (coffre <span class="op">&lt;=</span> <span class="dv">2</span> <span class="op">*</span> demande) <span class="op">-</span> frais</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> seul, ensemble</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> coffre <span class="kw">in</span> (<span class="dv">6</span>, <span class="dv">10</span>, <span class="dv">20</span>):</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(coffre, jeu(coffre))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(7.0, 10)
+6 (2.0, 0.5)
+10 (-1.0, 1.5)
+20 (-1.0, -1.0)</code></pre>
+</div>
+</div>
+<p>Avec <span class="math inline">\(6\)</span>, courir gagne dans les deux cas. Avec <span class="math inline">\(20\)</span>, courir perd dans les deux cas. Avec <span class="math inline">\(10\)</span>, cela dépend de l’autre.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>officiel <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>offre <span class="op">=</span> <span class="fl">.4</span> <span class="op">*</span> officiel                        <span class="co"># dollars vendus à la banque</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>unique, rue <span class="op">=</span> <span class="dv">120</span> <span class="op">/</span> <span class="fl">.8</span>, (<span class="dv">120</span> <span class="op">-</span> offre) <span class="op">/</span> <span class="fl">.4</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(unique), <span class="bu">round</span>(rue), <span class="ss">f"</span><span class="sc">{</span>rue <span class="op">/</span> officiel <span class="op">-</span> <span class="dv">1</span><span class="sc">:.0%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>150 200 100%</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-tc-synthese" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="sec-tc-synthese"><span class="header-section-number">6.8</span> Synthèse</h2>
+<div id="tbl-tc-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[29,29,23,19]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tc-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.3: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-tc-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 23%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Où va le change en dix ans ?</td>
+<td style="text-align: left;">il suit l’écart des prix</td>
+<td style="text-align: left;"><span class="math inline">\(q\)</span> constant</td>
+<td style="text-align: left;"><a href="#thm-tc-ppa" class="quarto-xref">théorème&nbsp;<span>6.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pourquoi bouge-t-il ce matin ?</td>
+<td style="text-align: left;">parce que demain a changé</td>
+<td style="text-align: left;">l’argent circule</td>
+<td style="text-align: left;"><a href="#prp-tc-uip" class="quarto-xref">proposition&nbsp;<span>6.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dévaluer aide-t-il ?</td>
+<td style="text-align: left;">si <span class="math inline">\(\eta_X + \eta_M &gt; 1\)</span></td>
+<td style="text-align: left;">commerce équilibré</td>
+<td style="text-align: left;"><a href="#thm-tc-ml" class="quarto-xref">théorème&nbsp;<span>6.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Et avec du pétrole ?</td>
+<td style="text-align: left;">oui, en achetant moins</td>
+<td style="text-align: left;">ventes en dollars</td>
+<td style="text-align: left;"><a href="#prp-tc-petrole" class="quarto-xref">proposition&nbsp;<span>6.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quand le coffre lâche-t-il ?</td>
+<td style="text-align: left;"><span class="math inline">\(T = R_0/\mu - k\)</span></td>
+<td style="text-align: left;">on voit venir</td>
+<td style="text-align: left;"><a href="#thm-tc-course" class="quarto-xref">théorème&nbsp;<span>6.4</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">La rue dit-elle le vrai prix ?</td>
+<td style="text-align: left;">non, elle est au-dessus</td>
+<td style="text-align: left;">rationnement</td>
+<td style="text-align: left;"><a href="#prp-tc-parallele" class="quarto-xref">proposition&nbsp;<span>6.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Le change réel compare des paniers, pas des billets.</li>
+<li>Le change regarde devant lui : une nouvelle sur demain change le prix d’aujourd’hui.</li>
+<li>Dévaluer coûte tout de suite et rapporte plus tard, si les quantités bougent assez.</li>
+<li>Tenir un prix, c’est ouvrir son coffre, ou fermer un guichet.</li>
+<li>On court avant que le coffre soit vide.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Le four coûte toujours <span class="math inline">\(1\,000\)</span> dollars. Son prix en dinars change parce que le prix du dollar change : lentement avec les prix des deux pays, vite avec les nouvelles, et d’un coup quand un coffre lâche. Et il a deux prix le même jour parce que, au prix officiel, il n’y a pas assez de dollars pour tout le monde.</p>
+<p><strong>Ce qui n’est pas établi.</strong> On a fait bouger le change sans demander ce que devient le revenu. Si l’État construit une route, le dollar monte-t-il ou baisse-t-il ? La route a-t-elle le même effet quand l’argent traverse les frontières ? Et peut-on tenir son change, laisser circuler l’argent, et choisir son taux d’intérêt, les trois à la fois ? C’est l’objet du chapitre 7, « Mundell-Fleming ».</p>
+</section>
+<section id="sec-tc-questions" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="sec-tc-questions"><span class="header-section-number">6.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>« Le taux de change est passé de <span class="math inline">\(130\)</span> à <span class="math inline">\(140\)</span>. » Le dinar est-il plus fort ou plus faible ?</li>
+<li>Le dollar monte de <span class="math inline">\(5\,\%\)</span>, et les prix du pays aussi. À l’étranger, les prix ne bougent pas. Que devient le change réel ?</li>
+<li>Pourquoi une annonce sur l’an prochain fait-elle bouger le change ce matin ?</li>
+<li>Un pays dévalue, et son déficit augmente pendant six mois. La politique a-t-elle échoué ?</li>
+<li>Dans le modèle de Krugman, qui est responsable de la course ?</li>
+<li>La prime du marché parallèle tombe à zéro. Est-ce forcément une bonne nouvelle pour le coffre ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Plus faible : il faut plus de dinars pour un dollar.</li>
+<li>Rien : <span class="math inline">\(q = E P^*/P\)</span>, et <span class="math inline">\(E\)</span> et <span class="math inline">\(P\)</span> montent ensemble.</li>
+<li>Parce que l’on compare aujourd’hui deux placements, et que l’un se termine l’an prochain (<a href="#prp-tc-uip" class="quarto-xref">proposition&nbsp;<span>6.1</span></a>).</li>
+<li>Pas forcément : c’est la première branche du J. Il faut attendre que les quantités bougent.</li>
+<li>Le crédit <span class="math inline">\(\mu\)</span> qui vide le coffre. La course en fixe seulement la date.</li>
+<li>Non. Elle peut être nulle parce que le prix officiel a rejoint l’autre, ou parce que le coffre s’est ouvert à tous, et se vide.</li>
+</ol>
+</section>
+<section id="sec-tc-exercices" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="sec-tc-exercices"><span class="header-section-number">6.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="6.10.1">
+<h3 data-number="6.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">6.10.1</span> Démontrer</h3>
+<div id="exr-tc-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.1 (Trois monnaies)</strong></span> Un dollar vaut <span class="math inline">\(E_{d}\)</span> dinars, un euro <span class="math inline">\(E_{e}\)</span> dinars, et un euro <span class="math inline">\(x\)</span> dollars. Montrer que <span class="math inline">\(E_{e} = x\,E_{d}\)</span> si l’on peut tout échanger librement et sans frais.</p>
+</div>
+<p><strong>Solution.</strong> Si <span class="math inline">\(E_{e} &gt; x\,E_{d}\)</span>, on part de <span class="math inline">\(x\)</span> dollars, qui coûtent <span class="math inline">\(x\,E_{d}\)</span> dinars. On les change contre un euro, que l’on vend <span class="math inline">\(E_{e}\)</span> dinars. Le gain est sûr, et l’on recommence. De même dans l’autre sens. Il ne reste que l’égalité.</p>
+<div id="exr-tc-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.2 (Cinquante n’est pas cinquante)</strong></span> Le dollar monte de <span class="math inline">\(x\)</span> en dinars. Montrer que le dinar perd <span class="math inline">\(\dfrac{x}{1 + x}\)</span> de sa valeur en dollars. Calculer pour <span class="math inline">\(x = 50\,\%\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Un dinar valait <span class="math inline">\(1/E\)</span> dollar, il vaut <span class="math inline">\(\dfrac{1}{E(1 + x)}\)</span>. La baisse relative est <span class="math inline">\(1 - \dfrac{1}{1 + x} = \dfrac{x}{1 + x}\)</span>. Pour <span class="math inline">\(50\,\%\)</span> : <span class="math inline">\(33\,\%\)</span>. Un journal peut donc écrire l’un ou l’autre sans mentir.</p>
+<div id="exr-tc-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.3 (Le coiffeur)</strong></span> Un panier contient une part <span class="math inline">\(a\)</span> de biens qui voyagent, au même prix partout, et une part <span class="math inline">\(1 - a\)</span> de services qui ne voyagent pas. Le prix du panier est la moyenne, avec ces poids, des deux prix. En monnaie commune, le bien coûte <span class="math inline">\(1\)</span> partout ; le service coûte <span class="math inline">\(s\)</span> au pays et <span class="math inline">\(s^* &gt; s\)</span> à l’étranger. Montrer que <span class="math inline">\(q &gt; 1\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(q = \dfrac{a + (1 - a)\,s^*}{a + (1 - a)\,s} &gt; 1\)</span>, car <span class="math inline">\(s^* &gt; s\)</span>. Le pays où le travail est moins payé paraît bon marché, sans que rien ne soit déréglé. C’est pourquoi la version absolue du <a href="#thm-tc-ppa" class="quarto-xref">théorème&nbsp;<span>6.1</span></a> est fausse même quand le commerce est libre.</p>
+<div id="exr-tc-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.4 (Tout l’avenir en un prix)</strong></span> La parité non couverte tient chaque année, avec des taux constants. Montrer que <span class="math inline">\(E_0 = E^a_n \left(\dfrac{1 + i^*}{1 + i}\right)^{\! n}\)</span>. Que fait une hausse de <span class="math inline">\(i\)</span> d’un point pendant <span class="math inline">\(n\)</span> ans ?</p>
+</div>
+<p><strong>Solution.</strong> On applique la formule <span class="math inline">\(n\)</span> fois. Si le point d’arrivée <span class="math inline">\(E^a_n\)</span> ne change pas, une hausse d’un point fait baisser <span class="math inline">\(E_0\)</span> d’environ <span class="math inline">\(n\,\%\)</span>. Le change réagit donc bien plus à une hausse <strong>durable</strong> qu’à une hausse d’un mois.</p>
+<div id="exr-tc-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.5 (Partir d’un déficit)</strong></span> Le commerce n’est plus équilibré : <span class="math inline">\(X &lt; q\,M\)</span>. Montrer que la dévaluation améliore <span class="math inline">\(B\)</span>, en dinars, si et seulement si <span class="math inline">\(\eta_X\,\dfrac{X}{q\,M} + \eta_M &gt; 1\)</span>. Est-ce plus facile ou plus difficile ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(B'(q) = M\left(\eta_X \dfrac{X}{q\,M} + \eta_M - 1\right)\)</span>. Plus difficile : la fraction est plus petite que <span class="math inline">\(1\)</span>. La facture porte sur tous les achats, et les ventes sont petites. Dans l’<a href="#exm-tc-devaluer" class="quarto-xref">exemple&nbsp;<span>6.4</span></a>, <span class="math inline">\(0{,}9 \times 0{,}8 + 0{,}7 = 1{,}42\)</span> : la condition tient.</p>
+<div id="exr-tc-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.6 (Un peu de pétrole)</strong></span> Les ventes sont faites de pétrole, <span class="math inline">\(H\)</span> en dollars, et de dattes, <span class="math inline">\(X(q)\)</span> en dinars. Le solde est <span class="math inline">\(B = q\,H + X(q) - q\,M(q)\)</span>. On part de <span class="math inline">\(B = 0\)</span> et l’on note <span class="math inline">\(h = H/M\)</span> la part du pétrole. Trouver la condition pour que dévaluer améliore <span class="math inline">\(B\)</span>. Que devient-elle avec <span class="math inline">\(h = 0\)</span> ? <span class="math inline">\(h = 0{,}92\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(B' = H + \eta_X \dfrac{X}{q} - M + \eta_M M\)</span>, et <span class="math inline">\(\dfrac{X}{q} = M - H\)</span>. On divise par <span class="math inline">\(M\)</span> : la condition est <span class="math inline">\(h + (1 - h)\,\eta_X + \eta_M &gt; 1\)</span>. Avec <span class="math inline">\(h = 0\)</span>, c’est Marshall-Lerner. Avec <span class="math inline">\(h = 0{,}92\)</span>, il suffit de <span class="math inline">\(\eta_M &gt; 0{,}08\,(1 - \eta_X)\)</span> : presque rien. Mais presque tout vient alors des achats que l’on ne fait plus.</p>
+<div id="exr-tc-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.7 (Emprunter pour tenir)</strong></span> Dans le <a href="#thm-tc-course" class="quarto-xref">théorème&nbsp;<span>6.4</span></a>, la banque centrale emprunte <span class="math inline">\(L\)</span> de devises et les met au coffre. De combien la course est-elle retardée ? La taille de la course change-t-elle ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(T\)</span> augmente de <span class="math inline">\(L/\mu\)</span>. La course emporte toujours <span class="math inline">\(k\,\mu\)</span>. Emprunter achète du temps, au prix du marché. Seul <span class="math inline">\(\mu\)</span> change la fin de l’histoire : si <span class="math inline">\(\mu \to 0\)</span>, <span class="math inline">\(T \to \infty\)</span>.</p>
+<div id="exr-tc-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.8 (Quand un coffre est-il à l’abri ?)</strong></span> Dans le jeu de l’<a href="#exm-tc-jeu" class="quarto-xref">exemple&nbsp;<span>6.6</span></a>, le coffre contient <span class="math inline">\(R\)</span>, chacun demande <span class="math inline">\(d\)</span>, le dollar monte de <span class="math inline">\(g\)</span> (en proportion) si le coffre est vidé, et les frais sont <span class="math inline">\(f\)</span>, avec <span class="math inline">\(g\,R/2 &gt; f\)</span>. Trouver les valeurs de <span class="math inline">\(R\)</span> qui donnent un seul équilibre, ou deux.</p>
+</div>
+<p><strong>Solution.</strong> Si <span class="math inline">\(R &gt; 2d\)</span> : même à deux, on ne le vide pas ; courir donne <span class="math inline">\(-f\)</span> ; seul équilibre, attendre. Si <span class="math inline">\(R \le d\)</span> : un seul suffit, et gagne <span class="math inline">\(g\,R - f &gt; 0\)</span> ; à deux, chacun a <span class="math inline">\(g\,R/2 - f &gt; 0\)</span> ; on court toujours. Si <span class="math inline">\(d &lt; R \le 2d\)</span> : seul, on perd <span class="math inline">\(f\)</span> ; à deux, on gagne <span class="math inline">\(g\,R/2 - f &gt; 0\)</span> ; deux équilibres.</p>
+<div id="exr-tc-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.9 (La facture gonflée)</strong></span> Un importateur a droit au dollar officiel <span class="math inline">\(E^o\)</span>. Il déclare <span class="math inline">\(1\)</span> dollar d’achat de trop, paie la taxe de douane <span class="math inline">\(\tau\)</span> sur ce dollar, et revend le dollar au prix <span class="math inline">\(E^p\)</span>. Montrer que la fraude rapporte si et seulement si la prime <span class="math inline">\(p\)</span> dépasse <span class="math inline">\(\tau\)</span>. Conséquence pour les produits sans taxe ?</p>
+</div>
+<p><strong>Solution.</strong> Gain : <span class="math inline">\(E^p - E^o(1 + \tau) = E^o\,(p - \tau)\)</span>. Plus la prime est forte, plus la tentation l’est, et elle est la plus forte sur les produits <strong>exonérés</strong>, souvent les plus utiles : médicaments, farine, machines. Une prime élevée oblige donc à contrôler davantage, justement là où l’on voudrait aller vite. Et elle gonfle les importations mesurées.</p>
+</section>
+<section id="calculer" class="level3" data-number="6.10.2">
+<h3 data-number="6.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">6.10.2</span> Calculer</h3>
+<div id="exr-tc-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.10 (Lire un tableau de change)</strong></span> L’euro passe de <span class="math inline">\(140{,}1\)</span> à <span class="math inline">\(151{,}3\)</span> dinars, et le dollar de <span class="math inline">\(135{,}6\)</span> à <span class="math inline">\(130{,}3\)</span> (fin 2024, fin 2025). Calculer les deux variations du prix des devises, puis le prix d’un euro en dollars aux deux dates.</p>
+</div>
+<p><strong>Solution.</strong> Euro : <span class="math inline">\(+8{,}0\,\%\)</span>. Dollar : <span class="math inline">\(-3{,}9\,\%\)</span>. Un euro valait <span class="math inline">\(140{,}1/135{,}6 = 1{,}03\)</span> dollar, puis <span class="math inline">\(151{,}3/130{,}3 = 1{,}16\)</span>. C’est surtout l’euro qui a monté face au dollar, partout dans le monde. Le dinar est resté entre les deux.</p>
+<div id="exr-tc-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.11 (L’euro du square)</strong></span> Le 23 décembre 2026, calculer le prix d’un euro en dollars avec les prix officiels (<span class="math inline">\(149{,}96\)</span> et <span class="math inline">\(139{,}90\)</span>), puis avec les prix de vente du square (<span class="math inline">\(278\)</span> et <span class="math inline">\(254\)</span>). Au square, on achète l’euro du client à <span class="math inline">\(276\)</span>. Combien de dollars obtient-il pour un euro ?</p>
+</div>
+<p><strong>Solution.</strong> Officiel : <span class="math inline">\(1{,}072\)</span>. Square : <span class="math inline">\(278/254 = 1{,}094\)</span>. Avec un euro, le client reçoit <span class="math inline">\(276\)</span> dinars, donc <span class="math inline">\(276/254 = 1{,}087\)</span> dollar : un peu mieux que le cours mondial. L’égalité de l’<a href="#exr-tc-t1" class="quarto-xref">exercice&nbsp;<span>6.1</span></a> ne tient pas tout à fait, car la rue a ses frais, et l’on y préfère l’euro.</p>
+<div id="exr-tc-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.12 (Le prix du pain)</strong></span> Un pain coûte <span class="math inline">\(15\)</span> dinars à Béjaïa et <span class="math inline">\(1{,}20\)</span> euro à Marseille. Un euro vaut <span class="math inline">\(150\)</span> dinars. Calculer le change réel « en pains ». Et si l’euro coûte <span class="math inline">\(277\)</span> ? Pourquoi cet écart ne disparaît-il pas ? (Prix inventés.)</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(150 \times 1{,}2/15 = 12\)</span> pains, puis <span class="math inline">\(22{,}2\)</span>. Le pain ne traverse pas la mer, son prix est soutenu par l’État dans un pays et non dans l’autre, et le travail du boulanger n’a pas le même prix.</p>
+<div id="exr-tc-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.13 (À terme)</strong></span> <span class="math inline">\(E = 135\)</span>, <span class="math inline">\(i = 6\,\%\)</span>, <span class="math inline">\(i^* = 4\,\%\)</span>. Calculer le change à terme à un an. Une banque propose <span class="math inline">\(F = 140\)</span>. Comment en profiter, sur <span class="math inline">\(1\,000\)</span> dollars ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(F = 135 \times 1{,}06/1{,}04 = 137{,}6\)</span>. La banque paie trop bien le dollar futur. On emprunte <span class="math inline">\(135\,000\)</span> dinars, on achète <span class="math inline">\(1\,000\)</span> dollars, on les place : <span class="math inline">\(1\,040\)</span> dollars, vendus à terme <span class="math inline">\(145\,600\)</span> dinars. On rend <span class="math inline">\(135\,000 \times 1{,}06 = 143\,100\)</span>. Gain sûr : <span class="math inline">\(2\,500\)</span> dinars.</p>
+<div id="exr-tc-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.14 (Trop haut d’abord)</strong></span> Au départ, <span class="math inline">\(i = i^* = 5\,\%\)</span> et <span class="math inline">\(E = 100\)</span>. La banque centrale crée de la monnaie. Tout le monde attend un dollar à <span class="math inline">\(110\)</span> dans un an, et le taux <span class="math inline">\(i\)</span> tombe à <span class="math inline">\(3\,\%\)</span> pendant cette année. Calculer <span class="math inline">\(E\)</span> aujourd’hui.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(E = 110 \times 1{,}05/1{,}03 = 112{,}1\)</span>. Le dollar monte <strong>au-delà</strong> de son niveau d’arrivée, puis redescend vers <span class="math inline">\(110\)</span>. C’est la surréaction de Dornbusch <span class="citation" data-cites="Dornbusch1976">(<a href="../references.html#ref-Dornbusch1976" role="doc-biblioref">1976</a>)</span> : les prix des magasins bougent lentement, donc le change bouge trop.</p>
+<div id="exr-tc-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.15 (Un autre ministre)</strong></span> <span class="math inline">\(X = 80\)</span>, <span class="math inline">\(M = 80\)</span>, <span class="math inline">\(q = 1\)</span>. Les élasticités sont <span class="math inline">\(\eta_X = 0{,}3\)</span> et <span class="math inline">\(\eta_M = 0{,}5\)</span>. On dévalue de <span class="math inline">\(20\,\%\)</span>. Calculer <span class="math inline">\(B\)</span> avec des élasticités constantes. Et avec <span class="math inline">\(\eta_X = 1\)</span>, <span class="math inline">\(\eta_M = 0{,}8\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(X = 80 \times 1{,}2^{0{,}3} = 84{,}5\)</span> ; <span class="math inline">\(q M = 80 \times 1{,}2^{0{,}5} = 87{,}6\)</span> ; <span class="math inline">\(B = -3{,}1\)</span> : pire. Puis <span class="math inline">\(X = 96\)</span>, <span class="math inline">\(q M = 80 \times 1{,}2^{0{,}2} = 83{,}0\)</span> ; <span class="math inline">\(B = +13{,}0\)</span> : mieux. Les sommes sont <span class="math inline">\(0{,}8\)</span> et <span class="math inline">\(1{,}8\)</span>.</p>
+<div id="exr-tc-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.16 (Une autre course)</strong></span> <span class="math inline">\(R_0 = 60\)</span>, <span class="math inline">\(\mu = 8\)</span>, <span class="math inline">\(k = 1{,}5\)</span> an. Quand court-on, et combien reste-t-il ? Que se passe-t-il si l’État réduit <span class="math inline">\(\mu\)</span> à <span class="math inline">\(4\)</span> dès le départ ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(T = 7{,}5 - 1{,}5 = 6\)</span> ans, et il reste <span class="math inline">\(12\)</span>. Avec <span class="math inline">\(\mu = 4\)</span> : <span class="math inline">\(T = 15 - 1{,}5 = 13{,}5\)</span> ans, et il reste <span class="math inline">\(6\)</span>. Diviser <span class="math inline">\(\mu\)</span> par deux fait <strong>plus</strong> que doubler le temps.</p>
+<div id="exr-tc-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.17 (Ce que vaut un droit)</strong></span> Un voyageur algérien adulte peut acheter <span class="math inline">\(750\)</span> euros par an au prix officiel. Avec les prix du 23 décembre 2026 (officiel <span class="math inline">\(149{,}96\)</span> ; le square achète à <span class="math inline">\(276\)</span>), combien vaut ce droit ? Un million de personnes l’utilisent : combien d’euros sortent du coffre ?</p>
+</div>
+<p><strong>Solution.</strong> Il paie <span class="math inline">\(750 \times 149{,}96 = 112\,470\)</span> dinars des euros qui en valent <span class="math inline">\(207\,000\)</span> : le droit vaut environ <span class="math inline">\(94\,500\)</span> dinars. Pour un million de personnes : <span class="math inline">\(750\)</span> millions d’euros. Le montant de <span class="math inline">\(750\)</span> euros est en vigueur depuis juillet 2025, et il est versé sur une carte depuis juillet 2026 <span class="citation" data-cites="ExchangeDZ2026">(<a href="../references.html#ref-ExchangeDZ2026" role="doc-biblioref">ExchangeDZ, 2026</a>)</span>. Le million est inventé.</p>
+<div id="exr-tc-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.18 (Ouvrir un peu le guichet)</strong></span> On reprend <span class="math inline">\(Q = 120 - 0{,}4\,E\)</span> et <span class="math inline">\(S = 0{,}4\,E\)</span>, avec <span class="math inline">\(E^o = 100\)</span>. L’État porte le prix officiel à <span class="math inline">\(125\)</span>. Calculer le nouveau prix parallèle et la prime. Et si l’État garde <span class="math inline">\(100\)</span>, mais que des émigrés apportent <span class="math inline">\(10\)</span> millions directement dans la rue ?</p>
+</div>
+<p><strong>Solution.</strong> À <span class="math inline">\(125\)</span> : offre <span class="math inline">\(50\)</span>, donc <span class="math inline">\(E^p = 175\)</span> et la prime tombe de <span class="math inline">\(100\)</span> à <span class="math inline">\(40\,\%\)</span>. Le prix officiel <strong>monte</strong>, et celui de la rue <strong>baisse</strong>. Avec <span class="math inline">\(10\)</span> millions de plus dans la rue : <span class="math inline">\(120 - 0{,}4\,E^p = 50\)</span>, donc <span class="math inline">\(175\)</span> aussi, mais la prime est de <span class="math inline">\(75\,\%\)</span>, et le coffre ne reçoit rien.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="6.10.3">
+<h3 data-number="6.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">6.10.3</span> Sujets d’examen</h3>
+<div id="exr-tc-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.19 (Sujet 1 (1 h 30))</strong></span> Un pays fixe le dollar à <span class="math inline">\(E = 50\)</span>. Le même panier y coûte <span class="math inline">\(2\,000\)</span> et vaut <span class="math inline">\(50\)</span> dollars à l’étranger. Le coffre contient <span class="math inline">\(24\)</span> et perd <span class="math inline">\(3\)</span> par an ; la méfiance est <span class="math inline">\(k = 1\)</span> an. Le pays vend pour <span class="math inline">\(30\)</span> et achète pour <span class="math inline">\(30\)</span>, avec <span class="math inline">\(q = 1\)</span> comme base des volumes.</p>
+<ol type="1">
+<li>Calculer le change réel et le change de parité.</li>
+<li>Les prix montent de <span class="math inline">\(10\,\%\)</span> au pays et de <span class="math inline">\(2\,\%\)</span> à l’étranger. Que devient le change réel si <span class="math inline">\(E\)</span> reste fixe ?</li>
+<li>Quand la course a-t-elle lieu, et que reste-t-il dans le coffre ?</li>
+<li>Le pays dévalue de <span class="math inline">\(10\,\%\)</span>. Les élasticités sont <span class="math inline">\(\eta_X = 0{,}2\)</span> et <span class="math inline">\(\eta_M = 0{,}2\)</span> la première année, <span class="math inline">\(0{,}8\)</span> et <span class="math inline">\(0{,}6\)</span> ensuite. Calculer le solde commercial aux deux dates.</li>
+<li>Le gouvernement hésite entre dévaluer et réduire son crédit. Que lui dire ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> <em>1.</em> <span class="math inline">\(q = 50 \times 50/2\,000 = 1{,}25\)</span> ; parité : <span class="math inline">\(E = 40\)</span>.</p>
+<p><em>2.</em> <span class="math inline">\(q = 1{,}25 \times 1{,}02/1{,}10 = 1{,}16\)</span> : le pays devient plus cher, et vendra moins.</p>
+<p><em>3.</em> <span class="math inline">\(T = 24/3 - 1 = 7\)</span> ans, et il reste <span class="math inline">\(3\)</span>.</p>
+<p><em>4.</em> Première année : <span class="math inline">\(30 \times 1{,}1^{0{,}2} - 30 \times 1{,}1^{0{,}8} = 30{,}6 - 32{,}4 = -1{,}8\)</span>. Ensuite : <span class="math inline">\(30 \times 1{,}1^{0{,}8} - 30 \times 1{,}1^{0{,}4} = 32{,}4 - 31{,}2 = +1{,}2\)</span>.</p>
+<p><em>5.</em> Dévaluer corrige le prix, avec un délai et une facture au départ. Mais si le crédit continue de vider le coffre, les prix monteront, le change réel reviendra en arrière, et la course sera seulement déplacée. Réduire <span class="math inline">\(\mu\)</span> traite la cause, avec un coût sur la dépense et le revenu. Les deux peuvent aller ensemble.</p>
+<div id="exr-tc-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.20 (Sujet 2 : commentaire (1 h 30))</strong></span> « Le dollar vaut <span class="math inline">\(140\)</span> dinars à la banque et <span class="math inline">\(254\)</span> dans la rue. Il suffit de fixer le prix officiel à <span class="math inline">\(254\)</span> : le marché parallèle disparaîtra, nos exportations s’envoleront et nos réserves seront sauvées. » Discuter.</p>
+</div>
+<p><strong>Éléments de solution.</strong> <em>a.</em> Les deux prix sont ceux du 23 décembre 2026 ; la prime est de <span class="math inline">\(82\,\%\)</span>. <em>b.</em> <span class="math inline">\(254\)</span> n’est pas le prix unique : il contient la rareté créée par le rationnement (<a href="#prp-tc-parallele" class="quarto-xref">proposition&nbsp;<span>6.3</span></a>). Le prix d’équilibre est entre les deux, et on ne le connaît pas. <em>c.</em> Les exportations : <span class="math inline">\(92\,\%\)</span> d’hydrocarbures en 2024, vendus en dollars. La dévaluation n’en fait pas vendre plus (<a href="#prp-tc-petrole" class="quarto-xref">proposition&nbsp;<span>6.2</span></a>). Les autres ventes pourraient monter, mais elles partent de très bas, et il faut du temps. <em>d.</em> Les réserves : oui, elles baisseraient moins vite, parce que l’on importerait moins. <em>e.</em> Le coût : le prix en dinars des biens importés monterait jusqu’à <span class="math inline">\(82\,\%\)</span>. La farine, les médicaments et les pièces de machine sont dedans. L’inflation reprendrait une partie du gain, et le change réel reviendrait en arrière. <em>f.</em> Le budget : plus de dinars pour les mêmes dollars de pétrole ; c’est un impôt, qui ne dit pas son nom. <em>g.</em> L’attente : annoncer ou laisser deviner une dévaluation fait courir tout de suite. <em>h.</em> Conclusion : l’écart entre les deux prix est un vrai problème. Mais le réduire demande de savoir d’où vient le manque de devises, et qui paiera.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-BahmaniRatha2004" class="csl-entry" role="listitem">
+Bahmani-Oskooee, M., et Ratha, A. (2004). <span>The J-Curve: a literature review</span>. <em>Applied Economics</em>, <em>36</em>(13), 1377‑1398. <a href="https://doi.org/10.1080/0003684042000201794">https://doi.org/10.1080/0003684042000201794</a>
+</div>
+<div id="ref-Balassa1964" class="csl-entry" role="listitem">
+Balassa, B. (1964). <span>The Purchasing-Power Parity Doctrine: A Reappraisal</span>. <em>Journal of Political Economy</em>, <em>72</em>(6), 584‑596. <a href="https://doi.org/10.1086/258965">https://doi.org/10.1086/258965</a>
+</div>
+<div id="ref-BA2024" class="csl-entry" role="listitem">
+Banque d’Algérie. (2025). <em><span>Rapport annuel 2024 : évolution économique et monétaire</span></em>. Banque d’Algérie, Alger. <a href="https://www.bank-of-algeria.dz/stoodroa/2025/09/Rapport-2024-fr.pdf">https://www.bank-of-algeria.dz/stoodroa/2025/09/Rapport-2024-fr.pdf</a>
+</div>
+<div id="ref-BAchange2026" class="csl-entry" role="listitem">
+Banque d’Algérie. (2026). <em><span>Taux de change journalier</span></em>. 23 décembre. <a href="https://www.bank-of-algeria.dz/taux-de-change-journalier/">https://www.bank-of-algeria.dz/taux-de-change-journalier/</a>
+</div>
+<div id="ref-BM2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Algérie : rapport de suivi de la situation économique, automne 2026</span></em>. Banque mondiale, Washington. <a href="https://documents1.worldbank.org/curated/en/099808311172622288/pdf/IDU-db65407d-7545-4922-bc83-0d9fc34ee3be.pdf">https://documents1.worldbank.org/curated/en/099808311172622288/pdf/IDU-db65407d-7545-4922-bc83-0d9fc34ee3be.pdf</a>
+</div>
+<div id="ref-BLS2026" class="csl-entry" role="listitem">
+Bureau of Labor Statistics. (2026). <em><span>Consumer Price Index for All Urban Consumers (CPI-U), annual averages</span></em>. <a href="https://www.bls.gov/cpi/">https://www.bls.gov/cpi/</a>
+</div>
+<div id="ref-Cassel1918" class="csl-entry" role="listitem">
+Cassel, G. (1918). <span>Abnormal Deviations in International Exchanges</span>. <em>The Economic Journal</em>, <em>28</em>(112), 413‑415. <a href="https://doi.org/10.2307/2223329">https://doi.org/10.2307/2223329</a>
+</div>
+<div id="ref-Dornbusch1976" class="csl-entry" role="listitem">
+Dornbusch, R. (1976). <span>Expectations and Exchange Rate Dynamics</span>. <em>Journal of Political Economy</em>, <em>84</em>(6), 1161‑1176. <a href="https://doi.org/10.1086/260506">https://doi.org/10.1086/260506</a>
+</div>
+<div id="ref-Engel2014" class="csl-entry" role="listitem">
+Engel, C. (2014). <span>Exchange Rates and Interest Parity</span>. Dans <em><span>Handbook of International Economics</span></em> (Vol. 4, p. 453‑522). Elsevier. <a href="https://doi.org/10.1016/b978-0-444-54314-1.00008-2">https://doi.org/10.1016/b978-0-444-54314-1.00008-2</a>
+</div>
+<div id="ref-ExchangeDZ2026" class="csl-entry" role="listitem">
+ExchangeDZ. (2026). <em><span>Allocation touristique 2026 : 750&nbsp;€ sur une carte internationale</span></em>. En ligne. <a href="https://www.exchangedz.com/fr/guides/carte-internationale-allocation-touristique-algerie">https://www.exchangedz.com/fr/guides/carte-internationale-allocation-touristique-algerie</a>
+</div>
+<div id="ref-FrootThaler1990" class="csl-entry" role="listitem">
+Froot, K. A., et Thaler, R. H. (1990). <span>Anomalies: Foreign Exchange</span>. <em>Journal of Economic Perspectives</em>, <em>4</em>(3), 179‑192. <a href="https://doi.org/10.1257/jep.4.3.179">https://doi.org/10.1257/jep.4.3.179</a>
+</div>
+<div id="ref-GirtonRobinson" class="csl-entry" role="listitem">
+Girton College. (2025). <em><span>Joan Robinson: The Nobel Prize winner that never was</span></em>. Université de Cambridge, en ligne. <a href="https://www.girton.cam.ac.uk/news/joan-robinson">https://www.girton.cam.ac.uk/news/joan-robinson</a>
+</div>
+<div id="ref-Gopinath2020" class="csl-entry" role="listitem">
+Gopinath, G., Boz, E., Casas, C., Díez, F. J., Gourinchas, P.-O., et Plagborg-Møller, M. (2020). <span>Dominant Currency Paradigm</span>. <em>American Economic Review</em>, <em>110</em>(3), 677‑719. <a href="https://doi.org/10.1257/aer.20171201">https://doi.org/10.1257/aer.20171201</a>
+</div>
+<div id="ref-Keynes1923" class="csl-entry" role="listitem">
+Keynes, J. M. (1923). <em><span>A Tract on Monetary Reform</span></em>. Macmillan.
+</div>
+<div id="ref-Krugman1979" class="csl-entry" role="listitem">
+Krugman, P. (1979). <span>A Model of Balance-of-Payments Crises</span>. <em>Journal of Money, Credit and Banking</em>, <em>11</em>(3), 311‑325. <a href="https://doi.org/10.2307/1991793">https://doi.org/10.2307/1991793</a>
+</div>
+<div id="ref-Magee1973" class="csl-entry" role="listitem">
+Magee, S. P. (1973). <span>Currency Contracts, Pass-Through, and Devaluation</span>. <em>Brookings Papers on Economic Activity</em>, <em>1973</em>(1), 303‑325. <a href="https://doi.org/10.2307/2534091">https://doi.org/10.2307/2534091</a>
+</div>
+<div id="ref-MaghrebEmergentSquare2026" class="csl-entry" role="listitem">
+Maghreb Émergent. (2026). <em><span>Devise Algérie : taux de change du marché noir (square) et officiel</span></em>. Relevé du 23 décembre. <a href="https://www.maghrebemergent.com/devise-algerie-marche-noir/">https://www.maghrebemergent.com/devise-algerie-marche-noir/</a>
+</div>
+<div id="ref-MeeseRogoff1983" class="csl-entry" role="listitem">
+Meese, R. A., et Rogoff, K. (1983). <span>Empirical Exchange Rate Models of the Seventies: Do They Fit Out of Sample?</span> <em>Journal of International Economics</em>, <em>14</em>(1-2), 3‑24. <a href="https://doi.org/10.1016/0022-1996(83)90017-x">https://doi.org/10.1016/0022-1996(83)90017-x</a>
+</div>
+<div id="ref-Obstfeld1996" class="csl-entry" role="listitem">
+Obstfeld, M. (1996). <span>Models of Currency Crises with Self-Fulfilling Features</span>. <em>European Economic Review</em>, <em>40</em>(3-5), 1037‑1047. <a href="https://doi.org/10.3386/w5285">https://doi.org/10.3386/w5285</a>
+</div>
+<div id="ref-Robinson1937" class="csl-entry" role="listitem">
+Robinson, J. (1937). <em><span>Essays in the Theory of Employment</span></em>. Macmillan.
+</div>
+<div id="ref-Rogoff1996" class="csl-entry" role="listitem">
+Rogoff, K. (1996). <span>The Purchasing Power Parity Puzzle</span>. <em>Journal of Economic Literature</em>, <em>34</em>(2), 647‑668.
+</div>
+<div id="ref-Rossi2013" class="csl-entry" role="listitem">
+Rossi, B. (2013). <span>Exchange Rate Predictability</span>. <em>Journal of Economic Literature</em>, <em>51</em>(4), 1063‑1119. <a href="https://doi.org/10.1257/jel.51.4.1063">https://doi.org/10.1257/jel.51.4.1063</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
