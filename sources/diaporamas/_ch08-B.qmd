@@ -1,0 +1,345 @@
+## {.plain}
+
+```{=latex}
+\couverture{.6}{L'État et son budget, exposé 2 sur 3}
+```
+
+## Deux ministres
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+Deux pays ont la même dette. Leurs ministres font exactement la même chose, chaque année.
+
+\onslide<2->
+
+Trente ans plus tard, le premier est félicité. Sa dette n'a presque pas bougé.
+
+Le second est accusé. Sa dette est \cle{deux fois et demie} plus lourde.
+:::
+::: {.column width="44%"}
+\onslide<3->
+
+```{=latex}
+\vspace{1mm}\enonce{\cle{La question.} Ils ont fait la même chose. Pourquoi la fin n'est-elle pas la même ?}
+```
+
+\vspace{2mm}
+
+La réponse est dans une \cle{course}. Et aucun des deux ministres ne la court.
+:::
+::::
+
+## Déficit ou dette ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+On mélange souvent deux mots.
+
+- Le \cle{déficit}, c'est ce qui manque \cle{cette année}. C'est un robinet.
+- La \cle{dette}, c'est ce que l'on doit \cle{aujourd'hui}. C'est un bassin.
+:::
+::: {.column width="46%"}
+\onslide<2->
+
+Un État reçoit 300. Il dépense 290. Et il paie 30 d'intérêts.
+
+\onslide<3->
+
+Avec les intérêts, il lui manque 20.
+
+Sans les intérêts, il lui reste 10. C'est le \cle{solde primaire} (sans le poids du passé).
+
+```{=latex}
+\resultat{Il fait des économies. Et sa dette monte.}
+```
+:::
+::::
+
+## Le bon chiffre à regarder
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Un pays doit 200. Son revenu est 400.
+
+Cette année, sa dette passe à 210. Son revenu passe à 424.
+
+\onslide<2->
+
+```{=latex}
+{\fontsize{9.5}{16}\selectfont\begin{tabular}{@{}lrr@{}}\toprule
+ & avant & après\\ \midrule
+Dette & 200 & 210\\
+Revenu & 400 & 424\\ \midrule
+Poids & 50~\% & \dep{\textbf{49,5~\%}}\\ \bottomrule
+\end{tabular}\par}
+```
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+La dette monte. Mais elle pèse \cle{moins}.
+
+\onslide<4->
+
+Une dette de 210 est lourde pour un petit revenu. Elle est légère pour un grand.
+
+```{=latex}
+\resultat{On ne regarde pas la dette seule. On regarde la dette divisée par le revenu.}
+```
+:::
+::::
+
+## L'équation de la dette
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+```{=latex}
+\enonce{\cle{Théorème.} Le taux d'intérêt est $i$. La croissance du revenu est $\gamma$. Le déficit sans les intérêts est $p$. Alors le poids de la dette suit
+\[\dep{d_t = \frac{1+i}{1+\gamma}\;d_{t-1} + p}.\]}
+```
+:::
+::: {.column width="44%"}
+\onslide<2->
+
+\cle{La preuve.} La dette grossit avec l'intérêt. Puis on ajoute le déficit :
+
+```{=latex}
+\[D_t = (1+i)\,D_{t-1} + p\,Y_t.\]
+```
+
+Le revenu grossit aussi : $Y_t = (1+\gamma)\,Y_{t-1}$. On divise. $\blacksquare$
+
+\onslide<3->
+
+```{=latex}
+\resultat{L'intérêt gonfle le haut. La croissance gonfle le bas.}
+```
+:::
+::::
+
+## La course
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Les deux pays doivent 50 % de leur revenu. Leur déficit est 1 % chaque année.
+
+\cle{Premier pays.} Intérêt 4 %, croissance 6 %.
+
+```{=latex}
+\formule{\frac{1{,}04}{1{,}06}\times 50 + 1 = \dep{50{,}06}}
+```
+:::
+::: {.column width="46%"}
+\onslide<2->
+
+\cle{Second pays.} Intérêt 6 %, croissance 4 %.
+
+```{=latex}
+\formule{\frac{1{,}06}{1{,}04}\times 50 + 1 = \dep{51{,}96}}
+```
+
+\onslide<3->
+
+Après un an, on voit à peine la différence.
+
+Mais on multiplie par le même nombre, \cle{chaque année}.
+:::
+::::
+
+## Trente ans plus tard
+
+:::: {.columns .onlytextwidth}
+::: {.column width="38%"}
+\onslide<1->
+
+Le premier pays arrive à 51 %.
+
+\onslide<2->
+
+Le second arrive à \dep{129 \%}. Et cela va de plus en plus vite.
+
+\onslide<3->
+
+```{=latex}
+\resultat{La différence n'est pas dans le budget. Elle est dans la course.}
+```
+:::
+::: {.column width="58%"}
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=2.05mm,y=.42mm]
+  \draw[axe] (0,30)--(32,30) node[below left=3mm and -2mm,et]{années}; \draw[axe] (0,30)--(0,140) node[right,et]{dette (\% du revenu)};
+  \foreach \v in {50,100} \node[et,left] at (0,\v){\v};
+  \draw[bati,line width=1.6pt] plot[domain=0:30,samples=31] (\x,{53-3*(0.9811321^\x)}); \node[etg,text=bati,below] at (21,49){intérêt 4~\%, croissance 6~\%};
+  \onslide<2->{\draw[eau,line width=1.6pt] plot[domain=0:30,samples=61] (\x,{102*(1.0192308^\x)-52}); \node[etg,text=eau,left] at (23.5,113){intérêt 6~\%, croissance 4~\%};}
+  \foreach \x in {10,20,30} \node[et,below] at (\x,30){\x};
+\end{tikzpicture}
+```
+:::
+::::
+
+## La condition de Domar
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+```{=latex}
+\enonce{\cle{Théorème (Domar, 1944).} Si l'intérêt est plus petit que la croissance, le poids de la dette s'arrête à
+\[\dep{d^* = \frac{p\,(1+\gamma)}{\gamma - i}}.\]
+Si l'intérêt est plus grand, et si le déficit continue, il monte sans fin.}
+```
+:::
+::: {.column width="44%"}
+\onslide<2->
+
+\cle{L'idée de la preuve.} On regarde l'écart à $d^*$. Chaque année, il est multiplié par le même nombre $\rho = \frac{1+i}{1+\gamma}$.
+
+- Plus petit que 1 : l'écart disparaît.
+- Plus grand que 1 : l'écart explose. $\blacksquare$
+
+\onslide<3->
+
+Premier pays : $1{,}06/0{,}02 = \dep{53\,\%}$.
+:::
+::::
+
+## La même histoire, en matrice
+
+La dette et le revenu avancent ensemble. Une année, c'est une multiplication :
+
+```{=latex}
+\[\begin{pmatrix} D_t\\ Y_t\end{pmatrix} = \begin{pmatrix} \dep{1{,}04} & 0{,}0106\\ 0 & \dep{1{,}06}\end{pmatrix}\begin{pmatrix} D_{t-1}\\ Y_{t-1}\end{pmatrix}, \qquad \begin{pmatrix} 1{,}04 & 0{,}0106\\ 0 & 1{,}06\end{pmatrix}\begin{pmatrix} 200\\ 400\end{pmatrix} = \begin{pmatrix} 212{,}24\\ 424\end{pmatrix}\]
+```
+
+\onslide<2->
+
+Sur la diagonale, on lit les deux coureurs. Ce sont les \cle{valeurs propres} (les vitesses du système).
+
+\onslide<3->
+
+```{=latex}
+\resultat{Le plus rapide commande. Ici, c'est le revenu : 1,06. La dette finit par le suivre.}
+```
+
+## Quel effort faut-il faire ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le second pays veut que sa dette ne monte plus. Il doit mettre de côté, chaque année :
+
+```{=latex}
+\formule{\dep{\frac{i-\gamma}{1+\gamma}\;d}}
+```
+
+\onslide<2->
+
+Aujourd'hui, la dette est 50 % :
+
+```{=latex}
+\formule{\frac{0{,}02}{1{,}04}\times 50 \approx \dep{0{,}96\,\%}}
+```
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+S'il attend que la dette soit à 100 %, il faudra 1,92 %. Deux fois plus.
+
+\onslide<4->
+
+```{=latex}
+\resultat{Plus on attend, plus l'effort est grand.}
+```
+
+Et si la croissance s'arrête ? L'effort grandit encore. Au pire moment.
+:::
+::::
+
+## Un article célèbre, une erreur
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+En 2010, deux grands économistes écrivent : au-dessus de 90 % de dette, la croissance moyenne est de $-0{,}1$ %.
+
+Le monde entier les cite.
+
+\onslide<2->
+
+En 2013, un étudiant refait le calcul, avec ses professeurs. Il trouve une erreur dans le fichier.
+:::
+::: {.column width="46%"}
+\onslide<3->
+
+La moyenne corrigée est de \dep{$+2{,}2$ \%}.
+
+\onslide<4->
+
+Et une autre question reste. Est-ce la dette qui ralentit la croissance ? Ou la croissance lente qui alourdit la dette ?
+
+```{=latex}
+\resultat{Refaire un calcul peut changer un débat mondial.}
+\legende{Reinhart et Rogoff, 2010 ; Herndon, Ash et Pollin, 2014.}
+```
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+Il fait courir les deux pays pendant trente ans.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+dette <- function(i, g, d = 50) {
+  for (n in 1:30)
+    d <- (1 + i) / (1 + g) * d + 1
+  round(d, 1) }
+
+dette(.04, .06)
+dette(.06, .04)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+def dette(i, g, d=50):
+    for n in range(30):
+        d = (1 + i) / (1 + g) * d + 1
+    return round(d, 1)
+
+print(dette(.04, .06))
+print(dette(.06, .04))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\vspace{1mm}\resultat{Le premier pays : \textbf{51,3~\%}. Le second : \textbf{128,6~\%}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Une dette se juge par rapport au revenu.
+- L'intérêt et la croissance font la course.
+- Si la croissance gagne, la dette s'arrête de monter.
+- Mais l'intérêt peut changer, et la croissance aussi.
+
+Et en Algérie ? La dette semble calme. Est-ce une bonne nouvelle ? C'est le troisième exposé.
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+La dette est de 60~\% du revenu. L'intérêt est de 5~\%, la croissance aussi. Le déficit sans les intérêts est de 2~\%. Où est la dette après trois ans ?
+\onslide<2->{\par\ruban{Réponse}
+Personne ne gagne la course. On ajoute 2 chaque année : 66~\%.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 1}, chapitre 8.}}
+```
+:::
+::::
