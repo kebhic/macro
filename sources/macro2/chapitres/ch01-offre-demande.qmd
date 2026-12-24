@@ -1,0 +1,870 @@
+# Offre et demande globales {#sec-oa}
+
+::: {.epigraphe}
+« À long terme, nous sommes tous morts. »
+
+J. M. Keynes, *A Tract on Monetary Reform* (1923)
+:::
+
+## Le problème : la route qui s'efface {#ouverture-oa .unnumbered}
+
+L'État construit une route. Il dépense $20$ dinars de plus chaque année, pour la bâtir puis pour l'entretenir. La première année, tout va bien. Le revenu du pays monte. Karim trouve enfin un travail.
+
+Dix ans plus tard, un journaliste revient. La route est là. Mais le revenu est revenu à $400$, presque exactement comme avant. Et le pain coûte $38\,\%$ de plus.
+
+> **Où est passé l'effet de la route ? Et pourquoi a-t-il fallu dix ans pour qu'il disparaisse ?**
+
+*Macroéconomie 1* répondait : la route ajoute $30{,}8$ si les prix ne bougent pas, et zéro si le pays est plein. Elle ne disait pas comment on passe de la première réponse à la seconde. Il manquait un acteur : les **prix**. Ce chapitre les met en marche.
+
+::: {.enonce titre="Le fil rouge"}
+**Le pays.** On garde l'économie de référence de *Macroéconomie 1*. Le revenu est $Y = 400$, le taux $6\,\%$, l'investissement $40$, et il y a $140$ dinars de monnaie.
+
+**Les prix.** Le niveau des prix est $P$. Au départ, $P = 1$.
+
+**Les salaires.** Ils sont écrits dans un contrat, une fois par an. Nadia signe le sien en pensant à un niveau des prix, noté $P^e$ : celui de l'année passée.
+
+Tous ces nombres sont **fictifs**. La @sec-oa-algerie emploie des chiffres publiés pour l'Algérie.
+:::
+
+**Les moyens du chapitre.** Un système de deux équations, une suite géométrique, et l'idée de fonction croissante et continue.
+
+**Statut des résultats.** Tous les énoncés sont démontrés, sous des hypothèses écrites.
+
+La @fig-oa-carte donne le plan.
+
+::: {#fig-oa-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=grisA, text width=24mm] (a) {\faBook\\[2pt]
+        \textbf{\ref*{sec-oa-rappel} Rappel}\\ IS-LM\\ en une page};
+  \node[boite=bleuA, text width=24mm, right=of a] (b) {\faShoppingCart\\[2pt]
+        \textbf{\ref*{sec-oa-demande} Demande}\\ les prix rongent\\ la monnaie};
+  \node[boite=orangeA, text width=24mm, right=of b] (c) {\faIndustry\\[2pt]
+        \textbf{\ref*{sec-oa-offre} Offre}\\ le contrat\\ de Nadia};
+  \node[boite=violetA, text width=24mm, right=of c] (d) {\faHandshake\\[2pt]
+        \textbf{\ref*{sec-oa-court} Un an}\\ la rencontre};
+  \node[boite=vertA, text width=24mm, below=of d] (e) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-oa-temps} Dix ans}\\ l'effet\\ s'efface};
+  \node[boite=rougeA, text width=24mm, below=of c] (f) {\faBolt\\[2pt]
+        \textbf{\ref*{sec-oa-choc} Choc}\\ le blé\\ plus cher};
+  \node[boite=tealA, text width=24mm, below=of b] (g) {\faLock\\[2pt]
+        \textbf{\ref*{sec-oa-resiste} Limites}\\ les cicatrices};
+  \node[boite=orA, text width=24mm, below=of a] (h) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-oa-algerie} Algérie}\\ un salaire\\ immobile};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Ceux qui achètent, ceux qui produisent, puis le temps.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1923" lieu="Cambridge"}
+Keynes reproche aux économistes de ne parler que du long terme, « quand la tempête est passée » [@Keynes1923].
+:::
+
+::: {.jalon an="1944" lieu="New York"}
+Franco Modigliani montre que beaucoup de résultats de Keynes tiennent à une chose : des salaires qui ne bougent pas librement [@Modigliani1944].
+:::
+
+::: {.jalon an="1973" lieu="Monde"}
+Le prix du pétrole est presque multiplié par quatre en quelques mois. Dans les pays qui l'achètent, les prix montent **et** la production baisse. La demande seule ne peut pas l'expliquer.
+:::
+
+::: {.jalon an="2008" lieu="Washington, Bâle"}
+Cerra et Saxena étudient un grand nombre de pays. Après une crise financière, la production perdue ne revient souvent pas [@CerraSaxena2008].
+:::
+
+:::
+
+## Ce qu'il faut savoir : IS-LM en une page {#sec-oa-rappel}
+
+Le chapitre 10 de *Macroéconomie 1* tient deux marchés ensemble.
+
+**Les biens.** Le revenu est la somme des dépenses. Une partie $s$ de chaque dinar fuit dans l'impôt ou l'épargne. L'investissement baisse de $d$ quand le taux augmente. On note $A$ la dépense qui ne dépend ni du revenu ni du taux :
+$$s\,Y + d\,r = A, \qquad\text{ici}\qquad 0{,}4\,Y + 500\,r = 190 .$$
+
+**La monnaie.** Les habitants veulent garder plus de monnaie quand le revenu monte, et moins quand le taux monte :
+$$a\,Y - h\,r = M, \qquad\text{ici}\qquad 0{,}5\,Y - 1\,000\,r = 140 .$$
+
+**L'équilibre.** On pose $N = s\,h + a\,d = 650$. Alors
+$$Y = \frac{h\,A + d\,M}{N} = \frac{190\,000 + 70\,000}{650} = 400 .$$
+
+Dans tout cela, une hypothèse était écrite en petit : **les prix ne bougent pas**.
+
+## La demande globale {#sec-oa-demande}
+
+### Un dinar qui rétrécit
+
+Les prix doublent. Yamina a toujours $20$ dinars dans son tiroir. Mais ils n'achètent plus que la moitié du pain d'avant. Pour elle, c'est comme si la monnaie avait fondu.
+
+::: {#def-oa-reelle}
+## Monnaie réelle
+
+La **monnaie réelle** est $\dfrac{M}{P}$ : ce que la monnaie du pays permet d'acheter. $M$ se compte en dinars. $M/P$ se compte en paniers.
+:::
+
+Les habitants veulent garder de quoi payer leurs achats. Ce qu'ils demandent est donc de la monnaie réelle. Dans LM, on remplace $M$ par $M/P$.
+
+::: {#def-oa-demande}
+## Demande globale
+
+La **demande globale** associe à chaque niveau des prix $P$ le revenu qui équilibre à la fois les biens et la monnaie.
+:::
+
+::: {#thm-oa-demande}
+## La demande globale descend
+
+On suppose $s, d, a, h, M > 0$, et des dépenses fixées en volume. La demande globale est
+$$Y = \frac{h\,A + d\,\dfrac{M}{P}}{N}, \qquad N = s\,h + a\,d .$$
+Elle baisse quand $P$ augmente. Une hausse de $A$ ou de $M$ la déplace vers la droite.
+:::
+
+::: {.proof}
+C'est la solution du système IS-LM, où l'on écrit $M/P$ à la place de $M$. Quand $P$ augmente, $M/P$ diminue, et son coefficient $d/N$ est positif. À $P$ donné, $Y$ augmente de $h/N$ quand $A$ augmente de $1$, et de $\dfrac{d}{N P}$ quand $M$ augmente de $1$.
+:::
+
+::: {#exm-oa-demande}
+## Trois niveaux de prix
+
+Dans le pays de référence, calculer la monnaie réelle, le revenu demandé et le taux pour $P = 1$, $P = 1{,}25$ et $P = 1{,}4$.
+:::
+
+**Résolution.** On emploie $Y = \dfrac{190\,000 + 70\,000/P}{650}$, puis $r = \dfrac{0{,}5\,Y - M/P}{1\,000}$.
+
+| Niveau des prix $P$ | $1$ | $1{,}25$ | $1{,}4$ |
+|:--|--:|--:|--:|
+| Monnaie réelle $M/P$ | $140$ | $112$ | $100$ |
+| Revenu demandé $Y$ | $\mathbf{400}$ | $\mathbf{378{,}5}$ | $\mathbf{369{,}2}$ |
+| Taux $r$ | $6\,\%$ | $7{,}7\,\%$ | $8{,}5\,\%$ |
+
+: Des prix plus hauts, un revenu demandé plus bas {#tbl-oa-demande tbl-colwidths="[46,18,18,18]"}
+
+**Résultat.** Les prix montent, la monnaie réelle diminue, le taux monte, l'investissement recule, et le revenu baisse.
+
+::: {.attention titre="Ce n'est pas la demande d'un marché"}
+Quand le prix des tomates monte, on achète des oignons. Mais ici, **tous** les prix montent. Il n'y a rien d'autre à acheter. La demande globale descend pour une autre raison : la monnaie se fait rare, et le taux monte. Le dessin est le même. L'histoire est différente.
+:::
+
+## L'offre globale {#sec-oa-offre}
+
+### Le contrat de Nadia
+
+Il faut maintenant dire qui fixe les prix. Deux personnages suffisent.
+
+**L'entreprise fixe le prix.** Un salarié fabrique $q$ paniers. Il coûte $W$ dinars. Un panier coûte donc $W/q$. L'entreprise ajoute une **marge** $\mu$, pour payer ses machines et son profit :
+$$P = (1 + \mu)\,\frac{W}{q} .$$
+
+**Le contrat fixe le salaire.** Nadia ne veut pas des dinars. Elle veut du pain. Elle demande donc un salaire qui suive les prix. Mais au moment de signer, elle ne connaît pas les prix de l'année. Elle emploie ceux qu'elle **attend**, $P^e$. Et quand le travail abonde, elle ose demander davantage :
+$$W = \omega\,P^e \left( 1 + \varphi\,\frac{Y - \bar Y}{\bar Y} \right) .$$
+Ici $\omega$ est le salaire réel qu'elle demande en temps normal, et $\varphi$ mesure son audace quand l'activité augmente.
+
+::: {#def-oa-potentiel}
+## Revenu potentiel
+
+Le **revenu potentiel** $\bar Y$ est celui pour lequel ce que les salariés demandent et ce que les entreprises acceptent de laisser sont **compatibles** : $\omega = \dfrac{q}{1 + \mu}$.
+:::
+
+Ce n'est pas le plus grand revenu possible. On peut le dépasser : en faisant des heures supplémentaires, par exemple. Mais alors les demandes ne sont plus compatibles, et les prix bougent.
+
+::: {#thm-oa-offre}
+## L'offre globale de court terme
+
+Sous ces hypothèses,
+$$P = P^e \left( 1 + \varphi\,\frac{Y - \bar Y}{\bar Y} \right) .$$
+
+1. À $P^e$ donné, le prix augmente avec le revenu.
+2. Le prix est égal au prix attendu si et seulement si $Y = \bar Y$.
+3. Le salaire réel $W/P$ est toujours $\dfrac{q}{1 + \mu}$.
+:::
+
+::: {.proof}
+On met le salaire dans le prix : $P = \dfrac{(1 + \mu)\,\omega}{q}\,P^e \left( 1 + \varphi\,\dfrac{Y - \bar Y}{\bar Y} \right)$. D'après la @def-oa-potentiel, la première fraction vaut $1$. Le point 1 vient de $\varphi\,P^e/\bar Y > 0$. Pour le point 2, $P = P^e$ revient à $\varphi\,(Y - \bar Y) = 0$. Le point 3 se lit sur la règle de prix.
+:::
+
+Dans tout le chapitre, $\varphi = 2$ et $\bar Y = 400$. Donc
+$$P = P^e \big( 1 + 0{,}005\,(Y - 400) \big) .$$
+Un revenu plus haut de $1\,\%$ fait monter les prix de $2\,\%$.
+
+::: {#exm-oa-nadia}
+## Ce que Nadia croyait gagner
+
+Le revenu est de $420$. Nadia attend les prix de l'an passé, $P^e = 1$. De combien monte son salaire ? De combien montent les prix ? Que gagne-t-elle en pain ?
+:::
+
+**Résolution.** Son salaire augmente de $2 \times \dfrac{20}{400} = 10\,\%$. Les prix augmentent aussi de $10\,\%$, car l'entreprise garde sa marge. Son salaire réel n'a pas changé.
+
+**Résultat.** Elle a signé en croyant gagner $10\,\%$ de pain en plus. À la fin de l'année, les prix ont mangé la hausse. Elle ne s'est pas trompée de calcul. Elle s'est trompée sur les prix. L'an prochain, elle s'en souviendra.
+
+::: {.vivante titre="Combien de temps un salaire reste-t-il immobile ?"}
+**Le terrain.** Barattieri, Basu et Gottschalk suivent des milliers de salariés aux États-Unis. Ils corrigent les erreurs de déclaration, qui font croire que les salaires bougent sans cesse.
+
+**Ce que l'on trouve.** Au cours d'un trimestre, un salaire a entre $21$ et $27$ chances sur cent de changer. La chance est la plus forte douze mois après le dernier changement.
+
+**Lien avec le chapitre.** Cela fait en moyenne un changement tous les quatre ou cinq trimestres (@exr-oa-n8). Le contrat d'un an, dans notre modèle, n'est donc pas une fantaisie. Mais tout le monde ne signe pas le même jour, et cela, nous l'oublions.
+
+::: {.plusloin}
+Voir @Barattieri2014.
+:::
+:::
+
+## La première année {#sec-oa-court}
+
+### Un équilibre, et un seul
+
+::: {#thm-oa-equilibre}
+## L'équilibre de court terme
+
+On suppose les hypothèses du @thm-oa-demande et du @thm-oa-offre, avec $\varphi > 0$ et $P^e > 0$. Il existe un seul niveau des prix $P > 0$ pour lequel la demande globale et l'offre globale donnent le même revenu.
+:::
+
+::: {.proof}
+On note $Y_d(P)$ la demande globale et
+$$F(P) = P - P^e \left( 1 + \varphi\,\frac{Y_d(P) - \bar Y}{\bar Y} \right) .$$
+On cherche $F(P) = 0$. La fonction $Y_d$ est continue et décroissante, donc $F$ est continue et strictement croissante. Quand $P$ tend vers $0$, $Y_d(P)$ devient immense, donc $F(P)$ tend vers $-\infty$. Quand $P$ devient immense, $Y_d(P)$ reste borné, donc $F(P)$ tend vers $+\infty$. Une fonction continue et strictement croissante qui passe du négatif au positif s'annule une fois et une seule.
+:::
+
+### La route, à la main
+
+L'équation exacte est du second degré. Près du départ, on la remplace par des droites. On note $y = Y - 400$ l'écart de revenu, $p = P - 1$ l'écart de prix, et $e = P^e - 1$ l'erreur attendue.
+
+- **La demande.** Près de $P = 1$, $\dfrac{1}{P} \approx 1 - p$. Donc $y \approx \dfrac{h}{N}\,\Delta A - b\,p$, avec $b = \dfrac{d\,M}{N} = \dfrac{70\,000}{650} \approx 107{,}7$.
+- **L'offre.** $p \approx e + \beta\,y$, avec $\beta = \dfrac{\varphi}{\bar Y} = 0{,}005$.
+
+::: {#exm-oa-route}
+## L'année 1
+
+L'État dépense $20$ de plus, et $P^e = 1$. Écrire le système sous forme de matrice, et le résoudre.
+:::
+
+**Résolution.** $\dfrac{h}{N}\,\Delta A = \dfrac{1\,000}{650} \times 20 = 30{,}77$. Donc
+$$\begin{pmatrix} 1 & 107{,}7 \\ -0{,}005 & 1 \end{pmatrix} \begin{pmatrix} y \\ p \end{pmatrix} = \begin{pmatrix} 30{,}77 \\ 0 \end{pmatrix} .$$
+Le déterminant est $1 + 107{,}7 \times 0{,}005 = 1{,}538$. On trouve
+$$y = \frac{30{,}77}{1{,}538} = 20, \qquad p = 0{,}005 \times 20 = 0{,}10 .$$
+
+**Résultat.** Le revenu monte de $20$, et les prix de $10\,\%$. Sans la hausse des prix, il aurait monté de $30{,}8$. Le calcul exact donne $20{,}7$ et $10{,}3\,\%$ : nos droites se trompent peu.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-oa-court fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.1cm, y=8.2cm, font=\small]
+  \begin{scope}[shift={(-360,-0.78)}]
+  \draw[axe] (360,0.78) -- (462,0.78) node[right] {revenu $Y$}; \draw[axe] (360,0.78) -- (360,1.4) node[above] {prix $P$};
+  \draw[bleuA!55, line width=1.1pt] plot[domain=0.84:1.27, samples=40, variable=\p] ({(3800+1400/\p)/13},{\p}); \node[bleuA!75, above] at (377,1.27) {demande};
+  \draw[bleuA, line width=1.4pt] plot[domain=0.86:1.36, samples=40, variable=\p] ({(4200+1400/\p)/13},{\p}); \node[bleuA, right] at (404,1.34) {demande, avec la route};
+  \draw[orangeA, line width=1.4pt] (364,0.82) -- (446,1.23) node[right] {offre, $P^e = 1$};
+  \draw[repere] (400,0.78) node[below] {400} -- (400,1) -- (360,1) node[left] {1};
+  \draw[repere] (420.7,0.78) node[below] {421} -- (420.7,1.103) -- (360,1.103) node[left] {1,10};
+  \draw[repere] (400,1) -- (430.8,1); \node[pt=grisA] at (430.8,1) {}; \draw[repere] (430.8,0.78) node[below right=0pt and -4pt] {431} -- (430.8,1);
+  \node[pt=grisA] at (400,1) {}; \node[pt=coulMac] at (420.7,1.103) {};
+  \end{scope}
+\end{tikzpicture}
+```
+
+La première année. À prix fixes, on irait à $431$. Mais les prix montent, et l'on s'arrête à $421$.
+
+:::
+
+## Dix ans plus tard {#sec-oa-temps}
+
+### Nadia signe un nouveau contrat
+
+L'année 2 commence. Nadia sait maintenant que les prix sont à $1{,}10$. Elle signe avec $P^e = 1{,}10$. L'offre globale **monte**. Les prix augmentent encore, la monnaie réelle diminue encore, et le revenu recule.
+
+On suppose que, chaque année, on attend les prix de l'année d'avant : $P^e_t = P_{t-1}$.
+
+::: {#thm-oa-linear}
+## L'écart qui fond
+
+Avec les droites, et une hausse $\Delta A$ qui dure, l'écart de revenu vérifie
+$$y_t = \theta\,y_{t-1}, \qquad \theta = \frac{1}{1 + b\,\beta} < 1 .$$
+Il tend donc vers $0$.
+:::
+
+::: {.proof}
+La demande donne $y_t - y_{t-1} = -b\,(p_t - p_{t-1})$, car $\Delta A$ ne change plus. L'offre donne $p_t - p_{t-1} = \beta\,y_t$. Donc $y_t - y_{t-1} = -b\,\beta\,y_t$, soit $(1 + b\,\beta)\,y_t = y_{t-1}$.
+:::
+
+Ici, $\theta = \dfrac{1}{1{,}538} = 0{,}65$. Chaque année, l'écart perd $35\,\%$ : $20$ ; $13$ ; $8{,}5$ ; $5{,}5$ ; … On retrouve la règle posée sans explication au chapitre 1 de *Macroéconomie 1* : « l'écart se referme ». Voici pourquoi.
+
+Ce résultat ne dépend pas de l'approximation.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#thm-oa-convergence}
+## Le retour, sans approximation
+
+On garde les courbes exactes, avec $P^e_t = P_{t-1}$, et l'on suppose $N\,\bar Y > h\,A$. On pose
+$$P^* = \frac{d\,M}{N\,\bar Y - h\,A} .$$
+C'est le seul niveau des prix où la demande globale est $\bar Y$. Si $P_0 < P^*$, les prix montent chaque année et tendent vers $P^*$ ; le revenu tend vers $\bar Y$.
+:::
+
+::: {.proof}
+$Y_d(P) = \bar Y$ équivaut à $\dfrac{d\,M}{P} = N\,\bar Y - h\,A$, d'où $P^*$. Supposons $P_{t-1} < P^*$, et reprenons la fonction $F$ du @thm-oa-equilibre avec $P^e = P_{t-1}$. En $P_{t-1}$, la demande dépasse $\bar Y$, donc $F(P_{t-1}) < 0$. En $P^*$, la demande est $\bar Y$, donc $F(P^*) = P^* - P_{t-1} > 0$. Comme $F$ est croissante, $P_{t-1} < P_t < P^*$.
+
+La suite $(P_t)$ est donc croissante et majorée : elle a une limite $\ell$. En passant à la limite dans l'offre, $\ell = \ell \left( 1 + \varphi\,\dfrac{Y_d(\ell) - \bar Y}{\bar Y} \right)$, donc $Y_d(\ell) = \bar Y$ et $\ell = P^*$.
+:::
+
+::: {#exm-oa-dixans}
+## Le film complet
+
+Avec la route, $A = 210$. Calculer $P^*$, le taux et l'investissement à la fin. Où sont passés les $20$ dinars ?
+:::
+
+**Résolution.** $P^* = \dfrac{70\,000}{260\,000 - 210\,000} = 1{,}4$. La monnaie réelle est $100$. Le taux est $\dfrac{200 - 100}{1\,000} = 10\,\%$, et $I = 70 - 50 = 20$.
+
+| Année | $0$ | $1$ | $2$ | $3$ | $5$ | $10$ | à la fin |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| Revenu $Y$ | $400$ | $420{,}7$ | $414{,}2$ | $409{,}9$ | $405{,}0$ | $400{,}9$ | $\mathbf{400}$ |
+| Prix $P$ | $1$ | $1{,}10$ | $1{,}18$ | $1{,}24$ | $1{,}32$ | $1{,}38$ | $\mathbf{1{,}40}$ |
+| Hausse dans l'année | | $10{,}3\,\%$ | $7{,}1\,\%$ | $5{,}0\,\%$ | $2{,}5\,\%$ | $0{,}5\,\%$ | $0$ |
+| Investissement $I$ | $40$ | $28{,}3$ | $25{,}7$ | $24{,}0$ | $22{,}0$ | $20{,}4$ | $\mathbf{20}$ |
+
+: La route, année après année. Calcul exact {#tbl-oa-film tbl-colwidths="[30,10,10,10,10,10,10,10]"}
+
+**Résultat.** Le revenu revient au départ. Mais le pays n'est **pas** le même. L'État dépense $20$ de plus, et les entreprises investissent $20$ de moins. La route a pris la place de fours et d'ateliers. La **composition** a changé, non le total (@fig-oa-film).
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-oa-film fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.125cm, y=8.6cm, font=\small]
+  \begin{scope}[shift={(-380,-0.9)}]
+  \draw[axe] (380,0.9) -- (452,0.9) node[right] {revenu $Y$}; \draw[axe] (380,0.9) -- (380,1.52) node[above] {prix $P$};
+  \draw[vertA, line width=1.3pt, dashed] (400,0.9) -- (400,1.49) node[above] {$\bar Y = 400$};
+  \draw[bleuA, line width=1.4pt] plot[domain=0.93:1.48, samples=40, variable=\p] ({(4200+1400/\p)/13},{\p}); \node[bleuA, right] at (437,0.965) {demande, avec la route};
+  \foreach \e/\o in {1/100,1.1034/75,1.1818/55,1.2403/40} \draw[orangeA!\o, line width=1.1pt] (388,{\e*(1+0.005*(-12))}) -- (430,{\e*1.15});
+  \node[orangeA, right] at (430,1.15) {contrat de l'année 1}; \node[orangeA!80, right] at (430,1.269) {année 2}; \node[orangeA!70, right] at (430,1.359) {année 3};
+  \node[pt=grisA] at (400,1) {}; \node[left] at (380,1) {1}; \draw[repere] (400,1) -- (380,1);
+  \foreach \x/\y in {420.7/1.103,414.2/1.182,409.9/1.240,407/1.284,405/1.315} \node[pt=coulMac] at (\x,\y) {};
+  \node[pt=vertA] at (400,1.4) {}; \draw[repere] (400,1.4) -- (380,1.4) node[left] {1,40};
+  \end{scope}
+\end{tikzpicture}
+```
+
+Chaque contrat fait monter l'offre. L'économie remonte le long de la demande, jusqu'à $400$.
+
+:::
+
+::: {#def-oa-long}
+## Offre globale de long terme
+
+Quand les prix attendus sont les prix observés, le revenu est $\bar Y$, quel que soit $P$. L'**offre globale de long terme** est donc une droite verticale en $\bar Y$.
+:::
+
+### Et la monnaie ?
+
+::: {#thm-oa-neutre}
+## La neutralité à long terme
+
+On multiplie la monnaie par $\kappa > 0$, une fois pour toutes, sans changer $A$. À long terme, les prix sont multipliés par $\kappa$. Le revenu, le taux et l'investissement ne changent pas.
+:::
+
+::: {.proof}
+Dans $P^* = \dfrac{d\,M}{N\,\bar Y - h\,A}$, seul le numérateur change : $P^*$ est multiplié par $\kappa$. Donc $M/P^*$ ne change pas. Le revenu est $\bar Y$, et le taux ne dépend que de $\bar Y$ et de $M/P^*$.
+:::
+
+Avec $10\,\%$ de monnaie en plus, le revenu monte à $406{,}9$ la première année, puis revient. À la fin, tout coûte $10\,\%$ de plus, et rien d'autre n'a bougé. La monnaie agit pendant quelques années. C'est peu à l'échelle d'un siècle. C'est beaucoup pour Karim.
+
+::: {.portrait nom="Franco Modigliani" dates="1918 – 2003" lieux="Rome, New York, Cambridge (Massachusetts)" initiales="FM" image="images/portraits/modigliani.jpg" index="Modigliani, Franco"}
+**L'exil.** Franco Modigliani naît à Rome en 1918. Son père, pédiatre, meurt quand il a treize ans. Il étudie le droit et découvre l'économie grâce à un concours d'étudiants. En 1938, l'Italie fasciste vote ses lois raciales. Il part pour Paris, puis pour les États-Unis en 1939. Il y étudie et y enseigne, et rejoint le MIT en 1962. Il reçoit le prix Nobel d'économie en 1985.
+
+**Une question simple.** En 1944, il reprend le dessin de Hicks et demande : qu'est-ce qui, chez Keynes, empêche vraiment le plein emploi ? Sa réponse vise surtout les **salaires** qui ne bougent pas librement [@Modigliani1944].
+
+**Lien avec le chapitre.** C'est la frontière entre nos deux volumes. Tant que le contrat ne bouge pas, *Macroéconomie 1* a raison. Quand il bouge, il faut ce chapitre. On doit aussi à Modigliani le cycle de vie, déjà rencontré avec Samia.
+
+::: {.plusloin}
+Voir @Modigliani1944 et la notice de la Fondation Nobel [@NobelModigliani].
+:::
+:::
+
+## Quand le choc vient de l'offre {#sec-oa-choc}
+
+### Le blé plus cher
+
+La demande est toujours $A = 190$. Mais une mauvaise récolte à l'étranger fait monter le prix du blé, et les entreprises augmentent leurs prix de $10\,\%$ pour une même activité. On l'écrit avec un nombre $z$ :
+$$P = P^e\,(1 + z) \left( 1 + \varphi\,\frac{Y - \bar Y}{\bar Y} \right), \qquad z = 0{,}10 \text{ l'année 1, puis } 0 .$$
+
+::: {#exm-oa-ble}
+## Deux mauvaises nouvelles à la fois
+
+Avec les droites, calculer le revenu et les prix de l'année 1. Que se passe-t-il ensuite ?
+:::
+
+**Résolution.** L'offre devient $p = z + \beta\,y$, et la demande $y = -b\,p$. Donc
+$$y = -\frac{b\,z}{1 + b\,\beta} = -\frac{10{,}77}{1{,}538} = -7{,}0, \qquad p = \frac{z}{1 + b\,\beta} = 0{,}065 .$$
+Ensuite, le choc est passé, et l'écart fond de $35\,\%$ par an : $-7{,}0$ ; $-4{,}6$ ; $-3{,}0$ ; … Les prix redescendent vers $1$, si les salaires acceptent de baisser (@sec-oa-resiste).
+
+**Résultat.** Le revenu baisse et les prix montent **en même temps**. On appelle cela la **stagflation**. Aucun mouvement de la demande ne peut produire cela.
+
+::: {#prp-oa-signes}
+## Lire les signes
+
+Avec les droites, et $P^e$ donné :
+
+1. un choc de demande seul déplace le revenu et les prix dans le **même** sens ;
+2. un choc d'offre seul, $z \neq 0$, les déplace en sens **contraire**.
+:::
+
+::: {.proof}
+Sans choc d'offre, $p = \beta\,y$ avec $\beta > 0$ : même signe. Sans choc de demande, $y = -b\,p$ avec $b > 0$ : signes contraires.
+:::
+
+### Le dilemme
+
+::: {#exm-oa-dilemme}
+## Que doit faire la banque centrale ?
+
+Après la hausse du blé, elle hésite. (a) Si elle ne fait rien, que voit-on ? (b) Quelle monnaie garderait le revenu à $400$ ? (c) À quel prix ?
+:::
+
+**Résolution.** *(a)* Le revenu perd $7$, puis revient lentement. Les prix montent de $6{,}5\,\%$, puis redescendent.
+
+*(b)* Avec $Y = 400$, l'offre donne $P = 1{,}10$. Il faut garder la même monnaie réelle : $M = 1{,}10 \times 140 = 154$.
+
+*(c)* Le revenu n'a pas bougé. Mais les prix sont montés de $10\,\%$, et ils ne redescendront pas.
+
+**Résultat.** Quand la demande bouge, la banque centrale peut corriger les deux maux d'un seul geste. Quand l'offre bouge, elle doit **choisir** lequel soigner. Aucun calcul ne choisit à sa place.
+
+## Ce qui résiste {#sec-oa-resiste}
+
+### Les prix savent-ils descendre ?
+
+Le @thm-oa-convergence marche aussi à l'envers. Si la dépense tombe de $20$, les prix devraient baisser jusqu'à $0{,}78$, et le revenu remonter à $400$. Mais qui accepte de voir son salaire baisser de $22\,\%$ ?
+
+::: {#exm-oa-plancher}
+## Des salaires qui ne descendent pas
+
+La dépense tombe à $A = 170$. Les contrats interdisent toute baisse de salaire. Que devient le revenu ?
+:::
+
+**Résolution.** Les prix restent à $1$, car l'entreprise garde sa marge. La demande donne $Y = \dfrac{170\,000 + 70\,000}{650} = 369{,}2$. Et l'année suivante, rien ne change.
+
+**Résultat.** Le retour n'a pas lieu. Le mécanisme de ce chapitre monte bien, et descend mal. Une crise peut donc durer plus longtemps qu'une surchauffe.
+
+### Le potentiel est-il vraiment immobile ?
+
+::: {.critique titre="Et si la crise laissait une cicatrice ?"}
+**Ce que dit le modèle.** Le revenu revient toujours à $\bar Y$. Une crise est une parenthèse.
+
+**Ce que l'on observe.** Cerra et Saxena étudient les crises financières et politiques d'un grand nombre de pays. La perte de production est très persistante. Après une crise financière, elles ne trouvent pas de rebond net [@CerraSaxena2008].
+
+**Pourquoi ?** Une machine que l'on n'achète pas manquera dans dix ans. Un chômeur qui ne travaille plus oublie son métier. Dans les deux cas, c'est $\bar Y$ qui baisse.
+
+**Et notre route ?** À la fin, l'investissement n'est que de $20$, alors que l'usure du capital est de $40$. Les machines s'usent sans être remplacées : $\bar Y$ devrait **baisser**. Sauf si la route elle-même rend le pays plus productif. Le modèle ne le dit pas. C'est l'affaire de *Macroéconomie 3*.
+:::
+
+### Attendre les prix d'hier, est-ce raisonnable ?
+
+Dans le @tbl-oa-film, Nadia se trompe dix années de suite, toujours dans le même sens. Une personne réelle finirait par comprendre. Si elle avait su dès le premier jour que les prix iraient à $1{,}4$, elle aurait signé avec $P^e = 1{,}4$. Et le revenu n'aurait **jamais** bougé (@exr-oa-t7). Tout repose donc sur la façon dont on imagine l'avenir. Le chapitre 3 lui est consacré.
+
+## Application : l'Algérie {#sec-oa-algerie}
+
+### Un salaire immobile pendant cinq ans et demi
+
+En Algérie, le **salaire national minimum garanti** est fixé par décret. Il passe à $20\,000$ dinars par mois en 2020. Il y reste jusqu'à la fin de 2025. En janvier 2026, il passe à $24\,000$ [@AlgerieEcoSNMG]. Pendant ce temps, les prix ont bougé.
+
+::: {.donnees titre="Le salaire minimum et les prix, 2020 à 2025"}
+
+| | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+|:---|--:|--:|--:|--:|--:|--:|
+| Hausse des prix dans l'année | | $7{,}2\,\%$ | $9{,}3\,\%$ | $9{,}3\,\%$ | $4{,}0\,\%$ | $1{,}4\,\%$ |
+| Prix, 2020 = 1 | $1$ | $1{,}072$ | $1{,}172$ | $1{,}281$ | $1{,}333$ | $1{,}351$ |
+| Salaire minimum, en dinars | $20\,000$ | $20\,000$ | $20\,000$ | $20\,000$ | $20\,000$ | $20\,000$ |
+| **Le même, en dinars de 2020** | $\mathbf{20\,000}$ | $\mathbf{18\,652}$ | $\mathbf{17\,070}$ | $\mathbf{15\,615}$ | $\mathbf{15\,008}$ | $\mathbf{14\,800}$ |
+
+: Le salaire n'a pas bougé, son pouvoir d'achat si {#tbl-oa-snmg tbl-colwidths="[35,11,11,11,11,11,10]"}
+
+Sources : hausses de 2021 à 2024, indice des prix à la consommation, Banque mondiale [@FREDprix] ; 2025, d'après la presse [@MaghrebEmergent2026]. Les trois dernières lignes sont calculées par nous, avec les hausses non arrondies.
+:::
+
+**Lecture.** En cinq ans, celui qui gagne le salaire minimum a perdu $26\,\%$ de son pouvoir d'achat. Personne n'a baissé son salaire. Les prix l'ont fait à sa place. Aux prix de 2025, il aurait fallu $20\,000 \times 1{,}3513 = 27\,026$ dinars pour effacer la perte. La hausse à $24\,000$ en rend un peu plus de la moitié (@fig-oa-snmg).
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#fig-oa-snmg fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.75cm, y=0.32cm, font=\small]
+  \draw[axe] (0,10) -- (6.9,10); \draw[axe] (0,10) -- (0,26.5) node[above] {milliers de dinars par mois};
+  \foreach \v in {15,20,25} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (6.5,\v); \node[left] at (0,\v) {\v};}
+  \draw[grisA, line width=1.2pt] (0.5,20) -- (5.9,20) -- (5.9,24) -- (6.4,24); \node[grisA, above] at (2.9,20) {en dinars};
+  \draw[coulMac, line width=1.5pt] (0.5,20) -- (1.5,18.65) -- (2.5,17.07) -- (3.5,15.62) -- (4.5,15.01) -- (5.5,14.80);
+  \foreach \x/\y in {0.5/20,1.5/18.65,2.5/17.07,3.5/15.62,4.5/15.01,5.5/14.80} \node[pt=coulMac] at (\x,\y) {};
+  \draw[coulMac, dashed, line width=0.9pt] (5.5,14.80) -- (5.9,14.80) -- (5.9,17.76); \node[pt=coulMac] at (5.9,17.76) {}; \node[right, coulMac] at (5.95,17.76) {17,8};
+  \node[coulMac, below] at (2.0,16.6) {en dinars de 2020}; \node[coulMac, below] at (5.5,14.6) {14,8};
+  \foreach \x/\a in {0.5/2020,1.5/2021,2.5/2022,3.5/2023,4.5/2024,5.5/2025} \node[below] at (\x,10) {\a};
+\end{tikzpicture}
+```
+
+Le salaire minimum en Algérie. Le dernier point donne $24\,000$ dinars aux prix de 2025. Calculs de l'auteur.
+
+:::
+
+::: {.attention titre="Un salaire minimum n'est pas le salaire de tous"}
+Ce tableau ne dit rien des autres salaires. Beaucoup de contrats bougent plus souvent, et beaucoup de travailleurs n'ont pas de contrat. Il montre une seule chose : un prix fixé en dinars peut rester immobile très longtemps.
+:::
+
+### Demande ou offre ? Lire les signes
+
+::: {.donnees titre="Production et prix, 2021 à 2024"}
+
+| | 2021 | 2022 | 2023 | 2024 |
+|:---|--:|--:|--:|--:|
+| Croissance hors hydrocarbures, en volume | $2{,}5\,\%$ | $4{,}4\,\%$ | $4{,}3\,\%$ | $4{,}8\,\%$ |
+| Hausse des prix à la consommation | $7{,}2\,\%$ | $9{,}3\,\%$ | $9{,}3\,\%$ | $4{,}0\,\%$ |
+
+: Deux colonnes de signes {#tbl-oa-signes tbl-colwidths="[44,14,14,14,14]"}
+
+Sources : ONS n° 1067 [@ONS1067] ; Banque mondiale [@FREDprix].
+:::
+
+::: {#exm-oa-signes}
+## Deux années à interpréter
+
+D'après la @prp-oa-signes, quel choc domine entre 2021 et 2022 ? Entre 2023 et 2024 ?
+:::
+
+**Résolution.** *De 2021 à 2022*, la croissance accélère et les prix aussi : même sens. Cela ressemble à la **demande**. *De 2023 à 2024*, la croissance accélère et les prix ralentissent : sens contraires. Cela ressemble à une **offre** plus favorable.
+
+**Résultat.** Le second cas est assez net. En 2024, la hausse des prix alimentaires tombe de $13{,}3$ à $3{,}3\,\%$ [@Observalgerie2025]. Le premier l'est moins. En 2022, le blé et le pétrole ont aussi monté dans le monde entier. Une demande plus forte **et** une offre plus chère peuvent agir la même année.
+
+::: {.attention titre="Un signe n'est pas une preuve"}
+La proposition parle d'**un seul** choc et de **niveaux**. Les données mélangent plusieurs chocs, et nous lisons des taux de croissance. Les signes disent où chercher. Ils ne disent pas combien vient de chaque côté. Séparer les deux demande des méthodes de master.
+:::
+
+**Ce qui manque.** Deux nombres : $\varphi$, l'effet de l'activité sur les prix, et le temps que durent les contrats en Algérie. Sans eux, on ne sait pas si le retour prend deux ans ou dix.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-oa-code}
+
+Les calculs sont faits. Le code les vérifie, puis il joue le film de la route avec les courbes exactes. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: oa-lineaire-r
+b    <- 500 * 140 / 650                      # effet des prix
+beta <- 2 / 400                              # audace des salariés
+S <- rbind(c(1, b), c(-beta, 1))
+round(solve(S, c(20 * 1000 / 650, 0)), 3)    # attendu : 20.0 0.1
+round(solve(S, c(0, 0.10)), 3)               # le blé plus cher
+# attendu : -7.000 0.065
+1 / (1 + b * beta)                           # attendu : 0.65
+```
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+```{r}
+#| label: oa-snmg-r
+# hausses des prix, en pour cent, 2021 à 2025
+h <- c(7.226, 9.266, 9.322, 4.046, 1.4)
+prix <- cumprod(1 + h / 100)
+round(prix, 3)              # attendu : 1.072 1.172 1.281 1.333 1.351
+round(20000 / prix)         # attendu : 18652 17070 15615 15008 14800
+```
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: oa-film-python
+def demande(P, A, M=140):
+    return (1000 * A + 500 * M / P) / 650
+
+def annee(Pe, A, M=140, z=0, phi=2):
+    bas, haut = 0.01, 50                     # F est croissante :
+    for _ in range(60):                      # on coupe en deux
+        P = (bas + haut) / 2
+        F = P - Pe * (1 + z) * (1 + phi * (demande(P, A, M) / 400 - 1))
+        bas, haut = (bas, P) if F > 0 else (P, haut)
+    return P
+
+P = 1.0
+for t in range(1, 11):
+    P = annee(P, A=210)
+    if t in (1, 2, 3, 5, 10):
+        print(t, round(demande(P, 210), 1), round(P, 2))
+# attendu, année 1 : 420.7 1.1 ; année 10 : 400.9 1.38
+```
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+```{python}
+#| label: oa-neutre-python
+P = 1.0
+for t in range(100):                         # 10 % de monnaie en plus
+    P = annee(P, A=190, M=154)
+print(round(P, 4), round(demande(P, 190, 154), 2))
+# attendu : 1.1 400.0
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-oa-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Que demande-t-on ? | $Y = \frac{h\,A + d\,M/P}{N}$ | monnaie fixée | @thm-oa-demande |
+| À quel prix produit-on ? | $P = P^e \big( 1 + \varphi \frac{Y - \bar Y}{\bar Y} \big)$ | contrats, marge fixe | @thm-oa-offre |
+| Un équilibre ? | un seul | $\varphi > 0$ | @thm-oa-equilibre |
+| Combien de temps ? | $y_t = \theta\,y_{t-1}$ | droites, prix d'hier | @thm-oa-linear |
+| Où finit-on ? | $Y = \bar Y$, $P = P^*$ | $N \bar Y > h A$ | @thm-oa-convergence |
+| Et la monnaie ? | neutre à long terme | la même | @thm-oa-neutre |
+| Demande ou offre ? | les signes | un seul choc | @prp-oa-signes |
+
+: Les résultats du chapitre et leurs conditions {#tbl-oa-synthese tbl-colwidths="[25,30,25,20]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Quand les prix montent, la monnaie rétrécit, le taux monte, et la dépense baisse.
+- Un contrat est signé avec des prix **attendus**. C'est l'erreur sur les prix qui fait bouger la production.
+- Chaque nouveau contrat corrige l'erreur. Le revenu revient, et les prix restent plus hauts.
+- À long terme, la dépense change la composition du revenu, et la monnaie ne change que les prix.
+- Un choc d'offre donne deux maux à la fois. Il faut choisir lequel soigner.
+:::
+
+**Retour au problème.** L'effet de la route n'a pas disparu : il a changé de forme. La première année, il est allé au revenu. Ensuite, il est passé dans les prix, et il a pris la place de $20$ dinars d'investissement. Il a fallu dix ans, parce que chaque contrat ne corrige que l'erreur de l'année d'avant.
+
+**Ce qui n'est pas établi.** Nous avons écrit l'offre avec un niveau de prix, et l'activité avec un revenu. Mais le journal parle d'**inflation** et de **chômage**. Peut-on choisir un peu plus de l'une pour avoir un peu moins de l'autre ? C'est l'objet du chapitre 2, « La courbe de Phillips ».
+
+## Questions de compréhension {#sec-oa-questions}
+
+1. Tous les prix montent. Pourquoi achète-t-on moins, si l'on ne peut rien acheter d'autre ?
+2. Peut-on produire plus que le revenu potentiel ?
+3. Nadia obtient $10\,\%$ de hausse. Est-elle plus riche ?
+4. La monnaie est neutre à long terme. Faut-il fermer la banque centrale ?
+5. Les prix montent et la production baisse. Que peut-on dire du choc ?
+6. À long terme, la route n'augmente pas le revenu. A-t-elle un coût ?
+
+```{=latex}
+\needspace{9\baselineskip}
+```
+
+**Réponses.**
+
+1. La monnaie réelle diminue. Le taux monte, et l'investissement recule (@thm-oa-demande).
+2. Oui, pour un temps. Les prix dépassent alors les prix attendus (@thm-oa-offre).
+3. Seulement si les prix montent moins. Ici, ils montent autant (@exm-oa-nadia).
+4. Non. Le long terme peut être loin, et le chemin compte (@tbl-oa-film).
+5. Le choc d'offre domine, s'il n'y en a qu'un (@prp-oa-signes).
+6. Oui : $20$ dinars d'investissement en moins chaque année (@exm-oa-dixans).
+
+## Exercices corrigés {#sec-oa-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-oa-t1}
+## Une demande verticale
+
+Montrer que la demande globale ne dépend plus de $P$ si l'investissement n'écoute pas le taux ($d = 0$). Que devient alors le retour vers $\bar Y$ ?
+:::
+
+**Solution.** Avec $d = 0$, $N = s\,h$ et $Y = A/s$ : $P$ a disparu. Alors $b = 0$ et $\theta = 1$ : l'écart ne fond plus. Si $Y > \bar Y$, les prix montent chaque année, sans jamais ramener le revenu. Le mécanisme du chapitre a besoin d'un maillon sensible au taux.
+
+::: {#exr-oa-t2}
+## La banque centrale qui suit toujours
+
+La banque centrale maintient le taux à $\bar r$, et crée toute la monnaie demandée. Écrire la demande globale. Montrer que, si $Y > \bar Y$, l'inflation est la même chaque année, sans fin. Calculer avec la route et $\bar r = 6\,\%$.
+:::
+
+**Solution.** IS suffit : $Y = (A - d\,\bar r)/s$, sans $P$. Avec $P^e_t = P_{t-1}$, l'offre donne $\dfrac{P_t}{P_{t-1}} - 1 = \varphi\,\dfrac{Y - \bar Y}{\bar Y}$, un nombre constant. Avec la route, $Y = 450$ et l'inflation est $2 \times 0{,}125 = 25\,\%$ par an. Fixer le taux pour toujours, c'est lâcher les prix. Le chapitre 3 dira comment une banque centrale évite ce piège.
+
+::: {#exr-oa-t3}
+## Le temps de la moitié
+
+Montrer que l'écart de revenu a diminué de moitié après $\dfrac{\ln 2}{\ln(1 + b\,\beta)}$ années. Calculer. Que faut-il pour que le retour soit rapide ?
+:::
+
+**Solution.** $\theta^n = \dfrac12$ donne $n = \dfrac{\ln 2}{-\ln \theta} = \dfrac{\ln 2}{\ln(1 + b\,\beta)} = \dfrac{0{,}693}{0{,}431} = 1{,}6$ an. Le retour est rapide si $\beta$ est grand (les salaires réagissent vite) ou si $b$ est grand (les prix pèsent sur la dépense).
+
+::: {#exr-oa-t4}
+## Tout ce que l'on a gagné
+
+Avec les droites, calculer la somme des écarts de revenu de toutes les années. Comparer avec le revenu d'une année.
+:::
+
+**Solution.** $y_1 + \theta\,y_1 + \theta^2 y_1 + \dots = \dfrac{y_1}{1 - \theta} = \dfrac{20}{0{,}35} = 57{,}1$. C'est un septième d'une année de revenu, étalé sur dix ans. L'effet est passager, mais il n'est pas nul.
+
+::: {#exr-oa-t5}
+## Changer de monnaie
+
+Un pays remplace $100$ anciens dinars par un nouveau. Tous les contrats, tous les prix et toute la monnaie sont divisés par $100$, le même jour. Montrer que le revenu ne change pas, même la première année.
+:::
+
+**Solution.** La demande dépend de $M/P$, qui ne change pas si les deux sont divisés par $100$. Dans l'offre, $P$ et $P^e$ sont divisés par le même nombre. Les deux équations gardent donc la même solution $Y$. À court terme, la monnaie agit parce que les contrats ne bougent **pas** le même jour.
+
+::: {#exr-oa-t6}
+## Deux chocs à la fois
+
+Avec les droites, la demande est poussée de $g > 0$ (à prix donnés) et l'offre de $z > 0$. Calculer $y$ et $p$. À quelle condition le revenu monte-t-il ? Que lirait un observateur pressé ?
+:::
+
+**Solution.** $y = g - b\,p$ et $p = z + \beta\,y$ donnent $y = \dfrac{g - b\,z}{1 + b\,\beta}$ et $p = \dfrac{z + \beta\,g}{1 + b\,\beta}$. Le revenu monte si $g > b\,z$. Les prix montent toujours. L'observateur voit deux hausses, et conclut : « choc de demande ». Il a manqué l'offre.
+
+::: {#exr-oa-t7}
+## Si tout le monde savait
+
+On annonce la route un an à l'avance, et chacun sait calculer. Les contrats sont signés avec $P^e = P^*$. Montrer que le revenu ne bouge pas, dès la première année.
+:::
+
+**Solution.** On cherche si $P = P^*$ est l'équilibre. À $P^*$, la demande est $\bar Y$ (@thm-oa-convergence). Avec $Y = \bar Y$, l'offre donne $P = P^e = P^*$. Les deux courbes passent donc par $(\bar Y, P^*)$, et l'équilibre est unique (@thm-oa-equilibre). Les prix sautent de $40\,\%$ d'un coup.
+
+::: {#exr-oa-t8}
+## Payer le blé avec de la monnaie
+
+Après un choc $z$, la banque centrale multiplie la monnaie par $1 + z$. Montrer, avec les courbes exactes, que le revenu reste à $\bar Y$ si l'on y était, et que $P = (1 + z)\,P^e$.
+:::
+
+**Solution.** Avec $P = (1 + z)\,P^e$, la monnaie réelle est $\dfrac{(1+z)\,M}{(1+z)\,P^e} = \dfrac{M}{P^e}$ : la demande est la même qu'avant, soit $\bar Y$. Avec $Y = \bar Y$, l'offre donne bien $P = (1 + z)\,P^e$.
+
+```{=latex}
+\needspace{9\baselineskip}
+```
+
+::: {#exr-oa-t9}
+## Plus de concurrence
+
+De nouvelles entreprises arrivent, et la marge $\mu$ baisse. On note $\kappa = \dfrac{(1 + \mu)\,\omega}{q}$, qui passe de $1$ à $0{,}98$. Montrer que le nouveau revenu potentiel est $\bar Y' = \bar Y \left( 1 + \dfrac{1}{\varphi} \left( \dfrac{1}{\kappa} - 1 \right) \right)$. Calculer.
+:::
+
+**Solution.** L'offre devient $P = \kappa\,P^e \left( 1 + \varphi\,\dfrac{Y - \bar Y}{\bar Y} \right)$. Le potentiel est le revenu où $P = P^e$ : $1 + \varphi\,\dfrac{Y - \bar Y}{\bar Y} = \dfrac{1}{\kappa}$, d'où la formule. Ici $400 \times (1 + 0{,}0102) = 404{,}1$. Le potentiel dépend donc aussi de la façon dont le pays partage et concurrence.
+
+### Calculer
+
+::: {#exr-oa-n1}
+## La demande d'un autre pays
+
+$s = 0{,}4$, $d = 600$, $a = 0{,}4$, $h = 800$, $A = 248$ et $M = 136$. Calculer $N$, puis le revenu demandé pour $P = 1$, $P = 1{,}2$ et $P = 0{,}8$.
+:::
+
+**Solution.** $N = 320 + 240 = 560$, et $Y = \dfrac{198\,400 + 81\,600/P}{560}$. On trouve $500$, $475{,}7$ et $536{,}4$.
+
+::: {#exr-oa-n2}
+## Un hôpital, la première année
+
+Dans ce pays, $\bar Y = 500$, $\varphi = 1$ et $P^e = 1$. L'État dépense $28$ de plus. Avec les droites, calculer $b$, $\beta$, puis $y$ et $p$.
+:::
+
+**Solution.** $b = 81\,600/560 = 145{,}7$ et $\beta = 1/500 = 0{,}002$. À prix fixes, le revenu gagnerait $28 \times 800/560 = 40$. Donc $y = 40/1{,}291 = 31{,}0$ et $p = 6{,}2\,\%$.
+
+::: {#exr-oa-n3}
+## Les années suivantes
+
+Dans ce pays, calculer $\theta$, puis l'écart de revenu des années $2$, $3$ et $4$. Combien d'années pour diviser l'écart par deux ?
+:::
+
+**Solution.** $\theta = 1/1{,}291 = 0{,}774$. Écarts : $24{,}0$ ; $18{,}6$ ; $14{,}4$. Le temps de la moitié est $0{,}693/0{,}256 = 2{,}7$ ans. Les salaires y réagissent moins : le retour est plus lent.
+
+::: {#exr-oa-n4}
+## La fin de l'histoire
+
+Toujours dans ce pays, l'investissement est $I = 98 - 600\,r$. Avec l'hôpital, calculer $P^*$, le taux et l'investissement à long terme.
+:::
+
+**Solution.** $P^* = \dfrac{81\,600}{280\,000 - 220\,800} = 1{,}378$. Monnaie réelle : $98{,}7$. Taux : $\dfrac{200 - 98{,}7}{800} = 12{,}7\,\%$. $I = 98 - 76 = 22$, au lieu de $50$ : l'hôpital a pris $28$.
+
+::: {#exr-oa-n5}
+## Imprimer un quart de plus
+
+Dans le pays de référence, $M$ passe de $140$ à $175$. Donner le revenu à prix fixes, puis $P$, $Y$, $r$ et $I$ à long terme.
+:::
+
+**Solution.** À prix fixes : $\dfrac{190\,000 + 87\,500}{650} = 426{,}9$. À long terme : $P = 1{,}25$, $Y = 400$, $r = 6\,\%$, $I = 40$.
+
+::: {#exr-oa-n6}
+## Un vent de peur
+
+Dans le pays de référence, $A$ baisse de $13$. Avec les droites, calculer $y$ et $p$ les années $1$, $2$ et $3$. Que faut-il supposer sur les salaires ?
+:::
+
+**Solution.** À prix fixes : $-20$. Année $1$ : $y = -20/1{,}538 = -13$ et $p = -6{,}5\,\%$. Année $2$ : $y = -8{,}45$ et $p = -6{,}5 - 4{,}2 = -10{,}7\,\%$. Année $3$ : $y = -5{,}5$ et $p = -13{,}5\,\%$. Il faut que les salaires baissent. S'ils refusent, le revenu reste à $380$ (@exm-oa-plancher).
+
+::: {#exr-oa-n7}
+## Deux contrats
+
+Nadia gagne $500$. Elle signe pour $540$ en attendant $4\,\%$ d'inflation. Les prix montent de $10\,\%$. Calculer la hausse réelle attendue, puis obtenue. Quel salaire aurait donné la hausse attendue ?
+:::
+
+**Solution.** Attendue : $1{,}08/1{,}04 - 1 = +3{,}8\,\%$. Obtenue : $1{,}08/1{,}10 - 1 = -1{,}8\,\%$. Il fallait $540 \times \dfrac{1{,}10}{1{,}04} = 571$.
+
+::: {#exr-oa-n8}
+## Combien dure un salaire ?
+
+Si, chaque trimestre, un salaire change avec la probabilité $f$, il dure en moyenne $1/f$ trimestres. Calculer pour $f = 0{,}211$ et $f = 0{,}266$ [@Barattieri2014]. Quelle part des salaires n'a pas bougé après un an, dans chaque cas ?
+:::
+
+**Solution.** $4{,}7$ et $3{,}8$ trimestres. Après quatre trimestres : $0{,}789^4 = 39\,\%$ et $0{,}734^4 = 29\,\%$. Ce calcul suppose que la chance est la même chaque trimestre. L'étude trouve au contraire un sommet à douze mois.
+
+::: {#exr-oa-n9}
+## Rattraper les prix
+
+Avec le @tbl-oa-snmg : (a) de combien le salaire minimum aurait-il dû augmenter début 2023 pour retrouver le pouvoir d'achat de 2020, aux prix de 2022 ? (b) Quelle part de la perte la hausse à $24\,000$ dinars rend-elle, aux prix de 2025 ?
+:::
+
+**Solution.** *(a)* De $17{,}2\,\%$, soit $23\,430$ dinars. *(b)* $24\,000/1{,}351 = 17\,760$ dinars de 2020. La perte était de $20\,000 - 14\,800 = 5\,200$ ; on en retrouve $2\,960$, soit $57\,\%$.
+
+### Sujets d'examen
+
+::: {#exr-oa-s1}
+## Sujet 1 (1 h 30)
+
+Dans un pays, $s = 0{,}4$, $d = 1\,000$, $a = 0{,}5$, $h = 2\,000$, $A = 300$, $M = 245$, $\bar Y = 650$ et $\varphi = 1{,}3$. L'investissement est $I = 100 - 1\,000\,r$. Au départ, $P = P^e = 1$.
+
+1. Calculer $N$ et vérifier que $Y = 650$. Calculer $r$ et $I$.
+2. L'État dépense $26$ de plus. Calculer l'effet sur le revenu à prix fixes.
+3. Avec les droites, calculer $b$, $\beta$ et $\theta$, puis $y$ et $p$ la première année.
+4. Calculer $P^*$, puis le taux et l'investissement à long terme.
+5. La banque centrale refuse que le taux monte, et maintient $4\,\%$. Que devient l'inflation ? Commenter.
+:::
+
+**Solution.** *1.* $N = 800 + 500 = 1\,300$ ; $Y = \dfrac{600\,000 + 245\,000}{1\,300} = 650$ ; $r = \dfrac{325 - 245}{2\,000} = 4\,\%$ ; $I = 60$.
+
+*2.* $26 \times \dfrac{2\,000}{1\,300} = 40$.
+
+*3.* $b = 245\,000/1\,300 = 188{,}5$ ; $\beta = 1{,}3/650 = 0{,}002$ ; $1 + b\,\beta = 1{,}377$, donc $\theta = 0{,}726$. $y = 40/1{,}377 = 29{,}1$ et $p = 5{,}8\,\%$.
+
+*4.* $P^* = \dfrac{245\,000}{845\,000 - 652\,000} = 1{,}269$. Monnaie réelle : $193$. $r = \dfrac{325 - 193}{2\,000} = 6{,}6\,\%$ et $I = 34$ : l'investissement a perdu $26$.
+
+*5.* $Y = \dfrac{326 - 40}{0{,}4} = 715$. L'inflation est $1{,}3 \times \dfrac{65}{650} = 13\,\%$ par an, chaque année. La monnaie doit suivre les prix sans fin (@exr-oa-t2).
+
+::: {#exr-oa-s2}
+## Sujet 2 : commentaire (1 h 30)
+
+« Cinq ans après, le revenu du pays est revenu à son niveau de départ. La dépense publique n'a donc servi à rien. » Discuter à l'aide du @tbl-oa-film.
+:::
+
+**Éléments de solution.** *a.* Le fait est exact dans le modèle : le revenu est à $405$ après cinq ans, et tend vers $400$. *b.* Pendant ce temps, on a produit davantage : $57$ dinars en tout (@exr-oa-t4), et des personnes ont travaillé. *c.* La composition a changé : une route de plus, des fours en moins. Il faut comparer leur utilité, non le total. *d.* Le modèle garde $\bar Y$ fixe. Si la route fait gagner du temps à tous, $\bar Y$ monte ; si les machines manquent, il baisse. *e.* Le point de départ compte : si le pays était en crise, sous $\bar Y$, la dépense a pu rapprocher du retour. *f.* Les prix ont monté de $32\,\%$ : ceux dont le revenu est fixe en dinars ont perdu, comme au @tbl-oa-snmg. *g.* Conclusion : « revenu au départ » ne veut pas dire « rien ne s'est passé ».

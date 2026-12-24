@@ -27,7 +27,7 @@ Le programme compte 39 volumes, de la licence au doctorat, rangés par horizon (
 
 ### Ajouter ou modifier un chapitre
 
-1. Écrire dans `sources/macro1/chapitres/`, puis compiler : `quarto render --to pdf` (LuaLaTeX).
+1. Écrire dans `sources/macro1/chapitres/` (ou `macro2`), puis compiler : `quarto render --to pdf` (LuaLaTeX).
 2. Copier le PDF dans `pdf/` et l'archive des sources dans `telechargements/`.
 3. Déclarer le chapitre dans `sources/macro1/programme.yml` (`fichier:`) et dans `donnees/volumes.yml` (`ecrits:`).
 4. Refaire la version web, `python outils/livre_web.py macro1`, puis le portail, `python outils/construire.py`.
