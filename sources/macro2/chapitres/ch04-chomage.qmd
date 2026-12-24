@@ -1,0 +1,762 @@
+# Le chômage et ses flux {#sec-cf}
+
+::: {.epigraphe}
+« Un emploi n'est pas une tomate. On ne le prend pas sur un étal : il faut se chercher, et se trouver. »
+
+D'après les travaux de Dale Mortensen ; formulation de l'auteur
+:::
+
+## Le problème : deux personnes dans la même rue {#ouverture-cf .unnumbered}
+
+Yamina cherche un boulanger depuis deux mois. Elle a mis une affiche. Trois personnes sont venues : l'une ne sait pas faire le pain, l'autre habite trop loin, la troisième voulait un autre horaire.
+
+Au bout de la même rue, Karim cherche un travail depuis un an. Il a appris le métier chez son oncle. Il n'a pas vu l'affiche.
+
+Dans ce pays, il y a dix chômeurs pour cent actifs. Et il y a aussi des postes vides : deux et demi pour cent actifs.
+
+> **Pourquoi reste-t-il des chômeurs quand il y a des emplois à prendre ? Et pourquoi dix, plutôt que cinq ou vingt ?**
+
+Dans les chapitres 2 et 3, le chômage d'équilibre $u_n$ était une donnée. On va voir de quoi il est fait.
+
+::: {.enonce titre="Ce que l'on sait déjà"}
+Le chapitre 3 de *Macroéconomie 1* a décrit le chômage comme un **bassin**. Chaque mois, une part $s$ des occupés perd son emploi, et une part $f$ des chômeurs en trouve un. Le niveau s'arrête à
+$$u^* = \frac{s}{s + f},$$
+et un chômeur attend en moyenne $1/f$ mois. Avec $s = 2\,\%$ et $f = 18\,\%$ : $u^* = 10\,\%$, et cinq mois et demi d'attente.
+
+Mais $s$ et $f$ « tombaient du ciel ». Ce chapitre cherche **d'où vient $f$**.
+:::
+
+**Les moyens du chapitre.** Une racine carrée, une fraction, un produit de matrice et une suite géométrique.
+
+**Statut des résultats.** Les énoncés sont démontrés, sous des hypothèses écrites. Les nombres du modèle sont **fictifs** ; ceux de la @sec-cf-algerie viennent de l'ONS et de l'agence de l'emploi, par la presse.
+
+La @fig-cf-carte donne le plan.
+
+::: {#fig-cf-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faSearch\\[2pt]
+        \textbf{\ref*{sec-cf-rencontre} Rencontre}\\ se chercher,\\ se trouver};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-cf-beveridge} Beveridge}\\ postes vides\\ et chômeurs};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faStore\\[2pt]
+        \textbf{\ref*{sec-cf-postes} Postes}\\ qui ouvre\\ un emploi ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faUserSlash\\[2pt]
+        \textbf{\ref*{sec-cf-trois} Trois cases}\\ ceux qui\\ renoncent};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-cf-duree} Attendre}\\ plus c'est long,\\ plus c'est long};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-cf-algerie} Algérie}\\ deux ans\\ d'attente};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-cf-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-cf-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. On part de la rencontre, et l'on arrive à ceux qui ne cherchent plus.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1944" lieu="Londres"}
+William Beveridge publie un livre sur le plein emploi. Il y compare le nombre des chômeurs et celui des postes vides [@Beveridge1944].
+:::
+
+::: {.jalon an="1970" lieu="États-Unis"}
+Un groupe d'économistes, réuni par Edmund Phelps, étudie la recherche d'emploi. Mortensen en fait partie [@Mortensen1970].
+:::
+
+::: {.jalon an="1982" lieu="États-Unis"}
+Peter Diamond montre qu'un marché où l'on doit se chercher peut rester bloqué avec trop peu d'activité [@Diamond1982].
+:::
+
+::: {.jalon an="1994" lieu="Evanston, Londres"}
+Mortensen et Christopher Pissarides expliquent ensemble les emplois créés et les emplois détruits [@MortensenPissarides1994].
+:::
+
+::: {.jalon an="2010" lieu="Stockholm"}
+Diamond, Mortensen et Pissarides reçoivent le prix Nobel.
+:::
+
+:::
+
+## Se chercher, se trouver {#sec-cf-rencontre}
+
+### La fonction de rencontre
+
+Plus il y a de chômeurs, plus il y a de rencontres. Plus il y a de postes vides, plus il y en a aussi. Mais aucun des deux ne suffit seul.
+
+::: {#def-cf-rencontre}
+## Rencontres, tension
+
+On note $u$ le taux de chômage et $v$ le taux de **postes vacants** (les postes vides, pour cent actifs). Le nombre de rencontres du mois est
+$$M = m\,\sqrt{u\,v} .$$
+Le nombre $m > 0$ mesure l'**efficacité** : l'information, les transports, les métiers appris. La **tension** du marché est
+$$\theta = \frac{v}{u} .$$
+:::
+
+La racine carrée est un choix simple. Petrongolo et Pissarides ont comparé un grand nombre d'études : une fonction de cette famille décrit bien les données de beaucoup de pays, avec des exposants qui varient [@PetrongoloPissarides2001].
+
+::: {#prp-cf-tension}
+## Tout dépend de la tension
+
+Un chômeur trouve un emploi dans le mois avec la probabilité $f$. Un poste vide est pourvu avec la probabilité $q$. Tant que ces nombres ne dépassent pas $1$,
+$$f = m\,\sqrt{\theta} \qquad \text{et} \qquad q = \frac{m}{\sqrt{\theta}} .$$
+:::
+
+::: {.proof}
+$f = \dfrac{M}{u} = m\,\sqrt{\dfrac{v}{u}}$ et $q = \dfrac{M}{v} = m\,\sqrt{\dfrac{u}{v}}$.
+:::
+
+::: {#exm-cf-rue}
+## La rue de Yamina
+
+$u = 10\,\%$, $v = 2{,}5\,\%$ et $m = 0{,}36$. Calculer la tension, les rencontres, $f$, $q$, et les deux durées d'attente.
+:::
+
+**Résolution.** $\theta = 0{,}25$ : un poste pour quatre chômeurs. $\sqrt{u\,v} = \sqrt{0{,}0025} = 0{,}05$, donc $M = 1{,}8\,\%$.
+
+$f = 0{,}36 \times 0{,}5 = 18\,\%$, et $q = 0{,}36/0{,}5 = 72\,\%$.
+
+**Résultat.** Un chômeur attend en moyenne $1/0{,}18 = 5{,}6$ mois. Un poste vide attend $1/0{,}72 = 1{,}4$ mois. Yamina a donc un peu de malchance. Karim, beaucoup.
+
+### Un embouteillage
+
+Si dix personnes de plus se mettent à chercher, chacune gêne un peu les autres. Personne ne le fait exprès. C'est comme une route : un conducteur de plus ralentit tout le monde, et ne le voit pas. Les entreprises aussi se gênent entre elles. Mais un chômeur de plus **aide** les entreprises, et un poste de plus **aide** les chômeurs.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+## La courbe de Beveridge {#sec-cf-beveridge}
+
+### Une courbe qui descend
+
+::: {#thm-cf-beveridge}
+## La courbe de Beveridge
+
+Quand le chômage est stable, les entrées égalent les sorties : $s\,(1 - u) = m\,\sqrt{u\,v}$. Donc
+$$v = \frac{1}{u}\left( \frac{s\,(1 - u)}{m} \right)^2 .$$
+Quand le chômage monte, le taux de postes vides baisse. Quand $s$ augmente ou que $m$ diminue, la courbe s'éloigne de l'origine.
+:::
+
+::: {.proof}
+On élève l'égalité au carré et l'on divise par $u$. Sur $]0, 1[$, $(1 - u)^2$ diminue et $1/u$ diminue ; le produit de deux nombres positifs qui diminuent diminue. À $u$ fixé, $v$ est proportionnel à $(s/m)^2$.
+:::
+
+::: {#exm-cf-beveridge}
+## Tracer la courbe
+
+$s = 0{,}02$ et $m = 0{,}36$. Calculer $v$ pour $u = 5$, $10$, $15$ et $20\,\%$. Que devient $v$ à $u = 10\,\%$ si $m$ tombe à $0{,}27$ ?
+:::
+
+**Résolution.** Pour $u = 0{,}05$ : $\dfrac{0{,}02 \times 0{,}95}{0{,}36} = 0{,}0528$, son carré est $0{,}00279$, et l'on divise par $0{,}05$.
+
+| Chômage $u$ | $5\,\%$ | $10\,\%$ | $15\,\%$ | $20\,\%$ |
+|:--|--:|--:|--:|--:|
+| Postes vides $v$ | $5{,}6\,\%$ | $2{,}5\,\%$ | $1{,}5\,\%$ | $1{,}0\,\%$ |
+
+: Beaucoup de l'un, peu de l'autre {#tbl-cf-beveridge tbl-colwidths="[36,16,16,16,16]"}
+
+Avec $m = 0{,}27$ : $v = 10 \times (0{,}018/0{,}27)^2 = 4{,}4\,\%$.
+
+**Résultat.** Quand on se trouve mal, il faut plus de postes vides pour le même chômage.
+
+### Deux maladies, deux dessins
+
+La courbe sert de thermomètre. Si un pays **glisse** le long de la courbe, vers la droite, les entreprises ouvrent moins de postes : c'est une récession. Si la courbe elle-même **s'éloigne**, les postes et les personnes se trouvent moins bien. Blanchard et Diamond l'ont ainsi employée pour les États-Unis [@BlanchardDiamond1989]. On verra les deux cas dans la @fig-cf-beveridge, quand on saura où le pays se place sur la courbe.
+
+## Qui ouvre un poste ? {#sec-cf-postes}
+
+### Le calcul de Yamina
+
+Chercher un boulanger coûte à Yamina $36$ milliers de dinars par mois : l'affiche, les essais, les clients perdus. Une fois embauché, il lui rapportera $1$ millier de dinars par mois de plus que son salaire. Et il restera en moyenne $1/s = 50$ mois. Il vaut donc $50$ milliers.
+
+::: {#def-cf-valeur}
+## Ce que rapporte un poste pourvu
+
+On note $p$ ce que le salarié produit par mois, $w$ son salaire et $c$ le coût mensuel d'un poste vide. Un emploi dure en moyenne $1/s$ mois. Un poste **pourvu** rapporte en moyenne
+$$G = \frac{p - w}{s} .$$
+On néglige le taux d'intérêt.
+:::
+
+Tant qu'ouvrir un poste rapporte plus qu'il ne coûte, quelqu'un en ouvre un. Mais chaque poste de plus rend la recherche plus longue pour les autres. Cela s'arrête quand on ne gagne plus rien à en ouvrir.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-cf-equilibre}
+## Le chômage d'équilibre, enfin expliqué
+
+Chaque entreprise peut ouvrir un poste librement. Le salaire est donné, et $p > w$. Alors un poste est pourvu avec la probabilité $q = c/G$, et
+$$f = \frac{m^2\,G}{c}, \qquad u_n = \frac{s}{s + \dfrac{m^2\,(p - w)}{c\,s}} .$$
+:::
+
+::: {.proof}
+Un poste vide attend en moyenne $1/q$ mois ; il coûte donc $c/q$ avant d'être pourvu. Il rapporte ensuite $G$. Si $G > c/q$, on ouvre des postes, et $q$ baisse ; si $G < c/q$, on en ferme. On s'arrête à $c/q = G$, soit $q = c/G$. La @prp-cf-tension donne $f\,q = m^2$, donc $f = m^2/q = m^2 G/c$. On remplace dans $u^* = s/(s + f)$.
+:::
+
+::: {#exm-cf-equilibre}
+## Pourquoi dix ?
+
+$m = 0{,}36$, $s = 0{,}02$, $p - w = 1$ et $c = 36$. Calculer $G$, $q$, $f$, $\theta$, $u_n$ et $v$.
+:::
+
+**Résolution.** $G = 1/0{,}02 = 50$. $q = 36/50 = 0{,}72$. $f = 0{,}1296 \times 50/36 = 0{,}18$. $\theta = f/q = 0{,}25$. $u_n = 0{,}02/0{,}20 = 10\,\%$. $v = \theta\,u = 2{,}5\,\%$.
+
+**Résultat.** Le « dix » n'est pas tombé du ciel. Il vient de quatre choses : ce que rapporte un emploi, ce que coûte une recherche, combien de temps un emploi dure, et si l'on se trouve facilement.
+
+### Ce qui fait bouger $u_n$
+
+::: {#cor-cf-leviers}
+## Cinq leviers
+
+Le chômage d'équilibre **baisse** si le travail produit plus ($p$), ou si l'on se trouve mieux ($m$). Il **monte** si chercher coûte plus ($c$), si le salaire monte à production égale ($w$), ou si les emplois durent moins ($s$).
+:::
+
+::: {.proof}
+On écrit $\dfrac{1}{u_n} = 1 + \dfrac{m^2\,(p - w)}{c\,s^2}$. La fraction augmente avec $m$ et $p$, et diminue avec $c$, $w$ et $s$. Quand elle augmente, $u_n$ baisse.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#exm-cf-chocs}
+## Quatre histoires
+
+En partant de l'@exm-cf-equilibre, calculer $\theta$, $u_n$ et $v$ : (a) si les ventes baissent, et $p - w$ tombe à $0{,}75$ ; (b) si les métiers changent, et $m$ tombe à $0{,}27$ ; (c) si une bonne agence fait passer $c$ de $36$ à $27$ ; (d) si les emplois deviennent plus courts, $s = 0{,}025$.
+:::
+
+**Résolution.** On calcule $G$, puis $f = m^2 G/c$, puis le reste.
+
+| | $f$ | $\theta$ | $u_n$ | $v$ |
+|:--|--:|--:|--:|--:|
+| Départ | $18\,\%$ | $0{,}25$ | $10\,\%$ | $2{,}5\,\%$ |
+| (a) Ventes en baisse | $13{,}5\,\%$ | $0{,}14$ | $12{,}9\,\%$ | $1{,}8\,\%$ |
+| (b) Métiers qui changent | $10{,}1\,\%$ | $0{,}14$ | $16{,}5\,\%$ | $2{,}3\,\%$ |
+| (c) Recherche moins chère | $24\,\%$ | $0{,}44$ | $7{,}7\,\%$ | $3{,}4\,\%$ |
+| (d) Emplois plus courts | $14{,}4\,\%$ | $0{,}16$ | $14{,}8\,\%$ | $2{,}4\,\%$ |
+
+: Le même pays, quatre fois {#tbl-cf-chocs tbl-colwidths="[36,16,16,16,16]"}
+
+**Résultat.** Les cas (a) et (b) ont la **même** tension : un poste pour sept chômeurs. Mais ce n'est pas la même maladie (@fig-cf-beveridge). En (a), on reste sur la courbe : il manque des ventes. En (b), la courbe s'est éloignée : il manque des formations, ou des bus. Une dépense publique aide le premier pays. Elle aide moins le second.
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+::: {#fig-cf-beveridge fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.52cm, y=0.98cm, font=\small]
+  \draw[axe] (0,0) -- (21.5,0) node[right] {$u$ (\%)}; \draw[axe] (0,0) -- (0,6.3) node[above] {$v$ (\%)};
+  \foreach \u in {5,10,15,20} \node[below] at (\u,0) {\u}; \foreach \v in {1,2,3,4,5} \node[left] at (0,\v) {\v};
+  \draw[bleuA, line width=1.5pt] plot[domain=4.6:21, samples=60] (\x,{100*(0.02*(1-\x/100)/0.36)^2/(\x/100)});
+  \draw[orangeA, line width=1.3pt, dashed] plot[domain=7.4:21, samples=60] (\x,{100*(0.02*(1-\x/100)/0.27)^2/(\x/100)});
+  \draw[vertA, line width=1.1pt] (0,0) -- (20,5) node[right] {$\theta = 0{,}25$}; \draw[grisA, line width=1.1pt] (0,0) -- (20.5,2.883) node[right] {$\theta = 0{,}14$};
+  \node[pt=bleuA] at (10,2.5) {}; \node[above, bleuA] at (10.1,2.62) {départ};
+  \node[pt=rougeA] at (12.9,1.815) {}; \node[rougeA, below] at (12.6,1.55) {(a) ventes}; \node[pt=orangeA] at (16.5,2.32) {}; \node[orangeA, above] at (16.6,2.42) {(b) métiers};
+  \node[bleuA, right] at (5.0,5.7) {$m = 0{,}36$}; \node[orangeA, right] at (8.7,5.3) {$m = 0{,}27$};
+\end{tikzpicture}
+```
+
+Les droites disent ce que veulent les entreprises, les courbes ce que permet la rencontre. En (a), le pays glisse sur la courbe bleue. En (b), il change de courbe.
+
+:::
+
+::: {.attention titre="Deux chômages d'équilibre ?"}
+Au chapitre 2, $u_n$ était le chômage qui laisse l'**inflation** constante. Ici, c'est celui qui laisse les **flux** constants. Ce sont deux définitions. Rien n'oblige les deux nombres à être égaux chaque mois. Un pont les relie : quand la tension est forte, les postes attendent, les salaires montent plus vite, et les prix suivent. Dans ce livre, on les traite comme un seul nombre à long terme. C'est une hypothèse.
+:::
+
+::: {.portrait nom="Dale T. Mortensen" dates="1939 – 2014" lieux="Enterprise, Evanston, Aarhus" initiales="DM" image="images/portraits/mortensen.jpg" index="Mortensen, Dale T."}
+**Fils de forestier.** Dale Mortensen naît en 1939 à Enterprise, un village de l'Oregon. Son père surveille la forêt. Le samedi, la famille va à la bibliothèque de Hood River. Il y trouve un jour un livre de mathématiques sur les jeux et l'économie.
+
+**Une question.** À l'université Northwestern, dans les années 1960, tout le monde parle de la courbe de Phillips. Mortensen veut comprendre ce qu'il y a dessous. Il imagine des rencontres au hasard entre des gens qui se cherchent. Il dira plus tard que son premier article n'expliquait pas la courbe. Mais l'idée des rencontres est restée.
+
+**Une longue patience.** Au Danemark, il travaille sur des registres qui relient chaque salarié à son entreprise. Avec Christopher Pissarides, il explique comment les emplois naissent et meurent. Le prix Nobel arrive en 2010.
+
+**Lien avec le chapitre.** Le mariage, le logement, l'emploi : partout où il faut se chercher, le vide et l'attente existent ensemble.
+
+::: {.plusloin}
+Voir @MortensenPissarides1994 et son autobiographie sur le site de la Fondation Nobel [@NobelMortensen].
+:::
+:::
+
+## Trois cases, et non deux {#sec-cf-trois}
+
+### Ceux qui renoncent
+
+Un jour, Karim arrête de chercher. Il n'est plus chômeur. Il n'a pas de travail non plus. Il est **inactif**. Le bassin à deux flux l'oublie.
+
+On suit donc trois cases : emploi, chômage, inactivité. Chaque **colonne** dit où vont, en un mois, les personnes de cette case :
+$$\begin{pmatrix} E' \\ U' \\ I' \end{pmatrix} = \begin{pmatrix} 0{,}97 & 0{,}13 & 0{,}01 \\ 0{,}01 & 0{,}70 & 0{,}02 \\ 0{,}02 & 0{,}17 & 0{,}97 \end{pmatrix} \begin{pmatrix} E \\ U \\ I \end{pmatrix} .$$
+
+::: {#exm-cf-trois}
+## Cent adultes
+
+Sur cent adultes, $40$ ont un emploi, $5$ sont au chômage et $55$ sont inactifs. Calculer le mois suivant. Comment sort-on du chômage dans ce pays ?
+:::
+
+**Résolution.** On multiplie ligne par colonne :
+$$\begin{pmatrix} 38{,}8 + 0{,}65 + 0{,}55 \\ 0{,}4 + 3{,}5 + 1{,}1 \\ 0{,}8 + 0{,}85 + 53{,}35 \end{pmatrix} = \begin{pmatrix} 40 \\ 5 \\ 55 \end{pmatrix} .$$
+
+**Résultat.** Rien ne change, et pourtant tout bouge. Le taux de chômage est $5/45 = 11{,}1\,\%$. Chaque mois, $30\,\%$ des chômeurs sortent du chômage. Mais regardons la deuxième colonne : $13$ sur cent trouvent un emploi, et $17$ **renoncent**. Plus de la moitié des sorties sont des abandons.
+
+### Un chômage qui monte peut être une bonne nouvelle
+
+::: {#exm-cf-courage}
+## Garder courage
+
+Une agence suit chaque chômeur. L'abandon tombe de $17$ à $7\,\%$ par mois ; ceux qui ne renoncent plus continuent de chercher. Vérifier que le nouvel état stable est $(46 ; 7 ; 47)$. Que devient le taux de chômage ?
+:::
+
+**Résolution.** La deuxième colonne devient $(0{,}13 ; 0{,}80 ; 0{,}07)$.
+$$\begin{pmatrix} 0{,}97 \times 46 + 0{,}13 \times 7 + 0{,}01 \times 47 \\ 0{,}01 \times 46 + 0{,}80 \times 7 + 0{,}02 \times 47 \\ 0{,}02 \times 46 + 0{,}07 \times 7 + 0{,}97 \times 47 \end{pmatrix} = \begin{pmatrix} 44{,}62 + 0{,}91 + 0{,}47 \\ 0{,}46 + 5{,}60 + 0{,}94 \\ 0{,}92 + 0{,}49 + 45{,}59 \end{pmatrix} = \begin{pmatrix} 46 \\ 7 \\ 47 \end{pmatrix} .$$
+
+**Résultat.** Le chômage passe de $11{,}1$ à $7/53 = 13{,}2\,\%$. Un journal écrirait : « Le chômage s'aggrave. » Or six adultes de plus sur cent **travaillent**. Il faut toujours lire deux nombres : le taux de chômage, et la part des adultes qui ont un emploi.
+
+## Plus on attend, plus on attend {#sec-cf-duree}
+
+### Une illusion possible
+
+Dans presque tous les pays, ceux qui sont au chômage depuis longtemps en sortent moins vite que les nouveaux. On pense aussitôt : attendre décourage, et abîme. C'est peut-être vrai. Mais le même dessin peut apparaître **sans que personne ne change**.
+
+::: {#prp-cf-tri}
+## Le tri
+
+Deux groupes entrent au chômage en même temps. Le premier en sort avec la probabilité $f_1$ chaque mois, le second avec $f_2 < f_1$, toujours les mêmes. Alors le taux de sortie moyen de ceux qui restent **baisse** de mois en mois, et tend vers $f_2$.
+:::
+
+::: {.proof}
+Après $t$ mois, il reste $a\,(1 - f_1)^t$ personnes du premier groupe et $b\,(1 - f_2)^t$ du second. La part du premier groupe est $\dfrac{1}{1 + \frac{b}{a}\,r^t}$ avec $r = \dfrac{1 - f_2}{1 - f_1} > 1$. Comme $r^t$ augmente sans limite, cette part baisse et tend vers $0$. Le taux moyen est $f_2 + (f_1 - f_2) \times$ cette part.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exm-cf-tri}
+## Cent nouveaux chômeurs
+
+Cinquante sortent avec la probabilité $0{,}5$ par mois, cinquante avec $0{,}1$. Calculer le taux de sortie des trois premiers mois.
+:::
+
+**Résolution.** On compte ceux qui restent, puis ceux qui sortent.
+
+| Mois | Restent, groupe 1 | Restent, groupe 2 | Sorties | Taux de sortie |
+|:--|--:|--:|--:|--:|
+| $1$ | $50$ | $50$ | $30$ | $30\,\%$ |
+| $2$ | $25$ | $45$ | $17$ | $24\,\%$ |
+| $3$ | $12{,}5$ | $40{,}5$ | $10{,}3$ | $19\,\%$ |
+
+: Personne ne change, et la moyenne baisse {#tbl-cf-tri tbl-colwidths="[12,23,23,20,22]"}
+
+**Résultat.** Les plus rapides partent les premiers. Ceux qui restent ne sont pas devenus lents : ils l'étaient déjà.
+
+### Et pourtant, attendre abîme
+
+Comment savoir ? Kory Kroft, Fabian Lange et Matthew Notowidigdo ont envoyé de faux CV à de vraies offres, dans cent villes américaines. Les CV se ressemblaient ; seule la durée du chômage changeait, au hasard. Ici, pas de tri possible. Résultat : plus la durée est longue, moins on est rappelé, et la plus grande partie de la baisse se fait dans les **huit premiers mois** [@Kroft2013].
+
+::: {.critique titre="Un chômage qui laisse des traces"}
+**L'idée.** Si attendre abîme, une récession de deux ans laisse des chômeurs plus difficiles à embaucher. Le chômage d'équilibre lui-même monte. Blanchard et Summers ont proposé cette idée pour l'Europe des années 1980 [@BlanchardSummers1986].
+
+**Ce qu'elle change.** Au chapitre 2, la facture d'une désinflation était un emprunt remboursé. Si le chômage laisse des traces, une partie de la facture ne s'arrête jamais.
+
+**Ce qui se discute.** Le modèle de la @sec-cf-postes suppose aussi un salaire donné. Shimer a montré que, si le salaire suit la production, le même modèle fait bouger le chômage beaucoup moins que dans les données américaines [@Shimer2005]. Et ses résultats dépendent beaucoup de $p - w$, un petit nombre que l'on mesure mal.
+
+**Ce que l'on garde.** Agir tôt. Les premiers mois comptent plus que les suivants.
+:::
+
+::: {.vivante titre="Quarante-neuf pays"}
+**La question.** Les gens changent-ils plus souvent de situation dans un pays riche, ou dans un pays pauvre ?
+
+**L'idée.** Kevin Donovan, Will Jianyu Lu et Todd Schoellman ont réuni des enquêtes qui suivent les mêmes personnes d'un trimestre à l'autre, dans quarante-neuf pays.
+
+**Ce que l'on trouve.** Les flux sont **plus grands** dans les pays en développement. On trouve un emploi plus vite, et on le perd plus vite. Les auteurs parlent d'une échelle glissante : on entre et l'on sort de petits emplois, sans monter.
+
+**Lien avec le chapitre.** Un grand $f$ n'est pas toujours une bonne nouvelle. Il faut regarder vers **quel** emploi on sort. Et l'Algérie, on va le voir, semble différente.
+
+::: {.plusloin}
+Voir @Donovan2023. Pour quatorze pays riches, voir @ElsbyHobijnSahin2013.
+:::
+:::
+
+## Application : l'Algérie {#sec-cf-algerie}
+
+### Deux ans d'attente ?
+
+L'ONS publie la part des chômeurs qui cherchent depuis un an ou plus. Ce seul nombre permet de deviner $f$.
+
+::: {#prp-cf-long}
+## Lire $f$ dans la file d'attente
+
+Le chômage est stable. Chaque mois, le même nombre de personnes y entre, et chacune en sort avec la probabilité $f$. La part de ceux qui y sont depuis $k$ mois ou plus est
+$$\ell_k = (1 - f)^k, \qquad \text{donc} \qquad f = 1 - \ell_k^{1/k} .$$
+:::
+
+::: {.proof}
+Soit $N$ les entrées du mois. De ceux qui sont entrés il y a $j$ mois, il reste $N\,(1 - f)^j$. Le total est $\dfrac{N}{f}$. Ceux de $k$ mois ou plus sont $\dfrac{N\,(1 - f)^k}{f}$. On divise.
+:::
+
+::: {.donnees titre="Les chômeurs de longue durée en Algérie"}
+
+| | Sept. 2015 | Sept. 2016 | Mai 2019 | Oct. 2024 |
+|:---|--:|--:|--:|--:|
+| Taux de chômage | $11{,}2\,\%$ | $10{,}5\,\%$ | $11{,}4\,\%$ | $12{,}7\,\%$ |
+| Un an ou plus | $71{,}2\,\%$ | $66{,}4\,\%$ | $62{,}9\,\%$ | $59{,}3\,\%$ |
+| $f$ deviné, par mois | $2{,}8\,\%$ | $3{,}4\,\%$ | $3{,}8\,\%$ | $4{,}3\,\%$ |
+| Durée moyenne devinée | $36$ mois | $30$ mois | $26$ mois | $23$ mois |
+
+: Une file longue, qui raccourcit {#tbl-cf-algerie tbl-colwidths="[32,17,17,17,17]"}
+
+Sources : ONS, d'après la presse [@Liberte2015; @SoirAlgerie2016; @TSAchomage2019; @AlgerieEco2025emploi]. Deux dernières lignes : calculs de l'auteur. Le taux de 2024 a ensuite été corrigé à $9{,}7\,\%$ ; la part de longue durée est celle de la première publication.
+:::
+
+::: {#exm-cf-algerie}
+## Le calcul pour 2019
+
+Avec $\ell_{12} = 0{,}629$, calculer $f$, la durée moyenne et le taux d'entrée $s$ qui va avec $u = 11{,}4\,\%$.
+:::
+
+**Résolution.** $f = 1 - 0{,}629^{1/12} = 1 - 0{,}9621 = 3{,}8\,\%$. Durée : $1/0{,}0379 = 26$ mois. À l'équilibre, $s = \dfrac{f\,u}{1 - u} = \dfrac{0{,}0379 \times 0{,}114}{0{,}886} = 0{,}49\,\%$.
+
+**Résultat.** Dans cette lecture, l'Algérie ressemble à une ville où l'on tombe peu au chômage, mais où l'on y reste **deux ans**. Notre pays fictif avait presque le même taux, et cinq mois et demi d'attente.
+
+::: {.attention titre="Une lecture, pas une mesure"}
+Ce calcul suppose que tous les chômeurs se ressemblent, ce que la @prp-cf-tri nous interdit de croire. S'il y a un tri, les nouveaux sortent plus vite que $3{,}8\,\%$, et les anciens moins vite. Et « sortir » veut dire trouver un emploi **ou** renoncer : le nombre $f$ mélange les deux.
+:::
+
+### Par où entre-t-on ?
+
+En septembre 2015, seulement $34{,}4\,\%$ des chômeurs avaient déjà travaillé [@Liberte2015]. Deux sur trois cherchaient donc leur **premier** emploi. Le nombre $s$ n'est pas un taux de licenciement. En Algérie, on entre surtout au chômage par la porte de l'école. Une politique contre les licenciements toucherait peu de monde. Une politique du premier emploi en toucherait beaucoup.
+
+### Des postes vides ?
+
+L'agence nationale de l'emploi (ANEM) reçoit des offres. En 2025, on en a compté plus de $608\,000$, pour plus de $473\,000$ placements [@AlgeriePresse2026]. Donc environ
+$$\frac{608 - 473}{608} = 22\,\%$$
+des offres n'ont pas donné d'embauche par l'agence. Dans la wilaya de Tizi-Ouzou, la même année : $26\,549$ offres et $17\,942$ placements [@LNR2026]. La direction locale donne trois raisons : des employeurs qui annulent, des métiers absents parmi les inscrits, des candidats qui refusent. Voilà la rue de Yamina.
+
+::: {.interpretation}
+**Ce que cela apprend.** Des postes vides et des chômeurs existent ensemble en Algérie aussi. Mais les ordres de grandeur comptent. Même si les $135\,000$ offres sans suite avaient été pourvues, il resterait plus d'un million de chômeurs. La mauvaise rencontre explique une part du chômage, non son essentiel.
+:::
+
+**Ce qui manque.** Le nombre de postes vides à une date donnée, et une enquête qui suive les mêmes personnes. Sans eux, on ne peut tracer ni la courbe de Beveridge algérienne, ni la matrice des trois cases.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-cf-code}
+
+Les calculs sont faits. Le code les vérifie, puis il suit deux cent mille chômeurs un par un. R n'a besoin d'aucun paquet ; Python n'utilise que NumPy.
+
+### En R
+
+```{r}
+#| label: cf-equilibre-r
+chomage <- function(m = .36, gain = 1, c = 36, s = .02) {
+  f <- m^2 * (gain / s) / c
+  u <- s / (s + f)
+  round(100 * c(f = f, u = u, v = (f / m)^2 * u), 1)
+}
+chomage()                                 # attendu : 18 10 2.5
+chomage(gain = .75)                       # attendu : 13.5 12.9 1.8
+chomage(m = .27)                          # attendu : 10.1 16.5 2.3
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: cf-algerie-r
+long <- c(.712, .664, .629, .593)
+f <- 1 - long^(1/12)
+round(100 * f, 1)                         # attendu : 2.8 3.4 3.8 4.3
+round(1 / f)                              # attendu : 36 30 26 23
+```
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: cf-trois-python
+import numpy as np
+
+M = np.array([[.97, .13, .01],
+              [.01, .70, .02],
+              [.02, .17, .97]])
+print(np.round(M @ [40, 5, 55], 2))          # attendu : [40. 5. 55.]
+M[:, 1] = [.13, .80, .07]                    # moins d'abandons
+etat = np.linalg.matrix_power(M, 500) @ [40, 5, 55]
+print(np.round(etat, 2))                     # attendu : [46. 7. 47.]
+```
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+```{python}
+#| label: cf-tri-python
+rng = np.random.default_rng(2026)
+n = 200_000
+f = np.where(np.arange(n) < n // 2, .5, .1)  # deux groupes
+duree = rng.geometric(f)                     # mois de sortie
+for t in (1, 2, 3):
+    sortis = (duree == t).sum() / (duree >= t).sum()
+    print(round(float(sortis), 2))           # attendu : 0.3 0.24 0.19
+```
+
+Le dernier programme ne contient aucun découragement. Chaque personne garde sa chance du premier jour au dernier. Et le taux de sortie baisse quand même.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-cf-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| De quoi dépend $f$ ? | de la tension : $m\sqrt{\theta}$ | $M = m\sqrt{u\,v}$ | @prp-cf-tension |
+| Postes vides et chômeurs ? | une courbe qui descend | flux stables | @thm-cf-beveridge |
+| D'où vient $u_n$ ? | $f = m^2 G/c$ | entrée libre, salaire donné | @thm-cf-equilibre |
+| Qu'est-ce qui le fait bouger ? | cinq leviers | les mêmes | @cor-cf-leviers |
+| Pourquoi sort-on moins vite ? | un tri, au moins | deux groupes | @prp-cf-tri |
+| Lire $f$ dans la file ? | $1 - \ell_k^{1/k}$ | tous pareils, flux stables | @prp-cf-long |
+
+: Les résultats du chapitre et leurs conditions {#tbl-cf-synthese tbl-colwidths="[29,27,25,19]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Il y a des chômeurs **et** des postes vides, parce que se trouver prend du temps.
+- Le chômage d'équilibre dépend de ce que rapporte un emploi, de ce que coûte une recherche, et de la durée des emplois.
+- Moins de ventes et de mauvaises rencontres donnent toutes deux du chômage. Le remède n'est pas le même.
+- Un taux de chômage qui baisse peut cacher des gens qui renoncent.
+- Les premiers mois comptent le plus.
+:::
+
+**Retour au problème.** Entre Yamina et Karim, il n'y a pas de mauvaise volonté. Il manque une affiche au bon endroit. Pour eux deux, une bonne agence suffirait. Mais pour les dix chômeurs du pays, il n'y a que deux postes et demi. Le reste dépend de Yamina et des autres : ouvriront-ils plus de postes ? Cela dépend de ce qu'un emploi rapporte.
+
+**Ce qui n'est pas établi.** Depuis le début de ce livre, notre pays vit seul. Il n'achète rien aux autres et ne leur vend rien. Or la farine de Yamina vient de loin, et le four aussi. Avec quoi les paie-t-on ? C'est l'objet du chapitre 5, « La balance des paiements ».
+
+## Questions de compréhension {#sec-cf-questions}
+
+1. Un pays a autant de postes vides que de chômeurs. Le chômage est-il nul ?
+2. Le nombre de postes vides augmente, et le chômage aussi. Que s'est-il passé ?
+3. Pourquoi un poste de plus gêne-t-il les autres entreprises ?
+4. Le taux de chômage baisse d'un point. Citer une bonne raison, et une mauvaise.
+5. On sort moins vite du chômage au bout d'un an. Cela prouve-t-il que le chômage abîme ?
+6. En Algérie, beaucoup de chômeurs n'ont jamais travaillé. Que vaut alors une loi contre les licenciements ?
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+**Réponses.**
+
+1. Non. $\theta = 1$ : on se trouve plus vite, mais pas tout de suite (@def-cf-rencontre).
+2. La courbe de Beveridge s'est éloignée : on se trouve moins bien, ou les emplois durent moins (@thm-cf-beveridge).
+3. Il attire des candidats : chaque poste vide attend un peu plus (@prp-cf-tension).
+4. La bonne : des emplois trouvés. La mauvaise : des abandons (@exm-cf-courage).
+5. Non, pas à lui seul : il peut y avoir un tri (@prp-cf-tri). L'expérience des CV, elle, le suggère.
+6. Peu de chose pour eux : ils n'ont pas encore d'emploi à perdre.
+
+## Exercices corrigés {#sec-cf-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-cf-t1}
+## Un pays deux fois plus grand
+
+On écrit les rencontres avec des nombres de personnes : $M = m\,\sqrt{U\,V}$. Montrer que si $U$ et $V$ doublent, $M$ double, et que $f$ ne change pas. Pourquoi est-ce une bonne propriété ?
+:::
+
+**Solution.** $m\,\sqrt{2U \times 2V} = 2\,m\,\sqrt{U\,V}$. Et $f = M/U$ ne change pas. Sinon, les grands pays auraient toujours moins de chômage que les petits, ce que l'on n'observe pas.
+
+::: {#exr-cf-t2}
+## L'embouteillage
+
+Le nombre de chômeurs augmente d'une petite part $x$, à postes vides constants. Montrer que la chance de chacun baisse d'environ $x/2$, et que les rencontres augmentent d'environ $x/2$.
+:::
+
+**Solution.** $f = m\,\sqrt{v/u}$ est multiplié par $(1 + x)^{-1/2} \approx 1 - x/2$. $M$ est multiplié par $(1 + x)^{1/2} \approx 1 + x/2$. Un chercheur de plus crée une demi-rencontre moyenne, et en prend une demie aux autres.
+
+::: {#exr-cf-t3}
+## Qui a le plus d'effet, $s$ ou $f$ ?
+
+Avec $u^* = s/(s + f)$, montrer que pour de petites variations
+$$\frac{\Delta u}{u} \approx (1 - u)\left( \frac{\Delta s}{s} - \frac{\Delta f}{f} \right) .$$
+Commenter.
+:::
+
+**Solution.** On a $\dfrac{u}{1 - u} = \dfrac{s}{f}$. La variation relative du membre de gauche est $\dfrac{\Delta u}{u} + \dfrac{\Delta u}{1 - u} = \dfrac{\Delta u}{u\,(1 - u)}$ ; celle du membre de droite, $\dfrac{\Delta s}{s} - \dfrac{\Delta f}{f}$. Doubler les entrées ou diviser les sorties par deux a le même effet. Pour savoir ce qui compte dans l'histoire, il faut regarder ce qui a **bougé**.
+
+::: {#exr-cf-t4}
+## L'effet des emplois courts compte double
+
+Dans le @thm-cf-equilibre, montrer que $s$ agit par deux chemins. Calculer $u$ avec $s = 0{,}025$ si l'on garde $f = 18\,\%$, puis avec le bon $f$.
+:::
+
+**Solution.** $s$ remplit le bassin plus vite, et il réduit $G$, donc $f$. Avec $f = 0{,}18$ : $0{,}025/0{,}205 = 12{,}2\,\%$. Avec $G = 40$ et $f = 0{,}144$ : $14{,}8\,\%$. Un emploi qui dure peu ne donne pas envie de l'ouvrir.
+
+::: {#exr-cf-t5}
+## La droite et la courbe
+
+Montrer que, dans le plan $(u, v)$, l'équilibre des entreprises est une droite qui passe par l'origine, de pente $\theta = (m\,G/c)^2$. En déduire qu'elle coupe la courbe de Beveridge en un seul point.
+:::
+
+**Solution.** $q = m/\sqrt{\theta} = c/G$ donne $\theta = (m\,G/c)^2$, qui ne dépend ni de $u$ ni de $v$ : $v = \theta\,u$. La droite monte, la courbe descend, de l'infini à $0$ : elles se coupent une fois.
+
+::: {#exr-cf-t6}
+## Deux tensions égales
+
+Montrer que diviser $p - w$ par $k$ ou diviser $m$ par $k$ donne la même tension, mais que le second fait monter davantage le chômage, si $k > 1$.
+:::
+
+**Solution.** $\theta$ dépend du produit $m\,G$ : même effet. Mais $f = m\,\sqrt{\theta}$ : à $\theta$ égal, un $m$ plus petit donne un $f$ plus petit, donc un $u$ plus grand. C'est la comparaison (a)–(b) du @tbl-cf-chocs.
+
+::: {#exr-cf-t7}
+## L'équilibre des trois cases
+
+Dans la matrice à trois cases, montrer qu'à l'état stable les entrées dans chaque case égalent les sorties. Vérifier pour la case « inactifs » avec $(40 ; 5 ; 55)$.
+:::
+
+**Solution.** $I' = I$ s'écrit : ce qui vient de $E$ et de $U$ égale ce qui part de $I$, puisque la colonne a pour somme $1$. Entrées : $0{,}02 \times 40 + 0{,}17 \times 5 = 1{,}65$. Sorties : $0{,}03 \times 55 = 1{,}65$.
+
+::: {#exr-cf-t8}
+## Le tri à l'envers
+
+On garde la @prp-cf-tri. Montrer que, si un pays n'aide que les nouveaux chômeurs du groupe rapide ($f_1$ augmente), la part des chômeurs de longue durée peut **augmenter**, alors que personne ne va plus mal.
+:::
+
+**Solution.** Le stock du groupe rapide est $a/f_1$ : il diminue. Parmi eux, presque personne n'attend un an, si $f_1$ est grand. Le groupe lent ne change pas. La part de longue durée a donc un numérateur presque fixe et un dénominateur plus petit : elle monte. Un pourcentage peut s'aggraver parce que le reste va mieux.
+
+::: {#exr-cf-t9}
+## D'autres exposants
+
+On prend $M = m\,u^{a}\,v^{1 - a}$, avec $0 < a < 1$. Exprimer $f$ et $q$ avec $\theta$. Quel produit remplace $f\,q = m^2$ ?
+:::
+
+**Solution.** $f = m\,\theta^{1 - a}$ et $q = m\,\theta^{-a}$. On a $f^{a}\,q^{1 - a} = m$. Avec $a = \tfrac12$, on retrouve $f\,q = m^2$.
+
+### Calculer
+
+::: {#exr-cf-n1}
+## Un autre marché
+
+$m = 0{,}4$, $u = 9\,\%$ et $v = 4\,\%$. Calculer $\theta$, $M$, $f$, $q$ et les deux durées d'attente.
+:::
+
+**Solution.** $\theta = 0{,}44$. $\sqrt{0{,}0036} = 0{,}06$, $M = 2{,}4\,\%$. $f = 26{,}7\,\%$ ($3{,}75$ mois), $q = 60\,\%$ ($1{,}7$ mois).
+
+::: {#exr-cf-n2}
+## Une autre courbe
+
+$s = 0{,}01$ et $m = 0{,}25$. Calculer $v$ sur la courbe de Beveridge pour $u = 4$, $8$ et $16\,\%$.
+:::
+
+**Solution.** $3{,}7$ ; $1{,}7$ et $0{,}7\,\%$. Par exemple, $(0{,}01 \times 0{,}96/0{,}25)^2/0{,}04 = 0{,}0369$.
+
+::: {#exr-cf-n3}
+## Une hausse de salaire
+
+Dans l'@exm-cf-equilibre, le salaire monte de $0{,}2$ millier de dinars, et la production ne change pas. Calculer $u_n$. Et si la production monte aussi de $0{,}2$ ?
+:::
+
+**Solution.** $p - w = 0{,}8$, $G = 40$, $f = 14{,}4\,\%$, $u_n = 0{,}02/0{,}164 = 12{,}2\,\%$. Si la production suit, $p - w$ ne change pas : $u_n = 10\,\%$. Une hausse de salaire que la production paie ne coûte pas d'emploi dans ce modèle.
+
+::: {#exr-cf-n4}
+## Former
+
+Une politique de formation fait passer $m$ de $0{,}36$ à $0{,}45$. Calculer $f$, $\theta$, $u_n$ et $v$.
+:::
+
+**Solution.** $f = 0{,}2025 \times 50/36 = 28{,}1\,\%$ ; $\theta = (0{,}45 \times 50/36)^2 = 0{,}39$ ; $u_n = 6{,}6\,\%$ ; $v = 2{,}6\,\%$. Le chômage baisse d'un tiers, avec presque le même nombre de postes vides.
+
+::: {#exr-cf-n5}
+## Lire deux points
+
+Entre deux années, un pays passe de $(u ; v) = (6 ; 3)$ à $(9 ; 3)$, en %. A-t-il glissé sur la courbe ? Avec $s = 0{,}015$, calculer $m$ aux deux dates.
+:::
+
+**Solution.** Non : le chômage monte sans que les postes baissent, la courbe s'est éloignée. $m = \dfrac{s\,(1 - u)}{\sqrt{u\,v}}$ : $0{,}0141/0{,}0424 = 0{,}33$, puis $0{,}01365/0{,}0520 = 0{,}26$. On se trouve moins bien.
+
+::: {#exr-cf-n6}
+## Deux nombres pour un pays
+
+Pour les états $(40 ; 5 ; 55)$ et $(46 ; 7 ; 47)$ du texte, calculer le taux de chômage, le taux d'emploi et le taux d'activité des adultes.
+:::
+
+**Solution.** Premier : $11{,}1$ ; $40$ ; $45\,\%$. Second : $13{,}2$ ; $46$ ; $53\,\%$.
+
+::: {#exr-cf-n7}
+## L'Algérie en 2015
+
+La part des chômeurs d'un an ou plus était de $71{,}2\,\%$. Retrouver $f$ et la durée. Quelle part serait au chômage depuis deux ans ou plus, dans ce modèle ?
+:::
+
+**Solution.** $f = 1 - 0{,}712^{1/12} = 2{,}8\,\%$ ; $36$ mois. Deux ans : $0{,}712^2 = 50{,}7\,\%$.
+
+::: {#exr-cf-n8}
+## Tizi-Ouzou
+
+Avec les nombres du texte, quelle part des offres a donné un placement ? Comparer avec le pays. Que faudrait-il savoir pour calculer $q$ ?
+:::
+
+**Solution.** $17\,942/26\,549 = 67{,}6\,\%$, contre $473/608 = 77{,}8\,\%$. Pour $q$, il faudrait le nombre d'offres ouvertes à une date, ou le temps qu'une offre reste ouverte. Un total sur l'année ne suffit pas.
+
+::: {#exr-cf-n9}
+## Un autre tri
+
+Soixante personnes sortent avec la probabilité $0{,}4$, quarante avec $0{,}05$. Calculer le taux de sortie des mois $1$, $2$ et $3$. Vers quoi tend-il ?
+:::
+
+**Solution.** Mois 1 : $26/100 = 26\,\%$. Mois 2 : restent $36$ et $38$, sorties $16{,}3$, soit $22\,\%$. Mois 3 : $21{,}6$ et $36{,}1$, sorties $10{,}4$, soit $18\,\%$. Il tend vers $5\,\%$.
+
+### Sujets d'examen
+
+::: {#exr-cf-s1}
+## Sujet 1 (1 h 30)
+
+Dans un pays, $M = 0{,}3\,\sqrt{u\,v}$, $s = 0{,}015$, $p - w = 1{,}5$ et $c = 50$.
+
+1. Calculer $G$, $q$, $f$, $\theta$, $u_n$ et $v$.
+2. Les ventes baissent : $p - w = 1$. Refaire le calcul. Quel est le sens du déplacement dans le plan $(u, v)$ ?
+3. Calculer la durée moyenne du chômage dans les deux cas, puis la part des chômeurs d'un an ou plus.
+4. L'État paie une partie du coût de recherche. Quel $c$ ramène le chômage à son départ ?
+5. Un an plus tard, les ventes reviennent, mais $m$ est tombé à $0{,}25$. Pourquoi cela peut-il arriver ? Calculer $u_n$.
+:::
+
+**Solution.** *1.* $G = 100$ ; $q = 0{,}5$ ; $f = 0{,}09 \times 100/50 = 18\,\%$ ; $\theta = 0{,}36$ ; $u_n = 0{,}015/0{,}195 = 7{,}7\,\%$ ; $v = 2{,}8\,\%$.
+
+*2.* $G = 66{,}7$ ; $q = 0{,}75$ ; $f = 12\,\%$ ; $\theta = 0{,}16$ ; $u_n = 11{,}1\,\%$ ; $v = 1{,}8\,\%$. On descend le long de la courbe, vers la droite.
+
+*3.* $5{,}6$ puis $8{,}3$ mois. $(0{,}82)^{12} = 9\,\%$, puis $(0{,}88)^{12} = 22\,\%$.
+
+*4.* Il faut $f = 0{,}18 = 0{,}09 \times 66{,}7/c$ : $c = 33{,}3$. L'État paie un tiers du coût.
+
+*5.* Pendant la récession, l'attente a été plus longue. Des métiers ont été oubliés, et les employeurs se méfient des longues durées. $f = 0{,}0625 \times 100/50 = 12{,}5\,\%$ et $u_n = 0{,}015/0{,}14 = 10{,}7\,\%$. Les ventes sont revenues, le chômage presque pas : il a laissé des traces.
+
+::: {#exr-cf-s2}
+## Sujet 2 : commentaire (1 h 30)
+
+« En 2025, l'agence de l'emploi a reçu $608\,000$ offres et n'en a pourvu que $473\,000$. C'est la preuve que les chômeurs algériens ne veulent pas travailler. » Discuter.
+:::
+
+**Éléments de solution.** *a.* Le calcul est juste : environ $22\,\%$ des offres n'ont pas donné de placement. *b.* Mais des postes vides existent dans tous les pays, même quand tout le monde cherche : se trouver prend du temps (@prp-cf-tension). *c.* À Tizi-Ouzou, la direction de l'emploi cite trois raisons : des offres annulées, des métiers absents, des refus. Une seule sur trois concerne la volonté, et l'on ne connaît pas sa part. *d.* Un refus peut avoir de bonnes raisons : distance, salaire, horaires. *e.* Les nombres : $135\,000$ offres sans suite sur l'année, contre plus d'un million de chômeurs. *f.* Une offre pourvue par un autre chemin que l'agence peut être comptée comme non satisfaite. *g.* Conclusion : ces chiffres montrent une rencontre difficile. Ils ne mesurent pas la volonté.

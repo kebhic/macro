@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -176,8 +260,58 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-cf" id="toc-ouverture-cf" class="nav-link active" data-scroll-target="#ouverture-cf">Le problème : deux personnes dans la même rue</a></li>
+  <li><a href="#sec-cf-rencontre" id="toc-sec-cf-rencontre" class="nav-link" data-scroll-target="#sec-cf-rencontre"><span class="header-section-number">4.1</span> Se chercher, se trouver</a>
+  <ul class="collapse">
+  <li><a href="#la-fonction-de-rencontre" id="toc-la-fonction-de-rencontre" class="nav-link" data-scroll-target="#la-fonction-de-rencontre"><span class="header-section-number">4.1.1</span> La fonction de rencontre</a></li>
+  <li><a href="#un-embouteillage" id="toc-un-embouteillage" class="nav-link" data-scroll-target="#un-embouteillage"><span class="header-section-number">4.1.2</span> Un embouteillage</a></li>
+  </ul></li>
+  <li><a href="#sec-cf-beveridge" id="toc-sec-cf-beveridge" class="nav-link" data-scroll-target="#sec-cf-beveridge"><span class="header-section-number">4.2</span> La courbe de Beveridge</a>
+  <ul class="collapse">
+  <li><a href="#une-courbe-qui-descend" id="toc-une-courbe-qui-descend" class="nav-link" data-scroll-target="#une-courbe-qui-descend"><span class="header-section-number">4.2.1</span> Une courbe qui descend</a></li>
+  <li><a href="#deux-maladies-deux-dessins" id="toc-deux-maladies-deux-dessins" class="nav-link" data-scroll-target="#deux-maladies-deux-dessins"><span class="header-section-number">4.2.2</span> Deux maladies, deux dessins</a></li>
+  </ul></li>
+  <li><a href="#sec-cf-postes" id="toc-sec-cf-postes" class="nav-link" data-scroll-target="#sec-cf-postes"><span class="header-section-number">4.3</span> Qui ouvre un poste ?</a>
+  <ul class="collapse">
+  <li><a href="#le-calcul-de-yamina" id="toc-le-calcul-de-yamina" class="nav-link" data-scroll-target="#le-calcul-de-yamina"><span class="header-section-number">4.3.1</span> Le calcul de Yamina</a></li>
+  <li><a href="#ce-qui-fait-bouger-u_n" id="toc-ce-qui-fait-bouger-u_n" class="nav-link" data-scroll-target="#ce-qui-fait-bouger-u_n"><span class="header-section-number">4.3.2</span> Ce qui fait bouger <span class="math inline">\(u_n\)</span></a></li>
+  </ul></li>
+  <li><a href="#sec-cf-trois" id="toc-sec-cf-trois" class="nav-link" data-scroll-target="#sec-cf-trois"><span class="header-section-number">4.4</span> Trois cases, et non deux</a>
+  <ul class="collapse">
+  <li><a href="#ceux-qui-renoncent" id="toc-ceux-qui-renoncent" class="nav-link" data-scroll-target="#ceux-qui-renoncent"><span class="header-section-number">4.4.1</span> Ceux qui renoncent</a></li>
+  <li><a href="#un-chômage-qui-monte-peut-être-une-bonne-nouvelle" id="toc-un-chômage-qui-monte-peut-être-une-bonne-nouvelle" class="nav-link" data-scroll-target="#un-chômage-qui-monte-peut-être-une-bonne-nouvelle"><span class="header-section-number">4.4.2</span> Un chômage qui monte peut être une bonne nouvelle</a></li>
+  </ul></li>
+  <li><a href="#sec-cf-duree" id="toc-sec-cf-duree" class="nav-link" data-scroll-target="#sec-cf-duree"><span class="header-section-number">4.5</span> Plus on attend, plus on attend</a>
+  <ul class="collapse">
+  <li><a href="#une-illusion-possible" id="toc-une-illusion-possible" class="nav-link" data-scroll-target="#une-illusion-possible"><span class="header-section-number">4.5.1</span> Une illusion possible</a></li>
+  <li><a href="#et-pourtant-attendre-abîme" id="toc-et-pourtant-attendre-abîme" class="nav-link" data-scroll-target="#et-pourtant-attendre-abîme"><span class="header-section-number">4.5.2</span> Et pourtant, attendre abîme</a></li>
+  </ul></li>
+  <li><a href="#sec-cf-algerie" id="toc-sec-cf-algerie" class="nav-link" data-scroll-target="#sec-cf-algerie"><span class="header-section-number">4.6</span> Application : l’Algérie</a>
+  <ul class="collapse">
+  <li><a href="#deux-ans-dattente" id="toc-deux-ans-dattente" class="nav-link" data-scroll-target="#deux-ans-dattente"><span class="header-section-number">4.6.1</span> Deux ans d’attente ?</a></li>
+  <li><a href="#par-où-entre-t-on" id="toc-par-où-entre-t-on" class="nav-link" data-scroll-target="#par-où-entre-t-on"><span class="header-section-number">4.6.2</span> Par où entre-t-on ?</a></li>
+  <li><a href="#des-postes-vides" id="toc-des-postes-vides" class="nav-link" data-scroll-target="#des-postes-vides"><span class="header-section-number">4.6.3</span> Des postes vides ?</a></li>
+  </ul></li>
+  <li><a href="#sec-cf-code" id="toc-sec-cf-code" class="nav-link" data-scroll-target="#sec-cf-code"><span class="header-section-number">4.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">4.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">4.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-cf-synthese" id="toc-sec-cf-synthese" class="nav-link" data-scroll-target="#sec-cf-synthese"><span class="header-section-number">4.8</span> Synthèse</a></li>
+  <li><a href="#sec-cf-questions" id="toc-sec-cf-questions" class="nav-link" data-scroll-target="#sec-cf-questions"><span class="header-section-number">4.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-cf-exercices" id="toc-sec-cf-exercices" class="nav-link" data-scroll-target="#sec-cf-exercices"><span class="header-section-number">4.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">4.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">4.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">4.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -189,7 +323,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Le chômage et ses flux</span></h1>
+<h1 class="title"><span id="sec-cf" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Le chômage et ses flux</span></span></h1>
 </div>
 
 
@@ -206,10 +340,849 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Pourquoi reste-t-il des chômeurs quand il y a des emplois à prendre ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Un emploi n’est pas une tomate. On ne le prend pas sur un étal : il faut se chercher, et se trouver. »</p>
+<p>D’après les travaux de Dale Mortensen ; formulation de l’auteur</p>
+</div>
+<section id="ouverture-cf" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-cf">Le problème : deux personnes dans la même rue</h2>
+<p>Yamina cherche un boulanger depuis deux mois. Elle a mis une affiche. Trois personnes sont venues : l’une ne sait pas faire le pain, l’autre habite trop loin, la troisième voulait un autre horaire.</p>
+<p>Au bout de la même rue, Karim cherche un travail depuis un an. Il a appris le métier chez son oncle. Il n’a pas vu l’affiche.</p>
+<p>Dans ce pays, il y a dix chômeurs pour cent actifs. Et il y a aussi des postes vides : deux et demi pour cent actifs.</p>
+<blockquote class="blockquote">
+<p><strong>Pourquoi reste-t-il des chômeurs quand il y a des emplois à prendre ? Et pourquoi dix, plutôt que cinq ou vingt ?</strong></p>
+</blockquote>
+<p>Dans les chapitres 2 et 3, le chômage d’équilibre <span class="math inline">\(u_n\)</span> était une donnée. On va voir de quoi il est fait.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Ce que l’on sait déjà
+</div>
+<p>Le chapitre 3 de <em>Macroéconomie 1</em> a décrit le chômage comme un <strong>bassin</strong>. Chaque mois, une part <span class="math inline">\(s\)</span> des occupés perd son emploi, et une part <span class="math inline">\(f\)</span> des chômeurs en trouve un. Le niveau s’arrête à <span class="math display">\[u^* = \frac{s}{s + f},\]</span> et un chômeur attend en moyenne <span class="math inline">\(1/f\)</span> mois. Avec <span class="math inline">\(s = 2\,\%\)</span> et <span class="math inline">\(f = 18\,\%\)</span> : <span class="math inline">\(u^* = 10\,\%\)</span>, et cinq mois et demi d’attente.</p>
+<p>Mais <span class="math inline">\(s\)</span> et <span class="math inline">\(f\)</span> « tombaient du ciel ». Ce chapitre cherche <strong>d’où vient <span class="math inline">\(f\)</span></strong>.</p>
+</div>
+<p><strong>Les moyens du chapitre.</strong> Une racine carrée, une fraction, un produit de matrice et une suite géométrique.</p>
+<p><strong>Statut des résultats.</strong> Les énoncés sont démontrés, sous des hypothèses écrites. Les nombres du modèle sont <strong>fictifs</strong> ; ceux de la <a href="#sec-cf-algerie" class="quarto-xref"><span>section 4.6</span></a> viennent de l’ONS et de l’agence de l’emploi, par la presse.</p>
+<p>La <a href="#fig-cf-carte" class="quarto-xref">figure&nbsp;<span>4.1</span></a> donne le plan.</p>
+<div id="fig-cf-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cf-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/35cafd66b7.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cf-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: Carte du chapitre. On part de la rencontre, et l’on arrive à ceux qui ne cherchent plus.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1944</span> <span class="lieu">Londres</span>
+</div>
+<p>William Beveridge publie un livre sur le plein emploi. Il y compare le nombre des chômeurs et celui des postes vides <span class="citation" data-cites="Beveridge1944">(<a href="../references.html#ref-Beveridge1944" role="doc-biblioref">Beveridge, 1944</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1970</span> <span class="lieu">États-Unis</span>
+</div>
+<p>Un groupe d’économistes, réuni par Edmund Phelps, étudie la recherche d’emploi. Mortensen en fait partie <span class="citation" data-cites="Mortensen1970">(<a href="../references.html#ref-Mortensen1970" role="doc-biblioref">Mortensen, 1970</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1982</span> <span class="lieu">États-Unis</span>
+</div>
+<p>Peter Diamond montre qu’un marché où l’on doit se chercher peut rester bloqué avec trop peu d’activité <span class="citation" data-cites="Diamond1982">(<a href="../references.html#ref-Diamond1982" role="doc-biblioref">Diamond, 1982</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1994</span> <span class="lieu">Evanston, Londres</span>
+</div>
+<p>Mortensen et Christopher Pissarides expliquent ensemble les emplois créés et les emplois détruits <span class="citation" data-cites="MortensenPissarides1994">(<a href="../references.html#ref-MortensenPissarides1994" role="doc-biblioref">Mortensen et Pissarides, 1994</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2010</span> <span class="lieu">Stockholm</span>
+</div>
+<p>Diamond, Mortensen et Pissarides reçoivent le prix Nobel.</p>
+</div>
+</div>
+</section>
+<section id="sec-cf-rencontre" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-cf-rencontre"><span class="header-section-number">4.1</span> Se chercher, se trouver</h2>
+<section id="la-fonction-de-rencontre" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="la-fonction-de-rencontre"><span class="header-section-number">4.1.1</span> La fonction de rencontre</h3>
+<p>Plus il y a de chômeurs, plus il y a de rencontres. Plus il y a de postes vides, plus il y en a aussi. Mais aucun des deux ne suffit seul.</p>
+<div id="def-cf-rencontre" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 4.1 (Rencontres, tension)</strong></span> On note <span class="math inline">\(u\)</span> le taux de chômage et <span class="math inline">\(v\)</span> le taux de <strong>postes vacants</strong> (les postes vides, pour cent actifs). Le nombre de rencontres du mois est <span class="math display">\[M = m\,\sqrt{u\,v} .\]</span> Le nombre <span class="math inline">\(m &gt; 0\)</span> mesure l’<strong>efficacité</strong> : l’information, les transports, les métiers appris. La <strong>tension</strong> du marché est <span class="math display">\[\theta = \frac{v}{u} .\]</span></p>
+</div>
+<p>La racine carrée est un choix simple. Petrongolo et Pissarides ont comparé un grand nombre d’études : une fonction de cette famille décrit bien les données de beaucoup de pays, avec des exposants qui varient <span class="citation" data-cites="PetrongoloPissarides2001">(<a href="../references.html#ref-PetrongoloPissarides2001" role="doc-biblioref">Petrongolo et Pissarides, 2001</a>)</span>.</p>
+<div id="prp-cf-tension" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.1 (Tout dépend de la tension)</strong></span> Un chômeur trouve un emploi dans le mois avec la probabilité <span class="math inline">\(f\)</span>. Un poste vide est pourvu avec la probabilité <span class="math inline">\(q\)</span>. Tant que ces nombres ne dépassent pas <span class="math inline">\(1\)</span>, <span class="math display">\[f = m\,\sqrt{\theta} \qquad \text{et} \qquad q = \frac{m}{\sqrt{\theta}} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><span class="math inline">\(f = \dfrac{M}{u} = m\,\sqrt{\dfrac{v}{u}}\)</span> et <span class="math inline">\(q = \dfrac{M}{v} = m\,\sqrt{\dfrac{u}{v}}\)</span>.</p>
+</div>
+<div id="exm-cf-rue" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.1 (La rue de Yamina)</strong></span> <span class="math inline">\(u = 10\,\%\)</span>, <span class="math inline">\(v = 2{,}5\,\%\)</span> et <span class="math inline">\(m = 0{,}36\)</span>. Calculer la tension, les rencontres, <span class="math inline">\(f\)</span>, <span class="math inline">\(q\)</span>, et les deux durées d’attente.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\theta = 0{,}25\)</span> : un poste pour quatre chômeurs. <span class="math inline">\(\sqrt{u\,v} = \sqrt{0{,}0025} = 0{,}05\)</span>, donc <span class="math inline">\(M = 1{,}8\,\%\)</span>.</p>
+<p><span class="math inline">\(f = 0{,}36 \times 0{,}5 = 18\,\%\)</span>, et <span class="math inline">\(q = 0{,}36/0{,}5 = 72\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Un chômeur attend en moyenne <span class="math inline">\(1/0{,}18 = 5{,}6\)</span> mois. Un poste vide attend <span class="math inline">\(1/0{,}72 = 1{,}4\)</span> mois. Yamina a donc un peu de malchance. Karim, beaucoup.</p>
+</section>
+<section id="un-embouteillage" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="un-embouteillage"><span class="header-section-number">4.1.2</span> Un embouteillage</h3>
+<p>Si dix personnes de plus se mettent à chercher, chacune gêne un peu les autres. Personne ne le fait exprès. C’est comme une route : un conducteur de plus ralentit tout le monde, et ne le voit pas. Les entreprises aussi se gênent entre elles. Mais un chômeur de plus <strong>aide</strong> les entreprises, et un poste de plus <strong>aide</strong> les chômeurs.</p>
+</section>
+</section>
+<section id="sec-cf-beveridge" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-cf-beveridge"><span class="header-section-number">4.2</span> La courbe de Beveridge</h2>
+<section id="une-courbe-qui-descend" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="une-courbe-qui-descend"><span class="header-section-number">4.2.1</span> Une courbe qui descend</h3>
+<div id="thm-cf-beveridge" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.1 (La courbe de Beveridge)</strong></span> Quand le chômage est stable, les entrées égalent les sorties : <span class="math inline">\(s\,(1 - u) = m\,\sqrt{u\,v}\)</span>. Donc <span class="math display">\[v = \frac{1}{u}\left( \frac{s\,(1 - u)}{m} \right)^2 .\]</span> Quand le chômage monte, le taux de postes vides baisse. Quand <span class="math inline">\(s\)</span> augmente ou que <span class="math inline">\(m\)</span> diminue, la courbe s’éloigne de l’origine.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On élève l’égalité au carré et l’on divise par <span class="math inline">\(u\)</span>. Sur <span class="math inline">\(]0, 1[\)</span>, <span class="math inline">\((1 - u)^2\)</span> diminue et <span class="math inline">\(1/u\)</span> diminue ; le produit de deux nombres positifs qui diminuent diminue. À <span class="math inline">\(u\)</span> fixé, <span class="math inline">\(v\)</span> est proportionnel à <span class="math inline">\((s/m)^2\)</span>.</p>
+</div>
+<div id="exm-cf-beveridge" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.2 (Tracer la courbe)</strong></span> <span class="math inline">\(s = 0{,}02\)</span> et <span class="math inline">\(m = 0{,}36\)</span>. Calculer <span class="math inline">\(v\)</span> pour <span class="math inline">\(u = 5\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(15\)</span> et <span class="math inline">\(20\,\%\)</span>. Que devient <span class="math inline">\(v\)</span> à <span class="math inline">\(u = 10\,\%\)</span> si <span class="math inline">\(m\)</span> tombe à <span class="math inline">\(0{,}27\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> Pour <span class="math inline">\(u = 0{,}05\)</span> : <span class="math inline">\(\dfrac{0{,}02 \times 0{,}95}{0{,}36} = 0{,}0528\)</span>, son carré est <span class="math inline">\(0{,}00279\)</span>, et l’on divise par <span class="math inline">\(0{,}05\)</span>.</p>
+<div id="tbl-cf-beveridge" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[36,16,16,16,16]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cf-beveridge-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.1: Beaucoup de l’un, peu de l’autre
+</figcaption>
+<div aria-describedby="tbl-cf-beveridge-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Chômage <span class="math inline">\(u\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(5\,\%\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(10\,\%\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(15\,\%\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(20\,\%\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Postes vides <span class="math inline">\(v\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5{,}6\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}5\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}5\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}0\,\%\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Avec <span class="math inline">\(m = 0{,}27\)</span> : <span class="math inline">\(v = 10 \times (0{,}018/0{,}27)^2 = 4{,}4\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Quand on se trouve mal, il faut plus de postes vides pour le même chômage.</p>
+</section>
+<section id="deux-maladies-deux-dessins" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="deux-maladies-deux-dessins"><span class="header-section-number">4.2.2</span> Deux maladies, deux dessins</h3>
+<p>La courbe sert de thermomètre. Si un pays <strong>glisse</strong> le long de la courbe, vers la droite, les entreprises ouvrent moins de postes : c’est une récession. Si la courbe elle-même <strong>s’éloigne</strong>, les postes et les personnes se trouvent moins bien. Blanchard et Diamond l’ont ainsi employée pour les États-Unis <span class="citation" data-cites="BlanchardDiamond1989">(<a href="../references.html#ref-BlanchardDiamond1989" role="doc-biblioref">Blanchard et Diamond, 1989</a>)</span>. On verra les deux cas dans la <a href="#fig-cf-beveridge" class="quarto-xref">figure&nbsp;<span>4.2</span></a>, quand on saura où le pays se place sur la courbe.</p>
+</section>
+</section>
+<section id="sec-cf-postes" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-cf-postes"><span class="header-section-number">4.3</span> Qui ouvre un poste ?</h2>
+<section id="le-calcul-de-yamina" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="le-calcul-de-yamina"><span class="header-section-number">4.3.1</span> Le calcul de Yamina</h3>
+<p>Chercher un boulanger coûte à Yamina <span class="math inline">\(36\)</span> milliers de dinars par mois : l’affiche, les essais, les clients perdus. Une fois embauché, il lui rapportera <span class="math inline">\(1\)</span> millier de dinars par mois de plus que son salaire. Et il restera en moyenne <span class="math inline">\(1/s = 50\)</span> mois. Il vaut donc <span class="math inline">\(50\)</span> milliers.</p>
+<div id="def-cf-valeur" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 4.2 (Ce que rapporte un poste pourvu)</strong></span> On note <span class="math inline">\(p\)</span> ce que le salarié produit par mois, <span class="math inline">\(w\)</span> son salaire et <span class="math inline">\(c\)</span> le coût mensuel d’un poste vide. Un emploi dure en moyenne <span class="math inline">\(1/s\)</span> mois. Un poste <strong>pourvu</strong> rapporte en moyenne <span class="math display">\[G = \frac{p - w}{s} .\]</span> On néglige le taux d’intérêt.</p>
+</div>
+<p>Tant qu’ouvrir un poste rapporte plus qu’il ne coûte, quelqu’un en ouvre un. Mais chaque poste de plus rend la recherche plus longue pour les autres. Cela s’arrête quand on ne gagne plus rien à en ouvrir.</p>
+<div id="thm-cf-equilibre" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.2 (Le chômage d’équilibre, enfin expliqué)</strong></span> Chaque entreprise peut ouvrir un poste librement. Le salaire est donné, et <span class="math inline">\(p &gt; w\)</span>. Alors un poste est pourvu avec la probabilité <span class="math inline">\(q = c/G\)</span>, et <span class="math display">\[f = \frac{m^2\,G}{c}, \qquad u_n = \frac{s}{s + \dfrac{m^2\,(p - w)}{c\,s}} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Un poste vide attend en moyenne <span class="math inline">\(1/q\)</span> mois ; il coûte donc <span class="math inline">\(c/q\)</span> avant d’être pourvu. Il rapporte ensuite <span class="math inline">\(G\)</span>. Si <span class="math inline">\(G &gt; c/q\)</span>, on ouvre des postes, et <span class="math inline">\(q\)</span> baisse ; si <span class="math inline">\(G &lt; c/q\)</span>, on en ferme. On s’arrête à <span class="math inline">\(c/q = G\)</span>, soit <span class="math inline">\(q = c/G\)</span>. La <a href="#prp-cf-tension" class="quarto-xref">proposition&nbsp;<span>4.1</span></a> donne <span class="math inline">\(f\,q = m^2\)</span>, donc <span class="math inline">\(f = m^2/q = m^2 G/c\)</span>. On remplace dans <span class="math inline">\(u^* = s/(s + f)\)</span>.</p>
+</div>
+<div id="exm-cf-equilibre" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.3 (Pourquoi dix ?)</strong></span> <span class="math inline">\(m = 0{,}36\)</span>, <span class="math inline">\(s = 0{,}02\)</span>, <span class="math inline">\(p - w = 1\)</span> et <span class="math inline">\(c = 36\)</span>. Calculer <span class="math inline">\(G\)</span>, <span class="math inline">\(q\)</span>, <span class="math inline">\(f\)</span>, <span class="math inline">\(\theta\)</span>, <span class="math inline">\(u_n\)</span> et <span class="math inline">\(v\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(G = 1/0{,}02 = 50\)</span>. <span class="math inline">\(q = 36/50 = 0{,}72\)</span>. <span class="math inline">\(f = 0{,}1296 \times 50/36 = 0{,}18\)</span>. <span class="math inline">\(\theta = f/q = 0{,}25\)</span>. <span class="math inline">\(u_n = 0{,}02/0{,}20 = 10\,\%\)</span>. <span class="math inline">\(v = \theta\,u = 2{,}5\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Le « dix » n’est pas tombé du ciel. Il vient de quatre choses : ce que rapporte un emploi, ce que coûte une recherche, combien de temps un emploi dure, et si l’on se trouve facilement.</p>
+</section>
+<section id="ce-qui-fait-bouger-u_n" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="ce-qui-fait-bouger-u_n"><span class="header-section-number">4.3.2</span> Ce qui fait bouger <span class="math inline">\(u_n\)</span></h3>
+<div id="cor-cf-leviers" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollaire 4.1 (Cinq leviers)</strong></span> Le chômage d’équilibre <strong>baisse</strong> si le travail produit plus (<span class="math inline">\(p\)</span>), ou si l’on se trouve mieux (<span class="math inline">\(m\)</span>). Il <strong>monte</strong> si chercher coûte plus (<span class="math inline">\(c\)</span>), si le salaire monte à production égale (<span class="math inline">\(w\)</span>), ou si les emplois durent moins (<span class="math inline">\(s\)</span>).</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On écrit <span class="math inline">\(\dfrac{1}{u_n} = 1 + \dfrac{m^2\,(p - w)}{c\,s^2}\)</span>. La fraction augmente avec <span class="math inline">\(m\)</span> et <span class="math inline">\(p\)</span>, et diminue avec <span class="math inline">\(c\)</span>, <span class="math inline">\(w\)</span> et <span class="math inline">\(s\)</span>. Quand elle augmente, <span class="math inline">\(u_n\)</span> baisse.</p>
+</div>
+<div id="exm-cf-chocs" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.4 (Quatre histoires)</strong></span> En partant de l’<a href="#exm-cf-equilibre" class="quarto-xref">exemple&nbsp;<span>4.3</span></a>, calculer <span class="math inline">\(\theta\)</span>, <span class="math inline">\(u_n\)</span> et <span class="math inline">\(v\)</span> : (a) si les ventes baissent, et <span class="math inline">\(p - w\)</span> tombe à <span class="math inline">\(0{,}75\)</span> ; (b) si les métiers changent, et <span class="math inline">\(m\)</span> tombe à <span class="math inline">\(0{,}27\)</span> ; (c) si une bonne agence fait passer <span class="math inline">\(c\)</span> de <span class="math inline">\(36\)</span> à <span class="math inline">\(27\)</span> ; (d) si les emplois deviennent plus courts, <span class="math inline">\(s = 0{,}025\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> On calcule <span class="math inline">\(G\)</span>, puis <span class="math inline">\(f = m^2 G/c\)</span>, puis le reste.</p>
+<div id="tbl-cf-chocs" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[36,16,16,16,16]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cf-chocs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.2: Le même pays, quatre fois
+</figcaption>
+<div aria-describedby="tbl-cf-chocs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;"><span class="math inline">\(f\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\theta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(u_n\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(v\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Départ</td>
+<td style="text-align: right;"><span class="math inline">\(18\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}5\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(a) Ventes en baisse</td>
+<td style="text-align: right;"><span class="math inline">\(13{,}5\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}14\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12{,}9\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}8\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(b) Métiers qui changent</td>
+<td style="text-align: right;"><span class="math inline">\(10{,}1\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}14\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16{,}5\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}3\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(c) Recherche moins chère</td>
+<td style="text-align: right;"><span class="math inline">\(24\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}44\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7{,}7\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}4\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(d) Emplois plus courts</td>
+<td style="text-align: right;"><span class="math inline">\(14{,}4\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}16\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14{,}8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}4\,\%\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Les cas (a) et (b) ont la <strong>même</strong> tension : un poste pour sept chômeurs. Mais ce n’est pas la même maladie (<a href="#fig-cf-beveridge" class="quarto-xref">figure&nbsp;<span>4.2</span></a>). En (a), on reste sur la courbe : il manque des ventes. En (b), la courbe s’est éloignée : il manque des formations, ou des bus. Une dépense publique aide le premier pays. Elle aide moins le second.</p>
+<div id="fig-cf-beveridge" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cf-beveridge-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/ea5002e9a8.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cf-beveridge-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: Les droites disent ce que veulent les entreprises, les courbes ce que permet la rencontre. En (a), le pays glisse sur la courbe bleue. En (b), il change de courbe.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Deux chômages d’équilibre ?
+</div>
+<p>Au chapitre 2, <span class="math inline">\(u_n\)</span> était le chômage qui laisse l’<strong>inflation</strong> constante. Ici, c’est celui qui laisse les <strong>flux</strong> constants. Ce sont deux définitions. Rien n’oblige les deux nombres à être égaux chaque mois. Un pont les relie : quand la tension est forte, les postes attendent, les salaires montent plus vite, et les prix suivent. Dans ce livre, on les traite comme un seul nombre à long terme. C’est une hypothèse.</p>
+</div>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+DM
+</div>
+<div class="p-nom">
+Dale T. Mortensen
+</div>
+<div class="p-dates">
+1939 – 2014
+</div>
+<div class="p-lieux">
+Enterprise, Evanston, Aarhus
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Fils de forestier.</strong> Dale Mortensen naît en 1939 à Enterprise, un village de l’Oregon. Son père surveille la forêt. Le samedi, la famille va à la bibliothèque de Hood River. Il y trouve un jour un livre de mathématiques sur les jeux et l’économie.</p>
+<p><strong>Une question.</strong> À l’université Northwestern, dans les années 1960, tout le monde parle de la courbe de Phillips. Mortensen veut comprendre ce qu’il y a dessous. Il imagine des rencontres au hasard entre des gens qui se cherchent. Il dira plus tard que son premier article n’expliquait pas la courbe. Mais l’idée des rencontres est restée.</p>
+<p><strong>Une longue patience.</strong> Au Danemark, il travaille sur des registres qui relient chaque salarié à son entreprise. Avec Christopher Pissarides, il explique comment les emplois naissent et meurent. Le prix Nobel arrive en 2010.</p>
+<p><strong>Lien avec le chapitre.</strong> Le mariage, le logement, l’emploi : partout où il faut se chercher, le vide et l’attente existent ensemble.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="MortensenPissarides1994">Mortensen et Pissarides (<a href="../references.html#ref-MortensenPissarides1994" role="doc-biblioref">1994</a>)</span> et son autobiographie sur le site de la Fondation Nobel <span class="citation" data-cites="NobelMortensen">(<a href="../references.html#ref-NobelMortensen" role="doc-biblioref">Fondation Nobel, 2010</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-cf-trois" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-cf-trois"><span class="header-section-number">4.4</span> Trois cases, et non deux</h2>
+<section id="ceux-qui-renoncent" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="ceux-qui-renoncent"><span class="header-section-number">4.4.1</span> Ceux qui renoncent</h3>
+<p>Un jour, Karim arrête de chercher. Il n’est plus chômeur. Il n’a pas de travail non plus. Il est <strong>inactif</strong>. Le bassin à deux flux l’oublie.</p>
+<p>On suit donc trois cases : emploi, chômage, inactivité. Chaque <strong>colonne</strong> dit où vont, en un mois, les personnes de cette case : <span class="math display">\[\begin{pmatrix} E' \\ U' \\ I' \end{pmatrix} = \begin{pmatrix} 0{,}97 &amp; 0{,}13 &amp; 0{,}01 \\ 0{,}01 &amp; 0{,}70 &amp; 0{,}02 \\ 0{,}02 &amp; 0{,}17 &amp; 0{,}97 \end{pmatrix} \begin{pmatrix} E \\ U \\ I \end{pmatrix} .\]</span></p>
+<div id="exm-cf-trois" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.5 (Cent adultes)</strong></span> Sur cent adultes, <span class="math inline">\(40\)</span> ont un emploi, <span class="math inline">\(5\)</span> sont au chômage et <span class="math inline">\(55\)</span> sont inactifs. Calculer le mois suivant. Comment sort-on du chômage dans ce pays ?</p>
+</div>
+<p><strong>Résolution.</strong> On multiplie ligne par colonne : <span class="math display">\[\begin{pmatrix} 38{,}8 + 0{,}65 + 0{,}55 \\ 0{,}4 + 3{,}5 + 1{,}1 \\ 0{,}8 + 0{,}85 + 53{,}35 \end{pmatrix} = \begin{pmatrix} 40 \\ 5 \\ 55 \end{pmatrix} .\]</span></p>
+<p><strong>Résultat.</strong> Rien ne change, et pourtant tout bouge. Le taux de chômage est <span class="math inline">\(5/45 = 11{,}1\,\%\)</span>. Chaque mois, <span class="math inline">\(30\,\%\)</span> des chômeurs sortent du chômage. Mais regardons la deuxième colonne : <span class="math inline">\(13\)</span> sur cent trouvent un emploi, et <span class="math inline">\(17\)</span> <strong>renoncent</strong>. Plus de la moitié des sorties sont des abandons.</p>
+</section>
+<section id="un-chômage-qui-monte-peut-être-une-bonne-nouvelle" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="un-chômage-qui-monte-peut-être-une-bonne-nouvelle"><span class="header-section-number">4.4.2</span> Un chômage qui monte peut être une bonne nouvelle</h3>
+<div id="exm-cf-courage" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.6 (Garder courage)</strong></span> Une agence suit chaque chômeur. L’abandon tombe de <span class="math inline">\(17\)</span> à <span class="math inline">\(7\,\%\)</span> par mois ; ceux qui ne renoncent plus continuent de chercher. Vérifier que le nouvel état stable est <span class="math inline">\((46 ; 7 ; 47)\)</span>. Que devient le taux de chômage ?</p>
+</div>
+<p><strong>Résolution.</strong> La deuxième colonne devient <span class="math inline">\((0{,}13 ; 0{,}80 ; 0{,}07)\)</span>. <span class="math display">\[\begin{pmatrix} 0{,}97 \times 46 + 0{,}13 \times 7 + 0{,}01 \times 47 \\ 0{,}01 \times 46 + 0{,}80 \times 7 + 0{,}02 \times 47 \\ 0{,}02 \times 46 + 0{,}07 \times 7 + 0{,}97 \times 47 \end{pmatrix} = \begin{pmatrix} 44{,}62 + 0{,}91 + 0{,}47 \\ 0{,}46 + 5{,}60 + 0{,}94 \\ 0{,}92 + 0{,}49 + 45{,}59 \end{pmatrix} = \begin{pmatrix} 46 \\ 7 \\ 47 \end{pmatrix} .\]</span></p>
+<p><strong>Résultat.</strong> Le chômage passe de <span class="math inline">\(11{,}1\)</span> à <span class="math inline">\(7/53 = 13{,}2\,\%\)</span>. Un journal écrirait : « Le chômage s’aggrave. » Or six adultes de plus sur cent <strong>travaillent</strong>. Il faut toujours lire deux nombres : le taux de chômage, et la part des adultes qui ont un emploi.</p>
+</section>
+</section>
+<section id="sec-cf-duree" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-cf-duree"><span class="header-section-number">4.5</span> Plus on attend, plus on attend</h2>
+<section id="une-illusion-possible" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="une-illusion-possible"><span class="header-section-number">4.5.1</span> Une illusion possible</h3>
+<p>Dans presque tous les pays, ceux qui sont au chômage depuis longtemps en sortent moins vite que les nouveaux. On pense aussitôt : attendre décourage, et abîme. C’est peut-être vrai. Mais le même dessin peut apparaître <strong>sans que personne ne change</strong>.</p>
+<div id="prp-cf-tri" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.2 (Le tri)</strong></span> Deux groupes entrent au chômage en même temps. Le premier en sort avec la probabilité <span class="math inline">\(f_1\)</span> chaque mois, le second avec <span class="math inline">\(f_2 &lt; f_1\)</span>, toujours les mêmes. Alors le taux de sortie moyen de ceux qui restent <strong>baisse</strong> de mois en mois, et tend vers <span class="math inline">\(f_2\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Après <span class="math inline">\(t\)</span> mois, il reste <span class="math inline">\(a\,(1 - f_1)^t\)</span> personnes du premier groupe et <span class="math inline">\(b\,(1 - f_2)^t\)</span> du second. La part du premier groupe est <span class="math inline">\(\dfrac{1}{1 + \frac{b}{a}\,r^t}\)</span> avec <span class="math inline">\(r = \dfrac{1 - f_2}{1 - f_1} &gt; 1\)</span>. Comme <span class="math inline">\(r^t\)</span> augmente sans limite, cette part baisse et tend vers <span class="math inline">\(0\)</span>. Le taux moyen est <span class="math inline">\(f_2 + (f_1 - f_2) \times\)</span> cette part.</p>
+</div>
+<div id="exm-cf-tri" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.7 (Cent nouveaux chômeurs)</strong></span> Cinquante sortent avec la probabilité <span class="math inline">\(0{,}5\)</span> par mois, cinquante avec <span class="math inline">\(0{,}1\)</span>. Calculer le taux de sortie des trois premiers mois.</p>
+</div>
+<p><strong>Résolution.</strong> On compte ceux qui restent, puis ceux qui sortent.</p>
+<div id="tbl-cf-tri" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[12,23,23,20,22]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cf-tri-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.3: Personne ne change, et la moyenne baisse
+</figcaption>
+<div aria-describedby="tbl-cf-tri-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 20%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mois</th>
+<th style="text-align: right;">Restent, groupe 1</th>
+<th style="text-align: right;">Restent, groupe 2</th>
+<th style="text-align: right;">Sorties</th>
+<th style="text-align: right;">Taux de sortie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(45\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(19\,\%\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Les plus rapides partent les premiers. Ceux qui restent ne sont pas devenus lents : ils l’étaient déjà.</p>
+</section>
+<section id="et-pourtant-attendre-abîme" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="et-pourtant-attendre-abîme"><span class="header-section-number">4.5.2</span> Et pourtant, attendre abîme</h3>
+<p>Comment savoir ? Kory Kroft, Fabian Lange et Matthew Notowidigdo ont envoyé de faux CV à de vraies offres, dans cent villes américaines. Les CV se ressemblaient ; seule la durée du chômage changeait, au hasard. Ici, pas de tri possible. Résultat : plus la durée est longue, moins on est rappelé, et la plus grande partie de la baisse se fait dans les <strong>huit premiers mois</strong> <span class="citation" data-cites="Kroft2013">(<a href="../references.html#ref-Kroft2013" role="doc-biblioref">Kroft et al., 2013</a>)</span>.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Un chômage qui laisse des traces
+</div>
+<p><strong>L’idée.</strong> Si attendre abîme, une récession de deux ans laisse des chômeurs plus difficiles à embaucher. Le chômage d’équilibre lui-même monte. Blanchard et Summers ont proposé cette idée pour l’Europe des années 1980 <span class="citation" data-cites="BlanchardSummers1986">(<a href="../references.html#ref-BlanchardSummers1986" role="doc-biblioref">Blanchard et Summers, 1986</a>)</span>.</p>
+<p><strong>Ce qu’elle change.</strong> Au chapitre 2, la facture d’une désinflation était un emprunt remboursé. Si le chômage laisse des traces, une partie de la facture ne s’arrête jamais.</p>
+<p><strong>Ce qui se discute.</strong> Le modèle de la <a href="#sec-cf-postes" class="quarto-xref"><span>section 4.3</span></a> suppose aussi un salaire donné. Shimer a montré que, si le salaire suit la production, le même modèle fait bouger le chômage beaucoup moins que dans les données américaines <span class="citation" data-cites="Shimer2005">(<a href="../references.html#ref-Shimer2005" role="doc-biblioref">Shimer, 2005</a>)</span>. Et ses résultats dépendent beaucoup de <span class="math inline">\(p - w\)</span>, un petit nombre que l’on mesure mal.</p>
+<p><strong>Ce que l’on garde.</strong> Agir tôt. Les premiers mois comptent plus que les suivants.</p>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Quarante-neuf pays
+</div>
+<p><strong>La question.</strong> Les gens changent-ils plus souvent de situation dans un pays riche, ou dans un pays pauvre ?</p>
+<p><strong>L’idée.</strong> Kevin Donovan, Will Jianyu Lu et Todd Schoellman ont réuni des enquêtes qui suivent les mêmes personnes d’un trimestre à l’autre, dans quarante-neuf pays.</p>
+<p><strong>Ce que l’on trouve.</strong> Les flux sont <strong>plus grands</strong> dans les pays en développement. On trouve un emploi plus vite, et on le perd plus vite. Les auteurs parlent d’une échelle glissante : on entre et l’on sort de petits emplois, sans monter.</p>
+<p><strong>Lien avec le chapitre.</strong> Un grand <span class="math inline">\(f\)</span> n’est pas toujours une bonne nouvelle. Il faut regarder vers <strong>quel</strong> emploi on sort. Et l’Algérie, on va le voir, semble différente.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Donovan2023">Donovan et al. (<a href="../references.html#ref-Donovan2023" role="doc-biblioref">2023</a>)</span>. Pour quatorze pays riches, voir <span class="citation" data-cites="ElsbyHobijnSahin2013">Elsby et al. (<a href="../references.html#ref-ElsbyHobijnSahin2013" role="doc-biblioref">2013</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-cf-algerie" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-cf-algerie"><span class="header-section-number">4.6</span> Application : l’Algérie</h2>
+<section id="deux-ans-dattente" class="level3" data-number="4.6.1">
+<h3 data-number="4.6.1" class="anchored" data-anchor-id="deux-ans-dattente"><span class="header-section-number">4.6.1</span> Deux ans d’attente ?</h3>
+<p>L’ONS publie la part des chômeurs qui cherchent depuis un an ou plus. Ce seul nombre permet de deviner <span class="math inline">\(f\)</span>.</p>
+<div id="prp-cf-long" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.3 (Lire <span class="math inline">\(f\)</span> dans la file d’attente)</strong></span> Le chômage est stable. Chaque mois, le même nombre de personnes y entre, et chacune en sort avec la probabilité <span class="math inline">\(f\)</span>. La part de ceux qui y sont depuis <span class="math inline">\(k\)</span> mois ou plus est <span class="math display">\[\ell_k = (1 - f)^k, \qquad \text{donc} \qquad f = 1 - \ell_k^{1/k} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Soit <span class="math inline">\(N\)</span> les entrées du mois. De ceux qui sont entrés il y a <span class="math inline">\(j\)</span> mois, il reste <span class="math inline">\(N\,(1 - f)^j\)</span>. Le total est <span class="math inline">\(\dfrac{N}{f}\)</span>. Ceux de <span class="math inline">\(k\)</span> mois ou plus sont <span class="math inline">\(\dfrac{N\,(1 - f)^k}{f}\)</span>. On divise.</p>
+</div>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Les chômeurs de longue durée en Algérie
+</div>
+<div id="tbl-cf-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[32,17,17,17,17]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cf-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.4: Une file longue, qui raccourcit
+</figcaption>
+<div aria-describedby="tbl-cf-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Sept.&nbsp;2015</th>
+<th style="text-align: right;">Sept.&nbsp;2016</th>
+<th style="text-align: right;">Mai 2019</th>
+<th style="text-align: right;">Oct.&nbsp;2024</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Taux de chômage</td>
+<td style="text-align: right;"><span class="math inline">\(11{,}2\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10{,}5\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(11{,}4\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12{,}7\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Un an ou plus</td>
+<td style="text-align: right;"><span class="math inline">\(71{,}2\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(66{,}4\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(62{,}9\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(59{,}3\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(f\)</span> deviné, par mois</td>
+<td style="text-align: right;"><span class="math inline">\(2{,}8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}4\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}3\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Durée moyenne devinée</td>
+<td style="text-align: right;"><span class="math inline">\(36\)</span> mois</td>
+<td style="text-align: right;"><span class="math inline">\(30\)</span> mois</td>
+<td style="text-align: right;"><span class="math inline">\(26\)</span> mois</td>
+<td style="text-align: right;"><span class="math inline">\(23\)</span> mois</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Sources : ONS, d’après la presse <span class="citation" data-cites="Liberte2015 SoirAlgerie2016 TSAchomage2019 AlgerieEco2025emploi">(<a href="../references.html#ref-AlgerieEco2025emploi" role="doc-biblioref">Algérie Éco, 2025</a>; <a href="../references.html#ref-SoirAlgerie2016" role="doc-biblioref">Le Soir d’Algérie, 2016</a>; <a href="../references.html#ref-Liberte2015" role="doc-biblioref">Liberté, 2015</a>; <a href="../references.html#ref-TSAchomage2019" role="doc-biblioref">TSA, 2019</a>)</span>. Deux dernières lignes : calculs de l’auteur. Le taux de 2024 a ensuite été corrigé à <span class="math inline">\(9{,}7\,\%\)</span> ; la part de longue durée est celle de la première publication.</p>
+</div>
+<div id="exm-cf-algerie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.8 (Le calcul pour 2019)</strong></span> Avec <span class="math inline">\(\ell_{12} = 0{,}629\)</span>, calculer <span class="math inline">\(f\)</span>, la durée moyenne et le taux d’entrée <span class="math inline">\(s\)</span> qui va avec <span class="math inline">\(u = 11{,}4\,\%\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(f = 1 - 0{,}629^{1/12} = 1 - 0{,}9621 = 3{,}8\,\%\)</span>. Durée : <span class="math inline">\(1/0{,}0379 = 26\)</span> mois. À l’équilibre, <span class="math inline">\(s = \dfrac{f\,u}{1 - u} = \dfrac{0{,}0379 \times 0{,}114}{0{,}886} = 0{,}49\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Dans cette lecture, l’Algérie ressemble à une ville où l’on tombe peu au chômage, mais où l’on y reste <strong>deux ans</strong>. Notre pays fictif avait presque le même taux, et cinq mois et demi d’attente.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Une lecture, pas une mesure
+</div>
+<p>Ce calcul suppose que tous les chômeurs se ressemblent, ce que la <a href="#prp-cf-tri" class="quarto-xref">proposition&nbsp;<span>4.2</span></a> nous interdit de croire. S’il y a un tri, les nouveaux sortent plus vite que <span class="math inline">\(3{,}8\,\%\)</span>, et les anciens moins vite. Et « sortir » veut dire trouver un emploi <strong>ou</strong> renoncer : le nombre <span class="math inline">\(f\)</span> mélange les deux.</p>
+</div>
+</section>
+<section id="par-où-entre-t-on" class="level3" data-number="4.6.2">
+<h3 data-number="4.6.2" class="anchored" data-anchor-id="par-où-entre-t-on"><span class="header-section-number">4.6.2</span> Par où entre-t-on ?</h3>
+<p>En septembre 2015, seulement <span class="math inline">\(34{,}4\,\%\)</span> des chômeurs avaient déjà travaillé <span class="citation" data-cites="Liberte2015">(<a href="../references.html#ref-Liberte2015" role="doc-biblioref">Liberté, 2015</a>)</span>. Deux sur trois cherchaient donc leur <strong>premier</strong> emploi. Le nombre <span class="math inline">\(s\)</span> n’est pas un taux de licenciement. En Algérie, on entre surtout au chômage par la porte de l’école. Une politique contre les licenciements toucherait peu de monde. Une politique du premier emploi en toucherait beaucoup.</p>
+</section>
+<section id="des-postes-vides" class="level3" data-number="4.6.3">
+<h3 data-number="4.6.3" class="anchored" data-anchor-id="des-postes-vides"><span class="header-section-number">4.6.3</span> Des postes vides ?</h3>
+<p>L’agence nationale de l’emploi (ANEM) reçoit des offres. En 2025, on en a compté plus de <span class="math inline">\(608\,000\)</span>, pour plus de <span class="math inline">\(473\,000\)</span> placements <span class="citation" data-cites="AlgeriePresse2026">(<a href="../references.html#ref-AlgeriePresse2026" role="doc-biblioref">Algérie Presse, 2026</a>)</span>. Donc environ <span class="math display">\[\frac{608 - 473}{608} = 22\,\%\]</span> des offres n’ont pas donné d’embauche par l’agence. Dans la wilaya de Tizi-Ouzou, la même année : <span class="math inline">\(26\,549\)</span> offres et <span class="math inline">\(17\,942\)</span> placements <span class="citation" data-cites="LNR2026">(<a href="../references.html#ref-LNR2026" role="doc-biblioref">La Nouvelle République, 2026</a>)</span>. La direction locale donne trois raisons : des employeurs qui annulent, des métiers absents parmi les inscrits, des candidats qui refusent. Voilà la rue de Yamina.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que cela apprend.</strong> Des postes vides et des chômeurs existent ensemble en Algérie aussi. Mais les ordres de grandeur comptent. Même si les <span class="math inline">\(135\,000\)</span> offres sans suite avaient été pourvues, il resterait plus d’un million de chômeurs. La mauvaise rencontre explique une part du chômage, non son essentiel.</p>
+</div>
+<p><strong>Ce qui manque.</strong> Le nombre de postes vides à une date donnée, et une enquête qui suive les mêmes personnes. Sans eux, on ne peut tracer ni la courbe de Beveridge algérienne, ni la matrice des trois cases.</p>
+</section>
+</section>
+<section id="sec-cf-code" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="sec-cf-code"><span class="header-section-number">4.7</span> Vérifier en R, puis en Python</h2>
+<p>Les calculs sont faits. Le code les vérifie, puis il suit deux cent mille chômeurs un par un. R n’a besoin d’aucun paquet ; Python n’utilise que NumPy.</p>
+<section id="en-r" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">4.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>chomage <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">m =</span> .<span class="dv">36</span>, <span class="at">gain =</span> <span class="dv">1</span>, <span class="at">c =</span> <span class="dv">36</span>, <span class="at">s =</span> .<span class="dv">02</span>) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  f <span class="ot">&lt;-</span> m<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (gain <span class="sc">/</span> s) <span class="sc">/</span> c</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  u <span class="ot">&lt;-</span> s <span class="sc">/</span> (s <span class="sc">+</span> f)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">c</span>(<span class="at">f =</span> f, <span class="at">u =</span> u, <span class="at">v =</span> (f <span class="sc">/</span> m)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> u), <span class="dv">1</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">chomage</span>()                                 <span class="co"># attendu : 18 10 2.5</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">chomage</span>(<span class="at">gain =</span> .<span class="dv">75</span>)                       <span class="co"># attendu : 13.5 12.9 1.8</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">chomage</span>(<span class="at">m =</span> .<span class="dv">27</span>)                          <span class="co"># attendu : 10.1 16.5 2.3</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   f    u    v 
+18.0 10.0  2.5 
+   f    u    v 
+13.5 12.9  1.8 
+   f    u    v 
+10.1 16.5  2.3 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">712</span>, .<span class="dv">664</span>, .<span class="dv">629</span>, .<span class="dv">593</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> long<span class="sc">^</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">12</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> f, <span class="dv">1</span>)                         <span class="co"># attendu : 2.8 3.4 3.8 4.3</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">1</span> <span class="sc">/</span> f)                              <span class="co"># attendu : 36 30 26 23</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.8 3.4 3.8 4.3
+[1] 36 30 26 23</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">4.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> np.array([[<span class="fl">.97</span>, <span class="fl">.13</span>, <span class="fl">.01</span>],</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">.01</span>, <span class="fl">.70</span>, <span class="fl">.02</span>],</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">.02</span>, <span class="fl">.17</span>, <span class="fl">.97</span>]])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">round</span>(M <span class="op">@</span> [<span class="dv">40</span>, <span class="dv">5</span>, <span class="dv">55</span>], <span class="dv">2</span>))          <span class="co"># attendu : [40. 5. 55.]</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>M[:, <span class="dv">1</span>] <span class="op">=</span> [<span class="fl">.13</span>, <span class="fl">.80</span>, <span class="fl">.07</span>]                    <span class="co"># moins d'abandons</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>etat <span class="op">=</span> np.linalg.matrix_power(M, <span class="dv">500</span>) <span class="op">@</span> [<span class="dv">40</span>, <span class="dv">5</span>, <span class="dv">55</span>]</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">round</span>(etat, <span class="dv">2</span>))                     <span class="co"># attendu : [46. 7. 47.]</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[40.  5. 55.]
+[46.  7. 47.]</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">200_000</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> np.where(np.arange(n) <span class="op">&lt;</span> n <span class="op">//</span> <span class="dv">2</span>, <span class="fl">.5</span>, <span class="fl">.1</span>)  <span class="co"># deux groupes</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>duree <span class="op">=</span> rng.geometric(f)                     <span class="co"># mois de sortie</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>):</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    sortis <span class="op">=</span> (duree <span class="op">==</span> t).<span class="bu">sum</span>() <span class="op">/</span> (duree <span class="op">&gt;=</span> t).<span class="bu">sum</span>()</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">round</span>(<span class="bu">float</span>(sortis), <span class="dv">2</span>))           <span class="co"># attendu : 0.3 0.24 0.19</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.3
+0.24
+0.19</code></pre>
+</div>
+</div>
+<p>Le dernier programme ne contient aucun découragement. Chaque personne garde sa chance du premier jour au dernier. Et le taux de sortie baisse quand même.</p>
+</section>
+</section>
+<section id="sec-cf-synthese" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="sec-cf-synthese"><span class="header-section-number">4.8</span> Synthèse</h2>
+<div id="tbl-cf-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[29,27,25,19]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cf-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.5: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-cf-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 27%">
+<col style="width: 25%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">De quoi dépend <span class="math inline">\(f\)</span> ?</td>
+<td style="text-align: left;">de la tension : <span class="math inline">\(m\sqrt{\theta}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(M = m\sqrt{u\,v}\)</span></td>
+<td style="text-align: left;"><a href="#prp-cf-tension" class="quarto-xref">proposition&nbsp;<span>4.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Postes vides et chômeurs ?</td>
+<td style="text-align: left;">une courbe qui descend</td>
+<td style="text-align: left;">flux stables</td>
+<td style="text-align: left;"><a href="#thm-cf-beveridge" class="quarto-xref">théorème&nbsp;<span>4.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D’où vient <span class="math inline">\(u_n\)</span> ?</td>
+<td style="text-align: left;"><span class="math inline">\(f = m^2 G/c\)</span></td>
+<td style="text-align: left;">entrée libre, salaire donné</td>
+<td style="text-align: left;"><a href="#thm-cf-equilibre" class="quarto-xref">théorème&nbsp;<span>4.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qu’est-ce qui le fait bouger ?</td>
+<td style="text-align: left;">cinq leviers</td>
+<td style="text-align: left;">les mêmes</td>
+<td style="text-align: left;"><a href="#cor-cf-leviers" class="quarto-xref">corollaire&nbsp;<span>4.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pourquoi sort-on moins vite ?</td>
+<td style="text-align: left;">un tri, au moins</td>
+<td style="text-align: left;">deux groupes</td>
+<td style="text-align: left;"><a href="#prp-cf-tri" class="quarto-xref">proposition&nbsp;<span>4.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lire <span class="math inline">\(f\)</span> dans la file ?</td>
+<td style="text-align: left;"><span class="math inline">\(1 - \ell_k^{1/k}\)</span></td>
+<td style="text-align: left;">tous pareils, flux stables</td>
+<td style="text-align: left;"><a href="#prp-cf-long" class="quarto-xref">proposition&nbsp;<span>4.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Il y a des chômeurs <strong>et</strong> des postes vides, parce que se trouver prend du temps.</li>
+<li>Le chômage d’équilibre dépend de ce que rapporte un emploi, de ce que coûte une recherche, et de la durée des emplois.</li>
+<li>Moins de ventes et de mauvaises rencontres donnent toutes deux du chômage. Le remède n’est pas le même.</li>
+<li>Un taux de chômage qui baisse peut cacher des gens qui renoncent.</li>
+<li>Les premiers mois comptent le plus.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Entre Yamina et Karim, il n’y a pas de mauvaise volonté. Il manque une affiche au bon endroit. Pour eux deux, une bonne agence suffirait. Mais pour les dix chômeurs du pays, il n’y a que deux postes et demi. Le reste dépend de Yamina et des autres : ouvriront-ils plus de postes ? Cela dépend de ce qu’un emploi rapporte.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Depuis le début de ce livre, notre pays vit seul. Il n’achète rien aux autres et ne leur vend rien. Or la farine de Yamina vient de loin, et le four aussi. Avec quoi les paie-t-on ? C’est l’objet du chapitre 5, « La balance des paiements ».</p>
+</section>
+<section id="sec-cf-questions" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="sec-cf-questions"><span class="header-section-number">4.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Un pays a autant de postes vides que de chômeurs. Le chômage est-il nul ?</li>
+<li>Le nombre de postes vides augmente, et le chômage aussi. Que s’est-il passé ?</li>
+<li>Pourquoi un poste de plus gêne-t-il les autres entreprises ?</li>
+<li>Le taux de chômage baisse d’un point. Citer une bonne raison, et une mauvaise.</li>
+<li>On sort moins vite du chômage au bout d’un an. Cela prouve-t-il que le chômage abîme ?</li>
+<li>En Algérie, beaucoup de chômeurs n’ont jamais travaillé. Que vaut alors une loi contre les licenciements ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Non. <span class="math inline">\(\theta = 1\)</span> : on se trouve plus vite, mais pas tout de suite (<a href="#def-cf-rencontre" class="quarto-xref">définition&nbsp;<span>4.1</span></a>).</li>
+<li>La courbe de Beveridge s’est éloignée : on se trouve moins bien, ou les emplois durent moins (<a href="#thm-cf-beveridge" class="quarto-xref">théorème&nbsp;<span>4.1</span></a>).</li>
+<li>Il attire des candidats : chaque poste vide attend un peu plus (<a href="#prp-cf-tension" class="quarto-xref">proposition&nbsp;<span>4.1</span></a>).</li>
+<li>La bonne : des emplois trouvés. La mauvaise : des abandons (<a href="#exm-cf-courage" class="quarto-xref">exemple&nbsp;<span>4.6</span></a>).</li>
+<li>Non, pas à lui seul : il peut y avoir un tri (<a href="#prp-cf-tri" class="quarto-xref">proposition&nbsp;<span>4.2</span></a>). L’expérience des CV, elle, le suggère.</li>
+<li>Peu de chose pour eux : ils n’ont pas encore d’emploi à perdre.</li>
+</ol>
+</section>
+<section id="sec-cf-exercices" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="sec-cf-exercices"><span class="header-section-number">4.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="4.10.1">
+<h3 data-number="4.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">4.10.1</span> Démontrer</h3>
+<div id="exr-cf-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.1 (Un pays deux fois plus grand)</strong></span> On écrit les rencontres avec des nombres de personnes : <span class="math inline">\(M = m\,\sqrt{U\,V}\)</span>. Montrer que si <span class="math inline">\(U\)</span> et <span class="math inline">\(V\)</span> doublent, <span class="math inline">\(M\)</span> double, et que <span class="math inline">\(f\)</span> ne change pas. Pourquoi est-ce une bonne propriété ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(m\,\sqrt{2U \times 2V} = 2\,m\,\sqrt{U\,V}\)</span>. Et <span class="math inline">\(f = M/U\)</span> ne change pas. Sinon, les grands pays auraient toujours moins de chômage que les petits, ce que l’on n’observe pas.</p>
+<div id="exr-cf-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.2 (L’embouteillage)</strong></span> Le nombre de chômeurs augmente d’une petite part <span class="math inline">\(x\)</span>, à postes vides constants. Montrer que la chance de chacun baisse d’environ <span class="math inline">\(x/2\)</span>, et que les rencontres augmentent d’environ <span class="math inline">\(x/2\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(f = m\,\sqrt{v/u}\)</span> est multiplié par <span class="math inline">\((1 + x)^{-1/2} \approx 1 - x/2\)</span>. <span class="math inline">\(M\)</span> est multiplié par <span class="math inline">\((1 + x)^{1/2} \approx 1 + x/2\)</span>. Un chercheur de plus crée une demi-rencontre moyenne, et en prend une demie aux autres.</p>
+<div id="exr-cf-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.3 (Qui a le plus d’effet, <span class="math inline">\(s\)</span> ou <span class="math inline">\(f\)</span> ?)</strong></span> Avec <span class="math inline">\(u^* = s/(s + f)\)</span>, montrer que pour de petites variations <span class="math display">\[\frac{\Delta u}{u} \approx (1 - u)\left( \frac{\Delta s}{s} - \frac{\Delta f}{f} \right) .\]</span> Commenter.</p>
+</div>
+<p><strong>Solution.</strong> On a <span class="math inline">\(\dfrac{u}{1 - u} = \dfrac{s}{f}\)</span>. La variation relative du membre de gauche est <span class="math inline">\(\dfrac{\Delta u}{u} + \dfrac{\Delta u}{1 - u} = \dfrac{\Delta u}{u\,(1 - u)}\)</span> ; celle du membre de droite, <span class="math inline">\(\dfrac{\Delta s}{s} - \dfrac{\Delta f}{f}\)</span>. Doubler les entrées ou diviser les sorties par deux a le même effet. Pour savoir ce qui compte dans l’histoire, il faut regarder ce qui a <strong>bougé</strong>.</p>
+<div id="exr-cf-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.4 (L’effet des emplois courts compte double)</strong></span> Dans le <a href="#thm-cf-equilibre" class="quarto-xref">théorème&nbsp;<span>4.2</span></a>, montrer que <span class="math inline">\(s\)</span> agit par deux chemins. Calculer <span class="math inline">\(u\)</span> avec <span class="math inline">\(s = 0{,}025\)</span> si l’on garde <span class="math inline">\(f = 18\,\%\)</span>, puis avec le bon <span class="math inline">\(f\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(s\)</span> remplit le bassin plus vite, et il réduit <span class="math inline">\(G\)</span>, donc <span class="math inline">\(f\)</span>. Avec <span class="math inline">\(f = 0{,}18\)</span> : <span class="math inline">\(0{,}025/0{,}205 = 12{,}2\,\%\)</span>. Avec <span class="math inline">\(G = 40\)</span> et <span class="math inline">\(f = 0{,}144\)</span> : <span class="math inline">\(14{,}8\,\%\)</span>. Un emploi qui dure peu ne donne pas envie de l’ouvrir.</p>
+<div id="exr-cf-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.5 (La droite et la courbe)</strong></span> Montrer que, dans le plan <span class="math inline">\((u, v)\)</span>, l’équilibre des entreprises est une droite qui passe par l’origine, de pente <span class="math inline">\(\theta = (m\,G/c)^2\)</span>. En déduire qu’elle coupe la courbe de Beveridge en un seul point.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(q = m/\sqrt{\theta} = c/G\)</span> donne <span class="math inline">\(\theta = (m\,G/c)^2\)</span>, qui ne dépend ni de <span class="math inline">\(u\)</span> ni de <span class="math inline">\(v\)</span> : <span class="math inline">\(v = \theta\,u\)</span>. La droite monte, la courbe descend, de l’infini à <span class="math inline">\(0\)</span> : elles se coupent une fois.</p>
+<div id="exr-cf-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.6 (Deux tensions égales)</strong></span> Montrer que diviser <span class="math inline">\(p - w\)</span> par <span class="math inline">\(k\)</span> ou diviser <span class="math inline">\(m\)</span> par <span class="math inline">\(k\)</span> donne la même tension, mais que le second fait monter davantage le chômage, si <span class="math inline">\(k &gt; 1\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\theta\)</span> dépend du produit <span class="math inline">\(m\,G\)</span> : même effet. Mais <span class="math inline">\(f = m\,\sqrt{\theta}\)</span> : à <span class="math inline">\(\theta\)</span> égal, un <span class="math inline">\(m\)</span> plus petit donne un <span class="math inline">\(f\)</span> plus petit, donc un <span class="math inline">\(u\)</span> plus grand. C’est la comparaison (a)–(b) du <a href="#tbl-cf-chocs" class="quarto-xref">tableau&nbsp;<span>4.2</span></a>.</p>
+<div id="exr-cf-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.7 (L’équilibre des trois cases)</strong></span> Dans la matrice à trois cases, montrer qu’à l’état stable les entrées dans chaque case égalent les sorties. Vérifier pour la case « inactifs » avec <span class="math inline">\((40 ; 5 ; 55)\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(I' = I\)</span> s’écrit : ce qui vient de <span class="math inline">\(E\)</span> et de <span class="math inline">\(U\)</span> égale ce qui part de <span class="math inline">\(I\)</span>, puisque la colonne a pour somme <span class="math inline">\(1\)</span>. Entrées : <span class="math inline">\(0{,}02 \times 40 + 0{,}17 \times 5 = 1{,}65\)</span>. Sorties : <span class="math inline">\(0{,}03 \times 55 = 1{,}65\)</span>.</p>
+<div id="exr-cf-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.8 (Le tri à l’envers)</strong></span> On garde la <a href="#prp-cf-tri" class="quarto-xref">proposition&nbsp;<span>4.2</span></a>. Montrer que, si un pays n’aide que les nouveaux chômeurs du groupe rapide (<span class="math inline">\(f_1\)</span> augmente), la part des chômeurs de longue durée peut <strong>augmenter</strong>, alors que personne ne va plus mal.</p>
+</div>
+<p><strong>Solution.</strong> Le stock du groupe rapide est <span class="math inline">\(a/f_1\)</span> : il diminue. Parmi eux, presque personne n’attend un an, si <span class="math inline">\(f_1\)</span> est grand. Le groupe lent ne change pas. La part de longue durée a donc un numérateur presque fixe et un dénominateur plus petit : elle monte. Un pourcentage peut s’aggraver parce que le reste va mieux.</p>
+<div id="exr-cf-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.9 (D’autres exposants)</strong></span> On prend <span class="math inline">\(M = m\,u^{a}\,v^{1 - a}\)</span>, avec <span class="math inline">\(0 &lt; a &lt; 1\)</span>. Exprimer <span class="math inline">\(f\)</span> et <span class="math inline">\(q\)</span> avec <span class="math inline">\(\theta\)</span>. Quel produit remplace <span class="math inline">\(f\,q = m^2\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(f = m\,\theta^{1 - a}\)</span> et <span class="math inline">\(q = m\,\theta^{-a}\)</span>. On a <span class="math inline">\(f^{a}\,q^{1 - a} = m\)</span>. Avec <span class="math inline">\(a = \tfrac12\)</span>, on retrouve <span class="math inline">\(f\,q = m^2\)</span>.</p>
+</section>
+<section id="calculer" class="level3" data-number="4.10.2">
+<h3 data-number="4.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">4.10.2</span> Calculer</h3>
+<div id="exr-cf-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.10 (Un autre marché)</strong></span> <span class="math inline">\(m = 0{,}4\)</span>, <span class="math inline">\(u = 9\,\%\)</span> et <span class="math inline">\(v = 4\,\%\)</span>. Calculer <span class="math inline">\(\theta\)</span>, <span class="math inline">\(M\)</span>, <span class="math inline">\(f\)</span>, <span class="math inline">\(q\)</span> et les deux durées d’attente.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\theta = 0{,}44\)</span>. <span class="math inline">\(\sqrt{0{,}0036} = 0{,}06\)</span>, <span class="math inline">\(M = 2{,}4\,\%\)</span>. <span class="math inline">\(f = 26{,}7\,\%\)</span> (<span class="math inline">\(3{,}75\)</span> mois), <span class="math inline">\(q = 60\,\%\)</span> (<span class="math inline">\(1{,}7\)</span> mois).</p>
+<div id="exr-cf-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.11 (Une autre courbe)</strong></span> <span class="math inline">\(s = 0{,}01\)</span> et <span class="math inline">\(m = 0{,}25\)</span>. Calculer <span class="math inline">\(v\)</span> sur la courbe de Beveridge pour <span class="math inline">\(u = 4\)</span>, <span class="math inline">\(8\)</span> et <span class="math inline">\(16\,\%\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(3{,}7\)</span> ; <span class="math inline">\(1{,}7\)</span> et <span class="math inline">\(0{,}7\,\%\)</span>. Par exemple, <span class="math inline">\((0{,}01 \times 0{,}96/0{,}25)^2/0{,}04 = 0{,}0369\)</span>.</p>
+<div id="exr-cf-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.12 (Une hausse de salaire)</strong></span> Dans l’<a href="#exm-cf-equilibre" class="quarto-xref">exemple&nbsp;<span>4.3</span></a>, le salaire monte de <span class="math inline">\(0{,}2\)</span> millier de dinars, et la production ne change pas. Calculer <span class="math inline">\(u_n\)</span>. Et si la production monte aussi de <span class="math inline">\(0{,}2\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(p - w = 0{,}8\)</span>, <span class="math inline">\(G = 40\)</span>, <span class="math inline">\(f = 14{,}4\,\%\)</span>, <span class="math inline">\(u_n = 0{,}02/0{,}164 = 12{,}2\,\%\)</span>. Si la production suit, <span class="math inline">\(p - w\)</span> ne change pas : <span class="math inline">\(u_n = 10\,\%\)</span>. Une hausse de salaire que la production paie ne coûte pas d’emploi dans ce modèle.</p>
+<div id="exr-cf-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.13 (Former)</strong></span> Une politique de formation fait passer <span class="math inline">\(m\)</span> de <span class="math inline">\(0{,}36\)</span> à <span class="math inline">\(0{,}45\)</span>. Calculer <span class="math inline">\(f\)</span>, <span class="math inline">\(\theta\)</span>, <span class="math inline">\(u_n\)</span> et <span class="math inline">\(v\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(f = 0{,}2025 \times 50/36 = 28{,}1\,\%\)</span> ; <span class="math inline">\(\theta = (0{,}45 \times 50/36)^2 = 0{,}39\)</span> ; <span class="math inline">\(u_n = 6{,}6\,\%\)</span> ; <span class="math inline">\(v = 2{,}6\,\%\)</span>. Le chômage baisse d’un tiers, avec presque le même nombre de postes vides.</p>
+<div id="exr-cf-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.14 (Lire deux points)</strong></span> Entre deux années, un pays passe de <span class="math inline">\((u ; v) = (6 ; 3)\)</span> à <span class="math inline">\((9 ; 3)\)</span>, en %. A-t-il glissé sur la courbe ? Avec <span class="math inline">\(s = 0{,}015\)</span>, calculer <span class="math inline">\(m\)</span> aux deux dates.</p>
+</div>
+<p><strong>Solution.</strong> Non : le chômage monte sans que les postes baissent, la courbe s’est éloignée. <span class="math inline">\(m = \dfrac{s\,(1 - u)}{\sqrt{u\,v}}\)</span> : <span class="math inline">\(0{,}0141/0{,}0424 = 0{,}33\)</span>, puis <span class="math inline">\(0{,}01365/0{,}0520 = 0{,}26\)</span>. On se trouve moins bien.</p>
+<div id="exr-cf-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.15 (Deux nombres pour un pays)</strong></span> Pour les états <span class="math inline">\((40 ; 5 ; 55)\)</span> et <span class="math inline">\((46 ; 7 ; 47)\)</span> du texte, calculer le taux de chômage, le taux d’emploi et le taux d’activité des adultes.</p>
+</div>
+<p><strong>Solution.</strong> Premier : <span class="math inline">\(11{,}1\)</span> ; <span class="math inline">\(40\)</span> ; <span class="math inline">\(45\,\%\)</span>. Second : <span class="math inline">\(13{,}2\)</span> ; <span class="math inline">\(46\)</span> ; <span class="math inline">\(53\,\%\)</span>.</p>
+<div id="exr-cf-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.16 (L’Algérie en 2015)</strong></span> La part des chômeurs d’un an ou plus était de <span class="math inline">\(71{,}2\,\%\)</span>. Retrouver <span class="math inline">\(f\)</span> et la durée. Quelle part serait au chômage depuis deux ans ou plus, dans ce modèle ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(f = 1 - 0{,}712^{1/12} = 2{,}8\,\%\)</span> ; <span class="math inline">\(36\)</span> mois. Deux ans : <span class="math inline">\(0{,}712^2 = 50{,}7\,\%\)</span>.</p>
+<div id="exr-cf-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.17 (Tizi-Ouzou)</strong></span> Avec les nombres du texte, quelle part des offres a donné un placement ? Comparer avec le pays. Que faudrait-il savoir pour calculer <span class="math inline">\(q\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(17\,942/26\,549 = 67{,}6\,\%\)</span>, contre <span class="math inline">\(473/608 = 77{,}8\,\%\)</span>. Pour <span class="math inline">\(q\)</span>, il faudrait le nombre d’offres ouvertes à une date, ou le temps qu’une offre reste ouverte. Un total sur l’année ne suffit pas.</p>
+<div id="exr-cf-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.18 (Un autre tri)</strong></span> Soixante personnes sortent avec la probabilité <span class="math inline">\(0{,}4\)</span>, quarante avec <span class="math inline">\(0{,}05\)</span>. Calculer le taux de sortie des mois <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span> et <span class="math inline">\(3\)</span>. Vers quoi tend-il ?</p>
+</div>
+<p><strong>Solution.</strong> Mois 1 : <span class="math inline">\(26/100 = 26\,\%\)</span>. Mois 2 : restent <span class="math inline">\(36\)</span> et <span class="math inline">\(38\)</span>, sorties <span class="math inline">\(16{,}3\)</span>, soit <span class="math inline">\(22\,\%\)</span>. Mois 3 : <span class="math inline">\(21{,}6\)</span> et <span class="math inline">\(36{,}1\)</span>, sorties <span class="math inline">\(10{,}4\)</span>, soit <span class="math inline">\(18\,\%\)</span>. Il tend vers <span class="math inline">\(5\,\%\)</span>.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="4.10.3">
+<h3 data-number="4.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">4.10.3</span> Sujets d’examen</h3>
+<div id="exr-cf-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.19 (Sujet 1 (1 h 30))</strong></span> Dans un pays, <span class="math inline">\(M = 0{,}3\,\sqrt{u\,v}\)</span>, <span class="math inline">\(s = 0{,}015\)</span>, <span class="math inline">\(p - w = 1{,}5\)</span> et <span class="math inline">\(c = 50\)</span>.</p>
+<ol type="1">
+<li>Calculer <span class="math inline">\(G\)</span>, <span class="math inline">\(q\)</span>, <span class="math inline">\(f\)</span>, <span class="math inline">\(\theta\)</span>, <span class="math inline">\(u_n\)</span> et <span class="math inline">\(v\)</span>.</li>
+<li>Les ventes baissent : <span class="math inline">\(p - w = 1\)</span>. Refaire le calcul. Quel est le sens du déplacement dans le plan <span class="math inline">\((u, v)\)</span> ?</li>
+<li>Calculer la durée moyenne du chômage dans les deux cas, puis la part des chômeurs d’un an ou plus.</li>
+<li>L’État paie une partie du coût de recherche. Quel <span class="math inline">\(c\)</span> ramène le chômage à son départ ?</li>
+<li>Un an plus tard, les ventes reviennent, mais <span class="math inline">\(m\)</span> est tombé à <span class="math inline">\(0{,}25\)</span>. Pourquoi cela peut-il arriver ? Calculer <span class="math inline">\(u_n\)</span>.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> <em>1.</em> <span class="math inline">\(G = 100\)</span> ; <span class="math inline">\(q = 0{,}5\)</span> ; <span class="math inline">\(f = 0{,}09 \times 100/50 = 18\,\%\)</span> ; <span class="math inline">\(\theta = 0{,}36\)</span> ; <span class="math inline">\(u_n = 0{,}015/0{,}195 = 7{,}7\,\%\)</span> ; <span class="math inline">\(v = 2{,}8\,\%\)</span>.</p>
+<p><em>2.</em> <span class="math inline">\(G = 66{,}7\)</span> ; <span class="math inline">\(q = 0{,}75\)</span> ; <span class="math inline">\(f = 12\,\%\)</span> ; <span class="math inline">\(\theta = 0{,}16\)</span> ; <span class="math inline">\(u_n = 11{,}1\,\%\)</span> ; <span class="math inline">\(v = 1{,}8\,\%\)</span>. On descend le long de la courbe, vers la droite.</p>
+<p><em>3.</em> <span class="math inline">\(5{,}6\)</span> puis <span class="math inline">\(8{,}3\)</span> mois. <span class="math inline">\((0{,}82)^{12} = 9\,\%\)</span>, puis <span class="math inline">\((0{,}88)^{12} = 22\,\%\)</span>.</p>
+<p><em>4.</em> Il faut <span class="math inline">\(f = 0{,}18 = 0{,}09 \times 66{,}7/c\)</span> : <span class="math inline">\(c = 33{,}3\)</span>. L’État paie un tiers du coût.</p>
+<p><em>5.</em> Pendant la récession, l’attente a été plus longue. Des métiers ont été oubliés, et les employeurs se méfient des longues durées. <span class="math inline">\(f = 0{,}0625 \times 100/50 = 12{,}5\,\%\)</span> et <span class="math inline">\(u_n = 0{,}015/0{,}14 = 10{,}7\,\%\)</span>. Les ventes sont revenues, le chômage presque pas : il a laissé des traces.</p>
+<div id="exr-cf-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.20 (Sujet 2 : commentaire (1 h 30))</strong></span> « En 2025, l’agence de l’emploi a reçu <span class="math inline">\(608\,000\)</span> offres et n’en a pourvu que <span class="math inline">\(473\,000\)</span>. C’est la preuve que les chômeurs algériens ne veulent pas travailler. » Discuter.</p>
+</div>
+<p><strong>Éléments de solution.</strong> <em>a.</em> Le calcul est juste : environ <span class="math inline">\(22\,\%\)</span> des offres n’ont pas donné de placement. <em>b.</em> Mais des postes vides existent dans tous les pays, même quand tout le monde cherche : se trouver prend du temps (<a href="#prp-cf-tension" class="quarto-xref">proposition&nbsp;<span>4.1</span></a>). <em>c.</em> À Tizi-Ouzou, la direction de l’emploi cite trois raisons : des offres annulées, des métiers absents, des refus. Une seule sur trois concerne la volonté, et l’on ne connaît pas sa part. <em>d.</em> Un refus peut avoir de bonnes raisons : distance, salaire, horaires. <em>e.</em> Les nombres : <span class="math inline">\(135\,000\)</span> offres sans suite sur l’année, contre plus d’un million de chômeurs. <em>f.</em> Une offre pourvue par un autre chemin que l’agence peut être comptée comme non satisfaite. <em>g.</em> Conclusion : ces chiffres montrent une rencontre difficile. Ils ne mesurent pas la volonté.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-AlgerieEco2025emploi" class="csl-entry" role="listitem">
+Algérie Éco. (2025). <em><span>Emploi et taux de chômage en Algérie : les chiffres de l’ONS</span></em>. 28 février. <a href="https://algerie-eco.com/2025/02/28/emploi-et-taux-de-chomage-en-algerie-les-chiffres-de-lons/">https://algerie-eco.com/2025/02/28/emploi-et-taux-de-chomage-en-algerie-les-chiffres-de-lons/</a>
+</div>
+<div id="ref-AlgeriePresse2026" class="csl-entry" role="listitem">
+Algérie Presse. (2026). <em><span>L’Algérie mise sur une stratégie intégrée : hausse de 14&nbsp;% des offres de travail en 2025</span></em>. Presse. <a href="https://algeriepresse.dz/?p=20215">https://algeriepresse.dz/?p=20215</a>
+</div>
+<div id="ref-Beveridge1944" class="csl-entry" role="listitem">
+Beveridge, W. H. (1944). <em><span>Full Employment in a Free Society</span></em>. George Allen &amp; Unwin.
+</div>
+<div id="ref-BlanchardDiamond1989" class="csl-entry" role="listitem">
+Blanchard, O. J., et Diamond, P. (1989). <span>The Beveridge Curve</span>. <em>Brookings Papers on Economic Activity</em>, <em>1989</em>(1), 1‑76. <a href="https://doi.org/10.2307/2534495">https://doi.org/10.2307/2534495</a>
+</div>
+<div id="ref-BlanchardSummers1986" class="csl-entry" role="listitem">
+Blanchard, O. J., et Summers, L. H. (1986). <span>Hysteresis and the European Unemployment Problem</span>. <em>NBER Macroeconomics Annual</em>, <em>1</em>, 15‑78. <a href="https://doi.org/10.1086/654013">https://doi.org/10.1086/654013</a>
+</div>
+<div id="ref-Diamond1982" class="csl-entry" role="listitem">
+Diamond, P. A. (1982). <span>Aggregate Demand Management in Search Equilibrium</span>. <em>Journal of Political Economy</em>, <em>90</em>(5), 881‑894. <a href="https://doi.org/10.1086/261099">https://doi.org/10.1086/261099</a>
+</div>
+<div id="ref-Donovan2023" class="csl-entry" role="listitem">
+Donovan, K., Lu, W. J., et Schoellman, T. (2023). <span>Labor Market Dynamics and Development</span>. <em>The Quarterly Journal of Economics</em>, <em>138</em>(4), 2287‑2325. <a href="https://doi.org/10.1093/qje/qjad019">https://doi.org/10.1093/qje/qjad019</a>
+</div>
+<div id="ref-ElsbyHobijnSahin2013" class="csl-entry" role="listitem">
+Elsby, M. W. L., Hobijn, B., et Şahin, A. (2013). <span>Unemployment Dynamics in the OECD</span>. <em>The Review of Economics and Statistics</em>, <em>95</em>(2), 530‑548. <a href="https://doi.org/10.1162/rest_a_00277">https://doi.org/10.1162/rest_a_00277</a>
+</div>
+<div id="ref-NobelMortensen" class="csl-entry" role="listitem">
+Fondation Nobel. (2010). <em><span>Dale T. Mortensen: Biographical</span></em>. <a href="https://www.nobelprize.org/prizes/economic-sciences/2010/mortensen/biographical/">https://www.nobelprize.org/prizes/economic-sciences/2010/mortensen/biographical/</a>
+</div>
+<div id="ref-Kroft2013" class="csl-entry" role="listitem">
+Kroft, K., Lange, F., et Notowidigdo, M. J. (2013). <span>Duration Dependence and Labor Market Conditions: Evidence from a Field Experiment</span>. <em>The Quarterly Journal of Economics</em>, <em>128</em>(3), 1123‑1167. <a href="https://doi.org/10.1093/qje/qjt015">https://doi.org/10.1093/qje/qjt015</a>
+</div>
+<div id="ref-LNR2026" class="csl-entry" role="listitem">
+La Nouvelle République. (2026). <em><span>Plus de 17&nbsp;900 postes d’emploi créés en 2025</span></em>. 30 avril. <a href="https://www.lnr-dz.com/2026/04/30/plus-de-17-900-postes-demploi-crees-en-2025/">https://www.lnr-dz.com/2026/04/30/plus-de-17-900-postes-demploi-crees-en-2025/</a>
+</div>
+<div id="ref-SoirAlgerie2016" class="csl-entry" role="listitem">
+Le Soir d’Algérie. (2016). <em><span>Taux de chômage en Algérie : 20&nbsp;% chez les femmes contre 8&nbsp;% chez les hommes</span></em>. Presse, d’après l’ONS. <a href="https://www.lesoirdalgerie.com/retraite/20-chez-les-femmes-contre-8-chez-les-hommes-3249">https://www.lesoirdalgerie.com/retraite/20-chez-les-femmes-contre-8-chez-les-hommes-3249</a>
+</div>
+<div id="ref-Liberte2015" class="csl-entry" role="listitem">
+Liberté. (2015). <em><span>Le taux de chômage repart à la hausse</span></em>. Presse, d’après l’ONS. <a href="https://www.liberte-algerie.com/actualite/le-taux-de-chomage-repart-a-la-hausse-240041">https://www.liberte-algerie.com/actualite/le-taux-de-chomage-repart-a-la-hausse-240041</a>
+</div>
+<div id="ref-Mortensen1970" class="csl-entry" role="listitem">
+Mortensen, D. T. (1970). <span>A Theory of Wage and Employment Dynamics</span>. Dans E. S. Phelps (Éd.), <em><span>Microeconomic Foundations of Employment and Inflation Theory</span></em> (p. 167‑211). W. W. Norton.
+</div>
+<div id="ref-MortensenPissarides1994" class="csl-entry" role="listitem">
+Mortensen, D. T., et Pissarides, C. A. (1994). <span>Job Creation and Job Destruction in the Theory of Unemployment</span>. <em>The Review of Economic Studies</em>, <em>61</em>(3), 397‑415. <a href="https://doi.org/10.2307/2297896">https://doi.org/10.2307/2297896</a>
+</div>
+<div id="ref-PetrongoloPissarides2001" class="csl-entry" role="listitem">
+Petrongolo, B., et Pissarides, C. A. (2001). <span>Looking into the Black Box: A Survey of the Matching Function</span>. <em>Journal of Economic Literature</em>, <em>39</em>(2), 390‑431. <a href="https://doi.org/10.1257/jel.39.2.390">https://doi.org/10.1257/jel.39.2.390</a>
+</div>
+<div id="ref-Shimer2005" class="csl-entry" role="listitem">
+Shimer, R. (2005). <span>The Cyclical Behavior of Equilibrium Unemployment and Vacancies</span>. <em>American Economic Review</em>, <em>95</em>(1), 25‑49. <a href="https://doi.org/10.1257/0002828053828572">https://doi.org/10.1257/0002828053828572</a>
+</div>
+<div id="ref-TSAchomage2019" class="csl-entry" role="listitem">
+TSA. (2019). <em><span>Le taux de chômage officiel à 11,4&nbsp;% en Algérie</span></em>. 29 décembre. <a href="https://www.tsa-algerie.com/le-taux-de-chomage-officiel-a-114-en-algerie/">https://www.tsa-algerie.com/le-taux-de-chomage-officiel-a-114-en-algerie/</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
