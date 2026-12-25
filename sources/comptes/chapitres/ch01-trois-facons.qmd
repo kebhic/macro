@@ -1,0 +1,953 @@
+# Trois façons de compter le PIB {#sec-cp}
+
+::: {.epigraphe}
+« Un compte ne dit pas ce que l'on a dans la poche. Il dit ce que l'on a fait de sa journée. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le cahier de Yamina {#ouverture-cp .unnumbered}
+
+C'est le dernier soir de l'année. Yamina ferme la boulangerie, ouvre son cahier et compte sa caisse. Elle recompte. Puis elle pose son crayon.
+
+« J'ai perdu $37$ », dit-elle à Karim.
+
+Le lendemain, le comptable passe. Il lit le même cahier, refait ses colonnes et sourit : « Vous avez créé $280$, madame. »
+
+Yamina regarde le tiroir. Il est presque vide. « Alors, où sont-ils ? »
+
+> **Yamina a-t-elle perdu $37$, ou créé $280$ ?**
+
+La réponse courte est : les deux. Ce ne sont pas deux avis. Ce sont deux **questions**. Ce chapitre remplit le cahier de Yamina, puis celui de tout un village, puis celui de l'Algérie. À la fin, on aura compté le même nombre de trois façons, et l'on saura pourquoi il est le même.
+
+::: {.enonce titre="Le fil rouge"}
+**L'unité.** Tous les nombres du cahier sont en milliers de dinars, pour une année.
+
+**Ce qui est entré.** Yamina a vendu pour $500$ de pain, sans la taxe.
+
+**Ce qui est sorti.** Farine : $180$. Électricité : $30$. Loyer du local : $40$. Salaire de l'employée : $100$. Impôt local : $15$. Un four neuf : $120$. Intérêts de l'emprunt : $12$. Remboursement de l'emprunt : $40$.
+
+**Ce que la caisse ne voit pas.** Il reste pour $20$ de farine dans la réserve. La famille a mangé pour $10$ de pain.
+
+Ces nombres sont **fictifs**. La @sec-cp-algerie emploie les tableaux de l'Office national des statistiques.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 1* a défini la valeur ajoutée, et montré que les trois approches se rejoignent. Ici, on **remplit** les comptes. On rencontre alors ce qu'une définition ne dit pas : une école sans prix, une banque sans facture, un chiffre qui se trompe.
+
+**Les moyens du chapitre.** L'addition, la soustraction, un tableau. Une moyenne pondérée à la @sec-cp-erreurs.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-cp-carte donne le plan.
+
+::: {#fig-cp-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faBook\\[2pt]
+        \textbf{\ref*{sec-cp-cahier} Un cahier}\\ de la caisse\\ au compte};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faHome\\[2pt]
+        \textbf{\ref*{sec-cp-village} Un village}\\ trois additions,\\ un nombre};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faSchool\\[2pt]
+        \textbf{\ref*{sec-cp-ecole} Une école}\\ compter\\ sans prix};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faUniversity\\[2pt]
+        \textbf{\ref*{sec-cp-banque} Une banque}\\ compter\\ sans facture};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-cp-erreurs} L'erreur}\\ deux mesures\\ valent mieux};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-cp-algerie} Algérie}\\ 36 104 milliards,\\ trois fois};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-cp-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-cp-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Du cahier d'une boulangère au compte d'un pays.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1941" lieu="Londres"}
+En pleine guerre, James Meade et Richard Stone dressent les comptes du Royaume-Uni. Le même total y est cherché par plusieurs chemins [@MeadeStone1941].
+:::
+
+::: {.jalon an="1942" lieu="Cambridge"}
+Les chemins ne donnent pas exactement le même nombre. Stone, Champernowne et Meade montrent comment **partager** l'écart [@StoneEtAl1942].
+:::
+
+::: {.jalon an="1953" lieu="New York"}
+Les Nations unies publient un premier système commun. Il est refait en 1968, en 1993 et en 2008 [@SCN2008].
+:::
+
+::: {.jalon an="2010" lieu="Accra"}
+Le Ghana refait ses comptes sur une base neuve. Son PIB augmente de plus de $60\,\%$ en un jour [@JervenDuncan2012].
+:::
+
+::: {.jalon an="2025" lieu="Alger"}
+L'Office national des statistiques (ONS) publie les comptes de 2021 à 2024, en vingt-quatre pages [@ONS1067]. Nous allons les refaire.
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## De la caisse au compte {#sec-cp-cahier}
+
+### Trois colonnes à remplir
+
+La caisse pose une question : **combien d'argent est entré et sorti ?** Le compte en pose une autre : **qu'est-ce qui a été produit, et qui l'a reçu ?** Il se remplit en trois étapes.
+
+- **La production.** Tout ce qui a été fabriqué cette année : le pain vendu, et le pain mangé à la maison. Le second a demandé le même travail.
+- **La consommation intermédiaire.** Tout ce qui a été **usé** pour produire. On compte la farine utilisée, et non la farine achetée. Celle de la réserve servira l'an prochain.
+- **Le partage.** La valeur ajoutée est la différence. Elle va à l'employée (le salaire), à la commune (l'impôt), et le reste à Yamina.
+
+Le four n'est dans aucune colonne. Il n'est pas usé en un an : c'est un **investissement**. L'intérêt et le remboursement non plus. Ils ne disent pas ce que l'on produit. Ils disent comment on l'a financé.
+
+::: {#def-cp-compte}
+## Le compte d'un producteur
+
+La **production** $P$ est la valeur de ce qui est fabriqué, vendu ou non. La **consommation intermédiaire** $CI$ est la valeur des biens et des services détruits ou transformés pour produire. La **valeur ajoutée** est $VA = P - CI$. Elle se partage en trois :
+$$VA = \text{salaires} + \text{impôts sur la production} + \text{reste}.$$
+Le reste s'appelle **excédent brut** dans une société. Il s'appelle **revenu mixte** chez une personne à son compte, car il paie à la fois son travail et son capital. « Brut » veut dire : avant de compter l'usure des machines.
+:::
+
+::: {#exm-cp-cahier}
+## Le cahier, rempli à la main
+
+(Le fil rouge.) Calculer la caisse, puis la production, la consommation intermédiaire, la valeur ajoutée et le revenu mixte de Yamina.
+:::
+
+**Résolution.** *La caisse.* Il est entré $500$. Il est sorti $180 + 30 + 40 + 100 + 15 + 120 + 12 + 40 = 537$. Il manque $37$.
+
+*Le compte.* La production est $500 + 10 = 510$. La farine utilisée est $180 - 20 = 160$, donc $CI = 160 + 30 + 40 = 230$. La valeur ajoutée est $510 - 230 = 280$. L'employée en reçoit $100$ et la commune $15$. Il reste $165$ à Yamina.
+
+**Résultat.** Yamina et le comptable ont raison tous les deux. La caisse a perdu $37$. La boulangerie a créé $280$, dont $165$ pour Yamina.
+
+### Où sont passés les 165 ?
+
+Yamina n'est pas convaincue. « $165$ pour moi, et un tiroir vide ? » Il faut lui montrer le chemin, pas à pas.
+
+```{=latex}
+\needspace{21\baselineskip}
+```
+
+::: {#prp-cp-pont}
+## Le pont entre la caisse et le revenu
+
+Un producteur à son compte paie et reçoit tout au comptant, et vend tout ce qu'il ne mange pas. On note $\Delta K$ ce que gagne sa caisse avant toute dépense de sa famille. Alors
+$$\text{revenu mixte} = \Delta K + \underbrace{\Delta S}_{\text{réserve}} + \underbrace{A}_{\text{mangé}} + \underbrace{I}_{\text{machines}} + \underbrace{F}_{\text{intérêts}} + \underbrace{D}_{\text{dette rendue}} - \underbrace{E}_{\text{emprunt neuf}} .$$
+:::
+
+::: {.proof}
+On note $V$ les ventes, $H$ les achats de matières et de services, $W$ les salaires et $T$ l'impôt. La caisse gagne $\Delta K = V + E - H - W - T - I - F - D$. Le compte donne $P = V + A$ et $CI = H - \Delta S$. Donc le revenu mixte vaut $V + A - H + \Delta S - W - T$. On remplace $V - H - W - T$ par $\Delta K + I + F + D - E$.
+:::
+
+::: {#exm-cp-pont}
+## Le chemin des 165
+
+(Le fil rouge.) Partir de $-37$ et arriver à $165$.
+:::
+
+**Résolution.**
+
+| On part de la caisse | | $-37$ |
+|:--|:--|--:|
+| La réserve de farine | elle est toujours là | $+20$ |
+| Le pain de la famille | il a été produit, et mangé | $+10$ |
+| Le four neuf | il est dans la boutique | $+120$ |
+| Les intérêts | ils paient la banque, avec son revenu | $+12$ |
+| L'emprunt remboursé | elle doit moins | $+40$ |
+| **On arrive au revenu mixte** | | $\mathbf{165}$ |
+
+: De la caisse au compte, ligne par ligne {#tbl-cp-pont tbl-colwidths="[38,44,18]"}
+
+**Résultat.** Les $165$ n'ont pas disparu. Ils sont devenus un four, de la farine, du pain mangé et une dette plus petite. Le tiroir est vide parce que Yamina a **investi**.
+
+Ce pont sert tous les jours. Une entreprise peut créer beaucoup et manquer d'argent. Une autre peut avoir la caisse pleine et ne rien créer : il suffit qu'elle vide sa réserve ou qu'elle emprunte.
+
+::: {.attention titre="Le salaire de Yamina n'est pas écrit"}
+Yamina travaille douze heures par jour, et ne se verse pas de salaire. Les $165$ paient ses heures **et** son four. On ne peut pas les séparer sans une hypothèse. Dans un pays où beaucoup de gens sont à leur compte, le mot « profit » est donc trompeur. On le reverra à la @sec-cp-algerie.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Le village : trois additions {#sec-cp-village}
+
+### Six producteurs
+
+Le village a six producteurs. Le tableau suivant donne le compte de chacun. Cachez les trois dernières colonnes, et remplissez-les : c'est le meilleur moyen de savoir si l'on a compris.
+
+| | Production | CI | VA | Salaires | Impôts | Reste |
+|:--|--:|--:|--:|--:|--:|--:|
+| Ferme de Samia | $320$ | $60$ | $260$ | $40$ | $5$ | $215$ |
+| Boulangerie de Yamina | $510$ | $230$ | $280$ | $100$ | $15$ | $165$ |
+| Épicerie de Karim | $50$ | $10$ | $40$ | $15$ | $5$ | $20$ |
+| École | $110$ | $20$ | $90$ | $90$ | $0$ | $0$ |
+| Électricité | $100$ | $40$ | $60$ | $25$ | $5$ | $30$ |
+| Location du local | $40$ | $0$ | $40$ | $0$ | $0$ | $40$ |
+| **Total** | $\mathbf{1\,130}$ | $\mathbf{360}$ | $\mathbf{770}$ | $\mathbf{270}$ | $\mathbf{30}$ | $\mathbf{470}$ |
+
+: Les comptes du village, en milliers de dinars {#tbl-cp-village tbl-colwidths="[28,14,10,12,13,12,11]"}
+
+Deux lignes demandent un mot.
+
+**L'épicerie.** Karim achète des légumes à Samia pour $120$, et les revend $170$. Sa production n'est pas $170$. Il n'a pas fabriqué les légumes. Il les a apportés, triés, gardés au frais. Sa production est sa **marge** : $170 - 120 = 50$.
+
+**L'école.** Elle ne vend rien. On lui compte $110$, ce qu'elle a coûté. La @sec-cp-ecole y revient.
+
+### Deux prix pour le même pain
+
+Yamina reçoit $500$. Ses clients paient $525$, car il y a une taxe de $25$. Il y a donc deux prix.
+
+::: {#def-cp-prix}
+## Prix de base, prix d'acquisition
+
+Le **prix de base** est ce que le producteur garde. Le **prix d'acquisition** est ce que l'acheteur paie. Entre les deux, il y a les impôts moins les subventions **sur les produits**, et les marges du commerce et du transport.
+:::
+
+Dans le village, les impôts sur les produits font $40$ : $25$ sur le pain, $5$ sur l'électricité et $10$ de douane sur le four. La valeur ajoutée se compte au prix de base. La dépense se compte au prix d'acquisition. Pour passer de l'une à l'autre, il faudra donc ajouter $40$.
+
+### D'où vient, où va
+
+Voici le tableau le plus important du chapitre. Pour chaque produit, on écrit à gauche d'où il vient, et à droite où il va. Rien ne se perd : les deux côtés sont égaux.
+
+| | Produit | Import | Marge | Taxe | **Total** | CI | C | G | I | Stock |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Farine | $180$ | | | | $\mathbf{180}$ | $160$ | | | | $20$ |
+| Légumes | $140$ | | $50$ | | $\mathbf{190}$ | | $190$ | | | |
+| Pain | $510$ | | | $25$ | $\mathbf{535}$ | | $535$ | | | |
+| Électricité | $100$ | | | $5$ | $\mathbf{105}$ | $40$ | $65$ | | | |
+| Commerce | $50$ | | $-50$ | | $\mathbf{0}$ | | | | | |
+| École | $110$ | | | | $\mathbf{110}$ | | | $110$ | | |
+| Location | $40$ | | | | $\mathbf{40}$ | $40$ | | | | |
+| Four | | $110$ | | $10$ | $\mathbf{120}$ | | | | $120$ | |
+| Engrais, gaz, livres | | $120$ | | | $\mathbf{120}$ | $120$ | | | | |
+| **Total** | $1\,130$ | $230$ | $0$ | $40$ | $\mathbf{1\,400}$ | $360$ | $790$ | $110$ | $120$ | $20$ |
+
+: L'équilibre de chaque produit. C : ménages ; G : administrations ; I : investissement {#tbl-cp-produits tbl-colwidths="[18,11,11,9,8,9,7,7,6,6,8]"}
+
+Le village n'exporte rien. Si c'était le cas, il y aurait une colonne de plus à droite. Regardez la ligne « Commerce » : la marge de Karim est déjà dans le prix des légumes. On l'enlève d'un côté et on l'ajoute de l'autre. La colonne fait zéro.
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {#thm-cp-trois}
+## Trois additions, un nombre
+
+On suppose que, pour chaque produit, ce qui vient est égal à ce qui va. Alors les trois nombres suivants sont égaux. Leur valeur commune est le **PIB**.
+
+1. **Production.** La somme des valeurs ajoutées, plus les impôts nets sur les produits.
+2. **Dépense.** $C + G + I + \Delta S + X - M$, aux prix d'acquisition.
+3. **Revenu.** Les salaires, plus **tous** les impôts nets sur la production et les produits, plus l'excédent brut et le revenu mixte.
+:::
+
+::: {.proof}
+*De 1 à 2.* Pour le produit $i$, l'équilibre s'écrit
+$$P_i + M_i + \text{marge}_i + T_i = CI_i + C_i + G_i + I_i + \Delta S_i + X_i .$$
+On additionne sur tous les produits. Chaque marge est ajoutée à un bien et enlevée au commerce : leur somme est nulle. Il reste $P + M + T = CI + C + G + I + \Delta S + X$. On range : $(P - CI) + T = C + G + I + \Delta S + X - M$.
+
+*De 1 à 3.* Pour chaque producteur, la valeur ajoutée est, par définition, salaires, impôts sur la production et reste. On additionne, puis on ajoute $T$ des deux côtés.
+:::
+
+::: {#exm-cp-trois}
+## Le PIB du village, trois fois
+
+Calculer le PIB du village par les trois chemins, avec les deux tableaux.
+:::
+
+**Résolution.**
+
+- *Production :* $770 + 40 = 810$.
+- *Dépense :* $790 + 110 + 120 + 20 + 0 - 230 = 810$.
+- *Revenu :* $270 + (30 + 40) + 470 = 810$.
+
+**Résultat.** Trois listes différentes, et un seul nombre (@fig-cp-barres). Ce n'est pas un hasard : c'est l'équilibre des produits.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-cp-barres fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[y=0.0056cm, font=\small]
+  \foreach \x/\n in {0/Production,4.7/Dépense intérieure,9.4/Revenu} \node[below] at (\x+1.3,0) {\n};
+  \foreach \a/\b/\c/\t in {0/260/bleuA!45/Ferme 260,260/540/bleuA!30/Boulangerie 280,540/630/bleuA!45/École 90,630/690/bleuA!30/Électricité 60,690/770/bleuA!45/{Commerce, local 80},770/810/orA!60/}
+    {\draw[fill=\c] (0,\a) rectangle (2.6,\b); \node[font=\scriptsize] at (1.3,{(\a+\b)/2}) {\t};}
+  \foreach \a/\b/\c/\t in {0/560/vertA!35/{Ménages, sans l'importé 560},560/670/vertA!20/École 110,670/790/vertA!35/Four 120,790/810/vertA!60/} {\draw[fill=\c] (4.7,\a) rectangle (7.3,\b);}
+  \node[font=\scriptsize, right] at (2.6,782) {Taxes 40};
+  \node[font=\scriptsize, align=center] at (6,280) {Ménages 790,\\moins 230 importés}; \node[font=\scriptsize] at (6,615) {École 110}; \node[font=\scriptsize] at (6,730) {Four 120}; \node[font=\scriptsize, right] at (7.3,782) {Farine 20};
+  \foreach \a/\b/\c/\t in {0/270/orangeA!40/Salaires 270,270/740/orangeA!22/Reste 470,740/810/orangeA!55/Impôts 70}
+    {\draw[fill=\c] (9.4,\a) rectangle (12,\b); \node[font=\scriptsize] at (10.7,{(\a+\b)/2}) {\t};}
+  \draw[orA, line width=1.4pt] (-0.4,810) -- (12.4,810) node[right] {$810$};
+\end{tikzpicture}
+```
+
+Le même village, coupé de trois façons. La hauteur ne change pas. Pour la dépense, on a enlevé les importations de la première part, pour simplifier le dessin.
+
+:::
+
+### Avec une matrice
+
+Dès qu'il y a beaucoup de branches, on range les achats dans une matrice. Prenons les branches dans l'ordre du @tbl-cp-village. La case $(i, j)$ de $Z$ donne ce que la branche $j$ achète à la branche $i$, et la ligne $m$ ce qu'elle importe :
+$$Z = \begin{pmatrix} 0 & 160 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 30 & 10 & 0 & 0 & 0 \\ 0 & 40 & 0 & 0 & 0 & 0 \end{pmatrix}, \qquad m = \begin{pmatrix} 60 & 0 & 0 & 20 & 40 & 0 \end{pmatrix} .$$
+Chaque **colonne** est une recette. Celle de Yamina est la deuxième : $160$ de farine, $30$ d'électricité, $40$ de loyer. La valeur ajoutée est ce qui manque pour arriver à la production :
+$$VA = P - Z^{\top}\mathbf{1} - m^{\top} = \begin{pmatrix} 320 \\ 510 \\ 50 \\ 110 \\ 100 \\ 40 \end{pmatrix} - \begin{pmatrix} 60 \\ 230 \\ 10 \\ 20 \\ 40 \\ 0 \end{pmatrix} = \begin{pmatrix} 260 \\ 280 \\ 40 \\ 90 \\ 60 \\ 40 \end{pmatrix} .$$
+
+::: {#exm-cp-legumes}
+## Attention au double compte
+
+Un élève additionne ce que chacun a **vendu ou coûté** : $1\,130$, et il annonce que c'est le PIB. Un autre compte le chiffre d'affaires de Karim, $170$, à la place de sa marge. De combien se trompent-ils ?
+:::
+
+**Résolution.** Le premier compte la farine deux fois : chez Samia, puis dans le pain. Il compte aussi ce qui est importé. Son erreur est $1\,130 - 810 = 320$, soit $360$ de consommation intermédiaire en trop, moins $40$ d'impôts oubliés. Le second trouve une production de $1\,250$. S'il compte aussi les $120$ de légumes en consommation intermédiaire, la valeur ajoutée est la même : $170 - 130 = 40$. S'il l'oublie, il se trompe de $120$.
+
+**Résultat.** La production dépend de la façon de découper. La valeur ajoutée, non. C'est pour cela qu'on additionne la seconde.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## L'école : compter sans prix {#sec-cp-ecole}
+
+L'école du village est gratuite. Alors, que vaut-elle ? On ne peut pas demander le prix d'une leçon. Les comptables ont choisi une réponse simple : elle vaut **ce qu'elle coûte** [@SCN2008].
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+::: {#prp-cp-ecole}
+## Ce que mesure une production sans prix
+
+La production d'un service gratuit est égale à la somme de ses coûts : consommation intermédiaire, salaires, impôts sur la production et usure du capital. Alors :
+
+1. sa valeur ajoutée est égale à ses salaires, ses impôts et son usure ;
+2. à coûts donnés, elle **ne dépend pas** du nombre d'élèves, ni de ce qu'ils ont appris ;
+3. si ses impôts et son usure sont nuls, sa valeur ajoutée par heure de travail est le salaire d'une heure.
+:::
+
+::: {.proof}
+Par définition, $P = CI + W + T + U$, où $U$ est l'usure. Donc $VA = P - CI = W + T + U$. Le nombre d'élèves n'y figure pas. Si $T = U = 0$, alors $VA/h = W/h$ pour $h$ heures.
+:::
+
+::: {#exm-cp-ecole}
+## Deux années d'école
+
+L'école a coûté $110$ et reçu $50$ élèves. L'an prochain, un maître trouve une meilleure méthode. Avec les mêmes salaires et les mêmes livres, elle en reçoit $60$, et ils lisent mieux. De combien le PIB du village augmente-t-il ?
+:::
+
+**Résolution.** Les coûts sont les mêmes : $110$. La valeur ajoutée reste $90$. Le PIB ne bouge pas. Le coût par élève, lui, passe de $2{,}2$ à $1{,}83$.
+
+**Résultat.** Le compte ne voit pas le meilleur maître. À l'inverse, si l'on double tous les salaires sans rien changer d'autre, la valeur ajoutée de l'école double.
+
+Ce n'est pas une petite affaire. En Algérie, les administrations font $14{,}8\,\%$ de la valeur ajoutée. En 2003, le Royaume-Uni a demandé à Anthony Atkinson comment faire mieux. Son rapport conseille de compter les **résultats** quand on le peut : des élèves, des soins, corrigés de leur qualité [@Atkinson2005]. C'est plus juste, et bien plus difficile. Comment compter la qualité d'une leçon ?
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## La banque : compter sans facture {#sec-cp-banque}
+
+### Un service caché dans un taux
+
+Nadia travaille à la banque. Karim lui dit : « Chez vous, le compte est gratuit. » Elle rit : « Regarde le taux. »
+
+La banque donne $2\,\%$ à ceux qui déposent. Elle prend $7\,\%$ à ceux qui empruntent. Entre les deux, elle garde l'argent, tient les comptes, choisit à qui prêter. Personne ne reçoit de facture. Le service est payé **dans l'écart** des taux.
+
+::: {#def-cp-sifim}
+## Le service caché de la banque
+
+On choisit un **taux de référence** $r$ : celui d'un prêt sans service et presque sans risque. Avec des dépôts $D$ au taux $i_D$ et des prêts $L$ au taux $i_L$, le service vaut
+$$S = \underbrace{(i_L - r)\,L}_{\text{payé par ceux qui empruntent}} + \underbrace{(r - i_D)\,D}_{\text{payé par ceux qui déposent}} .$$
+Les comptables l'appellent service d'intermédiation financière indirectement mesuré, ou **SIFIM**.
+:::
+
+::: {#exm-cp-banque}
+## Quarante-quatre dinars sans facture
+
+Une banque a $1\,000$ de dépôts à $2\,\%$, et $800$ de prêts à $7\,\%$. Le taux de référence est $4\,\%$. Les entreprises ont $600$ des prêts et $100$ des dépôts. Les ménages ont le reste. Calculer le service, et qui l'a payé.
+:::
+
+**Résolution.**
+
+| | Prêts, à $7 - 4 = 3\,\%$ | Dépôts, à $4 - 2 = 2\,\%$ | Total |
+|:--|--:|--:|--:|
+| Entreprises | $600 \to 18$ | $100 \to 2$ | $20$ |
+| Ménages | $200 \to 6$ | $900 \to 18$ | $24$ |
+| **Total** | $24$ | $20$ | $\mathbf{44}$ |
+
+: Le service caché, et ceux qui le paient {#tbl-cp-banque tbl-colwidths="[25,29,29,17]"}
+
+**Résultat.** La banque a produit $44$ sans envoyer une seule facture. Karim a payé, lui aussi : son compte pouvait lui rapporter $4\,\%$, et il a reçu $2\,\%$.
+
+### Où ranger les 44 ?
+
+Si les entreprises ont utilisé le service, c'est une consommation **intermédiaire**. Si ce sont les ménages, c'est une consommation **finale**. Longtemps, on n'a pas su faire le partage. On a donc tout mis en consommation intermédiaire, dans une branche inventée exprès. Les tableaux algériens la gardent. Elle s'appelle **branche unité fictive** : elle ne produit rien, et consomme tout le service.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#prp-cp-buf}
+## Ce que cache la branche fictive
+
+On compare deux façons de ranger un même service $S$, qui n'est ni importé ni exporté. Dans la première, tout va à une branche fictive. Dans la seconde, chacun reçoit ce qu'il a utilisé, et la part des utilisateurs finaux est $S^F$. Alors le PIB de la seconde dépasse celui de la première d'exactement $S^F$, et $0 \leq S^F \leq S$.
+:::
+
+::: {.proof}
+La production est la même dans les deux cas. La consommation intermédiaire totale contient $S$ dans le premier, et $S - S^F$ dans le second. La somme des valeurs ajoutées est donc plus grande de $S^F$. Du côté de la dépense, la consommation finale est aussi plus grande de $S^F$ : l'égalité des trois additions tient toujours.
+:::
+
+Dans l'@exm-cp-banque, le PIB monte de $24$. Personne n'a travaillé une heure de plus. Une convention, à elle seule, déplace un PIB. Le règlement européen, comme le système de 2008, demande aujourd'hui de faire le partage [@SEC2010ch14].
+
+::: {.attention titre="Dans le village, on a triché un peu"}
+La banque de Yamina est en ville. Nous avons compté ses $12$ d'intérêts comme un pur revenu versé. En toute rigueur, une part est un service, donc une consommation intermédiaire. L'@exr-cp-n4 permet de voir combien c'est petit.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Trois mesures, donc trois erreurs {#sec-cp-erreurs}
+
+### Quand les additions ne tombent pas juste
+
+Le théorème dit : les trois nombres sont égaux. Dans un bureau de statistique, ils ne le sont **jamais** du premier coup. L'un vient des entreprises, l'autre des familles, le troisième des impôts et des salaires. Chacun se trompe à sa façon.
+
+Un statisticien arrive au village. Par les revenus, il trouve $800$. Par les dépenses, il trouve $850$. Que publier ? Faut-il choisir le « meilleur » ? Prendre le milieu ?
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {#thm-cp-poids}
+## Deux mesures valent mieux qu'une
+
+Le vrai PIB est $Y$. On a deux mesures $Y_1$ et $Y_2$, justes en moyenne, dont les erreurs sont indépendantes et ont pour écarts-types $\sigma_1 > 0$ et $\sigma_2 > 0$. Parmi les moyennes $w\,Y_1 + (1 - w)\,Y_2$ :
+
+1. la plus précise a pour poids $w^* = \dfrac{\sigma_2^2}{\sigma_1^2 + \sigma_2^2}$ ;
+2. sa variance est $\dfrac{\sigma_1^2\,\sigma_2^2}{\sigma_1^2 + \sigma_2^2}$ : elle est plus petite que celle de **chacune** des deux ;
+3. l'écart $Y_2 - Y_1$ est partagé comme les variances : la mesure la moins sûre est la plus corrigée.
+:::
+
+::: {.proof}
+*Point 1.* L'erreur de la moyenne a pour variance $v(w) = w^2\sigma_1^2 + (1 - w)^2\sigma_2^2$. Sa dérivée, $2w\,\sigma_1^2 - 2(1 - w)\,\sigma_2^2$, s'annule en $w^*$. La fonction est convexe : c'est un minimum.
+
+*Point 2.* On remplace : $v(w^*) = \dfrac{\sigma_2^4\sigma_1^2 + \sigma_1^4\sigma_2^2}{(\sigma_1^2 + \sigma_2^2)^2} = \dfrac{\sigma_1^2\sigma_2^2}{\sigma_1^2 + \sigma_2^2}$. C'est $\sigma_1^2$ multiplié par un nombre plus petit que $1$. De même pour $\sigma_2^2$.
+
+*Point 3.* On corrige la première de $(1 - w^*)(Y_2 - Y_1)$ et la seconde de $-w^*(Y_2 - Y_1)$. Le rapport des tailles est $(1 - w^*)/w^* = \sigma_1^2/\sigma_2^2$.
+:::
+
+::: {#exm-cp-poids}
+## Huit cents ou huit cent cinquante ?
+
+L'erreur est de $10$ sur le revenu, et de $20$ sur la dépense (en écart-type). Quel nombre publier, avec quelle erreur ? Et si l'on prenait simplement le milieu ?
+:::
+
+**Résolution.** $w^* = \dfrac{400}{100 + 400} = 0{,}8$. On publie $0{,}8 \times 800 + 0{,}2 \times 850 = 810$. L'erreur est $\sqrt{\dfrac{100 \times 400}{500}} = 8{,}9$. L'écart de $50$ est partagé : le revenu monte de $10$, la dépense baisse de $40$. Le milieu donne $825$, avec une erreur de $\tfrac{1}{2}\sqrt{100 + 400} = 11{,}2$.
+
+**Résultat.** La mauvaise mesure n'est pas inutile : grâce à elle, l'erreur passe de $10$ à $8{,}9$. Mais le milieu fait **pire** que la bonne mesure toute seule. Mélanger ne suffit pas. Il faut savoir à qui l'on fait confiance.
+
+Le mot important est « **indépendantes** ». Si l'on ne sait pas mesurer la consommation, on peut la calculer par différence : le PIB, moins tout le reste. Les deux côtés tombent alors juste, au dinar près. Et cela ne prouve rien (@exr-cp-t8).
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.portrait nom="Richard Stone" dates="1913–1991" lieux="Londres, Cambridge" initiales="RS" image="images/portraits/stone.jpg" index="Stone, Richard"}
+**Des trains et des bateaux.** Richard Stone naît à Londres, fils unique. À l'école, il s'ennuie. Ce qu'il aime, c'est construire des trains et des bateaux miniatures avec son père.
+
+**Changer de route.** Il commence le droit à Cambridge. Au bout de deux ans, il passe à l'économie, et son père en est déçu. C'est la grande crise. Il pense qu'une meilleure économie rendrait le monde meilleur.
+
+**L'été 1940.** Il rejoint James Meade dans un service du gouvernement. Il faut savoir ce que le pays peut produire pour la guerre. En décembre, les deux hommes montrent leurs tableaux à Keynes, qui aide à les faire publier avec le budget de 1941.
+
+**Un homme honnête.** Il a dit lui-même la faiblesse de ce premier travail : certains nombres étaient calculés **par différence**. L'équilibre des comptes ne disait donc presque rien de leur exactitude.
+
+**Pour tous les pays.** Il dirige ensuite le groupe des Nations unies qui écrit le premier système commun de comptes. Il reçoit le prix Nobel d'économie en 1984.
+
+**Lien avec le chapitre.** Le village, ses équilibres et le partage de l'écart sont à lui, ou presque.
+
+::: {.plusloin}
+Sur sa vie, son récit pour la Fondation Nobel [@StoneNobel] ; sur l'histoire des comptes, @Vanoli2005.
+:::
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="Et si l'on publiait le mauvais PIB ?"}
+**Deux PIB américains.** Aux États-Unis, on calcule le PIB par la dépense et par le revenu. Les deux séries sont souvent différentes. Tout le monde cite la première. La seconde est longtemps restée dans un tableau que peu de gens lisaient.
+
+**Un vrai PIB caché.** Borağan Aruoba, Francis Diebold, Jeremy Nalewaik, Frank Schorfheide et Dongho Song reprennent l'idée de 1942. Le vrai PIB est une grandeur que l'on ne voit pas. Les deux séries en sont deux photos floues. Leur méthode accepte que les erreurs soient liées, entre elles et avec le vrai PIB.
+
+**Ce qu'ils trouvent.** Leur mesure s'écarte souvent des chiffres habituels. Surtout, la croissance y a plus de **mémoire** : une bonne ou une mauvaise période dure plus longtemps qu'on ne le croyait.
+
+**Ce qu'on en fait.** Une banque centrale régionale, celle de Philadelphie, publie leur mesure. L'Australie, elle, fait la moyenne simple de ses trois PIB.
+
+::: {.plusloin}
+Voir @AruobaEtAl2016, et leur résumé pour tous [@AruobaVox2013].
+:::
+:::
+
+::: {.critique titre="Un pays peut-il devenir riche en un matin ?"}
+**Accra, novembre 2010.** Le Ghana remplace sa vieille année de base, 1993, par 2006. Son PIB augmente de plus de $60\,\%$. Les services expliquent près des trois quarts de la hausse [@JervenDuncan2012].
+
+**Abuja, avril 2014.** Le Nigeria passe de 1990 à 2010, et de $33$ à $46$ activités suivies. Son PIB augmente de $89\,\%$ [@OBGNigeria].
+
+**Ce qui s'est passé.** Rien, dans les rues. Mais en vingt ans, des métiers étaient nés que personne ne comptait, comme le téléphone mobile. Un compte vieillit. S'il n'est pas refait, il oublie.
+
+**Ce qui change quand même.** Tous les rapports. Une dette de $40\,\%$ du PIB devient $40/1{,}6 = 25\,\%$. L'impôt aussi paraît soudain très faible.
+
+**Ce qui reste ouvert.** Morten Jerven en tire une leçon dure : des classements entiers reposent sur des nombres que nous connaissons mal [@Jerven2013]. D'autres répondent qu'un nombre imparfait, dont on connaît les défauts, vaut mieux qu'aucun nombre. Les deux ont raison, à une condition : **publier la méthode**.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie, ligne par ligne {#sec-cp-algerie}
+
+### Refaire l'addition
+
+Ouvrons la publication n° 1067 de l'ONS. Elle a la même forme que le cahier du village. Il y a vingt-sept branches au lieu de six.
+
+::: {.donnees titre="Le PIB de l'Algérie en 2024, trois fois"}
+
+| Production | | Dépense | | Revenu | |
+|:-----------|--:|:-----------|--:|:-----------|--:|
+| Valeurs ajoutées | $34\,295{,}6$ | Ménages | $14\,901{,}7$ | Salaires | $8\,621{,}6$ |
+| Impôts sur les importations | $367{,}8$ | Administrations | $6\,519{,}1$ | Impôts nets, tous | $3\,995{,}9$ |
+| Impôts nets sur les produits | $1\,440{,}1$ | Investissement | $12\,707{,}7$ | Excédent et revenu mixte | $23\,486{,}0$ |
+| | | Stocks | $2\,130{,}2$ | | |
+| | | Exportations | $7\,167{,}4$ | | |
+| | | Importations | $-7\,322{,}6$ | | |
+| **PIB** | $\mathbf{36\,103{,}5}$ | **PIB** | $\mathbf{36\,103{,}5}$ | **PIB** | $\mathbf{36\,103{,}5}$ |
+
+: Les comptes de 2024, en milliards de dinars {#tbl-cp-algerie tbl-colwidths="[21,13,18,14,20,14]"}
+
+Source : @ONS1067.
+:::
+
+Faites les trois additions. Elles tombent juste. Nous avons fait plus : pour chaque branche, chaque secteur et chaque année, nous avons vérifié que $P - CI = VA$, et que la valeur ajoutée est bien la somme de ses trois parts. Cela fait $352$ lignes. **Toutes** sont justes, à un million de dinars près sur un total.
+
+::: {#exm-cp-alg-zero}
+## Un écart de zéro, est-ce une bonne nouvelle ?
+
+La production et la dépense de l'Algérie sont égales au million de dinars près. Faut-il en conclure qu'elles sont exactes ?
+:::
+
+**Résolution.** Non. Un million sur $36\,103\,525$, c'est trois centièmes de millionième. Aucune enquête au monde n'est aussi précise. L'écart a donc été **fermé** avant la publication, comme dans tous les pays qui équilibrent leurs comptes. L'égalité dit que le travail d'équilibre a été fait. Elle ne dit pas où était l'écart, ni sa taille.
+
+**Résultat.** Une égalité parfaite est un signe de soin, pas de précision. Une ligne mérite l'attention : la variation des stocks. Elle fait de $4{,}0$ à $5{,}9\,\%$ du PIB, quatre années de suite, et toujours en plus. Est-ce une mesure, ou le reste d'une soustraction ? Le texte de la publication ne le dit pas.
+
+### Qui produit, et qui reçoit
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+| En 2024 | Valeur ajoutée | Part | Part des salaires |
+|:--|--:|--:|--:|
+| Sociétés publiques, hors banques | $9\,547{,}1$ | $27{,}8\,\%$ | $13{,}0\,\%$ |
+| Entreprises privées | $19\,445{,}5$ | $56{,}7\,\%$ | $13{,}8\,\%$ |
+| Sociétés financières, branche fictive comprise | $235{,}0$ | $0{,}7\,\%$ | |
+| Administrations | $5\,068{,}1$ | $14{,}8\,\%$ | $90{,}2\,\%$ |
+| **Ensemble** | $\mathbf{34\,295{,}6}$ | $\mathbf{100\,\%}$ | $\mathbf{25{,}1\,\%}$ |
+
+: Qui crée la valeur ajoutée, en milliards de dinars. Source : @ONS1067, calculs de l'auteur {#tbl-cp-secteurs tbl-colwidths="[43,20,16,21]"}
+
+Un dinar sur quatre va aux salaires. Mais cette moyenne ne ressemble à personne (@fig-cp-salaires).
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-cp-salaires fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.085cm, y=0.44cm, font=\small]
+  \draw[orA, line width=1.2pt, dashed] (25.1,-9.3) -- (25.1,1.0) node[above, orA!70!black] {ensemble : $25{,}1$};
+  \foreach \i/\n/\v/\t in {0/Pétrole et gaz/4.3/{4{,}3},1/Agriculture et pêche/10.4/{10{,}4},2/Banques et assurances/14.1/{14{,}1},3/Transports et communications/14.5/{14{,}5},4/Commerce/17.0/{17{,}0},5/Construction/17.2/{17{,}2},6/Industries alimentaires/22.2/{22{,}2},7/Électricité et gaz de ville/27.9/{27{,}9},8/Éducation/87.4/{87{,}4},9/Administration publique/92.4/{92{,}4}}
+    {\fill[bleuA!55] (0,-\i) rectangle (\v,-\i+0.68); \node[left] at (-1,-\i+0.34) {\n}; \node[right=1pt, fill=white, inner sep=1pt] at (\v,-\i+0.34) {$\t$};}
+  \draw[grisA] (0,-9.2) -- (0,0.9);
+\end{tikzpicture}
+```
+
+La part des salaires dans la valeur ajoutée, par branche, en 2024 (%). Source : ONS [@ONS1067], calculs de l'auteur.
+
+:::
+
+::: {.interpretation}
+**Ce que cela apprend.** Il y a trois mondes dans ce dessin. En bas, l'école et l'administration : presque tout est salaire. C'est la @prp-cp-ecole, et non une découverte. En haut, le pétrole : presque rien n'est salaire, car la valeur vient du sous-sol. Au milieu, l'agriculture, le commerce et la construction.
+
+**Le piège.** Dans ce milieu, $83\,\%$ de la valeur ajoutée des entreprises privées est un « reste ». Est-ce du profit ? Pensez à Yamina. Le reste paie aussi le travail de ceux qui ne se versent pas de salaire : le paysan, l'épicier, l'artisan. L'ONS ne sépare pas les deux dans ce tableau. On ne peut donc pas en déduire que les patrons gardent tout.
+
+**Ce que cela ne dit pas.** Ces nombres sont aux prix courants. Le PIB de 2024 dépasse celui de 2021 de $43{,}5\,\%$. A-t-on produit plus, ou vendu plus cher ? C'est le chapitre 2.
+:::
+
+::: {#exm-cp-buf}
+## La branche fictive de l'Algérie
+
+En 2024, la branche fictive consomme $706{,}9$ milliards de dinars de services bancaires. Si l'on faisait le partage demandé en 2008, de combien le PIB pourrait-il monter, au plus ?
+:::
+
+**Résolution.** D'après la @prp-cp-buf, au plus de $706{,}9$ milliards. C'est $706{,}9/36\,103{,}5 = 2{,}0\,\%$ du PIB. On atteindrait ce maximum si les entreprises n'utilisaient jamais de banque, ce qui est faux.
+
+**Résultat.** L'erreur de convention est réelle, et petite. Elle reste entre $1{,}5$ et $2{,}0\,\%$ du PIB de 2021 à 2024 : elle change peu la **croissance**. Pour comparer deux pays, il faut quand même savoir lequel fait le partage.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-cp-code}
+
+Les calculs sont faits. Le premier code reprend le village, avec la matrice de la @sec-cp-village.
+
+### En R
+
+```{r}
+#| label: cp-village-r
+b <- c("ferme", "pain", "epicerie", "ecole", "elec", "local")
+P <- c(320, 510, 50, 110, 100, 40)
+Z <- matrix(0, 6, 6, dimnames = list(b, b))
+Z["ferme", "pain"] <- 160; Z["local", "pain"] <- 40
+Z["elec", c("pain", "epicerie")] <- c(30, 10)
+m <- c(60, 0, 0, 20, 40, 0)                 # achats importés
+VA <- P - colSums(Z) - m
+VA
+salaires <- c(40, 100, 15, 90, 25, 0); impots <- c(5, 15, 5, 0, 5, 0)
+taxes <- 25 + 5 + 10                        # pain, électricité, four
+c(production = sum(VA) + taxes,
+  depense = 790 + 110 + 120 + 20 - (sum(m) + 110),
+  revenu = sum(salaires) + sum(impots) + taxes + sum(VA - salaires - impots))
+```
+
+Le deuxième code tire au sort dix mille fois deux mesures du village, et compare les façons de les mélanger. Il ne connaît pas la formule du @thm-cp-poids.
+
+```{r}
+#| label: cp-poids-r
+set.seed(1942)
+y1 <- rnorm(1e4, 810, 10); y2 <- rnorm(1e4, 810, 20)
+w <- seq(0, 1, .1)
+erreur <- sapply(w, function(p) sd(p * y1 + (1 - p) * y2))
+round(rbind(poids = w, erreur = erreur), 1)
+```
+
+L'erreur est la plus petite pour un poids de $0{,}8$, et elle vaut environ $9$, comme à la main.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+Le dernier code relit les $352$ lignes de l'ONS, et cherche une faute.
+
+```{python}
+#| label: cp-ons-python
+import csv
+def lire(f):
+    return csv.DictReader(open("../code/" + f, encoding="utf-8"))
+L = list(lire("algerie_comptes_2021_2024.csv"))
+n = lambda l, c: int(l[c])
+faux = [l for l in L
+        if abs(n(l, "production") - n(l, "conso_interm")
+               - n(l, "valeur_ajoutee")) > 1
+        or abs(n(l, "salaires") + n(l, "impots_production")
+               + n(l, "excedent") - n(l, "valeur_ajoutee")) > 1]
+print(len(L), "lignes,", len(faux), "fausse(s)")
+
+pib = {}
+for l in lire("algerie_pib_2021_2024.csv"):
+    for an in ("2021", "2022", "2023", "2024"):
+        cle = (an, l["optique"])
+        pib[cle] = pib.get(cle, 0) + int(l[an])
+for an in ("2021", "2022", "2023", "2024"):
+    print(an, [pib[an, o] for o in ("production", "dépense", "revenu")])
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-cp-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Pourquoi la caisse et le revenu diffèrent-ils ? | réserve, pain mangé, machines, dette | tout est payé comptant | @prp-cp-pont |
+| Pourquoi trois chemins, un PIB ? | chaque produit vient et va | mêmes prix, mêmes frontières | @thm-cp-trois |
+| Que vaut un service gratuit ? | ce qu'il coûte | convention | @prp-cp-ecole |
+| Que change la branche fictive ? | le PIB est trop bas de $S^F$ | ni import ni export du service | @prp-cp-buf |
+| Que faire de deux mesures ? | les peser par l'inverse des variances | erreurs indépendantes | @thm-cp-poids |
+
+: Les résultats du chapitre et leurs conditions {#tbl-cp-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- La caisse dit ce qui est payé. Le compte dit ce qui est produit.
+- On compte ce qui est utilisé, pas ce qui est acheté.
+- Trois additions donnent le même PIB, parce que chaque produit vient de quelque part et va quelque part.
+- Sans prix, on compte le coût. Le compte ne voit alors ni le bon maître, ni le mauvais.
+- Une égalité parfaite prouve le soin du comptable. Elle ne prouve pas la vérité du nombre.
+:::
+
+**Retour au problème.** Yamina a perdu $37$ **et** créé $280$. Le comptable lui montre le four, la farine et le reçu de la banque. « Voilà vos dinars, madame. » Elle réfléchit. « Donc, si j'avais gardé mon vieux four, j'aurais la caisse pleine. » Oui. Et le même revenu. Et, un jour, plus de pain.
+
+**Ce qui n'est pas établi.** Nous savons additionner une année. Nous ne savons pas comparer deux années. Si le pain passe de $20$ à $25$ dinars, le compte de Yamina gonfle sans une miette de plus. Il faut séparer ce qui vient de la **quantité** et ce qui vient du **prix**. C'est le chapitre 2.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-cp-questions}
+
+1. Une entreprise a la caisse pleine et une valeur ajoutée faible. Donner deux explications.
+2. Pourquoi l'achat du four n'est-il pas une consommation intermédiaire ?
+3. Pourquoi compte-t-on le pain mangé à la maison, et pas le repas que Yamina cuisine pour ses enfants ?
+4. On double les salaires des maîtres. Que devient le PIB ? L'école est-elle meilleure ?
+5. Votre banque vous dit que votre compte est gratuit. Comment le payez-vous ?
+6. Un pays annonce que ses trois PIB sont exactement égaux. Que lui demandez-vous ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Elle a vidé sa réserve, elle a emprunté, elle a vendu une machine, ou elle n'a rien investi.
+2. Parce qu'il n'est pas usé dans l'année. Il servira encore. C'est un investissement, et son usure se compte à part.
+3. Le pain est un **bien** : les règles comptent les biens que l'on produit pour soi. Elles excluent les services rendus à sa propre famille, comme la cuisine. C'est un choix. Le chapitre 7 le discute.
+4. Il augmente, en valeur, du montant des salaires en plus. Le compte ne dit rien de l'école.
+5. Par l'intérêt que vous ne recevez pas.
+6. Comment l'écart a été fermé, quelle était sa taille, et quelles lignes sont calculées par différence.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-cp-exercices}
+
+Les neuf premiers demandent un raisonnement, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-cp-t1}
+## Louer ou acheter ?
+
+Karim utilise une machine. Il peut la louer pour $u$ par an, ou l'acheter. Achetée, elle s'use de $u$ par an. Comparer sa valeur ajoutée brute dans les deux cas. Que devient la valeur ajoutée **nette**, une fois l'usure enlevée ? Et le PIB du pays ?
+:::
+
+**Solution.** Louée, la machine est un service acheté : $CI$ augmente de $u$, et la valeur ajoutée brute baisse de $u$. Achetée, elle n'est pas dans la $CI$ : la valeur ajoutée brute est plus haute de $u$. Si l'on enlève l'usure, les deux cas sont égaux. Pour le pays, le PIB est le même : quand Karim loue, les $u$ sont dans la valeur ajoutée du loueur. On ne compare donc pas deux entreprises sans savoir qui loue.
+
+::: {#exr-cp-t2}
+## Le nettoyage change de porte
+
+Une usine paie ses agents de nettoyage $s$. Elle les remplace par une société, qui emploie les mêmes personnes au même salaire et facture $s$. Que deviennent la production totale, la valeur ajoutée de l'industrie, celle des services et le PIB ?
+:::
+
+**Solution.** La société produit $s$, et l'usine consomme $s$. La production totale et la consommation intermédiaire montent de $s$. La valeur ajoutée de l'usine baisse de $s$, celle des services monte de $s$. Le PIB ne change pas. Une part de la « montée des services » n'est qu'un changement de facture.
+
+::: {#exr-cp-t3}
+## Deux façons de compter un marchand
+
+Un marchand achète pour $H$, vend pour $V$, et son stock augmente de $\Delta S$. Un comptable lui compte une production $V$. Un autre lui compte sa marge. Montrer que les deux trouvent la même valeur ajoutée.
+:::
+
+**Solution.** Les marchandises vendues ont coûté $H - \Delta S$. Le premier : $P = V$, et $CI = (H - \Delta S) + a$, où $a$ est le reste des achats. Le second : $P = V - (H - \Delta S)$, et $CI = a$. Dans les deux cas, $VA = V - H + \Delta S - a$.
+
+::: {#exr-cp-t4}
+## L'oubli qui ne se voit pas
+
+Le statisticien oublie les $20$ de légumes que la famille de Samia a mangés. Montrer que les trois PIB baissent de $20$, et restent égaux. Que faut-il en conclure ?
+:::
+
+**Solution.** La production de la ferme baisse de $20$, donc la somme des valeurs ajoutées aussi. La consommation des ménages baisse de $20$. Le revenu mixte de Samia baisse de $20$. Les trois donnent $790$. L'égalité ne protège pas d'un oubli **commun** aux trois chemins. C'est le cas de presque tout ce qui se fait sans papiers.
+
+::: {#exr-cp-t5}
+## La même taxe, à deux endroits
+
+Le prix payé par les clients de Yamina ne change pas. L'État remplace un impôt de $10$ sur la production par une taxe de $10$ sur le pain. Que deviennent sa production au prix de base, sa valeur ajoutée, son revenu mixte et le PIB ?
+:::
+
+**Solution.** Le prix de base baisse : la production et la valeur ajoutée baissent de $10$. L'impôt sur la production baisse aussi de $10$, donc le revenu mixte ne change pas. Dans le PIB, la valeur ajoutée baisse de $10$ et les taxes sur les produits montent de $10$ : rien ne change. La valeur ajoutée d'une branche dépend du **nom** d'un impôt. Le PIB, non.
+
+::: {#exr-cp-t6}
+## Le taux de référence compte-t-il ?
+
+Montrer que le service caché de la @def-cp-sifim s'écrit $S = i_L L - i_D D - r\,(L - D)$. En déduire que, si $L = D$, le total ne dépend pas de $r$. Le partage entre ceux qui déposent et ceux qui empruntent en dépend-il ?
+:::
+
+**Solution.** On développe : $i_L L - rL + rD - i_D D$. Si $L = D$, $r$ disparaît : le service est l'intérêt reçu moins l'intérêt payé. Mais la part des emprunteurs, $(i_L - r)\,L$, dépend toujours de $r$. Dans l'@exm-cp-banque, $56 - 20 + 0{,}04 \times 200 = 44$. On retrouve bien le total.
+
+::: {#exr-cp-t7}
+## Plus de deux mesures
+
+On a $n$ mesures justes en moyenne et indépendantes, d'écarts-types $\sigma_1, \dots, \sigma_n$. Montrer que les meilleurs poids sont proportionnels à $1/\sigma_i^2$, et calculer la variance de la moyenne.
+:::
+
+**Solution.** On minimise $\sum w_i^2\sigma_i^2$ avec $\sum w_i = 1$. Avec un multiplicateur $\lambda$ : $2 w_i \sigma_i^2 = \lambda$, donc $w_i = c/\sigma_i^2$, avec $c = 1/\sum_j (1/\sigma_j^2)$. La variance est $\sum c^2/\sigma_i^2 = c$. Chaque mesure de plus augmente $\sum 1/\sigma_j^2$, donc réduit l'erreur, même si elle est mauvaise.
+
+::: {#exr-cp-t8}
+## Des erreurs qui se ressemblent
+
+Les deux erreurs ont une covariance $c$, avec $c < \sigma_1^2 + \sigma_2^2 - c$. Montrer que $w^* = \dfrac{\sigma_2^2 - c}{\sigma_1^2 + \sigma_2^2 - 2c}$. Que se passe-t-il si la seconde mesure est la première, plus une erreur indépendante ?
+:::
+
+**Solution.** $v(w) = w^2\sigma_1^2 + (1 - w)^2\sigma_2^2 + 2w(1 - w)\,c$. La dérivée s'annule quand $w\,(\sigma_1^2 + \sigma_2^2 - 2c) = \sigma_2^2 - c$. Le coefficient est positif : c'est un minimum. Si $Y_2 = Y_1 + e$, alors $c = \sigma_1^2$ et $\sigma_2^2 > \sigma_1^2$ : on trouve $w^* = 1$. La seconde mesure ne sert à **rien**. C'est le cas d'un nombre calculé à partir de l'autre.
+
+::: {#exr-cp-t9}
+## La farine qui prend de la valeur
+
+Un boulanger achète de la farine à $100$. Avant qu'il l'utilise, son prix monte à $130$. Il en fait du pain, vendu $200$. Son comptable privé trouve un gain de $100$. Le comptable national trouve une valeur ajoutée de $70$. Pourquoi, et où sont les $30$ ?
+:::
+
+**Solution.** Le compte national évalue la farine au prix du jour où elle est **utilisée** : $CI = 130$, donc $VA = 70$. Les $30$ viennent du temps qui passe, et non du travail. On les appelle **gains de détention**. Ils enrichissent le boulanger, mais personne ne les a produits. S'ils étaient comptés, une simple hausse des prix ferait monter le PIB sans que rien soit produit.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-cp-n1}
+## Le menuisier
+
+Il vend pour $300$. Son stock de meubles finis augmente de $15$. Il achète $120$ de bois, et sa réserve de bois baisse de $10$. Électricité : $10$. Salaire : $60$. Impôt sur la production : $5$. Il achète une machine à $50$. Calculer $P$, $CI$, $VA$, le revenu mixte et la caisse.
+:::
+
+**Solution.** $P = 315$. $CI = 130 + 10 = 140$. $VA = 175$. Revenu mixte : $175 - 65 = 110$. Caisse : $300 - 120 - 10 - 60 - 5 - 50 = 55$.
+
+::: {#exr-cp-n2}
+## Une année d'épicerie
+
+Une épicerie achète pour $400$, vend pour $520$, et son stock augmente de $30$. Elle paie $20$ d'électricité. Calculer sa production et sa valeur ajoutée.
+:::
+
+**Solution.** Les marchandises vendues ont coûté $400 - 30 = 370$. La marge est $520 - 370 = 150$. La valeur ajoutée est $130$.
+
+::: {#exr-cp-n3}
+## La clinique gratuite
+
+Elle paie $200$ de salaires et $80$ de fournitures. Son matériel s'use de $20$. Calculer sa production et sa valeur ajoutée. Elle passe de $1\,000$ à $1\,200$ visites, sans dépenser plus. Que dit le compte ? Que dirait un compte par les résultats ?
+:::
+
+**Solution.** $P = 300$ et $VA = 220$. Le compte par les coûts ne voit rien. Un compte par les visites dirait : $+20\,\%$. Le coût d'une visite passe de $0{,}30$ à $0{,}25$.
+
+::: {#exr-cp-n4}
+## Une petite banque
+
+Dépôts : $500$ à $1\,\%$. Prêts : $400$ à $6\,\%$. Référence : $3\,\%$. Les ménages ont $80\,\%$ des dépôts et $25\,\%$ des prêts. Calculer le service et la part des ménages. De combien le PIB est-il trop bas avec une branche fictive ?
+:::
+
+**Solution.** Prêts : $400 \times 3\,\% = 12$. Dépôts : $500 \times 2\,\% = 10$. Total : $22$. Ménages : $0{,}8 \times 10 + 0{,}25 \times 12 = 11$. Le PIB est trop bas de $11$.
+
+::: {#exr-cp-n5}
+## Un village sans école
+
+L'école ferme, et rien d'autre ne change. Calculer le nouveau PIB par les trois chemins.
+:::
+
+**Solution.** Production : $770 - 90 + 40 = 720$. Dépense : $790 + 0 + 120 + 20 - 210 = 720$, car on n'importe plus les $20$ de livres et de fournitures. Revenu : $180 + 70 + 470 = 720$. (En vrai, les maîtres sans salaire achèteraient moins de pain. C'est le multiplicateur de *Macroéconomie 1*.)
+
+::: {#exr-cp-n6}
+## Deux enquêtes
+
+La première donne $500$, avec une erreur de $5$. La seconde donne $520$, avec une erreur de $15$. Calculer la meilleure moyenne et son erreur.
+:::
+
+**Solution.** $w^* = 225/250 = 0{,}9$. La moyenne est $502$. L'erreur est $\sqrt{25 \times 0{,}9} = 4{,}7$.
+
+::: {#exr-cp-n7}
+## Le public sans le pétrole
+
+En 2024, les sociétés publiques ont une valeur ajoutée de $9\,547{,}1$ milliards et paient $1\,237{,}8$ de salaires. Sans l'extraction ni le raffinage, il reste $3\,692{,}5$ et $1\,042{,}1$. Calculer les deux parts des salaires.
+:::
+
+**Solution.** $13{,}0\,\%$, puis $28{,}2\,\%$. Le pétrole et le raffinage font plus de $60\,\%$ de la valeur ajoutée publique, et $16\,\%$ des salaires. Une moyenne qui contient le pétrole parle surtout du pétrole.
+
+::: {#exr-cp-n8}
+## L'année 2021
+
+Valeurs ajoutées : $23\,690{,}9$. Impôts sur les importations : $332{,}3$. Impôts nets sur les produits : $1\,130{,}0$. Salaires : $6\,316{,}2$. Impôts nets, tous : $3\,126{,}0$. Calculer le PIB, le reste, et la part des salaires dans le PIB. Comparer avec 2024.
+:::
+
+**Solution.** PIB : $25\,153{,}2$ milliards. Reste : $15\,711{,}0$. Les salaires font $25{,}1\,\%$ du PIB, contre $23{,}9\,\%$ en 2024. (Dans la valeur ajoutée, la part passe de $26{,}7$ à $25{,}1\,\%$ : dites toujours laquelle vous citez.)
+
+::: {#exr-cp-n9}
+## Des recettes différentes
+
+En 2024, en milliards : raffinage, $P = 2\,392{,}5$ et $CI = 563{,}0$ ; construction, $7\,613{,}1$ et $2\,809{,}3$ ; industries alimentaires, $2\,621{,}6$ et $1\,940{,}3$. Calculer la part de la production qui est consommée en route. Laquelle dépend le plus des autres ?
+:::
+
+**Solution.** $23{,}5\,\%$, $36{,}9\,\%$ et $74{,}0\,\%$. L'alimentaire : sur quatre dinars de production, elle en achète trois. Elle entraîne donc beaucoup de monde derrière elle. C'est le début de l'analyse entrées-sorties.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-cp-s1}
+## Sujet A : le port
+
+Un petit port a trois producteurs. **Le pêcheur** vend $190$ de poisson au poissonnier, et sa famille en mange $10$. Il achète $30$ de gasoil importé et paie $60$ à son équipage. **Le poissonnier** revend tout le poisson $290$, sans la taxe. Il achète $10$ de glace importée, et paie un salaire de $20$. **L'école de la mer** est gratuite : $70$ de salaires et $10$ de livres importés. Une taxe de $10$ est ajoutée au prix du poisson. Le pêcheur achète un moteur importé à $60$.
+
+1. Remplir le compte des trois producteurs.
+2. Calculer le PIB par la production, par la dépense et par le revenu.
+3. Écrire l'équilibre du produit « poisson ».
+4. Le statisticien ne sait rien de ce que mange la famille du pêcheur. Quelle erreur fait-il ? La verra-t-il ?
+5. Une enquête sur les dépenses donne $360$, avec une erreur de $20$. Une enquête sur les revenus donne $335$, avec une erreur de $10$. Quel nombre publier ?
+:::
+
+**Solution.**
+
+1. Pêcheur : $P = 200$, $CI = 30$, $VA = 170$, salaires $60$, reste $110$. Poissonnier : $P = 290 - 190 = 100$, $CI = 10$, $VA = 90$, salaires $20$, reste $70$. École : $P = 80$, $CI = 10$, $VA = 70$, salaires $70$.
+2. Production : $330 + 10 = 340$. Dépense : $C = 10 + 300 = 310$, $G = 80$, $I = 60$, $M = 30 + 10 + 10 + 60 = 110$, donc $310 + 80 + 60 - 110 = 340$. Revenu : $150 + 10 + 180 = 340$.
+3. $200$ (produit) $+\ 100$ (marge) $+\ 10$ (taxe) $= 310$ (ménages).
+4. Il trouve $330$ par les trois chemins. Il ne verra rien.
+5. $w^* = 400/500 = 0{,}8$ pour les revenus : $0{,}8 \times 335 + 0{,}2 \times 360 = 340$. L'erreur est $8{,}9$.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#exr-cp-s2}
+## Sujet B : deux branches de l'Algérie
+
+En 2024, en milliards de dinars (source : ONS) :
+
+| | $P$ | $CI$ | $VA$ | Salaires | Impôts sur la production |
+|:--|--:|--:|--:|--:|--:|
+| Commerce et réparations | $4\,885{,}0$ | $852{,}5$ | | $683{,}8$ | $143{,}7$ |
+| Extraction d'hydrocarbures | $6\,257{,}0$ | $1\,953{,}5$ | | $184{,}5$ | $1\,186{,}4$ |
+
+: {tbl-colwidths="[28,14,14,10,14,20]"}
+
+1. Calculer la valeur ajoutée et le reste de chaque branche.
+2. Calculer, pour chacune, la part des salaires et celle des impôts dans la valeur ajoutée.
+3. La production du commerce est-elle la valeur de ce qui est vendu dans les magasins ? Expliquer.
+4. « Les commerçants gardent les quatre cinquièmes de ce qu'ils créent. » Discuter en cinq lignes.
+5. Une taxe sur le pétrole change de nom, et devient un impôt sur le produit. Que devient la valeur ajoutée de la branche ? Et le PIB ?
+:::
+
+**Solution.**
+
+1. Commerce : $VA = 4\,032{,}5$, reste $3\,205{,}0$. Extraction : $VA = 4\,303{,}5$, reste $2\,932{,}6$.
+2. Commerce : $17{,}0\,\%$ et $3{,}6\,\%$. Extraction : $4{,}3\,\%$ et $27{,}6\,\%$.
+3. Non. C'est la marge : la valeur vendue, moins le prix d'achat des marchandises.
+4. Le reste fait bien $79{,}5\,\%$. Mais il contient le travail des épiciers à leur compte, qui ne se versent pas de salaire, comme Yamina. Il contient aussi l'usure des locaux et du matériel. Pour parler de profit, il faudrait compter ces heures et leur donner un prix. Le tableau ne le fait pas.
+5. La valeur ajoutée au prix de base baisse du montant de la taxe. Le PIB ne change pas, si le prix payé par l'acheteur ne change pas (@exr-cp-t5).
