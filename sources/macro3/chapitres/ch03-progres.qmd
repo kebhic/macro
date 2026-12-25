@@ -1,0 +1,819 @@
+# Progrès technique et convergence {#sec-pt}
+
+::: {.epigraphe}
+« Si je te donne mon pain, je n'ai plus de pain. Si je te donne ma recette, nous sommes deux à savoir la faire. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : la recette du cousin {#ouverture-pt .unnumbered}
+
+Yamina est allée voir son cousin, le boulanger du pays voisin. Elle a bien regardé. Il a un four comme le sien, à peine plus grand. Il a deux employés, comme elle. Mais sa pâte lève toute seule pendant la nuit, dans une armoire froide. Il commence à cinq heures, et non à trois. Il ne jette presque rien. Il sait la veille combien de pains il vendra.
+
+Elle rentre avec un cahier. Dans ce cahier, il n'y a ni farine, ni machine. Il y a des **idées**.
+
+Le chapitre 1 a trouvé un reste que les bras et les machines n'expliquent pas. Le chapitre 2 a montré que, sans ce reste, toute croissance finit par s'arrêter. Il est temps de l'ouvrir.
+
+> **D'où vient ce que les machines n'expliquent pas ?**
+
+Et une seconde question suit aussitôt. Si les idées se copient, pourquoi tous les pays n'ont-ils pas le cahier ?
+
+::: {.enonce titre="Le fil rouge"}
+**La production.** $Y = K^{1/3}\,(E\,L)^{2/3}$. Le nombre $E$ mesure les **méthodes** : ce qu'un travailleur sait faire, et la façon dont le travail est organisé.
+
+**Le pays du livre.** $Y = 400$ et $K = 1\,200$. L'usure est de $5\,\%$. Le travail ne change pas.
+
+**La nouveauté.** Les méthodes s'améliorent de $g = 2\,\%$ par an.
+
+**Le voisin.** Il gagne $4\,000$. Il est à la frontière : c'est lui qui invente.
+
+Ces nombres sont **fictifs**. La @sec-pt-algerie emploie des chiffres publiés.
+:::
+
+**Les moyens du chapitre.** Ceux du chapitre 2, un système de deux équations différentielles linéaires, et les valeurs propres d'une matrice $2 \times 2$.
+
+**Statut des résultats.** Quatre théorèmes et une proposition, tous démontrés. Les deux premières sections prennent le progrès comme donné. Les deux suivantes cherchent d'où il vient. Aucune ne sait le **fabriquer**.
+
+La @fig-pt-carte donne le plan.
+
+::: {#fig-pt-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faArrowUp\\[2pt]
+        \textbf{\ref*{sec-pt-sentier} Le sentier}\\ une croissance\\ qui dure};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faSearch\\[2pt]
+        \textbf{\ref*{sec-pt-faits} Les faits}\\ qui pousse,\\ qui suit};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faLightbulb\\[2pt]
+        \textbf{\ref*{sec-pt-idee} L'idée}\\ n'est pas\\ un pain};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faCopy\\[2pt]
+        \textbf{\ref*{sec-pt-copier} Copier}\\ pour rattraper};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-pt-resiste} Le doute}\\ les règles,\\ la mesure};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-pt-algerie} Algérie}\\ bras, machines,\\ méthodes};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-pt-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-pt-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Des idées données, des idées trouvées, des idées copiées.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1966" lieu="Yale et Santa Monica"}
+Richard Nelson et Edmund Phelps proposent une idée simple : l'école sert surtout à **suivre** les nouveautés [@NelsonPhelps1966].
+:::
+
+::: {.jalon an="1990" lieu="Berkeley"}
+Paul Romer met la recherche d'idées au centre de la croissance [@Romer1990].
+:::
+
+::: {.jalon an="1995" lieu="Stanford"}
+Charles Jones confronte ces modèles aux chiffres : bien plus de chercheurs, et pas plus de croissance [@Jones1995].
+:::
+
+::: {.jalon an="2001" lieu="Cambridge, États-Unis"}
+Daron Acemoglu, Simon Johnson et James Robinson cherchent la source plus loin, dans les règles qu'un pays se donne [@AcemogluJohnsonRobinson2001].
+:::
+
+::: {.jalon an="2020" lieu="Stanford, MIT et Londres"}
+Quatre économistes mesurent que les idées deviennent plus **difficiles** à trouver [@BloomEtAl2020].
+:::
+
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Une croissance qui dure {#sec-pt-sentier}
+
+### Compter en bras efficaces
+
+Un boulanger qui apprend une meilleure méthode vaut un boulanger et demi. On compte donc les travailleurs en **bras efficaces**, $E\,L$. Si les méthodes s'améliorent de $2\,\%$, c'est comme si le pays avait $2\,\%$ de bras en plus. Mais personne de plus ne vient à table.
+
+C'est toute l'astuce. Le chapitre 2 divisait par $L$. On divise maintenant par $E\,L$, et le modèle redevient le même. On note $\hat k = K/(EL)$ et $\hat y = Y/(EL)$, qui sont le capital et la production **par bras efficace**. Avec $Y = K^{\alpha}(EL)^{1 - \alpha}$, on a $\hat y = \hat k^{\alpha}$.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-pt-sentier}
+## Le sentier de croissance équilibrée
+
+Les méthodes $E$ grandissent au taux constant $g$, et le travail $L$ au taux $n$. On suppose $n + g + \delta > 0$. En temps continu :
+
+1. depuis tout départ, $\hat k$ tend vers $\hat k^* = \left(\dfrac{s}{n + g + \delta}\right)^{\frac{1}{1 - \alpha}}$ ;
+2. sur ce sentier, la production **par travailleur** grandit au taux $g$, **pour toujours**, et la production totale au taux $n + g$ ;
+3. l'épargne change le niveau du sentier, jamais sa pente :
+$$y(t) = E(t) \left(\frac{s}{n + g + \delta}\right)^{\frac{\alpha}{1 - \alpha}} .$$
+:::
+
+::: {.proof}
+Le taux de croissance de $\hat k = K/(EL)$ est celui de $K$, moins $g$, moins $n$. Or $\dot K = s\,Y - \delta K$, donc $\dot K/K = s\,\hat y/\hat k - \delta$. On obtient
+$$\dot{\hat k} = s\,\hat k^{\alpha} - (n + g + \delta)\,\hat k .$$
+C'est l'équation du chapitre 2, avec $n + g$ à la place de $n$. Les résultats du @thm-so-etat et du @thm-so-vitesse s'appliquent : un seul point d'arrêt, et il attire. Au point d'arrêt, $\hat y^* = (\hat k^*)^{\alpha}$ est constant. Comme $y = E\,\hat y$, la production par travailleur grandit comme $E$. Et $Y = L\,y$ grandit au taux $n + g$.
+:::
+
+L'usure a maintenant une petite sœur. Quand les méthodes progressent, il faut aussi donner des outils aux bras efficaces qui arrivent.
+
+::: {#exm-pt-sentier}
+## De $400$ à $4\,000$
+
+(Le pays du livre, $g = 2\,\%$.) Quelle épargne garde $K/Y = 3$ ? En combien de temps le revenu est-il multiplié par dix ?
+:::
+
+**Résolution.** Sur le sentier, $K/Y = s/(n + g + \delta) = s/0{,}07$. Il faut $s = 3 \times 0{,}07 = 21\,\%$. Sur $400$, cela fait $84$ : $60$ pour remplacer ce qui s'use, et $24$ pour accompagner le progrès. Le revenu grandit de $2\,\%$ par an. D'après le @tbl-fc-temps, il est multiplié par dix en $116$ ans.
+
+**Résultat.** On y est. L'épargne ne menait pas à $4\,000$, même héroïque. Deux pour cent de meilleures méthodes, chaque année, y mènent en un peu plus d'un siècle.
+
+Voici la même chose autrement. Au chapitre 2, **doubler** l'épargne donnait un revenu $41\,\%$ plus grand. À $2\,\%$ par an, le progrès en fait autant en $\ln 1{,}41/0{,}02 = 17$ ans. Et il ne s'arrête pas là.
+
+```{=latex}
+\needspace{21\baselineskip}
+```
+
+::: {#fig-pt-sentiers fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.105cm, y=1.35cm, font=\small]
+  \draw[axe] (0,0) -- (108,0) node[below, xshift=-3mm, yshift=-4mm] {années}; \draw[axe] (0,0) -- (0,3.75) node[above, xshift=20mm] {revenu par travailleur (échelle logarithmique)};
+  \foreach \k/\t in {0/300,0.415/400,1/600,2/1\,200,3/2\,400} \node[left] at (0,\k) {$\t$};
+  \foreach \x in {25,50,75,100} \node[below] at (\x,0) {$\x$};
+  \draw[grisA, line width=1.3pt] (0,0.415) -- (100,0.415) node[right] {sans progrès};
+  \draw[bleuA, line width=1.4pt] (0,0.415) -- (100,3.300) node[right] {$s = 21\,\%$};
+  \draw[vertA, line width=1.4pt, dashed] (0,0.915) -- (90,3.512);
+  \draw[orangeA, line width=1.4pt] plot[domain=0:92, samples=70] (\x,{0.415 + 0.028854*\x + 0.5*ln(2-exp(-0.046667*\x))/0.693147}); \node[orangeA, right] at (92,3.62) {$s = 42\,\%$};
+\end{tikzpicture}
+```
+
+Deux pays, le même progrès. Celui qui double son épargne monte sur un sentier plus haut. Puis les deux routes sont parallèles.
+
+:::
+
+## Qui pousse, et qui suit ? {#sec-pt-faits}
+
+### Les faits de Kaldor, retrouvés
+
+Le chapitre 1 citait les régularités que Nicholas Kaldor voyait dans les pays riches. Le modèle ne les a pas mises dans ses hypothèses. Il les retrouve toutes.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-pt-kaldor}
+## Les quatre faits
+
+Chaque facteur est payé ce que sa dernière unité rapporte. Sur le sentier de croissance équilibrée :
+
+1. le rapport $K/Y$ est constant ;
+2. ce que rapporte une machine, $r = \alpha\,Y/K$, est constant ;
+3. le salaire $w = (1 - \alpha)\,Y/L$ grandit au taux $g$ ;
+4. la part du capital, $\alpha$, et celle du travail, $1 - \alpha$, sont constantes.
+
+Et si $g$ tombe à zéro, la croissance par travailleur tombe aussi à zéro, à la fin.
+:::
+
+::: {.proof}
+$K/Y = \hat k^*/\hat y^*$ est constant. La dérivée de $Y$ par rapport à $K$ est $\alpha\,Y/K$, constante aussi. Celle par rapport à $L$ est $(1 - \alpha)\,Y/L$, proportionnelle à $y$, donc elle grandit au taux $g$. Les parts sont $rK/Y = \alpha$ et $wL/Y = 1 - \alpha$. La dernière phrase est le @thm-pt-sentier avec $g = 0$.
+:::
+
+Lisez le point 2 et le point 3 ensemble. En deux siècles de progrès, ce que rapporte une machine n'a pas de raison de monter. Le **salaire**, lui, monte sans cesse. À long terme, le progrès va au travail. Il ne dit pas à **quels** travailleurs.
+
+### Les machines ne sont que des messagers
+
+::: {#exm-pt-comptes}
+## Deux récits d'une même année
+
+(Le pays du livre, sur son sentier.) Le revenu passe de $400$ à $408$. Faire la décomposition du chapitre 1. Puis demander : que se serait-il passé sans progrès ?
+:::
+
+**Résolution.** Le revenu grandit de $2\,\%$, le capital aussi, le travail de $0$. La décomposition donne $\frac{1}{3} \times 2 = 0{,}67$ point pour les machines, et $1{,}33$ pour le reste. Sans progrès, il n'y aurait eu, à la fin, **ni l'un ni l'autre**.
+
+**Résultat.** Le comptable a raison : un tiers de la croissance passe par les machines. L'historien a raison aussi : toute la croissance vient des méthodes. Le progrès rend les machines utiles, alors on en achète. La décomposition voit le facteur sonner à la porte. Elle ne voit pas qui a écrit la lettre.
+
+## Une idée n'est pas un pain {#sec-pt-idee}
+
+### Rivale, ou non
+
+::: {#def-pt-rival}
+## Bien rival, bien non rival
+
+Un bien est **rival** si son usage par l'un empêche l'usage par l'autre : un pain, un four, une heure de travail. Il est **non rival** s'il peut servir à tous en même temps : une recette, un théorème, un programme.
+:::
+
+La recette de Yamina peut servir dans une boulangerie, ou dans dix mille, le même matin. Personne ne se gêne. Cette petite différence change toute l'économie.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-pt-idee}
+## Ce que coûte une idée
+
+La production est $F(K, L, E)$, où $E$ est le stock d'idées. En doublant les fours et les bras, avec les mêmes recettes, on double la production : $F(\lambda K, \lambda L, E) = \lambda\,F(K, L, E)$. Et de meilleures idées aident : $F_E > 0$. Alors :
+
+1. si l'on double **tout**, on fait **plus** que doubler ;
+2. si chaque facteur, idées comprises, est payé ce que sa dernière unité rapporte, la production ne **suffit pas** à payer tout le monde.
+:::
+
+::: {.proof}
+*Point 1.* Pour $\lambda > 1$, $F(\lambda K, \lambda L, \lambda E) > F(\lambda K, \lambda L, E) = \lambda\,F(K, L, E)$.
+
+*Point 2.* À $E$ fixé, $F$ a des rendements constants en $K$ et $L$. D'après l'@exr-fc-t7, $F_K\,K + F_L\,L = F$ : les machines et les bras prennent déjà **toute** la production. Payer en plus $F_E\,E > 0$ est impossible.
+:::
+
+Le second point est la clé du travail de Paul Romer. Dans un marché parfaitement concurrentiel, chacun vend au prix de sa dernière unité. Il ne reste rien pour celui qui a cherché. Alors, pourquoi chercher ?
+
+::: {#exm-pt-brevet}
+## Le médicament et la recette
+
+(Une idée coûte cher une fois, puis presque rien.) Trouver un médicament coûte $1\,000$. Ensuite, chaque boîte coûte $2$. On en vendra $500$. Quel prix rembourse la recherche ? Que se passe-t-il si tout le monde peut copier ?
+:::
+
+**Résolution.** Le coût total est $1\,000 + 2 \times 500 = 2\,000$, soit $4$ par boîte. Si l'on peut copier, les concurrents vendent à $2$. À ce prix, celui qui a cherché perd $1\,000$.
+
+**Résultat.** Au prix de $2$, le médicament va à tous ceux qui en ont besoin, mais il n'aurait jamais existé. Au prix de $4$, il existe, mais certains n'y ont pas accès. Il n'y a pas de prix parfait pour une idée. Les pays bricolent donc : des brevets, qui protègent pendant quelques années, et des universités, que l'on paie avec l'impôt.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.portrait nom="Paul Romer" dates="né en 1955" lieux="Denver, Chicago, New York" initiales="PR" image="images/portraits/romer.jpg" index="Romer, Paul"}
+**D'abord les mathématiques.** Paul Romer naît à Denver, dans l'ouest des États-Unis. Son père sera gouverneur de l'État du Colorado. Il étudie les mathématiques à Chicago, puis passe à l'économie. Il soutient sa thèse en 1983.
+
+**Une question à l'envers.** Beaucoup se demandent pourquoi la croissance va s'arrêter. Il se demande pourquoi, depuis des siècles, elle a plutôt **accéléré**. Le modèle de Solow ne peut pas répondre : le progrès y tombe du ciel.
+
+**L'article de 1990.** Des gens cherchent des idées parce qu'ils espèrent en vivre. Les idées trouvées aident à en trouver d'autres. Le progrès entre enfin **dans** le modèle.
+
+**Hors des sentiers.** Il propose de bâtir des villes nouvelles avec leurs propres règles. L'idée est très discutée. De 2016 à 2018, il est économiste en chef de la Banque mondiale, et la quitte après une dispute publique sur un indicateur. Il reçoit le prix Nobel en 2018, avec William Nordhaus.
+
+**Lien avec le chapitre.** Il a donné un nom et une équation à ce que l'on appelait « le reste ».
+
+::: {.plusloin}
+Voir @Romer1990, et la page de la Fondation Nobel [@NobelRomer].
+:::
+:::
+
+### Fabriquer des idées
+
+Écrivons ce que font les chercheurs. Ils sont $R$. Leurs découvertes s'appuient sur celles d'avant. Newton disait qu'il voyait loin, parce qu'il était monté sur des épaules de géants. On pose donc
+$$\dot E = \theta\,R\,E^{\varphi} .$$
+Le nombre $\varphi$ dit si les géants aident ($\varphi > 0$), et combien.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-pt-jones}
+## Plus de chercheurs, plus de croissance ?
+
+Le nombre de chercheurs $R$ grandit au taux constant $n \geq 0$.
+
+1. Si $\varphi = 1$, la croissance des méthodes est $g = \theta\,R$. Doubler les chercheurs **double** la croissance, pour toujours.
+2. Si $\varphi < 1$ et $n > 0$, la croissance tend vers $g^* = \dfrac{n}{1 - \varphi}$. Doubler les chercheurs l'augmente un temps, puis elle revient à $g^*$.
+:::
+
+::: {.proof}
+La croissance des méthodes est $g = \dot E/E = \theta\,R\,E^{\varphi - 1}$. Si $\varphi = 1$, le terme en $E$ disparaît.
+
+Si $\varphi < 1$, on prend le taux de croissance de $g$ lui-même : $\dfrac{\dot g}{g} = n - (1 - \varphi)\,g$. Quand $g < n/(1 - \varphi)$, $g$ monte. Quand $g > n/(1 - \varphi)$, $g$ baisse. Il tend donc vers $n/(1 - \varphi)$. Cette valeur ne dépend ni de $\theta$, ni du nombre de chercheurs, mais seulement du **taux** auquel ce nombre grandit.
+:::
+
+Les deux cas ne diffèrent que par un nombre, et tout change. Dans le premier, une politique de recherche accélère la croissance pour toujours. Dans le second, elle fait comme l'épargne au chapitre 2 : plus haut, pas plus vite. Qui a raison ? Il faut compter les chercheurs.
+
+::: {.vivante titre="Dix-huit fois plus de chercheurs"}
+**La question.** Depuis le début des années 1970, la densité des puces électroniques double à peu près tous les deux ans. On appelle cela la loi de Moore. Est-ce toujours aussi facile ?
+
+**Le résultat.** Nicholas Bloom et ses coauteurs ont compté. Pour garder le même rythme, il faut aujourd'hui plus de **dix-huit fois** plus de chercheurs qu'au début. Ils trouvent la même tendance dans l'agriculture, dans la médecine et dans les entreprises. Pour toute l'économie américaine, il faudrait doubler l'effort de recherche tous les treize ans, rien que pour ne pas ralentir.
+
+**Ce qu'on en conclut.** Le premier cas du théorème, $\varphi = 1$, est difficile à défendre. Les géants aident, mais les fruits les plus bas ont été cueillis.
+
+**Ce qui se discute.** Compter des idées est délicat. Une idée vaut-elle une idée ?
+
+::: {.plusloin}
+Voir @BloomEtAl2020. L'argument vient de @Jones1995.
+:::
+:::
+
+::: {#exm-pt-moore}
+## Lire dix-huit fois
+
+(De 1971 à 2014, à progrès constant.) Le nombre de chercheurs est multiplié par $18$ en $43$ ans, et la densité des puces grandit de $\ln 2/2 = 35\,\%$ par an. Que vaut $\varphi$ ?
+:::
+
+**Résolution.** Les chercheurs augmentent de $\ln 18/43 = 6{,}7\,\%$ par an. Le progrès est constant : $n = (1 - \varphi)\,g$. Donc $1 - \varphi = 0{,}067/0{,}35 = 0{,}19$, et $\varphi = 0{,}81$.
+
+**Résultat.** Les découvertes passées aident beaucoup, mais pas assez. Pour courir à la même vitesse, il faut toujours plus de coureurs.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Copier pour rattraper {#sec-pt-copier}
+
+### La frontière et ceux qui suivent
+
+La plupart des pays n'inventent pas les méthodes qu'ils emploient. Ils les **apprennent**. Notre pays n'a pas besoin de redécouvrir l'armoire froide. Il a besoin de quelqu'un qui lise le cahier.
+
+On note $T$ les méthodes du voisin, à la frontière. Elles grandissent au taux $g$. Chaque année, notre pays apprend une fraction $h$ de ce qu'il ne sait pas encore :
+$$\dot T = g\,T, \qquad \dot E = h\,(T - E) .$$
+Richard Nelson et Edmund Phelps relient $h$ à l'école. Un pays où plus de gens comprennent la nouveauté l'adopte plus vite [@NelsonPhelps1966]. On écrit les deux équations ensemble :
+$$\frac{\mathrm{d}}{\mathrm{d}t} \begin{pmatrix} T \\ E \end{pmatrix} = \underbrace{\begin{pmatrix} g & 0 \\ h & -h \end{pmatrix}}_{M} \begin{pmatrix} T \\ E \end{pmatrix} .$$
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-pt-rattrapage}
+## Celui qui copie
+
+On suppose $g > 0$ et $h > 0$. On note $x = E/T$ la place de notre pays par rapport à la frontière. Alors :
+$$x(t) = x^* + (x_0 - x^*)\,e^{-(g + h)\,t}, \qquad x^* = \frac{h}{g + h} .$$
+
+1. À la fin, tous les pays grandissent au **même** taux, celui de la frontière.
+2. Leur **niveau** dépend de $h$. Comme $x^* < 1$, un pays qui ne fait que copier reste derrière.
+3. Un pays loin de sa place grandit plus vite que la frontière.
+:::
+
+::: {.proof}
+La matrice $M$ est triangulaire. Ses valeurs propres sont $g$ et $-h$. Un vecteur propre pour $g$ est $\begin{pmatrix} 1 \\ x^* \end{pmatrix}$ : la seconde ligne donne en effet $h - h\,x^* = g\,x^*$, soit $x^* = h/(g+h)$. Un vecteur propre pour $-h$ est $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$. La solution est donc
+$$\begin{pmatrix} T \\ E \end{pmatrix} = T_0\,e^{gt} \begin{pmatrix} 1 \\ x^* \end{pmatrix} + (E_0 - x^*\,T_0)\,e^{-ht} \begin{pmatrix} 0 \\ 1 \end{pmatrix} .$$
+On divise la seconde ligne par $T = T_0\,e^{gt}$ : c'est la formule annoncée. Le premier point suit, car $x$ tend vers une constante. Pour le dernier, $\dot E/E = h\,(1 - x)/x$, qui dépasse $g$ si et seulement si $x < x^*$.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#exm-pt-copier}
+## Lire le cahier plus vite
+
+(Le pays du livre et son voisin.) Aujourd'hui, $x = 0{,}1$. Quelle valeur de $h$ garde le pays à cette place, si $g = 2\,\%$ ? Le pays réforme ses écoles et ses entreprises, et $h$ monte à $1\,\%$. Que devient-il ? On suppose que le capital suit les méthodes, donc que le revenu est proportionnel à $E$.
+:::
+
+**Résolution.** $x^* = 0{,}1$ donne $h = 0{,}1 \times 0{,}02/0{,}9 = 0{,}22\,\%$. Avec $h = 1\,\%$ : $x^* = 0{,}01/0{,}03 = 1/3$. L'écart fond à la vitesse $g + h = 3\,\%$, de moitié en $23$ ans.
+
+| Année | $0$ | $10$ | $20$ | $50$ | $100$ |
+|:--|--:|--:|--:|--:|--:|
+| Place $x$ | $0{,}10$ | $0{,}16$ | $0{,}21$ | $0{,}28$ | $0{,}32$ |
+| Revenu du voisin | $4\,000$ | $4\,886$ | $5\,967$ | $10\,873$ | $29\,556$ |
+| Revenu du pays | $400$ | $784$ | $1\,225$ | $3\,058$ | $9\,509$ |
+
+: Un pays qui apprend {#tbl-pt-copier tbl-colwidths="[30,14,14,14,14,14]"}
+
+**Résultat.** Le revenu triple en vingt ans. Au début, c'est un « miracle ». Puis la croissance revient à $2\,\%$, sans que personne ait fait de faute. Le miracle est un **trajet**, pas un état. Et pour dépasser un tiers du voisin, il faudra encore augmenter $h$, ou se mettre à inventer.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-pt-copier fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.105cm, y=0.72cm, font=\small]
+  \draw[axe] (0,0) -- (108,0) node[below, xshift=-3mm, yshift=-4mm] {années}; \draw[axe] (0,0) -- (0,6.9) node[above, xshift=16mm] {revenu (échelle logarithmique)};
+  \foreach \k/\t in {0/400,1/800,2/1\,600,3/3\,200,4/6\,400,5/12\,800,6/25\,600} \node[left] at (0,\k) {$\t$};
+  \foreach \x in {25,50,75,100} \node[below] at (\x,0) {$\x$};
+  \draw[bleuA, line width=1.4pt] (0,3.322) -- (100,6.207) node[right] {la frontière};
+  \draw[orangeA, line width=1.4pt] plot[domain=0:100, samples=80] (\x,{3.3219 + 0.028854*\x + ln(0.33333-0.23333*exp(-0.03*\x))/0.693147}); \node[orangeA, right] at (100,4.57) {$h = 1\,\%$};
+  \draw[grisA, line width=1.4pt] (0,0) -- (100,2.885) node[right] {sans réforme};
+\end{tikzpicture}
+```
+
+Le pays qui apprend plus vite court, puis marche au même pas que la frontière, plus près d'elle.
+
+:::
+
+Tout le chapitre 1 se relit maintenant. Il y avait rattrapage entre certains pays, et pas entre tous. La raison n'est pas la pauvreté. C'est la capacité d'apprendre. Deux pays également pauvres, l'un avec un grand $h$, l'autre avec un petit, n'ont pas le même avenir.
+
+## Ce qui résiste {#sec-pt-resiste}
+
+### Pourquoi $h$ est-il petit ?
+
+On a remplacé une ignorance par une autre. Au lieu de demander « pourquoi ce reste ? », on demande « pourquoi $h$ ? ». Si copier rapporte tant, pourquoi ne copie-t-on pas ?
+
+Yamina a une réponse. Elle a voulu acheter l'armoire froide. Il a fallu six mois pour l'autorisation. La banque a demandé une garantie qu'elle n'avait pas. Et son voisin de rue, qui connaît quelqu'un, a ouvert avant elle.
+
+Les économistes appellent cela les **institutions** : les règles, écrites ou non, qui disent si un effort sera récompensé. Le cas le plus parlant est la Corée. Un seul peuple, une seule langue, une seule histoire, coupés en deux après 1945. En 2018, un habitant du Sud gagne environ $24$ fois plus qu'un habitant du Nord : $37\,928$ dollars contre $1\,596$ [@BoltZanden2020]. Le chiffre du Nord est très fragile. Mais aucune erreur de mesure ne fabrique un tel écart.
+
+::: {.critique titre="Les institutions expliquent-elles tout ?"}
+**L'argument.** Daron Acemoglu, Simon Johnson et James Robinson ont cherché une preuve. Là où les colons européens mouraient beaucoup, ils se sont peu installés. Ils ont laissé des règles faites pour prendre, et non pour bâtir. Ces pays seraient plus pauvres aujourd'hui pour cette raison [@AcemogluJohnsonRobinson2001].
+
+**L'objection.** David Albouy a repris les chiffres de mortalité. Il montre que beaucoup de pays ont reçu le chiffre d'un autre. En corrigeant, le résultat devient fragile [@Albouy2012]. Les auteurs ont répondu, chiffres en main, que leur résultat tient. Le débat n'est pas clos.
+
+**Ce que l'on garde.** Les règles comptent, presque tout le monde l'admet. Mesurer **combien**, et prouver le sens de la flèche, est autrement difficile. De bonnes règles rendent peut-être un pays plus riche. Un pays plus riche peut aussi se donner de meilleures règles.
+:::
+
+### Ce que l'on met dans « méthodes »
+
+Le nombre $E$ est toujours obtenu par **soustraction**. Il contient de bonnes choses : des recettes, de l'école, de l'organisation. Il contient aussi du pétrole, un bon climat, des prix élevés, et toutes les erreurs du capital et de l'emploi. Le mot « méthodes » est commode. Il ne faut pas oublier que c'est une étiquette collée sur une boîte fermée.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie, les bras, les machines, les méthodes {#sec-pt-algerie}
+
+### Pourquoi $15\,199$, et pas $53\,449$ ?
+
+En 2019, un habitant de la France gagne $3{,}5$ fois plus qu'un habitant de l'Algérie, à prix comparables. Cherchons où est l'écart. Le revenu par **habitant** est un produit de trois nombres :
+$$\frac{Y}{\text{habitants}} = \underbrace{\frac{L}{\text{habitants}}}_{\text{emploi}} \times \underbrace{\left(\frac{K}{Y}\right)^{1/2}}_{\text{machines}} \times \underbrace{E}_{\text{méthodes}} .$$
+C'est l'@exr-so-t9, avec $\alpha = 1/3$, multiplié par la part des habitants qui travaillent.
+
+::: {.donnees titre="Six pays, comparés à la France"}
+
+| (France = $1$) | Revenu par habitant | Emploi | Machines | Méthodes |
+|:---|--:|--:|--:|--:|
+| États-Unis | $1{,}29$ | $1{,}19$ | $0{,}98$ | $1{,}11$ |
+| Corée du Sud | $0{,}93$ | $1{,}28$ | $1{,}19$ | $0{,}61$ |
+| Turquie | $0{,}54$ | $0{,}85$ | $1{,}07$ | $0{,}59$ |
+| Chine | $0{,}35$ | $1{,}27$ | $1{,}35$ | $0{,}21$ |
+| **Algérie** | $0{,}28$ | $\mathbf{0{,}62}$ | $\mathbf{1{,}23}$ | $\mathbf{0{,}37}$ |
+| Tunisie | $0{,}25$ | $0{,}74$ | $1{,}04$ | $0{,}32$ |
+
+: Trois nombres dont le produit est le premier {#tbl-pt-pays tbl-colwidths="[24,24,16,18,18]"}
+
+Source : nos calculs, d'après la Banque mondiale [@WDI2026], année 2019, prix comparables de 2021. Le rapport $K/Y$ est supposé proportionnel au taux d'investissement (moyenne de 2000, 2010 et 2019), comme au palier du chapitre 2.
+:::
+
+::: {#exm-pt-dz}
+## Le calcul pour l'Algérie
+
+(Année 2019.) Une personne en emploi produit $59\,207$ dollars en Algérie et $128\,928$ en France. Les parts des habitants en emploi sont $25{,}7$ et $41{,}5\,\%$. Les taux d'investissement sont $32{,}5$ et $21{,}6\,\%$. Retrouver la ligne du tableau, en logarithmes.
+:::
+
+**Résolution.** Emploi : $25{,}7/41{,}5 = 0{,}62$. Machines : $\sqrt{32{,}5/21{,}6} = 1{,}23$. Par personne en emploi : $59\,207/128\,928 = 0{,}459$, donc les méthodes valent $0{,}459/1{,}227 = 0{,}37$. En logarithmes, les écarts s'additionnent :
+$$\underbrace{-1{,}26}_{\text{revenu}} = \underbrace{-0{,}48}_{\text{emploi}} + \underbrace{0{,}20}_{\text{machines}} \underbrace{{}- 0{,}98}_{\text{méthodes}} .$$
+
+**Résultat.** L'écart n'est **pas** dans les machines : l'Algérie investit davantage. Il est pour un tiers environ dans l'emploi, et pour le reste dans les méthodes. Une personne qui a un travail en Algérie produit presque la moitié de ce que produit une personne en France. Mais il y a peu de personnes qui en ont un. Une sur quatre, contre deux sur cinq. L'emploi des femmes et l'âge de la population y sont pour beaucoup.
+
+Sur $142$ pays, le même calcul donne une image très nette. Les écarts de production **par personne en emploi** viennent pour $1{,}5\,\%$ des machines, et pour $98{,}5\,\%$ des méthodes. Du moins, de la boîte qui porte ce nom.
+
+### Et la recherche ?
+
+::: {.donnees titre="Ce que l'on dépense pour trouver, et pour comprendre"}
+
+| | Algérie | Tunisie | Égypte | Turquie | France | Corée du Sud |
+|:---|--:|--:|--:|--:|--:|--:|
+| Recherche, en % du PIB | $0{,}43$ | $0{,}75$ | $1{,}02$ | $1{,}39$ | $2{,}18$ | $4{,}94$ |
+| Année | 2024 | 2019 | 2024 | 2023 | 2023 | 2023 |
+
+: La recherche et le développement {#tbl-pt-recherche tbl-colwidths="[28,12,12,12,12,12,12]"}
+
+Source : Banque mondiale [@WDI2026], dernière année publiée pour chaque pays.
+:::
+
+L'Algérie investit $36\,\%$ de son revenu dans des machines et des murs, et moins d'un demi pour cent dans la recherche. Pour un pays qui suit la frontière, la recherche ne sert pas d'abord à inventer. Elle sert à former ceux qui savent lire le cahier.
+
+::: {.interpretation}
+**Ce que cela apprend.** Le chapitre 2 disait que l'effort d'investissement était presque au bout de ce qu'il peut donner. Celui-ci montre où est la place : **employer** plus de monde, et **apprendre** plus vite. Si la même part des habitants travaillait qu'en France, avec la même production par personne, le revenu passerait de $15\,199$ à $24\,546$ dollars. C'est un calcul sur le papier : les nouveaux employés ne produiraient pas tout de suite autant.
+
+**Ce que cela ne dit pas.** Comment faire. Le nombre $0{,}37$ contient aussi la rente du pétrole, qui le gonfle, et les chantiers inutiles, qui le dégonflent. Comparer deux pays n'est pas en juger un. Et dépenser plus pour la recherche ne suffit pas, si celui qui trouve ne peut pas ouvrir sa porte.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-pt-code}
+
+Les calculs sont faits. Le code suit d'abord un pays avec progrès, puis compare les $142$ pays, puis vérifie la matrice.
+
+### En R
+
+```{r}
+#| label: pt-sentier-r
+E0 <- 400 / sqrt(3)                       # car Y = E (K/Y)^(1/2), avec L = 1
+suivre <- function(s, g = .02, ans = 120) {
+  K <- 1200; E <- E0; Y <- 400
+  for (t in 1:ans) {
+    K[t + 1] <- .95 * K[t] + s * Y[t]
+    E[t + 1] <- E[t] * (1 + g)
+    Y[t + 1] <- K[t + 1]^(1/3) * E[t + 1]^(2/3)
+  }
+  Y
+}
+a <- suivre(.21); b <- suivre(.42); z <- suivre(.15, g = 0)
+annees <- c(0, 1, 35, 116) + 1
+round(rbind(progres = a, double_epargne = b, sans = z)[, annees])
+round(100 * diff(log(b))[c(1, 20, 119)], 1)     # la croissance fond vers 2
+```
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+```{r}
+#| label: pt-pays-r
+d <- read.csv("../code/travailleurs_142_pays.csv")
+d$emploi <- d$pib2019 / d$pib_travailleur
+d$machines <- sqrt(d$invest)
+d$methodes <- d$pib_travailleur / d$machines
+fr <- d[d$code == "FRA", ]
+v <- c("pib2019", "emploi", "machines", "methodes")
+t(sapply(c("KOR", "TUR", "DZA", "TUN"),
+         function(p) round(unlist(d[d$code == p, v] / fr[v]), 2)))
+ly <- log(d$pib_travailleur)
+round(c(machines = cov(ly, log(d$machines)),
+        methodes = cov(ly, log(d$methodes))) / var(ly), 3)
+```
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: pt-copier-python
+import numpy as np
+
+g, h = .02, .01
+M = np.array([[g, 0], [h, -h]])
+val, vec = (z.real for z in np.linalg.eig(M))
+i = val.argmax()
+print(np.sort(val), round(vec[1, i] / vec[0, i], 3))  # -h, g et 1/3
+
+X = np.array([4000., 400.])          # frontière, pays
+pas = .001
+for t in range(1, 100_001):          # cent ans, petit à petit
+    X = X + pas * M @ X
+    if t in (10_000, 20_000, 50_000, 100_000):
+        print(t // 1000, X.round(), round(X[1] / X[0], 2))
+```
+
+Les nombres sont ceux du @tbl-pt-copier, à quelques unités près : l'ordinateur avance par petits pas, le théorème d'un seul coup.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-pt-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Peut-on grandir toujours ? | oui, au taux $g$ des méthodes | progrès constant | @thm-pt-sentier |
+| Qui profite du progrès ? | le salaire monte, pas ce que rapporte une machine | facteurs payés à leur prix | @prp-pt-kaldor |
+| Le marché paie-t-il les idées ? | pas en concurrence parfaite | idées non rivales | @thm-pt-idee |
+| Plus de chercheurs, plus de croissance ? | pour toujours si $\varphi = 1$ ; un temps sinon | on doute que $\varphi = 1$ | @thm-pt-jones |
+| Copier suffit-il ? | pour courir, oui ; pour rejoindre, non | $x^* = h/(g + h) < 1$ | @thm-pt-rattrapage |
+| Où est l'écart de l'Algérie ? | l'emploi et les méthodes, pas les machines | palier du chapitre 2 | @tbl-pt-pays |
+
+: Les résultats du chapitre et leurs conditions {#tbl-pt-synthese tbl-colwidths="[29,32,21,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Seules de meilleures méthodes font grandir un pays sans fin.
+- Les machines suivent. Elles ne mènent pas.
+- Une idée sert à tous. C'est sa force, et c'est pourquoi le marché la paie mal.
+- Un pays pauvre peut courir en copiant, s'il sait lire le cahier.
+- « Méthodes » est le nom d'une soustraction. Prudence.
+:::
+
+**Retour au problème.** Pourquoi $400$, et pas $4\,000$ ? Nous avons maintenant une réponse en trois morceaux. Une part était une illusion de prix (chapitre 1). Une petite part vient des machines (chapitre 2). Le plus gros vient des méthodes, et de la vitesse à laquelle un pays les apprend. Yamina avait donc raison de rapporter un cahier plutôt qu'un four.
+
+**Ce qui n'est pas établi.** Nous savons nommer $h$. Nous ne savons pas le commander. Personne ne possède la recette pour apprendre plus vite les recettes. Et depuis trois chapitres, une chose nous échappe : nous avons fixé l'épargne d'un trait de plume, $15\,\%$ ou $30\,\%$. Or ce sont des gens qui épargnent. Samia reçoit une prime : la dépense-t-elle, ou la garde-t-elle ? C'est l'objet du chapitre 4.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-pt-questions}
+
+1. Pourquoi la croissance du chapitre 2 s'arrêtait-elle, et pas celle-ci ?
+2. Un pays double son épargne. Grandit-il plus vite dans un siècle ?
+3. Pourquoi dit-on qu'une recette est non rivale ? Donner un autre exemple.
+4. Un brevet est-il une bonne chose ?
+5. Un pays grandit de $9\,\%$ par an. Faut-il en conclure qu'il dépassera la frontière ?
+6. Que contient le mot « méthodes » dans nos calculs ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Parce que les méthodes repoussent sans cesse le point d'arrêt. Le pays court après un palier qui monte.
+2. Non. Il est sur un sentier plus haut, de même pente.
+3. Parce que mille boulangers peuvent s'en servir le même matin. Une langue, une mélodie, une règle de calcul.
+4. C'est un compromis. Il paie celui qui cherche. Il prive pendant quelques années ceux qui ne peuvent pas payer.
+5. Non. Une croissance si forte est souvent un trajet vers sa place. Elle ralentit en approchant.
+6. Tout ce que l'emploi et le capital mesurés n'expliquent pas : des idées, des règles, du pétrole, et nos erreurs.
+
+## Exercices corrigés {#sec-pt-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-pt-t1}
+## La règle d'or, avec le progrès
+
+Sur le sentier de croissance équilibrée, quelle épargne donne la plus grande consommation par bras efficace ? La réponse du chapitre 2 change-t-elle ?
+:::
+
+**Solution.** $\hat c = \hat k^{\alpha} - (n + g + \delta)\,\hat k$. La dérivée est nulle si $\alpha\,\hat k^{\alpha - 1} = n + g + \delta$. Or, sur le sentier, $\hat k^{\alpha - 1} = (n + g + \delta)/s$. Donc $s = \alpha$, comme avant. Mais une machine doit rapporter plus : $n + g + \delta$, et non $n + \delta$.
+
+::: {#exr-pt-t2}
+## Trois écritures
+
+On écrit parfois $Y = A\,K^{\alpha}L^{1-\alpha}$, et parfois $Y = K^{\alpha}(EL)^{1 - \alpha}$. Montrer que, pour cette fonction, c'est la même chose. Si le reste du chapitre 1 vaut $R$, combien vaut $g$ ? Appliquer à $R = -0{,}10$ point par an, l'Algérie de 2000 à 2019.
+:::
+
+**Solution.** Il suffit de poser $A = E^{1 - \alpha}$. Donc $R = g_A = (1 - \alpha)\,g$, et $g = R/(1 - \alpha)$. Pour l'Algérie : $-0{,}10/0{,}667 = -0{,}15\,\%$ par an. Les méthodes, au sens du modèle, n'ont pas avancé en dix-neuf ans.
+
+::: {#exr-pt-t3}
+## Pendant le trajet
+
+Montrer qu'en dehors du sentier, la croissance par travailleur est $g_y = g + \alpha \left( \dfrac{s}{v} - (n + g + \delta) \right)$, avec $v = K/Y$. Quand un pays grandit-il plus vite que ses méthodes ?
+:::
+
+**Solution.** $y = E\,\hat k^{\alpha}$, donc $g_y = g + \alpha\,\dot{\hat k}/\hat k$, et $\dot{\hat k}/\hat k = s\,\hat y/\hat k - (n + g + \delta)$. Or $\hat y/\hat k = Y/K = 1/v$. Le pays va plus vite que ses méthodes si $v < s/(n + g + \delta)$, donc s'il a moins de capital que sur son sentier.
+
+::: {#exr-pt-t4}
+## Un progrès qui aide les machines
+
+On suppose $Y = F(BK, L)$, où $F$ a des rendements constants, mais n'est **pas** de Cobb-Douglas. $B$ grandit au taux $g > 0$. Montrer qu'une croissance équilibrée, avec $K/Y$ et le travail constants, est impossible, sauf si $Y$ est constant.
+:::
+
+**Solution.** Avec $L = 1$, $Y = F(BK, 1) = \psi(BK)$. Si $K/Y = v$ est constant, $Y = \psi(B\,v\,Y)$. On note $z = BK$ : $\psi(z)/z = 1/(Bv)$ baisse au taux constant $g$, tandis que $\psi$ grandit à un taux constant $\gamma$. Donc $z$ grandit au taux constant $\gamma + g$, et l'élasticité $z\,\psi'(z)/\psi(z) = \gamma/(\gamma + g)$ est constante. Une fonction d'élasticité constante est une puissance, donc $F$ est de Cobb-Douglas : c'est exclu. Si $\gamma = 0$, $Y$ est constant. Le progrès qui dure doit donc aider les **bras**. C'est une version simple d'un théorème de Hirofumi Uzawa.
+
+::: {#exr-pt-t5}
+## Trop beau pour être vrai
+
+Dans le @thm-pt-jones, on suppose $\varphi > 1$ et $R$ constant. Montrer que $E$ devient infini en un temps **fini**. Qu'en penser ?
+:::
+
+**Solution.** $\dot E\,E^{-\varphi} = \theta R$. On intègre : $E^{1 - \varphi} = E_0^{1 - \varphi} - (\varphi - 1)\,\theta R\,t$. Le membre de droite s'annule en $t^* = \dfrac{E_0^{1 - \varphi}}{(\varphi - 1)\,\theta R}$, et $E$ explose. Rien de tel ne s'observe. L'hypothèse $\varphi > 1$ est donc à rejeter sur une longue période. Et $\varphi = 1$ est exactement au bord du gouffre : un choix commode, mais un choix.
+
+::: {#exr-pt-t6}
+## Le prix d'une idée
+
+Trouver une idée coûte $F$, une fois. Produire une unité coûte ensuite $c$. On vend $q$ unités. Montrer que le coût moyen baisse toujours avec $q$, et que le vendeur perd de l'argent à tout prix $p \leq c$. Pourquoi un grand marché favorise-t-il les idées ?
+:::
+
+**Solution.** Le coût moyen est $F/q + c$, décroissant en $q$. Le profit est $(p - c)\,q - F$, négatif si $p \leq c$. Le prix qui rembourse est $c + F/q$ : il baisse quand le marché grandit. Une idée qui se vend dans le monde entier peut coûter très cher à trouver. C'est une raison d'ouvrir les frontières, et un souci pour les petits pays, dont les problèmes propres intéressent peu les chercheurs.
+
+::: {#exr-pt-t7}
+## La frontière s'arrête
+
+Dans le modèle de la @sec-pt-copier, la frontière cesse d'inventer : $g = 0$. Que devient $x$ ? Et la croissance de notre pays ? Est-ce une bonne nouvelle ?
+:::
+
+**Solution.** $x^* = h/(0 + h) = 1$ : le pays rejoint la frontière. $\dot E = h\,(T - E)$ avec $T$ constant : la croissance de $E$ tend vers $0$. L'égalité arrive, et la croissance meurt pour tous. Un pays qui suit n'a pas intérêt à ce que les autres cessent de chercher.
+
+::: {#exr-pt-t8}
+## Deux façons d'avancer
+
+On ajoute l'invention à la copie : $\dot E = h\,(T - E) + b\,E$, avec $0 \leq b < g$. Trouver $x^*$. Vérifier qu'il augmente avec $b$. Que se passe-t-il quand $b$ s'approche de $g$ ?
+:::
+
+**Solution.** $\dot x/x = h\,(1/x - 1) + b - g$. Elle est nulle pour $x^* = \dfrac{h}{h + g - b}$, qui augmente avec $b$. Quand $b$ tend vers $g$, $x^*$ tend vers $1$. Loin de la frontière, $1/x$ est grand : la copie domine. Près d'elle, il n'y a plus rien à copier, et seule l'invention compte. Une politique qui marchait très bien peut cesser de marcher, **parce qu'**elle a réussi.
+
+::: {#exr-pt-t9}
+## Le partage des écarts
+
+On écrit $\ln y_i = m_i + e_i$, pour des pays $i$, où $m$ est la part des machines et $e$ celle des méthodes. Montrer que $\dfrac{\operatorname{cov}(\ln y, m)}{\operatorname{var}(\ln y)} + \dfrac{\operatorname{cov}(\ln y, e)}{\operatorname{var}(\ln y)} = 1$. Une part peut-elle être négative ? À quoi ces deux nombres sont-ils égaux, en termes de régression ?
+:::
+
+**Solution.** La covariance est linéaire : $\operatorname{cov}(\ln y, m) + \operatorname{cov}(\ln y, e) = \operatorname{cov}(\ln y, \ln y)$. Oui : si les pays riches avaient moins de machines, la première part serait négative. Chaque part est la **pente** de la droite de $m$, ou de $e$, sur $\ln y$. Quand un pays est $1\,\%$ plus riche par personne en emploi, il a en moyenne $0{,}015\,\%$ de plus « par les machines », et $0{,}985\,\%$ « par les méthodes ».
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-pt-n1}
+## Un sentier
+
+$\alpha = 1/3$, $s = 24\,\%$, $\delta = 5\,\%$, $n = 1\,\%$ et $g = 2\,\%$. Calculer $K/Y$, les croissances de $Y$ et de $Y/L$, et ce que rapporte une machine, avant et après l'usure.
+:::
+
+**Solution.** $K/Y = 0{,}24/0{,}08 = 3$. $Y$ grandit de $3\,\%$, et $Y/L$ de $2\,\%$. $r = \frac{1}{3}/3 = 11{,}1\,\%$, et $6{,}1\,\%$ après l'usure.
+
+::: {#exr-pt-n2}
+## Des années d'avance
+
+Deux pays ont les mêmes méthodes, qui progressent de $1{,}5\,\%$ par an. L'un épargne $30\,\%$, l'autre $20\,\%$. Quel est le rapport de leurs revenus ? À combien d'années de progrès cet écart correspond-il ?
+:::
+
+**Solution.** $\sqrt{30/20} = 1{,}22$. $\ln 1{,}22/0{,}015 = 13{,}5$ ans. Le pays économe a treize ans et demi d'avance. Il les aura encore dans mille ans, mais jamais davantage.
+
+::: {#exr-pt-n3}
+## Un progrès plus rapide
+
+Dans le pays du livre, $s = 21\,\%$, le progrès passe de $2$ à $3\,\%$. Que devient $K/Y$, à la fin ? Une fois sur son nouveau sentier, combien d'années faut-il pour que le revenu dépasse celui de l'ancien sentier ? (On compare les deux sentiers, sans le trajet.)
+:::
+
+**Solution.** $K/Y$ passe de $0{,}21/0{,}07 = 3$ à $0{,}21/0{,}08 = 2{,}63$. À méthodes égales, le revenu est multiplié par $\sqrt{0{,}07/0{,}08} = 0{,}935$. L'avance de $1\,\%$ par an rembourse cet écart en $-\ln 0{,}935/0{,}01 = 6{,}7$ ans. En vrai, le pays ne perd rien, même au début : le capital par bras efficace ne baisse que parce que les bras valent plus.
+
+::: {#exr-pt-n4}
+## Treize ans
+
+Pour garder le même progrès, il faudrait doubler l'effort de recherche des États-Unis tous les treize ans. Quel taux de croissance de l'effort est-ce ? Si la croissance des méthodes est de $1{,}5\,\%$ par an, que vaut $\varphi$ dans le @thm-pt-jones ? Commenter.
+:::
+
+**Solution.** $\ln 2/13 = 5{,}3\,\%$ par an. $1 - \varphi = 5{,}3/1{,}5 = 3{,}6$, donc $\varphi = -2{,}6$. Il est **négatif** : à l'échelle d'un pays, les découvertes passées rendraient les suivantes plus difficiles. Le nombre dépend beaucoup de la façon de compter l'effort et le progrès.
+
+::: {#exr-pt-n5}
+## La population et les idées
+
+Dans le @thm-pt-jones, $\varphi = 0{,}5$, et le nombre de chercheurs grandit comme la population, de $1\,\%$ par an. Quelle est la croissance à long terme ? Que devient-elle si la population mondiale cesse de grandir ?
+:::
+
+**Solution.** $g^* = 1/(1 - 0{,}5) = 2\,\%$. Si $n$ tombe à $0$, $g^*$ tombe à $0$. Pour l'éviter, il faut mettre chaque année une plus grande **part** des gens à chercher. C'est possible longtemps : une grande partie du monde n'a pas encore accès à la recherche. Ce n'est pas possible toujours.
+
+::: {#exr-pt-n6}
+## Trois écoles
+
+$g = 2\,\%$. Calculer la place $x^*$ pour $h = 0{,}5$, $2$ et $5\,\%$, et le temps pour faire la moitié du chemin.
+:::
+
+**Solution.** $x^* = 0{,}5/2{,}5 = 0{,}20$ ; $2/4 = 0{,}50$ ; $5/7 = 0{,}71$. Moitié du chemin : $\ln 2/0{,}025 = 28$ ans, $\ln 2/0{,}04 = 17$ ans, $\ln 2/0{,}07 = 10$ ans. Un pays qui apprend vite va plus loin, et y va plus tôt.
+
+::: {#exr-pt-n7}
+## Une génération
+
+Un pays est à $x = 0{,}10$. Il porte $h$ à $2\,\%$, avec $g = 2\,\%$. Quand arrive-t-il à $x = 0{,}30$ ? Quelle est sa croissance la première année ? Au bout de ce temps ?
+:::
+
+**Solution.** $x^* = 0{,}5$. L'écart passe de $0{,}4$ à $0{,}2$ : la moitié, en $\ln 2/0{,}04 = 17{,}3$ ans. Au début : $h\,(1 - x)/x = 0{,}02 \times 9 = 18\,\%$. C'est trop beau : le capital ne suivrait pas. À $x = 0{,}3$ : $0{,}02 \times 0{,}7/0{,}3 = 4{,}7\,\%$.
+
+::: {#exr-pt-n8}
+## La Turquie et la Tunisie
+
+Avec le @tbl-pt-pays, écrire en logarithmes l'écart de revenu entre la Turquie et la Tunisie. D'où vient-il surtout ?
+:::
+
+**Solution.** Revenu : $\ln(0{,}54/0{,}25) = 0{,}77$. Emploi : $\ln(0{,}85/0{,}74) = 0{,}14$. Machines : $\ln(1{,}07/1{,}04) = 0{,}03$. Méthodes : $\ln(0{,}59/0{,}32) = 0{,}61$. La somme est $0{,}78$, aux arrondis près. Quatre cinquièmes de l'écart viennent des méthodes.
+
+```{=latex}
+\needspace{10\baselineskip}
+```
+
+::: {#exr-pt-n9}
+## Se laisser distancer
+
+De 2000 à 2019, les méthodes de l'Algérie reculent de $0{,}15\,\%$ par an (@exr-pt-t2). On suppose que celles de la frontière avancent de $1\,\%$. De combien sa place $x$ a-t-elle baissé en dix-neuf ans ? Si $x = 0{,}37$ aujourd'hui, combien valait-elle en 2000 ? Quelle valeur de $h$ faudrait-il pour rester à $0{,}37$ ?
+:::
+
+**Solution.** $x$ est multiplié par $e^{-0{,}0115 \times 19} = 0{,}80$ : une baisse d'un cinquième. En 2000, $x = 0{,}37/0{,}80 = 0{,}46$. Pour rester sur place, $h/(h + 0{,}01) = 0{,}37$ donne $h = 0{,}37 \times 0{,}01/0{,}63 = 0{,}59\,\%$ par an. Ne pas avancer, quand la frontière avance, c'est reculer. Le taux de la frontière est ici une hypothèse, pas une mesure.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-pt-s1}
+## Sujet A : le pays qui avance
+
+La production est $Y = \sqrt{K\,(E L)}$. L'usure est de $6\,\%$, le travail grandit de $1\,\%$, les méthodes de $3\,\%$, et l'épargne est de $20\,\%$.
+
+1. Écrire l'équation de $\hat k = K/(EL)$, en temps continu. Trouver son point d'arrêt.
+2. Quelles sont les croissances de $Y$, de $Y/L$, de $K$ et de $K/Y$ sur le sentier ?
+3. L'épargne passe à $40\,\%$. Par combien le revenu est-il multiplié, à la fin ? Combien d'années de progrès cela vaut-il ?
+4. Quelle épargne donne la plus grande consommation ? Un pays qui épargne $60\,\%$ doit-il changer ?
+5. Le progrès s'arrête. Décrire la suite, sans calcul.
+:::
+
+**Solution.**
+
+1. $\dot{\hat k} = 0{,}2\sqrt{\hat k} - 0{,}10\,\hat k$. Point d'arrêt : $\sqrt{\hat k} = 2$, $\hat k = 4$, $\hat y = 2$.
+2. $Y$ et $K$ : $4\,\%$. $Y/L$ : $3\,\%$. $K/Y = 2$ : constant.
+3. L'exposant est $\alpha/(1 - \alpha) = 1$ : le revenu double. Cela vaut $\ln 2/0{,}03 = 23$ ans de progrès.
+4. $s = \alpha = 50\,\%$. Oui : à $60\,\%$, il accumule trop. En baissant son épargne, il consommerait plus chaque année (@prp-so-trop).
+5. $n + g + \delta$ passe de $10$ à $7\,\%$. Le pays a soudain trop peu de capital par bras efficace. Il continue donc à grandir quelque temps grâce aux machines, de plus en plus lentement. Puis le revenu par travailleur s'arrête.
+
+::: {#exr-pt-s2}
+## Sujet B : copier
+
+La frontière a les méthodes $T$, qui grandissent de $2\,\%$ par an. Un pays apprend selon $\dot E = h\,(T - E)$, avec $h = 3\,\%$. Au départ, $E/T = 0{,}2$.
+
+1. Écrire le système avec une matrice. Donner ses valeurs propres.
+2. Trouver la place finale $x^*$, puis $x(t)$.
+3. Calculer la croissance des méthodes du pays au départ, puis à la fin.
+4. En quelle année le pays est-il à $x = 0{,}4$ ?
+5. « Ce pays grandit six fois plus vite que la frontière : dans vingt ans, il sera devant. » Répondre en trois lignes.
+:::
+
+**Solution.**
+
+1. $M = \begin{pmatrix} 0{,}02 & 0 \\ 0{,}03 & -0{,}03 \end{pmatrix}$. Elle est triangulaire : ses valeurs propres sont $0{,}02$ et $-0{,}03$.
+2. $x^* = 0{,}03/0{,}05 = 0{,}6$, et $x(t) = 0{,}6 - 0{,}4\,e^{-0{,}05\,t}$.
+3. Au départ : $0{,}03 \times 0{,}8/0{,}2 = 12\,\%$. À la fin : $2\,\%$, comme la frontière.
+4. $0{,}4\,e^{-0{,}05\,t} = 0{,}2$ : $t = \ln 2/0{,}05 = 13{,}9$ ans.
+5. Il grandit vite parce qu'il a beaucoup à apprendre. Plus il apprend, moins il reste à copier, et il ralentit. Dans vingt ans, il sera à $x = 0{,}45$. Avec la seule copie, il ne dépassera jamais $0{,}6$.
