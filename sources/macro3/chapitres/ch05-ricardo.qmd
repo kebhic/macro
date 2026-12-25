@@ -1,0 +1,852 @@
+# L'équivalence ricardienne {#sec-ri}
+
+::: {.epigraphe}
+« L'État m'a rendu mon argent. Puis il m'a montré la date où il viendrait le reprendre. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le cadeau du ministre {#ouverture-ri .unnumbered}
+
+Le ministre parle à la télévision. L'économie va mal. Cette année, chaque famille paiera $42$ d'impôt en moins. Les hôpitaux, les écoles et les routes ne changent pas. « Où trouvez-vous l'argent ? » demande la journaliste. « Nous empruntons », dit le ministre.
+
+Dans le salon de Samia, on discute. Karim est content : « Quarante-deux, c'est toujours bon à prendre. » Yamina hausse les épaules : « Il faudra bien le rendre. » Nadia ajoute : « Oui, mais qui ? Moi, je pars l'an prochain. » Samia ne dit rien. Elle prend un crayon.
+
+L'an dernier, elle a reçu une prime de $42$ de son directeur. Elle en a gardé presque tout. Celle-ci a le même montant. Est-ce la même chose ?
+
+> **Une baisse d'impôt financée par la dette rend-elle les gens plus riches ?**
+
+Si la réponse est non, une grande partie des plans de relance ne sert à rien. La question mérite un crayon.
+
+::: {.enonce titre="Le fil rouge"}
+**L'État.** Il achète pour $100$ par an. D'habitude, il lève $100$ d'impôt. Cette année, il lève $58$ et emprunte $42$.
+
+**Samia.** Elle gagne $300$ par an, avant l'impôt. Il lui reste donc $200$, comme au chapitre 4.
+
+**Karim.** Il lui reste $100$ cette année, et $120$ l'an prochain. La banque ne lui prête rien.
+
+**Le taux.** $r = 5\,\%$, et $R = 1 + r$. L'impatience est la même : $\beta R = 1$. L'impôt est **forfaitaire** : la même somme, quoi que l'on fasse.
+
+Ces nombres sont **fictifs**. La @sec-ri-algerie emploie des chiffres publiés.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 1*, chapitre 8, a donné le résultat pour deux périodes et un seul ménage. On le démontre ici pour toute durée. Puis on le met à l'épreuve, hypothèse par hypothèse.
+
+**Les moyens du chapitre.** Ceux du chapitre 4 : la richesse, l'équation d'Euler, une fonction concave. Une matrice $4 \times 2$ range les réponses.
+
+**Statut des résultats.** Quatre théorèmes et une proposition, tous démontrés. Le premier est célèbre, et ses hypothèses sont **fortes**. Il ne dit pas comment les gens se comportent. Il dit ce qu'il faut regarder.
+
+La @fig-ri-carte donne le plan.
+
+::: {#fig-ri-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faLandmark\\[2pt]
+        \textbf{\ref*{sec-ri-etat} L'État}\\ a aussi\\ un livret};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-ri-theoreme} Le résultat}\\ la date\\ ne compte pas};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faShoppingCart\\[2pt]
+        \textbf{\ref*{sec-ri-depense} La dépense}\\ compte,\\ elle};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-ri-mur} Le mur}\\ Karim,\\ et les enfants};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-ri-resiste} Le doute}\\ qui paiera,\\ et comment};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-ri-algerie} Algérie}\\ deux soldes,\\ une addition};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-ri-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-ri-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Un théorème, puis tout ce qui peut le faire tomber.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1820" lieu="Londres"}
+David Ricardo demande s'il vaut mieux payer une guerre par l'impôt ou par l'emprunt. Sur le papier, c'est pareil. Il ajoute aussitôt que les gens ne comptent pas ainsi [@Ricardo1820].
+:::
+
+::: {.jalon an="1974" lieu="Chicago"}
+Robert Barro demande si la dette de l'État est une richesse. Il répond non, tant que les familles pensent à leurs enfants [@Barro1974].
+:::
+
+::: {.jalon an="1976" lieu="Blacksburg, Virginie"}
+James Buchanan fait remarquer à Barro que l'idée est dans Ricardo. Elle reçoit alors son nom [@Buchanan1976].
+:::
+
+::: {.jalon an="1979" lieu="Rochester"}
+Si la dette ne change rien, pourquoi les États s'endettent-ils ? Barro répond : pour garder un impôt **régulier** [@Barro1979].
+:::
+
+::: {.jalon an="1985" lieu="Cambridge, États-Unis"}
+Olivier Blanchard met dans le modèle des gens qui ne seront plus là pour payer [@Blanchard1985].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## L'État a aussi un livret {#sec-ri-etat}
+
+### Un budget, comme les autres
+
+L'État achète $G_t$ et lève l'impôt $T_t$. Au début de l'année, il doit $B_t$. Il emprunte ce qui manque, au même taux que tout le monde :
+$$B_{t+1} = R\,(B_t + G_t - T_t) .$$
+C'est l'équation de Samia, avec le signe d'une **dette**. Le nombre $G_t - T_t$ est le **déficit primaire** : le déficit avant l'intérêt.
+
+::: {#def-ri-budget}
+## Le budget de l'État dans le temps
+
+On dit que l'État **tient** son budget si sa dette ne grossit pas plus vite que l'intérêt, c'est-à-dire si $B_t/R^t$ tend vers $0$. En mettant les années bout à bout :
+$$\sum_{t=0}^{\infty} \frac{T_t}{R^t} = B_0 + \sum_{t=0}^{\infty} \frac{G_t}{R^t} .$$
+:::
+
+Tous les impôts, comptés en dinars d'aujourd'hui, paient la dette et tous les achats. Il n'y a pas d'autre ligne. L'État peut choisir la **date** de l'impôt. Une fois ses achats décidés, il n'en choisit pas le **total**.
+
+::: {#exm-ri-registre}
+## Le registre du ministre
+
+(Le fil rouge.) L'État doit $0$ au départ. Il baisse l'impôt de $42$ cette année, et veut tout rembourser dans deux ans. Écrire son registre.
+:::
+
+**Résolution.** La dette passe de $42$ à $42 \times 1{,}05 = 44{,}1$, puis à $44{,}1 \times 1{,}05 = 46{,}3$.
+
+| Année | $0$ | $1$ | $2$ |
+|:--|--:|--:|--:|
+| Dette au début de l'année | $0$ | $44{,}1$ | $46{,}3$ |
+| Achats | $100$ | $100$ | $100$ |
+| Impôt | $58$ | $100$ | $146{,}3$ |
+| Dette à la fin, avant l'intérêt | $42$ | $44{,}1$ | $0$ |
+
+: L'impôt n'a pas disparu, il a voyagé {#tbl-ri-registre tbl-colwidths="[46,18,18,18]"}
+
+**Résultat.** En dinars d'aujourd'hui, les impôts valent $58 + 100/1{,}05 + 146{,}3/1{,}1025 = 285{,}9$. Sans la baisse, ils valaient $100 + 95{,}2 + 90{,}7 = 285{,}9$. Le même nombre.
+
+## La date ne compte pas {#sec-ri-theoreme}
+
+### Le crayon de Samia
+
+Samia écrit deux lignes. Sur la première : « $+42$ ce soir ». Sur la seconde : « $-46{,}3$ dans deux ans ». Elle divise la seconde par $1{,}1025$. Elle trouve $-42$. Elle pose le crayon.
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {#thm-ri-equivalence}
+## L'équivalence ricardienne
+
+On suppose que :
+
+- les achats $G_t$ de l'État sont fixés, et l'État tient son budget ;
+- l'impôt est forfaitaire ;
+- chaque ménage paie la **même part** de tous les impôts, aujourd'hui et demain ;
+- chaque ménage place et emprunte au même taux que l'État, et prévoit bien.
+
+Alors deux calendriers d'impôt qui paient les mêmes achats donnent les **mêmes** consommations, chaque année. Si l'État baisse l'impôt de $D$ aujourd'hui, l'épargne privée augmente d'exactement $D$, et l'épargne du pays ne change pas.
+:::
+
+::: {.proof}
+Un ménage qui paie la part $\pi$ de l'impôt a pour richesse
+$$W = A_0 + \sum_t \frac{Y_t - \pi\,T_t}{R^t} = A_0 + \sum_t \frac{Y_t}{R^t} - \pi \left( B_0 + \sum_t \frac{G_t}{R^t} \right),$$
+d'après la @def-ri-budget. Le calendrier de l'impôt a disparu. D'après le chapitre 4, le meilleur plan ne dépend que de $W$, du taux et des goûts. Il ne change donc pas. Aujourd'hui, le revenu après impôt augmente de $\pi D$ et la consommation de $0$ : l'épargne du ménage augmente de $\pi D$. Au total, l'épargne privée augmente de $D$, et celle de l'État baisse de $D$.
+:::
+
+Notez la fin. L'État a besoin de $42$ de plus. Les familles ont justement $42$ de plus à placer. Personne ne se dispute l'argent, donc le **taux** ne bouge pas, et l'investissement non plus.
+
+La preuve tient en une phrase. Le ménage possède un titre de l'État qui vaut $42$. Il doit à l'État un impôt qui vaut $42$. On ne s'enrichit pas en se prêtant à soi-même.
+
+::: {#exm-ri-samia}
+## Deux soirs différents, la même vie
+
+(Le fil rouge, deux périodes : l'impôt revient dès l'an prochain.) Calculer le revenu de Samia après l'impôt, sa consommation et son épargne, avec et sans la baisse.
+:::
+
+**Résolution.** Sans la baisse : il lui reste $(200\,;200)$, sa richesse est $200 + 200/1{,}05 = 390{,}5$, et $C = 390{,}5/1{,}952 = 200$. Avec la baisse : l'impôt de demain est $100 + 44{,}1$, il lui reste $(242\,;155{,}9)$, et sa richesse est $242 + 155{,}9/1{,}05 = 390{,}5$. Donc $C = 200$, et son épargne passe de $0$ à $42$.
+
+**Résultat.** Au chapitre 4, la prime du directeur ajoutait $42$ à sa richesse, et $21{,}5$ à son assiette. Celle du ministre ajoute $0$ et $0$. Le même billet, reçu le même jour. La différence est dans la ligne suivante du registre (@fig-ri-glisse).
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-ri-glisse fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.0215cm, y=0.0118cm, font=\small]
+  \draw[axe] (0,0) -- (490,0) node[below, xshift=-9mm, yshift=-4mm] {aujourd'hui}; \draw[axe] (0,0) -- (0,500) node[above, xshift=5mm] {demain};
+  \draw[bleuA, line width=1.4pt] (0,410) -- (390.5,0);
+  \draw[grisA, line width=1.1pt, dashed] (0,454.1) -- (432.5,0);
+  \draw[grisA, line width=0.4pt] (405,29) -- (425,120); \node[grisA, above] at (425,118) {la prime du directeur};
+  \node[pt=bleuA] at (200,200) {}; \draw[bleuA, line width=0.4pt] (196,194) -- (150,120); \node[below] at (140,120) {consommation, avant et après};
+  \node[pt=orangeA] at (242,155.9) {}; \draw[fleche, orangeA, line width=1.2pt] (207,193) -- (237,161); \draw[orangeA, line width=0.4pt] (248,162) -- (300,235); \node[orangeA, above right] at (285,230) {revenu, après la baisse};
+\end{tikzpicture}
+```
+
+La prime du directeur pousse la droite. Celle du ministre fait seulement glisser le revenu **le long** de la droite. Les plans possibles sont les mêmes.
+
+:::
+
+### Et si l'on ne rembourse jamais ?
+
+Karim a une idée : « Un État ne meurt pas. Il n'a qu'à ne jamais rembourser. » Il a raison sur un point : c'est permis. Voyons ce que cela change.
+
+::: {#exm-ri-guerre}
+## La guerre de Ricardo
+
+Une guerre coûte $20$ millions. Le taux est de $5\,\%$. On peut lever $20$ cette année, ou emprunter $20$ et payer seulement l'intérêt, **pour toujours**. Comparer.
+:::
+
+**Résolution.** À la fin de l'année, l'État doit $21$. S'il lève $1$ million par an, au début de chaque année à partir de la prochaine, sa dette est $(21 - 1) \times 1{,}05 = 21$ : elle ne bouge plus. En dinars d'aujourd'hui, ces impôts valent $1/1{,}05 + 1/1{,}05^2 + \dots = 1/0{,}05 = 20$.
+
+**Résultat.** Vingt une fois, ou un pour toujours : le même prix. Ce sont à peu près les nombres de Ricardo. Ne jamais rembourser n'est pas une façon de ne pas payer. C'est une façon de payer **toujours**.
+
+Puis Ricardo gâche la fête. Demandez à un propriétaire de payer $20\,000$ d'un coup : il se sait plus pauvre. Demandez-lui $1\,000$ par an : il se croit aussi riche qu'avant. Le théorème porte le nom d'un homme qui n'y croyait qu'à moitié [@ODriscoll1977].
+
+## La dépense, elle, compte {#sec-ri-depense}
+
+### L'erreur la plus fréquente
+
+On résume souvent le théorème par « la politique budgétaire ne sert à rien ». C'est faux. Il dit qu'à **achats donnés**, la date de l'impôt ne compte pas. Il ne dit rien contre les achats. Au contraire, il dit que ce sont **eux** la vraie facture.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-ri-depense}
+## Une route, ou des routes
+
+On garde les hypothèses du @thm-ri-equivalence, avec $\beta R = 1$ et un horizon sans fin. Les achats de l'État ne remplacent pas ceux des ménages. Quel que soit le calendrier de l'impôt :
+
+1. des achats de $\Delta G$, **une seule fois**, baissent la consommation de $\dfrac{r}{1 + r}\,\Delta G$ par an, et la dépense totale $C + G$ augmente aujourd'hui de $\dfrac{\Delta G}{1 + r}$ ;
+2. des achats de $\Delta G$, **chaque année**, baissent la consommation de $\Delta G$, et la dépense totale ne change **pas**.
+:::
+
+::: {.proof}
+La richesse des ménages baisse de la valeur d'aujourd'hui des nouveaux achats : $\Delta G$ dans le premier cas, $\Delta G\,\frac{1 + r}{r}$ dans le second. D'après le @thm-cd-permanent, la consommation baisse de $\frac{r}{1 + r}$ fois ce nombre. La dépense d'aujourd'hui change de $\Delta G - \frac{r}{1 + r}\,\Delta G = \frac{\Delta G}{1 + r}$ dans le premier cas, et de $\Delta G - \Delta G = 0$ dans le second.
+:::
+
+::: {#exm-ri-route}
+## Réparer un pont, ou recruter
+
+(Le fil rouge, $\Delta G = 42$.) L'État répare un pont cette année. Ou bien il recrute, pour toujours. Dans les deux cas, il emprunte d'abord. De combien la dépense du pays augmente-t-elle cette année ?
+:::
+
+**Résolution.** Pont : $C$ baisse de $42 \times 0{,}05/1{,}05 = 2$. La dépense augmente de $40$. Recrutement : $C$ baisse de $42$. La dépense augmente de $0$.
+
+**Résultat.** Pour ce modèle, une bonne relance est **temporaire**. Les ménages étalent la facture d'un pont sur toute la vie. Ils ne peuvent pas étaler une facture qui revient chaque année. Attention : ce calcul compte ce que l'on **demande**, à production donnée. Il ne dit pas si l'hôpital est utile. Un recrutement peut être une excellente idée sans être une relance.
+
+## Le mur, encore {#sec-ri-mur}
+
+### Quand l'État fait la banque
+
+Karim voudrait dépenser $109{,}8$ cette année. Il n'a que $100$, et la banque ne prête pas. Le ministre lui donne $42$, et reprendra $44{,}1$ l'an prochain. Regardez bien : c'est un **prêt**. Un prêt à $5\,\%$, sans dossier, sans garantie. Celui que le guichet lui refusait.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-ri-mur}
+## La banque de ceux qui n'en ont pas
+
+Un ménage ne peut pas emprunter. Il lui reste $Y_1$ aujourd'hui et $Y_2$ demain, après l'impôt. On note $C^*$ la consommation d'aujourd'hui qu'il choisirait **sans** cette contrainte. L'État baisse l'impôt de $D$ aujourd'hui, et le relève de $R\,D$ demain. Alors la consommation d'aujourd'hui est
+$$C_1 = \min(C^*,\; Y_1 + D) .$$
+
+1. Si $C^* \leq Y_1$, la baisse d'impôt n'a **aucun** effet.
+2. Si $C^* > Y_1$, elle est dépensée en entier, jusqu'à ce que $C^*$ soit atteint. Ensuite, plus rien.
+:::
+
+::: {.proof}
+La richesse est $Y_1 + D + (Y_2 - R\,D)/R = Y_1 + Y_2/R$ : elle ne dépend pas de $D$, donc $C^*$ non plus. Sur la droite de budget, la satisfaction $V(C_1)$ est concave, avec son maximum en $C^*$ (preuve du @thm-cd-euler). Le ménage doit choisir $C_1 \leq Y_1 + D$. Si $C^*$ est permis, il le prend. Sinon, $V$ monte sur tout ce qui est permis, et il prend le bord, $Y_1 + D$.
+:::
+
+::: {#exm-ri-karim}
+## Combien faut-il prêter à Karim ?
+
+(Le fil rouge.) Quelle est la consommation de Karim si l'impôt baisse de $5$ ? De $42$ ?
+:::
+
+**Résolution.** $C^* = (100 + 120/1{,}05)/1{,}952 = 109{,}8$. Avec $5$ : $C_1 = \min(109{,}8\,;105) = 105$. Avec $42$ : $C_1 = \min(109{,}8\,;142) = 109{,}8$.
+
+**Résultat.** Les cinq premiers dinars vont tous à l'épicerie. Sur $42$, il en dépense $9{,}8$ et garde $32{,}2$. Même Karim devient ricardien, quand le cadeau est assez gros (@fig-ri-mur). C'est une leçon pour l'État : beaucoup de petites aides, à ceux qui sont contre le mur, font plus d'effet que de grosses aides à tout le monde.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-ri-mur fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.20cm, y=0.24cm, font=\small]
+  \draw[axe] (0,0) -- (45,0) node[below, xshift=-6mm, yshift=-4mm] {baisse d'impôt, $D$}; \draw[axe] (0,0) -- (0,13.5) node[above, xshift=20mm] {consommation de plus aujourd'hui};
+  \foreach \k/\t in {5/5,9.8/{9{,}8}} \node[left] at (0,\k) {$\t$}; \foreach \x in {10,20,30,42} \node[below] at (\x,0) {$\x$};
+  \draw[grisA!40, dashed] (0,9.8) -- (9.8,9.8);
+  \draw[rougeA, line width=1.5pt] (0,0) -- (9.8,9.8) -- (42,9.8) node[above, xshift=-8mm] {Karim};
+  \draw[bleuA, line width=1.6pt] (0,0) -- (42,0) node[above, xshift=-8mm] {Samia};
+\end{tikzpicture}
+```
+
+La même baisse d'impôt, deux ménages. Karim dépense tout, puis plus rien. Samia ne dépense rien.
+
+:::
+
+### Et si ce sont les enfants qui paient ?
+
+Nadia insiste : « Dans deux ans, passe encore. Mais si l'État rembourse dans quarante ans ? Aucun de nous ne sera là. » C'est l'objection la plus naturelle. Barro y a répondu avec le même théorème.
+
+Remplacez « aujourd'hui » par « les parents », et « demain » par « les enfants ». Des parents qui aiment leurs enfants laissent quelque chose : un logement, un livret, des études payées. Si l'État leur donne $42$ et envoie la facture aux enfants, ils peuvent refaire l'équilibre. Ils laissent $42$ de plus. Et rien ne change.
+
+La contrainte est la même aussi. On peut laisser $0$ à ses enfants. On ne peut pas leur laisser une **dette** privée. Les parents qui voudraient prendre à leurs enfants, parce qu'ils sont pauvres et que les enfants seront plus riches, sont contre le mur. La dette publique leur ouvre la porte.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {.portrait nom="Robert Barro" dates="né en 1944" lieux="New York, Chicago, Harvard" initiales="RB" image="images/portraits/barro.jpg" index="Barro, Robert"}
+**Un physicien repenti.** Robert Barro naît à New York. Il étudie la physique en Californie, où il suit les cours de Richard Feynman. Il se juge moins doué que les meilleurs, et passe à l'économie. Il soutient sa thèse à Harvard en 1970.
+
+**Une question courte.** En 1974, il demande si la dette publique est une « richesse nette ». La plupart des modèles répondaient oui, sans y penser. Il montre que la réponse dépend de la **famille**. L'article fait scandale, puis école.
+
+**Un théorème sans le savoir.** Il ne cite pas Ricardo. C'est James Buchanan qui le lui signale, deux ans plus tard. Barro le reconnaît et le remercie.
+
+**Ensuite.** Il étudie la dette, les promesses des banques centrales (*Macroéconomie 2*, chapitre 3), puis la croissance de cent pays. Il tient longtemps une chronique dans la presse.
+
+**Lien avec le chapitre.** Il ne dit pas que le monde est ricardien. Il dit que c'est le bon point de **départ**, et que chacun doit nommer ce qui l'en éloigne.
+
+::: {.plusloin}
+Voir @Barro1974, et sa propre réponse aux critiques [@Barro1989].
+:::
+:::
+
+## Ce qui résiste {#sec-ri-resiste}
+
+### Ceux qui ne paieront pas
+
+Tout le monde n'a pas d'enfants. Certains partent. D'autres arrivent, et paieront un impôt qui ne les concernait pas. Le théorème demandait que chacun paie la **même part** aujourd'hui et demain. Mesurons ce qui se passe sinon.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-ri-nouveaux}
+## La part des nouveaux
+
+L'État baisse l'impôt de $D$ aujourd'hui, et le relève de $R^{\tau} D$ dans $\tau$ ans, partagé également entre tous les contribuables. Les familles présentes n'aiment pas d'avance les nouvelles. Le nombre de contribuables grandit au taux $n$, par de **nouvelles** familles. Alors la richesse des familles présentes augmente de
+$$D \left(1 - \frac{1}{(1 + n)^{\tau}}\right) .$$
+:::
+
+::: {.proof}
+Dans $\tau$ ans, les familles présentes sont une part $1/(1 + n)^{\tau}$ des contribuables. Elles paieront $R^{\tau} D/(1 + n)^{\tau}$, qui vaut $D/(1 + n)^{\tau}$ en dinars d'aujourd'hui. Elles ont reçu $D$.
+:::
+
+::: {#exm-ri-nouveaux}
+## Une facture dans vingt ans
+
+(Le fil rouge, $n = 1{,}5\,\%$, $\tau = 20$ ans.) De combien les familles présentes sont-elles plus riches ? De combien leur consommation augmente-t-elle ?
+:::
+
+**Résolution.** $1{,}015^{-20} = 0{,}742$. La richesse augmente de $42 \times 0{,}258 = 10{,}8$, et la consommation de $10{,}8 \times 0{,}05/1{,}05 = 0{,}5$ par an.
+
+**Résultat.** Le théorème est faux, et presque juste. Un quart de la baisse est un vrai cadeau, pris à ceux qui ne sont pas encore là. Mais ce cadeau est une **richesse**, et une richesse se mange lentement. Pour relancer une économie, l'argument des enfants est donc faible. Celui du **mur** est fort.
+
+### Deux sortes de gens, une matrice
+
+Rangeons tout. Une part $\lambda$ des impôts est payée par des ménages contre le mur, qui dépensent ce qu'ils ont. Le reste est payé par des ménages comme Samia, avec un horizon sans fin. L'État fait deux choses, toujours **à crédit** : une baisse d'impôt $D$, ou des achats $\Delta G$, une seule fois. On note $\kappa = r/(1 + r)$.
+$$\begin{pmatrix} \Delta C \\ \Delta S_{\text{privée}} \\ \Delta S_{\text{État}} \\ \Delta S_{\text{pays}} \end{pmatrix} = \begin{pmatrix} \lambda & -(1 - \lambda)\,\kappa \\ 1 - \lambda & (1 - \lambda)\,\kappa \\ -1 & -1 \\ -\lambda & -1 + (1 - \lambda)\,\kappa \end{pmatrix} \begin{pmatrix} D \\ \Delta G \end{pmatrix} .$$
+
+La première colonne se lit ainsi : les ménages contre le mur dépensent la baisse, les autres la placent. La dernière ligne est la somme des deux précédentes.
+
+::: {#exm-ri-matrice}
+## Lire la matrice
+
+(Le fil rouge, $\lambda = 0{,}5$.) Calculer les quatre réponses pour $D = 42$, puis pour $\Delta G = 42$.
+:::
+
+**Résolution.** Baisse d'impôt : $(21\,;\ 21\,;\,-42\,;\,-21)$. Achats, avec $\kappa = 0{,}0476$ : $(-1\,;\ 1\,;\,-42\,;\,-41)$.
+
+**Résultat.** Le même déficit, $42$, fait deux trous différents dans l'épargne du pays : $21$ ou $41$. Un déficit ne dit pas grand-chose tout seul. Il faut demander ce qu'il a **payé**, et à **qui** il est allé.
+
+### Alors, à quoi sert la dette ?
+
+Un impôt forfaitaire n'existe presque nulle part. Les vrais impôts découragent : on travaille un peu moins, on cache un peu plus. Et un impôt deux fois plus lourd fait **plus** de deux fois plus de dégâts. Cela change la réponse, et de la plus belle façon.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-ri-lisser}
+## Lisser l'impôt
+
+Un impôt $T$ gaspille $\frac{\kappa_0}{2}\,T^2$, avec $\kappa_0 > 0$. L'État veut payer $B_0$ et ses achats, avec le moins de gaspillage possible, compté en dinars d'aujourd'hui. Alors l'impôt doit être le **même** chaque année :
+$$\bar T = \frac{r}{1 + r} \left( B_0 + \sum_t \frac{G_t}{R^t} \right) .$$
+:::
+
+::: {.proof}
+Soit $(T_t)$ un autre calendrier qui tient le budget. On écrit $T_t = \bar T + e_t$, avec $\sum_t e_t/R^t = 0$, car les deux calendriers ont le même total. Alors
+$$\sum_t \frac{T_t^2}{R^t} = \sum_t \frac{\bar T^2}{R^t} + 2\,\bar T \underbrace{\sum_t \frac{e_t}{R^t}}_{0} + \sum_t \frac{e_t^2}{R^t} \geq \sum_t \frac{\bar T^2}{R^t} .$$
+L'égalité n'a lieu que si tous les $e_t$ sont nuls. Et $\bar T\,\frac{1 + r}{r}$ doit payer le total, ce qui donne la formule.
+:::
+
+::: {#exm-ri-seisme}
+## Le séisme
+
+(Le fil rouge.) Un séisme coûte $42$ à l'État, une seule fois. Doit-il lever $142$ cette année, ou emprunter ? Comparer le gaspillage de trop, avec $\kappa_0 = 0{,}01$.
+:::
+
+**Résolution.** $\bar T = 100 + 42 \times 0{,}05/1{,}05 = 102$, pour toujours. L'autre plan lève $142$, puis $100$. Ses écarts à $102$ sont $+40$ la première année, puis $-2$. Le gaspillage de trop est $\frac{0{,}01}{2} \bigl( 40^2 + 2^2 \times 20 \bigr) = 0{,}005 \times 1\,680 = 8{,}4$.
+
+**Résultat.** Il faut emprunter. L'État fait comme Samia avec sa prime, à l'envers : il étale un malheur sur toute la vie. Voilà le vrai rôle de la dette. Elle n'enrichit personne. Elle évite les à-coups. Et voilà ce qu'elle n'excuse pas : une dépense qui revient chaque année doit être payée chaque année.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="Le théorème au laboratoire"}
+**La question.** Dans la vie, rien n'est pur : il y a des enfants, des murs, des impôts compliqués. Que font les gens quand toutes les hypothèses sont vraies ?
+
+**L'expérience.** Thomas Meissner et Davud Rostam-Afschar, à Berlin, font jouer des volontaires. Chacun gère un revenu pendant une vie de vingt-cinq périodes. Au début, l'impôt baisse trois fois. Plus tard, il monte trois fois, du même montant. Le total est annoncé d'avance. Le bon choix est de ne **rien** changer.
+
+**Ce qu'ils trouvent.** En moyenne, les joueurs dépensent plus quand l'impôt baisse. Plus de la moitié, $56\,\%$, ne suivent pas le théorème. Quelques-uns apprennent en rejouant. Mais après huit parties, l'effet est toujours là.
+
+**Ce qu'on en conclut.** Ricardo avait raison deux fois. Le calcul est juste, et les gens ne le font pas. Mais près de la moitié le font, ou presque. Ni $0$, ni $100\,\%$.
+
+::: {.plusloin}
+Voir @MeissnerRostamAfschar2017.
+:::
+:::
+
+::: {.critique titre="Un théorème que personne ne croit sert-il à quelque chose ?"}
+**Contre.** Ses hypothèses sont fausses l'une après l'autre. Le chèque américain de 2008 a été dépensé en grande partie (*Macroéconomie 1*, chapitre 8). Le laboratoire dit la même chose.
+
+**Pour.** Avant lui, on disait « la dette enrichit » ou « la dette ruine nos enfants », sans dire pourquoi. Après lui, celui qui parle doit nommer sa raison. Le mur ? Les nouveaux venus ? L'impôt qui décourage ? L'oubli ? Chaque raison donne un effet différent, et une politique différente.
+
+**Ce que l'on garde.** C'est un plan de ville où toutes les rues sont droites. Personne n'y habite. Mais il permet de dire où la vraie rue **tourne**.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie, deux soldes et une addition {#sec-ri-algerie}
+
+### L'addition
+
+Quand un pays dépense plus qu'il ne gagne, quelqu'un d'autre lui prête : c'est le solde courant (*Macroéconomie 2*, chapitre 6). Ce solde est la somme de deux autres :
+$$\underbrace{\text{solde du pays}}_{\text{courant}} = \text{solde de l'État} + \text{solde de tous les autres} .$$
+« Tous les autres », ce sont les familles et les entreprises, privées **et publiques**. Leur solde est leur épargne, moins leur investissement. On l'obtient par soustraction.
+
+Le théorème fait une prévision. Si l'État creuse son solde en baissant l'impôt, celui des autres monte **d'autant**, et le solde du pays ne bouge pas.
+
+::: {.donnees titre="Vingt-cinq ans, en % du PIB"}
+
+| | 2000 | 2006 | 2009 | 2014 | 2016 | 2020 | 2023 | 2024 | 2025 |
+|:---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| État | $8{,}9$ | $12{,}9$ | $-6{,}5$ | $-7{,}1$ | $-11{,}8$ | $-10{,}5$ | $-5{,}5$ | $-14{,}0$ | $-10{,}5$ |
+| Tous les autres | $6{,}5$ | $10{,}6$ | $6{,}8$ | $3{,}2$ | $-2{,}8$ | $-0{,}8$ | $8{,}1$ | $12{,}9$ | $1{,}6$ |
+| Pays | $15{,}4$ | $23{,}5$ | $0{,}3$ | $-3{,}9$ | $-14{,}6$ | $-11{,}3$ | $2{,}6$ | $-1{,}1$ | $-8{,}9$ |
+| Dette de l'État | $53$ | $23$ | $9$ | $7$ | $18$ | $46$ | $48$ | $48$ | $52$ |
+
+: Trois soldes et une dette {#tbl-ri-algerie tbl-colwidths="[19,9,9,9,9,9,9,9,9,9]"}
+
+Source : Fonds monétaire international [@FMI2026WEO], consulté en décembre 2026 ; les dernières années sont des estimations. La ligne « tous les autres » est calculée par nous : pays moins État.
+:::
+
+::: {#exm-ri-dz}
+## Deux années, deux histoires
+
+De 2014 à 2016, puis de 2023 à 2024, calculer la variation des deux soldes. Le second compense-t-il le premier ?
+:::
+
+**Résolution.** De 2014 à 2016 : État $-11{,}8 + 7{,}1 = -4{,}7$ ; les autres $-2{,}8 - 3{,}2 = -6{,}0$. De 2023 à 2024 : État $-14{,}0 + 5{,}5 = -8{,}5$ ; les autres $12{,}9 - 8{,}1 = +4{,}8$.
+
+**Résultat.** La première fois, les deux baissent **ensemble** : c'est le contraire du théorème. La seconde fois, les autres compensent $56\,\%$ de la chute : on dirait presque Ricardo.
+
+Sur les vingt-cinq variations annuelles, la droite de régression a une pente de $-0{,}09$. Le théorème annonce $-1$. L'erreur type est de $0{,}17$. À première vue, le théorème est balayé (@fig-ri-algerie).
+
+```{=latex}
+\needspace{21\baselineskip}
+```
+
+::: {#fig-ri-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.42cm, y=0.135cm, font=\small]
+  \draw[axe] (0,0) -- (26.6,0); \draw[axe] (0,-16) -- (0,20) node[above, xshift=7mm] {\% du PIB};
+  \foreach \k in {-10,10} {\node[left] at (0,\k) {$\k$}; \draw[grisA!30, line width=0.3pt] (0,\k) -- (25.5,\k);} \node[left] at (0,0) {$0$};
+  \foreach \x/\a in {0/2000,5/2005,10/2010,15/2015,20/2020,25/2025} {\draw[grisA] (\x,-0.5) -- (\x,0.5); \node[below] at (\x,-15.5) {\a};}
+  \draw[rougeA, line width=1.4pt] (0,8.9) -- (1,3.2) -- (2,0.2) -- (3,7.2) -- (4,6.4) -- (5,11.4) -- (6,12.9) -- (7,4.6) -- (8,7.8) -- (9,-6.5) -- (10,-1.3) -- (11,-1.1) -- (12,-4) -- (13,-0.8) -- (14,-7.1) -- (15,-13.9) -- (16,-11.8) -- (17,-7.5) -- (18,-6.2) -- (19,-8.5) -- (20,-10.5) -- (21,-6.3) -- (22,-3) -- (23,-5.5) -- (24,-14) -- (25,-10.5);
+  \draw[bleuA, line width=1.4pt] (0,6.5) -- (1,8.7) -- (2,6.9) -- (3,4.8) -- (4,5.7) -- (5,8.4) -- (6,10.6) -- (7,16.9) -- (8,11.3) -- (9,6.8) -- (10,8.1) -- (11,10.2) -- (12,9.4) -- (13,1.2) -- (14,3.2) -- (15,-0.7) -- (16,-2.8) -- (17,-4.3) -- (18,-2.5) -- (19,-0.2) -- (20,-0.8) -- (21,3.9) -- (22,11.4) -- (23,8.1) -- (24,12.9) -- (25,1.6);
+  \node[bleuA, right] at (8.2,14.5) {tous les autres}; \node[rougeA, right] at (8.6,-11.5) {État};
+\end{tikzpicture}
+```
+
+Le solde de l'État et celui de tous les autres. Si le théorème expliquait tout, l'un serait le miroir de l'autre. Source : FMI ; calculs de l'auteur.
+
+:::
+
+::: {.attention titre="Ce graphique ne teste pas le théorème"}
+Le théorème parle d'une baisse d'**impôt**, à achats donnés. En Algérie, le solde de l'État bouge surtout avec le **prix du pétrole**. Ce prix change en même temps les recettes de l'État et celles de l'entreprise nationale, qui est dans « tous les autres ». Et l'État change aussi ses achats.
+
+Trois causes, un seul nombre. La pente de $-0{,}09$ est un calcul juste qui répond à une autre question. Pour tester Ricardo, il faudrait une baisse d'impôt décidée pour une raison sans rapport avec le reste, comme un tirage au sort. Nous n'en connaissons pas en Algérie.
+:::
+
+### Le livret de l'État
+
+Le @thm-ri-lisser, lui, parle directement de l'Algérie. Une recette qui monte et qui descend, des achats qui durent : il faut un livret. L'Algérie en a ouvert un en 2000, le Fonds de régulation des recettes. Il devait se remplir quand le pétrole est cher, et se vider quand il baisse.
+
+D'après la Banque mondiale, une loi de 2006 imposait d'y garder au moins $740$ milliards de dinars. Le fonds se vide presque après 2014, et la règle est supprimée en 2017. Il se remplit à nouveau : $1\,966$ milliards à la fin de 2022, $2\,660$ à la fin de 2023. En 2024, il est vide [@BM2026automne].
+
+::: {.interpretation}
+**Ce que cela apprend.** L'idée du livret était la bonne. C'est presque mot pour mot le théorème : garder un impôt et des services réguliers, laisser le livret prendre les coups. Ce qui a manqué, d'après la Banque mondiale, ce sont des **règles** que l'on ne peut pas changer l'année où elles gênent. On retrouve la promesse du chapitre 3 de *Macroéconomie 2*.
+
+**Une question ouverte.** Dans un pays où l'impôt vient beaucoup du sous-sol, que veut dire « l'impôt de demain » ? Si le pétrole baisse, la facture peut arriver sous une autre forme : moins de services, un dinar plus faible, des prix plus hauts. Une famille prévoyante devrait compter aussi cette facture-là. Personne, à notre connaissance, n'a mesuré si les familles algériennes le font.
+
+**Ce que cela ne dit pas.** Un déficit de $14\,\%$ n'est pas une preuve de mauvaise gestion. Le théorème demande : est-ce une dépense d'un jour, ou de toujours ? Et qui est contre le mur ? Le chapitre 6 posera la question qui reste : jusqu'où ?
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-ri-code}
+
+Les calculs sont faits. Le code tire d'abord des calendriers d'impôt au hasard, puis relit l'Algérie, puis compare deux façons de payer un séisme.
+
+### En R
+
+```{r}
+#| label: ri-hasard-r
+set.seed(5); R <- 1.05; n <- 40; q <- R^-(0:(n - 1))
+G <- rep(100, n); Y <- rep(300, n)
+vie <- function(impot) {
+  W <- sum((Y - impot) * q)
+  C <- W / sum(q)                        # même assiette chaque année
+  c(consommation = C, epargne = Y[1] - impot[1] - C)
+}
+hasard <- function() {
+  impot <- c(100 + rnorm(n - 1, 0, 30), 0)
+  impot[n] <- (sum(G * q) - sum(impot * q)) / q[n]   # le budget tient
+  impot
+}
+t(replicate(4, round(vie(hasard()), 1)))
+```
+
+Quatre calendriers au hasard, quatre épargnes différentes, une seule consommation.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+```{r}
+#| label: ri-karim-r
+karim <- function(D, Y1 = 100, Y2 = 120) {
+  V <- function(C) log(C) + log(Y2 - R * D + R * (Y1 + D - C)) / R
+  optimize(V, c(1, Y1 + D), maximum = TRUE, tol = 1e-8)$maximum
+}
+round(sapply(c(0, 5, 10, 42), karim), 1)
+
+d <- read.csv("../code/algerie_soldes_2000_2025.csv")
+d$autres <- d$solde_courant - d$solde_public
+m <- lm(diff(autres) ~ diff(solde_public), data = d)
+round(summary(m)$coefficients[2, 1:2], 2)
+```
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: ri-matrice-python
+import numpy as np
+
+R, k = 1.05, .05 / 1.05
+def reponses(lam):
+    return np.array([[lam, -(1 - lam) * k],
+                     [1 - lam, (1 - lam) * k],
+                     [-1, -1],
+                     [-lam, -1 + (1 - lam) * k]])
+print((reponses(.5) @ np.diag([42, 42])).round(1))   # impôt, achats
+
+q = R ** -np.arange(2000.)                # le séisme
+def gaspillage(T): return .005 * (T ** 2 * q).sum()
+plat, brutal = np.full(2000, 102.), np.full(2000, 100.)
+brutal[0] = 142
+print(((brutal - plat) * q).sum().round(6))          # même total
+print(round(gaspillage(brutal) - gaspillage(plat), 1))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-ri-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Baisser l'impôt à crédit enrichit-il ? | non : tout est placé | même part, même taux, impôt forfaitaire | @thm-ri-equivalence |
+| Et dépenser plus ? | $\frac{\Delta G}{1 + r}$ si c'est une fois, $0$ si c'est toujours | horizon sans fin | @thm-ri-depense |
+| Que fait Karim ? | il dépense jusqu'à $C^*$, puis plus rien | aucun crédit | @thm-ri-mur |
+| Et les enfants ? | le cadeau vaut $D\,(1 - (1 + n)^{-\tau})$ | nouvelles familles | @prp-ri-nouveaux |
+| À quoi sert la dette ? | à garder un impôt régulier | un impôt qui gaspille | @thm-ri-lisser |
+| L'Algérie est-elle ricardienne ? | les soldes ne le disent pas | le pétrole bouge tout | @tbl-ri-algerie |
+
+: Les résultats du chapitre et leurs conditions {#tbl-ri-synthese tbl-colwidths="[27,30,25,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Une fois les achats décidés, l'impôt a un total. L'État n'en choisit que la date.
+- Ne jamais rembourser, c'est payer toujours.
+- La vraie facture, ce sont les achats.
+- Une baisse d'impôt à crédit est un prêt. Il aide ceux à qui la banque ne prête pas.
+- La dette sert à étaler un malheur, pas à payer une habitude.
+:::
+
+**Retour au problème.** Les quatre amis avaient chacun trouvé une pièce. Yamina a dit le théorème : il faudra le rendre. Karim est le cas du mur. Nadia, qui part l'an prochain, est la seule que le ministre enrichit vraiment. Et Samia range son crayon. Elle place $42$. Elle n'est pas plus riche. Elle est prévenue.
+
+**Ce qui n'est pas établi.** Tout repose sur une petite phrase : « l'État tient son budget ». Nous avons supposé qu'il rembourse, ou qu'il paie l'intérêt pour toujours. Et s'il n'y arrive pas ? Et si l'intérêt court plus vite que le pays ? Jusqu'où un État peut-il s'endetter ? C'est l'objet du chapitre 6.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-ri-questions}
+
+1. Pourquoi Samia garde-t-elle presque toute la prime du directeur, et **toute** la baisse d'impôt ?
+2. L'État ne rembourse jamais. Le théorème tombe-t-il ?
+3. « D'après Ricardo, construire une école ne sert à rien. » Qu'en penser ?
+4. Karim reçoit $5$, ou $42$. Pourquoi ne réagit-il pas de la même façon ?
+5. Un État doit réparer les dégâts d'une inondation. Faut-il augmenter l'impôt cette année ?
+6. En Algérie, les deux soldes ne sont pas le miroir l'un de l'autre. Le théorème est-il faux ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. La prime l'enrichit un peu : elle en dépense le revenu. La baisse d'impôt ne l'enrichit pas du tout : elle la doit.
+2. Non. Il paie l'intérêt pour toujours, et cela vaut exactement la dette.
+3. C'est un contresens. Le théorème ne parle pas des achats. Il dit seulement que les payer plus tard ne les rend pas moins chers.
+4. Avec $5$, il est encore contre le mur. Avec $42$, il a atteint ce qu'il voulait dépenser. Il met le reste de côté pour l'impôt.
+5. Un peu, et pour longtemps. L'emprunt étale le coût et évite un impôt brutal.
+6. On ne peut pas le dire. Le prix du pétrole bouge les deux soldes, et l'État change aussi ses achats.
+
+## Exercices corrigés {#sec-ri-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-ri-t1}
+## Un seul budget pour deux
+
+Sur deux périodes, écrire le budget d'un ménage qui paie tout l'impôt, et celui de l'État. Éliminer les impôts. Que voit-on ? Interpréter $G_1 + G_2/R$.
+:::
+
+**Solution.** Ménage : $C_1 + C_2/R = Y_1 - T_1 + (Y_2 - T_2)/R$. État : $T_1 + T_2/R = G_1 + G_2/R$. On remplace : $C_1 + C_2/R = Y_1 + Y_2/R - (G_1 + G_2/R)$. Ni $T_1$, ni $T_2$, ni la dette. Tout se passe comme si le ménage achetait lui-même les biens de l'État. $G_1 + G_2/R$ est la vraie charge publique.
+
+::: {#exr-ri-t2}
+## Jamais remboursée
+
+L'État baisse l'impôt de $D$ à la date $0$, puis lève chaque année, à partir de la date $1$, ce qu'il faut pour que sa dette ne bouge plus. Trouver cet impôt, et vérifier l'équivalence. La dette tient-elle le budget au sens de la @def-ri-budget ?
+:::
+
+**Solution.** $B_1 = R\,D$. On veut $R\,(B_1 - x) = B_1$, donc $x = B_1\,(1 - 1/R) = R\,D\,\dfrac{r}{1 + r} = r\,D$. En dinars d'aujourd'hui : $r\,D \sum_{t \geq 1} R^{-t} = r\,D/r = D$. La dette $B_t = R\,D$ est constante, donc $B_t/R^t$ tend vers $0$ : le budget est tenu.
+
+::: {#exr-ri-t3}
+## Un État qui emprunte mieux que vous
+
+Un ménage est **déjà** emprunteur, au taux $r_e > r$. L'État baisse son impôt de $D$, et le relève demain de $(1 + r)\,D$. On suppose qu'il reste emprunteur. De combien sa richesse augmente-t-elle ?
+:::
+
+**Solution.** Il compte demain avec son propre taux : $D - \dfrac{(1 + r)\,D}{1 + r_e} = \dfrac{r_e - r}{1 + r_e}\,D > 0$. Il rembourse la banque chère avec l'argent bon marché de l'État. Même sans mur, un simple **écart de taux** suffit à faire tomber le théorème.
+
+::: {#exr-ri-t4}
+## L'école qui remplace
+
+Une unité d'achats publics remplace $a$ unités d'achats privés, avec $0 \leq a \leq 1$ : la satisfaction dépend de $c = C + a\,G$. On garde le reste du @thm-ri-depense. Pour des achats $\Delta G$ faits une fois, trouver $\Delta C$ aujourd'hui, et la hausse de la dépense totale. Que donnent $a = 0$ et $a = 1$ ?
+:::
+
+**Solution.** Le budget donne $\sum c_t/R^t = W + a \sum G_t/R^t$, où $W$ baisse de $\Delta G$. Le total baisse donc de $(1 - a)\,\Delta G$, et $c$ baisse de $\kappa\,(1 - a)\,\Delta G$, avec $\kappa = r/(1 + r)$. Aujourd'hui, $\Delta C = \Delta c - a\,\Delta G = -\bigl(\kappa\,(1 - a) + a\bigr)\,\Delta G$. La dépense totale monte de $(1 - a)(1 - \kappa)\,\Delta G$. Si $a = 0$, c'est le théorème. Si $a = 1$, un repas à la cantine remplace un repas à la maison : la dépense ne change pas.
+
+::: {#exr-ri-t5}
+## Une taxe sur les achats
+
+L'impôt n'est plus forfaitaire. C'est une taxe $\tau_t$ sur la consommation : le ménage paie $(1 + \tau_t)\,C_t$. Écrire l'équation d'Euler. L'État baisse $\tau_1$ et relève $\tau_2$, à recettes égales. Le théorème tient-il ?
+:::
+
+**Solution.** Un dinar retiré aujourd'hui enlève $\dfrac{1}{1 + \tau_1}$ de consommation, et en rend $\dfrac{R}{1 + \tau_2}$ demain : $\dfrac{u'(C_1)}{1 + \tau_1} = \beta R\,\dfrac{u'(C_2)}{1 + \tau_2}$. Si $\tau_1$ baisse et $\tau_2$ monte, aujourd'hui est en **promotion**. $C_1$ monte. Le théorème tombe, même pour Samia. Une baisse de la taxe, limitée dans le temps, relance plus qu'un chèque : elle agit comme des soldes.
+
+::: {#exr-ri-t6}
+## Qui recevra la facture ?
+
+La baisse d'impôt est $D$. Demain, l'impôt de chaque ménage sera $R\,D\,(1 + \varepsilon)$, où $\varepsilon$ est un hasard de moyenne nulle. On suppose $u'$ strictement convexe. Le ménage place et emprunte librement. Montrer que la baisse d'impôt **réduit** sa consommation d'aujourd'hui.
+:::
+
+**Solution.** Si le ménage garde son ancien $C_1$, il place $D$ de plus, et son $C_2$ devient $C_2 - R\,D\,\varepsilon$, de même moyenne. Comme $u'$ est strictement convexe, $\mathbb{E}\,u'(C_2 - R\,D\,\varepsilon) > u'(C_2)$ (inégalité de Jensen). Donc $u'(C_1) < \beta R\,\mathbb{E}\,u'$ : il gagne à déplacer encore un dinar vers demain, et $C_1$ baisse. Une dette dont personne ne sait qui la paiera **fait peur**. C'est le contraire d'une relance.
+
+::: {#exr-ri-t7}
+## Le prix des à-coups
+
+Avec les notations du @thm-ri-lisser, montrer que le gaspillage de trop d'un calendrier $(T_t)$ est $\dfrac{\kappa_0}{2} \sum_t \dfrac{(T_t - \bar T)^2}{R^t}$. Que devient-il si tous les écarts doublent ?
+:::
+
+**Solution.** C'est la dernière ligne de la preuve : la différence des deux sommes est $\sum e_t^2/R^t$, avec $e_t = T_t - \bar T$. On multiplie par $\kappa_0/2$. Si les écarts doublent, il est multiplié par **quatre**. Deux petits à-coups coûtent deux fois moins qu'un grand.
+
+::: {#exr-ri-t8}
+## Laisser quelque chose, ou rien
+
+Des parents consomment $C_p$ et laissent $L \geq 0$ à leurs enfants, qui consomment $Y_e + R\,L$. Les parents cherchent le plus grand $u(C_p) + \beta\,u(C_e)$, et ont $Y_p$. À quelle condition laissent-ils quelque chose ? Relier au @thm-ri-mur. Qui dépense une baisse d'impôt que paieront les enfants ?
+:::
+
+**Solution.** Ils laissent quelque chose si le premier dinar laissé vaut la peine : $u'(Y_p) < \beta R\,u'(Y_e)$. Avec $\beta R = 1$, cela veut dire $Y_p > Y_e$ : les parents sont plus riches que ne le seront les enfants. Sinon $L = 0$ : c'est le mur, avec $Y_1 = Y_p$ et $Y_2 = Y_e$. Dans un pays qui grandit vite, les enfants seront plus riches, beaucoup de parents ne laissent rien, et ce sont eux qui dépensent la baisse. Le théorème est donc plus proche du vrai dans un pays riche qui grandit peu.
+
+::: {#exr-ri-t9}
+## Un déficit, deux lectures
+
+On observe $\Delta S_{\text{privée}}$ et $\Delta S_{\text{État}}$. Avec la matrice de la @sec-ri-resiste, calculer leur rapport pour une baisse d'impôt, puis pour des achats faits une fois. Un chercheur trouve $-0{,}05$ et conclut : « le théorème est faux ». Que lui répondre ?
+:::
+
+**Solution.** Baisse d'impôt : $-(1 - \lambda)$. Achats : $-(1 - \lambda)\,\kappa$. Avec $\lambda = 0$, le théorème est **vrai**, et le second rapport vaut $-0{,}048$. Le chercheur a peut-être observé des achats, dans un monde parfaitement ricardien. Le rapport des deux soldes ne teste rien, tant que l'on ne sait pas ce que l'État a fait.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-ri-n1}
+## Le ministre, sur deux périodes
+
+$G_1 = G_2 = 150$, $r = 4\,\%$. L'État ne doit rien au départ. Il lève $T_1 = 125$. Calculer la dette au début de la période $2$, puis $T_2$. Vérifier le budget.
+:::
+
+**Solution.** Il emprunte $25$, et doit $26$. $T_2 = 150 + 26 = 176$. Vérification : $125 + 176/1{,}04 = 294{,}2$, et $150 + 150/1{,}04 = 294{,}2$.
+
+::: {#exr-ri-n2}
+## Un ménage, deux calendriers
+
+Un ménage gagne $400$, puis $360$, avant l'impôt de l'@exr-ri-n1. $\beta = 1/1{,}04$. Calculer sa consommation et son épargne avec $T = (150\,;150)$, puis avec $(125\,;176)$.
+:::
+
+**Solution.** Premier cas : il reste $(250\,;210)$, $W = 250 + 201{,}9 = 451{,}9$, et $C = 451{,}9/1{,}9615 = 230{,}4$. Il épargne $19{,}6$. Second cas : $(275\,;184)$, $W = 275 + 176{,}9 = 451{,}9$, $C = 230{,}4$. Il épargne $44{,}6$ : exactement $25$ de plus.
+
+::: {#exr-ri-n3}
+## Petites et grandes aides
+
+Un ménage a $80$ aujourd'hui et $126$ demain, après l'impôt. $r = 5\,\%$, $\beta R = 1$, aucun crédit. Calculer $C^*$. Que dépense-t-il d'une baisse d'impôt de $10$ ? De $30$ ? L'État a $30$ à distribuer entre trois ménages comme lui, ou à un seul. Que vaut-il mieux pour relancer ?
+:::
+
+**Solution.** $W = 80 + 120 = 200$ et $C^* = 200/1{,}952 = 102{,}4$. De $10$ : tout. De $30$ : $22{,}4$. Trois aides de $10$ font dépenser $30$. Une seule de $30$ fait dépenser $22{,}4$. Il vaut mieux partager.
+
+::: {#exr-ri-n4}
+## Combien d'années ?
+
+Une guerre coûte $20$ millions, à $5\,\%$. L'État emprunte, et lève $1{,}5$ million par an, au début de chaque année à partir de la prochaine. En combien d'années la dette est-elle éteinte ? Que vaut ce calendrier en dinars d'aujourd'hui ?
+:::
+
+**Solution.** Il faut $1{,}5 \times \dfrac{1 - 1{,}05^{-N}}{0{,}05} = 20$, donc $1{,}05^{-N} = 1 - 2/3 = 1/3$ et $N = \ln 3/\ln 1{,}05 = 22{,}5$ ans. En dinars d'aujourd'hui, il vaut $20$, par construction. C'est le même nombre d'années que la prime de Samia, mangée à $3$ par an (@exm-cd-trop). Une dette est une prime à l'envers.
+
+::: {#exr-ri-n5}
+## Le stade et les infirmières
+
+$r = 4\,\%$, horizon sans fin, $\beta R = 1$. L'État construit un stade qui coûte $78$, une seule fois. Ou il recrute des infirmières pour $78$ par an, pour toujours. Dans le @thm-ri-depense, de combien $C$ et $C + G$ changent-elles ? Laquelle des deux dépenses est la meilleure ?
+:::
+
+**Solution.** $\kappa = 0{,}04/1{,}04 = 1/26$. Stade : $C$ baisse de $3$, et $C + G$ monte de $75$. Infirmières : $C$ baisse de $78$, et $C + G$ ne change pas. Le stade relance plus. Le théorème ne dit pas qu'il est meilleur : il ne mesure pas la santé.
+
+::: {#exr-ri-n6}
+## Un pays jeune
+
+Le nombre de contribuables grandit de $2\,\%$ par an, par de nouvelles familles. L'État baisse l'impôt de $100$, et se rembourse dans $30$ ans. $r = 5\,\%$. Calculer le vrai cadeau, et la hausse de la consommation. Et si la population ne grandit pas ?
+:::
+
+**Solution.** $1{,}02^{-30} = 0{,}552$. Le cadeau vaut $100 \times 0{,}448 = 44{,}8$. La consommation monte de $44{,}8/21 = 2{,}1$ par an. Si $n = 0$ : rien. Un pays jeune peut envoyer une partie de la facture à ceux qui arrivent. Un pays qui vieillit ne le peut plus.
+
+::: {#exr-ri-n7}
+## Une année de pétrole cher
+
+Un État achète $100$ par an, pour toujours. Il ne doit rien. Cette année, le pétrole lui rapporte $63$, une seule fois. $r = 5\,\%$. Quel impôt régulier doit-il lever ? Que met-il sur son livret cette année ? Que vaudrait l'impôt si le pétrole rapportait $63$ chaque année ?
+:::
+
+**Solution.** Le total à lever baisse de $63$ : $\bar T = 100 - 63/21 = 97$. Cette année, il reçoit $97 + 63 = 160$, achète pour $100$, et place $60$. Si le pétrole durait toujours : $100 - 63 = 37$. Toute la difficulté est de savoir dans lequel des deux cas on se trouve. C'est l'histoire du Fonds de régulation des recettes.
+
+::: {#exr-ri-n8}
+## Lire le tableau
+
+Avec le @tbl-ri-algerie, calculer la variation des trois soldes entre 2006 et 2009, puis entre 2024 et 2025. Vérifier que les variations s'ajoutent. Le théorème explique-t-il l'une des deux ?
+:::
+
+**Solution.** 2006–2009 : État $-19{,}4$ ; les autres $-3{,}8$ ; pays $-23{,}2$. La somme est juste. Tout baisse : c'est le prix du pétrole. 2024–2025 : État $+3{,}5$ ; les autres $-11{,}3$ ; pays $-7{,}8$. Les signes sont opposés, comme dans le théorème, mais les autres bougent **trois fois** plus. Il s'est donc passé autre chose.
+
+```{=latex}
+\needspace{10\baselineskip}
+```
+
+::: {#exr-ri-n9}
+## Deviner $\lambda$
+
+L'État distribue $60$ milliards, à crédit. On estime que la consommation a augmenté de $24$ milliards dans l'année. Avec la première colonne de la matrice, que vaut $\lambda$ ? De combien l'épargne du pays change-t-elle ? Si l'aide avait été réservée aux ménages contre le mur, et assez petite pour chacun, quel montant aurait suffi ?
+:::
+
+**Solution.** $\lambda = 24/60 = 0{,}4$. L'épargne du pays baisse de $24$ milliards. Réservée à ces ménages, une aide de $24$ milliards aurait donné la même consommation, avec une dette de $36$ milliards en moins. Encore faut-il savoir les trouver, et cela aussi coûte.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-ri-s1}
+## Sujet A : la baisse d'impôt
+
+Il y a deux périodes, $r = 10\,\%$ et $\beta R = 1$. Après l'impôt, il reste à Nadia $160$, puis $55$. À son frère, $55$, puis $160$. L'État baisse l'impôt de chacun de $21$ aujourd'hui, et le relève demain. Ses achats ne changent pas.
+
+1. De combien l'impôt de demain augmente-t-il ? Quel est le nouveau revenu de Nadia ?
+2. Calculer la consommation et l'épargne de Nadia, avant et après. Conclure.
+3. Le frère ne peut pas emprunter. Calculer $C^*$, puis sa consommation avant et après.
+4. Et si la baisse était de $60$ pour chacun ?
+5. Le ministre veut relancer la consommation avec le moins de dette possible. Le conseiller en trois lignes.
+:::
+
+**Solution.**
+
+1. De $21 \times 1{,}1 = 23{,}1$. Nadia a $181$, puis $31{,}9$.
+2. Avant : $W = 160 + 50 = 210$, $C = 210/1{,}909 = 110$, $S = 50$. Après : $W = 181 + 29 = 210$, $C = 110$, $S = 71$. Elle épargne $21$ de plus : le théorème est vérifié.
+3. $C^* = (55 + 145{,}5)/1{,}909 = 105$. Avant : $55$. Après : $76$. Il dépense tout.
+4. Il pourrait dépenser $115$. Il s'arrête à $105$ : $50$ de plus, et il garde $10$. Nadia ne change rien.
+5. Ne rien donner à Nadia, qui placerait tout. Aider le frère, et ceux qui lui ressemblent, sans dépasser ce qui les amène à $C^*$. Un crédit public à $10\,\%$ ferait le même travail.
+
+::: {#exr-ri-s2}
+## Sujet B : payer un barrage
+
+L'horizon est sans fin, $r = 4\,\%$ et $\beta R = 1$. L'État achète $100$ par an, et ne doit rien. Il construit un barrage qui coûte $52$, cette année seulement.
+
+1. Écrire le budget de l'État dans le temps. Trouver l'impôt régulier qui paie tout.
+2. Démontrer que cet impôt est celui qui gaspille le moins, si un impôt $T$ gaspille $\frac{\kappa_0}{2} T^2$.
+3. Tous les ménages suivent le @thm-ri-equivalence. De combien la consommation change-t-elle cette année, si l'État emprunte ? S'il lève $152$ tout de suite ?
+4. On ajoute de nouvelles familles : le nombre de contribuables grandit de $1\,\%$ par an. L'État emprunte $52$ et se rembourse en une fois dans $25$ ans. Quel est le cadeau aux familles présentes ? Son effet sur la consommation ?
+5. « Un barrage sert cent ans. Il est juste que ceux de demain le paient aussi. » Discuter en quatre lignes.
+:::
+
+**Solution.**
+
+1. $\sum T_t/R^t = 52 + 100 \times 26 = 2\,652$. Donc $\bar T = 2\,652/26 = 102$.
+2. C'est la preuve du @thm-ri-lisser : on écrit $T_t = \bar T + e_t$, les $e_t$ ont une valeur totale nulle, et il reste $\sum e_t^2/R^t \geq 0$.
+3. Dans les deux cas, $-52/26 = -2$. La façon de payer ne compte pas.
+4. $1{,}01^{-25} = 0{,}780$. Cadeau : $52 \times 0{,}220 = 11{,}5$. La consommation monte de $11{,}5/26 = 0{,}4$ par rapport au cas précédent.
+5. L'argument est bon, et il n'est pas dans le théorème, qui ne parle pas de justice. Emprunter pour un barrage envoie aux enfants une dette **et** un barrage. Emprunter pour une fête leur envoie seulement la dette. Mais si les parents compensent par ce qu'ils laissent, l'État ne peut pas partager la facture autrement que les familles ne l'ont décidé.
