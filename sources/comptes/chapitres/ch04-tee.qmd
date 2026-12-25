@@ -1,0 +1,837 @@
+# Le tableau économique d'ensemble {#sec-te}
+
+::: {.epigraphe}
+« Ce que l'on a gagné se voit dans la rue. Ce que l'on doit se voit seulement dans un cahier. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le discours du maire {#ouverture-te .unnumbered}
+
+C'est la fête du village. Le maire monte sur une chaise.
+
+« Cette année, nous avons investi $140$ ! Un four neuf, des réserves pleines. Notre village est plus **riche**. »
+
+On applaudit. Nadia, qui travaille à la banque, n'applaudit pas. Elle a le cahier du village sous le bras.
+
+« Non, dit-elle à Yamina. Il est aussi riche que l'an dernier. Exactement. »
+
+Yamina regarde son four. Il est là, il brille.
+
+> **Le village a investi $140$. Est-il plus riche ?**
+
+La réponse courte est non. Pour le voir, il faut suivre l'argent plus loin que le PIB. Qui le reçoit ? Qui le partage ? Qui en garde ? Et qui l'a **prêté** ? Ce chapitre remplit le grand tableau, compte après compte. À la fin, il y a une seule ligne qui répond au maire.
+
+::: {.enonce titre="Le fil rouge"}
+**Le village** est celui du chapitre 1. Son PIB est $810$, en milliers de dinars. On range ses habitants en trois groupes.
+
+- **Les ménages** : Samia, Yamina, Karim, le propriétaire du local et tous les salariés. Yamina et Karim sont à leur compte : leurs commerces restent avec eux.
+- **Les sociétés** : la compagnie d'électricité.
+- **Les administrations** : la commune et son école.
+
+**Ce qu'il faut savoir de plus.** La compagnie verse $10$ de dividendes aux ménages. L'impôt sur le revenu prend $50$ aux ménages et $5$ à la compagnie. La commune verse $35$ de pensions et de bourses. Les enfants partis à l'étranger envoient $150$ à leurs familles.
+
+Ces nombres sont **fictifs**. Pour simplifier, on oublie ici les intérêts. La @sec-te-algerie emploie les comptes de l'ONS.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 1* a montré que rien ne disparaît dans un circuit, et qu'un pays qui investit plus qu'il n'épargne emprunte la différence. Ici, on **remplit** les comptes de chaque groupe. On va aussi plus loin : on passe de ce qui **bouge** dans l'année à ce que l'on **possède**.
+
+**Les moyens du chapitre.** L'addition, la soustraction, une matrice $4 \times 4$.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-te-carte donne le plan.
+
+::: {#fig-te-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-te-revenu} Partager}\\ qui reçoit\\ les 810 ?};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faTable\\[2pt]
+        \textbf{\ref*{sec-te-solde} Le tableau}\\ du revenu\\ au solde};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faHandHoldingUsd\\[2pt]
+        \textbf{\ref*{sec-te-preteurs} Prêter}\\ qui a prêté\\ à qui ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faHome\\[2pt]
+        \textbf{\ref*{sec-te-patrimoine} Posséder}\\ du flux\\ au stock};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-te-limites} Le doute}\\ lire n'est pas\\ expliquer};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-te-algerie} Algérie}\\ quatre ans\\ d'épargne};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-te-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-te-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. On partage, on dépense, on prête, et l'on regarde enfin ce que l'on possède.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1494" lieu="Venise"}
+Le moine Luca Pacioli imprime la méthode des marchands : écrire chaque opération **deux fois** [@Pacioli1494].
+:::
+
+::: {.jalon an="1952" lieu="New York"}
+Morris Copeland applique l'idée à un pays. Il suit l'argent de groupe en groupe, et même les prêts [@Copeland1952].
+:::
+
+::: {.jalon an="1999" lieu="États-Unis"}
+Wynne Godley lit les soldes des ménages américains. Il écrit que cela ne peut pas durer [@Godley1999].
+:::
+
+::: {.jalon an="2008" lieu="New York"}
+Le système des Nations unies demande des comptes complets pour chaque groupe, jusqu'aux **patrimoines** [@SCN2008].
+:::
+
+::: {.jalon an="2025" lieu="Alger"}
+L'ONS publie le chemin du PIB à l'épargne, pour le pays entier [@ONS1067].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Partager : qui reçoit les 810 ? {#sec-te-revenu}
+
+### Trois groupes
+
+Un comptable ne suit pas chaque personne. Il fait des groupes de gens qui se ressemblent.
+
+::: {#def-te-secteurs}
+## Secteur institutionnel
+
+Un **secteur institutionnel** réunit des unités qui décident de la même façon : les **ménages** (et leurs petites entreprises), les **sociétés non financières**, les **sociétés financières**, les **administrations publiques**. Le **reste du monde** réunit tous ceux qui ne résident pas dans le pays.
+:::
+
+Attention, ce ne sont pas les **branches** du chapitre 1. Une branche réunit ceux qui font la même chose. Un secteur réunit ceux qui ont la même sorte de bourse. Le pain de Yamina est dans la branche « boulangerie », et son revenu dans le secteur « ménages ».
+
+### Deux partages
+
+On partage une première fois ceux qui ont **produit** : salaires, impôts sur la production, revenu mixte, dividendes. C'est le partage **primaire**. Puis on partage une seconde fois, sans rien demander en échange : impôt sur le revenu, pensions, argent des émigrés. Il reste le revenu **disponible**.
+
+::: {#exm-te-partage}
+## Du PIB au revenu de chacun
+
+(Le fil rouge.) Le chapitre 1 a donné $270$ de salaires, $70$ d'impôts sur la production et les produits, $440$ de revenu mixte et $30$ d'excédent pour la compagnie. Calculer le revenu primaire, puis le revenu disponible de chaque secteur.
+:::
+
+**Résolution.** *Le revenu primaire.* Ménages : $270 + 440 + 10 = 720$. Compagnie : $30 - 10 = 20$. Commune : $70$. Total : $810$.
+
+*Le revenu disponible.* Ménages : $720 - 50 + 35 + 150 = 855$. Compagnie : $20 - 5 = 15$. Commune : $70 + 55 - 35 = 90$. Total : $960$.
+
+**Résultat.** Le total est passé de $810$ à $960$. Les $150$ de plus viennent de l'étranger. Tout le reste a changé de poche.
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#prp-te-partage}
+## Partager ne crée rien
+
+La somme des revenus disponibles de tous les secteurs résidents est égale au PIB, plus ce que le pays reçoit de l'étranger **sans contrepartie de production** (revenus et transferts), moins ce qu'il lui verse. Aucun impôt, aucune pension, aucun dividende versé entre résidents ne la change.
+:::
+
+::: {.proof}
+Les revenus nés de la production forment le PIB, d'après le @thm-cp-trois. Un versement entre deux résidents est enlevé à l'un et ajouté à l'autre : dans la somme, il fait zéro. Un versement de l'étranger n'est ajouté qu'une fois, car celui qui le verse n'est pas dans la somme.
+:::
+
+On peut donc être **pour** ou **contre** un impôt sans se tromper de débat. L'impôt décide de qui aura l'argent. Il ne décide pas, dans l'année, de combien il y en a. (Plus tard, il peut changer ce que les gens produisent. C'est une autre question.)
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Le tableau : du revenu au solde {#sec-te-solde}
+
+### Une colonne pour chacun
+
+On continue. Chaque secteur consomme, puis épargne. Avec son épargne, il investit. S'il lui en reste, il prête. S'il lui en manque, il emprunte. On écrit tout dans un seul tableau.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+| | Ménages | Sociétés | Admin. | **Village** | Reste du monde |
+|:--|--:|--:|--:|--:|--:|
+| Revenu primaire | $720$ | $20$ | $70$ | $\mathbf{810}$ | |
+| Impôt sur le revenu | $-50$ | $-5$ | $+55$ | $0$ | |
+| Pensions et bourses | $+35$ | | $-35$ | $0$ | |
+| Argent des émigrés | $+150$ | | | $+150$ | $-150$ |
+| **Revenu disponible** | $\mathbf{855}$ | $\mathbf{15}$ | $\mathbf{90}$ | $\mathbf{960}$ | |
+| Consommation | $-790$ | | $-110$ | $-900$ | |
+| **Épargne** | $\mathbf{65}$ | $\mathbf{15}$ | $\mathbf{-20}$ | $\mathbf{60}$ | |
+| Four et réserves | $-140$ | | | $-140$ | |
+| Importations | | | | | $+230$ |
+| **Solde** | $\mathbf{-75}$ | $\mathbf{+15}$ | $\mathbf{-20}$ | $\mathbf{-80}$ | $\mathbf{+80}$ |
+
+: Le tableau économique d'ensemble du village, simplifié {#tbl-te-village tbl-colwidths="[25,14,14,13,15,19]"}
+
+Le tableau officiel a deux côtés, « emplois » et « ressources », et bien plus de lignes. Mais c'est le même chemin. Chaque ligne en gras s'appelle un **solde comptable** : c'est ce qui reste d'un compte, et ce avec quoi commence le suivant.
+
+::: {#def-te-solde}
+## Épargne, capacité, besoin
+
+L'**épargne** est la partie du revenu disponible qui n'est pas consommée. Le **solde** final est l'épargne moins l'investissement et la variation des stocks. S'il est positif, on dit que le secteur a une **capacité de financement** : il peut prêter. S'il est négatif, il a un **besoin de financement** : il doit emprunter, ou vendre ce qu'il a.
+:::
+
+::: {#exm-te-lecture}
+## Lire une colonne, lire une ligne
+
+Lire la colonne « Administrations » et la ligne « Solde ». Vérifier la dernière case de deux façons.
+:::
+
+**Résolution.** *La colonne.* La commune reçoit $70$ d'impôts sur la production, $55$ d'impôt sur le revenu, et verse $35$ : il lui reste $90$. L'école coûte $110$. Elle finit avec $-20$.
+
+*La ligne.* $-75 + 15 - 20 = -80$ pour le village. Et le reste du monde ? Il a vendu pour $230$, et donné $150$ : il lui reste $80$. C'est l'autre côté du même nombre.
+
+**Résultat.** Le village a dépensé $80$ de plus que ce qu'il a reçu. Quelqu'un, ailleurs, a accepté d'attendre. Voilà la première partie de la réponse au maire : le four n'est pas entièrement **à nous**.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-te-miroir}
+## Le haut et le bas
+
+On note $b_i$ le solde du secteur $i$ : ce qu'il a reçu, moins ce qu'il a dépensé, consommation et investissement compris.
+
+1. Dans l'année, $b_i$ est égal à la hausse de ses créances (dépôts, prêts, billets) moins la hausse de ses dettes.
+2. La somme des soldes de tous les secteurs, **reste du monde compris**, est nulle.
+3. Le solde du pays est donc l'opposé de celui du reste du monde.
+:::
+
+::: {.proof}
+*Point 1.* L'argent reçu et non dépensé est quelque part : en billets, en dépôt, prêté, ou employé à rembourser. L'argent dépensé et non reçu vient d'un emprunt, ou d'une réserve. C'est exactement la variation des créances moins celle des dettes.
+
+*Point 2.* Toute recette d'un secteur est la dépense d'un autre, ou du même. Dans la somme de tous les soldes, chaque versement est compté une fois avec $+$ et une fois avec $-$.
+
+*Point 3.* On sépare les résidents du reste du monde dans la somme du point 2.
+:::
+
+Le point 1 est précieux. On peut calculer le solde des ménages par le **haut**, avec les marchés et les salaires. On peut aussi le calculer par le **bas**, avec les livres des banques. Ce sont deux enquêtes différentes. Si elles ne se rejoignent pas, on sait qu'il manque quelque chose.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Prêter : qui a prêté à qui ? {#sec-te-preteurs}
+
+### La banque entre en scène
+
+Les ménages ont besoin de $75$. La commune, de $20$. La compagnie a $15$ de trop, et le reste du monde $80$. Le compte est bon : $95$ d'un côté, $95$ de l'autre.
+
+Mais la compagnie n'est pas allée frapper chez Yamina. Tout passe par la **banque**. Et les ménages ne sont pas tous pareils : Yamina a emprunté $100$, pendant que d'autres familles ont déposé $25$.
+
+On range les prêts nouveaux dans une matrice. La case $(i, j)$ dit ce que $i$ a prêté à $j$ dans l'année. L'ordre est : ménages et compagnie, commune, banque, reste du monde.
+$$F = \begin{pmatrix} 0 & 0 & 40 & 0 \\ 0 & 0 & 0 & 0 \\ 100 & 20 & 0 & 0 \\ 0 & 0 & 80 & 0 \end{pmatrix}$$
+La somme d'une **ligne** donne les créances nouvelles, celle d'une **colonne** les dettes nouvelles. Pour la banque, la ligne fait $120$ et la colonne $120$ : elle n'a rien gardé. Pour les ménages et la compagnie : $40 - 100 = -60$, et c'est bien $-75 + 15$.
+
+```{=latex}
+\needspace{21\baselineskip}
+```
+
+::: {#prp-te-banque}
+## Peu de soldes, beaucoup de dettes
+
+Les soldes $b_1, \dots, b_n$ sont donnés, et leur somme est nulle.
+
+1. Le total des prêts nouveaux ne peut pas être plus petit que la somme des soldes positifs, $B = \sum_{b_i > 0} b_i$.
+2. Ce minimum peut être atteint : ceux qui ont trop prêtent directement à ceux qui manquent.
+3. Si tout passe par une banque, le total des prêts est au moins $2B$. Les soldes, eux, ne changent pas.
+:::
+
+::: {.proof}
+*Point 1.* Un secteur de solde $b_i > 0$ prête au moins $b_i$, car ses créances augmentent de $b_i$ **plus** ses dettes nouvelles. On additionne sur ces secteurs.
+
+*Point 2.* La somme des soldes négatifs est $-B$. On distribue les $B$ dinars aux emprunteurs, l'un après l'autre, jusqu'à épuiser chaque besoin.
+
+*Point 3.* Chaque dinar est prêté deux fois : à la banque, puis par la banque.
+:::
+
+::: {#exm-te-banque}
+## Compter les papiers
+
+Dans le village, calculer le total des prêts nouveaux, et le comparer au minimum.
+:::
+
+**Résolution.** Le minimum est $15 + 80 = 95$. Le total de la matrice est $40 + 100 + 20 + 80 = 240$.
+
+**Résultat.** Deux fois et demie le minimum. Une partie vient de la banque, qui double chaque prêt. Une autre vient des ménages, qui prêtent d'une main et empruntent de l'autre.
+
+La leçon sert souvent. « La dette du pays a **explosé** » peut vouloir dire deux choses. Ou bien le pays dépense plus qu'il ne gagne. Ou bien les gens se prêtent davantage **entre eux**. Dans le second cas, le pays n'est pas plus pauvre. Mais il y a plus de promesses, donc plus de façons de ne pas les tenir.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Posséder : du flux au stock {#sec-te-patrimoine}
+
+### Une photo, un film, une photo
+
+Tout ce qui précède est un **film** : ce qui a bougé dans l'année. Pour savoir si l'on est riche, il faut une **photo** : ce que l'on possède, moins ce que l'on doit, un jour précis.
+
+::: {#def-te-patrimoine}
+## Patrimoine
+
+Le **patrimoine** (ou richesse nette) d'un secteur est la valeur de ses biens (maisons, machines, terres, réserves), plus ses créances, moins ses dettes.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+| Le 1er janvier | Ménages | Sociétés | Admin. | Banque | **Village** |
+|:--|--:|--:|--:|--:|--:|
+| Biens | $600$ | $300$ | $150$ | $0$ | $\mathbf{1\,050}$ |
+| Créances | $100$ | $40$ | $0$ | $230$ | $370$ |
+| Dettes | $-60$ | $-120$ | $-50$ | $-230$ | $-460$ |
+| **Patrimoine** | $\mathbf{640}$ | $\mathbf{220}$ | $\mathbf{100}$ | $\mathbf{0}$ | $\mathbf{960}$ |
+
+: Ce que le village possède, avant l'année {#tbl-te-debut tbl-colwidths="[24,16,15,14,15,16]"}
+
+La banque doit $140$ aux déposants et $90$ à l'étranger. Regardez la dernière colonne : les créances et les dettes ne s'annulent pas tout à fait. Il manque $90$, et ce sont justement les $90$ dus à l'étranger.
+
+Il faut encore une chose. Dans l'année, les machines **s'usent** : $30$ chez les ménages, $20$ à la compagnie, $10$ à l'école. En tout, $60$.
+
+```{=latex}
+\needspace{27\baselineskip}
+```
+
+::: {#thm-te-stock}
+## Du film à la photo
+
+On note $S$ l'épargne d'un secteur (brute), $U$ l'usure de ses biens, et $R$ la hausse de valeur de ce qu'il possède déjà, moins celle de ce qu'il doit.
+
+1. Entre le début et la fin de l'année, son patrimoine varie de $S - U + R$ (sans don de capital).
+2. Le patrimoine d'un pays est égal à la valeur de ses **biens**, plus ses créances sur l'étranger, moins ses dettes envers l'étranger. Les dettes entre résidents n'y comptent pas.
+:::
+
+::: {.proof}
+*Point 1.* Les biens varient de l'investissement $I$ (réserves comprises), moins l'usure $U$. D'après le @thm-te-miroir, les créances moins les dettes varient du solde $S - I$. La somme est $S - U$. On ajoute les changements de prix, $R$.
+
+*Point 2.* On additionne les patrimoines de tous les résidents. Une dette entre deux résidents est la créance de l'autre : elle disparaît. Il ne reste que les biens, et les créances et dettes dont l'autre bout est à l'étranger.
+:::
+
+L'investissement n'apparaît **pas** dans le résultat du point 1. Voilà la surprise. Investir transforme de l'argent en machine. Cela ne rend pas plus riche. Ce qui rend plus riche, c'est d'**épargner** plus que l'on n'use.
+
+::: {#exm-te-maire}
+## La réponse au maire
+
+Calculer le patrimoine de chacun à la fin de l'année, sans changement de prix. Vérifier avec les biens et les dettes.
+:::
+
+**Résolution.** *Par le théorème.* Ménages : $640 + 65 - 30 = 675$. Compagnie : $220 + 15 - 20 = 215$. Commune : $100 - 20 - 10 = 70$. Village : $675 + 215 + 70 = 960$.
+
+*Par la photo.* Les biens : $1\,050 + 140 - 60 = 1\,130$. La dette envers l'étranger : $90 + 80 = 170$. Il reste $1\,130 - 170 = 960$.
+
+**Résultat.** $960$ avant, $960$ après. Nadia avait raison. Sur les $140$ investis, $80$ sont empruntés, et $60$ remplacent ce qui s'est usé. Il ne reste rien.
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+::: {#prp-te-net}
+## L'épargne qui compte est nette
+
+On appelle **épargne nette** $S^n = S - U$. À prix constants :
+
+1. le patrimoine d'un pays augmente si et seulement si son épargne **nette** est positive ;
+2. un pays peut avoir une épargne brute positive, un gros investissement, et s'appauvrir.
+:::
+
+::: {.proof}
+*Point 1.* C'est le point 1 du @thm-te-stock avec $R = 0$.
+
+*Point 2.* Il suffit que $0 < S < U$. L'investissement peut être aussi grand que l'on veut, si l'étranger prête.
+:::
+
+::: {#exm-te-terrain}
+## Le terrain monte
+
+Tout est comme dans l'@exm-te-maire. Mais le prix des terrains des ménages augmente de $50$. Que devient le patrimoine du village ? Est-ce une bonne nouvelle ?
+:::
+
+**Résolution.** $R = 50$. Le patrimoine passe à $1\,010$.
+
+**Résultat.** Le village est plus riche dans le cahier. Mais il n'a pas un mètre de terrain de plus. Ceux qui en ont y gagnent, ceux qui veulent en acheter y perdent. Une partie de ce que les journaux appellent « richesse » est un changement de **prix**. C'est l'enseignement du chapitre 2, une fois de plus.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.portrait nom="Wynne Godley" dates="1926–2010" lieux="Londres, Paris, Cambridge" initiales="WG" image="images/portraits/godley.jpg" index="Godley, Wynne"}
+**Le hautbois.** Wynne Godley naît à Londres en 1926. Il étudie à Oxford, puis au Conservatoire de Paris. Il devient hautboïste professionnel. Mais il a un trac terrible. Il doit arrêter.
+
+**Les comptes.** Il entre au Trésor britannique en 1956. Il y prévoit l'économie du pays, avec les tableaux que l'on commence à peine à remplir. En 1970, il part diriger un laboratoire d'économie à Cambridge.
+
+**Un visage.** Son beau-père est le sculpteur Jacob Epstein. Il prend la tête de Godley pour modèle de son saint Michel, sur le mur de la cathédrale de Coventry. Peu d'économistes ont leur statue. Lui, il a des ailes.
+
+**Une idée fixe.** Chaque dinar doit venir de quelque part et aller quelque part. Une prévision où l'argent disparaît est fausse, même si elle est élégante.
+
+**L'avertissement.** En 1999, il regarde les comptes américains. L'État a un excédent, le pays un déficit. Donc les ménages s'endettent, chaque année davantage. Il écrit que ce n'est pas tenable.
+
+**Lien avec le chapitre.** Le @thm-te-miroir était son outil de travail.
+
+::: {.plusloin}
+Voir @Godley1999 ; sur sa vie, @GodleyTHE et @ZezzaShipman2020.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Lire n'est pas expliquer {#sec-te-limites}
+
+Ces tableaux tombent toujours juste. C'est leur force, et c'est leur piège.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="Et si l'on ouvrait la colonne des ménages ?"}
+**Une colonne trop large.** Dans nos tableaux, « les ménages » sont une seule colonne. Samia, Karim et le propriétaire du local y sont mélangés. Le pays peut s'enrichir sans que la moitié des gens le sente.
+
+**Le travail.** Thomas Piketty, Emmanuel Saez et Gabriel Zucman partagent le revenu national des États-Unis entre **tous** les adultes, depuis 1913. Ils réunissent les impôts, les enquêtes et les comptes nationaux. À la fin, l'addition redonne exactement le total du pays.
+
+**Ce qu'ils trouvent.** De 1980 à 2014, le revenu moyen par adulte, avant impôt, a monté de $60\,\%$. Celui de la moitié la plus modeste n'a presque pas bougé. Les deux phrases décrivent le même pays, avec les mêmes comptes.
+
+**Ce qui se discute.** Une part de ce revenu n'est dans aucune déclaration. Il faut décider à qui la donner, et d'autres économistes font d'autres choix. Mais la règle est la bonne : une étude des inégalités doit retomber sur le total.
+
+::: {.plusloin}
+Voir @PikettySaezZucman2018.
+:::
+:::
+
+::: {.critique titre="Peut-on prévoir une crise avec des additions ?"}
+**La thèse.** Après 2008, on a beaucoup dit : « Personne ne l'avait vu venir. » Dirk Bezemer répond que si. Plusieurs économistes avaient prévenu, dont Godley. Leur point commun : ils suivaient les dettes de chaque secteur, avec des comptes qui se ferment [@Bezemer2009].
+
+**L'objection.** Une identité est toujours vraie, avant une crise comme après. Elle ne dit pas ce qui **cause** quoi. « Les ménages s'endettent parce que l'État épargne », ou l'inverse ? Le tableau est le même.
+
+**Une prudence de plus.** On cite ceux qui ont eu raison. Il faudrait compter aussi leurs avertissements qui n'ont rien annoncé. Godley était connu pour son pessimisme.
+
+**Ce que l'on peut garder.** Le tableau ne prévoit pas. Il **interdit**. Il montre qu'un scénario où tout le monde se désendette en même temps, sans que personne d'autre ne s'endette, est impossible. C'est déjà beaucoup.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie est-elle plus riche ? {#sec-te-algerie}
+
+### Du PIB au solde
+
+L'ONS publie, pour le pays entier, le chemin du PIB à l'épargne. Nous y avons ajouté l'investissement, qui est ailleurs dans la même publication.
+
+::: {.donnees titre="Quatre années, une colonne"}
+
+| | 2021 | 2022 | 2023 | 2024 |
+|:--|--:|--:|--:|--:|
+| PIB | $25\,153{,}2$ | $32\,031{,}5$ | $33\,678{,}7$ | $36\,103{,}5$ |
+| Revenus avec l'étranger | $-492{,}0$ | $-746{,}8$ | $-487{,}0$ | $-682{,}8$ |
+| Transferts avec l'étranger | $+349{,}4$ | $+377{,}2$ | $+354{,}0$ | $+342{,}1$ |
+| **Revenu disponible** | $\mathbf{25\,010{,}6}$ | $\mathbf{31\,661{,}8}$ | $\mathbf{33\,545{,}7}$ | $\mathbf{35\,762{,}8}$ |
+| Consommation | $-15\,293{,}7$ | $-17\,460{,}0$ | $-19\,716{,}5$ | $-21\,420{,}8$ |
+| **Épargne** | $\mathbf{9\,716{,}9}$ | $\mathbf{14\,201{,}8}$ | $\mathbf{13\,829{,}2}$ | $\mathbf{14\,342{,}0}$ |
+| Investissement et stocks | $-9\,846{,}5$ | $-11\,242{,}4$ | $-12\,668{,}9$ | $-14\,837{,}9$ |
+| **Solde** | $\mathbf{-129{,}6}$ | $\mathbf{+2\,959{,}4}$ | $\mathbf{+1\,160{,}4}$ | $\mathbf{-495{,}9}$ |
+
+: Le chemin du PIB au solde, en milliards de dinars courants {#tbl-te-algerie tbl-colwidths="[32,17,17,17,17]"}
+
+Source : @ONS1067. Le solde est calculé par l'auteur.
+:::
+
+::: {#exm-te-algerie}
+## Vérifier par l'autre côté
+
+Pour 2024, retrouver le solde avec les exportations ($7\,167{,}4$), les importations ($7\,322{,}6$), les revenus et les transferts. Calculer ensuite le solde cumulé des quatre années.
+:::
+
+**Résolution.** $7\,167{,}4 - 7\,322{,}6 - 682{,}8 + 342{,}1 = -495{,}9$. C'est le @thm-te-miroir, point 3. Le cumul : $-129{,}6 + 2\,959{,}4 + 1\,160{,}4 - 495{,}9 = 3\,494{,}3$ milliards.
+
+**Résultat.** En quatre ans, l'Algérie a prêté au reste du monde environ $3\,500$ milliards de plus qu'elle ne lui a emprunté. Presque tout vient de 2022, l'année où le pétrole et le gaz étaient très chers. En 2024, le signe a changé.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-te-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.7cm, y=0.00023cm, font=\small]
+  \foreach \v/\l in {0/0,5000/5\,000,10000/10\,000,15000/15\,000} {\node[left] at (-0.1,\v) {\l}; \draw[grisA!30, line width=0.3pt] (-0.1,\v) -- (3.95,\v);}
+  \foreach \i/\an/\s/\k/\d in {0/2021/9717/9847/{$-130$},1/2022/14202/11242/{$+2\,959$},2/2023/13829/12669/{$+1\,160$},3/2024/14342/14838/{$-496$}} {
+    \fill[bleuA!60] (\i+0.05,0) rectangle (\i+0.42,\s); \fill[orA!65] (\i+0.46,0) rectangle (\i+0.83,\k);
+    \node[below] at (\i+0.44,0) {\an}; \node[above, font=\small\bfseries] at (\i+0.44,15100) {\d};}
+  \draw[axe] (-0.1,0) -- (4.05,0);
+  \fill[bleuA!60] (0.9,-4300) rectangle (1.05,-3400); \node[right] at (1.05,-3850) {épargne}; \fill[orA!65] (2.0,-4300) rectangle (2.15,-3400); \node[right] at (2.15,-3850) {investissement et stocks};
+\end{tikzpicture}
+```
+
+L'épargne et l'investissement de l'Algérie, en milliards de dinars. Au-dessus : le solde. Source : ONS [@ONS1067], calculs de l'auteur.
+
+:::
+
+### L'Algérie épargne beaucoup
+
+En 2024, l'épargne fait $40\,\%$ du revenu disponible. C'est énorme. Le pays n'emprunte presque rien pour investir. Alors, est-il plus riche ?
+
+::: {#exm-te-net}
+## Brute ou nette ?
+
+Dans son tableau, l'ONS écrit « Épargne **nette** : $14\,341\,991$ » (en millions de dinars). Vérifier avec les lignes qui précèdent. L'usure a-t-elle été enlevée ? Si elle faisait $12\,\%$ du PIB, que serait l'épargne nette ?
+:::
+
+**Résolution.** $35\,762{,}8 - 14\,901{,}7 - 6\,519{,}1 = 14\,342{,}0$. Ce nombre part du revenu national **brut** disponible, et l'on n'a enlevé que la consommation. L'usure n'y est pas. C'est donc, au sens de ce chapitre, une épargne **brute**. Avec une usure de $12\,\%$ du PIB : $14\,342{,}0 - 4\,332{,}4 = 10\,009{,}6$ milliards.
+
+**Résultat.** Il resterait $28\,\%$ du PIB : l'épargne nette serait encore très positive. Le taux de $12\,\%$ est **inventé** : l'ONS ne publie pas l'usure dans ce document. Mais le nom de la ligne compte. Un lecteur pressé croirait que l'usure est déjà déduite.
+
+::: {.interpretation}
+**Ce que cela apprend.** D'après le @thm-te-stock, un pays qui épargne beaucoup plus qu'il n'use devient plus riche. L'Algérie a des routes, des logements et des machines de plus chaque année, et ne les doit presque pas à l'étranger.
+
+**La ligne qui manque.** Mais il y a un bien que le tableau oublie : le **sous-sol**. Quand on extrait un baril, on le vend, et il entre dans le PIB. Il sort aussi du patrimoine. Un comptable honnête devrait l'enlever, comme l'usure d'une machine. *Macroéconomie 3* a calculé quelle part de la rente il faudrait garder pour ne pas s'appauvrir. Sans cette ligne, on ne peut pas répondre à la question du titre.
+
+**Ce que cela ne dit pas.** Le tableau s'arrête au pays entier. L'ONS ne publie, dans ce document, ni l'épargne des ménages, ni celle des entreprises. On ne sait donc pas **qui** épargne ces $40\,\%$.
+:::
+
+::: {.attention titre="Une petite partie de la réponse"}
+Le Fonds monétaire international estime le solde des administrations à $-14{,}0\,\%$ du PIB en 2024 [@FMI2026WEO]. Le solde du pays, d'après l'ONS, est de $-1{,}4\,\%$. Par différence, les ménages et les entreprises, publiques comprises, ont ensemble $+12{,}6\,\%$. En clair : l'État dépense beaucoup plus qu'il ne reçoit, et l'argent qu'il dépense en trop reste surtout **dans le pays**. Il est sur le compte de quelqu'un d'autre. (Deux sources, deux méthodes : prenez ce nombre comme un ordre de grandeur.)
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-te-code}
+
+Les calculs sont faits. Le premier code remplit le tableau du village, puis passe du film à la photo.
+
+### En R
+
+```{r}
+#| label: te-village-r
+S3 <- c("menages", "societes", "admin")
+T <- rbind(primaire  = c(720, 20, 70),
+           impot     = c(-50, -5, 55),
+           pensions  = c(35, 0, -35),
+           emigres   = c(150, 0, 0),
+           conso     = c(-790, 0, -110),
+           invest    = c(-140, 0, 0))
+colnames(T) <- S3
+revenu  <- colSums(T[1:4, ])
+epargne <- revenu + T["conso", ]
+solde   <- epargne + T["invest", ]
+cbind(rbind(revenu, epargne, solde),
+      village = rowSums(rbind(revenu, epargne, solde)))
+
+biens <- c(600, 300, 150); net <- c(40, -80, -50)     # créances - dettes
+usure <- c(30, 20, 10)
+debut <- biens + net
+fin   <- (biens - T["invest", ] - usure) + (net + solde)
+P <- rbind(debut, fin, theoreme = debut + epargne - usure)
+cbind(P, village = rowSums(P))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: te-algerie-python
+import csv
+nom = "../code/algerie_revenu_epargne_2021_2024.csv"
+with open(nom, encoding="utf-8") as f:
+    L = list(csv.DictReader(f))
+ans = ("2021", "2022", "2023", "2024")
+pib, rev, tra, cm, ca, fb, ds, x, m = [
+    [int(l[a]) / 1000 for a in ans] for l in L]
+cumul = 0
+for i, a in enumerate(ans):
+    rnbd = pib[i] + rev[i] + tra[i]
+    s = rnbd - cm[i] - ca[i]
+    haut = s - fb[i] - ds[i]                      # par l'épargne
+    bas = x[i] - m[i] + rev[i] + tra[i]           # par la frontière
+    cumul += haut
+    print(a, "épargne", round(s, 1), " taux", round(100 * s / rnbd, 1),
+          " solde", round(haut, 1), round(bas, 1))
+print("cumul :", round(cumul, 1))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-te-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Un impôt change-t-il le revenu du pays ? | non, il change qui l'a | dans l'année, production donnée | @prp-te-partage |
+| Comment vérifier un solde ? | par le haut, puis par les banques | tout est compté | @thm-te-miroir |
+| Combien de dettes faut-il ? | au moins la somme des soldes positifs | soldes donnés | @prp-te-banque |
+| Qu'est-ce qui enrichit ? | épargner plus que l'on n'use | prix constants | @thm-te-stock |
+| Peut-on investir et s'appauvrir ? | oui, si l'étranger prête | $S < U$ | @prp-te-net |
+
+: Les résultats du chapitre et leurs conditions {#tbl-te-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Une branche réunit ceux qui font la même chose. Un secteur, ceux qui ont la même bourse.
+- Partager ne crée pas de revenu. Cela change de poche.
+- Le solde des uns est, au dinar près, l'opposé du solde des autres.
+- Investir ne rend pas plus riche. Épargner plus que l'on n'use, oui.
+- L'épargne que publie l'ONS est brute, même si elle s'appelle « nette ».
+:::
+
+**Retour au problème.** Le maire a dit vrai : on a investi $140$. Nadia aussi : on n'est pas plus riche. Le four brille, mais une partie appartient à la banque, et une autre remplace ce qui s'est usé. « Alors, demande Yamina, j'ai eu tort de l'acheter ? » Non. L'an prochain, il fera plus de pain. Un patrimoine égal peut cacher un **meilleur** patrimoine. Cela, le tableau ne le voit pas encore.
+
+**Ce qui n'est pas établi.** Nous avons compté des dinars : gagnés, partagés, prêtés. Mais derrière la ligne « salaires », il y a des gens. Certains travaillent. D'autres cherchent. D'autres ont cessé de chercher. Comment les compter, et dans quelle case les mettre ? C'est le chapitre 5.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-te-questions}
+
+1. La boulangerie de Yamina est-elle dans le secteur des sociétés ?
+2. La commune augmente les pensions, et l'impôt du même montant. Que devient le revenu disponible du village ?
+3. Un pays peut-il avoir un besoin de financement alors que tous ses secteurs intérieurs ont une capacité ?
+4. Une famille achète une vieille maison à une autre famille. Le pays a-t-il investi ?
+5. Le prix des logements double. Le pays est-il plus riche ?
+6. Une dette publique est détenue par les habitants du pays. Appauvrit-elle le pays ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Non. Yamina est à son compte : sa bourse et celle de la boulangerie n'en font qu'une. Elle est dans le secteur des ménages.
+2. Rien. Il change de poche.
+3. Non. Son solde est la somme des leurs.
+4. Non. Une maison a changé de main. Pour le pays, il n'y a pas un mur de plus. (Les frais d'agence, eux, sont une production.)
+5. En valeur, oui. En logements, non. Ceux qui en ont y gagnent, ceux qui en cherchent y perdent.
+6. Non, pas par elle-même : la dette de l'État est la créance d'autres résidents. Mais elle prépare un partage, car il faudra des impôts pour payer les intérêts.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-te-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-te-t1}
+## Réunir deux familles
+
+Deux familles ont pour soldes $b_1$ et $b_2$. La première a prêté $p$ à la seconde. On les réunit en une seule colonne. Montrer que le solde de la colonne ne dépend pas de $p$. Que perd-on en les réunissant ?
+:::
+
+**Solution.** Le prêt n'entre pas dans le solde : c'est une façon de le placer. La colonne a pour solde $b_1 + b_2$. Ses créances et ses dettes diminuent toutes deux de $p$ : le prêt devient invisible. On perd l'information que la seconde famille est fragile. Un secteur en équilibre peut cacher des gens ruinés.
+
+::: {#exr-te-t2}
+## L'épargne nette d'un pays
+
+Montrer que l'épargne nette d'un pays est égale à la hausse de ses biens (à prix constants, usure déduite), plus son solde. En déduire deux façons de placer une épargne nette.
+:::
+
+**Solution.** $S - U = (I - U) + (S - I)$. La première parenthèse est la hausse des biens, la seconde le solde. Un pays peut donc placer son épargne nette **chez lui**, en machines, ou **ailleurs**, en créances. L'Algérie de 2022 a fait les deux.
+
+::: {#exr-te-t3}
+## Une dette effacée
+
+La banque du village efface une dette de $30$ de Yamina. Décrire l'effet sur chaque patrimoine et sur celui du village. Et si la dette effacée était celle de la banque envers l'étranger ?
+:::
+
+**Solution.** Yamina gagne $30$, la banque perd $30$ de créance : son patrimoine devient $-30$. Le village ne change pas. Si c'est l'étranger qui efface, la banque gagne $30$ et aucun résident ne perd : le village gagne $30$. C'est un don de capital, que le @thm-te-stock laissait de côté.
+
+::: {#exr-te-t4}
+## Une dette en euros
+
+Un pays doit $E$ euros. Le taux de change est de $e$ dinars pour un euro. Montrer qu'une hausse de $e$ de $x\,\%$ réduit son patrimoine en dinars de $x\,\%$ de $e\,E$, sans aucun emprunt nouveau. Calculer pour $e\,E = 170$ et $x = 10$.
+:::
+
+**Solution.** La dette vaut $e\,E$ dinars. Elle devient $e\,(1 + x/100)\,E$. C'est un $R$ négatif de $e\,E\,x/100$. Ici : $17$. Le film ne montre rien. La photo, si.
+
+::: {#exr-te-t5}
+## Une chaîne de banques
+
+Une famille a $B$ de trop, une autre $B$ de moins. L'argent passe par $n$ banques, l'une après l'autre. Montrer que le total des prêts est $(n + 1)\,B$. Le risque a-t-il changé ?
+:::
+
+**Solution.** Il y a un prêt pour chaque maillon : de la famille à la première banque, puis de chaque banque à la suivante, puis à la seconde famille. Cela fait $n + 1$ prêts de $B$. Les soldes sont les mêmes. Mais il suffit qu'**un** maillon casse pour que l'argent ne revienne pas. C'est une des histoires de 2008.
+
+::: {#exr-te-t6}
+## Ne pas s'appauvrir
+
+Un pays ne veut ni s'enrichir ni s'appauvrir, à prix constants. Quelle épargne brute lui faut-il ? Peut-il investir plus que l'usure ? À quelle condition ?
+:::
+
+**Solution.** $S = U$. Il peut investir $I > U$, s'il emprunte $I - U$ à l'étranger. Ses biens montent, sa dette aussi, du même montant. C'est exactement le village : $140 = 60 + 80$.
+
+::: {#exr-te-t7}
+## Le dividende ne compte pas deux fois
+
+Une société verse un dividende $d$ à des ménages. Montrer que l'épargne du pays ne change que si les ménages en consomment une partie. De combien ?
+:::
+
+**Solution.** Le revenu disponible des sociétés baisse de $d$, celui des ménages monte de $d$. Le total est le même (@prp-te-partage). Si les ménages consomment $c\,d$, l'épargne du pays baisse de $c\,d$. Avec $c = 0$, l'argent a seulement changé de compte en banque.
+
+::: {#exr-te-t8}
+## Le crédit d'abord
+
+Une banque prête $100$ à Yamina, sans avoir reçu de dépôt. Yamina paie un four à un artisan du village, qui dépose les $100$. L'artisan n'a rien acheté pour le faire. Écrire les soldes et les comptes de la banque. D'où vient l'épargne qui finance le four ?
+:::
+
+**Solution.** Yamina : investissement $100$, épargne $0$, solde $-100$. L'artisan : il a produit et gagné $100$, sans rien consommer, solde $+100$. La banque : créance $100$, dépôt $100$. L'épargne vient de l'artisan, et elle est née **après** le prêt, de la production du four. L'égalité entre épargne et investissement ne dit pas qui a commencé.
+
+::: {#exr-te-t9}
+## La photo de tous
+
+Montrer que la somme des patrimoines de tous les pays du monde est la valeur de tous les biens du monde. Que devient-elle si l'on efface toutes les dettes ?
+:::
+
+**Solution.** D'après le @thm-te-stock, chaque pays compte ses biens et ses créances nettes sur les autres. Dans la somme, chaque créance rencontre la dette qui lui répond. Il reste les biens. Effacer les dettes ne change pas la somme. Cela change **qui** a quoi, et de façon brutale : l'épargne des uns est la dette des autres.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-te-n1}
+## Le compte d'une famille
+
+Salaires $500$, revenu d'un petit commerce $100$, dividendes $20$, impôt $60$, allocations $30$, consommation $520$, travaux dans la maison $100$. Calculer le revenu disponible, l'épargne et le solde.
+:::
+
+**Solution.** $590$ ; $70$ ; $-30$. La famille emprunte $30$, ou puise dans ses réserves.
+
+::: {#exr-te-n2}
+## Le compte d'une commune
+
+Impôts reçus $300$, prestations versées $120$, coût des services rendus $200$, travaux $40$. Mêmes questions.
+:::
+
+**Solution.** $180$ ; $-20$ ; $-60$. Elle emprunte $20$ pour vivre, et $40$ pour construire. Les deux ne se jugent pas de la même façon.
+
+::: {#exr-te-n3}
+## Un petit pays
+
+PIB $500$, revenus avec l'étranger $-20$, transferts $+10$, consommation des ménages $300$, des administrations $100$, investissement $110$. Calculer le revenu disponible, l'épargne et le solde.
+:::
+
+**Solution.** $490$ ; $90$ ; $-20$.
+
+::: {#exr-te-n4}
+## Combien de prêts ?
+
+Quatre secteurs ont pour soldes $+30$, $+10$, $-25$ et $-15$. Quel est le plus petit total de prêts possible ? Et si tout passe par une banque ?
+:::
+
+**Solution.** $40$, puis $80$.
+
+::: {#exr-te-n5}
+## Un patrimoine
+
+Une entreprise vaut $200$ au 1er janvier. Elle épargne $30$ dans l'année. Ses machines s'usent de $12$. Son terrain perd $8$ de valeur. Que vaut-elle au 31 décembre ?
+:::
+
+**Solution.** $200 + 30 - 12 - 8 = 210$.
+
+::: {#exr-te-n6}
+## L'Algérie en 2022
+
+À partir du @tbl-te-algerie, recalculer le revenu disponible, l'épargne et le solde de 2022, puis le solde en part du PIB.
+:::
+
+**Solution.** $32\,031{,}5 - 746{,}8 + 377{,}2 = 31\,661{,}9$ (l'ONS arrondit à $31\,661{,}8$). Épargne : $14\,201{,}8$. Solde : $2\,959{,}4$, soit $9{,}2\,\%$ du PIB.
+
+::: {#exr-te-n7}
+## Le taux d'épargne
+
+Calculer l'épargne de l'Algérie en part du revenu disponible, en 2021 et en 2022. Qu'est-ce qui a monté le plus vite, le revenu ou la consommation ?
+:::
+
+**Solution.** $38{,}9\,\%$, puis $44{,}9\,\%$. Le revenu a monté de $26{,}6\,\%$, la consommation de $14{,}2\,\%$. La hausse du pétrole a d'abord été épargnée.
+
+::: {#exr-te-n8}
+## Une usure différente
+
+En 2024, calculer l'épargne nette de l'Algérie si l'usure faisait $8\,\%$, puis $18\,\%$ du PIB. L'incertitude est-elle grande ?
+:::
+
+**Solution.** $14\,342{,}0 - 2\,888{,}3 = 11\,453{,}7$, puis $14\,342{,}0 - 6\,498{,}6 = 7\,843{,}4$ milliards. L'écart est de $3\,610$ milliards : dix points de PIB. Un nombre que l'on ne publie pas peut compter beaucoup.
+
+::: {#exr-te-n9}
+## Et sans les émigrés ?
+
+Les enfants partis à l'étranger n'envoient plus rien. Les dépenses du village ne changent pas. Calculer l'épargne, le solde et le patrimoine de fin d'année.
+:::
+
+**Solution.** Revenu disponible : $810$. Épargne : $-90$. Solde : $-230$. Patrimoine : $960 - 90 - 60 = 810$. Le village perd $150$ de richesse, exactement ce qu'il ne reçoit plus. Il vivait, en partie, du travail de ceux qui sont partis.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-te-s1}
+## Sujet A : l'île
+
+Une île a un PIB de $400$ : salaires $220$, excédent des sociétés $120$, revenu mixte $30$, impôts nets sur la production et les produits $30$. Les sociétés versent $40$ de dividendes aux ménages. L'impôt sur le revenu prend $35$ aux ménages et $20$ aux sociétés. Les pensions font $25$. Les ménages reçoivent $20$ de l'étranger. Ils consomment $250$, et l'État $80$. L'investissement est de $20$ pour les ménages, $60$ pour les sociétés et $15$ pour l'État.
+
+1. Remplir le tableau : revenu primaire, revenu disponible, épargne et solde de chaque secteur.
+2. Calculer le solde de l'île, et les exportations moins les importations. Vérifier.
+3. Quel est le plus petit total de prêts possible ? Qui prête à qui ?
+4. L'île valait $1\,000$ au 1er janvier, et ses biens se sont usés de $50$. Que vaut-elle au 31 décembre ?
+5. Démontrer que l'investissement n'apparaît pas dans la réponse à la question 4.
+:::
+
+**Solution.**
+
+1. Primaire : ménages $290$, sociétés $80$, État $30$ ; total $400$. Disponible : $300$, $60$, $60$ ; total $420$. Épargne : $50$, $60$, $-20$ ; total $90$. Solde : $30$, $0$, $-35$ ; total $-5$.
+2. $-5$. La dépense donne $400 = 250 + 80 + 95 + (X - M)$, donc $X - M = -25$. Avec les $20$ reçus : $-5$.
+3. $30 + 5 = 35$. Les ménages prêtent $30$ à l'État, et l'étranger $5$.
+4. $1\,000 + 90 - 50 = 1\,040$.
+5. C'est la preuve du @thm-te-stock, point 1 : $I$ entre dans les biens avec $+$, et dans le solde avec $-$.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#exr-te-s2}
+## Sujet B : l'Algérie en 2023
+
+En milliards de dinars (source : ONS) : PIB $33\,678{,}7$ ; revenus avec l'étranger $-487{,}0$ ; transferts $+354{,}0$ ; consommation $19\,716{,}5$ ; investissement et stocks $12\,668{,}9$ ; exportations $8\,012{,}2$ ; importations $6\,718{,}8$.
+
+1. Calculer le revenu disponible, l'épargne et le solde.
+2. Retrouver le solde par la frontière.
+3. Le solde de 2022 était de $+2\,959{,}4$. Quelle ligne explique surtout la baisse ? (En 2022 : revenu disponible $31\,661{,}8$, consommation $17\,460{,}0$, investissement et stocks $11\,242{,}4$.)
+4. « L'Algérie a épargné $13\,829$ milliards, elle est donc plus riche de $13\,829$ milliards. » Donner trois corrections.
+5. Démontrer que le solde d'un pays est l'opposé de celui du reste du monde.
+:::
+
+**Solution.**
+
+1. $33\,545{,}7$ ; $13\,829{,}2$ ; $1\,160{,}3$ (l'arrondi donne $1\,160{,}4$ avec les nombres exacts).
+2. $8\,012{,}2 - 6\,718{,}8 - 487{,}0 + 354{,}0 = 1\,160{,}4$.
+3. Le revenu a monté de $1\,883{,}9$, la consommation de $2\,256{,}5$ et l'investissement de $1\,426{,}5$. La baisse de $1\,799$ vient surtout de la consommation, qui a monté plus que le revenu, puis de l'investissement.
+4. Il faut enlever l'usure des biens, que l'ONS ne publie pas ici. Il faut enlever le pétrole et le gaz extraits, qui étaient dans le sous-sol. Il faut tenir compte des changements de prix : ces dinars sont ceux de 2023.
+5. C'est le @thm-te-miroir, points 2 et 3.
