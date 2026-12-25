@@ -1,0 +1,413 @@
+## {.plain}
+
+```{=latex}
+\couverture{.3}{Consommer aujourd'hui ou demain, exposé 3 sur 3}
+```
+
+## La question de la mère
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le directeur annonce \cle{42} à Samia.
+
+
+\onslide<2->
+
+Est-ce une prime, une seule fois ? Ou une hausse de salaire, pour toujours ?
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Sur le papier, c'est le même nombre.
+
+
+\onslide<4->
+
+Dans l'assiette, c'est tout \cle{autre chose}.
+
+
+\onslide<5->
+
+
+```{=latex}
+\enonce{\cle{La question.} Combien peut-on dépenser chaque année, sans jamais s'\textbf{appauvrir} ?}
+```
+
+:::
+::::
+
+## Le revenu permanent
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La vie de Samia n'a pas de fin : elle compte pour ses enfants. La banque paie juste son impatience.
+
+
+```{=latex}
+\enonce{\cle{Théorème.} Le meilleur plan est une consommation constante : \[\dep{C = \frac{r}{1 + r}\,W}.\]}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+$W$ est toute sa richesse, comptée aujourd'hui.
+
+
+\onslide<3->
+
+Elle mange l'\cle{intérêt}. Elle ne touche pas au reste.
+
+
+\onslide<4->
+
+C'est l'idée de Milton Friedman. Margaret \cle{Reid} et Dorothy Brady l'avaient préparée, en lisant les comptes des fermiers.
+:::
+::::
+
+## La preuve
+
+:::: {.columns .onlytextwidth}
+::: {.column width="44%"}
+On prend un autre plan $C_t$, avec le même budget. $u$ est sous sa tangente :
+
+
+```{=latex}
+\formule{u(C_t) \leq u(C) + u'(C)\,(C_t - C)}
+```
+
+
+
+\onslide<2->
+
+On multiplie par $\beta^t = 1/(1 + r)^t$. On additionne toutes les années.
+
+:::
+::: {.column width="52%"}
+
+
+\onslide<3->
+
+
+```{=latex}
+\formule{\sum \beta^t u(C_t) \leq \sum \beta^t u(C) + u'(C)\,\Bigl(\underbrace{\textstyle\sum \frac{C_t}{(1 + r)^t} - W}_{\leq\,0}\Bigr)}
+```
+
+
+
+\onslide<4->
+
+La parenthèse est nulle ou négative : c'est le \cle{budget}.
+
+
+\onslide<5->
+
+Donc aucun plan ne fait mieux que le plan constant. $\blacksquare$
+:::
+::::
+
+## Trois nouvelles
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{16.5}\selectfont\begin{tabular}{@{}l@{\hskip 14mm}l@{\hskip 14mm}r@{}}\toprule
+On annonce 42 & Le calcul, à 5~\% & De plus par an\\ \midrule
+Une prime & $42 \times 0{,}05/1{,}05$ & \dep{\textbf{2}}\\
+Une hausse, pour toujours & 42 chaque année & \dep{\textbf{42}}\\
+La même hausse, dans dix ans & $42/1{,}05^{10} = 42/1{,}629$ & \dep{\textbf{25,8}}\\ \bottomrule
+\end{tabular}\par}
+```
+
+
+\onslide<2->
+
+La troisième ligne est étrange. Elle touche dans dix ans. Mais elle dépense \cle{dès ce soir}.
+
+
+```{=latex}
+\resultat{Une prime se garde. Une hausse se \textbf{dépense}.}
+```
+
+
+## Trois au lieu de deux
+
+:::: {.columns .onlytextwidth}
+::: {.column width="35%"}
+À 2 par an, la prime dure \cle{toujours}.
+
+\onslide<2->
+
+À 1,50 par an, elle grossit.
+
+\onslide<3->
+
+À 3 par an, elle fond :
+$A_t = 63 - 21 \times 1{,}05^t$.
+
+Elle est nulle quand $1{,}05^t = 3$, soit \dep{22,5} ans.
+
+:::
+::: {.column width="61%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=2.45mm,y=.66mm]
+  \draw[axe] (0,0)--(29,0) node[below left=0mm and -3mm,et]{années}; \draw[axe] (0,0)--(0,70) node[right,et]{ce qui reste};
+  \foreach \k in {20,42,60} {\draw[encre,opacity=.2] (0,\k)--(27,\k); \node[et,left] at (0,\k){\k};} \foreach \v in {5,10,15,20} \node[et,below] at (\v,0){\v};
+  \draw[bati,line width=1.6pt] (0,42)--(27,42); \node[etg,text=bati] at (23,37.5){2 par an};
+  \onslide<2->{\draw[encre,line width=1.4pt] plot[domain=0:20,samples=40] (\x,{31.5+10.5*exp(.04879*\x)}); \node[etg,text=encre] at (12,56){1,50 par an};}
+  \onslide<3->{\draw[eau,line width=1.6pt] plot[domain=0:22.5,samples=50] (\x,{63-21*exp(.04879*\x)}); \node[etg,text=eau] at (11,12.5){3 par an};}
+\end{tikzpicture}
+```
+:::
+::::
+
+## Seules les nouvelles comptent
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Samia ne connaît pas l'avenir. Elle le \cle{prévoit}. $\mathbb{E}_t$, c'est sa moyenne, avec ce qu'elle sait l'année $t$.
+
+
+```{=latex}
+\enonce{\cle{Théorème de Hall.} Si $u'$ est une droite, \[\dep{\mathbb{E}_t\,C_{t+1} = C_t}.\]}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} Elle déplace un dinar vers demain. Le gain est une moyenne :
+
+
+```{=latex}
+\formule{u'(C_t) = \mathbb{E}_t\,u'(C_{t+1})}
+```
+
+
+
+\onslide<3->
+
+$u'$ est une droite. On retire $u'$ des deux côtés. $\blacksquare$
+
+
+\onslide<4->
+
+Tout ce qui était prévu est déjà dans l'assiette.
+
+
+```{=latex}
+\resultat{On change le jour où l'on \textbf{apprend}, pas le jour où l'on touche.}
+```
+
+:::
+::::
+
+## Karim devant la banque
+
+:::: {.columns .onlytextwidth}
+::: {.column width="40%"}
+Karim gagne 100, puis 120. C'est sûr. Il veut lisser. Il veut emprunter \cle{10}.
+
+
+\onslide<2->
+
+La banque lui prête à 40 %. Et s'il place, elle lui donne 2 %.
+
+:::
+::: {.column width="56%"}
+
+
+\onslide<3->
+
+
+```{=latex}
+\enonce{\cle{Théorème.} Il dépense \textbf{exactement} son revenu si \[\beta(1 + r_p) \leq \frac{u'(Y_1)}{u'(Y_2)} \leq \beta(1 + r_e).\]}
+```
+
+
+
+\onslide<4->
+
+\cle{La preuve.} À gauche : placer un dinar ne rapporte pas assez. À droite : emprunter un dinar coûte trop. Comme $u$ est concave, plusieurs dinars ne font pas mieux. $\blacksquare$
+:::
+::::
+
+## Contre le mur
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Avec $u = \ln$, le rapport est $120/100 = 1{,}2$. Le mur va de
+
+
+```{=latex}
+\formule{\frac{1{,}02}{1{,}05} = 0{,}97 \quad \text{à} \quad \frac{1{,}40}{1{,}05} = 1{,}33}
+```
+
+
+
+\onslide<2->
+
+1,2 est \cle{dedans}. Karim consomme 100.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Il reçoit une prime. Il reste contre le mur jusqu'à
+
+
+```{=latex}
+\formule{\frac{120}{0{,}971} - 100 = \dep{23{,}5}}
+```
+
+
+
+\onslide<4->
+
+Jusque-là, il dépense \cle{tout}.
+
+
+```{=latex}
+\resultat{Karim a les goûts de Samia. La différence n'est pas dans sa tête. Elle est au \textbf{guichet}.}
+```
+
+:::
+::::
+
+## La prime d'un pays
+
+:::: {.columns .onlytextwidth}
+::: {.column width="32%"}
+En Algérie, le pétrole fait \cle{bondir} le revenu, puis il le fait retomber.
+
+\onslide<2->
+
+La consommation des ménages reste calme.
+
+\onslide<3->
+
+De 2011 à 2019 : revenu \dep{$-$17~\%}, consommation \dep{+17~\%}.
+
+:::
+::: {.column width="64%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=2.75mm,y=.0069mm]
+  \draw[axe] (0,0)--(27,0); \draw[axe] (0,0)--(0,5900) node[right,et]{dollars de 2015 par habitant};
+  \foreach \k/\t in {1000/1~000,2000/2~000,3000/3~000,4000/4~000,5000/5~000} {\draw[encre,opacity=.2] (0,\k)--(25.5,\k); \node[et,left] at (0,\k){\t};} \foreach \v/\a in {0/2000,5/2005,10/2010,15/2015,20/2020,25/2025} \node[et,below] at (\v,0){\a};
+  \draw[eau,line width=1.6pt] (0,2727)--(1,2740)--(2,2801)--(3,3100)--(4,3364)--(5,3795)--(6,4160)--(7,4322)--(8,4763)--(9,4145)--(10,4732)--(11,5354)--(12,5344)--(13,5157)--(14,5124)--(15,4686)--(16,4567)--(17,4476)--(18,4540)--(19,4459)--(20,3835)--(21,4213)--(22,4795)--(23,4589)--(24,4630)--(25,4715); \node[etg,text=eau] at (18.5,5350){revenu du pays};
+  \onslide<2->{\draw[bati,line width=1.6pt] (0,1134)--(1,1145)--(2,1178)--(3,1216)--(4,1270)--(5,1309)--(6,1334)--(7,1390)--(8,1449)--(9,1520)--(10,1574)--(11,1627)--(12,1708)--(13,1776)--(14,1834)--(15,1867)--(16,1878)--(17,1883)--(18,1895)--(19,1908)--(20,1786)--(21,1785)--(22,1820)--(23,1865)--(24,1911)--(25,1969); \node[etg,text=bati] at (18,2420){consommation des ménages};}
+\end{tikzpicture}\\[-1mm]
+\legende{Banque mondiale ; nos calculs. Revenu : production, au prix de la consommation.}
+```
+:::
+::::
+
+## Ce n'est pas Samia qui a lissé
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+L'image est belle. Mais l'argent du pétrole n'arrive pas dans les familles.
+
+
+\onslide<2->
+
+Il arrive à l'\cle{État}. C'est lui qui a gardé, puis dépensé.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+L'épargne de tout le pays passe de \dep{57~\%} du PIB en 2008 à \dep{33~\%} en 2020.
+
+
+\onslide<4->
+
+Et peu de gens peuvent attendre à la banque. En 2024, 10 femmes sur cent ont épargné sur un compte, et 23 hommes.
+
+
+```{=latex}
+\resultat{Un pays qui lisse n'est pas un pays de gens qui \textbf{lissent}.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+Il dépense 3 par an, et il compte les années. Puis il cherche le choix de Karim.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+A <- 42; t <- 0
+while (A >= 3) {
+  A <- 1.05 * (A - 3); t <- t + 1 }
+t
+S <- seq(-50, 50, by = .5)
+R <- ifelse(S > 0, 1.02, 1.40)
+V <- log(100-S) + log(120+R*S)/1.05
+S[which.max(V)]
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+import numpy as np
+A, t = 42, 0
+while A >= 3:
+    A, t = 1.05 * (A - 3), t + 1
+S = np.arange(-50, 50.5, .5)
+R = np.where(S > 0, 1.02, 1.40)
+V = np.log(100-S)+np.log(120+R*S)/1.05
+print(t, S[V.argmax()])
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{La prime donne 3 pendant \textbf{22} ans. L'épargne de Karim : \textbf{0}. Il ne place rien, et n'emprunte rien.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- On garde une prime. On dépense une hausse durable.
+- On change de vie le jour où l'on apprend.
+- Celui qui dépense tout est peut-être contre un mur.
+
+Et si l'État baisse les impôts en empruntant ? Samia est-elle plus riche ? C'est le chapitre 5.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Un ménage gagne 260 à la loterie. Le taux est de 4~\%. Combien dépense-t-il de plus par an, pour toujours ?
+\onslide<2->{\par\ruban{Réponse}
+$260 \times 0{,}04/1{,}04 = 10$.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Macroéconomie 3}, chapitre 4.}}
+```
+:::
+::::
