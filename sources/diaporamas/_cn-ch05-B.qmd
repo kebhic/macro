@@ -1,0 +1,473 @@
+## {.plain}
+
+```{=latex}
+\couverture{.45}{Emploi et chômage, exposé 2 sur 3}
+```
+
+## La marmite
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Une ville a cent mille actifs. On veut connaître son taux de chômage.
+
+
+\onslide<2->
+
+On en interroge \cle{mille}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Pour goûter une soupe, une cuillère suffit. Mais il faut bien \cle{remuer}.
+
+
+\onslide<4->
+
+Ici, remuer veut dire : tirer au \cle{hasard}.
+
+
+\onslide<5->
+
+
+```{=latex}
+\enonce{\cle{La question.} De combien se trompe-t-on avec \textbf{mille} personnes ?}
+```
+
+:::
+::::
+
+## Le théorème de la cuillère
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+$N$ : les actifs. $p$ : la part de chômeurs. $n$ : les gens interrogés. $\hat p$ : la part trouvée.
+
+
+```{=latex}
+\enonce{\cle{Théorème.} En moyenne, $\hat p$ est juste. Sa variance est \[\dep{\frac{p\,(1 - p)}{n} \times \frac{N - n}{N - 1}}.\]}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+La \cle{variance} dit de combien le résultat bouge, d'une enquête à l'autre.
+
+
+\onslide<3->
+
+Le second morceau est presque 1, si la ville est grande.
+
+
+```{=latex}
+\resultat{Alors la taille de la ville \textbf{disparaît}. Seul $n$ compte.}
+```
+
+:::
+::::
+
+## La preuve, et son astuce
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+$\sigma^2 = p\,(1 - p)$ : la variance d'une réponse. $c$ : la covariance de deux réponses.
+
+
+\onslide<2->
+
+La moyenne de $n$ réponses a pour variance
+
+
+```{=latex}
+\formule{\frac{n\,\sigma^2 + n\,(n - 1)\,c}{n^2}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Et $c$ ? Si l'on interroge \cle{tout le monde}, il n'y a plus de hasard. La variance est nulle.
+
+
+```{=latex}
+\formule{\sigma^2 + (N - 1)\,c = 0}
+```
+
+
+
+\onslide<4->
+
+Donc $c = -\dfrac{\sigma^2}{N - 1}$. On remplace. $\blacksquare$
+
+
+```{=latex}
+\resultat{On trouve $c$ sans rien calculer. Il suffit d'imaginer le \textbf{cas parfait}.}
+```
+
+:::
+::::
+
+## Mille personnes
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le vrai taux est 10 %.
+
+
+```{=latex}
+\formule{\sqrt{\frac{0{,}1 \times 0{,}9}{1\,000}} = 0{,}0095}
+```
+
+
+
+\onslide<2->
+
+La \cle{marge d'erreur} est le double :
+
+
+```{=latex}
+\formule{\dep{1{,}9 \text{ point}}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+L'enquête trouvera un nombre entre \cle{8,1} et \cle{11,9~\%}, environ 95 fois sur 100.
+
+
+\onslide<4->
+
+Et pour un pays de dix millions d'actifs ? La marge est la \cle{même} : 1,9.
+
+
+```{=latex}
+\resultat{Une grande marmite ne demande pas une grande \textbf{cuillère}.}
+```
+
+:::
+::::
+
+## La précision coûte cher
+
+:::: {.columns .onlytextwidth}
+::: {.column width="34%"}
+Avec 1 000 personnes : 1,9.
+
+\onslide<2->
+
+Avec 4 000 : 0,95. On paie \cle{quatre} fois plus, pour diviser par \cle{deux}.
+
+\onslide<3->
+
+Avec 10 000 : 0,6.
+
+:::
+::: {.column width="62%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=.0062mm,y=11mm]
+  \foreach \v in {1,2,3} {\draw[encre,opacity=.2] (0,\v)--(10300,\v); \node[et,left] at (0,\v){\v};}
+  \draw[encre] (0,0)--(10300,0); \foreach \v/\l in {1000/1\,000,4000/4\,000,10000/10\,000} \node[et,below] at (\v,0){\l};
+  \draw[encre,line width=1.6pt,domain=320:10000,samples=70] plot (\x,{60/sqrt(\x)});
+  \fill[eau] (1000,1.897) circle (2.4pt); \node[etg,above right] at (1000,1.9){1,9};
+  \onslide<2->{\fill[eau] (4000,.949) circle (2.4pt); \node[etg,above right] at (4000,.95){0,95};}
+  \onslide<3->{\fill[eau] (10000,.6) circle (2.4pt); \node[etg,above] at (10000,.68){0,6};}
+\end{tikzpicture}\\[1mm]
+\legende{Marge d'erreur, en points, selon le nombre de personnes. Vrai taux : 10~\%.}
+```
+:::
+::::
+
+## Le problème des voisins
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+En vrai, on ne tire pas des personnes. On tire des \cle{maisons}. On interroge tout le monde dedans.
+
+
+\onslide<2->
+
+C'est moins cher.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Mais dans une maison, les gens se \cle{ressemblent}. Même quartier. Même école. Même usine qui ferme.
+
+
+\onslide<4->
+
+La deuxième réponse apprend moins que la première.
+
+
+```{=latex}
+\resultat{Mille réponses ne font pas mille \textbf{informations}.}
+```
+
+:::
+::::
+
+## L’effet de la maison
+
+:::: {.columns .onlytextwidth}
+::: {.column width="44%"}
+$m$ : les actifs par maison. $\rho$ : leur ressemblance, de 0 à 1.
+
+
+```{=latex}
+\enonce{\cle{Théorème.} La variance est multipliée par \[\dep{1 + (m - 1)\,\rho}.\]}
+```
+
+
+:::
+::: {.column width="52%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} Dans une maison, on additionne $m$ réponses. Il y a $m$ variances $\sigma^2$, et $m\,(m - 1)$ covariances $\rho\,\sigma^2$.
+
+
+```{=latex}
+\formule{m\,\sigma^2\,\bigl[1 + (m - 1)\,\rho\bigr]}
+```
+
+
+
+\onslide<3->
+
+Les maisons, elles, sont tirées au hasard. Le crochet reste. $\blacksquare$
+
+
+```{=latex}
+\resultat{Si $\rho = 1$, interroger quatre personnes, c'est en interroger \textbf{une}.}
+```
+
+:::
+::::
+
+## Deux cent cinquante maisons
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Mille personnes, dans 250 maisons de 4. La ressemblance est 0,2.
+
+
+```{=latex}
+\formule{1 + 3 \times 0{,}2 = \dep{1{,}6}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+L'enquête vaut donc
+
+
+```{=latex}
+\formule{\frac{1\,000}{1{,}6} = \dep{625 \text{ personnes}}}
+```
+
+
+
+\onslide<3->
+
+La marge passe de 1,9 à \cle{2,4} points.
+
+
+```{=latex}
+\resultat{On a parlé à mille personnes. On en a \textbf{entendu} 625.}
+```
+
+:::
+::::
+
+## Les portes closes
+
+:::: {.columns .onlytextwidth}
+::: {.column width="46%"}
+Certains ne répondent pas. Souvent, parce qu'ils \cle{travaillent}.
+
+
+```{=latex}
+\enonce{\cle{Proposition.} Une part $r$ répond. L'erreur moyenne est \[\dep{(1 - r)\,(p_r - p_a)}.\]}
+```
+
+
+```{=latex}
+\legende{$p_r$ : taux de ceux qui répondent. $p_a$ : taux des absents.}
+```
+
+:::
+::: {.column width="50%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} Le vrai taux est $r\,p_r + (1 - r)\,p_a$. On le retire de $p_r$. $\blacksquare$
+
+
+\onslide<3->
+
+80 % répondent, avec 11 % de chômage. Les absents ont 6 %.
+
+
+```{=latex}
+\formule{0{,}2 \times (11 - 6) = \dep{1 \text{ point}}}
+```
+
+
+
+```{=latex}
+\resultat{Où est $n$ ? Il n'y est \textbf{pas}.}
+```
+
+:::
+::::
+
+## Énorme, et fausse
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Un site internet interroge deux millions de visiteurs.
+
+
+\onslide<2->
+
+Une enquête interroge 5 000 personnes, tirées au hasard.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+La première est très \cle{précise}. Mais ses visiteurs se sont choisis eux-mêmes.
+
+
+\onslide<4->
+
+La seconde est moins précise. Mais elle vise \cle{juste}.
+
+
+```{=latex}
+\resultat{Le nombre répare le hasard. Il ne répare pas les \textbf{absents}.}
+```
+
+:::
+::::
+
+## L’homme qui n’était pas cru
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Anders Kiaer dirige la statistique en Norvège.
+
+
+\onslide<2->
+
+En 1895, à Berne, il propose de n'interroger qu'une \cle{partie} des gens.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+La salle est contre. Une vraie statistique compte tout le monde.
+
+
+\onslide<4->
+
+Il insiste, congrès après congrès. L'accord complet vient à Rome, en \cle{1925}. Il est mort depuis six ans.
+
+
+```{=latex}
+\resultat{Il avait raison. Il lui manquait la preuve : le \textbf{hasard}.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+On refait la même enquête cinq mille fois : c'est impossible dans la vie.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+set.seed(1895)
+v <- rep(1:0, c(10000, 90000))
+f <- function() mean(sample(v, 1000))
+2 * sd(replicate(5000, f()))
+h <- function() mean(rbinom(250, 4,
+       rbeta(250, .4, 3.6))) / 4
+2 * sd(replicate(5000, h()))
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+import numpy as np
+r = np.random.default_rng(1895)
+p = r.binomial(1000, .1, 5000) / 1000
+print(2 * p.std())
+b = r.beta(.4, 3.6, (5000, 250))
+g = r.binomial(4, b).mean(1) / 4
+print(2 * g.std())
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{Mille personnes : \textbf{1,9} point. Les mêmes, en 250 maisons : \textbf{2,4} points.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- La précision dépend du nombre de personnes, pas de la taille du pays.
+- Des voisins valent moins que des inconnus.
+- Le nombre ne répare ni les absents, ni les mauvaises questions.
+
+En Algérie, le chômage a perdu trois points en une semaine. Hasard, ou question ? C'est le troisième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+On interroge 400 personnes, par groupes de 4 voisins. La ressemblance est de 1/3. Combien de personnes a-t-on vraiment « entendues » ?
+\onslide<2->{\par\ruban{Réponse}
+L'effet est $1 + 3 \times 1/3 = 2$. Donc $400/2 = $ \textbf{200} personnes.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Comptes nationaux}, chapitre 5.}}
+```
+:::
+::::
