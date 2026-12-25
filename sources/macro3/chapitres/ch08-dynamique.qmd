@@ -1,0 +1,844 @@
+# Vers la macroéconomie dynamique {#sec-dy}
+
+::: {.epigraphe}
+« Aujourd'hui est une réponse. La question, c'est demain. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : quatre amis et un seul pays {#ouverture-dy .unnumbered}
+
+C'est la dernière soirée chez Samia. Sur la table, il y a du thé, et tout ce que l'on a appris.
+
+Karim commence : « Pour grandir, il faut des machines. Donc il faut épargner. » C'est le chapitre 2. « Combien ? » demande Yamina. Karim ne sait pas. Le modèle disait : « une part $s$ ». Il ne disait pas **qui** la choisit.
+
+Samia répond : « Moi, je sais comment on choisit. On compare aujourd'hui et demain. » C'est le chapitre 4. « Mais ton taux d'intérêt, d'où vient-il ? » demande Nadia. Des machines, justement. Du chapitre 2.
+
+Ils se regardent. Chacun avait la réponse à la question de l'autre. Et personne n'avait parlé de la pluie, du prix du pétrole, ni de tout ce que l'on ne sait pas.
+
+> **Comment des gens qui pensent à demain font-ils l'économie d'aujourd'hui ?**
+
+Ce chapitre met tout dans la même pièce : les choix, les machines et le hasard. C'est ce que fait la macroéconomie moderne depuis cinquante ans. On prendra un cas assez simple pour tout calculer à la main. Il est spécial, et on le dira.
+
+::: {.enonce titre="Le fil rouge"}
+**Le pays.** Une seule grande famille y vit toujours. Son revenu, au palier, est de $400$. Il n'y a ni naissances, ni progrès.
+
+**Les machines.** Avec $k$, on produit $y = A\,k^{\alpha}$, et $\alpha = \tfrac{1}{3}$. Une période dure une dizaine d'années : les machines y sont usées en entier.
+
+**Les goûts.** La famille aime la consommation comme $\ln c$. Demain compte $\beta = 0{,}9$ fois aujourd'hui.
+
+**Le nombre clé.** On notera $a = \alpha\beta = 0{,}3$. Il va revenir partout.
+
+Ces nombres sont **fictifs**. La @sec-dy-algerie emploie des chiffres publiés.
+:::
+
+**Ce que l'on sait déjà.** L'état stationnaire et la règle d'or (chapitre 2), l'équation d'Euler (chapitre 4), et ce que veut dire « trop de capital » (chapitre 7).
+
+**Les moyens du chapitre.** Une suite qui se calcule à la main, une récurrence, une moyenne, les valeurs propres d'une matrice $2 \times 2$.
+
+**Statut des résultats.** Cinq théorèmes et une proposition, tous démontrés.
+
+La @fig-dy-carte donne le plan.
+
+::: {#fig-dy-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-dy-choisir} Choisir}\\ un dinar :\\ manger ou planter};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faRoute\\[2pt]
+        \textbf{\ref*{sec-dy-chemin} Le chemin}\\ un seul\\ est bon};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faHistory\\[2pt]
+        \textbf{\ref*{sec-dy-rebours} À rebours}\\ commencer\\ par la fin};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faDice\\[2pt]
+        \textbf{\ref*{sec-dy-hasard} Le hasard}\\ bonnes et\\ mauvaises années};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-dy-resiste} Le doute}\\ Lucas, et une\\ seule famille};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-dy-algerie} Algérie}\\ une richesse\\ qui s'épuise};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-dy-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-dy-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Un choix, un chemin, puis tout ce qui peut arriver en route.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1928" lieu="Cambridge"}
+Frank Ramsey demande : « Quelle part de son revenu une nation devrait-elle épargner ? » Il a vingt-cinq ans [@Ramsey1928].
+:::
+
+::: {.jalon an="1954" lieu="Santa Monica"}
+Richard Bellman montre comment découper un long problème en petits problèmes, en partant de la fin [@Bellman1954].
+:::
+
+::: {.jalon an="1965" lieu="New Haven"}
+David Cass relie Ramsey et Solow. Tjalling Koopmans fait la même chose de son côté [@Cass1965].
+:::
+
+::: {.jalon an="1972" lieu="Rochester"}
+William Brock et Leonard Mirman ajoutent le hasard [@BrockMirman1972]. Notre exemple vient de là.
+:::
+
+::: {.jalon an="1982" lieu="Pittsburgh"}
+Finn Kydland et Edward Prescott se servent de ce modèle pour imiter les cycles d'un pays entier [@KydlandPrescott1982].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Manger ou planter {#sec-dy-choisir}
+
+### Un dinar, deux vies
+
+La famille a récolté $y_t$. Elle partage : $c_t$ à manger, $k_{t+1}$ à planter. Rien d'autre.
+$$c_t + k_{t+1} = y_t = A\,k_t^{\alpha} .$$
+
+Un dinar planté de plus rapporte, à la période suivante, $R_{t+1} = \alpha\,y_{t+1}/k_{t+1}$. C'est ce que produit la dernière machine. Le « taux d'intérêt » de Samia est là, dans l'atelier.
+
+Elle cherche le plan $c_0, c_1, c_2, \dots$ qui rend le plus grand possible
+$$\ln c_0 + \beta \ln c_1 + \beta^2 \ln c_2 + \dots$$
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-dy-euler}
+## L'équation d'Euler rencontre les machines
+
+Si un plan est le meilleur, et si $c_t$ et $k_{t+1}$ sont positifs à chaque date, alors
+$$\frac{1}{c_t} = \beta\,\frac{R_{t+1}}{c_{t+1}} , \qquad R_{t+1} = \alpha\,\frac{y_{t+1}}{k_{t+1}} .$$
+Il existe un seul palier où rien ne bouge. On y a $R = \dfrac{1}{\beta}$, et la famille plante la part $a = \alpha\beta$ de sa récolte.
+:::
+
+::: {.proof}
+On plante $e$ de plus aujourd'hui, et l'on mange demain tout ce que cela rapporte. Le reste du plan ne change pas. On perd $e/c_t$, et l'on gagne $\beta\,R_{t+1}\,e/c_{t+1}$, pour $e$ petit. Si le plan est le meilleur, ce changement ne peut rien améliorer, ni dans un sens, ni dans l'autre. Les deux nombres sont donc égaux.
+
+Au palier, $c_{t+1} = c_t$, donc $R = 1/\beta$. Or $R = \alpha\,y/k$, d'où $k = \alpha\beta\,y$. Avec $y = A\,k^{\alpha}$, cela donne un seul $k^* = (a\,A)^{1/(1 - \alpha)}$.
+:::
+
+::: {#exm-dy-palier}
+## Le palier de la famille
+
+(Le fil rouge.) Le revenu au palier est de $400$. Trouver ce que l'on plante, ce que l'on mange, et ce que rend un dinar planté.
+:::
+
+**Résolution.** $k^* = 0{,}3 \times 400 = 120$, et $c^* = 280$. Un dinar rend $R = \tfrac{1}{3} \times \dfrac{400}{120} = 1{,}11$, et $1/0{,}9 = 1{,}11$.
+
+**Résultat.** Le chapitre 2 disait : « le meilleur palier est celui où l'on épargne $\alpha$, un tiers ». La famille n'épargne que $0{,}3$. Elle s'arrête **avant** la règle d'or, exprès. Pour y aller, il faudrait se priver aujourd'hui, et demain compte un peu moins qu'aujourd'hui. La règle d'or est un beau pays. Le voyage est trop cher.
+
+## Un seul bon chemin {#sec-dy-chemin}
+
+### Une suite qui raconte tout
+
+L'équation d'Euler relie aujourd'hui à demain. Mais elle ne dit pas **où commencer**. Combien planter le premier jour ?
+
+Notons $x_t$ la part plantée : $k_{t+1} = x_t\,y_t$ et $c_t = (1 - x_t)\,y_t$. On remplace dans l'équation d'Euler, et presque tout disparaît.
+
+```{=latex}
+\needspace{27\baselineskip}
+```
+
+::: {#thm-dy-chemin}
+## Un seul bon chemin
+
+On pose $a = \alpha\beta < 1$.
+
+1. Un plan qui suit l'équation d'Euler vérifie $x_{t+1} = 1 + a - \dfrac{a}{x_t}$.
+2. Si $x_0 < a$, la part plantée baisse, et devient **négative** après un nombre fini de périodes : le plan est impossible. Si $a < x_0 < 1$, elle monte vers $1$ : on finit par tout planter. Si $x_0 = a$, elle ne bouge pas.
+3. Le plan $x_t = a$ est le **meilleur** de tous, d'où que l'on parte.
+:::
+
+::: {.proof}
+*Point 1.* L'équation d'Euler s'écrit $\dfrac{1}{(1 - x_t)\,y_t} = \beta\,\dfrac{\alpha\,y_{t+1}}{x_t\,y_t} \cdot \dfrac{1}{(1 - x_{t+1})\,y_{t+1}}$. Les $y$ s'en vont : $1 - x_{t+1} = a\,\dfrac{1 - x_t}{x_t}$. C'est la formule.
+
+*Point 2.* On calcule $x_{t+1} - x_t = -\dfrac{(x_t - a)(x_t - 1)}{x_t}$. Si $x_t$ est entre $a$ et $1$, c'est positif : la suite monte, et reste sous $1$. Elle tend vers un point fixe, et le seul au-dessus de $a$ est $1$. Si $x_t < a$, c'est négatif : la suite baisse. Elle ne peut pas s'arrêter, car il n'y a pas de point fixe entre $0$ et $a$. Et près de $0$, $-a/x_t$ devient très grand en négatif. Elle passe donc sous $0$.
+
+*Point 3.* Soit un autre plan $(c'_t, k'_t)$, parti du même $k_0$. Le logarithme est sous sa tangente, et la production aussi. Donc
+$$\ln c'_t - \ln c_t \;\leq\; \frac{c'_t - c_t}{c_t} \;\leq\; \frac{R_t\,(k'_t - k_t) - (k'_{t+1} - k_{t+1})}{c_t} .$$
+On multiplie par $\beta^t$, et l'on additionne de $0$ à $T$. Le terme en $k'_{t+1} - k_{t+1}$ apparaît deux fois, avec les poids $\beta^{t+1} R_{t+1}/c_{t+1}$ et $-\beta^t/c_t$. Leur somme est nulle : c'est l'équation d'Euler. Il ne reste que le dernier :
+$$-\beta^T\,\frac{k'_{T+1} - k_{T+1}}{c_T} \;\leq\; \beta^T\,\frac{k_{T+1}}{c_T} = \beta^T\,\frac{a}{1 - a} .$$
+Il tend vers $0$. L'autre plan ne fait donc pas mieux.
+:::
+
+::: {#exm-dy-trois}
+## Un point de trop, un point de moins
+
+(Le fil rouge, $a = 0{,}3$.) Suivre la part plantée si l'on commence à $0{,}29$, à $0{,}30$, et à $0{,}31$.
+:::
+
+**Résolution.** On applique $x_{t+1} = 1{,}3 - 0{,}3/x_t$. Par exemple $1{,}3 - 0{,}3/0{,}31 = 0{,}332$.
+
+| Période | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| Un peu moins | $0{,}29$ | $0{,}266$ | $0{,}170$ | $-0{,}46$ | | | |
+| **Juste** | $0{,}30$ | $0{,}30$ | $0{,}30$ | $0{,}30$ | $0{,}30$ | $0{,}30$ | $0{,}30$ |
+| Un peu plus | $0{,}31$ | $0{,}332$ | $0{,}397$ | $0{,}545$ | $0{,}749$ | $0{,}900$ | $0{,}966$ |
+
+: La part plantée, pour trois départs {#tbl-dy-trois tbl-colwidths="[23,11,11,11,11,11,11,11]"}
+
+**Résultat.** Un point de moins, et la famille est ruinée en trois périodes. Un point de plus, et elle finit par planter $97\,\%$ de sa récolte : elle meurt de faim à côté d'une montagne de machines (@fig-dy-trois).
+
+Pourtant, à **chaque** date, les trois plans suivent l'équation d'Euler. Chaque pas est raisonnable. C'est le voyage qui ne l'est pas. Pour choisir le premier pas, il faut donc regarder **jusqu'au bout**.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-dy-trois fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.45cm, y=4.3cm, font=\small]
+  \draw[axe] (0,0) -- (6.7,0) node[below, xshift=-3mm, yshift=-4mm] {période}; \draw[axe] (0,0) -- (0,1.13) node[above, xshift=12mm] {part plantée};
+  \foreach \k/\t in {0.3/{0{,}3},1/{1}} {\node[left] at (0,\k) {$\t$}; \draw[grisA!40, line width=0.3pt] (0,\k) -- (6.4,\k);}
+  \foreach \i in {0,1,...,6} \node[below] at (\i,0) {$\i$};
+  \draw[vertA, line width=1.6pt] (0,0.3) -- (6,0.3) node[right] {juste};
+  \draw[orangeA, line width=1.5pt] (0,0.31) -- (1,0.332) -- (2,0.397) -- (3,0.545) -- (4,0.749) -- (5,0.900) -- (6,0.966); \node[orangeA] at (4.85,0.70) {un point de plus};
+  \draw[rougeA, line width=1.5pt] (0,0.29) -- (1,0.266) -- (2,0.170) -- (2.27,0); \node[rougeA, right] at (2.3,0.10) {un point de moins};
+\end{tikzpicture}
+```
+
+Le bon chemin est une crête. On en tombe des deux côtés.
+
+:::
+
+### Une selle de cheval
+
+Une bille posée sur une selle peut rester au milieu. Elle descend vers le milieu si on la pousse de l'avant vers l'arrière. Elle tombe si on la pousse sur le côté. Un système comme le nôtre s'appelle un **point selle**. Une matrice le montre.
+
+::: {#exm-dy-selle}
+## La matrice de la selle
+
+(Le fil rouge.) On note $\hat k_t$ l'écart du capital à son palier, et $\hat x_t$ l'écart de la part plantée à $a$, en pourcentage, et petits. Écrire le système, trouver les valeurs propres, et dire quel départ mène au palier.
+:::
+
+**Résolution.** Comme $k_{t+1} = x_t A k_t^{\alpha}$, on a $\hat k_{t+1} = \alpha\,\hat k_t + \hat x_t$. La dérivée de $1 + a - a/x$ en $x = a$ est $1/a$, donc $\hat x_{t+1} = \hat x_t/a$ environ. Alors
+$$\begin{pmatrix} \hat k_{t+1} \\ \hat x_{t+1} \end{pmatrix} = \begin{pmatrix} \alpha & 1 \\ 0 & 1/a \end{pmatrix} \begin{pmatrix} \hat k_t \\ \hat x_t \end{pmatrix} = \begin{pmatrix} 0{,}33 & 1 \\ 0 & 3{,}33 \end{pmatrix} \begin{pmatrix} \hat k_t \\ \hat x_t \end{pmatrix} .$$
+La matrice est triangulaire : ses valeurs propres sont $0{,}33$ et $3{,}33$.
+
+**Résultat.** La première ramène au palier. La seconde en éloigne, trois fois plus fort à chaque période. On ne choisit pas $\hat k_0$ : il vient du passé. On choisit $\hat x_0$. Il y a **une** valeur propre dangereuse, et **un** choix libre : il faut prendre $\hat x_0 = 0$, et rien d'autre. Olivier Blanchard et Charles Kahn ont fait de ce compte une règle générale : autant de valeurs propres hors du cercle que de choix libres [@BlanchardKahn1980]. C'est la première chose que vérifie un logiciel de macroéconomie.
+
+## Commencer par la fin {#sec-dy-rebours}
+
+### Un monde qui s'arrête
+
+Regarder « jusqu'au bout », c'est difficile quand il n'y a pas de bout. Richard Bellman propose une ruse. Supposons que le monde s'arrête. Le dernier jour, on sait quoi faire : tout manger. L'avant-dernier jour, on sait ce que fera le dernier. Et l'on **recule**.
+
+Appelons $V_N(k)$ la meilleure satisfaction possible quand on a $k$ machines, et $N$ périodes après celle-ci. Alors
+$$V_N(k) = \max_{k'} \;\Bigl[\, \ln(A\,k^{\alpha} - k') + \beta\,V_{N-1}(k') \,\Bigr] .$$
+Tout l'avenir tient dans **un** seul terme. On ne choisit plus mille consommations. On choisit $k'$, et l'on recommence.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-dy-rebours}
+## La règle, à rebours
+
+Avec $N$ périodes devant soi, il faut planter la part
+$$x_N = a\,\frac{1 - a^N}{1 - a^{N+1}} ,$$
+quel que soit le capital. Quand $N$ grandit, elle tend vers $a$.
+:::
+
+::: {.proof}
+On montre par récurrence que $V_N(k) = \text{constante} + B_N \ln k$. Le dernier jour, on mange tout : $V_0 = \ln A + \alpha \ln k$, donc $B_0 = \alpha$.
+
+Si c'est vrai pour $N - 1$, on cherche le maximum de $\ln(y - k') + \beta B_{N-1} \ln k'$. La dérivée s'annule quand $k' = \dfrac{\beta B_{N-1}}{1 + \beta B_{N-1}}\,y$. La part ne dépend pas de $k$. On remplace : $V_N$ a bien la même forme, avec $B_N = \alpha\,(1 + \beta B_{N-1})$.
+
+On en tire $\beta B_{N-1} = a + a^2 + \dots + a^N$. Donc
+$$x_N = \frac{a + \dots + a^N}{1 + a + \dots + a^N} = a\,\frac{1 - a^N}{1 - a^{N+1}} .$$
+Comme $a < 1$, $a^N$ tend vers $0$.
+:::
+
+::: {#exm-dy-rebours}
+## Combien de temps faut-il vivre ?
+
+(Le fil rouge.) Calculer la part à planter s'il reste $0$, $1$, $2$, $3$ et $5$ périodes.
+:::
+
+**Résolution.** $x_0 = 0$. Puis $x_1 = \dfrac{0{,}3}{1{,}3} = 0{,}231$. Puis $x_2 = \dfrac{0{,}39}{1{,}39} = 0{,}281$. Puis $x_3 = 0{,}294$. Et $x_5 = 0{,}2995$.
+
+**Résultat.** Avec trois périodes devant soi, on est déjà à moins d'un point de la règle éternelle. Il n'est donc pas nécessaire de vivre toujours pour se conduire **comme si**. L'infini n'est pas une croyance. C'est une approximation commode, et elle est bonne.
+
+## Le hasard {#sec-dy-hasard}
+
+### Une bonne année
+
+Jusqu'ici, on savait tout. Or la récolte dépend aussi du ciel. Supposons que $A_t$ change à chaque période, au hasard, et que personne ne le connaisse d'avance. Quand la famille choisit, elle connaît la récolte d'aujourd'hui, et ne connaît de demain que les chances.
+
+L'équation d'Euler devient une équation de **moyenne** :
+$$\frac{1}{c_t} = \beta\;\mathbb{E}_t\!\left[\frac{R_{t+1}}{c_{t+1}}\right] .$$
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-dy-hasard}
+## La même règle, sous la pluie
+
+La récolte est $y_t = A_t\,k_t^{\alpha}$, et les $A_t > 0$ sont tirés au hasard. Alors :
+
+1. planter la part $a = \alpha\beta$ vérifie l'équation d'Euler, quel que soit le hasard ;
+2. le revenu garde la **mémoire** du passé :
+$$\ln y_{t+1} = \text{constante} + \alpha \ln y_t + \ln A_{t+1} .$$
+:::
+
+::: {.proof}
+*Point 1.* Avec cette règle, $c_{t+1} = (1 - a)\,y_{t+1}$ et $R_{t+1} = \alpha\,y_{t+1}/k_{t+1}$. Donc $\dfrac{R_{t+1}}{c_{t+1}} = \dfrac{\alpha}{(1 - a)\,k_{t+1}}$. Le revenu de demain a **disparu**, et le hasard avec lui. Il reste à vérifier : $\dfrac{\beta\alpha}{(1 - a)\,a\,y_t} = \dfrac{1}{(1 - a)\,y_t} = \dfrac{1}{c_t}$.
+
+*Point 2.* $y_{t+1} = A_{t+1}\,(a\,y_t)^{\alpha}$. On prend le logarithme.
+:::
+
+(Le raisonnement du @thm-dy-chemin, point 3, s'adapte en moyenne : cette règle est la meilleure. On l'admet.)
+
+::: {#exm-dy-bonne}
+## Une récolte de plus
+
+(Le fil rouge.) Au palier, une bonne année donne $10\,\%$ de récolte en plus, une seule fois. Que fait la famille ? Que devient le revenu ensuite ?
+:::
+
+**Résolution.** La récolte est de $440$. Elle en plante $132$ et en mange $308$. À la période suivante, le ciel est redevenu normal, mais il y a plus de machines : $y = 400 \times 1{,}1^{1/3} = 413$. Puis $400 \times 1{,}1^{1/9} = 404$. Puis $401$.
+
+**Résultat.** La pluie n'est tombée qu'une fois, et l'on en parle pendant trois périodes. Personne n'a fait d'erreur. Personne n'a changé d'avis. Un choc court est devenu une vague longue, parce que l'on a **planté** une partie de la chance. C'est l'idée de Kydland et Prescott : une partie des cycles serait la réponse normale de gens raisonnables à des surprises.
+
+### Le cas trop beau
+
+Regardons la consommation. Elle a monté de $10\,\%$, comme la récolte. Or, dans la vie, la consommation bouge **moins** que le revenu : c'est tout le chapitre 4. Où est l'erreur ?
+
+Elle est dans l'usure. Chez nous, les machines meurent en une période. On ne peut donc pas garder longtemps. Si elles durent, on peut étaler une bonne année sur beaucoup d'autres. Mais alors, il n'y a plus de formule. Il faut un ordinateur, et la méthode de Bellman. La @sec-dy-code le fait : la consommation ne monte plus que d'environ $2\,\%$.
+
+Notre exemple est donc un **cas d'école**. Il est exact, il se calcule à la main, et il montre la mécanique. Il ne décrit aucun pays.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.portrait nom="Frank Ramsey" dates="1903–1930" lieux="Cambridge" initiales="FR" image="images/portraits/ramsey.jpg" index="Ramsey, Frank"}
+**Un enfant de Cambridge.** Frank Ramsey naît dans une famille d'universitaires. Son père enseigne les mathématiques. Son frère deviendra archevêque.
+
+**À dix-neuf ans.** Il prépare la traduction d'un livre de philosophie que presque personne ne comprend, le *Tractatus* de Ludwig Wittgenstein. Puis il va voir l'auteur, pour en discuter.
+
+**Deux articles.** John Maynard Keynes les publie dans sa revue. En 1927, il cherche le meilleur impôt. En 1928, la meilleure épargne. Chacun des deux a ouvert une branche entière de l'économie.
+
+**Demain.** Il juge que compter demain moins qu'aujourd'hui est une faute, qui vient d'un manque d'imagination. Notre $\beta = 0{,}9$ ne lui aurait pas plu.
+
+**Vingt-six ans.** Il meurt en janvier 1930, après une opération. Son article sur l'épargne attendra plus de trente ans ses lecteurs.
+
+**Lien avec le chapitre.** Le problème de la famille est le sien.
+
+::: {.plusloin}
+Voir @Ramsey1928 ; sur sa vie, la notice de D. H. Mellor [@Mellor2004].
+:::
+:::
+
+## Ce qui résiste {#sec-dy-resiste}
+
+### Une part qui n'est pas une constante
+
+Au chapitre 2, l'épargne était un nombre : $s$. Un économiste peut le mesurer, année après année, et trouver $0{,}3$. Peut-il s'en servir pour prévoir ?
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+::: {#prp-dy-lucas}
+## Un impôt, une autre règle
+
+L'État prend une part $\tau$ de ce que rapportent les machines, et rend tout l'argent à la famille, en une somme qu'elle ne peut pas influencer. Alors elle plante la part $a\,(1 - \tau)$.
+:::
+
+::: {.proof}
+Un dinar planté ne rapporte plus que $(1 - \tau)\,R_{t+1}$. On remplace dans l'équation d'Euler. Comme l'argent revient, on a toujours $c_t + k_{t+1} = y_t$. Le calcul du @thm-dy-chemin ne change pas : il suffit d'y mettre $a\,(1 - \tau)$ à la place de $a$. Le seul départ qui ne mène ni à la ruine, ni à la montagne de machines, est $x = a\,(1 - \tau)$.
+:::
+
+::: {#exm-dy-lucas}
+## L'économiste et l'impôt
+
+(Le fil rouge, $\tau = 20\,\%$.) Un économiste a mesuré $s = 0{,}3$ pendant quarante ans. Il annonce que l'impôt ne changera rien, puisque l'argent est rendu. Calculer le nouveau palier.
+:::
+
+**Résolution.** La part passe à $0{,}3 \times 0{,}8 = 0{,}24$. Le revenu du palier est multiplié par $0{,}8^{1/2} = 0{,}894$ : il vaut $358$. Le capital vaut $0{,}24 \times 358 = 86$, au lieu de $120$. On mange $272$, au lieu de $280$.
+
+**Résultat.** Sa mesure était juste. Sa prévision est fausse. Le nombre $0{,}3$ n'était pas une loi. C'était une **réponse** des gens à un monde sans impôt. On change le monde, ils changent de réponse. C'est la critique de Robert Lucas [@Lucas1976], et *Macroéconomie 2* l'a rencontrée avec les prix. Ce qui ne change pas, c'est $\alpha$ et $\beta$ : la technique et les goûts. Voilà pourquoi les modèles modernes descendent jusque-là.
+
+### Une seule famille ?
+
+::: {.critique titre="Qui est cette famille ?"}
+**Ce que l'on a supposé.** Un pays entier se conduit comme **une** personne, qui vit toujours et sait tout calculer.
+
+**L'objection.** Alan Kirman montre que cette personne peut ne ressembler à personne. Même si chacun est raisonnable, le groupe peut se conduire autrement. Pire : elle peut préférer une politique que tous les autres refusent [@Kirman1992].
+
+**Ce que l'on perd.** Karim, contre son mur. Samia, qui lisse. Nadia, qui paie Yamina. Tout ce livre a montré que ces différences **changent** le résultat.
+
+**Ce que l'on garde.** Une façon de poser les questions : qui choisit ? que sait-il ? que croit-il de demain ? Et une exigence : si l'on change une règle, il faut dire comment les gens répondront.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {.vivante titre="Remettre les gens dans le modèle"}
+**La question.** Une banque centrale baisse son taux. Pourquoi les ménages consomment-ils plus ?
+
+**La réponse d'une seule famille.** Demain coûte plus cher, donc elle avance ses achats. C'est l'équation d'Euler, et presque rien d'autre.
+
+**Le travail.** Greg Kaplan, Benjamin Moll et Giovanni Violante mettent dans le modèle beaucoup de ménages différents. Certains ont de l'argent disponible. D'autres ont une maison, et rien sur leur compte.
+
+**Ce qu'ils trouvent.** L'effet direct du taux devient petit. L'essentiel passe par l'**emploi** : les entreprises embauchent, les salaires montent, et ceux qui étaient contre le mur dépensent. Et ce que l'État fait de ses économies d'intérêt compte beaucoup, car l'équivalence de Ricardo ne tient plus.
+
+**Ce qu'on en conclut.** Karim est revenu. Il a fallu quarante ans, et de bons ordinateurs.
+
+::: {.plusloin}
+Voir @KaplanMollViolante2018.
+:::
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie, une richesse qui s'épuise {#sec-dy-algerie}
+
+### Est-ce un revenu ?
+
+Yamina vend son pain. Le soir, elle a gagné sa journée, et demain le four sera toujours là. Un pays qui vend son pétrole gagne aussi de l'argent. Mais demain, il a **un baril de moins**. Est-ce un revenu ? En partie seulement. Le reste est un morceau de sa richesse, qu'il a changé en billets.
+
+Quelle partie ? Salah El Serafy, à la Banque mondiale, a trouvé une réponse d'une ligne [@ElSerafy1989].
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-dy-rente}
+## La part à garder
+
+Un pays reçoit une rente $H$ à la fin de chaque année, pendant $N$ ans, puis plus rien. Un dinar placé rapporte $r > 0$ par an. Le plus grand montant qu'il puisse dépenser **chaque année, pour toujours**, est
+$$X = H\,\Bigl(1 - \frac{1}{(1 + r)^N}\Bigr) .$$
+Sur chaque dinar de rente, il faut donc garder la part $\dfrac{1}{(1 + r)^N}$.
+:::
+
+::: {.proof}
+La valeur, aujourd'hui, de toute la rente est $\sum_{t=1}^{N} \dfrac{H}{(1 + r)^t} = \dfrac{H}{r}\Bigl(1 - \dfrac{1}{(1 + r)^N}\Bigr)$. La valeur d'une dépense $X$ pour toujours est $\dfrac{X}{r}$. On ne peut pas dépenser plus que ce que l'on a, et le plus grand $X$ rend les deux valeurs égales.
+:::
+
+La formule se lit bien. Si la rente dure très longtemps, il n'y a presque rien à garder : c'est un vrai revenu. S'il ne reste qu'un an, il faut garder presque **tout**. Et chaque année qui passe rapproche de la fin : la part à garder monte.
+
+### Combien d'années ?
+
+::: {.donnees titre="Le sous-sol et la rente"}
+
+| | Pétrole | Gaz, compte haut | Gaz, compte bas |
+|:--|--:|--:|--:|
+| Réserves prouvées | $12{,}2$ milliards de barils | $4\,500$ milliards de m³ | $2\,500$ milliards de m³ |
+| Production, par an | $0{,}42$ | $103$ | $103$ |
+| **Années restantes** | $\mathbf{29}$ | $\mathbf{43}$ | $\mathbf{24}$ |
+
+: Si l'on produit toujours au même rythme {#tbl-dy-reserves tbl-colwidths="[25,27,24,24]"}
+
+La **rente** est ce que valent le pétrole et le gaz, moins ce qu'il en coûte de les extraire. De 2010 à 2021, elle a fait en moyenne $20{,}5\,\%$ du PIB : $28{,}6\,\%$ en 2011, $12{,}8\,\%$ en 2016, $22{,}6\,\%$ en 2021, dernière année publiée.
+
+Sources : réserves de pétrole et années restantes, @Worldometer2025 ; gaz, compte haut, d'après l'OPEP [@GRC2026], compte bas, donné par la presse [@BaoNgheAn2026], et production prévue [@ElIkhbaria2025] ; rente, Banque mondiale [@WDI2026]. Les réserves officielles n'ont presque pas changé depuis 2006, ce qui invite à la prudence. Et si l'on compte **tous** les liquides produits, le pétrole tombe de $29$ à $22$ ans.
+:::
+
+::: {#exm-dy-part}
+## La part de chaque dinar
+
+On suppose qu'un placement rapporte $r = 3\,\%$ par an, une fois la hausse des prix enlevée. Quelle part de la rente faut-il garder s'il reste $43$ ans ? Et $24$ ans ? Combien cela fait-il, en points de PIB, pour une rente de $20{,}5\,\%$ ?
+:::
+
+**Résolution.** $1{,}03^{-43} = 0{,}28$ et $1{,}03^{-24} = 0{,}49$. En points de PIB : $0{,}28 \times 20{,}5 = 5{,}8$, et $0{,}49 \times 20{,}5 = 10{,}1$.
+
+**Résultat.** Il faut garder entre un quart et la moitié de chaque dinar (@fig-dy-part). Le doute sur le **nombre d'années** compte plus que tout le reste. Or c'est le nombre que l'on connaît le moins.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-dy-part fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.155cm, y=0.041cm, font=\small]
+  \draw[axe] (0,0) -- (64,0) node[below, xshift=-9mm, yshift=-4mm] {années restantes}; \draw[axe] (0,0) -- (0,112) node[above, xshift=15mm] {part à garder, en \%};
+  \foreach \k in {25,50,75,100} {\node[left] at (0,\k) {$\k$}; \draw[grisA!30, line width=0.3pt] (0,\k) -- (61,\k);}
+  \foreach \x in {0,10,20,30,40,50,60} \node[below] at (\x,0) {$\x$};
+  \draw[bleuA, line width=1.6pt, domain=0:60, samples=60] plot (\x,{100*exp(-0.029559*\x)});
+  \foreach \x/\y/\t in {24/49.2/{24 ans : $49$},29/42.4/{},43/28.1/{43 ans : $28$}} {\node[pt=rougeA] at (\x,\y) {}; \node[rougeA, above right] at (\x,\y) {\t};}
+  \draw[fleche, orangeA] (52,64) -- (36,64); \node[orangeA, above] at (44,65) {le temps passe};
+\end{tikzpicture}
+```
+
+Pour un placement à $3\,\%$. Chaque année fait remonter la courbe vers la gauche. Calculs de l'auteur.
+
+:::
+
+### Garder, mais où ?
+
+Garder ne veut pas dire mettre sous un matelas. On peut placer à l'étranger, comme le Fonds de régulation des recettes. On peut aussi construire, chez soi, ce qui produira après le pétrole.
+
+Le chapitre 2 donne un repère. En 2024, l'Algérie investit $36\,\%$ de son PIB. Il en faut $30$ pour remplacer ce qui s'use et équiper les nouveaux travailleurs. Il reste **six** points pour préparer l'après. C'est juste la part à garder si l'on a $43$ ans devant soi. C'est trop peu si l'on en a $24$.
+
+::: {.interpretation}
+**Ce que cela apprend.** La bonne question n'est pas : « dépense-t-on trop ? ». C'est : « ce que l'on a gardé rapportera-t-il vraiment $3\,\%$, pour toujours ? ». Un port utile, une école qui apprend, une usine qui vend : oui. Un chantier arrêté : non. Le chapitre 1 a trouvé une productivité presque arrêtée entre 2000 et 2019. C'est le vrai souci. Un dinar planté dans du sable n'est pas gardé.
+
+**La main de Karim.** Nadia dirait que le pays doit garder plus. Karim répondrait que des gens ont besoin de cet argent **maintenant**, et il a raison aussi. La formule suppose que ceux de demain comptent autant que nous, et qu'ils ne seront pas plus riches. Si l'on croit qu'ils le seront, on peut garder moins.
+
+**Ce que cela ne dit pas.** Les réserves changent avec les découvertes, et avec le prix. La rente aussi : elle a varié de plus du simple au double en dix ans. Et si le monde achète moins de pétrole, une partie restera sous terre, et ne vaudra rien. Alors $N$ est plus petit qu'on ne le croit.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-dy-code}
+
+Les calculs sont faits. Le premier code applique la méthode de Bellman, sans connaître la règle : il essaie toutes les épargnes, et il recule de trois cents périodes. Il le fait deux fois. D'abord avec des machines qui meurent en une période. Ensuite avec des machines qui s'usent de $10\,\%$ par an.
+
+### En R
+
+```{r}
+#| label: dy-bellman-r
+bellman <- function(usure, be, al = 1/3) {
+  R0 <- 1 / be - 1 + usure                    # palier : ce que rend k
+  A <- 1; ks <- (al * A / R0)^(1 / (1 - al))
+  k <- ks * exp(seq(-.7, .7, length.out = 1401)); V <- 0 * k
+  mange <- function(m) {                      # le meilleur choix, par essais
+    c <- m - k; u <- ifelse(c > 0, log(pmax(c, 1e-12)), -Inf) + be * V
+    i <- which.max(u); c(c[i], u[i]) }
+  for (n in 1:300) V <- sapply(A * k^al + (1 - usure) * k,
+                               function(m) mange(m)[2])
+  y <- A * ks^al; reste <- (1 - usure) * ks
+  c(part_plantee = 1 - mange(y + reste)[1] / y,
+    hausse_conso = mange(1.1 * y + reste)[1] / mange(y + reste)[1] - 1) }
+round(100 * rbind("usure 100 %" = bellman(1, .9),
+                  "usure 10 %" = bellman(.1, .96)), 1)
+```
+
+La première ligne retrouve $30\,\%$, sans connaître la formule. Une bonne année de $10\,\%$ y fait monter la consommation de $10\,\%$. Dans la seconde, la famille étale : sa consommation monte beaucoup moins. C'est Samia et sa prime.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: dy-chemins-python
+import numpy as np
+
+a = .3
+for x in (.29, .30, .31):                    # un seul bon chemin
+    route = [x]
+    while 0 < x < .96 and len(route) < 7:
+        x = 1 + a - a / x; route.append(round(x, 3))
+    print(route)
+
+g = np.random.default_rng(8)                 # le hasard, et la mémoire
+e = g.normal(0, .05, 200_000); y = np.zeros(e.size)
+for t in range(1, e.size):
+    y[t] = y[t-1] / 3 + e[t]
+print("mémoire :", np.corrcoef(y[1:], y[:-1])[0, 1].round(2))
+
+for N in (43, 29, 24):                       # la part à garder
+    print(N, "ans :", round(1.03 ** -N, 2))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-dy-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Manger ou planter ? | $1/c_t = \beta R_{t+1}/c_{t+1}$ | on peut toujours planter | @thm-dy-euler |
+| Par où commencer ? | par la part $\alpha\beta$ ; tout autre départ finit mal | logarithme, usure en une période | @thm-dy-chemin |
+| Et si le monde s'arrête ? | presque la même règle, après quelques périodes | les mêmes | @thm-dy-rebours |
+| Et s'il y a du hasard ? | la même règle, et un revenu qui se souvient | les mêmes | @thm-dy-hasard |
+| L'épargne est-elle une constante ? | non : elle répond aux règles | l'impôt est rendu | @prp-dy-lucas |
+| Que garder d'une richesse qui s'épuise ? | $1/(1 + r)^N$ de chaque dinar | $r$ et $N$ connus | @thm-dy-rente |
+
+: Les résultats du chapitre et leurs conditions {#tbl-dy-synthese tbl-colwidths="[28,31,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Le taux d'intérêt vient des machines, et les machines viennent de l'épargne.
+- Chaque pas peut être raisonnable, et le voyage absurde. Il faut regarder jusqu'au bout.
+- Pour savoir quoi faire aujourd'hui, on part de la fin.
+- Un choc court devient une vague longue, parce que l'on plante.
+- Un comportement mesuré est une réponse. Si l'on change la question, la réponse change.
+:::
+
+**Retour au problème.** Comment des gens qui pensent à demain font-ils l'économie d'aujourd'hui ? En plantant. Chaque machine qui tourne ce matin est une décision d'hier, prise par quelqu'un qui imaginait aujourd'hui. Il s'est peut-être trompé. Mais il n'y a pas d'autre fabrique du présent.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+### Le livre en huit phrases {#sec-dy-bilan}
+
+| | La question | Ce que l'on peut répondre |
+|:-:|:-----------------------------|:---------------------------------------------|
+| 1 | Pourquoi $400$, et pas $4\,000$ ? | Des machines, un peu. Autre chose, beaucoup. |
+| 2 | Faut-il épargner davantage ? | Cela donne un niveau, pas une vitesse. |
+| 3 | D'où vient le reste ? | Des idées, si l'on peut les prendre et s'en servir. |
+| 4 | Dépenser la prime, ou la garder ? | L'étaler, sauf si l'on est contre le mur. |
+| 5 | Une baisse d'impôt à crédit enrichit-elle ? | Non, sauf ceux à qui la banque ne prête pas. |
+| 6 | Jusqu'où s'endetter ? | Jusqu'à ce que l'on puisse payer, et que l'on soit cru. |
+| 7 | Qui paie la retraite de Yamina ? | Nadia. Et personne ne sort du système sans payer. |
+| 8 | Que fait demain à aujourd'hui ? | Tout. |
+
+: Huit chapitres, huit réponses {#tbl-dy-bilan tbl-colwidths="[6,40,54]"}
+
+**Ce qui n'est pas établi.** Beaucoup. Nos machines s'usaient trop vite, notre famille était seule, et les prix ne collaient pas. Que se passe-t-il quand les prix bougent lentement **et** que les gens regardent loin ? C'est là que *Macroéconomie 1* et ce livre se rejoignent, et c'est l'objet de *Macroéconomie avancée 1 : l'équilibre général dynamique*.
+
+Les quatre amis se lèvent. Samia éteint la lumière. Demain, Yamina n'ouvrira pas la boulangerie : quelqu'un d'autre a acheté le four. Il a emprunté pour cela. Il pense que l'on mangera encore du pain.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-dy-questions}
+
+1. Dans le chapitre 2, l'épargne était un nombre donné. Qu'est-ce qui la remplace ici ?
+2. Pourquoi la famille s'arrête-t-elle avant la règle d'or ?
+3. Deux plans suivent tous les deux l'équation d'Euler. L'un est bon, l'autre non. Comment les distinguer ?
+4. « Personne ne vit toujours, donc le modèle est absurde. » Répondre avec le @thm-dy-rebours.
+5. Il pleut une seule fois. Pourquoi le revenu reste-t-il haut pendant plusieurs périodes ?
+6. Un pays trouve un nouveau champ de gaz. La part à garder sur chaque dinar monte-t-elle ou baisse-t-elle ? Le pays est-il plus riche ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Un choix. Il dépend de la technique ($\alpha$) et des goûts ($\beta$), et il change si les règles changent.
+2. Parce que le chemin demande de se priver aujourd'hui, et que demain compte un peu moins.
+3. En regardant où ils mènent. L'un des deux finit par la ruine, ou par une montagne de machines que personne ne mange.
+4. Avec trois périodes devant soi, la règle est presque la même. L'infini est une approximation.
+5. Parce que l'on a planté une partie de la récolte. Les machines gardent la mémoire de la pluie.
+6. Elle baisse, car il reste plus d'années. Oui, il est plus riche, et il peut dépenser davantage chaque année.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-dy-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre et le livre.
+
+### Démontrer
+
+::: {#exr-dy-t1}
+## Quand la consommation monte-t-elle ?
+
+Avec l'équation d'Euler, montrer que la consommation monte si et seulement si $R_{t+1} > 1/\beta$. Que se passe-t-il pour un pays qui a **moins** de capital que son palier ?
+:::
+
+**Solution.** $c_{t+1}/c_t = \beta\,R_{t+1}$, plus grand que $1$ si et seulement si $R_{t+1} > 1/\beta$. S'il a moins de capital, $R = \alpha A k^{\alpha - 1}$ est plus grand qu'au palier, où il vaut $1/\beta$. Sa consommation monte donc, de moins en moins vite.
+
+::: {#exr-dy-t2}
+## Toujours avant la règle d'or
+
+Montrer que $k^* < k_{or}$ dès que $\beta < 1$, où $k_{or}$ est le capital de la règle d'or, avec $f'(k_{or}) = 1$. Que vaut l'écart quand $\beta \to 1$ ? Ce pays peut-il avoir trop de capital, comme au chapitre 7 ?
+:::
+
+**Solution.** $f'(k^*) = 1/\beta > 1 = f'(k_{or})$, et $f'$ est décroissante : $k^* < k_{or}$. Quand $\beta \to 1$, les deux se rejoignent. Non : une famille qui vit toujours verrait le gaspillage, et mangerait le trop. Au chapitre 7, il était possible parce que personne ne vivait assez longtemps pour le corriger.
+
+::: {#exr-dy-t3}
+## La montagne de machines
+
+Dans le @thm-dy-chemin, on part de $x_0 > a$. Montrer que le rendement $R_t$ tend vers $\alpha$. Expliquer, avec le @thm-gi-trop du chapitre 7, pourquoi ce plan est mauvais.
+:::
+
+**Solution.** $x_t \to 1$, donc $k_{t+1} = x_t\,y_t$, et $k$ tend vers la solution de $k = A k^{\alpha}$. Alors $y/k \to 1$, et $R \to \alpha < 1$. Sans naissances, la condition du chapitre 7 est $R < 1$ : elle est remplie. On pourrait réduire le capital, et manger plus à chaque date.
+
+::: {#exr-dy-t4}
+## La patience, en pourcentage
+
+Montrer que si $\beta$ monte de $1\,\%$, le capital du palier monte de $\dfrac{1}{1 - \alpha}\,\%$ environ, et le revenu de $\dfrac{\alpha}{1 - \alpha}\,\%$. Calculer pour $\alpha = 1/3$.
+:::
+
+**Solution.** $\ln k^* = \dfrac{1}{1 - \alpha}\,(\ln \alpha + \ln \beta + \ln A)$, et $\ln y^* = \ln A + \alpha \ln k^*$. On dérive par rapport à $\ln \beta$. Ici : $1{,}5\,\%$ et $0{,}5\,\%$. La patience compte, mais elle n'explique pas dix fois plus de revenu.
+
+::: {#exr-dy-t5}
+## Manger un gâteau
+
+Rien ne pousse. On a une richesse $W_0$, et ce que l'on ne mange pas reste : $W_{t+1} = W_t - c_t$. Avec les goûts du chapitre, montrer que la meilleure règle est $c_t = (1 - \beta)\,W_t$. Est-ce celle du @thm-dy-rente ?
+:::
+
+**Solution.** L'équation d'Euler, avec $R = 1$, donne $c_{t+1} = \beta\,c_t$. Donc $W_0 = \sum c_t = c_0\,(1 + \beta + \beta^2 + \dots) = \dfrac{c_0}{1 - \beta}$. On recommence à chaque date avec $W_t$. Non : ici, la consommation **baisse** toujours, et les derniers n'ont presque rien. El Serafy cherche une dépense égale pour tous. Le premier suit les goûts d'une famille pressée. Le second défend ceux qui ne sont pas là. Ce n'est pas une question de calcul.
+
+::: {#exr-dy-t6}
+## La rente et les naissances
+
+Dans le @thm-dy-rente, la population grandit de $n$ par an, avec $n < r$, et l'on veut une dépense égale **par personne**, pour toujours. La rente totale ne change pas. Montrer que la première dépense totale possible est $X_1 = H\,\dfrac{r - n}{r}\,\Bigl(1 - \dfrac{1}{(1 + r)^N}\Bigr)$.
+:::
+
+**Solution.** La dépense totale doit grandir de $n$ par an : $X_1, X_1(1 + n), \dots$ Sa valeur aujourd'hui est $\sum_{t \geq 1} \dfrac{X_1 (1 + n)^{t-1}}{(1 + r)^t} = \dfrac{X_1}{r - n}$. On l'égale à la valeur de la rente. Si $r = 3\,\%$ et $n = 1{,}5\,\%$, on ne peut dépenser que la **moitié** de ce que disait la formule simple.
+
+::: {#exr-dy-t7}
+## La taille des vagues
+
+Dans le @thm-dy-hasard, on suppose que les $\ln A_t$ sont indépendants, de variance $\sigma^2$. Montrer que la variance de $\ln y_t$ tend vers $\dfrac{\sigma^2}{1 - \alpha^2}$, et que la corrélation entre deux dates voisines tend vers $\alpha$.
+:::
+
+**Solution.** $\operatorname{Var}(\ln y_{t+1}) = \alpha^2 \operatorname{Var}(\ln y_t) + \sigma^2$ : une suite de pente $\alpha^2 < 1$, qui tend vers son point fixe. La covariance de $\ln y_{t+1}$ et $\ln y_t$ est $\alpha \operatorname{Var}(\ln y_t)$. On divise par la variance : $\alpha$. Pour $\alpha = 1/3$, la variance n'est multipliée que par $1{,}125$. Le modèle fait des vagues, mais petites : il lui faut de gros chocs.
+
+::: {#exr-dy-t8}
+## Un impôt qui fait plaisir au début
+
+Avec la @prp-dy-lucas, le pays est au palier, et l'on crée l'impôt $\tau$. Montrer que la consommation est multipliée tout de suite par $\dfrac{1 - a(1 - \tau)}{1 - a}$, et au nouveau palier par ce même nombre fois $(1 - \tau)^{\alpha/(1 - \alpha)}$. Pourquoi est-ce dangereux pour un ministre ?
+:::
+
+**Solution.** Le premier jour, $y$ n'a pas changé : $c = \bigl(1 - a(1 - \tau)\bigr)\,y$, au lieu de $(1 - a)\,y$. À long terme, $y^*$ est proportionnel à $x^{\alpha/(1 - \alpha)}$. Pour $\tau = 20\,\%$ : $+8{,}6\,\%$ tout de suite, et $-2{,}9\,\%$ à la fin. L'impôt a l'air d'un succès pendant une ou deux périodes. On mange ce que l'on ne plante plus.
+
+::: {#exr-dy-t9}
+## Le côté stable
+
+Soit $M = \begin{pmatrix} p & 1 \\ 0 & q \end{pmatrix}$, avec $0 < p < 1 < q$. Montrer que $M^t \binom{k}{x}$ tend vers $0$ si et seulement si $x = 0$. Le relier au compte de Blanchard et Kahn.
+:::
+
+**Solution.** La seconde composante est $q^t x$ : elle explose si $x \neq 0$. Si $x = 0$, la première est $p^t k$, qui tend vers $0$. L'ensemble des bons départs est une droite. Le capital de départ est donné : il choisit un point sur l'axe des $k$, et il n'y a qu'un seul $x$ qui mette sur la droite. Une valeur propre plus grande que $1$, un choix libre : une solution et une seule.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-dy-n1}
+## Une autre famille
+
+$\alpha = 0{,}4$ et $\beta = 0{,}95$. La récolte est de $200$. Combien planter ? Combien manger ? Que rend un dinar planté, au palier ?
+:::
+
+**Solution.** $a = 0{,}38$ : on plante $76$, on mange $124$. $R = 1/0{,}95 = 1{,}053$.
+
+::: {#exr-dy-n2}
+## Un palier entier
+
+$\alpha = 0{,}5$, $\beta = 0{,}8$, $A = 10$. Calculer $k^*$, $y^*$, $c^*$ et $R$. Comparer avec la règle d'or.
+:::
+
+**Solution.** $a = 0{,}4$, donc $k^* = 4^2 = 16$, $y^* = 40$, $c^* = 24$, et $R = 1{,}25$. Règle d'or : $k = 5^2 = 25$, $y = 50$, $c = 25$. On mangerait $1$ de plus, mais il faudrait $9$ machines de plus.
+
+::: {#exr-dy-n3}
+## Deux mauvais départs
+
+Avec $a = 0{,}4$, suivre la part plantée depuis $x_0 = 0{,}5$, puis depuis $x_0 = 0{,}35$, pendant trois périodes au plus.
+:::
+
+**Solution.** $x_{t+1} = 1{,}4 - 0{,}4/x_t$. Depuis $0{,}5$ : $0{,}6$ ; $0{,}733$ ; $0{,}855$. Depuis $0{,}35$ : $0{,}257$ ; puis $-0{,}16$ : c'est fini.
+
+::: {#exr-dy-n4}
+## Compter à rebours
+
+Avec $a = 0{,}4$, calculer la part à planter s'il reste $1$, $2$, $3$ et $4$ périodes. Quand est-on à moins d'un point de la règle éternelle ?
+:::
+
+**Solution.** $0{,}286$ ; $0{,}359$ ; $0{,}384$ ; $0{,}394$. À partir de quatre périodes.
+
+::: {#exr-dy-n5}
+## Une vague plus longue
+
+$\alpha = 0{,}5$, et le revenu du palier est de $100$. Une seule bonne année donne $20\,\%$ de plus. Calculer le revenu des trois périodes suivantes.
+:::
+
+**Solution.** $100 \times 1{,}2^{1/2} = 109{,}5$ ; $1{,}2^{1/4}$ : $104{,}7$ ; $1{,}2^{1/8}$ : $102{,}3$. Plus le capital compte, plus la vague dure.
+
+::: {#exr-dy-n6}
+## L'impôt sur l'autre famille
+
+Avec l'@exr-dy-n2, on crée un impôt de $25\,\%$ sur ce que rapporte le capital, rendu à la famille. Calculer le nouveau palier.
+:::
+
+**Solution.** $x = 0{,}3$, donc $k^* = 3^2 = 9$, $y^* = 30$, $c^* = 21$. Tout l'argent de l'impôt est rendu, et la famille mange quand même $12{,}5\,\%$ de moins.
+
+::: {#exr-dy-n7}
+## Vingt ans de rente
+
+Une rente de $100$ par an pendant $20$ ans, et $r = 4\,\%$. Combien dépenser chaque année ? Combien garder ? Vérifier que le fonds suffit après la vingtième année.
+:::
+
+**Solution.** $1{,}04^{-20} = 0{,}456$. On garde $45{,}6$, on dépense $54{,}4$. Le fonds atteint $45{,}6 \times \dfrac{1{,}04^{20} - 1}{0{,}04} = 1\,359$. Il rapporte $0{,}04 \times 1\,359 = 54{,}4$ par an : juste ce qu'il faut.
+
+::: {#exr-dy-n8}
+## Le prix du doute
+
+Pour $29$ ans de réserves, calculer la part à garder si $r = 2\,\%$, $3\,\%$ et $5\,\%$. Que conclure ?
+:::
+
+**Solution.** $0{,}56$ ; $0{,}42$ ; $0{,}24$. Un pays qui place mal doit garder **plus**. Bien investir, c'est aussi pouvoir dépenser davantage.
+
+::: {#exr-dy-n9}
+## Dix-neuf ans plus tard
+
+Avec $r = 3\,\%$, un pays a $43$ ans de réserves, et ne découvre rien. Quelle part garde-t-il aujourd'hui ? Et dans dix-neuf ans ? Sa dépense a-t-elle changé ?
+:::
+
+**Solution.** $28\,\%$, puis $49\,\%$, car il lui reste $24$ ans. Sa dépense totale ne change pas : il garde une plus grande part de la rente, mais le fonds rapporte de plus en plus, et paie la différence.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-dy-s1}
+## Sujet A : la famille et ses machines
+
+Une famille vit toujours. $y = 64\,k^{1/3}$, les machines s'usent en une période, $\beta = 0{,}75$, et l'on aime la consommation comme $\ln c$. Au départ, $k_0 = 8$.
+
+1. Écrire l'équation d'Euler. Trouver le palier : $k^*$, $y^*$, $c^*$ et $R$.
+2. Démontrer que la part plantée vérifie $x_{t+1} = 1{,}25 - \dfrac{0{,}25}{x_t}$ sur tout plan qui suit cette équation.
+3. Que se passe-t-il si l'on commence à $0{,}30$ ? À $0{,}20$ ? Conclure.
+4. Calculer $k_1$ et la consommation des deux premières périodes sur le bon chemin. Quelle part de l'écart au palier, en logarithme, reste-t-il après une période ?
+5. L'État veut plus de machines. Il propose une aide $\sigma$ sur ce qu'elles rapportent, payée par une somme fixe. Quelle aide mène à la règle d'or ? Est-ce une bonne idée ?
+:::
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+**Solution.**
+
+1. $\dfrac{1}{c_t} = 0{,}75\,\dfrac{R_{t+1}}{c_{t+1}}$. Avec $a = 0{,}25$ : $k^* = (0{,}25 \times 64)^{3/2} = 64$, $y^* = 256$, $c^* = 192$, $R = 4/3$.
+2. C'est la preuve du @thm-dy-chemin, avec $a = 0{,}25$.
+3. $0{,}30$ ; $0{,}417$ ; $0{,}65$ ; $0{,}865$ : on finit par tout planter. $0{,}20$ ; $0$ : on ne plante plus rien, et il n'y a plus de récolte. Seul $0{,}25$ convient.
+4. $y_0 = 64 \times 2 = 128$, donc $k_1 = 32$ et $c_0 = 96$. Puis $y_1 = 64 \times 32^{1/3} = 203$, et $c_1 = 152$. L'écart passe de $\ln 8$ à $\ln 2$ : il en reste un tiers, soit $\alpha$.
+5. La part devient $a\,(1 + \sigma)$. La règle d'or demande $\alpha = 1/3$, donc $1 + \sigma = 4/3$ : une aide d'un tiers. Le palier serait plus haut. Mais le @thm-dy-chemin dit que la famille a déjà choisi le meilleur plan pour elle. L'aide n'a de sens que si l'on pense qu'elle oublie quelqu'un, par exemple ceux qui viendront.
+
+::: {#exr-dy-s2}
+## Sujet B : la rente
+
+Un pays reçoit une rente de $60$ par an pendant $30$ ans. Un placement rapporte $3\,\%$ par an.
+
+1. Démontrer la formule de la plus grande dépense constante, pour toujours. La calculer.
+2. Quelle part de la rente faut-il garder ? Que vaut le fonds la trentième année ?
+3. Le prix double pendant **une** seule année. De combien peut-on augmenter la dépense, pour toujours ?
+4. On apprend que les réserves ne dureront que $15$ ans. Recalculer la dépense. Pourquoi ne faut-il pas attendre pour l'ajuster ?
+5. « Mieux vaut construire des routes que remplir un fonds. » Discuter en quatre lignes.
+:::
+
+**Solution.**
+
+1. C'est la preuve du @thm-dy-rente. $1{,}03^{-30} = 0{,}412$, donc $X = 60 \times 0{,}588 = 35{,}3$.
+2. $41\,\%$, soit $24{,}7$ par an. À la fin, le fonds vaut $35{,}3/0{,}03 = 1\,176$.
+3. On reçoit $60$ de plus, une fois. En les plaçant, on peut dépenser $0{,}03 \times 60 = 1{,}8$ de plus chaque année. C'est la prime de Samia (chapitre 4). Une bonne année ne change presque rien à ce que l'on peut dépenser toujours.
+4. $1{,}03^{-15} = 0{,}642$, donc $X = 21{,}5$. Chaque année à $35{,}3$ prend dans le fonds, et baisse la dépense possible de tous ceux qui suivent. C'est le virage du chapitre 6 : attendre le rend plus grand.
+5. C'est vrai si les routes rapportent plus de $3\,\%$, en comptant tout ce qu'elles permettent. C'est faux si elles ne mènent nulle part. Un fonds rapporte peu, mais on voit ce qu'il contient. Une route peut rapporter beaucoup, et on le sait plus tard. Un pays prudent fait les deux, et **mesure** ce que ses routes ont donné.
