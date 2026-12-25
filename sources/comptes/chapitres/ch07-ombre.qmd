@@ -1,0 +1,854 @@
+# Ce que les comptes ne voient pas {#sec-om}
+
+::: {.epigraphe}
+« Zéro n'est pas une absence de nombre. C'est un nombre, et souvent le plus faux de tous. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : la journée d'Ouardia {#ouverture-om .unnumbered}
+
+Ouardia est la mère de Yamina. Ce matin, elle a fait le pain et le repas : deux heures. Elle a gardé ses petits-enfants : deux heures. Elle a lavé le linge et la cour : une heure.
+
+Le soir, Nadia vient dîner. Elle a presque fini les comptes du village.
+
+« Et moi, demande Ouardia, je suis à quelle ligne ? »
+
+Nadia cherche. Elle tourne une page, puis une autre.
+
+« Nulle part, Ouardia. »
+
+« Alors je n'ai rien fait ? »
+
+Yamina repose sa fourchette. Si sa mère s'arrêtait une seule journée, il faudrait payer trois personnes.
+
+> **Les comptes disent que la journée d'Ouardia vaut zéro. Combien vaut-elle ?**
+
+La réponse courte : personne n'a **un** nombre, mais on peut donner un plus petit et un plus grand. Zéro n'est pas entre les deux. Ce dernier chapitre fait le tour de ce que les comptes laissent dans l'ombre : la maison, la rue, et le sous-sol. À chaque fois, on cherche un nombre. Et à chaque fois, on demande s'il est solide.
+
+::: {.enonce titre="Le fil rouge"}
+**La journée d'Ouardia.** Cinq heures de travail à la maison. Au village, une aide à tout faire coûte $150$ dinars de l'heure. Une cuisinière en demande $250$, une nourrice $200$, une laveuse $150$. Ouardia était institutrice : elle gagnerait $500$ dinars de l'heure.
+
+**Le pays.** Son PIB est $800$. Le travail fait à la maison en vaut $200$. Son pétrole lui rapporte $80$, une fois payés les frais. Il épargne $120$, et ses machines s'usent de $50$.
+
+Ces nombres sont **fictifs**. La @sec-om-algerie emploie les chiffres publiés pour l'Algérie.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 1* a donné la liste de ce que le PIB oublie. *Macroéconomie 3* a calculé quelle part d'une rente il faut garder. Le chapitre 4 a montré que seule l'épargne **nette** enrichit. Ici, on essaie de mettre un nombre sur chaque oubli.
+
+**Les moyens du chapitre.** Une moyenne pondérée, un rapport, une dérivée.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-om-carte donne le plan.
+
+::: {#fig-om-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faHome\\[2pt]
+        \textbf{\ref*{sec-om-maison} La maison}\\ un travail,\\ trois prix};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-om-croissance} Déménager}\\ une croissance\\ qui n'en est pas};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faMoneyBill\\[2pt]
+        \textbf{\ref*{sec-om-billets} La rue}\\ ce que disent\\ les billets};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faOilCan\\[2pt]
+        \textbf{\ref*{sec-om-soussol} Le sous-sol}\\ vendre un baril,\\ est-ce gagner ?};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-om-limites} Le doute}\\ un seul\\ nombre ?};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-om-algerie} Algérie}\\ les trois\\ ombres};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-om-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-om-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Trois ombres : la maison, la rue, le sous-sol.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1934" lieu="Ames, dans l'Iowa"}
+Margaret Reid propose une règle simple pour dire ce qui est du **travail** à la maison [@Reid1934].
+:::
+
+::: {.jalon an="1977" lieu="New York"}
+Peter Gutmann compte les **billets** de banque, et croit y voir l'économie cachée des États-Unis [@Gutmann1977].
+:::
+
+::: {.jalon an="1988" lieu="Nouvelle-Zélande"}
+Marilyn Waring, qui fut députée à vingt-trois ans, demande pourquoi les comptes disent que les femmes ne font **rien** [@Waring1988].
+:::
+
+::: {.jalon an="1989" lieu="Washington"}
+Salah El Serafy montre comment séparer, dans l'argent du pétrole, le revenu et la **vente** d'un bien [@ElSerafy1989].
+:::
+
+::: {.jalon an="2025" lieu="New York"}
+Les Nations unies adoptent de nouvelles règles. L'épuisement du sous-sol devient un **coût** de production [@SCN2025; @SCNnews42].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## La maison : un travail, trois prix {#sec-om-maison}
+
+### Est-ce du travail ?
+
+Ouardia a cuisiné, puis elle a mangé. L'un est du travail, l'autre non. Comment le sait-on ?
+
+::: {#def-om-tiers}
+## La règle de la troisième personne
+
+Une activité faite à la maison est une **production** si l'on pourrait payer quelqu'un d'autre pour la faire à notre place, sans perdre le résultat.
+:::
+
+On peut payer quelqu'un pour cuisiner, laver, garder un enfant. On ne peut payer personne pour manger, dormir ou lire à notre place. La règle vient de Margaret Reid. Elle est encore employée partout.
+
+### Quel prix ?
+
+Rien n'a été vendu. Il faut donc emprunter un prix ailleurs. Il y a trois façons.
+
+::: {#def-om-prix}
+## Trois prix pour une heure
+
+- **L'aide à tout faire** : ce que coûterait une seule personne pour tout.
+- **Les spécialistes** : ce que coûterait un professionnel pour chaque tâche.
+- **Le salaire perdu** : ce que gagnerait la personne si elle travaillait dehors.
+:::
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#exm-om-journee}
+## Une journée, trois nombres
+
+(Le fil rouge.) Calculer la valeur de la journée d'Ouardia, de trois façons.
+:::
+
+**Résolution.** *À tout faire :* $5 \times 150 = 750$. *Spécialistes :* $2 \times 250 + 2 \times 200 + 1 \times 150 = 1\,050$. *Salaire perdu :* $5 \times 500 = 2\,500$.
+
+**Résultat.** Entre $750$ et $2\,500$ dinars. Le plus grand nombre fait plus de trois fois le plus petit. C'est pourtant la même journée. Mais aucun des trois nombres n'est zéro.
+
+Les deux premiers prix regardent le **repas**. Le troisième regarde la **cuisinière**. Un repas fait par un chirurgien vaut-il plus cher ? La plupart des statisticiens répondent non, et emploient les deux premiers.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-om-choix}
+## Ce que dit un choix
+
+Une tâche prend $t$ heures. Un professionnel la fait, aussi bien, pour $s$. La personne gagnerait $w$ de l'heure dehors, et peut choisir **librement**. Elle ne regarde que l'argent.
+
+1. Elle fait la tâche elle-même si et seulement si $w\,t \leq s$.
+2. Alors le salaire perdu ne dépasse pas le prix du professionnel, et elle y gagne $s - w\,t$.
+3. Si l'on voit une personne faire elle-même une tâche avec $w\,t > s$, c'est que l'une des hypothèses est fausse.
+:::
+
+::: {.proof}
+*Point 1.* Faire soi-même coûte $w\,t$, l'argent que l'on ne gagne pas. Faire faire coûte $s$. On prend le moins cher. *Point 2.* C'est la différence. *Point 3.* C'est la contraposée du point 1.
+:::
+
+Pour Ouardia, $w\,t = 2\,500$ et $s = 1\,050$. Nous sommes au point 3. Elle « devrait » enseigner, et payer trois personnes. Pourquoi ne le fait-elle pas ? Peut-être aime-t-elle garder ses petits-enfants, et cela n'a pas de prix. Peut-être n'y a-t-il pas de poste au village, et alors $w$ n'est pas $500$, mais zéro. Le calcul ne répond pas. Il dit seulement qu'il y a une **question** à poser.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Une croissance qui déménage {#sec-om-croissance}
+
+### La crèche du village
+
+L'an prochain, la commune ouvre une crèche. Ouardia n'y va plus chercher les enfants à midi : ils y restent, et l'on paie. Les enfants sont gardés, comme avant. Mais maintenant, cela se voit dans le PIB.
+
+On note $Y$ le PIB, $H$ la valeur du travail à la maison, et $Y^* = Y + H$ le **PIB élargi**. On note $h = H/Y^*$ la part de la maison.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-om-croissance}
+## La croissance élargie
+
+Les prix sont fixes. On note $g$, $g_H$ et $g^*$ les croissances de $Y$, de $H$ et de $Y^*$.
+
+1. $g^* = (1 - h)\,g + h\,g_H$.
+2. Le PIB grandit plus vite que le PIB élargi si et seulement si $g > g_H$.
+3. Si une tâche de valeur $m$ passe de la maison au marché, sans rien changer d'autre, alors $g = m/Y$ et $g^* = 0$.
+:::
+
+::: {.proof}
+*Point 1.* $\Delta Y^* = \Delta Y + \Delta H = g\,Y + g_H\,H$. On divise par $Y^*$.
+
+*Point 2.* $g - g^* = h\,(g - g_H)$, et $h > 0$.
+
+*Point 3.* $\Delta Y = m$ et $\Delta H = -m$. La somme est nulle.
+:::
+
+::: {#exm-om-creche}
+## Cinq pour cent, ou rien
+
+(Le fil rouge.) Le PIB est $800$, la maison $200$. La crèche fait passer $40$ de la maison au marché. Calculer $g$, $g_H$ et $g^*$.
+:::
+
+**Résolution.** $g = 40/800 = 5\,\%$. $g_H = -40/200 = -20\,\%$. $h = 0{,}2$. $g^* = 0{,}8 \times 5 - 0{,}2 \times 20 = 0$.
+
+**Résultat.** Le ministre annonce $5\,\%$ de croissance. Aucun enfant de plus n'est gardé. Ce n'est pas rien, pourtant : Ouardia a peut-être retrouvé ses matinées. Mais ce gain-là n'est dans **aucun** des deux nombres.
+
+**Une vraie mesure.** Aux États-Unis, compter la maison augmenterait le PIB de $39\,\%$ en 1965, et de $26\,\%$ en 2010 [@BridgmanEtAl2012]. La part a baissé : beaucoup de femmes ont pris un emploi, et beaucoup de repas viennent du marché. Le PIB élargi a donc grandi moins vite que le PIB. L'écart est petit : $\ln(1{,}39/1{,}26)/45$, soit $0{,}2$ point par an. Mais il a duré quarante-cinq ans.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## La rue : ce que disent les billets {#sec-om-billets}
+
+### Un indice qui ne parle pas
+
+Dans la rue, on paie en billets. Une facture laisse une trace, un billet non. D'où une idée de détective : s'il y a **trop** de billets dans un pays, c'est que quelqu'un s'en sert pour cacher quelque chose.
+
+On note $C$ les billets hors des banques, $D$ les dépôts, et $\kappa = C/D$. On suppose qu'une économie sans rien de caché aurait un rapport $\kappa_0$. Le reste des billets, $C - \kappa_0\,D$, servirait à l'économie cachée.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-om-billets}
+## La méthode des billets
+
+On suppose que l'économie cachée paie seulement en billets, et qu'un dinar y tourne aussi vite qu'ailleurs. Alors sa taille $S$, comparée au PIB déclaré $Y$, est
+$$\frac{S}{Y} = \frac{\kappa - \kappa_0}{1 + \kappa_0} .$$
+Quand $\kappa_0$ monte un peu, ce rapport baisse : sa dérivée est $-\dfrac{1 + \kappa}{(1 + \kappa_0)^2}$.
+:::
+
+::: {.proof}
+L'économie déclarée emploie $\kappa_0\,D + D$ de monnaie. Un dinar y fait donc $v = \dfrac{Y}{(1 + \kappa_0)\,D}$ dinars de production. L'économie cachée emploie $(\kappa - \kappa_0)\,D$, à la même vitesse : $S = v\,(\kappa - \kappa_0)\,D$. On remplace $v$. La dérivée est celle d'un quotient : $\dfrac{-(1 + \kappa_0) - (\kappa - \kappa_0)}{(1 + \kappa_0)^2}$.
+:::
+
+::: {#exm-om-billets}
+## Le détective et son hypothèse
+
+Un pays a $60$ de billets et $100$ de dépôts. Calculer $S/Y$ si $\kappa_0 = 0{,}2$, puis si $\kappa_0 = 0{,}3$.
+:::
+
+**Résolution.** $\kappa = 0{,}6$. D'abord $0{,}4/1{,}2 = 33\,\%$. Puis $0{,}3/1{,}3 = 23\,\%$.
+
+**Résultat.** On a changé une **supposition**, et dix points de PIB ont disparu. Or personne n'a jamais vu $\kappa_0$. Il faudrait connaître un pays où rien n'est caché.
+
+Il y a pire. Beaucoup de familles gardent des billets chez elles, parce que la banque est loin, ou parce qu'elles s'en méfient. Ces billets ne cachent aucun travail. Ils **dorment**. La méthode les compte comme des usines secrètes.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Le sous-sol : vendre, est-ce gagner ? {#sec-om-soussol}
+
+### La maison qui vend ses murs
+
+Une famille gagne $100$ par mois. Un jour, elle vend une porte pour $80$. A-t-elle gagné $180$ ce mois-là ? Non : elle a gagné $100$, et elle n'a plus de porte.
+
+Un pays qui vend son pétrole écrit pourtant tout dans son PIB. On note $E$ la quantité extraite, et $p$ ce que vaut un baril, une fois payés les frais pour le sortir. C'est la **rente** par baril. On rappelle $S$, l'épargne brute, et $U$, l'usure.
+
+```{=latex}
+\needspace{23\baselineskip}
+```
+
+::: {#thm-om-soussol}
+## Le film, la photo, et le trou
+
+On compte le sous-sol dans le patrimoine du pays, au prix $p$ par baril. À prix constants, et sans découverte nouvelle :
+
+1. dans l'année, le patrimoine varie de $S - U - p\,E$ ;
+2. il se maintient si et seulement si le pays épargne assez pour remplacer ses machines **et** son pétrole : $S = U + p\,E$ ;
+3. si le reste de l'économie épargne juste ce qu'elle use, chaque dinar de rente **consommé** est un dinar de patrimoine perdu.
+:::
+
+::: {.proof}
+*Point 1.* D'après le @thm-te-stock, les biens et les créances du pays varient de $S - U$. Il faut ajouter le sous-sol : il contient $E$ barils de moins, soit $-p\,E$.
+
+*Point 2.* On écrit que la variation est nulle.
+
+*Point 3.* On note $c$ la part de la rente qui est consommée. L'épargne est alors $S = U + (1 - c)\,p\,E$. La variation est $(1 - c)\,p\,E - p\,E = -c\,p\,E$.
+:::
+
+::: {#exm-om-soussol}
+## Le pays du fil rouge
+
+$S = 120$, $U = 50$, et la rente est $80$. Le pays s'enrichit-il ?
+:::
+
+**Résolution.** Sans regarder le sous-sol : $120 - 50 = +70$. En le comptant : $120 - 50 - 80 = -10$.
+
+**Résultat.** Le maire du chapitre 4 dirait : « Nous avons épargné ! » C'est vrai. Mais le pays a transformé $80$ de pétrole en $70$ de routes et de machines, et mangé le reste.
+
+### Une autre réponse
+
+Salah El Serafy trouve ce calcul trop dur. Si le pétrole doit durer mille ans, en vendre un peu chaque année est un vrai revenu. Il propose de retirer seulement la part qu'il faut **garder** pour ne jamais manquer : $1/(1 + r)^N$ de la rente, s'il reste $N$ années. C'est le théorème de la rente de *Macroéconomie 3*. Avec une part de $40\,\%$, on retire $32$ au lieu de $80$, et le pays du fil rouge s'enrichit de $38$.
+
+Deux méthodes, deux signes. La première demande : combien de barils manquent ? La seconde demande : combien de **temps** reste-t-il ? Les nouvelles règles des Nations unies ont tranché sur un point : l'épuisement est un coût, et il faut l'enlever du produit **net**. Le PIB, lui, ne change pas.
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {.portrait nom="Salah El Serafy" dates="1927–2016" lieux="Damiette, Alexandrie, Washington" initiales="SS" image="images/portraits/elserafy.jpg" index="El Serafy, Salah"}
+**De Damiette à Oxford.** Salah El Serafy naît à Damiette, en Égypte, là où le Nil rejoint la mer. Il étudie le commerce à Alexandrie, puis l'économie à Londres. Il fait sa thèse à Oxford, en 1957. Son directeur est John Hicks.
+
+**La phrase de son maître.** Hicks avait écrit ce qu'est un revenu : ce que l'on peut dépenser cette semaine, sans être plus pauvre à la fin. El Serafy ne l'oubliera pas.
+
+**Le retour et le départ.** Il enseigne à Alexandrie. En 1972, il entre à la Banque mondiale. Il y travaillera vingt ans.
+
+**Une méthode à son nom.** En 1981, il trouve comment couper l'argent du pétrole en deux : une part que l'on peut manger, une part que l'on doit replanter. Il publie sa règle en 1989.
+
+**Les règles du monde.** Il préside des réunions pour faire entrer la nature dans les comptes des pays. Cela prendra du temps. L'épuisement devient un coût officiel en 2025, neuf ans après sa mort.
+
+**Lien avec le chapitre.** La question de la @sec-om-soussol est la sienne.
+
+::: {.plusloin}
+Voir @ElSerafy1989 ; sur sa vie, @PostSerafy.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Un seul nombre ? {#sec-om-limites}
+
+### Additionner des choses différentes
+
+On voudrait un seul nombre qui dise tout : le marché, la maison, la nature, le temps libre. Il faut alors donner un **poids** à chaque chose. Qui choisit les poids ?
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-om-indice}
+## Quand le classement ne dépend de personne
+
+Deux pays sont décrits par plusieurs nombres, $a_1, \dots, a_n$ et $b_1, \dots, b_n$. Plus chaque nombre est grand, mieux c'est. On les résume par une somme avec des poids positifs. Le pays A passe devant B pour **tous** les poids si et seulement si $a_i \geq b_i$ partout, avec au moins une inégalité stricte.
+:::
+
+::: {.proof}
+Si $a_i \geq b_i$ partout, et $a_k > b_k$, alors $\sum w_i\,(a_i - b_i) \geq w_k\,(a_k - b_k) > 0$. Dans l'autre sens, supposons $a_j < b_j$ pour un $j$. On donne à $j$ un poids énorme, et aux autres des poids minuscules : la somme devient négative, et B passe devant.
+:::
+
+::: {#exm-om-indice}
+## Le riche pressé et le pauvre tranquille
+
+Le pays A a un revenu de $100$ et un temps libre de $40$. Le pays B a $80$ et $70$. On donne au revenu le poids $w$, et au temps le poids $1 - w$. Qui est devant ?
+:::
+
+**Résolution.** A gagne si $20\,w > 30\,(1 - w)$, c'est-à-dire $w > 0{,}6$.
+
+**Résultat.** Un indice à $w = 0{,}7$ met A devant. Un indice à $w = 0{,}5$ met B devant. Le classement était dans les **poids**, pas dans les pays. Quand on lit un palmarès, il faut chercher la page des poids.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="Combien pour vivre un an sans moteur de recherche ?"}
+**Un trou récent.** Une carte routière coûtait de l'argent. Elle comptait dans le PIB. Aujourd'hui, le téléphone la montre gratuitement. Le PIB a **baissé**, et l'on se perd moins.
+
+**L'idée.** Erik Brynjolfsson et ses collègues posent la question aux gens, par milliers. « Combien faut-il vous payer pour que vous vous en passiez pendant un an ? »
+
+**Ce qu'ils trouvent.** Aux États-Unis, la personne du milieu demande environ $17\,500$ dollars pour renoncer aux moteurs de recherche, $8\,400$ pour le courriel, et $3\,600$ pour les cartes.
+
+**Ce qui se discute.** Dire un nombre n'est pas perdre l'argent. Et l'on ne peut pas ajouter ces sommes au PIB : le PIB additionne des **prix**, et ceci est une **satisfaction**. C'est un autre compte, à côté.
+
+::: {.plusloin}
+Voir @BrynjolfssonEtAl2019.
+:::
+:::
+
+::: {.critique titre="« L'économie cachée fait trente pour cent »"}
+**Des nombres partout.** Pour l'Algérie, on lit que l'économie informelle fait $24\,\%$ du PIB en 2015 [@MedinaSchneider2018], ou $33\,\%$ en moyenne depuis 1980 [@InformelAlgerie2021]. Les journaux disent « trente pour cent ».
+
+**D'où viennent-ils ?** Souvent d'un modèle qui observe des **causes** (les impôts) et des **traces** (les billets), et en déduit une chose que l'on ne voit pas. Mais le modèle ne donne que des hausses et des baisses. Pour le niveau, il faut l'accrocher à une autre estimation, qui vient souvent... des billets.
+
+**La critique.** Edgar Feige a relu ces travaux. Il juge que l'on ne sait pas vraiment ce qu'ils mesurent, ni comment les refaire [@Feige2016]. Dès 1978, Gillian Garcia répondait déjà à Gutmann : ce ne sont pas les billets qui ont trop augmenté, ce sont les dépôts qui ont manqué [@Garcia1978].
+
+**Ce que l'on peut garder.** L'économie cachée existe, et elle est grande. Mais un nombre à deux chiffres, sans sa marge, est une opinion habillée. Et une partie est **déjà** dans le PIB, puisque l'ONS essaie de l'estimer. On n'a pas le droit de l'ajouter une seconde fois.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : les trois ombres de l'Algérie {#sec-om-algerie}
+
+### La maison
+
+En 2012, l'ONS a demandé à $9\,015$ ménages de raconter leur journée. Ce jour-là, $92{,}7\,\%$ des femmes ont fait des travaux ménagers, pendant plus de cinq heures. Pour les hommes : $39{,}5\,\%$, pendant une heure trente-six [@ONSENET2012]. Nous n'avons pas trouvé d'enquête plus récente.
+
+::: {.donnees titre="De quoi faire le calcul"}
+
+| | Femmes | Hommes |
+|:--|--:|--:|
+| Personnes de 15 ans et plus, 2024, en millions | $16{,}47$ | $16{,}67$ |
+| Part qui fait des travaux ménagers, un jour donné | $92{,}7\,\%$ | $39{,}5\,\%$ |
+| Durée pour ceux qui en font | $5$ h | $1$ h $36$ |
+| **Moyenne par personne et par jour** | $\mathbf{4{,}64}$ **h** | $\mathbf{0{,}63}$ **h** |
+
+: Le travail à la maison en Algérie {#tbl-om-temps tbl-colwidths="[56,22,22]"}
+
+Sources : @ONSENET2012 pour le temps ; pour les personnes, calcul de l'auteur avec l'enquête emploi d'octobre 2024 [@AlgerieEco2025emploi]. On **suppose** que les habitudes de 2012 valent encore en 2024.
+:::
+
+::: {#exm-om-heures}
+## Trente-deux milliards d'heures
+
+Calculer le nombre d'heures par an. Leur donner un prix : le salaire minimum de 2024 ($115{,}4$ dinars de l'heure), puis ce que coûte en moyenne une heure salariée ($499$ dinars, cotisations comprises : la masse des salaires du chapitre 1, divisée par les salariés et par $2\,080$ heures). Comparer au PIB ($36\,103{,}5$ milliards).
+:::
+
+**Résolution.** Femmes : $16{,}47 \times 4{,}64 \times 365 = 27{,}9$ milliards d'heures. Hommes : $16{,}67 \times 0{,}63 \times 365 = 3{,}8$. Total : $31{,}7$. Au salaire minimum : $3\,660$ milliards de dinars, soit $10\,\%$ du PIB. Au coût moyen : $15\,826$, soit $44\,\%$.
+
+**Résultat.** Entre un dixième et presque la moitié du PIB. Pour la France, l'Insee trouve $33\,\%$ avec une méthode moyenne [@Insee2012domestique]. Et si chaque occupé travaille $2\,000$ heures par an, le pays compte $24$ milliards d'heures de travail payé. Il y aurait donc **plus** de travail dans les maisons que dans les bureaux, les champs et les usines. Les femmes en font $88\,\%$.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+### La rue
+
+Fin 2024, il y a $8\,895$ milliards de dinars de billets hors des banques, et $17\,634$ milliards de dépôts [@BA2024]. Donc $\kappa = 0{,}504$ : un dinar de billets pour deux dinars en banque.
+
+```{=latex}
+\needspace{21\baselineskip}
+```
+
+::: {#fig-om-billets fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=17cm, y=0.085cm, font=\small]
+  \foreach \v in {10,20,30,40} {\draw[grisA!30, line width=0.3pt] (0.05,\v) -- (0.53,\v); \node[left] at (0.05,\v) {\v};} \node[left] at (0.05,0) {0};
+  \draw[axe] (0.05,0) -- (0.55,0); \draw[axe] (0.05,0) -- (0.05,48);
+  \foreach \k/\l in {0.1/{0,1},0.2/{0,2},0.3/{0,3},0.4/{0,4},0.5/{0,5}} \node[below] at (\k,0) {\l};
+  \draw[bleuA, line width=1.4pt, domain=0.07:0.504, samples=60] plot (\x,{100*(0.5044-\x)/(1+\x)});
+  \foreach \k/\s/\t in {0.1/36.8/{37},0.2/25.4/{25},0.3/15.7/{16},0.4/7.5/{7}} {\fill[orangeA] (\k,\s) circle (2pt); \node[above right] at (\k,\s) {\t};}
+  \node[right] at (0.06,46) {économie cachée, en \% du PIB}; \node[below] at (0.3,-6) {rapport « normal » billets/dépôts, supposé};
+\end{tikzpicture}
+```
+
+La même méthode, les mêmes billets, l'Algérie fin 2024. Seule l'hypothèse change. Source : Banque d'Algérie [@BA2024] ; calculs de l'auteur.
+
+:::
+
+::: {#exm-om-dzbillets}
+## De sept à trente-sept
+
+Calculer $S/Y$ pour $\kappa_0 = 0{,}2$ et pour $\kappa_0 = 0{,}4$.
+:::
+
+**Résolution.** $(0{,}504 - 0{,}2)/1{,}2 = 25\,\%$. $(0{,}504 - 0{,}4)/1{,}4 = 7\,\%$.
+
+**Résultat.** On peut obtenir presque le nombre que l'on veut. Le célèbre « trente pour cent » correspond à $\kappa_0 = 0{,}16$. Est-ce la bonne valeur ? Rien dans les données ne le dit. Ce que l'on sait, c'est $\kappa$ : les Algériens gardent **beaucoup** de billets. Pourquoi ? C'est une question pour une enquête, pas pour une division.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+### Le sous-sol
+
+Le chapitre 4 avait laissé une question ouverte. L'Algérie épargne beaucoup. Mais s'enrichit-elle, si l'on compte le pétrole qui s'en va ? La Banque mondiale publie les deux lignes qui manquaient, jusqu'en 2021. L'usure est de $8{,}3\,\%$ du revenu national brut. L'épuisement du sous-sol, de $12{,}8\,\%$ [@CEICDZ].
+
+::: {#exm-om-dzsoussol}
+## La réponse au chapitre 4
+
+En 2021, le revenu national brut est de $24\,661{,}2$ milliards de dinars, et l'épargne brute de $9\,716{,}9$. Calculer l'épargne nette, puis l'épargne nette du sous-sol.
+:::
+
+**Résolution.** Usure : $0{,}08343 \times 24\,661{,}2 = 2\,057{,}5$. Épargne nette : $7\,659{,}4$. Épuisement : $0{,}12791 \times 24\,661{,}2 = 3\,154{,}4$. Il reste $4\,505{,}0$ milliards, soit $18\,\%$ du revenu national.
+
+**Résultat.** Oui : en 2021, d'après ces chiffres, le pays s'enrichit encore, même en comptant les barils perdus. L'épargne était assez grande pour remplacer les machines **et** le pétrole. Voilà la ligne qui manquait.
+
+::: {.interpretation}
+**Ce que cela apprend.** L'Algérie échange son sous-sol contre des routes, des logements, des usines et des créances sur l'étranger. L'échange est réel, et sur le papier il est favorable.
+
+**Ce que cela ne dit pas.** Le calcul suppose qu'un dinar dépensé dans un chantier vaut un dinar de patrimoine. Une route qui ne mène nulle part compte autant qu'une école. *Macroéconomie 3* a trouvé une productivité presque arrêtée entre 2000 et 2019 : c'est une raison de douter.
+
+**Et depuis ?** Nous n'avons pas trouvé la ligne « épuisement » après 2021. En 2025, l'étranger a prêté beaucoup plus qu'avant, et les réserves ont baissé. La réponse d'aujourd'hui peut être différente.
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+### Un PIB et ses ombres
+
+::: {#fig-om-ombres fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.105cm, y=0.72cm, font=\small]
+  \foreach \v in {-10,0,10,20,30,40} {\draw[grisA!30, line width=0.3pt] (\v,0.3) -- (\v,4.4); \node[below] at (\v,0.3) {$\v$};}
+  \draw[line width=0.8pt] (0,0.3) -- (0,4.4);
+  \fill[bleuA!65] (10.1,3.55) rectangle (43.8,4.05); \node[left] at (-16,3.8) {la maison (2024)}; \node[right] at (44,3.8) {de $10$ à $44$};
+  \fill[violetA!55] (7.5,2.55) rectangle (36.8,3.05); \node[left] at (-16,2.8) {la rue, par les billets (2024)}; \node[right] at (37,2.8) {de $7$ à $37$, en partie déjà compté};
+  \fill[grisA!70] (-8.2,1.55) rectangle (0,2.05); \node[left] at (-16,1.8) {l'usure (2021)}; \node[right] at (1,1.8) {$-8$};
+  \fill[orA!75] (-12.5,0.55) rectangle (0,1.05); \node[left] at (-16,0.8) {le sous-sol (2021)}; \node[right] at (1,0.8) {$-13$};
+\end{tikzpicture}
+```
+
+Ce que l'on pourrait ajouter au PIB de l'Algérie, ou en enlever, en % du PIB. Les barres longues sont des **doutes**, pas des quantités. Sources et hypothèses : voir le texte ; calculs de l'auteur.
+
+:::
+
+::: {.attention titre="Trois additions interdites"}
+- **La maison et le PIB.** On peut les mettre côte à côte. Mais le total change de sens : il ne dit plus rien sur l'emploi, ni sur l'impôt.
+- **La rue et le PIB.** Une partie de l'économie cachée est déjà estimée dans le PIB. L'ajouter, c'est la compter deux fois.
+- **Le sous-sol et le PIB.** L'épuisement s'enlève du produit **net**, pas du PIB, qui reste une mesure de ce qui est produit.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-om-code}
+
+Le premier code refait les trois ombres de l'Algérie. Le second montre combien un classement dépend de ses poids.
+
+### En R
+
+```{r}
+#| label: om-ombres-r
+heures <- 365 * (16.47 * .927 * 5 + 16.67 * .395 * 1.6) / 1000    # milliards
+salaries <- .689 * 12.055                            # millions
+prix <- c(minimum = 20000 / 173.33,
+          moyen = 8621.613e3 / salaries / 2080)
+round(c(heures = heures, prix), 1)
+round(100 * heures * prix / 36103.525, 1)          # la maison, en % du PIB
+
+kappa <- 8895 / (26528.94 - 8895)
+k0 <- c(.1, .2, .3, .4)
+round(setNames(100 * (kappa - k0) / (1 + k0), k0), 1)   # la rue
+
+rnb <- 24661.213
+c(brute = 9716.909, nette = 9716.909 - .08343 * rnb,
+  sous_sol = 9716.909 - (.08343 + .12791) * rnb)
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: om-poids-python
+import numpy as np
+A, B = np.array([100, 40]), np.array([80, 70])
+for w in (.3, .5, .6, .7, .9):
+    a, b = np.array([w, 1 - w]) @ np.array([A, B]).T
+    print(w, round(a, 1), round(b, 1), "A" if a > b + 1e-9 else
+          "B" if b > a + 1e-9 else "égalité")
+
+Y, H, m = 800, 200, 40                      # la crèche
+print("PIB", m / Y, " maison", -m / H)
+print("élargi", (Y + m + H - m) / (Y + H) - 1)
+S, U, rente = 120, 50, 80                   # le sous-sol
+for part in (0, .4, 1):                     # part de la rente à retirer
+    print(part, S - U - part * rente)
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-om-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Quand fait-on soi-même ? | si $w\,t \leq s$ | choix libre, argent seul | @prp-om-choix |
+| D'où vient une croissance ? | parfois d'un déménagement | prix fixes | @thm-om-croissance |
+| Que disent les billets ? | ce que l'on suppose sur $\kappa_0$ | tout en billets, même vitesse | @prp-om-billets |
+| Vendre un baril, est-ce gagner ? | seulement ce que l'on replante | prix constants, pas de découverte | @thm-om-soussol |
+| Un seul nombre suffit-il ? | seulement si l'un est meilleur partout | poids positifs | @prp-om-indice |
+
+: Les résultats du chapitre et leurs conditions {#tbl-om-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Un travail non payé a un prix : plusieurs, même. Aucun n'est zéro.
+- Une partie de la croissance est un travail qui change de maison.
+- Les billets ne disent pas ce qu'ils cachent. On leur prête une hypothèse.
+- Un baril vendu entre dans le PIB, et sort du patrimoine.
+- Un classement est fait de poids. Il faut toujours demander lesquels.
+:::
+
+**Retour au problème.** Nadia rouvre son cahier. Elle n'ajoute pas Ouardia au PIB du village : les règles l'interdisent, et elles ont leurs raisons. Mais elle prend une page blanche. Elle écrit en haut : « Ce que nous n'avons pas compté ». Et dessous : « Ouardia, cinq heures par jour. Entre $750$ et $2\,500$ dinars. »
+
+Ouardia lit par-dessus son épaule. « C'est mieux que zéro », dit-elle. Et elle va coucher les enfants.
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### Le cahier se ferme
+
+Ce livre a commencé avec Yamina, qui croyait avoir perdu $37$. En sept chapitres, on a rempli son cahier, puis celui du village, puis celui d'un pays.
+
+| Chapitre | Ce que l'on a compté | Ce qui restait dans l'ombre |
+|:----|:-----------------------------|:---------------------------------|
+| 1 | la production, de trois façons | l'école et la banque, sans prix |
+| 2 | les quantités, sans les prix | un prix moyen qui trompe |
+| 3 | les prix, sans les quantités | un panier de l'an 2000 |
+| 4 | qui gagne, qui prête, qui possède | l'usure, dont personne ne parle |
+| 5 | les gens au travail | ceux qui n'ouvrent pas la porte |
+| 6 | ce qui passe la frontière | ce que l'on oublie deux fois |
+| 7 | presque rien | la maison, la rue, le sous-sol |
+
+: Un livre de comptes, et ses ombres {#tbl-om-livre tbl-colwidths="[12,42,46]"}
+
+Une chose revient à chaque page. Un compte n'est jamais **vrai** ou **faux** tout seul. Il répond bien, ou mal, à une question. Avant de croire un nombre, il faut retrouver la question. Avant de l'enseigner, il faut l'avoir rempli soi-même, une fois, avec un crayon.
+
+**Ce qui n'est pas établi.** Nous savons maintenant compter une année. Nous ne savons pas encore pourquoi l'année suivante est différente. Si une grandeur dépend de ce qu'elle était hier, où va-t-elle ? Revient-elle au calme, ou s'éloigne-t-elle pour toujours ? Il faut pour cela d'autres outils. Ce sera un autre livre : *Mathématiques du temps*.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-om-questions}
+
+1. Lire une histoire à son enfant : est-ce une production, d'après la règle de la troisième personne ?
+2. Yamina embauche sa mère à la boulangerie, pour le même travail qu'elle faisait gratuitement. Que devient le PIB ?
+3. Un pays ouvre des crèches partout. Son PIB monte de $3\,\%$. Est-il plus riche ?
+4. Les Algériens gardent beaucoup de billets. Est-ce la preuve d'une grande économie cachée ?
+5. Un pays découvre un champ de gaz. Son PIB monte-t-il cette année ? Et son patrimoine ?
+6. Un journal classe les pays selon leur « bonheur ». Quelle page faut-il lire en premier ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. On peut payer quelqu'un pour lire l'histoire. C'est donc une production, d'après la règle. Mais l'enfant préfère peut-être que ce soit vous : la règle ne le voit pas.
+2. Il ne change pas. La valeur ajoutée est ce que l'on vend, moins ce que l'on achète aux autres entreprises. Le travail de la mère était donc déjà compté, mais dans le profit de sa fille. Seul le partage change.
+3. Pas de $3\,\%$. Une partie est un déménagement. Le vrai gain est ailleurs : le temps rendu aux parents.
+4. Non. C'est peut-être de l'épargne à la maison, ou une banque trop loin.
+5. Le PIB ne change pas tant que rien n'est extrait. Le patrimoine monte.
+6. Celle des poids.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-om-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-om-t1}
+## Le médecin et sa cuisinière
+
+Un médecin paie une cuisinière $m$ par an. Ils se marient. Elle cuisine encore, sans salaire. Montrer que le PIB baisse de $m$, et que le PIB élargi ne change pas. Quelle hypothèse a-t-on faite sur le prix du travail à la maison ?
+:::
+
+**Solution.** $\Delta Y = -m$ et $\Delta H = +m$ : c'est le @thm-om-croissance, point 3, dans l'autre sens. On a compté son travail au même prix après le mariage, donc au prix d'un professionnel. (L'exemple est célèbre : l'économiste Arthur Pigou le donnait déjà il y a un siècle.)
+
+::: {#exr-om-t2}
+## Une maison qui ne grandit pas
+
+Le travail à la maison reste constant ($g_H = 0$). Montrer que la croissance du PIB dépasse celle du PIB élargi, et que l'écart diminue avec le temps.
+:::
+
+**Solution.** $g^* = (1 - h)\,g$, donc $g - g^* = h\,g > 0$. Comme $Y$ grandit et que $H$ ne bouge pas, $h = H/(Y + H)$ baisse, et l'écart avec elle.
+
+::: {#exr-om-t3}
+## Une vitesse différente
+
+Dans l'économie cachée, un dinar tourne $\beta$ fois plus vite que dans l'autre. Montrer que $S/Y = \beta\,\dfrac{\kappa - \kappa_0}{1 + \kappa_0}$. Combien d'hypothèses invisibles y a-t-il maintenant ?
+:::
+
+**Solution.** On remplace $v$ par $\beta\,v$ dans la preuve de la @prp-om-billets. Il y a deux nombres que personne n'observe, $\kappa_0$ et $\beta$. Avec $\beta = 2$, tout double.
+
+::: {#exr-om-t4}
+## Les billets qui dorment
+
+Des familles gardent $T$ de billets chez elles, sans s'en servir. Montrer que la méthode des billets surestime l'économie cachée de $\dfrac{T}{(1 + \kappa_0)\,D}$, en part du PIB.
+:::
+
+**Solution.** Les billets qui servent vraiment sont $C - T$. Le vrai rapport est $\kappa - T/D$. On le met dans la formule : la différence est $\dfrac{T/D}{1 + \kappa_0}$.
+
+::: {#exr-om-t5}
+## La forêt qui repousse
+
+Une forêt contient $X$ arbres. Il en pousse $n$ par an, et l'on en coupe $E$. Un arbre vaut $p$, frais payés. Écrire la variation du patrimoine. À quelle condition la coupe est-elle un vrai revenu ?
+:::
+
+**Solution.** Le stock varie de $n - E$. Le patrimoine varie donc de $S - U - p\,(E - n)$. Si l'on ne coupe pas plus que ce qui pousse, $E \leq n$, rien n'est perdu : toute la coupe est un revenu. Le pétrole est une forêt où $n = 0$.
+
+::: {#exr-om-t6}
+## Quand le prix monte
+
+Il reste $X$ barils. La rente par baril passe de $p$ à $p + \Delta p$. Montrer que le patrimoine monte d'environ $X\,\Delta p$, même si le pays consomme toute sa rente. Est-ce une bonne raison de dépenser ?
+:::
+
+**Solution.** C'est le terme $R$ du @thm-te-stock, appliqué au sous-sol. Le pays est plus riche dans la photo, sans avoir rien fait. Mais un prix qui monte peut redescendre, et la dépense, elle, ne revient pas.
+
+::: {#exr-om-t7}
+## L'impôt et la cuisine
+
+Le salaire est taxé au taux $\tau$. Le travail à la maison ne l'est pas. Montrer qu'une hausse de $\tau$ fait passer des tâches du marché à la maison. Que devient le PIB ?
+:::
+
+**Solution.** On fait soi-même si $(1 - \tau)\,w\,t \leq s$. Quand $\tau$ monte, le membre de gauche baisse : la condition est vraie pour plus de tâches. Le PIB baisse, le travail à la maison monte. L'impôt a changé le **lieu** du travail.
+
+::: {#exr-om-t8}
+## Deux façons de faire une moyenne
+
+Un pays a les notes $9$ et $1$, un autre $4$ et $4$. Comparer leurs moyennes ordinaires, puis leurs moyennes géométriques. Quelle propriété de la seconde explique le changement ?
+:::
+
+**Solution.** Ordinaires : $5$ et $4$, le premier gagne. Géométriques : $3$ et $4$, le second gagne. La moyenne géométrique punit le déséquilibre : une note proche de zéro écrase tout. Ce n'est pas plus « juste ». C'est un autre choix.
+
+::: {#exr-om-t9}
+## Le même trou, deux méthodes
+
+La rente est $p\,E$ chaque année, pendant $N$ ans. Montrer que l'on retire toujours moins avec la méthode d'El Serafy qu'avec celle du @thm-om-soussol. Quand sont-elles égales ?
+:::
+
+**Solution.** On retire $p\,E/(1 + r)^N$ dans un cas, et $p\,E$ dans l'autre. Comme $r > 0$ et $N \geq 1$, le premier est plus petit. Ils ne sont égaux que si $r = 0$ : si l'argent placé ne rapporte rien, il faut tout garder. Quand $N$ devient petit, ils se rapprochent.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-om-n1}
+## Le samedi de Karim
+
+Karim repeint son magasin : six heures. Un peintre demanderait $1\,800$ dinars. Karim gagnerait $250$ dinars de l'heure en ouvrant. A-t-il raison ? Combien gagne-t-il ?
+:::
+
+**Solution.** $w\,t = 1\,500 < 1\,800$. Oui, et il gagne $300$ dinars.
+
+::: {#exr-om-n2}
+## Deux croissances
+
+Un pays a un PIB de $500$ et une maison de $150$. L'année suivante : $530$ et $153$. Calculer $g$, $g_H$ et $g^*$.
+:::
+
+**Solution.** $6\,\%$ ; $2\,\%$ ; $683/650 - 1 = 5{,}1\,\%$.
+
+::: {#exr-om-n3}
+## Le prix d'une heure en France
+
+L'Insee compte $60$ milliards d'heures de travail à la maison en 2010, pour $33\,\%$ du PIB. Le PIB est d'environ $2\,000$ milliards d'euros. À quel prix a-t-on compté l'heure ?
+:::
+
+**Solution.** $660/60 = 11$ euros.
+
+::: {#exr-om-n4}
+## Un détective
+
+Billets : $90$. Dépôts : $150$. On suppose $\kappa_0 = 0{,}25$. Calculer la part de l'économie cachée. Et avec $\kappa_0 = 0{,}35$ ?
+:::
+
+**Solution.** $\kappa = 0{,}6$. $0{,}35/1{,}25 = 28\,\%$. Puis $0{,}25/1{,}35 = 19\,\%$.
+
+::: {#exr-om-n5}
+## Un pays pétrolier
+
+$S = 200$, $U = 60$. Le pays extrait $30$ barils, avec une rente de $5$ par baril. S'enrichit-il ? Combien devrait-il épargner pour se maintenir ?
+:::
+
+**Solution.** $200 - 60 - 150 = -10$. Non. Il devrait épargner $210$.
+
+::: {#exr-om-n6}
+## Le produit net de l'Algérie
+
+En 2021, le PIB est de $25\,153{,}2$ milliards de dinars. L'usure est de $2\,057{,}5$ et l'épuisement de $3\,154{,}4$. Calculer le produit intérieur net, avec les nouvelles règles. Quelle part du PIB reste-t-il ?
+:::
+
+**Solution.** $25\,153{,}2 - 2\,057{,}5 - 3\,154{,}4 = 19\,941{,}3$. Il reste $79\,\%$.
+
+::: {#exr-om-n7}
+## Un décret et une cuisine
+
+Au 1er janvier 2026, le salaire minimum horaire passe de $115{,}4$ à $138{,}46$ dinars [@SNMG2026]. Les heures à la maison ne changent pas. De combien augmente la « production » de la maison, au prix du salaire minimum ? Que faut-il en penser ?
+:::
+
+**Solution.** $138{,}46/115{,}4 - 1 = 20\,\%$. Pas une assiette de plus n'a été lavée. C'est la leçon du chapitre 2 : il faut séparer le prix et la quantité, même à la maison.
+
+::: {#exr-om-n8}
+## La maison, à un autre prix
+
+Reprendre les $31{,}7$ milliards d'heures de l'Algérie avec une aide à tout faire à $250$ dinars de l'heure. Calculer la part du PIB.
+:::
+
+**Solution.** $7\,925$ milliards, soit $22\,\%$.
+
+::: {#exr-om-n9}
+## Trois pays
+
+Notes de revenu et de temps libre : A $(100, 40)$, B $(80, 70)$, C $(75, 60)$. Quel pays ne sera jamais premier, quels que soient les poids ?
+:::
+
+**Solution.** C. B fait mieux que lui sur les deux notes. Entre A et B, cela dépend des poids.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-om-s1}
+## Sujet A : un pays et ses ombres
+
+Un pays a un PIB de $1\,000$. On y fait $100$ heures de travail à la maison, au prix de $2$ l'heure. Il a $180$ de billets et $300$ de dépôts. Il épargne $260$, ses machines s'usent de $90$, et sa rente pétrolière est $120$.
+
+1. Calculer $H$ et la part $h$ de la maison dans le PIB élargi.
+2. Une réforme fait passer $30$ de la maison au marché. Calculer $g$ et $g^*$.
+3. Calculer la part de l'économie cachée avec $\kappa_0 = 0{,}3$, puis $0{,}4$.
+4. Le pays s'enrichit-il ? Répondre sans le sous-sol, puis avec.
+5. Démontrer la formule de la méthode des billets, et dire ses deux hypothèses.
+:::
+
+**Solution.**
+
+1. $H = 200$ et $h = 200/1\,200 = 17\,\%$.
+2. $g = 3\,\%$ et $g^* = 0$.
+3. $\kappa = 0{,}6$. $0{,}3/1{,}3 = 23\,\%$, puis $0{,}2/1{,}4 = 14\,\%$.
+4. Sans : $+170$. Avec : $+50$. Oui dans les deux cas, mais trois fois moins.
+5. C'est la preuve de la @prp-om-billets. L'économie cachée ne paie qu'en billets, et la monnaie y tourne à la même vitesse.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#exr-om-s2}
+## Sujet B : commenter trois phrases
+
+(a) « Les femmes au foyer ne produisent rien : elles ne sont pas dans le PIB. » (b) « L'économie informelle fait $30\,\%$ du PIB de l'Algérie. » (c) « En 2021, l'Algérie a épargné $39\,\%$ de son revenu : elle s'est enrichie d'autant. »
+
+1. Discuter (a), avec la règle de la troisième personne et un nombre.
+2. Discuter (b). Quelle valeur de $\kappa_0$ faut-il supposer pour trouver $30\,\%$, avec $\kappa = 0{,}504$ ?
+3. Corriger (c), avec les données du chapitre.
+4. Un journal veut un classement unique des pays. Que lui conseiller ?
+5. Démontrer la proposition sur les classements.
+:::
+
+**Solution.**
+
+1. Cuisiner ou garder un enfant peut se payer : c'est une production. En Algérie, elle ferait de $10$ à $44\,\%$ du PIB, selon le prix choisi. Ne pas être compté n'est pas ne rien faire.
+2. On résout $(0{,}504 - \kappa_0) = 0{,}3\,(1 + \kappa_0)$ : $\kappa_0 = 0{,}204/1{,}3 = 0{,}16$. C'est une hypothèse, non une mesure. Et une partie est déjà dans le PIB.
+3. Il faut retirer l'usure ($8{,}3\,\%$) et l'épuisement ($12{,}8\,\%$). Il reste $18\,\%$, à condition que l'argent investi soit bien placé.
+4. Publier un tableau à plusieurs colonnes. S'il tient à un classement, publier les poids, et montrer comment l'ordre change quand on les change.
+5. C'est la preuve de la @prp-om-indice.

@@ -7,5 +7,6 @@
 - `algerie_revenu_epargne_2021_2024.csv` : du PIB au revenu disponible, à l'épargne et au solde avec l'étranger, 2021 à 2024, en millions de dinars courants. Même source que les comptes, page 18 pour le revenu ; les deux façons de calculer le solde donnent le même nombre.
 - `algerie_emploi_2014_2024.csv` : actifs, occupés et chômeurs (en milliers) et taux de chômage publié (en %), neuf enquêtes de l'ONS, d'avril 2014 à octobre 2024. Une partie des chiffres vient de la presse qui cite l'ONS : voir la colonne `source`. Case vide : nombre non trouvé. Occupés de septembre 2016 : calculés par différence.
 - `algerie_deux_balances_2021_2024.csv` : les quatre lignes de l'ONS qui font le solde courant (en milliards de dinars), le prix moyen du dollar (Banque mondiale), puis le compte courant et les erreurs et omissions de la Banque d'Algérie (en milliards de dollars, rapport annuel 2024).
+- `algerie_ombres.csv` : ce qu'il faut pour les trois ombres de l'Algérie, la maison (ONS, enquête emploi du temps 2012, et enquête emploi 2024), la rue (billets et dépôts, Banque d'Algérie) et le sous-sol (usure et épuisement, Banque mondiale, 2021). Les lignes « calculé » disent comment.
 
 `python3 verif_ch01.py` refait tous les calculs du chapitre 1, `verif_ch02.py` ceux du chapitre 2, et ainsi de suite.
