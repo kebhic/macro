@@ -1,0 +1,829 @@
+# Balance des paiements {#sec-bm}
+
+::: {.epigraphe}
+« Quand une addition tombe juste, il reste à demander ce que l'on n'a pas écrit. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : l'argent d'Amine {#ouverture-bm .unnumbered}
+
+Amine, le frère de Yamina, travaille à Marseille. Chaque mois, il envoie $300$ euros à sa famille.
+
+Il ne va pas à la banque. Il va voir Hocine, un voisin. Il lui donne les $300$ euros, en billets. Hocine prend son téléphone.
+
+Le soir même, au village, le cousin de Hocine frappe chez Yamina. Il lui remet $82\,800$ dinars.
+
+Aucun euro n'a passé la mer. Aucune banque n'a rien vu. Yamina a son argent.
+
+Nadia, à la banque, ouvre le tableau du pays. À la ligne « argent des émigrés », il n'y a rien. Elle regarde plus bas, à la ligne « erreurs et omissions ». Elle cherche le trou.
+
+« Zéro, dit-elle. Tout est en ordre. »
+
+> **Trois cents euros sont arrivés sans que personne ne les note. Pourquoi l'addition tombe-t-elle juste ?**
+
+La réponse courte : parce qu'on les a oubliés **deux fois**. Une balance des paiements écrit chaque opération sur deux lignes. Si l'on en oublie une, l'addition crie. Si l'on oublie les deux, elle se tait. Ce chapitre apprend à lire ce silence.
+
+::: {.enonce titre="Le fil rouge"}
+**Un petit pays.** En millions d'euros, son tableau officiel dit ceci :
+
+- il vend des marchandises pour $100$, et en achète pour $120$ ;
+- les émigrés envoient $10$ par la banque ;
+- l'étranger lui prête $7$ ;
+- son coffre de devises perd $3$.
+
+**Ce que le tableau ne dit pas.** Les émigrés envoient aussi $20$ par la rue, comme Amine. Des commerçants achètent ces euros à l'étranger. Avec $12$, ils rapportent des marchandises dans leurs valises, sans les déclarer. Ils laissent les $8$ autres sur des comptes, là-bas.
+
+Ce pays et ces nombres sont **fictifs**. La @sec-bm-algerie emploie les chiffres de l'ONS et de la Banque d'Algérie.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 2* a construit la balance : le compte courant $B$, le compte financier $F$, le coffre $\Delta R$, et la règle des deux colonnes. Elle a défini la ligne des erreurs, $E = \Delta R - B - F$. Ici, on ne refait pas le tableau. On demande **ce qu'il ne voit pas**, et comment s'en apercevoir.
+
+**Les moyens du chapitre.** Des additions, un rapport, et la moyenne du chapitre 5.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-bm-carte donne le plan.
+
+::: {#fig-bm-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faHome\\[2pt]
+        \textbf{\ref*{sec-bm-resident} D'ici}\\ qui habite\\ le pays ?};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faEraser\\[2pt]
+        \textbf{\ref*{sec-bm-oubli} Oublier}\\ une fois,\\ ou deux};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faHandHoldingUsd\\[2pt]
+        \textbf{\ref*{sec-bm-rue} La rue}\\ où vont les euros\\ d'Amine ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faExchange*\\[2pt]
+        \textbf{\ref*{sec-bm-miroir} Le miroir}\\ demander\\ au voisin};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-bm-limites} Le doute}\\ bruit,\\ ou fuite ?};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-bm-algerie} Algérie}\\ une année,\\ deux soldes};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-bm-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-bm-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. On cherche ce qui manque, de l'intérieur, puis en regardant chez le voisin.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1950" lieu="Princeton"}
+Oskar Morgenstern écrit un livre sur les **erreurs** des chiffres économiques. Il demande de combien ils se trompent [@Morgenstern1950].
+:::
+
+::: {.jalon an="1964" lieu="Oxford"}
+Jagdish Bhagwati compare ce qu'un pays dit acheter et ce que ses voisins disent lui vendre. Il y lit la **fraude** [@Bhagwati1964].
+:::
+
+::: {.jalon an="2004" lieu="New York"}
+Raymond Fisman et Shang-Jin Wei montrent que la marchandise disparaît surtout là où la **taxe** est forte [@FismanWei2004].
+:::
+
+::: {.jalon an="2009" lieu="Washington"}
+Le Fonds monétaire international publie la sixième édition de son manuel. Il fixe qui est **résident** [@FMI2009].
+:::
+
+::: {.jalon an="2025" lieu="Washington"}
+Le FMI additionne tous les pays. La Terre a un excédent de près de $500$ milliards de dollars avec personne [@FMI2026ecart].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Qui est d'ici ? {#sec-bm-resident}
+
+### Ni le passeport, ni le drapeau
+
+La balance note ce qui passe **entre** les habitants d'un pays et les autres. Il faut donc savoir qui est habitant. Le passeport ne sert à rien ici.
+
+::: {#def-bm-resident}
+## Résident
+
+Une personne ou une entreprise est **résidente** du pays où elle a le centre de sa vie économique. En pratique : elle y vit, ou compte y vivre, **un an ou plus**. Trois cas sont fixés à part.
+
+- Un **étudiant** ou un **malade** à l'étranger reste résident de son pays, quelle que soit la durée.
+- Une **ambassade** est résidente du pays qu'elle représente.
+- Une **filiale** ou une succursale est résidente du pays où elle travaille, même si son propriétaire est loin.
+:::
+
+::: {#exm-bm-resident}
+## Quatre personnes
+
+Dire où sont résidents : Amine, installé à Marseille depuis six ans, de nationalité algérienne ; sa cousine, étudiante à Lyon pour trois ans ; Salim, qui fait les vendanges en France deux mois par an ; une usine de ciment en Algérie, dont le propriétaire est étranger.
+:::
+
+**Résolution.** Amine : en France. Sa cousine : en Algérie. Salim : en Algérie. L'usine : en Algérie.
+
+**Résultat.** Ce que gagne Amine n'est **pas** un revenu de l'Algérie. Ce qu'il envoie, si : c'est un transfert. Pour Salim, c'est l'inverse : son salaire est un revenu de l'Algérie, et son hôtel en France est une importation.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-bm-residence}
+## Changer de case sans changer de vie
+
+Un travailleur gagne $w$ à l'étranger, y dépense $c$, et envoie $s = w - c$ à sa famille. On le classe résident, ou non-résident.
+
+1. Le compte courant est le même dans les deux cas : $+s$.
+2. L'épargne du pays est la même.
+3. Le revenu national est plus grand de $w$, et la consommation de $c$, si on le classe résident.
+:::
+
+::: {.proof}
+*Résident :* salaire reçu $+w$, services achetés à l'étranger $-c$. Compte courant : $w - c = s$. Le revenu disponible monte de $w$, la consommation de $c$, donc l'épargne de $s$ (avant ce que dépense la famille).
+
+*Non-résident :* transfert reçu $+s$. Le revenu disponible monte de $s$, et l'épargne aussi.
+:::
+
+Voilà une frontière qui change le « revenu national » sans qu'un dinar bouge. Si un pays a beaucoup de travailleurs à l'étranger, son revenu dépend d'une question simple : sont-ils partis pour dix mois, ou pour quatorze ?
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Oublier une fois, oublier deux fois {#sec-bm-oubli}
+
+### Deux lignes, deux témoins
+
+Quand le pays vend des dattes, la **douane** voit les dattes. La **banque** voit l'argent. Ce sont deux témoins. Ils ne se parlent pas. Si l'un des deux dort, le tableau ne se ferme plus, et l'on ajoute la ligne des erreurs.
+
+On note $a_i$ le montant de l'opération $i$, avec son signe : $+$ si elle fait entrer de l'argent. Le premier témoin écrit $+a_i$. Le second écrit $-a_i$ : c'est ce que devient l'argent. On note $x_i = 1$ si le premier témoin a vu l'opération, et $0$ sinon. De même $y_i$ pour le second.
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {#thm-bm-silence}
+## Ce que voit la ligne d'erreurs
+
+1. La ligne d'erreurs est $E = \displaystyle\sum_i a_i\,(y_i - x_i)$.
+2. Une opération oubliée par **les deux** témoins n'y laisse aucune trace.
+3. La somme de tout ce qui a été oublié est au moins égale à $|E|$. Elle peut être aussi grande que l'on veut, même si $E = 0$.
+:::
+
+::: {.proof}
+*Point 1.* Le tableau écrit donne $\sum_i a_i\,x_i - \sum_i a_i\,y_i$. La ligne d'erreurs est ce qu'il faut ajouter pour trouver zéro.
+
+*Point 2.* Si $x_i = y_i = 0$, le terme est nul. Il l'est aussi si $x_i = y_i = 1$ : l'opération bien notée et l'opération invisible ont le **même** effet.
+
+*Point 3.* $|E| \leq \sum_i |a_i|\,|y_i - x_i|$, et cette somme ne contient que des opérations oubliées une fois. Il faut encore ajouter celles qui sont oubliées deux fois, dont $E$ ne dit rien.
+:::
+
+::: {#exm-bm-silence}
+## Trois oublis
+
+Dans l'année, trois opérations se passent mal. (a) Un marchand vend pour $5$ ; la douane le voit, mais l'argent reste à l'étranger et la banque ne sait rien. (b) Une machine de $4$ est payée par la banque ; la douane ne l'a pas vue. (c) Un émigré envoie $20$ par la rue. Calculer $E$ et le total des oublis.
+:::
+
+**Résolution.** (a) $a = +5$, $x = 1$, $y = 0$ : $-5$. (b) $a = -4$, $x = 0$, $y = 1$ : $-4$. (c) $x = y = 0$ : $0$. Donc $E = -9$. Le total des oublis est $5 + 4 + 20 = 29$.
+
+**Résultat.** La ligne d'erreurs montre $9$. Il manque $29$. Et si l'on avait seulement l'oubli (c), elle montrerait **zéro**. Nadia a lu juste : l'addition est en ordre. Cela ne veut pas dire que tout est compté.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Où vont les euros d'Amine ? {#sec-bm-rue}
+
+### Une compensation
+
+Reprenons la soirée, lentement. Amine donne $300$ euros à Hocine. À Marseille, Hocine a maintenant $300$ euros de plus. Au village, son cousin a $82\,800$ dinars de moins.
+
+Les deux hommes sont associés. Le cousin a donné ses dinars. En échange, il possède maintenant $300$ euros **en France**, que Hocine garde pour lui. Il s'en servira peut-être pour acheter des pièces de voiture, qu'un voyageur rapportera. Ou bien il les laissera là-bas.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-bm-circuit fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[font=\small, every node/.style={align=center}]
+  \fill[bleuA!6] (-0.4,-2.1) rectangle (4.6,2.1); \fill[orA!8] (6.4,-2.1) rectangle (11.4,2.1);
+  \node[text=bleuA] at (2.1,1.8) {\textbf{Marseille}}; \node[text=orA] at (8.9,1.8) {\textbf{le village}};
+  \node[boite=bleuA, text width=18mm] (am) at (0.9,0.6) {Amine}; \node[boite=bleuA, text width=18mm] (ho) at (3.3,-1.1) {Hocine};
+  \node[boite=orA, text width=18mm] (co) at (7.7,-1.1) {son cousin}; \node[boite=orA, text width=18mm] (ya) at (10.1,0.6) {Yamina};
+  \draw[fleche] (am) -- node[left] {300 euros} (ho); \draw[fleche] (co) -- node[right=2mm] {82 800 dinars} (ya);
+  \draw[dashed, grisA, line width=0.8pt] (ho) -- node[above] {un appel} (co);
+\end{tikzpicture}
+```
+
+L'argent d'Amine. Rien ne traverse la mer, sauf un appel.
+
+:::
+
+Que s'est-il passé pour l'**Algérie**, si les comptes voyaient tout ? Une famille a reçu $300$ euros de l'étranger : transfert, $+300$. Et un habitant du pays, le cousin, possède maintenant $300$ euros à l'étranger : c'est une sortie de capital, $-300$. Deux lignes, de signes contraires. On a oublié les deux.
+
+```{=latex}
+\needspace{23\baselineskip}
+```
+
+::: {#thm-bm-rue}
+## La balance corrigée
+
+Les émigrés envoient $W$ par la rue. Une part $\lambda$ de ces devises paie des marchandises ou des voyages non déclarés. Le reste est gardé à l'étranger. Alors, par rapport au tableau officiel :
+
+1. le vrai compte courant est plus **haut** de $(1 - \lambda)\,W$ ;
+2. le vrai compte financier est plus **bas** du même montant ;
+3. ni le coffre, ni la ligne d'erreurs ne changent ;
+4. le revenu disponible du pays est sous-estimé de $W$, sa consommation (ou son investissement) de $\lambda\,W$, et son solde de $(1 - \lambda)\,W$.
+:::
+
+::: {.proof}
+Au compte courant, il manque les transferts, $+W$, et les importations, $-\lambda\,W$. Au compte financier, il manque les avoirs nouveaux à l'étranger, $-(1 - \lambda)\,W$. La somme est $W - \lambda W - (1 - \lambda) W = 0$ : le coffre et $E$ ne bougent pas. Pour le point 4, on applique la définition du revenu disponible et le @thm-te-miroir.
+:::
+
+::: {#exm-bm-rue}
+## Le petit pays, corrigé
+
+(Le fil rouge.) Calculer $B$, $F$, $\Delta R$ et $E$ dans le tableau officiel, puis dans le vrai.
+:::
+
+**Résolution.**
+
+| | Officiel | Caché | Vrai |
+|:--|--:|--:|--:|
+| Ventes | $+100$ | | $+100$ |
+| Achats | $-120$ | $-12$ | $-132$ |
+| Émigrés | $+10$ | $+20$ | $+30$ |
+| **Compte courant** $B$ | $\mathbf{-10}$ | $\mathbf{+8}$ | $\mathbf{-2}$ |
+| **Compte financier** $F$ | $\mathbf{+7}$ | $\mathbf{-8}$ | $\mathbf{-1}$ |
+| Erreurs $E$ | $0$ | $0$ | $0$ |
+| **Coffre** $\Delta R$ | $\mathbf{-3}$ | $\mathbf{0}$ | $\mathbf{-3}$ |
+
+: Deux portraits du même pays {#tbl-bm-rue tbl-colwidths="[38,18,18,18]"}
+
+**Résultat.** Le tableau officiel montre un pays qui vit au-dessus de ses moyens et **emprunte** à l'étranger. Le vrai montre un pays presque à l'équilibre, dont les habitants **placent** de l'argent dehors. Les deux tableaux sont en ordre. Un ministre ne ferait pas la même chose avec l'un et avec l'autre.
+
+Si tout l'argent de la rue revient en valises ($\lambda = 1$), le solde officiel est juste. Mais le pays est plus riche, et consomme plus, que ce que l'on croit.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Demander au voisin {#sec-bm-miroir}
+
+### Deux pays, une marchandise
+
+On ne peut pas entendre un silence. On peut interroger quelqu'un d'autre. Ce que l'Algérie achète à la Chine, la Chine le vend à l'Algérie. Il y a donc **deux** nombres pour les mêmes conteneurs. On appelle cela la statistique **miroir**.
+
+Il y a une petite différence normale. Le vendeur note le prix au départ du port. L'acheteur note le prix à l'arrivée, avec le bateau et l'assurance. On note $c$ ce supplément.
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+::: {#prp-bm-miroir}
+## Lire le miroir
+
+Le vendeur déclare $X$. L'acheteur déclare $M$. Si le vendeur dit vrai, et si l'acheteur cache une part $\theta$ de la valeur, alors
+$$\theta = 1 - \frac{M}{(1 + c)\,X} .$$
+Si $M > (1 + c)\,X$, l'acheteur déclare **trop** : $\theta$ est négatif.
+:::
+
+::: {.proof}
+La vraie valeur à l'arrivée est $(1 + c)\,X$. L'acheteur en déclare la part $1 - \theta$ : $M = (1 - \theta)\,(1 + c)\,X$. On isole $\theta$.
+:::
+
+::: {#exm-bm-miroir}
+## Les fours
+
+Un voisin dit avoir vendu pour $50$ de fours au petit pays. Le petit pays dit en avoir acheté pour $44$. Le transport et l'assurance coûtent $10\,\%$. Quelle part manque ?
+:::
+
+**Résolution.** À l'arrivée, on attend $55$. On trouve $44$. $\theta = 1 - 44/55 = 20\,\%$.
+
+**Résultat.** Un four sur cinq n'est pas déclaré, ou bien tous le sont à un prix trop bas. Si l'on avait comparé $44$ et $50$, on aurait dit $12\,\%$. Oublier le bateau, c'est sous-estimer la fraude.
+
+Attention : $\theta$ n'est pas toujours une fraude. La marchandise a pu changer de bateau dans un troisième pays, qui apparaît alors comme le vendeur. Elle a pu partir en décembre et arriver en janvier. Le miroir montre un **écart**. Il ne montre pas un coupable.
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {.portrait nom="Oskar Morgenstern" dates="1902–1977" lieux="Görlitz, Vienne, Princeton" initiales="OM" image="images/portraits/morgenstern.jpg" index="Morgenstern, Oskar"}
+**Un petit-fils d'empereur ?** Oskar Morgenstern naît à Görlitz, en Allemagne. Il grandit à Vienne. Sa mère serait la fille non reconnue de l'empereur Frédéric III. Son père est un marchand qui a perdu sa fortune.
+
+**Le directeur.** À vingt-neuf ans, il dirige l'institut qui prévoit l'économie de l'Autriche. Il voit donc comment les chiffres se fabriquent.
+
+**1938.** Il est en visite aux États-Unis quand l'Allemagne nazie prend l'Autriche. On lui retire le droit d'enseigner à Vienne. Il reste à Princeton.
+
+**Les jeux.** Là-bas, il rencontre le mathématicien John von Neumann. Ensemble, ils inventent la théorie des jeux. C'est pour cela qu'on le connaît.
+
+**Le doute.** On connaît moins son autre livre. Il y demande : de combien vos chiffres se trompent-ils ? Pour le revenu national, il pense à dix pour cent. Or les ministres décident sur des écarts d'un pour cent. Il a aussi comparé ce que les pays écrivent sur leurs échanges d'**or**, la chose la mieux pesée du monde.
+
+**Lien avec le chapitre.** Demander deux fois le même nombre, à deux personnes : c'est sa méthode.
+
+::: {.plusloin}
+Voir @Morgenstern1950 et @Morgenstern1955 ; sur sa vie, @MacTutorMorgenstern et @EconlibMorgenstern.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Le bruit, ou la fuite ? {#sec-bm-limites}
+
+### Une ligne qui penche
+
+Quand la ligne d'erreurs n'est pas nulle, que dit-elle ? Un retard fait $+2$ une année, et $-2$ la suivante. Une fuite fait $-2$ **tous** les ans.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-bm-fuite}
+## Regarder plusieurs années
+
+On suppose que chaque année $E_t = -f + \varepsilon_t$. Le nombre $f$ est une fuite constante. Les $\varepsilon_t$ sont des accidents indépendants, de moyenne nulle et d'écart type $s$. Alors la moyenne $\bar E$ sur $n$ années est en moyenne égale à $-f$, et son écart type est $s/\sqrt n$.
+:::
+
+::: {.proof}
+La moyenne des $E_t$ est $-f$ plus la moyenne des $\varepsilon_t$. Celle-ci a pour moyenne $0$ et pour variance $n\,s^2/n^2 = s^2/n$, car les variances de variables indépendantes s'ajoutent.
+:::
+
+::: {#exm-bm-fuite}
+## Deux pays, six ans
+
+Pays A : $+3, -2, +1, -3, +2, -1$. Pays B : $-3, -2, -4, -2, -3, -4$. Lequel a une fuite ?
+:::
+
+**Résolution.** *Pays A.* Moyenne : $0$. *Pays B.* Moyenne : $-3$. Écart type des six nombres : $0{,}89$. Celui de la moyenne : $0{,}89/\sqrt 6 = 0{,}37$. La moyenne est à plus de huit écarts types de zéro.
+
+**Résultat.** Le pays A est maladroit. Le pays B perd environ $3$ par an, sans le dire. Les plus grands nombres isolés se ressemblent. C'est la **répétition** qui parle.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="Le poulet et la dinde"}
+**L'idée.** Raymond Fisman et Shang-Jin Wei prennent deux listes : ce que Hong Kong dit avoir vendu à la Chine, et ce que la Chine dit avoir acheté à Hong Kong. Produit par produit.
+
+**Ce qu'ils trouvent.** Il manque des marchandises du côté chinois. Et il en manque **davantage** quand la taxe est plus forte. Un point de taxe en plus va avec environ $3\,\%$ de disparition en plus.
+
+**Le détail qui convainc.** Certains produits se ressemblent, mais n'ont pas la même taxe. Alors la marchandise ne disparaît pas : elle change de nom. Du poulet devient de la dinde, si la dinde est moins taxée. (L'image est la nôtre.)
+
+**Pourquoi c'est fort.** Un retard de bateau ne connaît pas le tarif des douanes. Si l'écart suit la taxe, ce n'est pas un accident.
+
+::: {.plusloin}
+Voir @FismanWei2004.
+:::
+:::
+
+::: {.critique titre="Une ligne d'erreurs nulle est-elle une bonne nouvelle ?"}
+**On l'entend souvent.** « Les erreurs et omissions sont presque nulles : nos statistiques sont excellentes. »
+
+**L'objection.** Le @thm-bm-silence dit seulement ceci : peu d'opérations ont été vues par **un seul** témoin. Il y a deux explications. Ou bien les deux témoins voient tout. Ou bien ils regardent au même endroit.
+
+**Un cas fréquent.** Dans un pays où tout paiement vers l'étranger passe par des banques contrôlées, les deux colonnes peuvent venir des **mêmes** papiers. Le tableau se ferme alors tout seul. Ce qui passe par la rue n'est dans aucune des deux.
+
+**Ce que l'on peut dire.** Une grande erreur est un mauvais signe. Une petite n'est pas un bon signe : c'est une **absence** de signe. Il faut un autre témoin.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie a-t-elle un solde, ou deux ? {#sec-bm-algerie}
+
+### Deux maisons, un même nombre
+
+Le solde courant de l'Algérie est calculé deux fois. La Banque d'Algérie le publie en dollars, dans sa balance des paiements. L'ONS le publie en dinars, dans les comptes nationaux : c'est le « solde » du chapitre 4. Nous n'avons pas trouvé de document qui les compare. Faisons-le, avec le prix moyen du dollar de chaque année.
+
+::: {.donnees titre="Une année, deux soldes"}
+
+| | 2021 | 2022 | 2023 | 2024 |
+|:--|--:|--:|--:|--:|
+| Solde de l'ONS, milliards de dinars | $-129{,}6$ | $2\,959{,}4$ | $1\,160{,}4$ | $-495{,}9$ |
+| Dinars pour un dollar | $135{,}1$ | $142{,}0$ | $135{,}8$ | $134{,}1$ |
+| **ONS, milliards de dollars** | $\mathbf{-1{,}0}$ | $\mathbf{20{,}8}$ | $\mathbf{8{,}5}$ | $\mathbf{-3{,}7}$ |
+| **Banque d'Algérie, milliards de dollars** | $\mathbf{-4{,}5}$ | $\mathbf{19{,}4}$ | $\mathbf{6{,}5}$ | $\mathbf{-2{,}9}$ |
+| Écart entre les deux | $3{,}5$ | $1{,}4$ | $2{,}0$ | $-0{,}8$ |
+| Erreurs et omissions publiées | $-0{,}1$ | $0{,}0$ | $-0{,}1$ | $0{,}0$ |
+
+: Le solde courant de l'Algérie, vu de deux maisons {#tbl-bm-algerie tbl-colwidths="[42,14,14,14,14]"}
+
+Sources : @ONS1067, solde calculé au chapitre 4 ; Banque d'Algérie, rapport annuel 2024 [@BA2024] ; Banque mondiale pour le change [@BM2026]. Conversion et écarts : calculs de l'auteur.
+:::
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#exm-bm-algerie}
+## 2024, à la main
+
+Convertir le solde de l'ONS pour 2024. Comparer l'écart avec la ligne d'erreurs, qui est de $-0{,}008$ milliard.
+:::
+
+**Résolution.** $-495{,}9/134{,}1 = -3{,}7$ milliards de dollars. La Banque écrit $-2{,}9$. L'écart est de $0{,}8$ milliard.
+
+**Résultat.** La ligne officielle avoue $8$ **millions** d'erreur. Deux institutions du même pays diffèrent de $800$ millions, soit cent fois plus. En 2021, elles diffèrent de $3{,}5$ milliards, presque autant que le solde lui-même.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-bm-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.5cm, y=0.13cm, font=\small]
+  \foreach \v in {-5,5,10,15,20} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (4.1,\v); \node[left] at (0,\v) {$\v$};} \node[left] at (0,0) {$0$};
+  \foreach \i/\a/\o/\b in {0/2021/-0.96/-4.5,1/2022/20.84/19.4,2/2023/8.55/6.5,3/2024/-3.70/-2.9} {
+    \fill[bleuA!65] (\i+0.1,0) rectangle (\i+0.48,\o); \fill[orA!70] (\i+0.52,0) rectangle (\i+0.9,\b); \node[below] at (\i+0.5,-5.6) {\a};}
+  \draw[axe] (0,0) -- (4.25,0);
+  \fill[bleuA!65] (2.35,18.6) rectangle (2.47,20.4); \node[right] at (2.5,19.5) {ONS}; \fill[orA!70] (2.35,15.1) rectangle (2.47,16.9); \node[right] at (2.5,16) {Banque d'Algérie};
+\end{tikzpicture}
+```
+
+Le solde courant de l'Algérie, en milliards de dollars, d'après deux institutions. Sources : celles du @tbl-bm-algerie.
+
+:::
+
+::: {.interpretation}
+**D'où vient l'écart ?** Une partie est banale. Nous avons converti avec un prix **moyen** du dollar, alors que le pétrole ne se vend pas également toute l'année. Les ventes de marchandises et de services, elles, s'accordent bien : pour 2023, $59{,}0$ milliards d'un côté, $59{,}4$ de l'autre.
+
+**Ce qui ne s'accorde pas.** En 2024, l'ONS compte $5{,}1$ milliards de revenus partis à l'étranger, et la Banque $3{,}1$. Il compte $2{,}6$ milliards de transferts reçus, et la Banque $1{,}4$. Les deux écarts se cachent en partie l'un l'autre. Les publications n'expliquent pas la différence.
+
+**Ce que cela apprend.** Ce sont les lignes **sans marchandise** qui divergent : les profits, l'argent des familles. Une datte se pèse. Un virement se devine.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### L'argent de la rue
+
+La Banque mondiale compte $1{,}94$ milliard de dollars envoyés par les Algériens de l'étranger en 2024, par les voies officielles [@ObservAlgerie2026]. Le reste est **estimé**, et les estimations ne se ressemblent pas. Un article de 2025 dit que l'officiel ne fait que $30\,\%$ du total [@ObservAlgerie2025]. Un rapport de 2026 parle de $8$ à $18$ milliards par an, en plus [@ObservAlgerie2026].
+
+::: {#exm-bm-emigres}
+## De un à sept
+
+Calculer $W$ avec le premier article, pour un officiel de $1{,}8$ milliard. Convertir en dinars les deux valeurs extrêmes, au prix officiel de 2024, et les comparer au PIB ($36\,103{,}5$ milliards de dinars).
+:::
+
+**Résolution.** Total : $1{,}8/0{,}3 = 6$ milliards, donc $W = 4{,}2$. En dinars : $4{,}2 \times 134{,}1 = 563$ milliards, soit $1{,}6\,\%$ du PIB. Pour $18$ milliards : $2\,414$ milliards de dinars, soit $6{,}7\,\%$.
+
+**Résultat.** D'après le @thm-bm-rue, le revenu des familles serait sous-estimé de $1{,}6$ à $6{,}7\,\%$ du PIB. Personne ne sait où, entre les deux. Et pourtant, la ligne d'erreurs est à zéro : c'est ce que le théorème annonçait.
+
+**Pourquoi la rue ?** Pour Amine, le calcul est vite fait. En décembre 2026, $300$ euros font $44\,988$ dinars à la banque, et $82\,800$ au square. L'écart est de $37\,812$ dinars, chaque mois [@BAchange2026; @MaghrebEmergentSquare2026]. *Macroéconomie 2* a expliqué d'où vient ce double prix.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Le miroir chinois
+
+::: {#exm-bm-chine}
+## Dix milliards, ou douze et demi
+
+En 2024, la Chine déclare avoir vendu pour $11{,}68$ milliards de dollars à l'Algérie. L'Algérie déclare en avoir acheté pour $10{,}58$ [@AlgeriaConnect2026]. On **suppose** un transport de $8\,\%$. Calculer $\theta$. Et si le transport était de $5\,\%$ ?
+:::
+
+**Résolution.** $1{,}08 \times 11{,}68 = 12{,}6$. $\theta = 1 - 10{,}58/12{,}61 = 16\,\%$. Avec $5\,\%$ : $14\,\%$.
+
+**Résultat.** Il manque environ $2$ milliards de dollars, un achat sur six. Dans l'autre sens, l'écart est plus étonnant : l'Algérie dit avoir vendu pour $1{,}99$ milliard à la Chine, et la Chine dit avoir acheté pour $0{,}80$.
+
+::: {.attention titre="Ce que ces écarts ne prouvent pas"}
+- **Un port n'est pas un client.** Un pétrole vendu à une société chinoise peut finir en Corée. Un conteneur chinois peut passer par l'Espagne, et devenir « espagnol » dans l'un des deux registres.
+- **Une source de seconde main.** Nous avons trouvé les deux chiffres dans un article qui cite les Nations unies et le ministère chinois. Nous n'avons pas ouvert la base elle-même.
+- **Fraude, ou droit d'importer ?** Déclarer moins évite une taxe. Déclarer **plus** permet d'obtenir des devises bon marché. Les deux existent, et se cachent l'une l'autre dans le total. Il faudrait regarder produit par produit, comme Fisman et Wei.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-bm-code}
+
+Les calculs sont faits. Le premier code oublie des opérations au hasard, une fois ou deux, et regarde ce que voit la ligne d'erreurs.
+
+### En R
+
+```{r}
+#| label: bm-silence-r
+E <- function(a, x, y) sum(a * (y - x))
+a <- c(vente = 5, machine = -4, emigre = 20)
+c(E = E(a, c(1, 0, 0), c(0, 1, 0)), oublis = sum(abs(a)))
+
+set.seed(1950)
+a <- rnorm(1000, 0, 10)                       # mille opérations
+vus <- rbinom(1000, 1, .9)                    # un témoin sur dix dort
+seuls <- rbinom(1000, 1, .9)
+rate <- function(x) sum(abs(a[x == 0]))        # total oublié
+rbind(memes_papiers = c(erreur = E(a, vus, vus), oublis = rate(vus)),
+      deux_temoins  = c(E(a, vus, seuls), rate(vus * seuls)))
+
+W <- 20; lambda <- .6                         # l'argent de la rue
+off  <- c(B = 100 - 120 + 10, F = 7)
+vrai <- off + c(1, -1) * (1 - lambda) * W
+rbind(officiel = c(off, coffre = sum(off)), vrai = c(vrai, sum(vrai)))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: bm-algerie-python
+import csv
+nom = "../code/algerie_deux_balances_2021_2024.csv"
+with open(nom, encoding="utf-8") as f:
+    L = [{k: float(v) for k, v in l.items()} for l in csv.DictReader(f)]
+for l in L:
+    e = l["dinars_par_dollar"]
+    ons = (l["ons_exportations"] - l["ons_importations"]
+           + l["ons_revenus"] + l["ons_transferts"]) / e
+    ba = l["ba_courant"]
+    print(int(l["annee"]), "ONS", round(ons, 1), " Banque", ba,
+          " écart", round(ons - ba, 1), " erreurs", l["ba_erreurs"])
+
+for c in (.05, .08, .10):                     # le miroir chinois
+    theta = 1 - 10.58 / ((1 + c) * 11.68)
+    print(f"transport {c:.0%} : il manque {theta:.0%}")
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-bm-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| La résidence change-t-elle le solde ? | non, elle change le revenu | mêmes flux | @prp-bm-residence |
+| Que voit la ligne d'erreurs ? | seulement ce qu'un seul témoin a vu | partie double | @thm-bm-silence |
+| Que cache l'argent de la rue ? | un solde trop bas, un revenu trop bas | part gardée dehors | @thm-bm-rue |
+| Comment entendre un silence ? | demander au pays d'en face | le voisin dit vrai | @prp-bm-miroir |
+| Bruit ou fuite ? | faire la moyenne sur plusieurs années | accidents indépendants | @prp-bm-fuite |
+
+: Les résultats du chapitre et leurs conditions {#tbl-bm-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- On est résident là où l'on vit, pas là où l'on est né.
+- La ligne d'erreurs voit ce que l'on oublie une fois. Elle ne voit pas ce que l'on oublie deux fois.
+- L'argent de la rue ne change ni le coffre, ni la ligne d'erreurs. Il change le portrait du pays.
+- Pour trouver ce qui manque, il faut un autre témoin : le voisin, ou une autre institution.
+- En Algérie, deux institutions donnent deux soldes, et la ligne d'erreurs n'en dit rien.
+:::
+
+**Retour au problème.** Nadia referme le tableau. « Alors ton frère n'existe pas », dit-elle à Yamina. Yamina regarde les billets sur la table. Le tableau ne ment pas : il dit ce que les banques ont vu. Mais « zéro erreur » voulait dire « deux silences ». Pour voir Amine, il ne faut pas une meilleure addition. Il faut une question de plus.
+
+**Ce qui n'est pas établi.** Nous avons trouvé des oublis partout : le maïs que l'on mange, le peintre non déclaré, l'argent d'Amine. Et il en reste un, le plus grand peut-être. La mère de Yamina a préparé le repas, gardé les enfants et lavé le linge. Elle n'a rien vendu. Combien vaut sa journée ? C'est le chapitre 7, le dernier de ce livre.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-bm-questions}
+
+1. Une étudiante algérienne vit à Lyon depuis quatre ans. Ses parents lui envoient de l'argent. Où l'écrit-on ?
+2. Une entreprise étrangère construit une usine en Algérie. L'usine est-elle algérienne, pour la balance ?
+3. La ligne d'erreurs est de $+6$ une année et de $-5$ la suivante. Faut-il s'inquiéter ?
+4. Amine envoie son argent par la rue. Le coffre du pays y perd-il ?
+5. Le voisin dit avoir vendu $50$, et nous disons avoir acheté $55$. Y a-t-il une fraude ?
+6. Pourquoi le monde entier peut-il avoir un excédent avec lui-même ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Elle reste résidente en Algérie. L'argent de ses parents n'est donc pas un transfert vers l'étranger. Ce qu'elle dépense à Lyon est une importation de services.
+2. Oui, elle est résidente. Son profit envoyé au propriétaire est un revenu versé à l'étranger.
+3. Pas forcément. C'est peut-être un retard : un paiement noté l'année d'après.
+4. Il ne perd rien, mais il ne gagne rien non plus. Les $300$ euros auraient pu y entrer.
+5. Pas forcément. Avec un transport de $10\,\%$, les deux nombres sont d'accord.
+6. Parce que les pays ne notent pas la même opération de la même façon. Ce que l'un compte comme une vente, l'autre l'a oublié.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-bm-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-bm-t1}
+## Un mauvais prix, deux fois
+
+Une vente de $100$ est notée $70$ par la douane, et $70$ par la banque. Montrer que la ligne d'erreurs est nulle. Que devient-elle si la banque note $100$ ?
+:::
+
+**Solution.** Les deux lignes disent $+70$ et $-70$ : la somme est nulle, donc $E = 0$. Si la banque note $100$ : $70 - 100 = -30$, donc $E = +30$. Un mensonge partagé est invisible.
+
+::: {#exr-bm-t2}
+## Le monde et les émigrés
+
+Tous les pays riches notent les envois des émigrés qui sortent. Une partie $W$ n'est pas notée par les pays qui les reçoivent. Montrer que la somme des comptes courants du monde est alors $-W$.
+:::
+
+**Solution.** Pour chaque envoi noté des deux côtés, la somme est nulle. Pour chaque envoi noté seulement au départ, il reste un signe moins. Total : $-W$. (Le vrai écart du monde est positif : d'autres oublis, dans les services, sont plus grands.)
+
+::: {#exr-bm-t3}
+## Deux erreurs se consolent
+
+Donner deux opérations, chacune oubliée une seule fois, telles que $E = 0$. En déduire que même les oublis « visibles » peuvent se cacher.
+:::
+
+**Solution.** Une vente de $8$ vue par la douane seulement ($-8$), et une vente de $8$ vue par la banque seulement ($+8$). Alors $E = 0$, et l'on a oublié $16$. C'est l'inégalité du @thm-bm-silence : $|E|$ est un minimum.
+
+::: {#exr-bm-t4}
+## Et si les deux mentent ?
+
+Le vendeur cache une part $\varphi$ de la valeur, et l'acheteur une part $\theta$. Écrire le rapport $M/X$ des déclarations. Que montre le miroir si $\varphi = \theta$ ?
+:::
+
+**Solution.** On note $V$ la vraie valeur au départ. $X = (1 - \varphi)\,V$ et $M = (1 - \theta)\,(1 + c)\,V$. Donc $\dfrac{M}{X} = (1 + c)\,\dfrac{1 - \theta}{1 - \varphi}$. Si $\varphi = \theta$, il reste $1 + c$ : le miroir est propre, et tout le monde ment. Un seul rapport ne peut pas donner deux inconnues.
+
+::: {#exr-bm-t5}
+## Le choix d'Amine
+
+La banque donne $E^o$ dinars pour un euro, et prend une part $k$ de frais. La rue donne $E^p = (1 + p)\,E^o$, sans frais, mais avec une probabilité $q$ de tout perdre. À partir de quelle prime $p$ la rue rapporte-t-elle plus, en moyenne ?
+:::
+
+**Solution.** Il faut $(1 - q)\,(1 + p) > 1 - k$, soit $p > \dfrac{1 - k}{1 - q} - 1$. Avec $k = 5\,\%$ et $q = 2\,\%$, le membre de droite est négatif ($-3\,\%$) : la rue gagne même **sans** prime. Avec une prime de $84\,\%$, la question ne se pose plus. Pour ramener Amine à la banque, il faut d'abord réduire la prime.
+
+::: {#exr-bm-t6}
+## Quand Amine revient à la banque
+
+Dans le @thm-bm-rue, un montant $D$ passe de la rue à la banque. Les acheteurs d'euros de la rue en ont donc $D$ de moins, et réduisent dans la même proportion leurs achats et leurs placements. Montrer que le vrai compte courant monte de $\lambda\,D$, et le coffre de $D$.
+:::
+
+**Solution.** Le compte officiel monte de $D$. L'argent de la rue devient $W - D$. Le vrai compte courant varie de $D - (1 - \lambda)\,D = \lambda\,D$ : ce sont les importations en valise qui n'ont plus lieu. Le vrai compte financier monte de $(1 - \lambda)\,D$ : moins d'argent est gardé dehors. La somme va au coffre : $D$.
+
+::: {#exr-bm-t7}
+## La facture gonflée, vue de la balance
+
+Un importateur achète une machine de $100$, en déclare $130$, paie $130$ par sa banque, et laisse les $30$ à l'étranger. Montrer que $E = 0$. Quel est le vrai compte courant ?
+:::
+
+**Solution.** Douane : $-130$. Banque : $+130$. Donc $E = 0$. En vérité, l'importation est de $100$, et $30$ sont une sortie de capital. Le compte courant officiel est trop bas de $30$, et le compte financier trop haut de $30$. La fuite est écrite au milieu du tableau, sous le nom de « machine ».
+
+::: {#exr-bm-t8}
+## Un profit qui ne bouge pas
+
+Une filiale étrangère gagne $\pi$ et garde tout pour agrandir son usine. Le manuel du FMI demande d'écrire quand même un revenu versé, puis un investissement reçu. Montrer que le compte courant baisse de $\pi$ sans qu'une devise passe la frontière. Que devient le coffre ?
+:::
+
+**Solution.** Revenu : $-\pi$ au compte courant. Investissement direct : $+\pi$ au compte financier. La somme est nulle : ni le coffre, ni $E$ ne changent. Un compte courant peut donc se dégrader parce que des entreprises **réussissent** et restent.
+
+::: {#exr-bm-t9}
+## Toujours du même côté
+
+Si la ligne d'erreurs n'était que du hasard, avec une chance sur deux d'être négative, quelle serait la probabilité de la voir négative huit années de suite ?
+:::
+
+**Solution.** $(1/2)^8 = 1/256$, soit $0{,}4\,\%$. Si on l'observe, il vaut mieux chercher une cause.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-bm-n1}
+## D'ici, ou d'ailleurs ?
+
+Dire où sont résidents : un ingénieur chinois sur un chantier algérien pour dix-huit mois ; un malade algérien soigné à Tunis pendant quatorze mois ; un touriste ; l'ambassade d'Algérie à Paris.
+:::
+
+**Solution.** L'ingénieur : en Algérie. Le malade : en Algérie. Le touriste : dans son pays. L'ambassade : en Algérie.
+
+::: {#exr-bm-n2}
+## Trouver l'erreur
+
+Compte courant $-12$, compte financier $+9$, coffre $-5$. Calculer $E$. Quel sens a son signe ?
+:::
+
+**Solution.** $E = -5 + 12 - 9 = -2$. Le coffre a perdu $2$ de plus que ce que l'on sait expliquer : de l'argent est sorti sans être noté.
+
+::: {#exr-bm-n3}
+## Un miroir
+
+Le voisin déclare avoir vendu $200$. Nous déclarons avoir acheté $190$. Le transport coûte $10\,\%$. Calculer $\theta$.
+:::
+
+**Solution.** $1 - 190/220 = 13{,}6\,\%$.
+
+::: {#exr-bm-n4}
+## Cinq cents euros
+
+Avec les prix de décembre 2026 ($149{,}96$ à la banque, $276$ à l'achat au square), comparer ce que reçoit la famille pour $500$ euros.
+:::
+
+**Solution.** Banque : $74\,980$ dinars. Square : $138\,000$. Écart : $63\,020$ dinars.
+
+::: {#exr-bm-n5}
+## Un autre petit pays
+
+Reprendre le fil rouge avec $W = 30$ et $\lambda = 0{,}5$. Calculer les vrais $B$, $F$ et $\Delta R$.
+:::
+
+**Solution.** $B = -10 + 15 = +5$. $F = 7 - 15 = -8$. $\Delta R = -3$. Le pays officiel est en déficit, le vrai est en excédent.
+
+::: {#exr-bm-n6}
+## L'année 2022
+
+Convertir le solde de l'ONS pour 2022 ($2\,959{,}4$ milliards de dinars, à $142{,}0$ dinars le dollar). Le comparer à celui de la Banque.
+:::
+
+**Solution.** $20{,}8$ milliards de dollars, contre $19{,}4$. L'écart est de $1{,}4$, soit $7\,\%$.
+
+::: {#exr-bm-n7}
+## Les ventes de 2023
+
+L'ONS compte $8\,012{,}2$ milliards de dinars d'exportations en 2023, à $135{,}8$ dinars le dollar. La Banque compte $55{,}55$ milliards de dollars de biens et $3{,}86$ de services [@BA2025bulletin]. Comparer.
+:::
+
+**Solution.** ONS : $59{,}0$. Banque : $59{,}4$. L'écart est de moins de $1\,\%$. Les marchandises se voient bien.
+
+::: {#exr-bm-n8}
+## L'épargne de l'Algérie, corrigée
+
+En 2024, l'épargne publiée est de $14\,342$ milliards de dinars. L'argent de la rue ferait $563$ milliards, dont on suppose que la moitié est gardée à l'étranger, et l'autre moitié consommée. Corriger le revenu disponible ($35\,762{,}8$) et l'épargne.
+:::
+
+**Solution.** Revenu : $36\,326$. Épargne : $14\,342 + 281{,}5 = 14\,623{,}5$. La correction de l'épargne est de $2\,\%$.
+
+::: {#exr-bm-n9}
+## Bruit ou fuite ?
+
+La ligne d'erreurs d'un pays est $-3, -1, -4, -2$. Calculer la moyenne, et son écart type. Conclure.
+:::
+
+**Solution.** Moyenne : $-2{,}5$. Écart type des quatre nombres : $1{,}29$. De la moyenne : $0{,}65$. La moyenne est à presque quatre écarts types de zéro : une fuite est probable. Avec quatre années seulement, on reste prudent.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-bm-s1}
+## Sujet A : les deux portraits
+
+Un pays vend pour $80$, achète pour $110$, reçoit $12$ des émigrés par la banque et $3$ de prêts étrangers. (En milliards.)
+
+1. Calculer le compte courant et la variation du coffre, si $E = 0$.
+2. Les émigrés envoient aussi $24$ par la rue. Un quart sert à des importations en valise, le reste est gardé dehors. Dresser le vrai tableau.
+3. Un voisin déclare avoir vendu $60$ au pays, qui déclare $54$. Le transport est de $8\,\%$. Calculer $\theta$.
+4. Le ministre dit : « La ligne d'erreurs est nulle, nos chiffres sont bons. » Répondre en trois phrases.
+5. Démontrer que l'argent de la rue ne change ni le coffre, ni la ligne d'erreurs.
+:::
+
+**Solution.**
+
+1. $B = 80 - 110 + 12 = -18$. $\Delta R = -18 + 3 = -15$.
+2. Importations cachées : $6$. Avoirs cachés : $18$. $B = -18 + 24 - 6 = 0$. $F = 3 - 18 = -15$. $\Delta R = -15$.
+3. $1 - 54/64{,}8 = 16{,}7\,\%$.
+4. La ligne ne voit que les opérations notées une seule fois. L'argent de la rue est oublié deux fois. Le vrai compte courant est à l'équilibre, et ce sont les placements à l'étranger qui vident le coffre.
+5. C'est la preuve du @thm-bm-rue.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#exr-bm-s2}
+## Sujet B : deux institutions
+
+Utiliser le @tbl-bm-algerie.
+
+1. Calculer la somme des quatre soldes, pour chaque institution, en dollars.
+2. Calculer l'écart moyen par an. Est-il toujours du même signe ?
+3. Pourquoi convertir avec un prix moyen du dollar peut-il créer un écart artificiel ?
+4. En 2024, l'ONS compte $-5{,}1$ de revenus et $+2{,}6$ de transferts ; la Banque $-3{,}1$ et $+1{,}4$. Quelle part de l'écart de solde ces deux lignes expliquent-elles ?
+5. Démontrer qu'une ligne d'erreurs nulle ne prouve pas que tout est compté.
+:::
+
+**Solution.**
+
+1. ONS : $-1{,}0 + 20{,}8 + 8{,}5 - 3{,}7 = 24{,}6$. Banque : $-4{,}5 + 19{,}4 + 6{,}5 - 2{,}9 = 18{,}5$.
+2. $6{,}1/4 = 1{,}5$ milliard par an. Positif trois fois, négatif en 2024.
+3. Si l'on vend plus de pétrole les mois où le dollar est cher, le prix moyen sous-estime la valeur en dinars. L'écart vient alors du calcul, non des statistiques.
+4. Revenus : $-2{,}0$. Transferts : $+1{,}2$. Ensemble : $-0{,}8$, c'est-à-dire tout l'écart. Les biens et services s'accordent.
+5. C'est le point 2 du @thm-bm-silence.
