@@ -1,0 +1,856 @@
+# La dette publique {#sec-dp}
+
+::: {.epigraphe}
+« Une dette ne tombe pas quand elle est trop haute. Elle tombe le jour où l'on cesse de croire qu'elle tiendra. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : la question du banquier {#ouverture-dp .unnumbered}
+
+Le ministre du chapitre 5 a pris des habitudes. Il a emprunté pour le pont. Puis pour la fête. Puis pour payer l'intérêt du pont et de la fête. La dette du pays est maintenant de $60\,\%$ de son revenu.
+
+Il reçoit un banquier. Le banquier est poli. Il ne demande pas : « Combien devez-vous ? » Il le sait. Il demande : « Et l'an prochain, qui vous prêtera pour me rembourser ? » Le ministre répond : « Vous. » Le banquier sourit : « Moi, je prêterai si les autres prêtent. »
+
+Dans la rue, Yamina lit le journal. « Soixante pour cent, dit-elle, c'est beaucoup ? » Nadia cherche : le Japon doit bien plus, et on lui prête à bas prix. D'autres pays ont fait faillite avec moins. Karim conclut : « Donc le chiffre ne veut rien dire. »
+
+> **Jusqu'où un État peut-il s'endetter ?**
+
+Karim a presque raison. Il n'y a pas **un** chiffre. Mais il y a une limite, et l'on peut dire de quoi elle est faite.
+
+::: {.enonce titre="Le fil rouge"}
+**Le pays.** Sa dette est de $d_0 = 60\,\%$ du revenu. Le **déficit primaire** (avant l'intérêt) est de $p = 2\,\%$ du revenu, chaque année.
+
+**La course.** L'intérêt est $i = 7{,}1\,\%$, et le revenu en dinars courants grandit de $\gamma = 5\,\%$. Donc $\dfrac{1 + i}{1 + \gamma} = \dfrac{1{,}071}{1{,}05} = 1{,}02$.
+
+**Les moyens de l'État.** L'impôt rapporte au plus $25\,\%$ du revenu. L'État ne sait pas descendre ses dépenses sous $22\,\%$.
+
+Ces nombres sont **fictifs**. La @sec-dp-algerie emploie des chiffres publiés.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 1*, chapitre 8, a démontré l'équation de la dette, et la condition de Domar : si l'intérêt court moins vite que le revenu, la dette finit par se calmer. On part de là.
+
+**Les moyens du chapitre.** Une suite, une limite, un maximum, les valeurs propres d'une matrice $2 \times 2$.
+
+**Statut des résultats.** Quatre théorèmes et une proposition, tous démontrés. Les trois premiers parlent de calcul. Le dernier parle de **peur**, et il change tout.
+
+La @fig-dp-carte donne le plan.
+
+::: {#fig-dp-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faRunning\\[2pt]
+        \textbf{\ref*{sec-dp-course} La course}\\ et le prix\\ de l'attente};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faSlidersH\\[2pt]
+        \textbf{\ref*{sec-dp-regle} La règle}\\ réagir\\ assez};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faBan\\[2pt]
+        \textbf{\ref*{sec-dp-limite} La limite}\\ un impôt\\ maximal};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faExclamationTriangle\\[2pt]
+        \textbf{\ref*{sec-dp-peur} La peur}\\ deux avenirs\\ possibles};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-dp-resiste} Le doute}\\ la monnaie,\\ les seuils};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-dp-algerie} Algérie}\\ trois forces,\\ trois routes};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-dp-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-dp-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'abord ce que dit le calcul, puis ce que dit la peur.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1981" lieu="Princeton"}
+Jonathan Eaton et Mark Gersovitz posent une question naïve : aucun juge ne peut saisir un pays, alors pourquoi rembourse-t-il ? Pour pouvoir emprunter encore [@EatonGersovitz1981].
+:::
+
+::: {.jalon an="1988" lieu="Philadelphie"}
+Guillermo Calvo montre que la peur d'une faillite peut suffire à la provoquer [@Calvo1988].
+:::
+
+::: {.jalon an="1998" lieu="Santa Barbara"}
+Henning Bohn cherche si les États-Unis réagissent quand leur dette monte. Il trouve que oui [@Bohn1998].
+:::
+
+::: {.jalon an="2012" lieu="Francfort"}
+Mario Draghi, à la Banque centrale européenne, promet de faire « tout ce qu'il faudra » pour l'euro. Les taux baissent. Paul De Grauwe et Yuemei Ji montrent qu'une grande part de leur hausse venait de la peur [@DeGrauweJi2013].
+:::
+
+::: {.jalon an="2019" lieu="Atlanta"}
+Olivier Blanchard rappelle que l'intérêt est souvent plus bas que la croissance, et que cela change le coût d'une dette [@Blanchard2019].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## La course, et le prix de l'attente {#sec-dp-course}
+
+### Un seul nombre pour la course
+
+On mesure la dette en parts du revenu : $d_t$. Deux forces la bougent. L'intérêt la gonfle. La croissance du revenu la fait paraître plus petite. On les réunit :
+$$d_t = q\,d_{t-1} - s_t, \qquad q = \frac{1 + i}{1 + \gamma} .$$
+Ici $s_t$ est l'**excédent primaire** : ce que l'État gagne de plus qu'il ne dépense, avant l'intérêt. S'il est en déficit, $s_t = -p$.
+
+::: {#def-dp-course}
+## La course
+
+On appelle **course** le nombre $c = q - 1 = \dfrac{i - \gamma}{1 + \gamma}$. Si $c > 0$, la dette court plus vite que le revenu. Si $c < 0$, c'est le revenu qui gagne.
+:::
+
+Dans le fil rouge, $c = 2\,\%$. Pour que la dette ne bouge plus, il faut $d = q\,d - s$, donc un excédent $s = c\,d$. Pour $60\,\%$ de dette, $1{,}2\,\%$ du revenu. Ce n'est rien ! Pourquoi en faire un chapitre ?
+
+Parce que le ministre a un **déficit** de $2\,\%$. Il doit passer de $-2$ à $+1{,}2$. C'est ce **virage** de $3{,}2$ points qui fait mal. Et le ministre préfère le prendre plus tard.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-dp-attendre}
+## Le prix de l'attente
+
+L'État garde un déficit primaire $p \geq 0$ pendant $T$ années. Ensuite, il veut arrêter la dette, où qu'elle soit. On suppose $c \neq 0$. Alors :
+
+1. la dette arrive à $d_T = q^T \left( d_0 + \dfrac{p}{c} \right) - \dfrac{p}{c}$ ;
+2. le virage à prendre, du déficit $p$ à l'excédent $c\,d_T$, est
+$$c\,d_T + p = q^T\,(c\,d_0 + p) .$$
+
+Si $c > 0$ et $d_0 > 0$, il grandit chaque année de $c$, **sans limite**.
+:::
+
+::: {.proof}
+Pendant l'attente, $d_t = q\,d_{t-1} + p$. Le nombre $-p/c$ vérifie $-p/c = q\,(-p/c) + p$, car $q - 1 = c$. On retranche : $d_t + p/c = q\,(d_{t-1} + p/c)$. Après $T$ années, on obtient le premier point. On multiplie par $c$ et l'on ajoute $p$ : c'est le second.
+:::
+
+::: {#exm-dp-attendre}
+## Le virage, aujourd'hui ou plus tard
+
+(Le fil rouge.) Calculer la dette et le virage si l'État tourne tout de suite, dans dix ans, ou dans vingt ans.
+:::
+
+**Résolution.** $p/c = 2/0{,}02 = 100$. Donc $d_T = 1{,}02^T \times 160 - 100$. Le virage est $1{,}02^T \times 3{,}2$.
+
+| Attente, en années | $0$ | $10$ | $20$ |
+|:--|--:|--:|--:|
+| Dette, en % du revenu | $60$ | $95$ | $138$ |
+| Excédent qui l'arrête | $1{,}2$ | $1{,}9$ | $2{,}8$ |
+| **Virage** | $\mathbf{3{,}2}$ | $\mathbf{3{,}9}$ | $\mathbf{4{,}8}$ |
+
+: Attendre ne coûte presque rien, chaque année {#tbl-dp-attendre tbl-colwidths="[46,18,18,18]"}
+
+**Résultat.** En dix ans, le virage passe de $3{,}2$ à $3{,}9$. C'est peu. Voilà le piège. Aucun ministre n'est puni l'année où il attend. Une dette ne crie pas. Elle grandit de $2\,\%$ par an, comme un enfant que l'on voit tous les jours.
+
+Et si $c < 0$ ? Alors $q^T$ **diminue**. Attendre rend le virage plus petit. C'est l'argument d'Olivier Blanchard. Il est juste, tant que $c$ reste négatif. Personne ne signe de contrat là-dessus.
+
+## Une règle qui suffit {#sec-dp-regle}
+
+### Réagir un peu, mais toujours
+
+Le ministre n'aime pas les virages. Il propose une règle : « Quand la dette monte de cent, j'améliore mon solde de six. » Est-ce assez ?
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-dp-regle}
+## La règle de Bohn
+
+L'État suit la règle $s_t = \alpha\,d_{t-1} - p$ : son solde s'améliore de $\alpha$ quand la dette monte de $1$. On suppose $p > 0$ et $\alpha < q$. Alors :
+
+1. si $\alpha > c$, la dette tend vers $d^* = \dfrac{p}{\alpha - c}$, d'où qu'elle parte ;
+2. si $\alpha \leq c$ et $d_0 \geq 0$, elle grandit sans limite.
+:::
+
+::: {.proof}
+On remplace : $d_t = (q - \alpha)\,d_{t-1} + p$. Si $\alpha > c$, alors $0 < q - \alpha < 1$, et $d^* = p/(1 - q + \alpha) = p/(\alpha - c)$ est le point fixe. L'écart à $d^*$ est multiplié chaque année par $q - \alpha$ : il tend vers $0$. Si $\alpha \leq c$, alors $q - \alpha \geq 1$, donc $d_t \geq d_{t-1} + p$ : la dette monte d'au moins $p$ chaque année.
+:::
+
+::: {#exm-dp-regle}
+## Six, cinq, ou trois
+
+(Le fil rouge.) Où va la dette si $\alpha = 6\,\%$ ? $5\,\%$ ? $3\,\%$ ? $1\,\%$ ?
+:::
+
+**Résolution.** $d^* = 2/(6 - 2) = 50\,\%$. Puis $2/3 = 67\,\%$. Puis $2/1 = 200\,\%$. Avec $1\,\%$, la réaction est plus faible que la course : pas de limite.
+
+**Résultat.** Le seuil est la course elle-même. Il faut réagir **plus vite que l'intérêt ne court**. Dépasser le seuil de peu ne suffit pas vraiment : avec $3\,\%$, la dette se calme à $200\,\%$, si quelqu'un prête jusque-là. C'est ce test que Henning Bohn applique aux États-Unis. Il ne demande pas : « la dette est-elle haute ? » Il demande : « quand elle monte, font-ils quelque chose ? »
+
+### Un ministre trop lent fait des vagues
+
+Un budget ne tourne pas en un jour. Une loi se vote, un impôt se prépare. Supposons que, chaque année, l'État ne fasse qu'une part $\eta$ du chemin entre son solde actuel et le solde voulu, $\alpha\,d$. En oubliant $p$, qui ne change pas le mouvement :
+$$\begin{pmatrix} d_t \\ s_t \end{pmatrix} = \begin{pmatrix} q - \eta\alpha & -(1 - \eta) \\ \eta\alpha & 1 - \eta \end{pmatrix} \begin{pmatrix} d_{t-1} \\ s_{t-1} \end{pmatrix} .$$
+
+::: {#exm-dp-lent}
+## La moitié du chemin, ou un dixième
+
+($q = 1{,}02$, $\alpha = 6\,\%$.) Trouver les valeurs propres pour $\eta = 0{,}5$, puis $\eta = 0{,}1$. Que fait la dette ?
+:::
+
+**Résolution.** La trace est $q - \eta\alpha + 1 - \eta$, et le déterminant $(1 - \eta)\,q$.
+
+- $\eta = 0{,}5$ : trace $1{,}49$, déterminant $0{,}51$. Les valeurs propres sont $0{,}957$ et $0{,}533$.
+- $\eta = 0{,}1$ : trace $1{,}914$, déterminant $0{,}918$. Or $1{,}914^2 - 4 \times 0{,}918 = -0{,}009$. Elles sont **complexes**, de module $\sqrt{0{,}918} = 0{,}958$.
+
+**Résultat.** Le ministre rapide ramène la dette tout droit. Le ministre lent y arrive aussi, mais en faisant des vagues. Il réagit à la dette d'avant-hier. Il coupe quand il ne faut plus, et relâche trop tôt. La règle est la même. Le **retard** suffit à changer l'histoire.
+
+## La limite {#sec-dp-limite}
+
+### On ne peut pas tout prendre
+
+La règle de Bohn a un défaut. Quand la dette double, l'effort double. Quand elle est dix fois plus haute, l'effort aussi. Or un impôt a un plafond. À taux zéro, l'État ne reçoit rien. À taux cent pour cent, plus personne ne travaille au grand jour, et il ne reçoit rien non plus. Entre les deux, il y a un sommet.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-dp-sommet}
+## Le sommet de l'impôt
+
+Quand le taux d'impôt est $\tau$, la base déclarée se réduit, et l'impôt rapporte $\tau\,(1 - \varepsilon \tau)$, en part du revenu, avec $\varepsilon \geq \tfrac{1}{2}$. Il rapporte le plus à $\tau = \dfrac{1}{2\varepsilon}$, et ce maximum est $\dfrac{1}{4\varepsilon}$.
+:::
+
+::: {.proof}
+La dérivée est $1 - 2\varepsilon\tau$. Elle s'annule en $1/(2\varepsilon)$, qui est au plus $1$. Elle est positive avant, négative après. La valeur est $\frac{1}{2\varepsilon}\left(1 - \frac{1}{2}\right)$.
+:::
+
+Avec $\varepsilon = 1$, l'impôt rapporte au plus $25\,\%$ du revenu, à un taux de $50\,\%$. Si l'État ne sait pas descendre ses dépenses sous $22\,\%$, son excédent primaire ne dépassera jamais $S = 3\,\%$.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-dp-limite}
+## La dette maximale
+
+L'excédent primaire ne peut pas dépasser $S > 0$, et la course est $c > 0$. On note
+$$\bar d = \frac{S}{c} .$$
+
+1. Si $d_0 \leq \bar d$, l'État **peut** empêcher la dette de monter.
+2. Si $d_0 > \bar d$, elle grandit sans limite, **quoi que fasse** l'État.
+:::
+
+::: {.proof}
+*Point 1.* L'excédent $s = c\,d_0 \leq S$ est possible, et il laisse la dette à $d_0$.
+
+*Point 2.* Au mieux, $s_t = S$. Donc $d_t \geq q\,d_{t-1} - S$. Or $S = c\,\bar d$, donc $\bar d = q\,\bar d - S$. On retranche : $d_t - \bar d \geq q\,(d_{t-1} - \bar d)$. L'écart de départ est positif, et il est multiplié chaque année par au moins $q > 1$.
+:::
+
+::: {#exm-dp-limite}
+## Une limite qui bouge
+
+(Le fil rouge, $S = 3\,\%$.) Calculer la dette maximale si la course est de $2\,\%$. De $1\,\%$ ? De $4\,\%$ ?
+:::
+
+**Résolution.** $3/0{,}02 = 150\,\%$. $3/0{,}01 = 300\,\%$. $3/0{,}04 = 75\,\%$.
+
+**Résultat.** Karim avait presque raison. Le même État, avec les mêmes impôts, peut porter $300\,\%$ ou $75\,\%$. Ce n'est pas un seuil gravé dans la pierre. C'est une division, et le bas de la fraction change avec l'humeur des prêteurs. Notez surtout ceci : à $100\,\%$, un pays est tranquille si $c = 2\,\%$, et **perdu** si $c = 4\,\%$.
+
+### La zone calme et le bord
+
+Mettons la règle et la limite ensemble. L'État réagit avec $\alpha = 6\,\%$, mais jamais plus que $S = 3\,\%$. La dette change alors, chaque année, de $c\,d - s$.
+
+- Tant que l'effort demandé est possible, c'est-à-dire jusqu'à $d = 83\,\%$, le changement est $2 - 0{,}04\,d$. Il est nul à $50$.
+- Au-delà, l'effort est bloqué à $3$. Le changement est $0{,}02\,d - 3$. Il est nul à $150$.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-dp-zones fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.054cm, y=1.05cm, font=\small]
+  \draw[axe] (0,0) -- (208,0) node[above, xshift=-2mm] {dette, en \%}; \draw[axe] (0,-1.7) -- (0,2.4) node[above, xshift=24mm] {ce que la dette gagne chaque année};
+  \foreach \k in {-1,1,2} \node[left] at (0,\k) {$\k$};
+  \draw[bleuA, line width=1.5pt] (0,2) -- (83.33,-1.333); \draw[rougeA, line width=1.5pt] (83.33,-1.333) -- (200,1);
+  \node[pt=bleuA] at (50,0) {}; \node[below left] at (50,-0.02) {$50$}; \node[pt=rougeA] at (150,0) {}; \node[above left] at (150,0.02) {$150$};
+  \draw[fleche, bleuA] (12,0.22) -- (42,0.22); \draw[fleche, bleuA] (140,-0.2) -- (62,-0.2); \draw[fleche, rougeA] (158,-0.25) -- (196,-0.25);
+  \node[align=center] at (50,1.45) {la dette\\ revient à $50$}; \node[rougeA, align=center] at (178,-0.85) {elle ne revient\\ plus};
+  \node[grisA, align=center] at (118,-1.45) {l'effort est au maximum};
+\end{tikzpicture}
+```
+
+Deux points d'arrêt. Le premier attire. Le second est un bord : à $149$, on peut revenir ; à $151$, non.
+
+:::
+
+Regardez le bord. Rien ne s'y passe. Aucun clignotant ne s'allume à $149$. La dette monte doucement, le pays vit, et un jour une mauvaise année le pousse de deux points. Atish Ghosh et ses collègues ont cherché cette forme dans les comptes de $23$ pays riches. Ils trouvent que l'effort s'essouffle quand la dette devient très haute. Ils appellent cela la **fatigue** budgétaire [@GhoshEtAl2013].
+
+## La peur {#sec-dp-peur}
+
+### « Je prêterai si les autres prêtent »
+
+Jusqu'ici, le taux tombait du ciel. Mais c'est le banquier qui le fixe, et il pense. S'il croit que l'État paiera, il demande peu. S'il a peur, il demande plus. Et s'il demande plus, l'État a plus à payer.
+
+Chaque année, l'État doit renouveler sa dette $b$. L'an prochain, il pourra payer au plus $M$. On note $i_0$ le taux d'un prêt sûr. Si l'État ne peut pas payer tout ce qu'il a promis, il fait **défaut** : les prêteurs ne reçoivent qu'une part $\theta < 1$ de la promesse. Les prêteurs sont nombreux. Ils demandent seulement que leur prêt rapporte, en fin de compte, autant qu'un prêt sûr.
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {#thm-dp-peur}
+## La crise qui se crée elle-même
+
+On garde ces hypothèses, et l'on pose $\bar b = \dfrac{M}{1 + i_0}$.
+
+1. Si $b \leq \theta\,\bar b$, un seul avenir est possible : l'État paie, au taux $i_0$.
+2. Si $b > \bar b$, un seul avenir est possible : le défaut. **Aucun** taux ne peut attirer les prêteurs.
+3. Si $\theta\,\bar b < b \leq \bar b$, les **deux** avenirs sont possibles. Si les prêteurs ont confiance, le taux est $i_0$ et l'État paie. S'ils ont peur, le taux est
+$$i_1 = \frac{1 + i_0}{\theta} - 1 ,$$
+et l'État fait défaut. Dans les deux cas, ils ont eu **raison**.
+:::
+
+::: {.proof}
+*Les prêteurs croient au paiement.* Ils demandent $i_0$. L'État doit payer $b\,(1 + i_0)$. Leur croyance est juste si $b\,(1 + i_0) \leq M$, c'est-à-dire $b \leq \bar b$.
+
+*Les prêteurs croient au défaut.* Ils ne recevront que $\theta\,(1 + i)$. Pour que cela vaille $1 + i_0$, ils demandent $i_1$. L'État doit payer $b\,(1 + i_0)/\theta$. Leur croyance est juste si ce nombre dépasse $M$, c'est-à-dire $b > \theta\,\bar b$.
+
+*Au-delà de $\bar b$.* Quel que soit le taux, les prêteurs ne recevront pas plus que $M$, qui est plus petit que $b\,(1 + i_0)$. Personne ne prête.
+
+Pour $b \leq \bar b$, il suffit de croiser les deux premières conditions.
+:::
+
+::: {#exm-dp-peur}
+## Le même pays, deux lundis
+
+La dette à renouveler est $b = 70$. L'État pourra payer au plus $M = 84$. Le taux sûr est de $5\,\%$, et un défaut rend $\theta = 80\,\%$. Dans quelle zone est-il ? Que se passe-t-il dans chaque cas ?
+:::
+
+**Résolution.** $\bar b = 84/1{,}05 = 80$, et $\theta\,\bar b = 64$. Or $64 < 70 \leq 80$ : c'est la zone fragile.
+
+- *Lundi calme.* Taux de $5\,\%$. Il faut payer $73{,}5$. C'est moins que $84$ : l'État paie.
+- *Lundi de peur.* $1{,}05/0{,}8 = 1{,}3125$ : le taux est de $31\,\%$. Il faut payer $91{,}9$. C'est plus que $84$ : l'État fait défaut. Les prêteurs reçoivent $0{,}8 \times 91{,}9 = 73{,}5$.
+
+**Résultat.** Entre les deux lundis, rien n'a changé dans le pays. Ni les usines, ni les impôts, ni la dette. Et regardez la dernière ligne : les prêteurs reçoivent $73{,}5$ dans les **deux** cas. Personne n'a rien gagné à avoir peur. Le pays, lui, a perdu sa signature (@fig-dp-fragile).
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#fig-dp-fragile fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.118cm, y=1cm, font=\small]
+  \fill[vertA!25] (0,0) rectangle (64,0.8); \fill[orA!35] (64,0) rectangle (80,0.8); \fill[rougeA!25] (80,0) rectangle (104,0.8);
+  \draw[axe] (0,0) -- (107,0) node[below, xshift=-7mm, yshift=-4mm] {dette à renouveler};
+  \node at (32,0.4) {l'État paie}; \node[above, orangeA] at (77,0.8) {fragile}; \node at (92,0.4) {défaut};
+  \foreach \x in {64,80} \node[below] at (\x,0) {$\x$}; \draw[line width=1.2pt] (70,-0.1) -- (70,0.95); \node[above] at (66,0.93) {le pays};
+\end{tikzpicture}
+```
+
+Trois zones. Dans celle du milieu, tout dépend de ce que chacun croit des autres.
+
+:::
+
+### Un pompier qui n'a pas besoin d'eau
+
+Une banque centrale peut dire : « S'il le faut, je prêterai moi-même, à $5\,\%$. » Si on la croit, le lundi de peur n'existe plus : personne ne peut demander $31\,\%$. Le bon avenir reste seul. Et comme les prêteurs reviennent, la banque centrale n'a peut-être **rien** à acheter.
+
+C'est à peu près ce qui arrive en Europe en 2012. Attention : le pompier ne sert que dans la zone du milieu. Au-delà de $80$, ce n'est pas la peur qui parle, c'est le calcul. Prêter à un État qui ne **peut** pas payer, c'est lui faire un cadeau, avec l'argent des autres. Tout le débat est là, car sur le moment, les deux cas se ressemblent.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {.portrait nom="Olivier Blanchard" dates="né en 1948" lieux="Amiens, Cambridge (Massachusetts), Washington" initiales="OB" image="images/portraits/blanchard.jpg" index="Blanchard, Olivier"}
+**De Mai 68 au MIT.** Olivier Blanchard naît à Amiens, dans une famille de médecins. Les événements de Mai 68 le poussent vers l'économie. Il part aux États-Unis, et soutient sa thèse au MIT en 1977. Il enseigne à Harvard, puis au MIT.
+
+**Des outils pour tous.** Il travaille sur le chômage, la dette, les bulles. Son manuel a formé des générations d'étudiants.
+
+**Au milieu de la tempête.** En septembre 2008, il devient économiste en chef du Fonds monétaire international. Quinze jours plus tard, une grande banque américaine tombe. Il reste sept ans. Il pousse les États à dépenser pour éviter le pire. Il reconnaît ensuite que l'institution avait sous-estimé les dégâts de coupes trop rapides.
+
+**2019.** Il rappelle un fait gênant : aux États-Unis, l'intérêt a souvent été plus bas que la croissance. Une dette peut donc coûter moins que l'on ne croit. On l'a beaucoup cité pour dépenser. Son article est plus prudent : il parle d'un coût plus faible, et non d'un coût nul.
+
+**Lien avec le chapitre.** Il a passé sa vie sur le signe de $c$.
+
+::: {.plusloin}
+Voir @Blanchard2019 ; sur sa vie, la notice du FMI [@FMIBlanchard].
+:::
+:::
+
+## Ce qui résiste {#sec-dp-resiste}
+
+### La course n'est pas une donnée
+
+On raisonne souvent ainsi : « $c$ est négatif, donc la dette est sans danger. » Mais $c$ dépend de la dette, et du jour.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="La bonne course dure moins longtemps quand on doit beaucoup"}
+**La question.** Beaucoup de pays ont $c < 0$. Est-ce que cela dure ?
+
+**Le travail.** Weicheng Lian, Andrea Presbitero et Ursula Wiriadinata, au Fonds monétaire international, suivent un grand nombre de pays, riches et émergents.
+
+**Ce qu'ils trouvent.** Quand la dette de départ est haute, les bonnes périodes sont plus **courtes**, et se retournent plus souvent. En moyenne, $c$ est plus élevé. Et quand la croissance déçoit, le taux monte davantage. L'effet est plus fort si la dette est en devises.
+
+**Ce qu'on en conclut.** Un pays peu endetté peut compter sur la course. Un pays très endetté en dépend, ce qui n'est pas la même chose. Ces résultats sont des corrélations : la dette peut monter **parce que** le pays va mal.
+
+::: {.plusloin}
+Voir @LianEtAl2020.
+:::
+:::
+
+### « On n'a qu'à imprimer »
+
+Karim a une dernière idée. L'État emprunte dans sa propre monnaie. Il n'a qu'à la fabriquer.
+
+C'est vrai, et cela compte : un tel État ne peut jamais être **forcé** au défaut dans sa monnaie. Le lundi de peur est moins probable. Mais fabriquer de la monnaie n'est pas fabriquer du pain. Si l'on en crée trop, les prix montent, et ceux qui détiennent des dinars paient. C'est un impôt, sans vote. Il a, lui aussi, un sommet (@exr-dp-t8). La limite ne disparaît pas. Elle change de nom.
+
+::: {.critique titre="Alors, quel est le bon chiffre ?"}
+**Ce que l'on voudrait.** Un seuil : $60$, $90$, $120$. Il serait facile à enseigner, et facile à voter.
+
+**Ce que l'on a.** Une fraction, $S/c$. Le haut dépend de la politique : jusqu'où un pays accepte-t-il l'impôt et les coupes ? Le bas dépend des prêteurs, qui regardent aussi le haut. Aucun des deux n'est observé avant la crise.
+
+**Ce que l'on peut dire quand même.** Trois questions valent mieux qu'un seuil. La dette est-elle dans la monnaie du pays ? Quelle part faut-il renouveler cette année ? Et surtout : la dernière fois qu'elle a monté, a-t-on **fait** quelque chose ?
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie, trois forces et trois routes {#sec-dp-algerie}
+
+### D'où vient la dette ?
+
+La dette publique de l'Algérie passe de $53\,\%$ du PIB en 2000 à $7\,\%$ en 2014, puis à $52\,\%$ en 2025. Une descente, puis une remontée. Qui l'a dessiné ?
+
+Prenons le déficit **total**, intérêt compris. La dette d'aujourd'hui est celle d'hier, rapetissée par la croissance, plus le déficit, plus ce que l'on n'explique pas :
+$$d_t - d_{t-1} = \underbrace{-\frac{\gamma_t}{1 + \gamma_t}\,d_{t-1}}_{\text{croissance}} + \text{déficit}_t + \text{reste}_t .$$
+Le reste contient surtout les **économies** de l'État : ce qu'il met sur son livret, ou ce qu'il en retire.
+
+::: {.donnees titre="Trois époques, en points de PIB"}
+
+| | Dette au début | Croissance | Déficits | Reste | Dette à la fin |
+|:---|--:|--:|--:|--:|--:|
+| 2000 à 2008 | $53{,}4$ | $-32{,}8$ | $-53{,}7$ | $+40{,}7$ | $7{,}6$ |
+| 2008 à 2014 | $7{,}6$ | $-4{,}1$ | $+20{,}8$ | $-17{,}4$ | $6{,}9$ |
+| 2014 à 2025 | $6{,}9$ | $-26{,}6$ | $\mathbf{+97{,}7}$ | $-25{,}9$ | $52{,}1$ |
+
+: Qui a poussé la dette ? {#tbl-dp-forces tbl-colwidths="[20,16,16,16,16,16]"}
+
+Source : nos calculs, d'après le FMI pour la dette et le solde [@FMI2026WEO], et la Banque mondiale pour le PIB en dinars [@WDI2026]. Chaque colonne est la somme des effets de chaque année.
+:::
+
+::: {#exm-dp-2022}
+## Une année, à la main
+
+En 2022, le PIB passe de $25\,153$ à $32\,032$ milliards de dinars. La dette était de $55{,}1\,\%$, et le déficit est de $3{,}0\,\%$. Quelle dette prévoit-on ? On observe $48{,}1\,\%$.
+:::
+
+**Résolution.** $\gamma = 32\,032/25\,153 - 1 = 27{,}3\,\%$. Effet de la croissance : $-\dfrac{0{,}273}{1{,}273} \times 55{,}1 = -11{,}8$. Prévision : $55{,}1 - 11{,}8 + 3{,}0 = 46{,}3$. Le reste est de $1{,}8$ point.
+
+**Résultat.** Douze points de dette disparaissent sans que l'on rembourse un dinar. Le prix du pétrole a gonflé le PIB. Ce qu'un baril cher efface, un baril bon marché le ramène.
+
+Revenons au tableau. De 2014 à 2025, les déficits additionnés font près de **cent** points de PIB. La dette, elle, n'a monté que de $45$. Où sont les autres ? Une moitié a été effacée par la croissance du PIB en dinars, prix compris. L'autre correspond au **reste** : le livret vidé, et d'autres opérations que nos sources ne détaillent pas. Cette seconde moitié ne servira pas deux fois.
+
+::: {.attention titre="Deux sources, deux dettes"}
+Pour 2025, le FMI donne une dette de $52{,}1\,\%$ du PIB. La Banque mondiale donne $47{,}2\,\%$ [@BM2026automne]. Ce sont deux estimations, faites à des dates différentes. Cinq points d'écart sur le **présent** : cela rend modeste sur l'avenir.
+:::
+
+### Trois routes
+
+Que devient la dette dans dix ans ? Nous partons de $52{,}1\,\%$, et de trois jeux d'hypothèses. Ce ne sont pas des prévisions. C'est l'équation de la dette, avec des nombres.
+
+- **Route 1, rien ne change.** Le déficit primaire reste à $9{,}2\,\%$, comme en 2025 d'après la Banque mondiale. L'intérêt est de $2{,}5\,\%$, et le PIB en dinars grandit de $5{,}5\,\%$ : $c = -2{,}8\,\%$.
+- **Route 2, un effort régulier.** La même course. Mais le déficit primaire baisse de $1{,}5$ point chaque année, jusqu'à zéro.
+- **Route 3, la course se retourne.** Le déficit de la route 1, un intérêt de $5\,\%$, et une croissance de $3\,\%$ : $c = +1{,}9\,\%$.
+
+::: {#exm-dp-routes}
+## Le premier pas de chaque route
+
+Calculer la dette en 2026 sur les trois routes.
+:::
+
+**Résolution.** Route 1 : $\dfrac{1{,}025}{1{,}055} \times 52{,}1 + 9{,}2 = 50{,}6 + 9{,}2 = 59{,}8$. Route 2 : $50{,}6 + 7{,}7 = 58{,}3$. Route 3 : $\dfrac{1{,}05}{1{,}03} \times 52{,}1 + 9{,}2 = 53{,}1 + 9{,}2 = 62{,}3$.
+
+| Dette, en % du PIB | 2025 | 2026 | 2028 | 2030 | 2035 |
+|:--|--:|--:|--:|--:|--:|
+| 1. Rien ne change | $52{,}1$ | $59{,}8$ | $74{,}6$ | $88{,}6$ | $120{,}1$ |
+| 2. Un effort régulier | $52{,}1$ | $58{,}3$ | $65{,}8$ | $66{,}9$ | $58{,}1$ |
+| 3. La course se retourne | $52{,}1$ | $62{,}3$ | $83{,}3$ | $105{,}2$ | $163{,}6$ |
+
+: Trois routes à partir du même point {#tbl-dp-routes tbl-colwidths="[35,13,13,13,13,13]"}
+
+**Résultat.** La première année, les trois routes se touchent : quatre points d'écart. Dix ans après, il y en a cent (@fig-dp-routes). Sur la route 1, la course est **bonne**. Elle ne suffit pas : on ne gagne pas une course en ajoutant $9$ points par an à son sac.
+
+```{=latex}
+\needspace{21\baselineskip}
+```
+
+::: {#fig-dp-routes fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.29cm, y=0.034cm, font=\small]
+  \draw[axe] (0,0) -- (37.5,0); \draw[axe] (0,0) -- (0,178) node[above, xshift=12mm] {dette, en \% du PIB};
+  \foreach \k in {50,100,150} {\node[left] at (0,\k) {$\k$}; \draw[grisA!30, line width=0.3pt] (0,\k) -- (35,\k);}
+  \foreach \x/\a in {0/2000,10/2010,20/2020,25/2025,35/2035} \node[below] at (\x,0) {\a};
+  \draw[grisA, dashed, line width=0.6pt] (25,0) -- (25,165); \node[grisA, above] at (25,163) {on suppose};
+  \draw[bleuA, line width=1.5pt] (0,53.4) -- (1,50) -- (2,47.3) -- (3,38.2) -- (4,32.7) -- (5,25.4) -- (6,22.5) -- (7,12.8) -- (8,7.6) -- (9,8.9) -- (10,9.5) -- (11,8.5) -- (12,8.6) -- (13,6.5) -- (14,6.9) -- (15,7.7) -- (16,18.1) -- (17,24) -- (18,34.5) -- (19,40.9) -- (20,46) -- (21,55.1) -- (22,48.1) -- (23,47.7) -- (24,48.1) -- (25,52.1);
+  \draw[orangeA, line width=1.4pt] (25,52.1) -- (26,59.8) -- (27,67.3) -- (28,74.6) -- (29,81.7) -- (30,88.6) -- (31,95.2) -- (32,101.7) -- (33,108.0) -- (34,114.2) -- (35,120.1) node[right] {1};
+  \draw[vertA, line width=1.4pt] (25,52.1) -- (26,58.3) -- (27,62.9) -- (28,65.8) -- (29,67.1) -- (30,66.9) -- (31,65.2) -- (32,63.3) -- (33,61.5) -- (34,59.8) -- (35,58.1) node[right] {2};
+  \draw[rougeA, line width=1.4pt] (25,52.1) -- (26,62.3) -- (27,72.7) -- (28,83.3) -- (29,94.2) -- (30,105.2) -- (31,116.4) -- (32,127.9) -- (33,139.6) -- (34,151.5) -- (35,163.6) node[right] {3};
+\end{tikzpicture}
+```
+
+La dette observée, puis trois routes calculées. Source : FMI jusqu'en 2025 ; ensuite, calculs de l'auteur.
+
+:::
+
+À titre de comparaison, la Banque mondiale prévoit $68\,\%$ en 2028 si rien ne change [@BM2026automne], et le FMI $79\,\%$ en 2031 [@FMI2026WEO]. C'est entre nos routes 1 et 2. Pour 2026, elles attendent toutes deux une dette plus basse que la nôtre, voisine de $52\,\%$, malgré un grand déficit : elles prévoient donc une forte hausse du PIB en dinars, ou des opérations que notre équation ignore.
+
+::: {.interpretation}
+**Ce que cela apprend.** La dette de l'Algérie est surtout due à l'**intérieur** du pays, en dinars, à un taux bas : la Banque mondiale l'estime à $2{,}5\,\%$, et note qu'une grande part vient de la banque centrale. Le lundi de peur est donc peu probable. C'est une vraie force. Le danger est ailleurs, et plus lent. C'est le déficit lui-même.
+
+**Le test de Bohn.** Quand la dette a monté, après 2015, le déficit s'est réduit pendant trois ans, de $13{,}9$ à $6{,}2\,\%$. Puis il est reparti. On ne peut pas conclure avec si peu d'années, et le pétrole brouille tout.
+
+**Ce que cela ne dit pas.** Quand il faut tourner, ni comment. Couper vite dans une crise coûte cher (*Macroéconomie 1*, chapitre 8). Couper les écoles n'est pas couper le gaspillage. Et une dette détenue par les banques du pays pose une autre question : ce qu'elles prêtent à l'État, elles ne le prêtent pas à Yamina.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-dp-code}
+
+Les calculs sont faits. Le code relit d'abord les vingt-cinq années, puis trace les routes, puis cherche les valeurs propres du ministre lent.
+
+### En R
+
+```{r}
+#| label: dp-algerie-r
+d <- read.csv("../code/algerie_dette_1999_2025.csv")
+n <- nrow(d); g <- d$pib[-1] / d$pib[-n] - 1
+forces <- data.frame(annee = d$annee[-1],
+  croissance = -g / (1 + g) * d$dette[-n],
+  deficit = -d$solde_public[-1])
+forces$reste <- diff(d$dette) - forces$croissance - forces$deficit
+somme <- function(a, b)
+  round(colSums(forces[forces$annee > a & forces$annee <= b, -1]), 1)
+rbind("2000-2008" = somme(2000, 2008), "2008-2014" = somme(2008, 2014),
+      "2014-2025" = somme(2014, 2025))
+```
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+```{r}
+#| label: dp-routes-r
+route <- function(i, g, p) {
+  x <- 52.1
+  for (t in 1:10) x[t + 1] <- (1 + i) / (1 + g) * x[t] + p[t]
+  round(x, 1)
+}
+effort <- pmax(9.2 - 1.5 * 1:10, 0)
+r <- rbind(rien = route(.025, .055, rep(9.2, 10)),
+           effort = route(.025, .055, effort),
+           course = route(.05, .03, rep(9.2, 10)))
+colnames(r) <- 2025:2035; r[, c("2026", "2028", "2030", "2035")]
+```
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: dp-ministre-python
+import numpy as np
+
+q, a = 1.02, .06
+for eta in (.5, .1):                       # rapide, puis lent
+    M = np.array([[q - eta * a, -(1 - eta)], [eta * a, 1 - eta]])
+    v = np.linalg.eigvals(M)
+    print(eta, v.round(3), "module", abs(v).round(3))
+
+def avenirs(b, M=84, i0=.05, theta=.8):    # la peur
+    calme = b * (1 + i0) <= M
+    peur = b * (1 + i0) / theta > M
+    return [x for x, vrai in (("paie", calme), ("défaut", peur)) if vrai]
+for b in (60, 70, 85):
+    print(b, avenirs(b))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-dp-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Que coûte l'attente ? | le virage grandit de $c$ par an | $c > 0$ | @thm-dp-attendre |
+| Quelle règle suffit ? | réagir plus vite que la course : $\alpha > c$ | un effort toujours possible | @thm-dp-regle |
+| Combien rapporte l'impôt ? | au plus $1/(4\varepsilon)$ | la base se réduit | @prp-dp-sommet |
+| Où est la limite ? | $S/c$ | $c > 0$ | @thm-dp-limite |
+| La peur suffit-elle ? | oui, entre $\theta\bar b$ et $\bar b$ | dette à renouveler | @thm-dp-peur |
+| Qui a poussé la dette algérienne ? | les déficits, après 2014 | données du FMI | @tbl-dp-forces |
+
+: Les résultats du chapitre et leurs conditions {#tbl-dp-synthese tbl-colwidths="[27,31,24,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Ce n'est pas la dette qui compte seule. C'est la course entre l'intérêt et le revenu.
+- Attendre coûte peu chaque année, et beaucoup à la fin.
+- La limite est une fraction : ce que l'on peut payer, divisé par la course.
+- Entre le calme et le défaut, il y a une zone où la peur décide.
+- Une bonne course ne sauve pas un grand déficit.
+:::
+
+**Retour au problème.** Le banquier avait posé la bonne question. Non pas « combien ? », mais « qui prêtera demain ? ». Un État peut s'endetter jusqu'au point où l'on cesse de croire qu'il **peut** et qu'il **veut** payer. Le premier est un calcul. Le second est une réputation. Karim a raison sur le chiffre, et tort sur la conclusion : la limite existe. On la connaît mal, et c'est une raison de s'en tenir loin.
+
+**Ce qui n'est pas établi.** Nous avons dit « ceux de demain paieront », sans jamais les faire entrer en scène. Or, chaque mois, l'État prend à ceux qui travaillent pour donner à ceux qui ne travaillent plus. C'est une dette aussi, sans papier et sans banquier. Yamina a soixante ans. Qui paiera sa retraite ? C'est l'objet du chapitre 7.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-dp-questions}
+
+1. Pourquoi mesure-t-on la dette en part du revenu ?
+2. « L'intérêt est plus bas que la croissance, donc on peut emprunter sans limite. » Trouver deux erreurs.
+3. Un pays a une règle : améliorer son solde de $1$ quand sa dette monte de $100$. Est-ce assez ?
+4. Pourquoi la même dette peut-elle être sûre un lundi et dangereuse le lundi suivant ?
+5. À quoi sert un pompier qui n'a jamais utilisé son eau ?
+6. De 2014 à 2025, la dette de l'Algérie a monté deux fois moins que la somme de ses déficits. Est-ce une bonne nouvelle ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Parce que c'est avec son revenu que l'on paie. Une même dette pèse moins sur un pays plus riche.
+2. Un grand déficit pousse la dette très haut, même si la course est bonne. Et la course peut se retourner, surtout quand on doit beaucoup.
+3. Oui, si la course est sous $1\,\%$. Non, si elle est au-dessus. La règle doit battre la course.
+4. Parce qu'une partie doit être renouvelée. Si les prêteurs ont peur, le taux monte, et la peur devient juste.
+5. À ce que personne n'ait peur du feu. Sa présence suffit, à condition qu'on le croie.
+6. À moitié. La croissance en a effacé une part. Une autre a été payée avec les économies de l'État, et elles sont vides.
+
+## Exercices corrigés {#sec-dp-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-dp-t1}
+## Quand attendre est une bonne idée
+
+Dans le @thm-dp-attendre, on suppose $c < 0$, et $c\,d_0 + p > 0$. Vers quoi tendent la dette et le virage ? Interpréter. Que se passe-t-il si, après dix ans, $c$ devient positif ?
+:::
+
+**Solution.** $0 < q < 1$, donc $q^T \to 0$. Le virage tend vers $0$, et la dette vers $-p/c = p/|c|$, qui est la limite de Domar. Attendre suffit, mais à une dette peut-être très haute. Si $c$ devient positif, le virage saute d'un coup à $c\,d + p$, avec le $d$ élevé que l'attente a laissé. L'attente était un pari sur $c$.
+
+::: {#exr-dp-t2}
+## La vitesse du retour
+
+Avec la règle de Bohn et $\alpha > c$, montrer que l'écart à $d^*$ est divisé par deux en $\dfrac{\ln 2}{-\ln(q - \alpha)}$ années. L'estimer pour $q = 1{,}02$ et $\alpha = 6\,\%$. Pourquoi une dette met-elle des décennies à redescendre ?
+:::
+
+**Solution.** L'écart est multiplié par $(q - \alpha)^t$. On cherche $(q - \alpha)^t = 1/2$. Ici $\ln 2/0{,}0408 = 17$ ans. Parce que $\alpha - c$ est petit : on rembourse avec quelques points de revenu par an, au plus.
+
+::: {#exr-dp-t3}
+## Le point de non-retour
+
+Un État garde un déficit primaire $p$, avec $c > 0$ et $d_0 < \bar d = S/c$. Montrer qu'il franchit la limite après
+$$T = \frac{1}{\ln q}\,\ln \frac{S + p}{c\,d_0 + p} \text{ années.}$$
+Interpréter la fraction.
+:::
+
+**Solution.** On cherche $c\,d_T = S$. D'après le @thm-dp-attendre, $c\,d_T + p = q^T\,(c\,d_0 + p)$, donc $q^T = (S + p)/(c\,d_0 + p)$. En haut, le plus grand virage que l'État **sait** prendre. En bas, celui qu'il faudrait prendre aujourd'hui. Le délai est ce qui reste entre les deux.
+
+::: {#exr-dp-t4}
+## Devoir en dollars
+
+Une part $\omega$ de la dette est en dollars, au taux $i^*$. Le dollar monte de $e$ par an. Montrer que l'on peut écrire $d_t = q'\,d_{t-1} - s_t$, avec $q' = \dfrac{(1 - \omega)(1 + i) + \omega\,(1 + i^*)(1 + e)}{1 + \gamma}$, si la part $\omega$ reste constante. Que devient la dette maximale quand la monnaie du pays tombe ?
+:::
+
+**Solution.** En dinars, la partie en dollars est multipliée par $(1 + i^*)(1 + e)$, l'autre par $1 + i$. On divise par $1 + \gamma$. Quand $e$ monte, $q'$ monte, donc $c'$ aussi, et $\bar d = S/c'$ **baisse**. Une chute de la monnaie fait deux mauvaises choses le même jour : elle gonfle la dette, et elle abaisse la limite.
+
+::: {#exr-dp-t5}
+## Dette nette
+
+L'État possède un livret $f_t$, en part du revenu, qui rapporte le même taux $i$. Il couvre son déficit en empruntant ou en puisant dans le livret. Montrer que la dette **nette** $d_t - f_t$ suit l'équation de la dette, quel que soit son choix. Que mesure la dette brute seule ?
+:::
+
+**Solution.** $d_t = q\,d_{t-1} + p - x_t$ et $f_t = q\,f_{t-1} - x_t$, où $x_t$ est ce qu'il prend sur le livret. On soustrait : $d_t - f_t = q\,(d_{t-1} - f_{t-1}) + p$. Le choix $x_t$ a disparu. La dette brute mesure un choix de caisse. La dette nette mesure l'appauvrissement. C'est la clé du reste, dans le @tbl-dp-forces.
+
+::: {#exr-dp-t6}
+## Le ministre, en général
+
+Pour la matrice de la @sec-dp-regle, avec $0 < \eta \leq 1$ et $c > 0$, montrer que la dette revient à $0$ si et seulement si $\alpha > c$ et $(1 - \eta)\,q < 1$. On rappelle que les valeurs propres d'une matrice $2 \times 2$ de trace $\operatorname{tr}$ et de déterminant $\Delta$ sont de module inférieur à $1$ si et seulement si $|\Delta| < 1$ et $|\operatorname{tr}| < 1 + \Delta$. On suppose $\eta\alpha < 1$.
+:::
+
+**Solution.** $\Delta = (q - \eta\alpha)(1 - \eta) + (1 - \eta)\,\eta\alpha = (1 - \eta)\,q \geq 0$. La première condition est $(1 - \eta)\,q < 1$. La trace $q - \eta\alpha + 1 - \eta$ est positive, car $q > 1$ et $\eta\alpha < 1$. Et $1 + \Delta - \operatorname{tr} = \eta\,(\alpha + 1 - q) = \eta\,(\alpha - c)$, positif si et seulement si $\alpha > c$. Il faut donc réagir assez, **et** pas trop lentement.
+
+::: {#exr-dp-t7}
+## Emprunter pour longtemps
+
+Dans le @thm-dp-peur, seule une part $m$ de la dette doit être renouvelée cette année. Le reste paie déjà $i_0$. Montrer que la crise de peur n'est possible que si $b > \dfrac{\bar b}{1 - m + m/\theta}$. Que devient la zone fragile quand $m$ est petit ?
+:::
+
+**Solution.** Dans la peur, l'État doit payer $b\,(1 + i_0)\,(1 - m + m/\theta)$. (On admet qu'un défaut touche alors toute la dette, et que les nouveaux prêteurs demandent encore $i_1$.) La peur est juste si ce nombre dépasse $M$, ce qui donne la condition. Quand $m \to 0$, le dénominateur tend vers $1$, et la borne vers $\bar b$ : la zone fragile **disparaît**. Un État prudent emprunte pour longtemps, même si c'est un peu plus cher. Il achète des lundis calmes.
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-dp-t8}
+## L'impôt que l'on ne vote pas
+
+L'État finance un déficit en créant de la monnaie. Les prix montent de $\pi$ par an. Les gens gardent en billets une part $a - b\,\pi$ de leur revenu, avec $a, b > 0$. L'État gagne chaque année $\pi\,(a - b\,\pi)$. Trouver le maximum. Le calculer pour $a = 0{,}2$ et $b = 0{,}2$.
+:::
+
+**Solution.** La dérivée est $a - 2b\,\pi$ : maximum à $\pi = a/(2b)$, égal à $a^2/(4b)$. Ici : $\pi = 50\,\%$ par an, pour $5\,\%$ du revenu. Au-delà, les gens fuient la monnaie plus vite que l'État n'en imprime. C'est le sommet de la @prp-dp-sommet, avec un autre impôt.
+
+::: {#exr-dp-t9}
+## La moyenne trompe
+
+Chaque année, $q$ vaut $1{,}12$ ou $0{,}89$, avec une chance sur deux, et le solde primaire est nul. Montrer que la dette **moyenne** grandit, mais que la dette d'un pays **typique** baisse. Qui a raison ?
+:::
+
+**Solution.** $\mathbb{E}\,q = 1{,}005 > 1$, donc $\mathbb{E}\,d_t = 1{,}005^t\,d_0$ grandit. Mais $\ln d_t$ avance en moyenne de $\frac{1}{2}\ln(1{,}12 \times 0{,}89) = \frac{1}{2}\ln 0{,}9968 < 0$ : après beaucoup d'années, presque tous les pays ont vu leur dette baisser. Les deux sont vrais. Quelques pays malchanceux explosent, et tirent la moyenne. « En général, cela se passe bien » n'est pas une politique.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-dp-n1}
+## Deux courses
+
+Calculer $c$, puis le solde primaire qui arrête une dette de $80\,\%$, si $i = 8\,\%$ et $\gamma = 3\,\%$ ; puis si $i = 3\,\%$ et $\gamma = 5\,\%$.
+:::
+
+**Solution.** $c = 0{,}05/1{,}03 = 4{,}85\,\%$ : il faut un excédent de $3{,}9\,\%$ du revenu. $c = -0{,}02/1{,}05 = -1{,}90\,\%$ : un déficit de $1{,}5\,\%$ est permis.
+
+::: {#exr-dp-n2}
+## Quinze ans plus tard
+
+$d_0 = 80\,\%$, $p = 3\,\%$, $c = 2\,\%$. Calculer le virage aujourd'hui, puis dans quinze ans. Quelle est alors la dette ?
+:::
+
+**Solution.** Aujourd'hui : $1{,}6 + 3 = 4{,}6$. Dans quinze ans : $1{,}02^{15} = 1{,}346$, donc $6{,}2$. La dette : $1{,}346 \times (80 + 150) - 150 = 160\,\%$.
+
+::: {#exr-dp-n3}
+## Trois règles
+
+$c = 2\,\%$ et $p = 1{,}5\,\%$. Où va la dette avec $\alpha = 5\,\%$, $3\,\%$ et $1{,}5\,\%$ ?
+:::
+
+**Solution.** $1{,}5/3 = 50\,\%$. $1{,}5/1 = 150\,\%$. Avec $1{,}5\,\%$, elle grandit sans limite.
+
+::: {#exr-dp-n4}
+## Le sommet et la limite
+
+L'impôt rapporte $\tau\,(1 - 0{,}8\,\tau)$. Les dépenses ne descendent pas sous $28\,\%$. $c = 2{,}5\,\%$. Trouver le meilleur taux, la recette, $S$ et la dette maximale. Que devient-elle si l'on sait réduire les dépenses à $27\,\%$ ?
+:::
+
+**Solution.** $\tau = 1/1{,}6 = 62{,}5\,\%$, recette $1/3{,}2 = 31{,}25\,\%$, $S = 3{,}25\,\%$, et $\bar d = 130\,\%$. Avec $27\,\%$ : $S = 4{,}25$ et $\bar d = 170\,\%$. Un point de dépense vaut quarante points de limite.
+
+::: {#exr-dp-n5}
+## Une zone fragile
+
+$M = 63$, $i_0 = 5\,\%$ et $\theta = 75\,\%$. Trouver les trois zones. Pour $b = 50$, calculer les deux taux et les deux paiements.
+:::
+
+**Solution.** $\bar b = 60$ et $\theta\,\bar b = 45$. L'État est sûr jusqu'à $45$, fragile jusqu'à $60$, perdu au-delà. Pour $50$ : confiance, $5\,\%$, il doit $52{,}5$ et paie. Peur, $1{,}05/0{,}75 - 1 = 40\,\%$, il doit $70 > 63$ : défaut.
+
+::: {#exr-dp-n6}
+## Appeler le pompier ?
+
+Avec l'@exr-dp-n5, une banque centrale promet de prêter à $5\,\%$. Est-ce une bonne idée si $b = 58$ ? Si $b = 65$ ?
+:::
+
+**Solution.** $58$ est dans la zone fragile : la promesse supprime la peur, et l'État paie $60{,}9$. $65$ est au-delà de $60$ : même à $5\,\%$, il doit $68{,}25 > 63$. La banque centrale perdrait de l'argent. Il faut réduire la dette, pas la peur.
+
+::: {#exr-dp-n7}
+## La remontée
+
+En Algérie, la dette passe de $7{,}7$ à $18{,}1\,\%$ du PIB entre 2015 et 2016. Le PIB passe de $18\,879$ à $19\,783$ milliards, et le déficit est de $11{,}8\,\%$. Calculer l'effet de la croissance et le reste.
+:::
+
+**Solution.** $\gamma = 4{,}8\,\%$, donc $-\dfrac{0{,}048}{1{,}048} \times 7{,}7 = -0{,}35$. Prévision : $7{,}7 - 0{,}35 + 11{,}8 = 19{,}1$. Reste : $-1{,}0$. Cette année-là, presque tout le déficit est devenu de la dette. En 2015, avec un déficit de $13{,}9$, la dette n'avait monté que de $0{,}8$ : le livret avait payé. En 2016, il ne payait presque plus.
+
+::: {#exr-dp-n8}
+## Le virage algérien
+
+Avec $d = 52{,}1\,\%$ et un déficit primaire de $9{,}2\,\%$, de combien le solde primaire doit-il changer pour arrêter la dette, avec la course de la route 1 ? De la route 3 ?
+:::
+
+**Solution.** Route 1 : $c = -0{,}03/1{,}055 = -2{,}84\,\%$. Un déficit de $1{,}5\,\%$ arrête la dette. Il faut un virage de $7{,}7$ points. Route 3 : $c = 0{,}02/1{,}03 = 1{,}94\,\%$. Il faut un excédent de $1{,}0\,\%$, donc un virage de $10{,}2$ points. La course compte pour deux points et demi. Le déficit, pour presque tout le reste.
+
+```{=latex}
+\needspace{10\baselineskip}
+```
+
+::: {#exr-dp-n9}
+## Combien de temps ?
+
+Avec l'@exr-dp-t3, calculer le délai avant le point de non-retour pour le fil rouge ($c = 2\,\%$, $S = 3$, $p = 2$, $d_0 = 60$). Puis si les prêteurs s'inquiètent, avec $c = 4\,\%$.
+:::
+
+**Solution.** $c = 2\,\%$ : $\dfrac{3 + 2}{1{,}2 + 2} = 1{,}5625$, et $\ln 1{,}5625/\ln 1{,}02 = 22{,}5$ ans. $c = 4\,\%$ : $\dfrac{5}{2{,}4 + 2} = 1{,}136$, et $\ln 1{,}136/\ln 1{,}04 = 3{,}3$ ans. Deux points d'intérêt transforment une génération en un mandat.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-dp-s1}
+## Sujet A : le ministre et la course
+
+La dette est de $100\,\%$ du revenu, le déficit primaire de $1\,\%$, l'intérêt de $7{,}1\,\%$, et la croissance en dinars courants de $5\,\%$.
+
+1. Écrire l'équation de la dette, et calculer la dette de l'an prochain.
+2. Quel solde primaire l'arrête à $100$ ? Quel virage faut-il ?
+3. L'État adopte la règle $s_t = 0{,}04\,d_{t-1} - 1$. Démontrer que la dette converge. Vers où, et en combien de temps fait-elle la moitié du chemin ?
+4. L'excédent primaire ne peut pas dépasser $2{,}5\,\%$. Quelle est la dette maximale ? Si le déficit reste de $1\,\%$, en combien d'années est-elle atteinte ?
+5. « Avec une dette de $100\,\%$, ce pays est en faillite. » Répondre en trois lignes.
+:::
+
+**Solution.**
+
+1. $q = 1{,}071/1{,}05 = 1{,}02$, et $d_1 = 102 + 1 = 103\,\%$.
+2. Un excédent de $2\,\%$. Virage : $3$ points.
+3. $d_t = 0{,}98\,d_{t-1} + 1$. Le facteur est entre $0$ et $1$, donc elle tend vers $1/0{,}02 = 50\,\%$. Moitié du chemin : $\ln 2/{-\ln 0{,}98} = 34$ ans.
+4. $\bar d = 2{,}5/0{,}02 = 125\,\%$. Délai : $\ln \dfrac{3{,}5}{3}/\ln 1{,}02 = 7{,}8$ ans.
+5. Non. Il lui suffit d'un excédent de $2\,\%$ pour tenir, et il peut faire $2{,}5\,\%$. Mais il n'a presque pas de marge : huit ans d'attente, ou un point d'intérêt de plus, et il passe le bord.
+
+::: {#exr-dp-s2}
+## Sujet B : la peur
+
+Un État doit renouveler une dette $b = 70$. Il pourra payer au plus $78$ l'an prochain. Le taux sûr est de $4\,\%$. En cas de défaut, les prêteurs reçoivent $80\,\%$ de la promesse.
+
+1. Les prêteurs ont confiance. Quel taux demandent-ils ? L'État paie-t-il ?
+2. Ils ont peur. Quel taux ? L'État paie-t-il ? Que reçoivent-ils ?
+3. Démontrer qu'il existe une zone où les deux avenirs sont possibles, et la calculer.
+4. L'État avait emprunté pour longtemps : un quart seulement de la dette est à renouveler. Montrer que la peur n'est plus possible.
+5. Une banque centrale promet de prêter à $4\,\%$. Dans quel cas est-ce utile ? Dans quel cas est-ce dangereux ?
+:::
+
+**Solution.**
+
+1. $4\,\%$. Il doit $72{,}8 \leq 78$ : il paie.
+2. $1{,}04/0{,}8 = 1{,}3$ : $30\,\%$. Il doit $91 > 78$ : défaut. Ils reçoivent $0{,}8 \times 91 = 72{,}8$, comme s'ils avaient eu confiance.
+3. C'est la preuve du @thm-dp-peur. $\bar b = 78/1{,}04 = 75$, et la zone va de $60$ à $75$.
+4. Il doit $72{,}8 \times (0{,}75 + 0{,}25/0{,}8) = 72{,}8 \times 1{,}0625 = 77{,}35 \leq 78$. Il paie même si les prêteurs ont peur, donc la peur n'est plus juste (@exr-dp-t7).
+5. Utile entre $60$ et $75$ : elle supprime le mauvais avenir, sans rien coûter si on la croit. Dangereux au-delà de $75$ : l'État ne peut pas payer, même à $4\,\%$, et la promesse cache une perte. Sur le moment, les deux se ressemblent, et c'est là toute la difficulté.

@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -176,8 +260,56 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-dp" id="toc-ouverture-dp" class="nav-link active" data-scroll-target="#ouverture-dp">Le problème : la question du banquier</a></li>
+  <li><a href="#sec-dp-course" id="toc-sec-dp-course" class="nav-link" data-scroll-target="#sec-dp-course"><span class="header-section-number">6.1</span> La course, et le prix de l’attente</a>
+  <ul class="collapse">
+  <li><a href="#un-seul-nombre-pour-la-course" id="toc-un-seul-nombre-pour-la-course" class="nav-link" data-scroll-target="#un-seul-nombre-pour-la-course"><span class="header-section-number">6.1.1</span> Un seul nombre pour la course</a></li>
+  </ul></li>
+  <li><a href="#sec-dp-regle" id="toc-sec-dp-regle" class="nav-link" data-scroll-target="#sec-dp-regle"><span class="header-section-number">6.2</span> Une règle qui suffit</a>
+  <ul class="collapse">
+  <li><a href="#réagir-un-peu-mais-toujours" id="toc-réagir-un-peu-mais-toujours" class="nav-link" data-scroll-target="#réagir-un-peu-mais-toujours"><span class="header-section-number">6.2.1</span> Réagir un peu, mais toujours</a></li>
+  <li><a href="#un-ministre-trop-lent-fait-des-vagues" id="toc-un-ministre-trop-lent-fait-des-vagues" class="nav-link" data-scroll-target="#un-ministre-trop-lent-fait-des-vagues"><span class="header-section-number">6.2.2</span> Un ministre trop lent fait des vagues</a></li>
+  </ul></li>
+  <li><a href="#sec-dp-limite" id="toc-sec-dp-limite" class="nav-link" data-scroll-target="#sec-dp-limite"><span class="header-section-number">6.3</span> La limite</a>
+  <ul class="collapse">
+  <li><a href="#on-ne-peut-pas-tout-prendre" id="toc-on-ne-peut-pas-tout-prendre" class="nav-link" data-scroll-target="#on-ne-peut-pas-tout-prendre"><span class="header-section-number">6.3.1</span> On ne peut pas tout prendre</a></li>
+  <li><a href="#la-zone-calme-et-le-bord" id="toc-la-zone-calme-et-le-bord" class="nav-link" data-scroll-target="#la-zone-calme-et-le-bord"><span class="header-section-number">6.3.2</span> La zone calme et le bord</a></li>
+  </ul></li>
+  <li><a href="#sec-dp-peur" id="toc-sec-dp-peur" class="nav-link" data-scroll-target="#sec-dp-peur"><span class="header-section-number">6.4</span> La peur</a>
+  <ul class="collapse">
+  <li><a href="#je-prêterai-si-les-autres-prêtent" id="toc-je-prêterai-si-les-autres-prêtent" class="nav-link" data-scroll-target="#je-prêterai-si-les-autres-prêtent"><span class="header-section-number">6.4.1</span> « Je prêterai si les autres prêtent »</a></li>
+  <li><a href="#un-pompier-qui-na-pas-besoin-deau" id="toc-un-pompier-qui-na-pas-besoin-deau" class="nav-link" data-scroll-target="#un-pompier-qui-na-pas-besoin-deau"><span class="header-section-number">6.4.2</span> Un pompier qui n’a pas besoin d’eau</a></li>
+  </ul></li>
+  <li><a href="#sec-dp-resiste" id="toc-sec-dp-resiste" class="nav-link" data-scroll-target="#sec-dp-resiste"><span class="header-section-number">6.5</span> Ce qui résiste</a>
+  <ul class="collapse">
+  <li><a href="#la-course-nest-pas-une-donnée" id="toc-la-course-nest-pas-une-donnée" class="nav-link" data-scroll-target="#la-course-nest-pas-une-donnée"><span class="header-section-number">6.5.1</span> La course n’est pas une donnée</a></li>
+  <li><a href="#on-na-quà-imprimer" id="toc-on-na-quà-imprimer" class="nav-link" data-scroll-target="#on-na-quà-imprimer"><span class="header-section-number">6.5.2</span> « On n’a qu’à imprimer »</a></li>
+  </ul></li>
+  <li><a href="#sec-dp-algerie" id="toc-sec-dp-algerie" class="nav-link" data-scroll-target="#sec-dp-algerie"><span class="header-section-number">6.6</span> Application : l’Algérie, trois forces et trois routes</a>
+  <ul class="collapse">
+  <li><a href="#doù-vient-la-dette" id="toc-doù-vient-la-dette" class="nav-link" data-scroll-target="#doù-vient-la-dette"><span class="header-section-number">6.6.1</span> D’où vient la dette ?</a></li>
+  <li><a href="#trois-routes" id="toc-trois-routes" class="nav-link" data-scroll-target="#trois-routes"><span class="header-section-number">6.6.2</span> Trois routes</a></li>
+  </ul></li>
+  <li><a href="#sec-dp-code" id="toc-sec-dp-code" class="nav-link" data-scroll-target="#sec-dp-code"><span class="header-section-number">6.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">6.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">6.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-dp-synthese" id="toc-sec-dp-synthese" class="nav-link" data-scroll-target="#sec-dp-synthese"><span class="header-section-number">6.8</span> Synthèse</a></li>
+  <li><a href="#sec-dp-questions" id="toc-sec-dp-questions" class="nav-link" data-scroll-target="#sec-dp-questions"><span class="header-section-number">6.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-dp-exercices" id="toc-sec-dp-exercices" class="nav-link" data-scroll-target="#sec-dp-exercices"><span class="header-section-number">6.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">6.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">6.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">6.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -189,7 +321,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">La dette publique</span></h1>
+<h1 class="title"><span id="sec-dp" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">La dette publique</span></span></h1>
 </div>
 
 
@@ -206,10 +338,838 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Jusqu’où un État peut-il s’endetter ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Une dette ne tombe pas quand elle est trop haute. Elle tombe le jour où l’on cesse de croire qu’elle tiendra. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-dp" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-dp">Le problème : la question du banquier</h2>
+<p>Le ministre du chapitre 5 a pris des habitudes. Il a emprunté pour le pont. Puis pour la fête. Puis pour payer l’intérêt du pont et de la fête. La dette du pays est maintenant de <span class="math inline">\(60\,\%\)</span> de son revenu.</p>
+<p>Il reçoit un banquier. Le banquier est poli. Il ne demande pas : « Combien devez-vous ? » Il le sait. Il demande : « Et l’an prochain, qui vous prêtera pour me rembourser ? » Le ministre répond : « Vous. » Le banquier sourit : « Moi, je prêterai si les autres prêtent. »</p>
+<p>Dans la rue, Yamina lit le journal. « Soixante pour cent, dit-elle, c’est beaucoup ? » Nadia cherche : le Japon doit bien plus, et on lui prête à bas prix. D’autres pays ont fait faillite avec moins. Karim conclut : « Donc le chiffre ne veut rien dire. »</p>
+<blockquote class="blockquote">
+<p><strong>Jusqu’où un État peut-il s’endetter ?</strong></p>
+</blockquote>
+<p>Karim a presque raison. Il n’y a pas <strong>un</strong> chiffre. Mais il y a une limite, et l’on peut dire de quoi elle est faite.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le pays.</strong> Sa dette est de <span class="math inline">\(d_0 = 60\,\%\)</span> du revenu. Le <strong>déficit primaire</strong> (avant l’intérêt) est de <span class="math inline">\(p = 2\,\%\)</span> du revenu, chaque année.</p>
+<p><strong>La course.</strong> L’intérêt est <span class="math inline">\(i = 7{,}1\,\%\)</span>, et le revenu en dinars courants grandit de <span class="math inline">\(\gamma = 5\,\%\)</span>. Donc <span class="math inline">\(\dfrac{1 + i}{1 + \gamma} = \dfrac{1{,}071}{1{,}05} = 1{,}02\)</span>.</p>
+<p><strong>Les moyens de l’État.</strong> L’impôt rapporte au plus <span class="math inline">\(25\,\%\)</span> du revenu. L’État ne sait pas descendre ses dépenses sous <span class="math inline">\(22\,\%\)</span>.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-dp-algerie" class="quarto-xref"><span>section 6.6</span></a> emploie des chiffres publiés.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> <em>Macroéconomie 1</em>, chapitre 8, a démontré l’équation de la dette, et la condition de Domar : si l’intérêt court moins vite que le revenu, la dette finit par se calmer. On part de là.</p>
+<p><strong>Les moyens du chapitre.</strong> Une suite, une limite, un maximum, les valeurs propres d’une matrice <span class="math inline">\(2 \times 2\)</span>.</p>
+<p><strong>Statut des résultats.</strong> Quatre théorèmes et une proposition, tous démontrés. Les trois premiers parlent de calcul. Le dernier parle de <strong>peur</strong>, et il change tout.</p>
+<p>La <a href="#fig-dp-carte" class="quarto-xref">figure&nbsp;<span>6.1</span></a> donne le plan.</p>
+<div id="fig-dp-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dp-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/df65d5035c.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dp-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: Carte du chapitre. D’abord ce que dit le calcul, puis ce que dit la peur.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1981</span> <span class="lieu">Princeton</span>
+</div>
+<p>Jonathan Eaton et Mark Gersovitz posent une question naïve : aucun juge ne peut saisir un pays, alors pourquoi rembourse-t-il ? Pour pouvoir emprunter encore <span class="citation" data-cites="EatonGersovitz1981">(<a href="../references.html#ref-EatonGersovitz1981" role="doc-biblioref">Eaton et Gersovitz, 1981</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1988</span> <span class="lieu">Philadelphie</span>
+</div>
+<p>Guillermo Calvo montre que la peur d’une faillite peut suffire à la provoquer <span class="citation" data-cites="Calvo1988">(<a href="../references.html#ref-Calvo1988" role="doc-biblioref">Calvo, 1988</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1998</span> <span class="lieu">Santa Barbara</span>
+</div>
+<p>Henning Bohn cherche si les États-Unis réagissent quand leur dette monte. Il trouve que oui <span class="citation" data-cites="Bohn1998">(<a href="../references.html#ref-Bohn1998" role="doc-biblioref">Bohn, 1998</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2012</span> <span class="lieu">Francfort</span>
+</div>
+<p>Mario Draghi, à la Banque centrale européenne, promet de faire « tout ce qu’il faudra » pour l’euro. Les taux baissent. Paul De Grauwe et Yuemei Ji montrent qu’une grande part de leur hausse venait de la peur <span class="citation" data-cites="DeGrauweJi2013">(<a href="../references.html#ref-DeGrauweJi2013" role="doc-biblioref">De Grauwe et Ji, 2013</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2019</span> <span class="lieu">Atlanta</span>
+</div>
+<p>Olivier Blanchard rappelle que l’intérêt est souvent plus bas que la croissance, et que cela change le coût d’une dette <span class="citation" data-cites="Blanchard2019">(<a href="../references.html#ref-Blanchard2019" role="doc-biblioref">Blanchard, 2019</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-dp-course" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-dp-course"><span class="header-section-number">6.1</span> La course, et le prix de l’attente</h2>
+<section id="un-seul-nombre-pour-la-course" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="un-seul-nombre-pour-la-course"><span class="header-section-number">6.1.1</span> Un seul nombre pour la course</h3>
+<p>On mesure la dette en parts du revenu : <span class="math inline">\(d_t\)</span>. Deux forces la bougent. L’intérêt la gonfle. La croissance du revenu la fait paraître plus petite. On les réunit : <span class="math display">\[d_t = q\,d_{t-1} - s_t, \qquad q = \frac{1 + i}{1 + \gamma} .\]</span> Ici <span class="math inline">\(s_t\)</span> est l’<strong>excédent primaire</strong> : ce que l’État gagne de plus qu’il ne dépense, avant l’intérêt. S’il est en déficit, <span class="math inline">\(s_t = -p\)</span>.</p>
+<div id="def-dp-course" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 6.1 (La course)</strong></span> On appelle <strong>course</strong> le nombre <span class="math inline">\(c = q - 1 = \dfrac{i - \gamma}{1 + \gamma}\)</span>. Si <span class="math inline">\(c &gt; 0\)</span>, la dette court plus vite que le revenu. Si <span class="math inline">\(c &lt; 0\)</span>, c’est le revenu qui gagne.</p>
+</div>
+<p>Dans le fil rouge, <span class="math inline">\(c = 2\,\%\)</span>. Pour que la dette ne bouge plus, il faut <span class="math inline">\(d = q\,d - s\)</span>, donc un excédent <span class="math inline">\(s = c\,d\)</span>. Pour <span class="math inline">\(60\,\%\)</span> de dette, <span class="math inline">\(1{,}2\,\%\)</span> du revenu. Ce n’est rien ! Pourquoi en faire un chapitre ?</p>
+<p>Parce que le ministre a un <strong>déficit</strong> de <span class="math inline">\(2\,\%\)</span>. Il doit passer de <span class="math inline">\(-2\)</span> à <span class="math inline">\(+1{,}2\)</span>. C’est ce <strong>virage</strong> de <span class="math inline">\(3{,}2\)</span> points qui fait mal. Et le ministre préfère le prendre plus tard.</p>
+<div id="thm-dp-attendre" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.1 (Le prix de l’attente)</strong></span> L’État garde un déficit primaire <span class="math inline">\(p \geq 0\)</span> pendant <span class="math inline">\(T\)</span> années. Ensuite, il veut arrêter la dette, où qu’elle soit. On suppose <span class="math inline">\(c \neq 0\)</span>. Alors :</p>
+<ol type="1">
+<li>la dette arrive à <span class="math inline">\(d_T = q^T \left( d_0 + \dfrac{p}{c} \right) - \dfrac{p}{c}\)</span> ;</li>
+<li>le virage à prendre, du déficit <span class="math inline">\(p\)</span> à l’excédent <span class="math inline">\(c\,d_T\)</span>, est <span class="math display">\[c\,d_T + p = q^T\,(c\,d_0 + p) .\]</span></li>
+</ol>
+<p>Si <span class="math inline">\(c &gt; 0\)</span> et <span class="math inline">\(d_0 &gt; 0\)</span>, il grandit chaque année de <span class="math inline">\(c\)</span>, <strong>sans limite</strong>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Pendant l’attente, <span class="math inline">\(d_t = q\,d_{t-1} + p\)</span>. Le nombre <span class="math inline">\(-p/c\)</span> vérifie <span class="math inline">\(-p/c = q\,(-p/c) + p\)</span>, car <span class="math inline">\(q - 1 = c\)</span>. On retranche : <span class="math inline">\(d_t + p/c = q\,(d_{t-1} + p/c)\)</span>. Après <span class="math inline">\(T\)</span> années, on obtient le premier point. On multiplie par <span class="math inline">\(c\)</span> et l’on ajoute <span class="math inline">\(p\)</span> : c’est le second.</p>
+</div>
+<div id="exm-dp-attendre" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.1 (Le virage, aujourd’hui ou plus tard)</strong></span> (Le fil rouge.) Calculer la dette et le virage si l’État tourne tout de suite, dans dix ans, ou dans vingt ans.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(p/c = 2/0{,}02 = 100\)</span>. Donc <span class="math inline">\(d_T = 1{,}02^T \times 160 - 100\)</span>. Le virage est <span class="math inline">\(1{,}02^T \times 3{,}2\)</span>.</p>
+<div id="tbl-dp-attendre" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[46,18,18,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dp-attendre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.1: Attendre ne coûte presque rien, chaque année
+</figcaption>
+<div aria-describedby="tbl-dp-attendre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Attente, en années</th>
+<th style="text-align: right;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(10\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(20\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dette, en % du revenu</td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(95\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(138\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Excédent qui l’arrête</td>
+<td style="text-align: right;"><span class="math inline">\(1{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}8\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Virage</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{3{,}2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{3{,}9}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{4{,}8}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> En dix ans, le virage passe de <span class="math inline">\(3{,}2\)</span> à <span class="math inline">\(3{,}9\)</span>. C’est peu. Voilà le piège. Aucun ministre n’est puni l’année où il attend. Une dette ne crie pas. Elle grandit de <span class="math inline">\(2\,\%\)</span> par an, comme un enfant que l’on voit tous les jours.</p>
+<p>Et si <span class="math inline">\(c &lt; 0\)</span> ? Alors <span class="math inline">\(q^T\)</span> <strong>diminue</strong>. Attendre rend le virage plus petit. C’est l’argument d’Olivier Blanchard. Il est juste, tant que <span class="math inline">\(c\)</span> reste négatif. Personne ne signe de contrat là-dessus.</p>
+</section>
+</section>
+<section id="sec-dp-regle" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-dp-regle"><span class="header-section-number">6.2</span> Une règle qui suffit</h2>
+<section id="réagir-un-peu-mais-toujours" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="réagir-un-peu-mais-toujours"><span class="header-section-number">6.2.1</span> Réagir un peu, mais toujours</h3>
+<p>Le ministre n’aime pas les virages. Il propose une règle : « Quand la dette monte de cent, j’améliore mon solde de six. » Est-ce assez ?</p>
+<div id="thm-dp-regle" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.2 (La règle de Bohn)</strong></span> L’État suit la règle <span class="math inline">\(s_t = \alpha\,d_{t-1} - p\)</span> : son solde s’améliore de <span class="math inline">\(\alpha\)</span> quand la dette monte de <span class="math inline">\(1\)</span>. On suppose <span class="math inline">\(p &gt; 0\)</span> et <span class="math inline">\(\alpha &lt; q\)</span>. Alors :</p>
+<ol type="1">
+<li>si <span class="math inline">\(\alpha &gt; c\)</span>, la dette tend vers <span class="math inline">\(d^* = \dfrac{p}{\alpha - c}\)</span>, d’où qu’elle parte ;</li>
+<li>si <span class="math inline">\(\alpha \leq c\)</span> et <span class="math inline">\(d_0 \geq 0\)</span>, elle grandit sans limite.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On remplace : <span class="math inline">\(d_t = (q - \alpha)\,d_{t-1} + p\)</span>. Si <span class="math inline">\(\alpha &gt; c\)</span>, alors <span class="math inline">\(0 &lt; q - \alpha &lt; 1\)</span>, et <span class="math inline">\(d^* = p/(1 - q + \alpha) = p/(\alpha - c)\)</span> est le point fixe. L’écart à <span class="math inline">\(d^*\)</span> est multiplié chaque année par <span class="math inline">\(q - \alpha\)</span> : il tend vers <span class="math inline">\(0\)</span>. Si <span class="math inline">\(\alpha \leq c\)</span>, alors <span class="math inline">\(q - \alpha \geq 1\)</span>, donc <span class="math inline">\(d_t \geq d_{t-1} + p\)</span> : la dette monte d’au moins <span class="math inline">\(p\)</span> chaque année.</p>
+</div>
+<div id="exm-dp-regle" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.2 (Six, cinq, ou trois)</strong></span> (Le fil rouge.) Où va la dette si <span class="math inline">\(\alpha = 6\,\%\)</span> ? <span class="math inline">\(5\,\%\)</span> ? <span class="math inline">\(3\,\%\)</span> ? <span class="math inline">\(1\,\%\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(d^* = 2/(6 - 2) = 50\,\%\)</span>. Puis <span class="math inline">\(2/3 = 67\,\%\)</span>. Puis <span class="math inline">\(2/1 = 200\,\%\)</span>. Avec <span class="math inline">\(1\,\%\)</span>, la réaction est plus faible que la course : pas de limite.</p>
+<p><strong>Résultat.</strong> Le seuil est la course elle-même. Il faut réagir <strong>plus vite que l’intérêt ne court</strong>. Dépasser le seuil de peu ne suffit pas vraiment : avec <span class="math inline">\(3\,\%\)</span>, la dette se calme à <span class="math inline">\(200\,\%\)</span>, si quelqu’un prête jusque-là. C’est ce test que Henning Bohn applique aux États-Unis. Il ne demande pas : « la dette est-elle haute ? » Il demande : « quand elle monte, font-ils quelque chose ? »</p>
+</section>
+<section id="un-ministre-trop-lent-fait-des-vagues" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="un-ministre-trop-lent-fait-des-vagues"><span class="header-section-number">6.2.2</span> Un ministre trop lent fait des vagues</h3>
+<p>Un budget ne tourne pas en un jour. Une loi se vote, un impôt se prépare. Supposons que, chaque année, l’État ne fasse qu’une part <span class="math inline">\(\eta\)</span> du chemin entre son solde actuel et le solde voulu, <span class="math inline">\(\alpha\,d\)</span>. En oubliant <span class="math inline">\(p\)</span>, qui ne change pas le mouvement : <span class="math display">\[\begin{pmatrix} d_t \\ s_t \end{pmatrix} = \begin{pmatrix} q - \eta\alpha &amp; -(1 - \eta) \\ \eta\alpha &amp; 1 - \eta \end{pmatrix} \begin{pmatrix} d_{t-1} \\ s_{t-1} \end{pmatrix} .\]</span></p>
+<div id="exm-dp-lent" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.3 (La moitié du chemin, ou un dixième)</strong></span> (<span class="math inline">\(q = 1{,}02\)</span>, <span class="math inline">\(\alpha = 6\,\%\)</span>.) Trouver les valeurs propres pour <span class="math inline">\(\eta = 0{,}5\)</span>, puis <span class="math inline">\(\eta = 0{,}1\)</span>. Que fait la dette ?</p>
+</div>
+<p><strong>Résolution.</strong> La trace est <span class="math inline">\(q - \eta\alpha + 1 - \eta\)</span>, et le déterminant <span class="math inline">\((1 - \eta)\,q\)</span>.</p>
+<ul>
+<li><span class="math inline">\(\eta = 0{,}5\)</span> : trace <span class="math inline">\(1{,}49\)</span>, déterminant <span class="math inline">\(0{,}51\)</span>. Les valeurs propres sont <span class="math inline">\(0{,}957\)</span> et <span class="math inline">\(0{,}533\)</span>.</li>
+<li><span class="math inline">\(\eta = 0{,}1\)</span> : trace <span class="math inline">\(1{,}914\)</span>, déterminant <span class="math inline">\(0{,}918\)</span>. Or <span class="math inline">\(1{,}914^2 - 4 \times 0{,}918 = -0{,}009\)</span>. Elles sont <strong>complexes</strong>, de module <span class="math inline">\(\sqrt{0{,}918} = 0{,}958\)</span>.</li>
+</ul>
+<p><strong>Résultat.</strong> Le ministre rapide ramène la dette tout droit. Le ministre lent y arrive aussi, mais en faisant des vagues. Il réagit à la dette d’avant-hier. Il coupe quand il ne faut plus, et relâche trop tôt. La règle est la même. Le <strong>retard</strong> suffit à changer l’histoire.</p>
+</section>
+</section>
+<section id="sec-dp-limite" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-dp-limite"><span class="header-section-number">6.3</span> La limite</h2>
+<section id="on-ne-peut-pas-tout-prendre" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="on-ne-peut-pas-tout-prendre"><span class="header-section-number">6.3.1</span> On ne peut pas tout prendre</h3>
+<p>La règle de Bohn a un défaut. Quand la dette double, l’effort double. Quand elle est dix fois plus haute, l’effort aussi. Or un impôt a un plafond. À taux zéro, l’État ne reçoit rien. À taux cent pour cent, plus personne ne travaille au grand jour, et il ne reçoit rien non plus. Entre les deux, il y a un sommet.</p>
+<div id="prp-dp-sommet" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.1 (Le sommet de l’impôt)</strong></span> Quand le taux d’impôt est <span class="math inline">\(\tau\)</span>, la base déclarée se réduit, et l’impôt rapporte <span class="math inline">\(\tau\,(1 - \varepsilon \tau)\)</span>, en part du revenu, avec <span class="math inline">\(\varepsilon \geq \tfrac{1}{2}\)</span>. Il rapporte le plus à <span class="math inline">\(\tau = \dfrac{1}{2\varepsilon}\)</span>, et ce maximum est <span class="math inline">\(\dfrac{1}{4\varepsilon}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>La dérivée est <span class="math inline">\(1 - 2\varepsilon\tau\)</span>. Elle s’annule en <span class="math inline">\(1/(2\varepsilon)\)</span>, qui est au plus <span class="math inline">\(1\)</span>. Elle est positive avant, négative après. La valeur est <span class="math inline">\(\frac{1}{2\varepsilon}\left(1 - \frac{1}{2}\right)\)</span>.</p>
+</div>
+<p>Avec <span class="math inline">\(\varepsilon = 1\)</span>, l’impôt rapporte au plus <span class="math inline">\(25\,\%\)</span> du revenu, à un taux de <span class="math inline">\(50\,\%\)</span>. Si l’État ne sait pas descendre ses dépenses sous <span class="math inline">\(22\,\%\)</span>, son excédent primaire ne dépassera jamais <span class="math inline">\(S = 3\,\%\)</span>.</p>
+<div id="thm-dp-limite" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.3 (La dette maximale)</strong></span> L’excédent primaire ne peut pas dépasser <span class="math inline">\(S &gt; 0\)</span>, et la course est <span class="math inline">\(c &gt; 0\)</span>. On note <span class="math display">\[\bar d = \frac{S}{c} .\]</span></p>
+<ol type="1">
+<li>Si <span class="math inline">\(d_0 \leq \bar d\)</span>, l’État <strong>peut</strong> empêcher la dette de monter.</li>
+<li>Si <span class="math inline">\(d_0 &gt; \bar d\)</span>, elle grandit sans limite, <strong>quoi que fasse</strong> l’État.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Point 1.</em> L’excédent <span class="math inline">\(s = c\,d_0 \leq S\)</span> est possible, et il laisse la dette à <span class="math inline">\(d_0\)</span>.</p>
+<p><em>Point 2.</em> Au mieux, <span class="math inline">\(s_t = S\)</span>. Donc <span class="math inline">\(d_t \geq q\,d_{t-1} - S\)</span>. Or <span class="math inline">\(S = c\,\bar d\)</span>, donc <span class="math inline">\(\bar d = q\,\bar d - S\)</span>. On retranche : <span class="math inline">\(d_t - \bar d \geq q\,(d_{t-1} - \bar d)\)</span>. L’écart de départ est positif, et il est multiplié chaque année par au moins <span class="math inline">\(q &gt; 1\)</span>.</p>
+</div>
+<div id="exm-dp-limite" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.4 (Une limite qui bouge)</strong></span> (Le fil rouge, <span class="math inline">\(S = 3\,\%\)</span>.) Calculer la dette maximale si la course est de <span class="math inline">\(2\,\%\)</span>. De <span class="math inline">\(1\,\%\)</span> ? De <span class="math inline">\(4\,\%\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(3/0{,}02 = 150\,\%\)</span>. <span class="math inline">\(3/0{,}01 = 300\,\%\)</span>. <span class="math inline">\(3/0{,}04 = 75\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Karim avait presque raison. Le même État, avec les mêmes impôts, peut porter <span class="math inline">\(300\,\%\)</span> ou <span class="math inline">\(75\,\%\)</span>. Ce n’est pas un seuil gravé dans la pierre. C’est une division, et le bas de la fraction change avec l’humeur des prêteurs. Notez surtout ceci : à <span class="math inline">\(100\,\%\)</span>, un pays est tranquille si <span class="math inline">\(c = 2\,\%\)</span>, et <strong>perdu</strong> si <span class="math inline">\(c = 4\,\%\)</span>.</p>
+</section>
+<section id="la-zone-calme-et-le-bord" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="la-zone-calme-et-le-bord"><span class="header-section-number">6.3.2</span> La zone calme et le bord</h3>
+<p>Mettons la règle et la limite ensemble. L’État réagit avec <span class="math inline">\(\alpha = 6\,\%\)</span>, mais jamais plus que <span class="math inline">\(S = 3\,\%\)</span>. La dette change alors, chaque année, de <span class="math inline">\(c\,d - s\)</span>.</p>
+<ul>
+<li>Tant que l’effort demandé est possible, c’est-à-dire jusqu’à <span class="math inline">\(d = 83\,\%\)</span>, le changement est <span class="math inline">\(2 - 0{,}04\,d\)</span>. Il est nul à <span class="math inline">\(50\)</span>.</li>
+<li>Au-delà, l’effort est bloqué à <span class="math inline">\(3\)</span>. Le changement est <span class="math inline">\(0{,}02\,d - 3\)</span>. Il est nul à <span class="math inline">\(150\)</span>.</li>
+</ul>
+<div id="fig-dp-zones" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dp-zones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/d5e0d8db9a.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dp-zones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: Deux points d’arrêt. Le premier attire. Le second est un bord : à <span class="math inline">\(149\)</span>, on peut revenir ; à <span class="math inline">\(151\)</span>, non.
+</figcaption>
+</figure>
+</div>
+<p>Regardez le bord. Rien ne s’y passe. Aucun clignotant ne s’allume à <span class="math inline">\(149\)</span>. La dette monte doucement, le pays vit, et un jour une mauvaise année le pousse de deux points. Atish Ghosh et ses collègues ont cherché cette forme dans les comptes de <span class="math inline">\(23\)</span> pays riches. Ils trouvent que l’effort s’essouffle quand la dette devient très haute. Ils appellent cela la <strong>fatigue</strong> budgétaire <span class="citation" data-cites="GhoshEtAl2013">(<a href="../references.html#ref-GhoshEtAl2013" role="doc-biblioref">Ghosh et al., 2013</a>)</span>.</p>
+</section>
+</section>
+<section id="sec-dp-peur" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-dp-peur"><span class="header-section-number">6.4</span> La peur</h2>
+<section id="je-prêterai-si-les-autres-prêtent" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="je-prêterai-si-les-autres-prêtent"><span class="header-section-number">6.4.1</span> « Je prêterai si les autres prêtent »</h3>
+<p>Jusqu’ici, le taux tombait du ciel. Mais c’est le banquier qui le fixe, et il pense. S’il croit que l’État paiera, il demande peu. S’il a peur, il demande plus. Et s’il demande plus, l’État a plus à payer.</p>
+<p>Chaque année, l’État doit renouveler sa dette <span class="math inline">\(b\)</span>. L’an prochain, il pourra payer au plus <span class="math inline">\(M\)</span>. On note <span class="math inline">\(i_0\)</span> le taux d’un prêt sûr. Si l’État ne peut pas payer tout ce qu’il a promis, il fait <strong>défaut</strong> : les prêteurs ne reçoivent qu’une part <span class="math inline">\(\theta &lt; 1\)</span> de la promesse. Les prêteurs sont nombreux. Ils demandent seulement que leur prêt rapporte, en fin de compte, autant qu’un prêt sûr.</p>
+<div id="thm-dp-peur" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.4 (La crise qui se crée elle-même)</strong></span> On garde ces hypothèses, et l’on pose <span class="math inline">\(\bar b = \dfrac{M}{1 + i_0}\)</span>.</p>
+<ol type="1">
+<li>Si <span class="math inline">\(b \leq \theta\,\bar b\)</span>, un seul avenir est possible : l’État paie, au taux <span class="math inline">\(i_0\)</span>.</li>
+<li>Si <span class="math inline">\(b &gt; \bar b\)</span>, un seul avenir est possible : le défaut. <strong>Aucun</strong> taux ne peut attirer les prêteurs.</li>
+<li>Si <span class="math inline">\(\theta\,\bar b &lt; b \leq \bar b\)</span>, les <strong>deux</strong> avenirs sont possibles. Si les prêteurs ont confiance, le taux est <span class="math inline">\(i_0\)</span> et l’État paie. S’ils ont peur, le taux est <span class="math display">\[i_1 = \frac{1 + i_0}{\theta} - 1 ,\]</span> et l’État fait défaut. Dans les deux cas, ils ont eu <strong>raison</strong>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Les prêteurs croient au paiement.</em> Ils demandent <span class="math inline">\(i_0\)</span>. L’État doit payer <span class="math inline">\(b\,(1 + i_0)\)</span>. Leur croyance est juste si <span class="math inline">\(b\,(1 + i_0) \leq M\)</span>, c’est-à-dire <span class="math inline">\(b \leq \bar b\)</span>.</p>
+<p><em>Les prêteurs croient au défaut.</em> Ils ne recevront que <span class="math inline">\(\theta\,(1 + i)\)</span>. Pour que cela vaille <span class="math inline">\(1 + i_0\)</span>, ils demandent <span class="math inline">\(i_1\)</span>. L’État doit payer <span class="math inline">\(b\,(1 + i_0)/\theta\)</span>. Leur croyance est juste si ce nombre dépasse <span class="math inline">\(M\)</span>, c’est-à-dire <span class="math inline">\(b &gt; \theta\,\bar b\)</span>.</p>
+<p><em>Au-delà de <span class="math inline">\(\bar b\)</span>.</em> Quel que soit le taux, les prêteurs ne recevront pas plus que <span class="math inline">\(M\)</span>, qui est plus petit que <span class="math inline">\(b\,(1 + i_0)\)</span>. Personne ne prête.</p>
+<p>Pour <span class="math inline">\(b \leq \bar b\)</span>, il suffit de croiser les deux premières conditions.</p>
+</div>
+<div id="exm-dp-peur" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.5 (Le même pays, deux lundis)</strong></span> La dette à renouveler est <span class="math inline">\(b = 70\)</span>. L’État pourra payer au plus <span class="math inline">\(M = 84\)</span>. Le taux sûr est de <span class="math inline">\(5\,\%\)</span>, et un défaut rend <span class="math inline">\(\theta = 80\,\%\)</span>. Dans quelle zone est-il ? Que se passe-t-il dans chaque cas ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\bar b = 84/1{,}05 = 80\)</span>, et <span class="math inline">\(\theta\,\bar b = 64\)</span>. Or <span class="math inline">\(64 &lt; 70 \leq 80\)</span> : c’est la zone fragile.</p>
+<ul>
+<li><em>Lundi calme.</em> Taux de <span class="math inline">\(5\,\%\)</span>. Il faut payer <span class="math inline">\(73{,}5\)</span>. C’est moins que <span class="math inline">\(84\)</span> : l’État paie.</li>
+<li><em>Lundi de peur.</em> <span class="math inline">\(1{,}05/0{,}8 = 1{,}3125\)</span> : le taux est de <span class="math inline">\(31\,\%\)</span>. Il faut payer <span class="math inline">\(91{,}9\)</span>. C’est plus que <span class="math inline">\(84\)</span> : l’État fait défaut. Les prêteurs reçoivent <span class="math inline">\(0{,}8 \times 91{,}9 = 73{,}5\)</span>.</li>
+</ul>
+<p><strong>Résultat.</strong> Entre les deux lundis, rien n’a changé dans le pays. Ni les usines, ni les impôts, ni la dette. Et regardez la dernière ligne : les prêteurs reçoivent <span class="math inline">\(73{,}5\)</span> dans les <strong>deux</strong> cas. Personne n’a rien gagné à avoir peur. Le pays, lui, a perdu sa signature (<a href="#fig-dp-fragile" class="quarto-xref">figure&nbsp;<span>6.3</span></a>).</p>
+<div id="fig-dp-fragile" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dp-fragile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/94f43378e6.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dp-fragile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: Trois zones. Dans celle du milieu, tout dépend de ce que chacun croit des autres.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="un-pompier-qui-na-pas-besoin-deau" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="un-pompier-qui-na-pas-besoin-deau"><span class="header-section-number">6.4.2</span> Un pompier qui n’a pas besoin d’eau</h3>
+<p>Une banque centrale peut dire : « S’il le faut, je prêterai moi-même, à <span class="math inline">\(5\,\%\)</span>. » Si on la croit, le lundi de peur n’existe plus : personne ne peut demander <span class="math inline">\(31\,\%\)</span>. Le bon avenir reste seul. Et comme les prêteurs reviennent, la banque centrale n’a peut-être <strong>rien</strong> à acheter.</p>
+<p>C’est à peu près ce qui arrive en Europe en 2012. Attention : le pompier ne sert que dans la zone du milieu. Au-delà de <span class="math inline">\(80\)</span>, ce n’est pas la peur qui parle, c’est le calcul. Prêter à un État qui ne <strong>peut</strong> pas payer, c’est lui faire un cadeau, avec l’argent des autres. Tout le débat est là, car sur le moment, les deux cas se ressemblent.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+OB
+</div>
+<div class="p-nom">
+Olivier Blanchard
+</div>
+<div class="p-dates">
+né en 1948
+</div>
+<div class="p-lieux">
+Amiens, Cambridge (Massachusetts), Washington
+</div>
+</div>
+<div class="p-texte">
+<p><strong>De Mai 68 au MIT.</strong> Olivier Blanchard naît à Amiens, dans une famille de médecins. Les événements de Mai 68 le poussent vers l’économie. Il part aux États-Unis, et soutient sa thèse au MIT en 1977. Il enseigne à Harvard, puis au MIT.</p>
+<p><strong>Des outils pour tous.</strong> Il travaille sur le chômage, la dette, les bulles. Son manuel a formé des générations d’étudiants.</p>
+<p><strong>Au milieu de la tempête.</strong> En septembre 2008, il devient économiste en chef du Fonds monétaire international. Quinze jours plus tard, une grande banque américaine tombe. Il reste sept ans. Il pousse les États à dépenser pour éviter le pire. Il reconnaît ensuite que l’institution avait sous-estimé les dégâts de coupes trop rapides.</p>
+<p><strong>2019.</strong> Il rappelle un fait gênant : aux États-Unis, l’intérêt a souvent été plus bas que la croissance. Une dette peut donc coûter moins que l’on ne croit. On l’a beaucoup cité pour dépenser. Son article est plus prudent : il parle d’un coût plus faible, et non d’un coût nul.</p>
+<p><strong>Lien avec le chapitre.</strong> Il a passé sa vie sur le signe de <span class="math inline">\(c\)</span>.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Blanchard2019">Blanchard (<a href="../references.html#ref-Blanchard2019" role="doc-biblioref">2019</a>)</span> ; sur sa vie, la notice du FMI <span class="citation" data-cites="FMIBlanchard">(<a href="../references.html#ref-FMIBlanchard" role="doc-biblioref">Fonds monétaire international, 2015</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-dp-resiste" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-dp-resiste"><span class="header-section-number">6.5</span> Ce qui résiste</h2>
+<section id="la-course-nest-pas-une-donnée" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="la-course-nest-pas-une-donnée"><span class="header-section-number">6.5.1</span> La course n’est pas une donnée</h3>
+<p>On raisonne souvent ainsi : « <span class="math inline">\(c\)</span> est négatif, donc la dette est sans danger. » Mais <span class="math inline">\(c\)</span> dépend de la dette, et du jour.</p>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+La bonne course dure moins longtemps quand on doit beaucoup
+</div>
+<p><strong>La question.</strong> Beaucoup de pays ont <span class="math inline">\(c &lt; 0\)</span>. Est-ce que cela dure ?</p>
+<p><strong>Le travail.</strong> Weicheng Lian, Andrea Presbitero et Ursula Wiriadinata, au Fonds monétaire international, suivent un grand nombre de pays, riches et émergents.</p>
+<p><strong>Ce qu’ils trouvent.</strong> Quand la dette de départ est haute, les bonnes périodes sont plus <strong>courtes</strong>, et se retournent plus souvent. En moyenne, <span class="math inline">\(c\)</span> est plus élevé. Et quand la croissance déçoit, le taux monte davantage. L’effet est plus fort si la dette est en devises.</p>
+<p><strong>Ce qu’on en conclut.</strong> Un pays peu endetté peut compter sur la course. Un pays très endetté en dépend, ce qui n’est pas la même chose. Ces résultats sont des corrélations : la dette peut monter <strong>parce que</strong> le pays va mal.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="LianEtAl2020">Lian et al. (<a href="../references.html#ref-LianEtAl2020" role="doc-biblioref">2020</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="on-na-quà-imprimer" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="on-na-quà-imprimer"><span class="header-section-number">6.5.2</span> « On n’a qu’à imprimer »</h3>
+<p>Karim a une dernière idée. L’État emprunte dans sa propre monnaie. Il n’a qu’à la fabriquer.</p>
+<p>C’est vrai, et cela compte : un tel État ne peut jamais être <strong>forcé</strong> au défaut dans sa monnaie. Le lundi de peur est moins probable. Mais fabriquer de la monnaie n’est pas fabriquer du pain. Si l’on en crée trop, les prix montent, et ceux qui détiennent des dinars paient. C’est un impôt, sans vote. Il a, lui aussi, un sommet (<a href="#exr-dp-t8" class="quarto-xref">exercice&nbsp;<span>6.8</span></a>). La limite ne disparaît pas. Elle change de nom.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Alors, quel est le bon chiffre ?
+</div>
+<p><strong>Ce que l’on voudrait.</strong> Un seuil : <span class="math inline">\(60\)</span>, <span class="math inline">\(90\)</span>, <span class="math inline">\(120\)</span>. Il serait facile à enseigner, et facile à voter.</p>
+<p><strong>Ce que l’on a.</strong> Une fraction, <span class="math inline">\(S/c\)</span>. Le haut dépend de la politique : jusqu’où un pays accepte-t-il l’impôt et les coupes ? Le bas dépend des prêteurs, qui regardent aussi le haut. Aucun des deux n’est observé avant la crise.</p>
+<p><strong>Ce que l’on peut dire quand même.</strong> Trois questions valent mieux qu’un seuil. La dette est-elle dans la monnaie du pays ? Quelle part faut-il renouveler cette année ? Et surtout : la dernière fois qu’elle a monté, a-t-on <strong>fait</strong> quelque chose ?</p>
+</div>
+</section>
+</section>
+<section id="sec-dp-algerie" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-dp-algerie"><span class="header-section-number">6.6</span> Application : l’Algérie, trois forces et trois routes</h2>
+<section id="doù-vient-la-dette" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="doù-vient-la-dette"><span class="header-section-number">6.6.1</span> D’où vient la dette ?</h3>
+<p>La dette publique de l’Algérie passe de <span class="math inline">\(53\,\%\)</span> du PIB en 2000 à <span class="math inline">\(7\,\%\)</span> en 2014, puis à <span class="math inline">\(52\,\%\)</span> en 2025. Une descente, puis une remontée. Qui l’a dessiné ?</p>
+<p>Prenons le déficit <strong>total</strong>, intérêt compris. La dette d’aujourd’hui est celle d’hier, rapetissée par la croissance, plus le déficit, plus ce que l’on n’explique pas : <span class="math display">\[d_t - d_{t-1} = \underbrace{-\frac{\gamma_t}{1 + \gamma_t}\,d_{t-1}}_{\text{croissance}} + \text{déficit}_t + \text{reste}_t .\]</span> Le reste contient surtout les <strong>économies</strong> de l’État : ce qu’il met sur son livret, ou ce qu’il en retire.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Trois époques, en points de PIB
+</div>
+<div id="tbl-dp-forces" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,16,16,16,16,16]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dp-forces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.2: Qui a poussé la dette ?
+</figcaption>
+<div aria-describedby="tbl-dp-forces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Dette au début</th>
+<th style="text-align: right;">Croissance</th>
+<th style="text-align: right;">Déficits</th>
+<th style="text-align: right;">Reste</th>
+<th style="text-align: right;">Dette à la fin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2000 à 2008</td>
+<td style="text-align: right;"><span class="math inline">\(53{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-32{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-53{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+40{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7{,}6\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2008 à 2014</td>
+<td style="text-align: right;"><span class="math inline">\(7{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+20{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-17{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6{,}9\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2014 à 2025</td>
+<td style="text-align: right;"><span class="math inline">\(6{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-26{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{+97{,}7}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-25{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(52{,}1\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Source : nos calculs, d’après le FMI pour la dette et le solde <span class="citation" data-cites="FMI2026WEO">(<a href="../references.html#ref-FMI2026WEO" role="doc-biblioref">Fonds monétaire international, 2026</a>)</span>, et la Banque mondiale pour le PIB en dinars <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026b</a>)</span>. Chaque colonne est la somme des effets de chaque année.</p>
+</div>
+<div id="exm-dp-2022" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.6 (Une année, à la main)</strong></span> En 2022, le PIB passe de <span class="math inline">\(25\,153\)</span> à <span class="math inline">\(32\,032\)</span> milliards de dinars. La dette était de <span class="math inline">\(55{,}1\,\%\)</span>, et le déficit est de <span class="math inline">\(3{,}0\,\%\)</span>. Quelle dette prévoit-on ? On observe <span class="math inline">\(48{,}1\,\%\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\gamma = 32\,032/25\,153 - 1 = 27{,}3\,\%\)</span>. Effet de la croissance : <span class="math inline">\(-\dfrac{0{,}273}{1{,}273} \times 55{,}1 = -11{,}8\)</span>. Prévision : <span class="math inline">\(55{,}1 - 11{,}8 + 3{,}0 = 46{,}3\)</span>. Le reste est de <span class="math inline">\(1{,}8\)</span> point.</p>
+<p><strong>Résultat.</strong> Douze points de dette disparaissent sans que l’on rembourse un dinar. Le prix du pétrole a gonflé le PIB. Ce qu’un baril cher efface, un baril bon marché le ramène.</p>
+<p>Revenons au tableau. De 2014 à 2025, les déficits additionnés font près de <strong>cent</strong> points de PIB. La dette, elle, n’a monté que de <span class="math inline">\(45\)</span>. Où sont les autres ? Une moitié a été effacée par la croissance du PIB en dinars, prix compris. L’autre correspond au <strong>reste</strong> : le livret vidé, et d’autres opérations que nos sources ne détaillent pas. Cette seconde moitié ne servira pas deux fois.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Deux sources, deux dettes
+</div>
+<p>Pour 2025, le FMI donne une dette de <span class="math inline">\(52{,}1\,\%\)</span> du PIB. La Banque mondiale donne <span class="math inline">\(47{,}2\,\%\)</span> <span class="citation" data-cites="BM2026automne">(<a href="../references.html#ref-BM2026automne" role="doc-biblioref">Banque mondiale, 2026a</a>)</span>. Ce sont deux estimations, faites à des dates différentes. Cinq points d’écart sur le <strong>présent</strong> : cela rend modeste sur l’avenir.</p>
+</div>
+</section>
+<section id="trois-routes" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="trois-routes"><span class="header-section-number">6.6.2</span> Trois routes</h3>
+<p>Que devient la dette dans dix ans ? Nous partons de <span class="math inline">\(52{,}1\,\%\)</span>, et de trois jeux d’hypothèses. Ce ne sont pas des prévisions. C’est l’équation de la dette, avec des nombres.</p>
+<ul>
+<li><strong>Route 1, rien ne change.</strong> Le déficit primaire reste à <span class="math inline">\(9{,}2\,\%\)</span>, comme en 2025 d’après la Banque mondiale. L’intérêt est de <span class="math inline">\(2{,}5\,\%\)</span>, et le PIB en dinars grandit de <span class="math inline">\(5{,}5\,\%\)</span> : <span class="math inline">\(c = -2{,}8\,\%\)</span>.</li>
+<li><strong>Route 2, un effort régulier.</strong> La même course. Mais le déficit primaire baisse de <span class="math inline">\(1{,}5\)</span> point chaque année, jusqu’à zéro.</li>
+<li><strong>Route 3, la course se retourne.</strong> Le déficit de la route 1, un intérêt de <span class="math inline">\(5\,\%\)</span>, et une croissance de <span class="math inline">\(3\,\%\)</span> : <span class="math inline">\(c = +1{,}9\,\%\)</span>.</li>
+</ul>
+<div id="exm-dp-routes" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.7 (Le premier pas de chaque route)</strong></span> Calculer la dette en 2026 sur les trois routes.</p>
+</div>
+<p><strong>Résolution.</strong> Route 1 : <span class="math inline">\(\dfrac{1{,}025}{1{,}055} \times 52{,}1 + 9{,}2 = 50{,}6 + 9{,}2 = 59{,}8\)</span>. Route 2 : <span class="math inline">\(50{,}6 + 7{,}7 = 58{,}3\)</span>. Route 3 : <span class="math inline">\(\dfrac{1{,}05}{1{,}03} \times 52{,}1 + 9{,}2 = 53{,}1 + 9{,}2 = 62{,}3\)</span>.</p>
+<div id="tbl-dp-routes" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[35,13,13,13,13,13]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dp-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.3: Trois routes à partir du même point
+</figcaption>
+<div aria-describedby="tbl-dp-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Dette, en % du PIB</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2026</th>
+<th style="text-align: right;">2028</th>
+<th style="text-align: right;">2030</th>
+<th style="text-align: right;">2035</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Rien ne change</td>
+<td style="text-align: right;"><span class="math inline">\(52{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(59{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(74{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(88{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(120{,}1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Un effort régulier</td>
+<td style="text-align: right;"><span class="math inline">\(52{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(58{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(65{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(66{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(58{,}1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. La course se retourne</td>
+<td style="text-align: right;"><span class="math inline">\(52{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(62{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(83{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(105{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(163{,}6\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> La première année, les trois routes se touchent : quatre points d’écart. Dix ans après, il y en a cent (<a href="#fig-dp-routes" class="quarto-xref">figure&nbsp;<span>6.4</span></a>). Sur la route 1, la course est <strong>bonne</strong>. Elle ne suffit pas : on ne gagne pas une course en ajoutant <span class="math inline">\(9\)</span> points par an à son sac.</p>
+<div id="fig-dp-routes" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dp-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/e880751646.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dp-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: La dette observée, puis trois routes calculées. Source : FMI jusqu’en 2025 ; ensuite, calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+<p>À titre de comparaison, la Banque mondiale prévoit <span class="math inline">\(68\,\%\)</span> en 2028 si rien ne change <span class="citation" data-cites="BM2026automne">(<a href="../references.html#ref-BM2026automne" role="doc-biblioref">Banque mondiale, 2026a</a>)</span>, et le FMI <span class="math inline">\(79\,\%\)</span> en 2031 <span class="citation" data-cites="FMI2026WEO">(<a href="../references.html#ref-FMI2026WEO" role="doc-biblioref">Fonds monétaire international, 2026</a>)</span>. C’est entre nos routes 1 et 2. Pour 2026, elles attendent toutes deux une dette plus basse que la nôtre, voisine de <span class="math inline">\(52\,\%\)</span>, malgré un grand déficit : elles prévoient donc une forte hausse du PIB en dinars, ou des opérations que notre équation ignore.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que cela apprend.</strong> La dette de l’Algérie est surtout due à l’<strong>intérieur</strong> du pays, en dinars, à un taux bas : la Banque mondiale l’estime à <span class="math inline">\(2{,}5\,\%\)</span>, et note qu’une grande part vient de la banque centrale. Le lundi de peur est donc peu probable. C’est une vraie force. Le danger est ailleurs, et plus lent. C’est le déficit lui-même.</p>
+<p><strong>Le test de Bohn.</strong> Quand la dette a monté, après 2015, le déficit s’est réduit pendant trois ans, de <span class="math inline">\(13{,}9\)</span> à <span class="math inline">\(6{,}2\,\%\)</span>. Puis il est reparti. On ne peut pas conclure avec si peu d’années, et le pétrole brouille tout.</p>
+<p><strong>Ce que cela ne dit pas.</strong> Quand il faut tourner, ni comment. Couper vite dans une crise coûte cher (<em>Macroéconomie 1</em>, chapitre 8). Couper les écoles n’est pas couper le gaspillage. Et une dette détenue par les banques du pays pose une autre question : ce qu’elles prêtent à l’État, elles ne le prêtent pas à Yamina.</p>
+</div>
+</section>
+</section>
+<section id="sec-dp-code" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="sec-dp-code"><span class="header-section-number">6.7</span> Vérifier en R, puis en Python</h2>
+<p>Les calculs sont faits. Le code relit d’abord les vingt-cinq années, puis trace les routes, puis cherche les valeurs propres du ministre lent.</p>
+<section id="en-r" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">6.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../code/algerie_dette_1999_2025.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(d); g <span class="ot">&lt;-</span> d<span class="sc">$</span>pib[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">/</span> d<span class="sc">$</span>pib[<span class="sc">-</span>n] <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>forces <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">annee =</span> d<span class="sc">$</span>annee[<span class="sc">-</span><span class="dv">1</span>],</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">croissance =</span> <span class="sc">-</span>g <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> g) <span class="sc">*</span> d<span class="sc">$</span>dette[<span class="sc">-</span>n],</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">deficit =</span> <span class="sc">-</span>d<span class="sc">$</span>solde_public[<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>forces<span class="sc">$</span>reste <span class="ot">&lt;-</span> <span class="fu">diff</span>(d<span class="sc">$</span>dette) <span class="sc">-</span> forces<span class="sc">$</span>croissance <span class="sc">-</span> forces<span class="sc">$</span>deficit</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>somme <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="fu">colSums</span>(forces[forces<span class="sc">$</span>annee <span class="sc">&gt;</span> a <span class="sc">&amp;</span> forces<span class="sc">$</span>annee <span class="sc">&lt;=</span> b, <span class="sc">-</span><span class="dv">1</span>]), <span class="dv">1</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="st">"2000-2008"</span> <span class="ot">=</span> <span class="fu">somme</span>(<span class="dv">2000</span>, <span class="dv">2008</span>), <span class="st">"2008-2014"</span> <span class="ot">=</span> <span class="fu">somme</span>(<span class="dv">2008</span>, <span class="dv">2014</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"2014-2025"</span> <span class="ot">=</span> <span class="fu">somme</span>(<span class="dv">2014</span>, <span class="dv">2025</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          croissance deficit reste
+2000-2008      -32.8   -53.7  40.7
+2008-2014       -4.1    20.8 -17.4
+2014-2025      -26.6    97.7 -25.9</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>route <span class="ot">&lt;-</span> <span class="cf">function</span>(i, g, p) {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fl">52.1</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) x[t <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">+</span> i) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> g) <span class="sc">*</span> x[t] <span class="sc">+</span> p[t]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(x, <span class="dv">1</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>effort <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="fl">9.2</span> <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">0</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">rien =</span> <span class="fu">route</span>(.<span class="dv">025</span>, .<span class="dv">055</span>, <span class="fu">rep</span>(<span class="fl">9.2</span>, <span class="dv">10</span>)),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>           <span class="at">effort =</span> <span class="fu">route</span>(.<span class="dv">025</span>, .<span class="dv">055</span>, effort),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">course =</span> <span class="fu">route</span>(.<span class="dv">05</span>, .<span class="dv">03</span>, <span class="fu">rep</span>(<span class="fl">9.2</span>, <span class="dv">10</span>)))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(r) <span class="ot">&lt;-</span> <span class="dv">2025</span><span class="sc">:</span><span class="dv">2035</span>; r[, <span class="fu">c</span>(<span class="st">"2026"</span>, <span class="st">"2028"</span>, <span class="st">"2030"</span>, <span class="st">"2035"</span>)]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       2026 2028  2030  2035
+rien   59.8 74.6  88.6 120.1
+effort 58.3 65.8  66.9  58.1
+course 62.3 83.3 105.2 163.6</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="6.7.2">
+<h3 data-number="6.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">6.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>q, a <span class="op">=</span> <span class="fl">1.02</span>, <span class="fl">.06</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> eta <span class="kw">in</span> (<span class="fl">.5</span>, <span class="fl">.1</span>):                       <span class="co"># rapide, puis lent</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> np.array([[q <span class="op">-</span> eta <span class="op">*</span> a, <span class="op">-</span>(<span class="dv">1</span> <span class="op">-</span> eta)], [eta <span class="op">*</span> a, <span class="dv">1</span> <span class="op">-</span> eta]])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> np.linalg.eigvals(M)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(eta, v.<span class="bu">round</span>(<span class="dv">3</span>), <span class="st">"module"</span>, <span class="bu">abs</span>(v).<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> avenirs(b, M<span class="op">=</span><span class="dv">84</span>, i0<span class="op">=</span><span class="fl">.05</span>, theta<span class="op">=</span><span class="fl">.8</span>):    <span class="co"># la peur</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    calme <span class="op">=</span> b <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> i0) <span class="op">&lt;=</span> M</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    peur <span class="op">=</span> b <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> i0) <span class="op">/</span> theta <span class="op">&gt;</span> M</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [x <span class="cf">for</span> x, vrai <span class="kw">in</span> ((<span class="st">"paie"</span>, calme), (<span class="st">"défaut"</span>, peur)) <span class="cf">if</span> vrai]</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> b <span class="kw">in</span> (<span class="dv">60</span>, <span class="dv">70</span>, <span class="dv">85</span>):</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(b, avenirs(b))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.5 [0.957+0.j 0.533+0.j] module [0.957 0.533]
+0.1 [0.957+0.046j 0.957-0.046j] module [0.958 0.958]
+60 ['paie']
+70 ['paie', 'défaut']
+85 ['défaut']</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-dp-synthese" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="sec-dp-synthese"><span class="header-section-number">6.8</span> Synthèse</h2>
+<div id="tbl-dp-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[27,31,24,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dp-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.4: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-dp-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 31%">
+<col style="width: 24%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Que coûte l’attente ?</td>
+<td style="text-align: left;">le virage grandit de <span class="math inline">\(c\)</span> par an</td>
+<td style="text-align: left;"><span class="math inline">\(c &gt; 0\)</span></td>
+<td style="text-align: left;"><a href="#thm-dp-attendre" class="quarto-xref">théorème&nbsp;<span>6.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quelle règle suffit ?</td>
+<td style="text-align: left;">réagir plus vite que la course : <span class="math inline">\(\alpha &gt; c\)</span></td>
+<td style="text-align: left;">un effort toujours possible</td>
+<td style="text-align: left;"><a href="#thm-dp-regle" class="quarto-xref">théorème&nbsp;<span>6.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Combien rapporte l’impôt ?</td>
+<td style="text-align: left;">au plus <span class="math inline">\(1/(4\varepsilon)\)</span></td>
+<td style="text-align: left;">la base se réduit</td>
+<td style="text-align: left;"><a href="#prp-dp-sommet" class="quarto-xref">proposition&nbsp;<span>6.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Où est la limite ?</td>
+<td style="text-align: left;"><span class="math inline">\(S/c\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(c &gt; 0\)</span></td>
+<td style="text-align: left;"><a href="#thm-dp-limite" class="quarto-xref">théorème&nbsp;<span>6.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">La peur suffit-elle ?</td>
+<td style="text-align: left;">oui, entre <span class="math inline">\(\theta\bar b\)</span> et <span class="math inline">\(\bar b\)</span></td>
+<td style="text-align: left;">dette à renouveler</td>
+<td style="text-align: left;"><a href="#thm-dp-peur" class="quarto-xref">théorème&nbsp;<span>6.4</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qui a poussé la dette algérienne ?</td>
+<td style="text-align: left;">les déficits, après 2014</td>
+<td style="text-align: left;">données du FMI</td>
+<td style="text-align: left;"><a href="#tbl-dp-forces" class="quarto-xref">tableau&nbsp;<span>6.2</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Ce n’est pas la dette qui compte seule. C’est la course entre l’intérêt et le revenu.</li>
+<li>Attendre coûte peu chaque année, et beaucoup à la fin.</li>
+<li>La limite est une fraction : ce que l’on peut payer, divisé par la course.</li>
+<li>Entre le calme et le défaut, il y a une zone où la peur décide.</li>
+<li>Une bonne course ne sauve pas un grand déficit.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Le banquier avait posé la bonne question. Non pas « combien ? », mais « qui prêtera demain ? ». Un État peut s’endetter jusqu’au point où l’on cesse de croire qu’il <strong>peut</strong> et qu’il <strong>veut</strong> payer. Le premier est un calcul. Le second est une réputation. Karim a raison sur le chiffre, et tort sur la conclusion : la limite existe. On la connaît mal, et c’est une raison de s’en tenir loin.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Nous avons dit « ceux de demain paieront », sans jamais les faire entrer en scène. Or, chaque mois, l’État prend à ceux qui travaillent pour donner à ceux qui ne travaillent plus. C’est une dette aussi, sans papier et sans banquier. Yamina a soixante ans. Qui paiera sa retraite ? C’est l’objet du chapitre 7.</p>
+</section>
+<section id="sec-dp-questions" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="sec-dp-questions"><span class="header-section-number">6.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Pourquoi mesure-t-on la dette en part du revenu ?</li>
+<li>« L’intérêt est plus bas que la croissance, donc on peut emprunter sans limite. » Trouver deux erreurs.</li>
+<li>Un pays a une règle : améliorer son solde de <span class="math inline">\(1\)</span> quand sa dette monte de <span class="math inline">\(100\)</span>. Est-ce assez ?</li>
+<li>Pourquoi la même dette peut-elle être sûre un lundi et dangereuse le lundi suivant ?</li>
+<li>À quoi sert un pompier qui n’a jamais utilisé son eau ?</li>
+<li>De 2014 à 2025, la dette de l’Algérie a monté deux fois moins que la somme de ses déficits. Est-ce une bonne nouvelle ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Parce que c’est avec son revenu que l’on paie. Une même dette pèse moins sur un pays plus riche.</li>
+<li>Un grand déficit pousse la dette très haut, même si la course est bonne. Et la course peut se retourner, surtout quand on doit beaucoup.</li>
+<li>Oui, si la course est sous <span class="math inline">\(1\,\%\)</span>. Non, si elle est au-dessus. La règle doit battre la course.</li>
+<li>Parce qu’une partie doit être renouvelée. Si les prêteurs ont peur, le taux monte, et la peur devient juste.</li>
+<li>À ce que personne n’ait peur du feu. Sa présence suffit, à condition qu’on le croie.</li>
+<li>À moitié. La croissance en a effacé une part. Une autre a été payée avec les économies de l’État, et elles sont vides.</li>
+</ol>
+</section>
+<section id="sec-dp-exercices" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="sec-dp-exercices"><span class="header-section-number">6.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="6.10.1">
+<h3 data-number="6.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">6.10.1</span> Démontrer</h3>
+<div id="exr-dp-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.1 (Quand attendre est une bonne idée)</strong></span> Dans le <a href="#thm-dp-attendre" class="quarto-xref">théorème&nbsp;<span>6.1</span></a>, on suppose <span class="math inline">\(c &lt; 0\)</span>, et <span class="math inline">\(c\,d_0 + p &gt; 0\)</span>. Vers quoi tendent la dette et le virage ? Interpréter. Que se passe-t-il si, après dix ans, <span class="math inline">\(c\)</span> devient positif ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(0 &lt; q &lt; 1\)</span>, donc <span class="math inline">\(q^T \to 0\)</span>. Le virage tend vers <span class="math inline">\(0\)</span>, et la dette vers <span class="math inline">\(-p/c = p/|c|\)</span>, qui est la limite de Domar. Attendre suffit, mais à une dette peut-être très haute. Si <span class="math inline">\(c\)</span> devient positif, le virage saute d’un coup à <span class="math inline">\(c\,d + p\)</span>, avec le <span class="math inline">\(d\)</span> élevé que l’attente a laissé. L’attente était un pari sur <span class="math inline">\(c\)</span>.</p>
+<div id="exr-dp-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.2 (La vitesse du retour)</strong></span> Avec la règle de Bohn et <span class="math inline">\(\alpha &gt; c\)</span>, montrer que l’écart à <span class="math inline">\(d^*\)</span> est divisé par deux en <span class="math inline">\(\dfrac{\ln 2}{-\ln(q - \alpha)}\)</span> années. L’estimer pour <span class="math inline">\(q = 1{,}02\)</span> et <span class="math inline">\(\alpha = 6\,\%\)</span>. Pourquoi une dette met-elle des décennies à redescendre ?</p>
+</div>
+<p><strong>Solution.</strong> L’écart est multiplié par <span class="math inline">\((q - \alpha)^t\)</span>. On cherche <span class="math inline">\((q - \alpha)^t = 1/2\)</span>. Ici <span class="math inline">\(\ln 2/0{,}0408 = 17\)</span> ans. Parce que <span class="math inline">\(\alpha - c\)</span> est petit : on rembourse avec quelques points de revenu par an, au plus.</p>
+<div id="exr-dp-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.3 (Le point de non-retour)</strong></span> Un État garde un déficit primaire <span class="math inline">\(p\)</span>, avec <span class="math inline">\(c &gt; 0\)</span> et <span class="math inline">\(d_0 &lt; \bar d = S/c\)</span>. Montrer qu’il franchit la limite après <span class="math display">\[T = \frac{1}{\ln q}\,\ln \frac{S + p}{c\,d_0 + p} \text{ années.}\]</span> Interpréter la fraction.</p>
+</div>
+<p><strong>Solution.</strong> On cherche <span class="math inline">\(c\,d_T = S\)</span>. D’après le <a href="#thm-dp-attendre" class="quarto-xref">théorème&nbsp;<span>6.1</span></a>, <span class="math inline">\(c\,d_T + p = q^T\,(c\,d_0 + p)\)</span>, donc <span class="math inline">\(q^T = (S + p)/(c\,d_0 + p)\)</span>. En haut, le plus grand virage que l’État <strong>sait</strong> prendre. En bas, celui qu’il faudrait prendre aujourd’hui. Le délai est ce qui reste entre les deux.</p>
+<div id="exr-dp-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.4 (Devoir en dollars)</strong></span> Une part <span class="math inline">\(\omega\)</span> de la dette est en dollars, au taux <span class="math inline">\(i^*\)</span>. Le dollar monte de <span class="math inline">\(e\)</span> par an. Montrer que l’on peut écrire <span class="math inline">\(d_t = q'\,d_{t-1} - s_t\)</span>, avec <span class="math inline">\(q' = \dfrac{(1 - \omega)(1 + i) + \omega\,(1 + i^*)(1 + e)}{1 + \gamma}\)</span>, si la part <span class="math inline">\(\omega\)</span> reste constante. Que devient la dette maximale quand la monnaie du pays tombe ?</p>
+</div>
+<p><strong>Solution.</strong> En dinars, la partie en dollars est multipliée par <span class="math inline">\((1 + i^*)(1 + e)\)</span>, l’autre par <span class="math inline">\(1 + i\)</span>. On divise par <span class="math inline">\(1 + \gamma\)</span>. Quand <span class="math inline">\(e\)</span> monte, <span class="math inline">\(q'\)</span> monte, donc <span class="math inline">\(c'\)</span> aussi, et <span class="math inline">\(\bar d = S/c'\)</span> <strong>baisse</strong>. Une chute de la monnaie fait deux mauvaises choses le même jour : elle gonfle la dette, et elle abaisse la limite.</p>
+<div id="exr-dp-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.5 (Dette nette)</strong></span> L’État possède un livret <span class="math inline">\(f_t\)</span>, en part du revenu, qui rapporte le même taux <span class="math inline">\(i\)</span>. Il couvre son déficit en empruntant ou en puisant dans le livret. Montrer que la dette <strong>nette</strong> <span class="math inline">\(d_t - f_t\)</span> suit l’équation de la dette, quel que soit son choix. Que mesure la dette brute seule ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(d_t = q\,d_{t-1} + p - x_t\)</span> et <span class="math inline">\(f_t = q\,f_{t-1} - x_t\)</span>, où <span class="math inline">\(x_t\)</span> est ce qu’il prend sur le livret. On soustrait : <span class="math inline">\(d_t - f_t = q\,(d_{t-1} - f_{t-1}) + p\)</span>. Le choix <span class="math inline">\(x_t\)</span> a disparu. La dette brute mesure un choix de caisse. La dette nette mesure l’appauvrissement. C’est la clé du reste, dans le <a href="#tbl-dp-forces" class="quarto-xref">tableau&nbsp;<span>6.2</span></a>.</p>
+<div id="exr-dp-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.6 (Le ministre, en général)</strong></span> Pour la matrice de la <a href="#sec-dp-regle" class="quarto-xref"><span>section 6.2</span></a>, avec <span class="math inline">\(0 &lt; \eta \leq 1\)</span> et <span class="math inline">\(c &gt; 0\)</span>, montrer que la dette revient à <span class="math inline">\(0\)</span> si et seulement si <span class="math inline">\(\alpha &gt; c\)</span> et <span class="math inline">\((1 - \eta)\,q &lt; 1\)</span>. On rappelle que les valeurs propres d’une matrice <span class="math inline">\(2 \times 2\)</span> de trace <span class="math inline">\(\operatorname{tr}\)</span> et de déterminant <span class="math inline">\(\Delta\)</span> sont de module inférieur à <span class="math inline">\(1\)</span> si et seulement si <span class="math inline">\(|\Delta| &lt; 1\)</span> et <span class="math inline">\(|\operatorname{tr}| &lt; 1 + \Delta\)</span>. On suppose <span class="math inline">\(\eta\alpha &lt; 1\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\Delta = (q - \eta\alpha)(1 - \eta) + (1 - \eta)\,\eta\alpha = (1 - \eta)\,q \geq 0\)</span>. La première condition est <span class="math inline">\((1 - \eta)\,q &lt; 1\)</span>. La trace <span class="math inline">\(q - \eta\alpha + 1 - \eta\)</span> est positive, car <span class="math inline">\(q &gt; 1\)</span> et <span class="math inline">\(\eta\alpha &lt; 1\)</span>. Et <span class="math inline">\(1 + \Delta - \operatorname{tr} = \eta\,(\alpha + 1 - q) = \eta\,(\alpha - c)\)</span>, positif si et seulement si <span class="math inline">\(\alpha &gt; c\)</span>. Il faut donc réagir assez, <strong>et</strong> pas trop lentement.</p>
+<div id="exr-dp-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.7 (Emprunter pour longtemps)</strong></span> Dans le <a href="#thm-dp-peur" class="quarto-xref">théorème&nbsp;<span>6.4</span></a>, seule une part <span class="math inline">\(m\)</span> de la dette doit être renouvelée cette année. Le reste paie déjà <span class="math inline">\(i_0\)</span>. Montrer que la crise de peur n’est possible que si <span class="math inline">\(b &gt; \dfrac{\bar b}{1 - m + m/\theta}\)</span>. Que devient la zone fragile quand <span class="math inline">\(m\)</span> est petit ?</p>
+</div>
+<p><strong>Solution.</strong> Dans la peur, l’État doit payer <span class="math inline">\(b\,(1 + i_0)\,(1 - m + m/\theta)\)</span>. (On admet qu’un défaut touche alors toute la dette, et que les nouveaux prêteurs demandent encore <span class="math inline">\(i_1\)</span>.) La peur est juste si ce nombre dépasse <span class="math inline">\(M\)</span>, ce qui donne la condition. Quand <span class="math inline">\(m \to 0\)</span>, le dénominateur tend vers <span class="math inline">\(1\)</span>, et la borne vers <span class="math inline">\(\bar b\)</span> : la zone fragile <strong>disparaît</strong>. Un État prudent emprunte pour longtemps, même si c’est un peu plus cher. Il achète des lundis calmes.</p>
+<div id="exr-dp-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.8 (L’impôt que l’on ne vote pas)</strong></span> L’État finance un déficit en créant de la monnaie. Les prix montent de <span class="math inline">\(\pi\)</span> par an. Les gens gardent en billets une part <span class="math inline">\(a - b\,\pi\)</span> de leur revenu, avec <span class="math inline">\(a, b &gt; 0\)</span>. L’État gagne chaque année <span class="math inline">\(\pi\,(a - b\,\pi)\)</span>. Trouver le maximum. Le calculer pour <span class="math inline">\(a = 0{,}2\)</span> et <span class="math inline">\(b = 0{,}2\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> La dérivée est <span class="math inline">\(a - 2b\,\pi\)</span> : maximum à <span class="math inline">\(\pi = a/(2b)\)</span>, égal à <span class="math inline">\(a^2/(4b)\)</span>. Ici : <span class="math inline">\(\pi = 50\,\%\)</span> par an, pour <span class="math inline">\(5\,\%\)</span> du revenu. Au-delà, les gens fuient la monnaie plus vite que l’État n’en imprime. C’est le sommet de la <a href="#prp-dp-sommet" class="quarto-xref">proposition&nbsp;<span>6.1</span></a>, avec un autre impôt.</p>
+<div id="exr-dp-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.9 (La moyenne trompe)</strong></span> Chaque année, <span class="math inline">\(q\)</span> vaut <span class="math inline">\(1{,}12\)</span> ou <span class="math inline">\(0{,}89\)</span>, avec une chance sur deux, et le solde primaire est nul. Montrer que la dette <strong>moyenne</strong> grandit, mais que la dette d’un pays <strong>typique</strong> baisse. Qui a raison ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\mathbb{E}\,q = 1{,}005 &gt; 1\)</span>, donc <span class="math inline">\(\mathbb{E}\,d_t = 1{,}005^t\,d_0\)</span> grandit. Mais <span class="math inline">\(\ln d_t\)</span> avance en moyenne de <span class="math inline">\(\frac{1}{2}\ln(1{,}12 \times 0{,}89) = \frac{1}{2}\ln 0{,}9968 &lt; 0\)</span> : après beaucoup d’années, presque tous les pays ont vu leur dette baisser. Les deux sont vrais. Quelques pays malchanceux explosent, et tirent la moyenne. « En général, cela se passe bien » n’est pas une politique.</p>
+</section>
+<section id="calculer" class="level3" data-number="6.10.2">
+<h3 data-number="6.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">6.10.2</span> Calculer</h3>
+<div id="exr-dp-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.10 (Deux courses)</strong></span> Calculer <span class="math inline">\(c\)</span>, puis le solde primaire qui arrête une dette de <span class="math inline">\(80\,\%\)</span>, si <span class="math inline">\(i = 8\,\%\)</span> et <span class="math inline">\(\gamma = 3\,\%\)</span> ; puis si <span class="math inline">\(i = 3\,\%\)</span> et <span class="math inline">\(\gamma = 5\,\%\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(c = 0{,}05/1{,}03 = 4{,}85\,\%\)</span> : il faut un excédent de <span class="math inline">\(3{,}9\,\%\)</span> du revenu. <span class="math inline">\(c = -0{,}02/1{,}05 = -1{,}90\,\%\)</span> : un déficit de <span class="math inline">\(1{,}5\,\%\)</span> est permis.</p>
+<div id="exr-dp-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.11 (Quinze ans plus tard)</strong></span> <span class="math inline">\(d_0 = 80\,\%\)</span>, <span class="math inline">\(p = 3\,\%\)</span>, <span class="math inline">\(c = 2\,\%\)</span>. Calculer le virage aujourd’hui, puis dans quinze ans. Quelle est alors la dette ?</p>
+</div>
+<p><strong>Solution.</strong> Aujourd’hui : <span class="math inline">\(1{,}6 + 3 = 4{,}6\)</span>. Dans quinze ans : <span class="math inline">\(1{,}02^{15} = 1{,}346\)</span>, donc <span class="math inline">\(6{,}2\)</span>. La dette : <span class="math inline">\(1{,}346 \times (80 + 150) - 150 = 160\,\%\)</span>.</p>
+<div id="exr-dp-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.12 (Trois règles)</strong></span> <span class="math inline">\(c = 2\,\%\)</span> et <span class="math inline">\(p = 1{,}5\,\%\)</span>. Où va la dette avec <span class="math inline">\(\alpha = 5\,\%\)</span>, <span class="math inline">\(3\,\%\)</span> et <span class="math inline">\(1{,}5\,\%\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1{,}5/3 = 50\,\%\)</span>. <span class="math inline">\(1{,}5/1 = 150\,\%\)</span>. Avec <span class="math inline">\(1{,}5\,\%\)</span>, elle grandit sans limite.</p>
+<div id="exr-dp-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.13 (Le sommet et la limite)</strong></span> L’impôt rapporte <span class="math inline">\(\tau\,(1 - 0{,}8\,\tau)\)</span>. Les dépenses ne descendent pas sous <span class="math inline">\(28\,\%\)</span>. <span class="math inline">\(c = 2{,}5\,\%\)</span>. Trouver le meilleur taux, la recette, <span class="math inline">\(S\)</span> et la dette maximale. Que devient-elle si l’on sait réduire les dépenses à <span class="math inline">\(27\,\%\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\tau = 1/1{,}6 = 62{,}5\,\%\)</span>, recette <span class="math inline">\(1/3{,}2 = 31{,}25\,\%\)</span>, <span class="math inline">\(S = 3{,}25\,\%\)</span>, et <span class="math inline">\(\bar d = 130\,\%\)</span>. Avec <span class="math inline">\(27\,\%\)</span> : <span class="math inline">\(S = 4{,}25\)</span> et <span class="math inline">\(\bar d = 170\,\%\)</span>. Un point de dépense vaut quarante points de limite.</p>
+<div id="exr-dp-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.14 (Une zone fragile)</strong></span> <span class="math inline">\(M = 63\)</span>, <span class="math inline">\(i_0 = 5\,\%\)</span> et <span class="math inline">\(\theta = 75\,\%\)</span>. Trouver les trois zones. Pour <span class="math inline">\(b = 50\)</span>, calculer les deux taux et les deux paiements.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\bar b = 60\)</span> et <span class="math inline">\(\theta\,\bar b = 45\)</span>. L’État est sûr jusqu’à <span class="math inline">\(45\)</span>, fragile jusqu’à <span class="math inline">\(60\)</span>, perdu au-delà. Pour <span class="math inline">\(50\)</span> : confiance, <span class="math inline">\(5\,\%\)</span>, il doit <span class="math inline">\(52{,}5\)</span> et paie. Peur, <span class="math inline">\(1{,}05/0{,}75 - 1 = 40\,\%\)</span>, il doit <span class="math inline">\(70 &gt; 63\)</span> : défaut.</p>
+<div id="exr-dp-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.15 (Appeler le pompier ?)</strong></span> Avec l’<a href="#exr-dp-n5" class="quarto-xref">exercice&nbsp;<span>6.14</span></a>, une banque centrale promet de prêter à <span class="math inline">\(5\,\%\)</span>. Est-ce une bonne idée si <span class="math inline">\(b = 58\)</span> ? Si <span class="math inline">\(b = 65\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(58\)</span> est dans la zone fragile : la promesse supprime la peur, et l’État paie <span class="math inline">\(60{,}9\)</span>. <span class="math inline">\(65\)</span> est au-delà de <span class="math inline">\(60\)</span> : même à <span class="math inline">\(5\,\%\)</span>, il doit <span class="math inline">\(68{,}25 &gt; 63\)</span>. La banque centrale perdrait de l’argent. Il faut réduire la dette, pas la peur.</p>
+<div id="exr-dp-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.16 (La remontée)</strong></span> En Algérie, la dette passe de <span class="math inline">\(7{,}7\)</span> à <span class="math inline">\(18{,}1\,\%\)</span> du PIB entre 2015 et 2016. Le PIB passe de <span class="math inline">\(18\,879\)</span> à <span class="math inline">\(19\,783\)</span> milliards, et le déficit est de <span class="math inline">\(11{,}8\,\%\)</span>. Calculer l’effet de la croissance et le reste.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\gamma = 4{,}8\,\%\)</span>, donc <span class="math inline">\(-\dfrac{0{,}048}{1{,}048} \times 7{,}7 = -0{,}35\)</span>. Prévision : <span class="math inline">\(7{,}7 - 0{,}35 + 11{,}8 = 19{,}1\)</span>. Reste : <span class="math inline">\(-1{,}0\)</span>. Cette année-là, presque tout le déficit est devenu de la dette. En 2015, avec un déficit de <span class="math inline">\(13{,}9\)</span>, la dette n’avait monté que de <span class="math inline">\(0{,}8\)</span> : le livret avait payé. En 2016, il ne payait presque plus.</p>
+<div id="exr-dp-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.17 (Le virage algérien)</strong></span> Avec <span class="math inline">\(d = 52{,}1\,\%\)</span> et un déficit primaire de <span class="math inline">\(9{,}2\,\%\)</span>, de combien le solde primaire doit-il changer pour arrêter la dette, avec la course de la route 1 ? De la route 3 ?</p>
+</div>
+<p><strong>Solution.</strong> Route 1 : <span class="math inline">\(c = -0{,}03/1{,}055 = -2{,}84\,\%\)</span>. Un déficit de <span class="math inline">\(1{,}5\,\%\)</span> arrête la dette. Il faut un virage de <span class="math inline">\(7{,}7\)</span> points. Route 3 : <span class="math inline">\(c = 0{,}02/1{,}03 = 1{,}94\,\%\)</span>. Il faut un excédent de <span class="math inline">\(1{,}0\,\%\)</span>, donc un virage de <span class="math inline">\(10{,}2\)</span> points. La course compte pour deux points et demi. Le déficit, pour presque tout le reste.</p>
+<div id="exr-dp-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.18 (Combien de temps ?)</strong></span> Avec l’<a href="#exr-dp-t3" class="quarto-xref">exercice&nbsp;<span>6.3</span></a>, calculer le délai avant le point de non-retour pour le fil rouge (<span class="math inline">\(c = 2\,\%\)</span>, <span class="math inline">\(S = 3\)</span>, <span class="math inline">\(p = 2\)</span>, <span class="math inline">\(d_0 = 60\)</span>). Puis si les prêteurs s’inquiètent, avec <span class="math inline">\(c = 4\,\%\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(c = 2\,\%\)</span> : <span class="math inline">\(\dfrac{3 + 2}{1{,}2 + 2} = 1{,}5625\)</span>, et <span class="math inline">\(\ln 1{,}5625/\ln 1{,}02 = 22{,}5\)</span> ans. <span class="math inline">\(c = 4\,\%\)</span> : <span class="math inline">\(\dfrac{5}{2{,}4 + 2} = 1{,}136\)</span>, et <span class="math inline">\(\ln 1{,}136/\ln 1{,}04 = 3{,}3\)</span> ans. Deux points d’intérêt transforment une génération en un mandat.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="6.10.3">
+<h3 data-number="6.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">6.10.3</span> Sujets d’examen</h3>
+<div id="exr-dp-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.19 (Sujet A : le ministre et la course)</strong></span> La dette est de <span class="math inline">\(100\,\%\)</span> du revenu, le déficit primaire de <span class="math inline">\(1\,\%\)</span>, l’intérêt de <span class="math inline">\(7{,}1\,\%\)</span>, et la croissance en dinars courants de <span class="math inline">\(5\,\%\)</span>.</p>
+<ol type="1">
+<li>Écrire l’équation de la dette, et calculer la dette de l’an prochain.</li>
+<li>Quel solde primaire l’arrête à <span class="math inline">\(100\)</span> ? Quel virage faut-il ?</li>
+<li>L’État adopte la règle <span class="math inline">\(s_t = 0{,}04\,d_{t-1} - 1\)</span>. Démontrer que la dette converge. Vers où, et en combien de temps fait-elle la moitié du chemin ?</li>
+<li>L’excédent primaire ne peut pas dépasser <span class="math inline">\(2{,}5\,\%\)</span>. Quelle est la dette maximale ? Si le déficit reste de <span class="math inline">\(1\,\%\)</span>, en combien d’années est-elle atteinte ?</li>
+<li>« Avec une dette de <span class="math inline">\(100\,\%\)</span>, ce pays est en faillite. » Répondre en trois lignes.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(q = 1{,}071/1{,}05 = 1{,}02\)</span>, et <span class="math inline">\(d_1 = 102 + 1 = 103\,\%\)</span>.</li>
+<li>Un excédent de <span class="math inline">\(2\,\%\)</span>. Virage : <span class="math inline">\(3\)</span> points.</li>
+<li><span class="math inline">\(d_t = 0{,}98\,d_{t-1} + 1\)</span>. Le facteur est entre <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span>, donc elle tend vers <span class="math inline">\(1/0{,}02 = 50\,\%\)</span>. Moitié du chemin : <span class="math inline">\(\ln 2/{-\ln 0{,}98} = 34\)</span> ans.</li>
+<li><span class="math inline">\(\bar d = 2{,}5/0{,}02 = 125\,\%\)</span>. Délai : <span class="math inline">\(\ln \dfrac{3{,}5}{3}/\ln 1{,}02 = 7{,}8\)</span> ans.</li>
+<li>Non. Il lui suffit d’un excédent de <span class="math inline">\(2\,\%\)</span> pour tenir, et il peut faire <span class="math inline">\(2{,}5\,\%\)</span>. Mais il n’a presque pas de marge : huit ans d’attente, ou un point d’intérêt de plus, et il passe le bord.</li>
+</ol>
+<div id="exr-dp-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.20 (Sujet B : la peur)</strong></span> Un État doit renouveler une dette <span class="math inline">\(b = 70\)</span>. Il pourra payer au plus <span class="math inline">\(78\)</span> l’an prochain. Le taux sûr est de <span class="math inline">\(4\,\%\)</span>. En cas de défaut, les prêteurs reçoivent <span class="math inline">\(80\,\%\)</span> de la promesse.</p>
+<ol type="1">
+<li>Les prêteurs ont confiance. Quel taux demandent-ils ? L’État paie-t-il ?</li>
+<li>Ils ont peur. Quel taux ? L’État paie-t-il ? Que reçoivent-ils ?</li>
+<li>Démontrer qu’il existe une zone où les deux avenirs sont possibles, et la calculer.</li>
+<li>L’État avait emprunté pour longtemps : un quart seulement de la dette est à renouveler. Montrer que la peur n’est plus possible.</li>
+<li>Une banque centrale promet de prêter à <span class="math inline">\(4\,\%\)</span>. Dans quel cas est-ce utile ? Dans quel cas est-ce dangereux ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(4\,\%\)</span>. Il doit <span class="math inline">\(72{,}8 \leq 78\)</span> : il paie.</li>
+<li><span class="math inline">\(1{,}04/0{,}8 = 1{,}3\)</span> : <span class="math inline">\(30\,\%\)</span>. Il doit <span class="math inline">\(91 &gt; 78\)</span> : défaut. Ils reçoivent <span class="math inline">\(0{,}8 \times 91 = 72{,}8\)</span>, comme s’ils avaient eu confiance.</li>
+<li>C’est la preuve du <a href="#thm-dp-peur" class="quarto-xref">théorème&nbsp;<span>6.4</span></a>. <span class="math inline">\(\bar b = 78/1{,}04 = 75\)</span>, et la zone va de <span class="math inline">\(60\)</span> à <span class="math inline">\(75\)</span>.</li>
+<li>Il doit <span class="math inline">\(72{,}8 \times (0{,}75 + 0{,}25/0{,}8) = 72{,}8 \times 1{,}0625 = 77{,}35 \leq 78\)</span>. Il paie même si les prêteurs ont peur, donc la peur n’est plus juste (<a href="#exr-dp-t7" class="quarto-xref">exercice&nbsp;<span>6.7</span></a>).</li>
+<li>Utile entre <span class="math inline">\(60\)</span> et <span class="math inline">\(75\)</span> : elle supprime le mauvais avenir, sans rien coûter si on la croit. Dangereux au-delà de <span class="math inline">\(75\)</span> : l’État ne peut pas payer, même à <span class="math inline">\(4\,\%\)</span>, et la promesse cache une perte. Sur le moment, les deux se ressemblent, et c’est là toute la difficulté.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-BM2026automne" class="csl-entry" role="listitem">
+Banque mondiale. (2026a). <em><span>Algérie : rapport de suivi de la situation économique, automne 2026</span></em>. Banque mondiale, Washington. <a href="https://documents1.worldbank.org/curated/en/099808311172622288/pdf/IDU-db65407d-7545-4922-bc83-0d9fc34ee3be.pdf">https://documents1.worldbank.org/curated/en/099808311172622288/pdf/IDU-db65407d-7545-4922-bc83-0d9fc34ee3be.pdf</a>
+</div>
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026b). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-Blanchard2019" class="csl-entry" role="listitem">
+Blanchard, O. (2019). <span>Public Debt and Low Interest Rates</span>. <em>American Economic Review</em>, <em>109</em>(4), 1197‑1229. <a href="https://doi.org/10.1257/aer.109.4.1197">https://doi.org/10.1257/aer.109.4.1197</a>
+</div>
+<div id="ref-Bohn1998" class="csl-entry" role="listitem">
+Bohn, H. (1998). <span>The Behavior of U.S. Public Debt and Deficits</span>. <em>The Quarterly Journal of Economics</em>, <em>113</em>(3), 949‑963. <a href="https://doi.org/10.1162/003355398555793">https://doi.org/10.1162/003355398555793</a>
+</div>
+<div id="ref-Calvo1988" class="csl-entry" role="listitem">
+Calvo, G. A. (1988). <span>Servicing the Public Debt: The Role of Expectations</span>. <em>American Economic Review</em>, <em>78</em>(4), 647‑661.
+</div>
+<div id="ref-DeGrauweJi2013" class="csl-entry" role="listitem">
+De Grauwe, P., et Ji, Y. (2013). <span>Self-Fulfilling Crises in the Eurozone: An Empirical Test</span>. <em>Journal of International Money and Finance</em>, <em>34</em>, 15‑36. <a href="https://doi.org/10.1016/j.jimonfin.2012.11.003">https://doi.org/10.1016/j.jimonfin.2012.11.003</a>
+</div>
+<div id="ref-EatonGersovitz1981" class="csl-entry" role="listitem">
+Eaton, J., et Gersovitz, M. (1981). <span>Debt with Potential Repudiation: Theoretical and Empirical Analysis</span>. <em>The Review of Economic Studies</em>, <em>48</em>(2), 289‑309. <a href="https://doi.org/10.2307/2296886">https://doi.org/10.2307/2296886</a>
+</div>
+<div id="ref-FMIBlanchard" class="csl-entry" role="listitem">
+Fonds monétaire international. (2015). <em><span>Olivier Blanchard : notice biographique</span></em>. Site du FMI. <a href="https://www.imf.org/external/np/bio/fra/obf.htm">https://www.imf.org/external/np/bio/fra/obf.htm</a>
+</div>
+<div id="ref-FMI2026WEO" class="csl-entry" role="listitem">
+Fonds monétaire international. (2026). <em><span>Perspectives de l’économie mondiale : solde public, solde courant et dette publique brute, Algérie</span></em>. Base DataMapper, consultée en décembre 2026. <a href="https://www.imf.org/external/datamapper/profile/DZA">https://www.imf.org/external/datamapper/profile/DZA</a>
+</div>
+<div id="ref-GhoshEtAl2013" class="csl-entry" role="listitem">
+Ghosh, A. R., Kim, J. I., Mendoza, E. G., Ostry, J. D., et Qureshi, M. S. (2013). <span>Fiscal Fatigue, Fiscal Space and Debt Sustainability in Advanced Economies</span>. <em>The Economic Journal</em>, <em>123</em>(566), F4‑F30. <a href="https://doi.org/10.1111/ecoj.12010">https://doi.org/10.1111/ecoj.12010</a>
+</div>
+<div id="ref-LianEtAl2020" class="csl-entry" role="listitem">
+Lian, W., Presbitero, A. F., et Wiriadinata, U. (2020). <em><span>Public Debt and r – g at Risk</span></em>. FMI, Working Paper 20/137, Washington. <a href="https://doi.org/10.5089/9781513550794.001">https://doi.org/10.5089/9781513550794.001</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
