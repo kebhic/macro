@@ -1,0 +1,915 @@
+# Emploi et chômage {#sec-em}
+
+::: {.epigraphe}
+« Avant de compter, il faut poser une question. Le nombre dépend déjà de la question. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : deux visites, une maison {#ouverture-em .unnumbered}
+
+Lundi, un enquêteur frappe chez Yamina. Il est pressé. Il reste sur le pas de la porte.
+
+« Qui travaille, ici ? »
+
+« Moi, répond Yamina. Mourad et Sofiane n'ont pas de travail. Lila fait ses études. Et ma mère reste à la maison. »
+
+Il note : un emploi, deux chômeurs, deux inactives. Le taux de chômage de la maison est de $67\,\%$.
+
+Jeudi, une enquêtrice revient. Elle s'assied. Elle parle à **chacun**, et elle pose dix questions au lieu d'une. Elle trouve $25\,\%$.
+
+Entre lundi et jeudi, personne n'a trouvé de travail. Personne n'en a perdu.
+
+> **Une seule maison, deux taux de chômage. Qui s'est trompé ?**
+
+La réponse courte : l'enquêteur a mal demandé, mais les deux nombres viennent de la même maison, pour la même semaine. Or le taux de chômage d'un pays est fait de milliers de visites comme celles-là. Ce chapitre ouvre la porte, et regarde comment ce nombre se fabrique.
+
+::: {.enonce titre="Le fil rouge"}
+**La maison de Yamina.** Cinq personnes ont plus de seize ans.
+
+- **Yamina** tient sa boulangerie.
+- **Mourad**, son frère, cherche un emploi. La semaine dernière, il a peint un mur pour un voisin : trois heures, payées.
+- **Lila**, sa fille, est étudiante. Elle cherche un travail du soir, et peut commencer demain.
+- **La mère** de Yamina élève des poules. Elle vend ses œufs au marché.
+- **Sofiane**, un cousin, voudrait travailler. Il a cessé de chercher.
+
+**La ville** compte $100\,000$ personnes actives. Son vrai taux de chômage est $10\,\%$, mais personne ne le connaît.
+
+Ces personnes et ces nombres sont **fictifs**. La @sec-em-algerie emploie les chiffres publiés pour l'Algérie.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 1* a défini les trois cases : occupé, chômeur, inactif. Elle a montré que le découragement fait baisser le chômage, et elle a suivi les gens qui entrent et sortent. Ici, on ne change pas de définition. On demande : **comment le sait-on ?**
+
+**Les moyens du chapitre.** Une moyenne, une variance, une matrice $2 \times 2$. La racine carrée fera l'essentiel.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-em-carte donne le plan.
+
+::: {#fig-em-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faFilter\\[2pt]
+        \textbf{\ref*{sec-em-trier} Trier}\\ dix questions,\\ trois cases};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faRandom\\[2pt]
+        \textbf{\ref*{sec-em-erreur} Se tromper}\\ une petite erreur,\\ un grand effet};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-em-sondage} Interroger}\\ mille personnes\\ pour une ville};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faDoorClosed\\[2pt]
+        \textbf{\ref*{sec-em-absents} Manquer}\\ portes closes,\\ travail caché};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-em-limites} Le doute}\\ une heure, est-ce\\ un emploi ?};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-em-algerie} Algérie}\\ de 2014\\ à 2024};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-em-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-em-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Un taux de chômage peut se tromper de quatre façons. On les prend une par une.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1895" lieu="Berne"}
+Le Norvégien Anders Kiaer propose de n'interroger qu'une **partie** des gens. La salle est contre [@Kiaer1895].
+:::
+
+::: {.jalon an="1934" lieu="Londres"}
+Jerzy Neyman montre pourquoi il faut tirer cette partie **au hasard** [@Neyman1934].
+:::
+
+::: {.jalon an="1965" lieu="New York"}
+Leslie Kish mesure ce que l'on perd quand on interroge des **voisins** [@Kish1965].
+:::
+
+::: {.jalon an="2013" lieu="Genève"}
+Les statisticiens du travail séparent deux mots : le **travail** et l'**emploi** [@CIST2013].
+:::
+
+::: {.jalon an="2025" lieu="Alger"}
+L'ONS publie un taux de chômage, puis le corrige de **trois points** une semaine après [@ONSemploi2024].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Trier : dix questions, trois cases {#sec-em-trier}
+
+### L'ordre des questions
+
+Une bonne enquête ne demande pas : « Êtes-vous chômeur ? » Chacun répondrait selon son idée du mot. Elle pose des questions simples, dans un **ordre fixe**.
+
+::: {#def-em-tri}
+## Le tri
+
+On parle d'une **semaine de référence**.
+
+1. *Avez-vous travaillé au moins **une heure**, pour un salaire ou un bénéfice ?* (Ou aviez-vous un emploi dont vous étiez absent ?) Si oui : **occupé**. On s'arrête.
+2. *Avez-vous **cherché** un emploi, récemment et activement ?* Si non : **inactif**.
+3. *Étiez-vous **disponible** pour commencer ?* Si oui : **chômeur**. Si non : inactif.
+:::
+
+La première question gagne toujours. Quelqu'un qui travaille une heure et cherche un vrai emploi est occupé, pas chômeur.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#exm-em-maison}
+## La maison de Yamina
+
+Trier les cinq personnes avec les questions de l'enquêtrice. Comparer avec la visite du lundi.
+:::
+
+**Résolution.** Yamina : occupée. Mourad : trois heures payées, **occupé**. La mère : elle vend des œufs, **occupée**. Lila : elle cherche et elle est disponible, **chômeuse**. Sofiane : il ne cherche pas, **inactif**.
+
+| | Occupés | Chômeurs | Inactifs | Taux de chômage |
+|:--|--:|--:|--:|--:|
+| Lundi, une question, à une personne | $1$ | $2$ | $2$ | $2/3 = 67\,\%$ |
+| Jeudi, dix questions, à chacun | $3$ | $1$ | $1$ | $1/4 = 25\,\%$ |
+
+: Deux visites, la même semaine de référence {#tbl-em-maison tbl-colwidths="[40,13,14,13,20]"}
+
+**Résultat.** Quatre personnes sur cinq ont changé de case. Yamina n'a pas menti. Elle a répondu à la question qu'elle a entendue. Pour elle, vendre des œufs n'est pas « travailler », et étudier interdit d'être « chômeur ».
+
+### Et si l'on changeait la règle d'une heure ?
+
+Une heure, c'est très peu. Pourquoi pas dix ? On peut choisir. Mais on sait d'avance dans quel sens le taux va bouger.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-em-seuil}
+## Le seuil des heures
+
+On note $h$ le nombre d'heures qu'il faut pour être occupé. Quand on **baisse** $h$, sans changer aucune réponse :
+
+1. l'emploi ne peut que monter ;
+2. le nombre de chômeurs ne peut que baisser ;
+3. le taux de chômage ne peut que baisser.
+:::
+
+::: {.proof}
+*Points 1 et 2.* Baisser $h$ fait passer des personnes dans la case « occupé ». Elles viennent des chômeurs ou des inactifs. Aucune ne fait le chemin inverse, car les autres questions n'ont pas changé.
+
+*Point 3.* Le taux est $\dfrac{U}{E + U}$. Si un chômeur devient occupé, $U$ baisse et $E + U$ reste le même. Si un inactif devient occupé, $U$ reste le même et $E + U$ monte. Dans les deux cas, la fraction baisse, ou reste nulle.
+:::
+
+Avec un seuil de dix heures, Mourad redevient chômeur. Le taux de la maison passe de $25\,\%$ à $2/4 = 50\,\%$. Le seuil d'une heure donne donc le chômage **le plus bas** possible. Il faut le savoir, et le dire. Mais il a une raison : une heure de peinture entre dans le PIB. Si l'on compte la peinture, il faut compter le peintre.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Se tromper de case {#sec-em-erreur}
+
+### Deux erreurs
+
+Même avec de bonnes questions, on se trompe. Un chômeur a honte, et dit qu'il a un travail. Un ouvrier non déclaré a peur, et dit qu'il n'en a pas. On note :
+
+- $\alpha$ : la part des vrais chômeurs que l'enquête range **ailleurs** ;
+- $\beta$ : la part des autres que l'enquête range **par erreur** chez les chômeurs.
+
+On oublie ici les inactifs, pour garder deux cases. On note $u$ le vrai taux, et $\tilde u$ le taux observé.
+$$\begin{pmatrix} \tilde u \\ 1 - \tilde u \end{pmatrix} = \begin{pmatrix} 1 - \alpha & \beta \\ \alpha & 1 - \beta \end{pmatrix} \begin{pmatrix} u \\ 1 - u \end{pmatrix}$$
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-em-biais}
+## La petite case déborde
+
+1. Le taux observé est $\tilde u = u + (1 - u)\,\beta - u\,\alpha$.
+2. Il est trop haut dès que $\beta > \dfrac{u}{1 - u}\,\alpha$. Si $u$ est petit, il suffit d'une **très petite** erreur $\beta$.
+3. Si l'on connaît $\alpha$ et $\beta$, avec $\alpha + \beta < 1$, on retrouve le vrai taux : $u = \dfrac{\tilde u - \beta}{1 - \alpha - \beta}$.
+:::
+
+::: {.proof}
+*Point 1.* Première ligne de la matrice : $\tilde u = (1 - \alpha)\,u + \beta\,(1 - u)$.
+
+*Point 2.* On demande $(1 - u)\,\beta > u\,\alpha$, et l'on divise par $1 - u$.
+
+*Point 3.* On a $\tilde u = \beta + u\,(1 - \alpha - \beta)$. Le nombre $1 - \alpha - \beta$ est le déterminant de la matrice. Il n'est pas nul, donc on peut diviser.
+:::
+
+::: {#exm-em-biais}
+## Cinq erreurs sur cent
+
+Dans la ville, $u = 10\,\%$. L'enquête oublie un vrai chômeur sur cinq ($\alpha = 20\,\%$). Elle se trompe pour cinq autres personnes sur cent ($\beta = 5\,\%$). Quel taux publie-t-elle ? Comment revenir au vrai ?
+:::
+
+**Résolution.** Les vrais chômeurs trouvés : $0{,}8 \times 10 = 8$ points. Les faux : $0{,}05 \times 90 = 4{,}5$ points. Total : $\tilde u = 12{,}5\,\%$. Dans l'autre sens : $\dfrac{12{,}5 - 5}{0{,}75} = 10\,\%$.
+
+**Résultat.** L'erreur $\beta$ est quatre fois plus petite que $\alpha$, et c'est elle qui gagne. La raison est simple : elle s'applique à $90$ personnes sur $100$, et l'autre à $10$. Quand une case est petite, ce sont les **autres** qui décident de sa taille.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Interroger mille personnes pour connaître une ville {#sec-em-sondage}
+
+### La cuillère et la marmite
+
+Personne ne visite toutes les maisons. On en choisit quelques-unes, **au hasard**. Peut-on parler d'une ville avec mille personnes ?
+
+Pour goûter une soupe, une cuillère suffit, si l'on a bien remué. Et la cuillère n'a pas besoin d'être plus grande quand la marmite est plus grande. Voici le théorème de la cuillère.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-em-sondage}
+## Ce que vaut un sondage
+
+La ville a $N$ actifs, dont une part $p$ de chômeurs. On en tire $n$ au hasard, sans prendre deux fois la même personne. On note $\hat p$ la part de chômeurs trouvée.
+
+1. En moyenne, $\hat p$ est juste : $E(\hat p) = p$.
+2. Sa variance est
+$$V(\hat p) = \frac{p\,(1 - p)}{n} \times \frac{N - n}{N - 1} .$$
+3. Si $N$ est grand devant $n$, la précision ne dépend plus de la taille de la ville.
+:::
+
+::: {.proof}
+On note $X_k = 1$ si la $k$-ième personne tirée est au chômage, et $0$ sinon. Chacune a la même chance d'être chômeuse, $p$. Donc $E(X_k) = p$ et $V(X_k) = p\,(1 - p) = \sigma^2$.
+
+*Point 1.* $\hat p$ est la moyenne des $X_k$.
+
+*Point 2.* La covariance de deux tirages est la même pour toutes les paires. On la note $c$. Alors
+$$V(\hat p) = \frac{n\,\sigma^2 + n\,(n - 1)\,c}{n^2} .$$
+Il reste à trouver $c$. Voici l'astuce : si l'on interrogeait **tout le monde**, $n = N$, il n'y aurait plus de hasard, et la variance serait nulle. Donc $\sigma^2 + (N - 1)\,c = 0$, et $c = -\sigma^2/(N - 1)$. On remplace :
+$$V(\hat p) = \frac{\sigma^2}{n}\left(1 - \frac{n - 1}{N - 1}\right) = \frac{\sigma^2}{n} \times \frac{N - n}{N - 1} .$$
+
+*Point 3.* Quand $N$ grandit, le second facteur tend vers $1$.
+:::
+
+On appelle **marge d'erreur** deux fois l'écart type. Le vrai taux est dans l'intervalle $\hat p \pm$ marge environ $95$ fois sur $100$, quand $n$ est assez grand.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#exm-em-marge}
+## Mille personnes
+
+Dans la ville, $N = 100\,000$ et $p = 10\,\%$. On interroge $1\,000$ actifs. Quelle est la marge ? Et pour un pays de dix millions d'actifs ?
+:::
+
+**Résolution.** $\sqrt{0{,}1 \times 0{,}9/1\,000} = 0{,}0095$. Le second facteur vaut $0{,}99$ pour la ville, et $0{,}9999$ pour le pays. La marge est de $1{,}9$ point dans les deux cas.
+
+**Résultat.** L'enquête donnera un nombre entre $8{,}1\,\%$ et $11{,}9\,\%$. C'est peu précis. Mais ce n'est pas la faute de la ville : un pays cent fois plus grand demande le **même** nombre de personnes.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#fig-em-marge fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.00095cm, y=1.05cm, font=\small]
+  \foreach \v in {1,2,3} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (10200,\v); \node[left] at (0,\v) {\v};}
+  \draw[axe] (0,0) -- (10500,0); \draw[axe] (0,0) -- (0,3.6);
+  \foreach \v/\l in {1000/1\,000,4000/4\,000,7000/7\,000,10000/10\,000} \node[below] at (\v,0) {\l};
+  \draw[bleuA, line width=1.2pt, domain=300:10000, samples=80] plot (\x,{60/sqrt(\x)});
+  \foreach \n/\m/\t in {1000/1.897/{1,9},4000/0.949/{0,95},10000/0.6/{0,6}} {\fill[orangeA] (\n,\m) circle (2pt); \node[above right] at (\n,\m) {\t};}
+  \node[right] at (200,3.5) {marge, en points}; \node[below] at (5400,-0.45) {personnes interrogées};
+\end{tikzpicture}
+```
+
+La marge d'erreur pour un taux de $10\,\%$. Pour la diviser par deux, il faut interroger quatre fois plus de monde.
+
+:::
+
+### Le problème des voisins
+
+En pratique, on ne tire pas des personnes. On tire des **maisons**, et l'on interroge tout le monde dedans. C'est moins cher. Mais dans une maison, les gens se ressemblent : même quartier, même école, même fermeture d'usine. La deuxième réponse apprend moins que la première.
+
+```{=latex}
+\needspace{23\baselineskip}
+```
+
+::: {#thm-em-grappe}
+## L'effet de la maison
+
+On tire au hasard $g$ maisons dans une grande ville, avec $m$ actifs dans chacune. On interroge donc $n = g\,m$ personnes. On note $\rho$ la corrélation entre deux personnes de la même maison. Alors
+$$V(\hat p) = \frac{p\,(1 - p)}{n}\;\bigl[\,1 + (m - 1)\,\rho\,\bigr] .$$
+Le crochet s'appelle l'**effet de sondage**. L'enquête vaut autant que $\dfrac{n}{1 + (m - 1)\,\rho}$ personnes tirées une par une.
+:::
+
+::: {.proof}
+Dans une maison, le nombre de chômeurs est une somme de $m$ variables, chacune de variance $\sigma^2$. Il y a $m\,(m - 1)$ covariances, toutes égales à $\rho\,\sigma^2$. Sa variance est donc $m\,\sigma^2\,[1 + (m - 1)\,\rho]$. Les $g$ maisons sont tirées indépendamment : on multiplie par $g$. On divise par $n^2 = (g\,m)^2$, et il reste $\dfrac{\sigma^2}{n}\,[1 + (m - 1)\,\rho]$.
+:::
+
+Deux cas aident à comprendre. Si $\rho = 0$, les membres d'une maison ne se ressemblent pas, et l'on ne perd rien. Si $\rho = 1$, ils font tous la même chose : interroger quatre personnes, c'est en interroger **une**.
+
+::: {#exm-em-grappe}
+## Deux cent cinquante maisons
+
+On interroge $1\,000$ actifs dans $250$ maisons de $4$. La corrélation est $\rho = 0{,}2$. Calculer l'effet de sondage et la marge.
+:::
+
+**Résolution.** $1 + 3 \times 0{,}2 = 1{,}6$. L'enquête vaut $1\,000/1{,}6 = 625$ personnes. La marge est $2\,\sqrt{0{,}09/625} = 2{,}4$ points, au lieu de $1{,}9$.
+
+**Résultat.** On a parlé à mille personnes. On en a entendu six cent vingt-cinq.
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {.portrait nom="Anders Kiaer" dates="1838–1919" lieux="Drammen, Oslo" initiales="AK" image="images/portraits/kiaer.jpg" index="Kiaer, Anders"}
+**Un juriste.** Anders Nicolai Kiaer naît à Drammen, en Norvège. Il étudie le droit. En 1876, il devient le premier directeur du Bureau central de statistique. Il a treize employés de bureau, et un seul collègue de métier.
+
+**Une idée.** En 1894, le pays prépare des retraites et une assurance maladie. Il faut des chiffres sur la vie des gens. Compter tout le monde prendrait des années. Kiaer choisit des villes et des villages, puis des rues, puis des maisons.
+
+**Le refus.** En 1895, à Berne, il présente sa méthode aux statisticiens du monde. L'opposition est forte. Pour beaucoup, une statistique compte **tout**, ou ne compte pas.
+
+**L'obstination.** Il revient au congrès suivant, puis à un autre. En 1903, à Berlin, une commission accepte enfin, avec des conditions. L'accord complet viendra à Rome, en 1925. Kiaer est mort depuis six ans.
+
+**Ce qui lui manquait.** Il choisissait avec soin, pour que la partie ressemble au tout. Mais il ne pouvait pas dire de **combien** il se trompait. Pour cela, il faut le hasard.
+
+**Lien avec le chapitre.** Le @thm-em-sondage est la réponse qu'il n'a pas pu donner à Berne.
+
+::: {.plusloin}
+Voir @ThomsenKiaer et @Brewer2013.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Ceux qui manquent {#sec-em-absents}
+
+### Les portes closes
+
+Le théorème suppose que tout le monde répond. Mais certains sont absents. Pourquoi le sont-ils ? Souvent, parce qu'ils **travaillent**.
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#prp-em-absents}
+## L'erreur que le nombre ne répare pas
+
+Une part $r$ des gens répond. Leur taux de chômage est $p_r$. Celui des absents est $p_a$. Alors l'enquête se trompe, en moyenne, de
+$$p_r - p = (1 - r)\,(p_r - p_a) .$$
+Ce nombre ne dépend **pas** de $n$.
+:::
+
+::: {.proof}
+Le vrai taux est la moyenne des deux groupes : $p = r\,p_r + (1 - r)\,p_a$. Donc $p_r - p = p_r\,(1 - r) - (1 - r)\,p_a$. La taille de l'enquête n'apparaît nulle part.
+:::
+
+::: {#exm-em-absents}
+## Une enquête énorme, et fausse
+
+$80\,\%$ des gens répondent. Parmi eux, $11\,\%$ sont au chômage. Parmi les absents, $6\,\%$. De combien se trompe-t-on ? Que gagne-t-on en interrogeant un million de personnes ?
+:::
+
+**Résolution.** $0{,}2 \times (11 - 6) = 1$ point. Le vrai taux est $0{,}8 \times 11 + 0{,}2 \times 6 = 10\,\%$. Avec un million de personnes, la marge devient minuscule. L'erreur reste de $1$ point.
+
+**Résultat.** Une grande enquête mal répondue donne un nombre très **précis**, et **faux**. On se méfie moins d'elle, donc elle est plus dangereuse.
+
+### Redresser
+
+On peut réparer une partie du mal, si l'on sait **qui** manque.
+
+::: {#exm-em-poids}
+## Trop peu de jeunes
+
+Dans la ville, $40\,\%$ des actifs sont jeunes. Dans l'enquête, seulement $20\,\%$. On trouve $25\,\%$ de chômage chez les jeunes, et $5\,\%$ chez les autres. Calculer le taux brut, puis le taux corrigé.
+:::
+
+**Résolution.** Brut : $0{,}2 \times 25 + 0{,}8 \times 5 = 9\,\%$. Corrigé, avec les vraies parts : $0{,}4 \times 25 + 0{,}6 \times 5 = 13\,\%$.
+
+**Résultat.** On donne à chaque jeune interrogé un **poids** double. C'est ce que font toutes les enquêtes, avec l'âge, le sexe et la région du recensement. Il reste une hypothèse : les jeunes absents ressemblent aux jeunes présents.
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+### Ceux que les registres ne voient pas
+
+Il existe une autre façon de compter : ouvrir les registres de la sécurité sociale. C'est gratuit, et complet. Mais on n'y trouve que les emplois **déclarés**.
+
+::: {#def-em-informel}
+## Emploi informel
+
+Un emploi est **informel** quand la personne n'est pas protégée par la loi du travail ou par la sécurité sociale. En pratique, beaucoup de pays comptent ceux qui ne sont pas **affiliés**.
+:::
+
+Ce travail est caché aux registres. Il ne l'est pas toujours aux **comptes** : le comptable national essaie d'estimer aussi ce qu'il produit. Si l'on divise l'un par l'autre, on se trompe.
+
+::: {#exm-em-productivite}
+## L'atelier du quartier
+
+Un quartier produit une valeur ajoutée de $900$. Il y a $60$ travailleurs déclarés, et $40$ qui ne le sont pas. Combien produit un travailleur ?
+:::
+
+**Résolution.** Avec les registres : $900/60 = 15$. Avec l'enquête : $900/100 = 9$.
+
+**Résultat.** Le premier nombre est faux de deux tiers. Le haut de la fraction compte tout le monde, et le bas en oublie. Pour toute **productivité**, une seule règle : le même champ en haut et en bas.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Une heure, est-ce un emploi ? {#sec-em-limites}
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="Quatre questionnaires tirés au sort"}
+**Une vraie expérience.** La maison de Yamina est inventée. Mais quatre économistes ont fait la même chose pour de vrai, en Tanzanie. Ils ont préparé quatre enquêtes. Deux avaient beaucoup de questions, deux en avaient peu. Dans deux, chacun répondait pour soi. Dans les deux autres, quelqu'un répondait à sa place.
+
+**Le hasard.** Chaque famille a reçu l'une des quatre, par tirage au sort. Les familles sont donc comparables. Si les résultats diffèrent, c'est à cause des questions.
+
+**Ce qu'ils trouvent.** Le taux d'activité change de dix points, au plus, d'une enquête à l'autre. Quand un autre répond pour eux, les hommes apparaissent moins souvent au travail.
+
+**Ce qu'il faut en retenir.** Comparer deux pays, ou deux années, demande d'abord de comparer les **questionnaires**.
+
+::: {.plusloin}
+Voir @BardasiEtAl2011.
+:::
+:::
+
+::: {.critique titre="Le paysan qui n'a pas d'emploi"}
+**La règle de 2013.** Les statisticiens ont changé la définition. Un **emploi** est un travail fait pour un salaire ou un bénéfice. Celui qui cultive surtout pour nourrir sa famille **travaille**, mais il n'a plus d'« emploi » [@CIST2013].
+
+**La raison.** On voulait mieux voir qui manque d'un revenu, et compter à part ce que les familles produisent pour elles-mêmes.
+
+**L'effet.** Isis Gaddis et ses collègues l'étudient au sud du Sahara. Dans certaines régions, la plupart des petits paysans sortent de l'emploi. Les femmes sortent plus que les hommes [@GaddisEtAl2023].
+
+**La gêne.** Leur récolte, elle, reste dans le PIB. On compte donc le maïs sans compter celle qui l'a semé. La mère de Yamina, qui vend ses œufs, a un emploi. Si elle les donnait à ses petits-enfants, elle n'en aurait plus.
+
+**Ce que l'on peut dire.** Aucune des deux règles n'est fausse. Mais une série qui change de règle au milieu ne montre plus une évolution. Elle montre une **décision**.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'emploi en Algérie, de 2014 à 2024 {#sec-em-algerie}
+
+### Ce qui est publié
+
+L'ONS interroge des ménages, une ou deux fois par an. Il emploie les définitions internationales. De mai 2019 à octobre 2024, nous n'avons trouvé aucune enquête publiée.
+
+::: {.donnees titre="Neuf enquêtes"}
+
+| | Actifs | Occupés | Chômeurs | Taux de chômage |
+|:--|--:|--:|--:|--:|
+| Avril 2014 | $11\,716$ | $10\,565$ | $1\,151$ | $9{,}8\,\%$ |
+| Septembre 2014 | | | | $10{,}6\,\%$ |
+| Septembre 2015 | $11\,932$ | $10\,594$ | $1\,337$ | $11{,}2\,\%$ |
+| Avril 2016 | | | | $9{,}9\,\%$ |
+| Septembre 2016 | $12\,117$ | $10\,845$ | $1\,272$ | $10{,}5\,\%$ |
+| Avril 2017 | $12\,277$ | | | $12{,}3\,\%$ |
+| Septembre 2018 | $12\,463$ | $11\,001$ | $1\,462$ | $11{,}7\,\%$ |
+| Mai 2019 | $12\,730$ | $11\,281$ | $1\,449$ | $11{,}4\,\%$ |
+| Octobre 2024, premier résultat | $13\,814$ | $12\,055$ | $1\,759$ | $12{,}7\,\%$ |
+
+: L'emploi en Algérie, en milliers de personnes {#tbl-em-algerie tbl-colwidths="[36,15,15,16,18]"}
+
+Source : ONS, enquêtes sur l'emploi [@ONS2017retro], et chiffres de l'ONS repris par la presse [@Algerie1emploi; @AlgerieEco2019emploi; @AlgerieEco2025emploi]. Une case vide : nous n'avons pas trouvé le nombre. Pour septembre 2016, les occupés sont calculés par différence.
+:::
+
+### Le chômage a-t-il bougé ?
+
+En cinq mois de 2014, le taux passe de $9{,}8$ à $10{,}6\,\%$. Est-ce une vraie hausse, ou le hasard des maisons tirées ? Les documents que nous avons lus ne donnent ni la taille de l'enquête, ni sa marge.
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exm-em-bruit}
+## Une supposition, pour voir
+
+**Supposons** que l'enquête interroge $10\,000$ actifs, avec un effet de sondage de $2$. Quelle est la marge d'un taux de $10\,\%$ ? Celle d'une **différence** entre deux enquêtes indépendantes ? Quelles variations du tableau la dépassent ?
+:::
+
+**Résolution.** Un taux : $2\,\sqrt{2 \times 0{,}09/10\,000} = 0{,}85$ point. Une différence : les variances s'ajoutent, donc on multiplie par $\sqrt 2$, soit $1{,}2$ point.
+
+De $9{,}8$ à $10{,}6$ : $0{,}8$, **moins** que la marge. De $11{,}7$ à $11{,}4$ : $0{,}3$, beaucoup moins. De septembre 2016 à avril 2017 : $1{,}8$, plus que la marge.
+
+**Résultat.** Fin 2019, les journaux ont écrit que le chômage reculait de $0{,}3$ point. Avec notre supposition, personne ne peut le savoir. Le bon titre aurait été : « Le chômage ne bouge pas de façon visible. » C'est moins beau, et c'est plus vrai.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#fig-em-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.02cm, y=0.85cm, font=\small]
+  \draw[grisA!30, line width=0.3pt] (0,9) -- (11.4,9); \node[left] at (0,9) {9};
+  \draw[grisA!30, line width=0.3pt] (0,10) -- (11.4,10); \node[left] at (0,10) {10};
+  \draw[grisA!30, line width=0.3pt] (0,11) -- (11.4,11); \node[left] at (0,11) {11};
+  \draw[grisA!30, line width=0.3pt] (0,12) -- (11.4,12); \node[left] at (0,12) {12};
+  \draw[grisA!30, line width=0.3pt] (0,13) -- (11.4,13); \node[left] at (0,13) {13};
+  \draw[axe] (0,8.6) -- (11.6,8.6);
+  \node[below] at (0.50,8.6) {2014};
+  \node[below] at (2.50,8.6) {2016};
+  \node[below] at (4.50,8.6) {2018};
+  \node[below] at (6.50,8.6) {2020};
+  \node[below] at (8.50,8.6) {2022};
+  \node[below] at (10.50,8.6) {2024};
+  \draw[bleuA!70, line width=1pt] (0.29,8.96) -- (0.29,10.64); \fill[bleuA] (0.29,9.8) circle (2.2pt);
+  \draw[bleuA!70, line width=1pt] (0.71,9.73) -- (0.71,11.47); \fill[bleuA] (0.71,10.6) circle (2.2pt);
+  \draw[bleuA!70, line width=1pt] (1.71,10.31) -- (1.71,12.09); \fill[bleuA] (1.71,11.2) circle (2.2pt);
+  \draw[bleuA!70, line width=1pt] (2.29,9.06) -- (2.29,10.74); \fill[bleuA] (2.29,9.9) circle (2.2pt);
+  \draw[bleuA!70, line width=1pt] (2.71,9.63) -- (2.71,11.37); \fill[bleuA] (2.71,10.5) circle (2.2pt);
+  \draw[bleuA!70, line width=1pt] (3.29,11.37) -- (3.29,13.23); \fill[bleuA] (3.29,12.3) circle (2.2pt);
+  \draw[bleuA!70, line width=1pt] (4.71,10.79) -- (4.71,12.61); \fill[bleuA] (4.71,11.7) circle (2.2pt);
+  \draw[bleuA!70, line width=1pt] (5.38,10.50) -- (5.38,12.30); \fill[bleuA] (5.38,11.4) circle (2.2pt);
+  \draw[bleuA!70, line width=1pt] (10.79,11.76) -- (10.79,13.64); \fill[bleuA] (10.79,12.7) circle (2.2pt);
+  \draw[orangeA, line width=1pt, ->] (10.79,11.75) -- (10.79,9.85); \fill[orangeA] (10.79,9.7) circle (2.4pt);
+  \node[left, text=orangeA] at (10.7,9.7) {9,7 après correction}; \node[left] at (10.65,12.7) {12,7}; \node[grisA] at (7.9,10.5) {aucune enquête trouvée};
+\end{tikzpicture}
+```
+
+Le taux de chômage en Algérie, en %. Les barres donnent la marge **si** l'enquête interrogeait $10\,000$ actifs avec un effet de sondage de $2$ : c'est une supposition. Sources : celles du @tbl-em-algerie ; calculs de l'auteur.
+
+:::
+
+### L'erreur la plus grande
+
+En octobre 2024, l'ONS trouve $12{,}7\,\%$. Une semaine après la publication, il annonce $9{,}7\,\%$ pour l'année. *Macroéconomie 1* a raconté l'épisode. Nous pouvons maintenant le **mesurer**.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-em-337}
+## Une erreur de moins de trois pour cent
+
+D'après l'ONS, $337\,000$ personnes ont dit chercher un emploi, alors qu'elles avaient un travail informel ou n'avaient jamais travaillé [@AlgerieEco2025revision]. **Supposons** que toutes soient de faux chômeurs, et qu'elles aient en fait un emploi. Calculer le vrai taux. Quelle est l'erreur $\beta$ de la @prp-em-biais, si $\alpha = 0$ ?
+:::
+
+**Résolution.** Vrais chômeurs : $1\,759 - 337 = 1\,422$. Taux : $1\,422/13\,814 = 10{,}3\,\%$. Les autres actifs sont $12\,392$. L'enquête en a mal rangé $337$, soit $\beta = 2{,}7\,\%$.
+
+**Résultat.** Il a suffi de moins de trois erreurs sur cent pour déplacer le chômage de $2{,}4$ points. C'est **deux fois** la marge du hasard calculée plus haut. (Le reste de la correction vient, d'après l'ONS, d'emplois récents que l'enquête n'avait pas vus.)
+
+::: {.interpretation}
+**Ce que cela apprend.** On parle toujours de la taille d'un sondage. En Algérie, en 2024, le hasard compte pour un point. La **question** compte pour deux ou trois. Pour améliorer ce taux, interroger plus de monde ne servirait presque à rien. Il faudrait mieux demander.
+
+**Pourquoi les gens se trompent-ils de case ?** L'ONS pense que beaucoup voulaient garder leur allocation de chômage. C'est possible. Un travailleur non déclaré a aussi une raison simple : il a un travail, il en cherche un autre, et personne ne lui a expliqué que l'enquête s'arrête à la première question.
+
+**Ce que cela ne dit pas.** On ne sait pas si l'enquête de 2019 avait la même erreur. Si oui, et si on ne la corrige pas, comparer $11{,}4$ en 2019 et $9{,}7$ en 2024 n'a pas de sens.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+### Combien produit un travailleur ?
+
+::: {#exm-em-pibemploi}
+## Trois millions, ou cinq
+
+En 2024, le PIB est de $36\,103{,}5$ milliards de dinars, pour $12{,}055$ millions d'occupés. Selon la même enquête, $39\,\%$ ne sont pas affiliés à la sécurité sociale [@AccelerateurAlgerie]. Calculer le PIB par personne occupée, puis par personne affiliée.
+:::
+
+**Résolution.** Par occupé : $36\,103{,}5/12{,}055 = 2\,995$ milliers de dinars, soit environ trois millions. Les affiliés sont $0{,}61 \times 12{,}055 = 7{,}35$ millions. Par affilié : $4\,910$ milliers, presque cinq millions.
+
+**Résultat.** Le premier nombre est le bon, si le PIB compte aussi le travail caché. Or l'ONS ne publie pas la part qu'il estime faute de déclaration. Voilà un nombre simple, que l'on lit partout, et qui dépend de deux choses que l'on ne voit pas.
+
+::: {.attention titre="Trois précautions avec ces chiffres"}
+- **La taille de l'enquête est supposée.** $10\,000$ actifs et un effet de $2$ sont nos nombres. Avec les vrais, la conclusion peut changer.
+- **Les saisons.** Avril et septembre ne se ressemblent pas : moissons, rentrée, tourisme. Il vaut mieux comparer avril avec avril.
+- **« Non affilié » n'est pas « caché ».** Une personne peut être sans sécurité sociale et avoir un commerce bien visible.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-em-code}
+
+Les formules sont démontrées. Le code fait ce que l'on ne peut pas faire dans la vie : refaire la **même** enquête cinq mille fois.
+
+### En R
+
+```{r}
+#| label: em-sondage-r
+set.seed(1895)
+ville <- rep(1:0, c(10000, 90000))              # dix pour cent de chômeurs
+marge <- function(p) 2 * 100 * sd(p)            # deux écarts types, en points
+for (n in c(250, 1000, 4000)) {
+  p <- replicate(5000, mean(sample(ville, n)))
+  theorie <- 200 * sqrt(.09 / n * (1e5 - n) / (1e5 - 1))
+  cat(n, " moyenne", round(100 * mean(p), 1),
+      " marge", round(marge(p), 2), " formule", round(theorie, 2), "\n")
+}
+# 250 maisons de 4 personnes qui se ressemblent (rho = 0,2)
+g <- replicate(5000, sum(rbinom(250, 4, rbeta(250, .4, 3.6))) / 1000)
+round(c(simulee = marge(g), theoreme = 200 * sqrt(.09 / 1000 * 1.6)), 2)
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: em-algerie-python
+import csv
+import numpy as np
+
+M = np.array([[.80, .05], [.20, .95]])          # erreurs de l'enquête
+observe = M @ [.10, .90]
+print("observé", observe.round(3))
+print("corrigé", np.linalg.solve(M, observe).round(3))
+
+nom = "../code/algerie_emploi_2014_2024.csv"
+with open(nom, encoding="utf-8") as f:
+    L = list(csv.DictReader(f))
+n, effet = 10_000, 2                            # supposés, non publiés
+for a, b in zip(L, L[1:]):
+    p, q = float(a["taux_publie"]) / 100, float(b["taux_publie"]) / 100
+    m = 2 * np.sqrt(effet * (p * (1 - p) + q * (1 - q)) / n)
+    print(a["date"], "->", b["date"], f"{100 * (q - p):+5.1f}",
+          f"marge {100 * m:.1f}", "visible" if abs(q - p) > m else "-")
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-em-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Que fait un seuil d'heures plus bas ? | il baisse toujours le chômage | mêmes réponses | @prp-em-seuil |
+| Une petite erreur compte-t-elle ? | oui, si la case est petite | $\beta$ petit, $u$ petit | @prp-em-biais |
+| Faut-il plus de gens pour un grand pays ? | non | tirage au hasard, $n$ petit devant $N$ | @thm-em-sondage |
+| Que perd-on avec des maisons ? | on divise par $1 + (m-1)\rho$ | maisons indépendantes | @thm-em-grappe |
+| Le nombre répare-t-il les absences ? | jamais | absents différents | @prp-em-absents |
+
+: Les résultats du chapitre et leurs conditions {#tbl-em-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Un taux de chômage commence par une question. Une heure de travail, et l'on est occupé.
+- Quand une case est petite, les erreurs des autres la remplissent.
+- La précision dépend du nombre de personnes interrogées, pas de la taille du pays.
+- Le hasard se corrige avec le nombre. Les absents et les mauvaises questions, non.
+- En Algérie, en 2024, trois réponses mal rangées sur cent ont déplacé le chômage de plus de deux points.
+:::
+
+**Retour au problème.** Qui s'est trompé ? L'enquêteur du lundi, surtout. Il a posé une question vague, à une seule personne. Mais l'enquêtrice du jeudi n'a pas trouvé « la vérité ». Elle a appliqué une règle, la même partout. Mourad est « occupé » avec trois heures de peinture. Demandez-lui s'il a un travail : il rira. Les deux réponses sont utiles, si l'on dit laquelle on donne.
+
+**Ce qui n'est pas établi.** Sur le mur de la maison, il y a une photo. C'est Amine, le frère de Yamina. Il travaille à Marseille, et il envoie de l'argent chaque mois. L'enquête ne l'a pas compté : il n'habite pas ici. Son argent, lui, est bien là. Comment un pays note-t-il ce qui passe sa frontière ? C'est le chapitre 6.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-em-questions}
+
+1. Une personne garde le magasin de son oncle deux heures par semaine, payée. Elle cherche un emploi à plein temps. Dans quelle case est-elle ?
+2. Pourquoi ne pas demander simplement : « Êtes-vous au chômage ? »
+3. Un sondage de $1\,000$ personnes suffit pour une ville. En faut-il cent mille pour un pays cent fois plus peuplé ?
+4. Un site internet interroge deux millions de visiteurs. Est-ce mieux qu'une enquête de $5\,000$ personnes tirées au hasard ?
+5. Le chômage passe de $11{,}7$ à $11{,}4\,\%$. Que faut-il savoir avant de dire qu'il a baissé ?
+6. Pourquoi un travailleur non déclaré est-il compté dans l'enquête, et pas dans les registres ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Occupée. La première question gagne.
+2. Chacun a son idée du mot. L'étudiante dira non, le découragé dira oui.
+3. Non. Mille suffisent, si le tirage est au hasard.
+4. Non. Les visiteurs se sont choisis eux-mêmes. L'erreur des absents ne diminue pas avec le nombre.
+5. La marge d'erreur de la différence, et si les deux enquêtes ont eu lieu à la même saison, avec les mêmes questions.
+6. L'enquête demande ce que l'on fait. Le registre demande ce que l'on a déclaré.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-em-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-em-t1}
+## Changer l'ordre des questions
+
+Une enquête demande d'abord : « Cherchez-vous un emploi ? » Ceux qui répondent oui, et sont disponibles, sont classés chômeurs, même s'ils travaillent. Montrer que son taux de chômage est au moins aussi grand que celui du tri habituel.
+:::
+
+**Solution.** Une seule sorte de personnes change de case : celles qui travaillent **et** qui cherchent. Elles passent des occupés aux chômeurs. $U$ monte, $E + U$ ne change pas, donc le taux monte. C'est, en partie, l'histoire de 2024.
+
+::: {#exr-em-t2}
+## Une erreur symétrique
+
+L'enquête se trompe avec la même probabilité $\varepsilon$ dans les deux sens. Montrer que le taux observé est trop haut dès que $u < 1/2$.
+:::
+
+**Solution.** Avec $\alpha = \beta = \varepsilon$, la @prp-em-biais donne $\tilde u - u = \varepsilon\,(1 - 2u)$. C'est positif si $u < 1/2$. Une erreur « juste » n'est donc pas neutre : elle pousse vers la moitié.
+
+::: {#exr-em-t3}
+## De faux mouvements
+
+Karim travaille, et ne change jamais. Chaque mois, l'enquête se trompe sur lui avec la probabilité $\varepsilon$, de façon indépendante. Quelle est la probabilité de le voir « changer » d'un mois au suivant ? Calculer pour $\varepsilon = 5\,\%$.
+:::
+
+**Solution.** Il faut une erreur un mois, et pas l'autre : $2\,\varepsilon\,(1 - \varepsilon) = 9{,}5\,\%$. Les petites erreurs de case deviennent de grandes erreurs de **flux**. Il faut lire avec prudence les entrées et les sorties du chômage.
+
+::: {#exr-em-t4}
+## Le pire des cas
+
+Montrer que la marge d'erreur d'un tirage simple n'est jamais plus grande que $1/\sqrt n$. Combien de personnes faut-il pour être sûr d'une marge d'un point au plus ?
+:::
+
+**Solution.** $p\,(1 - p) \leq 1/4$, car $1/4 - p\,(1 - p) = (p - 1/2)^2$. Donc $2\,\sqrt{p\,(1 - p)/n} \leq 1/\sqrt n$. Pour $0{,}01$ : $n = 10\,000$.
+
+::: {#exr-em-t5}
+## Deux fois plus précis
+
+Montrer que, pour diviser la marge par $k$, il faut multiplier $n$ par $k^2$. Pourquoi les enquêtes s'arrêtent-elles à quelques dizaines de milliers de personnes ?
+:::
+
+**Solution.** La marge est proportionnelle à $1/\sqrt n$, pour $N$ grand. Le coût monte comme $n$, la précision comme $\sqrt n$. À partir d'un certain point, l'argent sert mieux à former les enquêteurs.
+
+::: {#exr-em-t6}
+## La marge d'une différence
+
+Deux enquêtes indépendantes de même taille donnent $\hat p_1$ et $\hat p_2$, de vrais taux voisins. Montrer que la marge de $\hat p_2 - \hat p_1$ est environ $\sqrt 2$ fois celle d'un seul taux.
+:::
+
+**Solution.** Les variances de deux variables indépendantes s'ajoutent : $V(\hat p_2 - \hat p_1) = V(\hat p_1) + V(\hat p_2) \approx 2\,V(\hat p_1)$. On prend la racine.
+
+::: {#exr-em-t7}
+## Revoir les mêmes personnes
+
+On interroge les **mêmes** $n$ personnes deux fois. La corrélation entre leurs deux réponses est $c > 0$. Montrer que la variance de la différence est $\dfrac{2\,\sigma^2\,(1 - c)}{n}$. Que gagne-t-on si $c = 0{,}8$ ?
+:::
+
+**Solution.** Pour une personne, $V(Y - X) = \sigma^2 + \sigma^2 - 2\,c\,\sigma^2$. On divise par $n$. Avec $c = 0{,}8$, la variance est divisée par $5$, et la marge par $2{,}2$. Pour mesurer un **changement**, il vaut mieux revoir les mêmes.
+
+::: {#exr-em-t8}
+## Une moitié ici, une moitié là
+
+Une ville a deux moitiés, de taux $p_1$ et $p_2$. Au lieu de tirer $n$ personnes partout, on en tire $n/2$ dans chaque moitié. Montrer que la variance baisse de $\dfrac{(p_1 - p_2)^2}{4\,n}$ (villes très grandes).
+:::
+
+**Solution.** On note $p = (p_1 + p_2)/2$. Tirage simple : $\dfrac{p - p^2}{n}$. Par moitiés : $\dfrac{1}{4}\left(\dfrac{p_1 - p_1^2}{n/2} + \dfrac{p_2 - p_2^2}{n/2}\right) = \dfrac{1}{n}\left(p - \dfrac{p_1^2 + p_2^2}{2}\right)$. La différence est $\dfrac{1}{n}\left(\dfrac{p_1^2 + p_2^2}{2} - p^2\right) = \dfrac{(p_1 - p_2)^2}{4\,n}$. C'est l'idée de Neyman : couper d'abord, tirer ensuite.
+
+::: {#exr-em-t9}
+## Une productivité qui ment
+
+Les registres voient une part $c$ de l'emploi. Montrer que la productivité calculée avec eux est la vraie, divisée par $c$. Sa **croissance** est-elle fausse aussi ?
+:::
+
+**Solution.** $Y/(c\,L) = (Y/L)/c$. Si $c$ est constant, la croissance est juste, même si le niveau est faux. Si l'État déclare plus de monde, $c$ monte, et la productivité mesurée semble **baisser**. Une bonne politique donne alors un mauvais chiffre.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-em-n1}
+## Une autre maison
+
+Ali travaille à l'usine. Il est en congé cette semaine. Nora tricote et vend sur internet, six heures par semaine. Rachid cherche un emploi, mais il n'est libre que dans quatre mois. Samir cherche et peut commencer lundi. Trier, et calculer le taux de chômage.
+:::
+
+**Solution.** Ali et Nora sont occupés. Rachid est inactif, car il n'est pas disponible. Samir est chômeur. Taux : $1/3 = 33\,\%$.
+
+::: {#exr-em-n2}
+## Corriger une enquête
+
+Le vrai taux est $8\,\%$. L'enquête oublie $25\,\%$ des chômeurs, et prend $4\,\%$ des autres pour des chômeurs. Quel taux trouve-t-elle ? Faire le chemin inverse.
+:::
+
+**Solution.** $0{,}75 \times 8 + 0{,}04 \times 92 = 6 + 3{,}68 = 9{,}68\,\%$. Retour : $(9{,}68 - 4)/0{,}71 = 8\,\%$.
+
+::: {#exr-em-n3}
+## Une marge
+
+On interroge $2\,500$ actifs, tirés un par un. On trouve $12\,\%$ de chômeurs. Calculer la marge.
+:::
+
+**Solution.** $2\,\sqrt{0{,}12 \times 0{,}88/2\,500} = 1{,}3$ point.
+
+::: {#exr-em-n4}
+## Des quartiers
+
+On interroge $4\,000$ personnes, par groupes de $10$ voisins. La corrélation est $0{,}1$. Que vaut vraiment l'enquête ?
+:::
+
+**Solution.** L'effet est $1 + 9 \times 0{,}1 = 1{,}9$. Elle vaut $4\,000/1{,}9 \approx 2\,105$ personnes.
+
+::: {#exr-em-n5}
+## Les absents
+
+$70\,\%$ des gens répondent, avec $12\,\%$ de chômage. Le taux des absents est $6\,\%$. Calculer le vrai taux et l'erreur.
+:::
+
+**Solution.** $0{,}7 \times 12 + 0{,}3 \times 6 = 10{,}2\,\%$. L'erreur est de $1{,}8$ point.
+
+::: {#exr-em-n6}
+## Repondérer
+
+L'enquête compte $30\,\%$ de femmes, et la population active visée $50\,\%$. Le chômage est de $20\,\%$ chez les femmes et de $8\,\%$ chez les hommes. Calculer le taux brut et le taux corrigé.
+:::
+
+**Solution.** Brut : $0{,}3 \times 20 + 0{,}7 \times 8 = 11{,}6\,\%$. Corrigé : $14\,\%$.
+
+::: {#exr-em-n7}
+## De 2018 à 2019
+
+Avec le @tbl-em-algerie, calculer la variation du nombre d'actifs, d'occupés et de chômeurs entre septembre 2018 et mai 2019. Que raconte l'emploi, que le taux de chômage ne dit pas ?
+:::
+
+**Solution.** Actifs : $+267$ milliers. Occupés : $+280$. Chômeurs : $-13$. Le taux ne bouge presque pas, mais $280\,000$ personnes de plus ont un emploi. Le taux d'emploi, ou le nombre d'occupés, parle plus fort que le chômage.
+
+::: {#exr-em-n8}
+## Déclarer tout le monde
+
+Un atelier produit $1\,200$ avec $30$ travailleurs déclarés et $20$ non déclarés. L'année suivante, il produit $1\,260$ avec les mêmes personnes, mais $10$ de plus sont déclarées. Calculer la productivité, avec les registres puis avec tous, les deux années.
+:::
+
+**Solution.** Registres : $1\,200/30 = 40$, puis $1\,260/40 = 31{,}5$, soit $-21\,\%$. Tous : $24$, puis $25{,}2$, soit $+5\,\%$. Le premier calcul punit celui qui déclare.
+
+::: {#exr-em-n9}
+## Voir un point
+
+Le taux est voisin de $10\,\%$. Combien faut-il interroger de personnes, dans chacune de deux enquêtes, pour que la marge de la différence soit d'un point ? Et avec un effet de sondage de $2$ ?
+:::
+
+**Solution.** $2\,\sqrt{2 \times 0{,}09/n} = 0{,}01$ donne $n = 7\,200$. Avec un effet de $2$ : $14\,400$.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-em-s1}
+## Sujet A : l'enquête d'une ville
+
+Une grande ville interroge $2\,000$ actifs, dans $500$ maisons de $4$. Elle trouve $14\,\%$ de chômeurs. La corrélation dans une maison est $0{,}25$.
+
+1. Calculer la marge comme si les personnes étaient tirées une par une.
+2. Calculer l'effet de sondage, puis la vraie marge.
+3. Une vérification montre que l'enquête oublie $10\,\%$ des vrais chômeurs, et classe à tort $6\,\%$ des autres. Corriger le taux.
+4. Quelle erreur est la plus grande : celle du hasard, ou celle des cases ? Où faut-il dépenser l'argent ?
+5. Démontrer la formule de l'effet de sondage.
+:::
+
+**Solution.**
+
+1. $2\,\sqrt{0{,}14 \times 0{,}86/2\,000} = 1{,}6$ point.
+2. $1 + 3 \times 0{,}25 = 1{,}75$. Marge : $1{,}55 \times \sqrt{1{,}75} = 2{,}1$ points.
+3. $(14 - 6)/(1 - 0{,}16) = 9{,}5\,\%$.
+4. Le hasard fait $2{,}1$ points, les cases $4{,}5$. Il faut mieux former les enquêteurs, avant d'agrandir l'enquête.
+5. C'est la preuve du @thm-em-grappe.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#exr-em-s2}
+## Sujet B : trois titres de journaux
+
+En Algérie, le taux de chômage est de $11{,}2\,\%$ en septembre 2015, $9{,}9\,\%$ en avril 2016 et $10{,}5\,\%$ en septembre 2016 (source : ONS). On **suppose** des enquêtes indépendantes de $10\,000$ actifs, avec un effet de sondage de $2$.
+
+1. Calculer la marge d'une différence, avec un taux de $10{,}5\,\%$.
+2. Un journal écrit : « Le chômage recule fortement, puis remonte. » Juger chaque moitié de la phrase.
+3. Quelle comparaison faudrait-il préférer ? Que donne-t-elle ?
+4. Citer deux erreurs que cette marge ne contient pas.
+5. Démontrer que la précision d'un sondage ne dépend pas de la taille d'un grand pays.
+:::
+
+**Solution.**
+
+1. $2\,\sqrt{2 \times 2 \times 0{,}094/10\,000} = 1{,}2$ point.
+2. Le recul est de $1{,}3$ point : à peine plus que la marge. La remontée est de $0{,}6$ : elle peut venir du hasard.
+3. Septembre avec septembre, à cause des saisons : $-0{,}7$ point. Ce n'est pas visible non plus.
+4. Les réponses mal classées, et les personnes absentes.
+5. C'est le point 3 du @thm-em-sondage.
