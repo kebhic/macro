@@ -1,0 +1,849 @@
+# Générations imbriquées à deux périodes {#sec-gi}
+
+::: {.epigraphe}
+« Nous vivons tous du travail de quelqu'un de plus jeune, ou de quelqu'un de plus vieux. Cela dépend de l'âge. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : la retraite de Yamina {#ouverture-gi .unnumbered}
+
+Yamina a soixante ans. Elle vend sa boulangerie, garde son tablier, et ouvre une enveloppe. C'est sa première pension.
+
+« Trente ans que je cotise, dit-elle à Karim. C'est mon argent qui revient. »
+
+Nadia travaille à la banque. Elle secoue la tête : « Non. Votre argent est parti le mois où vous l'avez versé. Il a payé la pension du vieux boulanger de la rue d'en bas. Ce mois-ci, c'est **moi** qui vous paie. »
+
+Yamina la regarde. « Et toi, ma fille, qui te paiera ? »
+
+> **Qui paie la retraite de Yamina, et qui paiera celle de Nadia ?**
+
+La réponse courte est : des gens qui ne sont pas dans la pièce. Certains ne sont pas nés. Dans les chapitres précédents, une seule famille vivait toujours. Ici, les gens **vieillissent**, et d'autres arrivent. Cela change tout, y compris une chose que l'on croyait sûre.
+
+::: {.enonce titre="Le fil rouge"}
+**Deux âges.** On vit deux périodes de trente ans. Jeune, on travaille et l'on gagne $w = 120$. Vieux, on ne travaille plus.
+
+**Les naissances.** Pour deux vieux, il y a trois jeunes : $1 + n = 1{,}5$. Cela fait $1{,}4\,\%$ par an.
+
+**Le placement.** Un dinar placé jeune rend $R = 2{,}25$ dinars quand on est vieux. Cela fait $2{,}7\,\%$ par an.
+
+**La production.** Le capital reçoit un tiers du produit : $\alpha = \tfrac{1}{3}$. Une machine s'use en une période. Demain compte moitié moins qu'aujourd'hui : $\beta = \tfrac{1}{2}$.
+
+Ces nombres sont **fictifs**, et ils vont ensemble : on verra que le $2{,}25$ se calcule. La @sec-gi-algerie emploie des chiffres publiés.
+:::
+
+**Ce que l'on sait déjà.** Le chapitre 2 a démontré la règle d'or, avec une épargne tombée du ciel. Le chapitre 4 a démontré l'équation d'Euler. Ici, l'épargne est choisie, et ceux qui la choisissent meurent.
+
+**Les moyens du chapitre.** Un maximum, une suite, une série géométrique, une matrice $2 \times 2$.
+
+**Statut des résultats.** Quatre théorèmes et deux propositions, tous démontrés.
+
+La @fig-gi-carte donne le plan.
+
+::: {#fig-gi-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-gi-ages} Deux âges}\\ qui épargne,\\ et combien};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-gi-trop} Trop ?}\\ un marché libre\\ peut se tromper};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faExchange*\\[2pt]
+        \textbf{\ref*{sec-gi-deux} La retraite}\\ répartir\\ ou placer};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faRoute\\[2pt]
+        \textbf{\ref*{sec-gi-passage} Le passage}\\ qui paie\\ deux fois ?};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faQuestion\\[2pt]
+        \textbf{\ref*{sec-gi-resiste} Le doute}\\ la famille,\\ la mesure};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-gi-algerie} Algérie}\\ 2,2 cotisants\\ par retraité};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-gi-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-gi-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'abord des gens qui vieillissent, puis l'argent qui passe des uns aux autres.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1947" lieu="Paris"}
+Maurice Allais fait vivre ensemble des jeunes et des vieux, dans un gros livre en français [@Allais1947]. Peu de gens le lisent hors de France.
+:::
+
+::: {.jalon an="1958" lieu="Cambridge (Massachusetts)"}
+Paul Samuelson retrouve l'idée. Dans un monde où rien ne se garde, le marché ne sait pas nourrir les vieux. Il faut une **invention** sociale : la monnaie, ou la retraite [@Samuelson1958].
+:::
+
+::: {.jalon an="1965" lieu="Berkeley"}
+Peter Diamond ajoute des machines. Il montre qu'un marché libre peut en accumuler trop [@Diamond1965].
+:::
+
+::: {.jalon an="1966" lieu="Harvard"}
+Henry Aaron compare les deux façons de payer une retraite, en une inégalité [@Aaron1966].
+:::
+
+::: {.jalon an="1983" lieu="Alger"}
+La loi du 2 juillet 1983 fixe les règles de la retraite en Algérie : $2{,}5\,\%$ du salaire par année cotisée, et $80\,\%$ au plus [@ISSA2026].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Deux âges, une vie {#sec-gi-ages}
+
+### Ce que fait un jeune
+
+Un jeune gagne $w$. Il consomme $c^J$ et place $s$. Vieux, il mange ce que son placement a rendu : $c^V = R\,s$. Il ne laisse rien. Il choisit $s$ pour rendre le plus grand possible
+$$\ln c^J + \beta \ln c^V .$$
+
+Il y a, à chaque date, des jeunes et des vieux ensemble. Les jeunes d'aujourd'hui seront les vieux de demain. Les générations se recouvrent comme les tuiles d'un toit : on dit qu'elles sont **imbriquées** (@fig-gi-tuiles).
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-gi-tuiles fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.6cm, y=0.95cm, font=\small]
+  \foreach \i/\n in {0/Le vieux boulanger,1/Yamina,2/Nadia,3/Pas encore née} {
+    \fill[bleuA!30] (\i,-\i) rectangle (\i+0.97,-\i+0.62); \fill[orA!40] (\i+1,-\i) rectangle (\i+1.97,-\i+0.62);
+    \node at (\i+0.485,-\i+0.31) {jeune}; \node at (\i+1.485,-\i+0.31) {vieux}; \node[left] at (\i-0.03,-\i+0.31) {\n};}
+  \foreach \i in {1,2,3} \draw[fleche, rougeA] (\i+0.35,-\i+0.66) -- (\i+0.35,-\i+0.98);
+  \draw[axe] (0,-3.4) -- (5.05,-3.4) node[below, xshift=-3mm] {temps};
+\end{tikzpicture}
+```
+
+Quatre générations. Les flèches rouges montrent la retraite : à chaque date, les jeunes paient les vieux.
+
+:::
+
+Le capital de demain, c'est l'épargne des jeunes d'aujourd'hui. Il n'y a pas d'autre source. S'il y a $1 + n$ jeunes demain pour un jeune aujourd'hui, chacun aura $k' = \dfrac{s}{1 + n}$ machines. La production par jeune est $y = A\,k^{\alpha}$. Le travail en reçoit $w = (1 - \alpha)\,y$, et un dinar de capital rend $R = \alpha\,y/k$.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-gi-palier}
+## L'épargne d'une vie, le capital d'un pays
+
+1. Un jeune place une part fixe de son salaire : $s = \dfrac{\beta}{1 + \beta}\,w$, **quel que soit** le rendement $R$.
+2. Le capital par jeune tend vers un seul palier $k^* > 0$, d'où qu'il parte. À chaque génération, l'écart en logarithme est multiplié par $\alpha$.
+3. Au palier, le rendement est
+$$R^* = (1 + n)\;\frac{\alpha\,(1 + \beta)}{\beta\,(1 - \alpha)} .$$
+:::
+
+::: {.proof}
+*Point 1.* On cherche le maximum de $\ln(w - s) + \beta \ln(R\,s)$. La dérivée s'annule quand $\dfrac{1}{w - s} = \dfrac{\beta}{s}$, donc $s\,(1 + \beta) = \beta\,w$. La fonction est concave : c'est un maximum. $R$ a disparu.
+
+*Point 2.* $k' = \dfrac{s}{1 + n} = B\,k^{\alpha}$, avec $B = \dfrac{\beta\,(1 - \alpha)\,A}{(1 + \beta)(1 + n)}$. Le palier vérifie $k^* = B\,(k^*)^{\alpha}$, donc $k^* = B^{1/(1 - \alpha)}$. On divise les deux égalités et l'on prend le logarithme : $\ln \dfrac{k'}{k^*} = \alpha \ln \dfrac{k}{k^*}$. Comme $\alpha < 1$, l'écart tend vers $0$.
+
+*Point 3.* Au palier, $k^* = B\,(k^*)^{\alpha}$ s'écrit $\dfrac{y}{k} = \dfrac{A}{B}$. Donc $R^* = \alpha\,A/B$, et l'on remplace $B$.
+:::
+
+::: {#exm-gi-palier}
+## Le compte d'une vie
+
+(Le fil rouge.) Un jeune gagne $120$. Calculer son épargne, ses deux consommations, le capital par jeune et le rendement. Vérifier que tout se tient.
+:::
+
+**Résolution.** Il place $\dfrac{0{,}5}{1{,}5} = \dfrac{1}{3}$ de son salaire : $s = 40$ et $c^J = 80$. Le capital par jeune, à la période suivante, est $40/1{,}5 = 26{,}67$. Le salaire fait deux tiers du produit : $y = 180$, et le capital reçoit $60$. Donc $R = 60/26{,}67 = 2{,}25$, et $c^V = 2{,}25 \times 40 = 90$. La formule donne aussi $1{,}5 \times \dfrac{\frac{1}{3} \times 1{,}5}{0{,}5 \times \frac{2}{3}} = 1{,}5 \times 1{,}5 = 2{,}25$.
+
+**Résultat.** Le rendement n'est pas tombé du ciel. Il vient de l'épargne des jeunes et du nombre de leurs enfants.
+
+::: {#exm-gi-guerre}
+## La moitié des machines
+
+Une guerre détruit la moitié du capital. Où en est le pays après une, deux et trois générations ?
+:::
+
+**Résolution.** Le capital vaut $0{,}5$ fois le palier. Puis $0{,}5^{1/3} = 0{,}79$. Puis $0{,}79^{1/3} = 0{,}93$. Puis $0{,}97$. Le salaire, juste après la guerre, est $120 \times 0{,}79 = 95$.
+
+**Résultat.** On revient vite, en nombre de générations. Mais une génération, c'est trente ans. Pour ceux qui vivent la première, c'est toute la vie.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+## Peut-on épargner trop ? {#sec-gi-trop}
+
+### Une erreur sans coupable
+
+Au chapitre 2, un pays pouvait trop épargner. Mais l'épargne y était fixée au hasard. On pouvait se dire : « Des gens qui réfléchissent ne feraient pas cela. »
+
+Ici, les gens réfléchissent. Chacun fait le meilleur choix pour lui. Les marchés marchent. Regardons quand même.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-gi-trop}
+## Trop de capital
+
+Un pays est au palier, avec $R^* < 1 + n$. Alors on peut réduire un peu le capital, et donner **plus à consommer à toutes les générations**, sans en oublier une seule.
+
+Avec les hypothèses du @thm-gi-palier, cela arrive exactement quand $\alpha\,(1 + \beta) < \beta\,(1 - \alpha)$.
+:::
+
+::: {.proof}
+Au palier, chaque date produit $f(k)$ par jeune, et met de côté $(1 + n)\,k$ pour les jeunes de demain. Il reste à manger, par jeune,
+$$f(k) - (1 + n)\,k .$$
+À partir d'une date, on ne laisse plus que $k - e$ par jeune, avec $e > 0$ petit. *La première date*, on produit encore $f(k)$, et l'on met de côté $(1 + n)\,e$ de moins : il y a plus à manger. *Les dates suivantes*, il reste $f(k - e) - (1 + n)(k - e)$. La dérivée de ce reste par rapport à $e$, en $e = 0$, est $-f'(k) + (1 + n)$. Or $f'(k) = R^* < 1 + n$ : elle est positive. Il y a donc plus à manger à **chaque** date, et l'on partage ce plus entre jeunes et vieux.
+
+La condition s'obtient en écrivant $R^* < 1 + n$ dans la formule du @thm-gi-palier.
+:::
+
+::: {#exm-gi-trop}
+## Un pays trop prudent
+
+Dans un autre pays, le capital reçoit un cinquième du produit ($\alpha = 0{,}2$), et l'on aime autant demain qu'aujourd'hui ($\beta = 1$). On garde $1 + n = 1{,}5$ et $w = 120$. Calculer l'épargne, le rendement, et ce qu'il reste à manger. Comparer avec le meilleur capital possible.
+:::
+
+**Résolution.** On place la moitié : $s = 60$, et $k = 40$. Le produit est $120/0{,}8 = 150$, et le capital reçoit $30$. Donc $R = 30/40 = 0{,}75$. Il reste $150 - 1{,}5 \times 40 = 90$ à manger par jeune.
+
+Le meilleur capital vérifie $f'(k) = 1{,}5$ : le double de $0{,}75$. Comme $f'$ varie comme $k^{-0{,}8}$, il faut $k = 40 \times 0{,}5^{1{,}25} = 16{,}8$. Alors $y = 150 \times 0{,}5^{0{,}25} = 126{,}1$, et il reste $126{,}1 - 25{,}2 = 100{,}9$.
+
+**Résultat.** On détruit plus de la moitié des machines, et l'on mange $12\,\%$ de **plus**, pour toujours. Pour un dinar placé, chacun reçoit $0{,}75$. Il le sait. Il place quand même, car il n'a pas d'autre moyen de manger quand il sera vieux.
+
+### Pourquoi le marché se trompe
+
+D'habitude, quand un marché se trompe, on trouve un coupable : une pollution, un monopole, un mensonge. Ici, il n'y en a pas. Alors, qu'est-ce qui manque ?
+
+Il manque des **gens**. Les vieux voudraient acheter du pain contre une promesse. Mais ils ne seront plus là pour la tenir. Et ceux qui pourraient la tenir à leur place ne sont pas encore nés. On ne signe pas de contrat avec eux.
+
+Mais on peut faire autrement. Chaque jeune donne aux vieux, et compte sur les jeunes suivants pour faire pareil. Personne ne rembourse jamais personne. Et cela marche, tant que quelqu'un arrive après. Samuelson appelle cela une invention **sociale**. Un billet de banque en est une : je l'accepte parce qu'un autre l'acceptera (@exr-gi-t7). La retraite aussi.
+
+## Deux façons de payer une retraite {#sec-gi-deux}
+
+### Répartir ou placer
+
+- **La répartition.** Les jeunes paient, le mois même, la pension des vieux. Rien n'est placé. C'est le système de Yamina.
+- **La capitalisation.** Chacun place sa cotisation, et reprend ce qu'elle a rendu. C'est ce que Yamina **croyait** avoir.
+
+Laquelle est la meilleure ? Le débat dure depuis un siècle. Le cœur du problème tient en une ligne.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-gi-aaron}
+## L'inégalité d'Aaron
+
+Chaque jeune cotise une part $\tau$ de son salaire. Il y a $1 + n$ fois plus de jeunes à chaque génération, et le salaire est multiplié par $1 + g$. Pour un dinar cotisé, un vieux reçoit :
+
+- en répartition, $(1 + n)(1 + g)$ dinars ;
+- en capitalisation, $R$ dinars.
+
+Donc, à prix donnés, la répartition est meilleure si et seulement si $(1 + n)(1 + g) > R$.
+:::
+
+::: {.proof}
+Un jeune cotise $\tau\,w$. Quand il est vieux, il y a $1 + n$ jeunes pour lui, et chacun cotise $\tau\,w\,(1 + g)$. Il reçoit $(1 + n)(1 + g)\,\tau\,w$. On divise par $\tau\,w$. En capitalisation, sa cotisation est placée, et rend $R\,\tau\,w$.
+:::
+
+La répartition a donc bien un **rendement**. Il ne vient pas d'une banque. Il vient des enfants et de leurs salaires.
+
+::: {#exm-gi-aaron}
+## Dix dinars, deux pays
+
+On cotise $10$. Le salaire ne grandit pas. Combien reçoit-on dans chaque système, dans le fil rouge, puis dans le pays trop prudent de l'@exm-gi-trop ?
+:::
+
+**Résolution.** Répartition : $10 \times 1{,}5 = 15$, dans les deux pays. Capitalisation : $22{,}5$ dans le fil rouge, et $7{,}5$ dans le pays trop prudent.
+
+**Résultat.** Il n'y a pas de meilleur système. Il y a une inégalité, et elle change de sens d'un pays à l'autre. Notez que c'est la **même** que celle du @thm-gi-trop : la répartition est utile à tous là où il y a trop de capital. Elle prend la place d'un placement qui ne rapporte rien.
+
+### La répartition coûte des machines
+
+On a dit : « à prix donnés ». Mais si l'on cotise, on place moins. Et l'épargne des jeunes **est** le capital du pays.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#prp-gi-capital}
+## Une cotisation, moins de machines
+
+On garde les hypothèses du @thm-gi-palier, avec une répartition de taux $\tau$. Le capital de demain est multiplié par
+$$m = \frac{1 - \tau}{1 + \tau\,\dfrac{1 - \alpha}{\alpha\,(1 + \beta)}} < 1 .$$
+Au palier, le capital est multiplié par $m^{1/(1 - \alpha)}$, le salaire par $m^{\alpha/(1 - \alpha)}$, et le rendement par $1/m$.
+:::
+
+::: {.proof}
+Le jeune garde $(1 - \tau)\,w$, et attend une pension $P = (1 + n)\,\tau\,w'$. Il cherche le maximum de $\ln\bigl((1 - \tau)w - s\bigr) + \beta \ln(R'\,s + P)$. La dérivée s'annule quand
+$$s = \frac{\beta}{1 + \beta}\,(1 - \tau)\,w - \frac{1}{1 + \beta}\,\frac{P}{R'} .$$
+Or $w' = (1 - \alpha)\,y'$ et $R' = \alpha\,y'/k'$, donc $\dfrac{P}{R'} = (1 + n)\,\tau\,\dfrac{1 - \alpha}{\alpha}\,k'$. On remplace $s$ par $(1 + n)\,k'$, et l'on range les $k'$ à gauche : $k' = m\,B\,k^{\alpha}$. Le palier devient $(m\,B)^{1/(1 - \alpha)}$. Le salaire varie comme $k^{\alpha}$. Et $R^* = \alpha\,A/(m\,B)$.
+:::
+
+::: {#exm-gi-capital}
+## Une cotisation d'un huitième
+
+(Le fil rouge.) On crée une répartition avec $\tau = 12{,}5\,\%$. Calculer le nouveau palier : capital, salaire, rendement, et les deux consommations.
+:::
+
+**Résolution.** $\dfrac{1 - \alpha}{\alpha\,(1 + \beta)} = \dfrac{2}{1{,}5} = \dfrac{4}{3}$. Donc $m = \dfrac{0{,}875}{1 + 0{,}1667} = 0{,}75$.
+
+| Au palier | Sans retraite | Avec retraite |
+|:--|--:|--:|
+| Capital par jeune | $26{,}7$ | $17{,}3$ |
+| Salaire | $120$ | $103{,}9$ |
+| Rendement | $2{,}25$ | $3$ |
+| Cotisation, puis pension | $0$ | $13{,}0$ puis $19{,}5$ |
+| Consommation, jeune puis vieux | $80$ puis $90$ | $65{,}0$ puis $97{,}4$ |
+
+: Ce que coûte une répartition, là où le capital manquait déjà {#tbl-gi-capital tbl-colwidths="[44,28,28]"}
+
+**Résultat.** Les vieux mangent mieux, les jeunes moins bien, et le salaire a perdu $13\,\%$. Tout le monde le perd, sans savoir d'où cela vient. Dans le pays trop prudent, le même calcul serait une bonne nouvelle.
+
+Attention à ne pas trop en demander à ce tableau. Le pays y est fermé, et les gens prévoient tout. En réalité, l'épargne baisse, mais sans doute moins (@sec-gi-resiste).
+
+## Le passage {#sec-gi-passage}
+
+### Une idée qui a l'air gratuite
+
+Dans le fil rouge, la capitalisation rend $22{,}5$ et la répartition $15$. Karim a trouvé : « On change de système, et tout le monde gagne ! »
+
+Nadia demande : « Et le mois du changement ? » Ce mois-là, Yamina attend sa pension. Si les jeunes placent leur cotisation, qui la paie ? S'ils font les deux, ils paient **deux fois**. Peut-on les dédommager plus tard, avec les gains ?
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {#thm-gi-passage}
+## Le cadeau du premier jour se paie toujours
+
+Chaque jeune cotise $T$, et chaque vieux reçoit $(1 + n)\,T$. Le rendement $R$ est fixe, avec $R > 1 + n$.
+
+1. Chaque génération perd, dans sa vie, $T\,\Bigl(1 - \dfrac{1 + n}{R}\Bigr)$ par personne, compté quand elle est jeune.
+2. Si l'on additionne les pertes de **toutes** les générations, comptées en dinars du premier jour, on trouve exactement $T$ par jeune de ce jour : ce que les **premiers vieux** ont reçu sans avoir cotisé.
+:::
+
+::: {.proof}
+*Point 1.* On verse $T$. On reçoit $(1 + n)\,T$ une période plus tard, qui vaut $(1 + n)\,T/R$ aujourd'hui.
+
+*Point 2.* La génération $t$ compte $(1 + n)^t$ personnes pour un jeune du premier jour. Un dinar de sa date vaut $1/R^t$ au premier jour. On pose $x = \dfrac{1 + n}{R} < 1$. La somme des pertes est
+$$\sum_{t \geq 0} x^t\,T\,(1 - x) = T\,(1 - x)\,\frac{1}{1 - x} = T .$$
+Les premiers vieux ont reçu $(1 + n)\,T$ chacun. Il y avait $1 + n$ jeunes pour un vieux : cela fait $T$ par jeune.
+:::
+
+::: {#exm-gi-passage}
+## Douze dinars
+
+(Le fil rouge, $T = 12$.) Calculer la pension, la perte de chaque génération, et la somme des pertes.
+:::
+
+**Résolution.** La pension est de $18$. Elle vaut $18/2{,}25 = 8$ aujourd'hui. Chaque jeune perd $12 - 8 = 4$. Puis $x = 1{,}5/2{,}25 = \tfrac{2}{3}$. La somme est $4 \times \Bigl(1 + \tfrac{2}{3} + \tfrac{4}{9} + \dots\Bigr) = 4 \times 3 = 12$.
+
+**Résultat.** La répartition n'a pas **perdu** d'argent. Elle en a donné aux premiers vieux, et elle envoie la facture à tous les autres, par petits bouts. C'est la dette sans papier dont nous parlions à la fin du chapitre 6.
+
+Et voilà pourquoi le changement n'est pas gratuit. Le jour où l'on arrête, il faut payer les derniers vieux : $T$ par jeune. Et ce que l'on économise ensuite vaut $T$ aussi. Le compte est **nul**. On peut choisir **qui** paie : les jeunes d'un coup, les vieux si l'on coupe, ou les suivants si l'on emprunte (@exr-gi-s2). On ne peut pas choisir que personne ne paie. Friedrich Breyer l'a démontré dans un cadre plus large [@Breyer1989].
+
+Il reste de vraies raisons de changer un système : des règles injustes, un âge de départ d'une autre époque, du travail découragé. Mais « cela rapporte plus » n'en est pas une.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.portrait nom="Maurice Allais" dates="1911–2010" lieux="Paris, Nantes" initiales="MA" image="images/portraits/allais.jpg" index="Allais, Maurice"}
+**Une petite fromagerie.** Maurice Allais naît à Paris. Ses parents tiennent une boutique de fromages. Son père part à la guerre en 1914. Il est fait prisonnier, et meurt en captivité en mars 1915. L'enfant a trois ans.
+
+**Premier.** Il entre à l'École polytechnique, et en sort premier en 1933. Il devient ingénieur des mines. Il apprend l'économie à peu près seul.
+
+**Les nuits.** De 1941 à 1948, il dirige un service administratif le jour, et il écrit le reste du temps. Il dit avoir travaillé au moins quatre-vingts heures par semaine. En 1947, *Économie et intérêt* contient des générations imbriquées, onze ans avant Samuelson, et une règle d'or, quatorze ans avant Phelps.
+
+**En français.** Presque personne ne le lit à l'étranger. Samuelson dira plus tard que, si ces livres avaient paru en anglais, une génération entière de théorie économique aurait pris un autre chemin.
+
+**Le pendule.** Il fait aussi de la physique, et observe un pendule pendant des éclipses. Il reçoit le prix Nobel d'économie en 1988. Il a soixante-dix-sept ans.
+
+**Lien avec le chapitre.** Tout le chapitre, ou presque, était dans son livre.
+
+::: {.plusloin}
+Voir @Allais1947 ; sur sa vie, son récit pour la Fondation Nobel [@AllaisNobel] ; sur l'histoire du modèle, @Weil2008.
+:::
+:::
+
+## Ce qui résiste {#sec-gi-resiste}
+
+### Et la famille ?
+
+Yamina n'a pas que sa pension. Elle a trois enfants. Pendant des siècles, la retraite, c'était eux. C'est aussi une répartition, à l'intérieur d'une maison.
+
+```{=latex}
+\needspace{23\baselineskip}
+```
+
+::: {.vivante titre="Quand la pension arrive, que fait la famille ?"}
+**L'épargne.** En 1992, l'Italie réduit d'un coup les pensions futures, mais pas pour tout le monde. Orazio Attanasio et Agar Brugiavini comparent les gens touchés et les autres. Ceux qui perdent une part de leur pension épargnent **plus**, surtout entre $35$ et $45$ ans. Le mécanisme de la @prp-gi-capital existe donc.
+
+**Les enfants qui aident.** Au début des années 1990, l'Afrique du Sud étend une pension de vieillesse aux familles noires. Robert Jensen regarde les enfants partis travailler en ville. Pour un rand de pension, ils envoient environ un quart de rand de **moins**. Une part de la pension est donc allée aux enfants.
+
+**Les petits-enfants.** Plus d'un petit enfant noir sur quatre vit alors avec une personne qui reçoit la pension. Esther Duflo regarde leur poids et leur taille, qui gardent la trace de ce qu'ils ont mangé. Quand c'est une **femme** qui reçoit la pension, les petites filles se portent nettement mieux. Quand c'est un homme, elle ne trouve pas cet effet.
+
+**Ce qu'on en conclut.** Une pension n'entre pas chez une personne. Elle entre dans une **famille**, qui la partage.
+
+::: {.plusloin}
+Voir @AttanasioBrugiavini2003, @Jensen2004 et @Duflo2003.
+:::
+:::
+
+::: {.critique titre="Y a-t-il des pays qui ont trop de capital ?"}
+**Le test.** En 1989, Andrew Abel et ses coauteurs comparent, dans sept pays riches, ce que le capital rapporte et ce que l'on y investit. Il rapporte plus, partout. Conclusion : pas d'excès [@AbelEtAl1989].
+
+**Trente ans après.** François Geerolf reprend le test, avec d'autres données sur la terre et sur les revenus des indépendants. Il ne trouve plus **aucun** pays riche où le test réussit. Le Japon et la Corée du Sud auraient trop de capital [@Geerolf2018].
+
+**Ce qui reste ouvert.** Le résultat dépend de ce que l'on compte. Le loyer d'une terre est-il un revenu du capital ? Le revenu d'un boulanger est-il un salaire, ou un profit ? Le théorème est sûr. Savoir où nous sommes ne l'est pas. Le second travail n'est pas, à notre connaissance, publié dans une revue.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie, combien pour un ? {#sec-gi-algerie}
+
+### D'où vient le chiffre cinq ?
+
+En décembre 2026, le ministre du Travail rappelle un nombre devant les députés : il y a $2{,}2$ cotisants pour un retraité. Et l'on ajoute toujours : « il en faudrait cinq » [@Algerie3602026]. Pourquoi cinq ?
+
+Écrivons qu'une caisse est à l'équilibre. Il y a $\rho$ cotisants par retraité. Chacun verse une part $\tau$ de son salaire. La pension moyenne est une part $\mu$ du salaire moyen :
+$$\tau \times \rho = \mu .$$
+
+::: {.donnees titre="Les règles et les nombres"}
+
+| | Valeur | Source |
+|:--|--:|:--|
+| Cotisation pour la retraite, part du salaire | $18{,}25\,\%$ | Cleiss, 2024 |
+| Pension la plus haute, part du salaire de référence | $80\,\%$ | loi de 1983 |
+| Cotisants pour un retraité | $2{,}2$ | CNR, 2026 |
+| Pensions versées chaque mois, en milliards de dinars | $162$ | CNR, 2026 |
+| Personnes qui reçoivent une pension, en millions | $3{,}5$ | CNR, 2026 |
+
+: La retraite des salariés en Algérie {#tbl-gi-regles tbl-colwidths="[56,18,26]"}
+
+Sources : @Cleiss2024, @ISSA2026 ; les chiffres de la Caisse nationale des retraites (CNR) sont ceux de son directeur général, cités par la presse [@MaghrebEmergent2026].
+:::
+
+::: {#exm-gi-cinq}
+## Le chiffre cinq, à la main
+
+Avec $2{,}2$ cotisants, quelle pension moyenne la cotisation peut-elle payer ? Combien faut-il de cotisants pour payer $80\,\%$ du salaire ?
+:::
+
+**Résolution.** $0{,}1825 \times 2{,}2 = 0{,}40$ : une pension de $40\,\%$ du salaire moyen. Pour $80\,\%$ : $0{,}80/0{,}1825 = 4{,}4$ cotisants.
+
+**Résultat.** Voilà l'origine probable du « cinq ». Ce n'est pas une loi de la nature. C'est le quotient d'une promesse par une cotisation. Avec une pension moyenne de $60\,\%$, il en faudrait $3{,}3$. Aujourd'hui, l'écart est payé par l'État : c'est une part du déficit du chapitre 6.
+
+### Un nombre qui se fabrique
+
+Peut-on atteindre cinq ? Suivons les gens. Chaque année, le nombre de cotisants grandit de $h$. Une part $a$ des cotisants part à la retraite, et une part $b$ des retraités meurt :
+$$\begin{pmatrix} C' \\ V' \end{pmatrix} = \begin{pmatrix} 1 + h & 0 \\ a & 1 - b \end{pmatrix} \begin{pmatrix} C \\ V \end{pmatrix} .$$
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#prp-gi-cinq}
+## Le nombre de cotisants par retraité
+
+Si $h + b > 0$, le nombre de cotisants par retraité tend vers
+$$\rho^* = \frac{h + b}{a} ,$$
+d'où qu'il parte.
+:::
+
+::: {.proof}
+Les valeurs propres sont $1 + h$ et $1 - b$. La première est la plus grande, car $h + b > 0$. À long terme, on suit donc son vecteur propre. Il vérifie $a\,C + (1 - b)\,V = (1 + h)\,V$, soit $C/V = (h + b)/a$.
+:::
+
+::: {#exm-gi-matrice}
+## Combien d'emplois ?
+
+On cotise environ quarante ans, donc $a = 2{,}5\,\%$. On reçoit une pension environ vingt ans, donc $b = 5\,\%$. Que devient $\rho^*$ si l'emploi déclaré grandit de $0$, $1$ ou $3\,\%$ par an ? Quel rythme faut-il pour cinq ?
+:::
+
+**Résolution.** $\rho^* = 5/2{,}5 = 2$. Puis $6/2{,}5 = 2{,}4$. Puis $8/2{,}5 = 3{,}2$. Pour cinq : $h = 5 \times 2{,}5 - 5 = 7{,}5\,\%$.
+
+**Résultat.** Il faudrait que l'emploi déclaré grandisse de $7{,}5\,\%$ par an, **pour toujours**. Il doublerait tous les dix ans. Aucun pays n'a fait cela longtemps. « Revenir à cinq » n'est donc pas un objectif. C'est le souvenir d'un pays jeune. Ces durées sont des ordres de grandeur, choisis par nous, et non des mesures.
+
+### Le pays est encore jeune
+
+On dit : « C'est le vieillissement. » Regardons (@fig-gi-algerie). En 2026, d'après les Nations unies, il y a **neuf** adultes de $15$ à $64$ ans pour une personne de $65$ ans ou plus. Et seulement $2{,}2$ cotisants pour un retraité.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-gi-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.19cm, y=0.33cm, font=\small]
+  \draw[axe] (0,0) -- (54,0); \draw[axe] (0,0) -- (0,15.8) node[above, xshift=36mm] {adultes de 15 à 64 ans pour une personne de 65 ans ou plus};
+  \foreach \k in {5,10,15} {\node[left] at (0,\k) {$\k$}; \draw[grisA!30, line width=0.3pt] (0,\k) -- (51,\k);}
+  \foreach \a in {2000,2010,2020,2030,2040,2050} \node[below] at (\a-2000,0) {\a};
+  \draw[bleuA, line width=1.5pt] (0,14.1) -- (22,10.2); \draw[bleuA, dashed, line width=1.5pt] (22,10.2) -- (26,9.0) -- (30,7.9) -- (40,5.7) -- (50,3.9);
+  \foreach \x/\y/\t in {0/14.1/{14{,}1},26/9.0/{9{,}0},40/5.7/{5{,}7},50/3.9/{3{,}9}} {\node[pt=bleuA] at (\x,\y) {}; \node[above right] at (\x,\y) {$\t$};}
+  \node[pt=rougeA] at (26,2.2) {}; \node[rougeA, right] at (27,2.2) {$2{,}2$ cotisants pour un retraité};
+  \draw[grisA, <->] (26,2.7) -- (26,8.5);
+\end{tikzpicture}
+```
+
+Deux mesures du même pays. En trait plein, les estimations. En pointillés, la projection moyenne des Nations unies. Source : ONU, révision 2024 [@ONU2024] ; CNR pour le point rouge.
+
+:::
+
+Pourquoi un tel écart ? Parce que la plupart des adultes ne cotisent **pas** à cette caisse. Faisons le compte. L'Algérie a $48$ millions d'habitants, dont $63{,}6\,\%$ ont de $15$ à $64$ ans : $30{,}5$ millions. S'il y a $2{,}2$ cotisants pour chacune des $3{,}5$ millions de pensions, cela fait $7{,}7$ millions de cotisants : **un adulte sur quatre**. Si l'on ne compte que les $2{,}2$ millions de pensions directes, c'est un sur six.
+
+Les autres étudient, restent à la maison, cherchent un emploi, travaillent à leur compte avec une autre caisse, ou travaillent sans être déclarés.
+
+::: {#exm-gi-2050}
+## 2050, si rien ne change
+
+De 2026 à 2050, le nombre de vieux pour $100$ adultes passe de $11{,}1$ à $25{,}7$. Si la part des adultes qui cotisent et celle des vieux qui reçoivent ne changent pas, que devient le nombre de cotisants par retraité ?
+:::
+
+**Résolution.** Il suit le nombre d'adultes par vieux : $2{,}2 \times \dfrac{11{,}1}{25{,}7} = 0{,}95$.
+
+**Résultat.** Moins d'**un** cotisant par retraité. Ce n'est pas une prévision, car beaucoup de choses peuvent changer. C'est la taille du mur.
+
+::: {.interpretation}
+**Ce que cela apprend.** Le déficit d'aujourd'hui ne vient pas surtout de l'âge : le pays est jeune. Il vient de l'emploi, déclaré ou non, et des règles. Le vieillissement, lui, est **devant** nous. L'Algérie a donc un avantage rare : elle connaît la date du problème.
+
+**La marge.** Si un adulte sur deux cotisait, au lieu d'un sur quatre, le nombre doublerait. Un emploi déclaré de plus, surtout pour une femme, aide deux fois : il paie des pensions, et il donne un droit.
+
+**Ce que cela ne dit pas.** Une nouvelle personne qui cotise aujourd'hui sera un retraité demain. Déclarer l'emploi gagne du temps, une génération environ. Il ne remplace pas le choix, qui n'a que quatre réponses : cotiser plus, recevoir moins, partir plus tard, ou faire payer l'impôt. Le modèle les compare. Il ne choisit pas.
+:::
+
+::: {.attention titre="Un déficit, plusieurs chiffres"}
+Le déficit de la CNR est donné, selon les années et les sources, entre $300$ et $720$ milliards de dinars. En janvier 2025, la caisse disait l'avoir réduit de moitié, à $300$. Nous n'avons pas trouvé de compte publié qui permette de trancher. Nous ne l'utilisons donc pas.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-gi-code}
+
+Les calculs sont faits. Le premier code fait vivre dix générations, et crée la retraite à la quatrième. Il ne connaît pas la @prp-gi-capital : il cherche l'épargne par essais.
+
+### En R
+
+```{r}
+#| label: gi-generations-r
+al <- 1/3; be <- 1/2; N <- 1.5; A <- 180 / (80/3)^al
+demain <- function(k, tau, tau2) {      # capital de demain, par essais
+  w <- (1 - al) * A * k^al
+  ecart <- function(k2) {
+    y2 <- A * k2^al; R2 <- al * y2 / k2
+    s <- N * k2                          # ce que les jeunes doivent placer
+    jeune <- (1 - tau) * w - s
+    vieux <- R2 * s + N * tau2 * (1 - al) * y2
+    vieux - be * R2 * jeune }            # Euler : doit valoir zéro
+  uniroot(ecart, c(1e-6, (1 - tau) * w / N - 1e-9), tol = 1e-10)$root }
+k <- 80/3; tau <- c(rep(0, 3), rep(.125, 8))
+for (t in 1:10) k[t + 1] <- demain(k[t], tau[t], tau[t + 1])
+round(rbind(capital = k, salaire = (1 - al) * A * k^al), 1)
+```
+
+La troisième génération ne cotise pas encore. Mais elle sait qu'elle recevra une pension. Elle place déjà moins, et le capital commence à baisser.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: gi-passage-python
+import numpy as np
+
+T, N, R = 12, 1.5, 2.25                      # le cadeau du premier jour
+perte = [(N / R)**t * (T - N * T / R) for t in range(60)]
+print("somme des pertes :", round(sum(perte), 6))
+
+def ratio(h, a=.025, b=.05, ans=300):        # cotisants par retraité
+    M = np.array([[1 + h, 0], [a, 1 - b]])
+    x = np.array([2.2, 1.])
+    for _ in range(ans):
+        x = M @ x; x = x / x[1]
+    return round(float(x[0]), 2)
+print({h: ratio(h) for h in (0, .01, .03, .075)})
+
+vieux = np.array([11.1, 12.6, 17.5, 25.7])   # ONU : 2026, 2030, 2040, 2050
+print((2.2 * vieux[0] / vieux).round(2))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-gi-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Combien place un jeune ? | la part $\beta/(1 + \beta)$ de son salaire | goûts en logarithme | @thm-gi-palier |
+| Un marché libre peut-il accumuler trop ? | oui, si $R < 1 + n$ | des gens naissent toujours | @thm-gi-trop |
+| Répartir ou placer ? | répartir si $(1 + n)(1 + g) > R$ | prix donnés | @thm-gi-aaron |
+| Que fait la répartition au capital ? | elle le réduit | pays fermé | @prp-gi-capital |
+| Peut-on changer sans que personne ne paie ? | non : le compte est nul | $R > 1 + n$ | @thm-gi-passage |
+| D'où vient le nombre de cotisants par retraité ? | $(h + b)/a$ | rythmes constants | @prp-gi-cinq |
+
+: Les résultats du chapitre et leurs conditions {#tbl-gi-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Le capital d'un pays, c'est l'épargne de ses jeunes.
+- Des gens raisonnables, sur des marchés parfaits, peuvent accumuler trop.
+- Le rendement d'une retraite par répartition, ce sont les enfants et leurs salaires.
+- Changer de système ne crée pas d'argent. Cela change qui paie.
+- En Algérie, le problème d'aujourd'hui est l'emploi. Celui de demain est l'âge.
+:::
+
+**Retour au problème.** Nadia avait raison : c'est elle qui paie Yamina. Yamina avait raison aussi. Elle a payé le vieux boulanger, et une promesse lui a été faite. Ce n'est pas de l'argent, c'est un **droit**. Il vaut ce que vaut la parole d'un pays. Et Nadia ? Ses payeurs sont à l'école, ou pas encore nés. Sa retraite dépend moins d'une caisse que de ce qu'ils sauront faire, et de l'emploi qu'on leur donnera.
+
+**Ce qui n'est pas établi.** Notre modèle a deux âges et des périodes de trente ans. C'est assez pour comprendre, et trop peu pour mesurer. Dans la vie, on décide chaque mois, on se trompe, et l'avenir surprend. Peut-on réunir en un seul modèle les choix de Samia, les machines de Solow et le hasard ? C'est ce que fait la macroéconomie dynamique. Le chapitre 8 ouvre la porte.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-gi-questions}
+
+1. « Ma pension, c'est l'argent que j'ai cotisé. » Que répondre à Yamina, sans la fâcher ?
+2. Dans le modèle, un vieux ne laisse rien. Que se passerait-il si tous laissaient beaucoup ?
+3. Pourquoi un pays peut-il avoir trop de machines, alors que personne ne se trompe ?
+4. Un pays a une forte croissance et une population jeune. Quel système lui rapporte le plus ? Et cinquante ans après ?
+5. Qui a gagné, le jour où l'on a créé la retraite par répartition ?
+6. L'Algérie est un pays jeune. Pourquoi sa caisse de retraite est-elle en déficit ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Que cet argent a payé d'autres pensions. En échange, elle a reçu un droit, et ce droit est vrai.
+2. Les générations seraient liées comme une seule famille qui vit toujours. On retrouverait le chapitre 5, et la date des impôts ne compterait plus.
+3. Parce qu'on place pour manger quand on sera vieux, même si le placement rend peu. Il manque un accord avec ceux qui ne sont pas nés.
+4. La répartition, si la croissance dépasse le rendement. Cinquante ans après, la population a vieilli, et l'inégalité peut changer de sens.
+5. Les premiers vieux. Ils ont reçu sans avoir cotisé.
+6. Parce que peu d'adultes cotisent, et parce que les pensions promises dépassent ce que la cotisation peut payer.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-gi-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-gi-t1}
+## Une petite boutique quand on est vieux
+
+Un vieux gagne encore $e$ en tenant une petite boutique. Trouver son épargne quand il était jeune, avec les goûts du chapitre. Le rendement $R$ compte-t-il maintenant ?
+:::
+
+**Solution.** On cherche le maximum de $\ln(w - s) + \beta \ln(R\,s + e)$. La dérivée donne $R\,s + e = \beta R\,(w - s)$, donc $s = \dfrac{\beta}{1 + \beta}\,w - \dfrac{1}{1 + \beta}\,\dfrac{e}{R}$. Oui : si $R$ monte, $e/R$ baisse, et l'on épargne plus. La formule simple du @thm-gi-palier vient de deux hypothèses à la fois : le logarithme, et rien à gagner quand on est vieux.
+
+::: {#exr-gi-t2}
+## Une guerre ne se voit plus
+
+Dans le @thm-gi-palier, montrer que $k_t/k^* = (k_0/k^*)^{\alpha^t}$. Combien de générations faut-il pour que l'écart de logarithme soit divisé par $100$, si $\alpha = 1/3$ ?
+:::
+
+**Solution.** $\ln(k_t/k^*) = \alpha^t \ln(k_0/k^*)$, par récurrence. On cherche $3^t = 100$ : $t = \ln 100/\ln 3 = 4{,}2$. Cinq générations, soit un siècle et demi.
+
+::: {#exr-gi-t3}
+## À quelle condition a-t-on trop ?
+
+Montrer que $R^* < 1 + n$ si et seulement si $\beta > \dfrac{\alpha}{1 - 2\alpha}$, quand $\alpha < 1/2$. Qu'arrive-t-il si $\alpha \geq 1/2$ ? Que faut-il pour $\alpha = 1/3$ ?
+:::
+
+**Solution.** $\alpha\,(1 + \beta) < \beta\,(1 - \alpha)$ s'écrit $\alpha < \beta\,(1 - 2\alpha)$. Si $\alpha \geq 1/2$, c'est impossible : il n'y a jamais trop de capital. Pour $\alpha = 1/3$, il faut $\beta > 1$, donc aimer demain **plus** qu'aujourd'hui. Avec ces hypothèses, l'excès est un cas possible, mais pas le plus courant. La taille des familles ne compte pas dans la condition : $n$ a disparu.
+
+::: {#exr-gi-t4}
+## Une caisse qui place ne change rien
+
+L'État prend une cotisation $T$ à chaque jeune, la place au taux du marché, et lui rend $R\,T$ quand il est vieux. Montrer que, si $T \leq \dfrac{\beta}{1 + \beta}\,w$, ni sa consommation ni le capital du pays ne changent. Que se passe-t-il si $T$ est plus grand ?
+:::
+
+**Solution.** Il choisit $s$ pour rendre le plus grand possible $\ln(w - T - s) + \beta \ln\bigl(R\,(s + T)\bigr)$. Seule la somme $s + T$ compte, et son meilleur niveau est $\frac{\beta}{1 + \beta}\,w$. Il place donc $T$ de moins lui-même. L'épargne totale est la même. Si $T$ dépasse ce niveau et qu'il ne peut pas emprunter, il est **forcé** d'épargner plus qu'il ne veut, et le capital monte. C'est le contraire de la répartition.
+
+::: {#exr-gi-t5}
+## Une dette ou une retraite
+
+L'État ne crée pas de retraite. Il donne $(1 + n)\,T$ à chaque vieux du premier jour, en empruntant $T$ à chaque jeune. Ensuite, il garde toujours une dette de $T$ par jeune, et règle le reste par un impôt sur les **vieux**. Calculer cet impôt. Montrer que chaque génération est exactement dans la même situation qu'avec une répartition.
+:::
+
+**Solution.** Un jeune prête $T$ et attend $R\,T$. L'État emprunte $(1 + n)\,T$ aux nouveaux jeunes, par vieux. Il manque $R\,T - (1 + n)\,T$ : c'est l'impôt par vieux. Le vieux reçoit donc net $R\,T - \bigl(R - (1 + n)\bigr)\,T = (1 + n)\,T$. Il a donné $T$ jeune, et reçu $(1 + n)\,T$ vieux : c'est la répartition. La retraite **est** une dette publique, mais personne ne l'inscrit dans les comptes.
+
+::: {#exr-gi-t6}
+## Quand le salaire grandit aussi
+
+Refaire le @thm-gi-passage quand le salaire et la cotisation sont multipliés par $1 + g$ à chaque génération. À quelle condition la somme des pertes est-elle encore égale au cadeau du premier jour ?
+:::
+
+**Solution.** On pose $x = (1 + n)(1 + g)/R$. La génération $t$ cotise $T\,(1 + g)^t$ et perd $T\,(1 + g)^t\,(1 - x)$ par personne. En dinars du premier jour, et par jeune de ce jour, cela fait $x^t\,T\,(1 - x)$. La somme est $T$ si $x < 1$, c'est-à-dire si $R > (1 + n)(1 + g)$. Sinon, la série ne converge pas, et personne ne perd : on retrouve l'inégalité d'Aaron.
+
+::: {#exr-gi-t7}
+## Pourquoi un billet vaut quelque chose
+
+Rien ne se garde d'une période à l'autre. Un jeune a $w$ de pain, un vieux n'a rien. Le premier jour, chaque vieux possède un billet. On suppose que le nombre de billets ne change jamais. Un jeune vend du pain contre des billets, et rachète du pain quand il est vieux. Montrer que la valeur d'un billet peut grandir de $1 + n$ à chaque période, et trouver ce que chacun mange. Que se passe-t-il si l'on croit que le billet ne vaudra plus rien demain ?
+:::
+
+**Solution.** Si le billet gagne $1 + n$, c'est comme un placement de rendement $R = 1 + n$. Chaque jeune vend $\frac{\beta}{1 + \beta}\,w$ de pain. Il y a $1 + n$ fois plus de jeunes à chaque période, donc $1 + n$ fois plus de pain contre le même nombre de billets : la valeur du billet monte bien de $1 + n$. Le jeune mange $\frac{w}{1 + \beta}$, et le vieux $(1 + n)\,\frac{\beta}{1 + \beta}\,w$. Si l'on croit que le billet ne vaudra rien demain, personne ne l'accepte aujourd'hui. Il ne vaut rien, et les vieux ne mangent pas. Les deux avenirs sont possibles, comme les deux lundis du chapitre 6.
+
+::: {#exr-gi-t8}
+## Partir plus tard
+
+On travaille $L$ années et l'on reçoit une pension $V$ années. La population et le salaire ne grandissent pas, et personne ne meurt avant. Quelle pension $\mu$, en part du salaire, une cotisation $\tau$ peut-elle payer ? On travaille une année de plus, sans vivre plus longtemps. De combien $\mu$ monte-t-elle, en pourcentage ? Calculer pour $L = 40$ et $V = 20$.
+:::
+
+**Solution.** Il y a $\rho = L/V$ cotisants par retraité, donc $\mu = \tau L/V$. Après : $\mu' = \tau\,\dfrac{L + 1}{V - 1}$. Le rapport est $\dfrac{L + 1}{L} \cdot \dfrac{V}{V - 1} = \dfrac{41}{40} \cdot \dfrac{20}{19} = 1{,}079$. Une année fait près de $8\,\%$. Elle compte deux fois : une année de cotisation en plus, une année de pension en moins. Elle ne pèse pas de la même façon sur un maçon et sur un professeur.
+
+::: {#exr-gi-t9}
+## Combien de temps avant de voir ?
+
+Dans la @prp-gi-cinq, on note $v = V/C$ le nombre de retraités par cotisant. Montrer que l'écart de $v$ à sa limite est multiplié chaque année par $\dfrac{1 - b}{1 + h}$. Calculer le temps qu'il faut pour diviser l'écart par deux, si $b = 5\,\%$ et $h = 1\,\%$.
+:::
+
+**Solution.** $v' = \dfrac{a\,C + (1 - b)\,V}{(1 + h)\,C} = \dfrac{a}{1 + h} + \dfrac{1 - b}{1 + h}\,v$. C'est une suite de pente $\dfrac{1 - b}{1 + h}$, et son point fixe est $a/(h + b)$. Ici : $0{,}95/1{,}01 = 0{,}941$, et $\ln 2/{-\ln 0{,}941} = 11$ ans. Une réforme de l'emploi se voit dans les comptes de la caisse après une bonne dizaine d'années. Les ministres changent plus vite.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-gi-n1}
+## Une vie
+
+$w = 90$, $\beta = 0{,}8$, $R = 2$. Calculer l'épargne et les deux consommations. Vérifier l'équation d'Euler $c^V = \beta R\,c^J$.
+:::
+
+**Solution.** $s = 90 \times 0{,}8/1{,}8 = 40$. Il mange $50$, puis $80$. Et $0{,}8 \times 2 \times 50 = 80$.
+
+::: {#exr-gi-n2}
+## Assez ou trop ?
+
+Calculer $R^*$ et conclure : (a) $\alpha = 0{,}3$, $\beta = 0{,}6$, $1 + n = 1{,}2$ ; (b) $\alpha = 0{,}2$, $\beta = 0{,}9$, $1 + n = 1{,}4$.
+:::
+
+**Solution.** (a) $1{,}2 \times \dfrac{0{,}3 \times 1{,}6}{0{,}6 \times 0{,}7} = 1{,}37 > 1{,}2$ : pas d'excès. (b) $1{,}4 \times \dfrac{0{,}2 \times 1{,}9}{0{,}9 \times 0{,}8} = 0{,}74 < 1{,}4$ : trop de capital.
+
+::: {#exr-gi-n3}
+## Trente ans, par an
+
+La population grandit de $1\,\%$ par an, le salaire de $1{,}5\,\%$, et un placement rend $4\,\%$. Que devient un dinar en trente ans, dans chaque système ? Et si le placement ne rend que $2\,\%$ ?
+:::
+
+**Solution.** Répartition : $(1{,}01 \times 1{,}015)^{30} = 2{,}11$. Capitalisation : $1{,}04^{30} = 3{,}24$. À $2\,\%$ : $1{,}81$. L'ordre s'inverse.
+
+::: {#exr-gi-n4}
+## Le cadeau du premier jour
+
+$T = 20$, $1 + n = 1{,}2$, $R = 2$. Calculer la pension, la perte de chaque génération, et la somme.
+:::
+
+**Solution.** Pension : $24$, qui vaut $12$ aujourd'hui. Perte : $8$. Puis $x = 0{,}6$, et $8/0{,}4 = 20$.
+
+::: {#exr-gi-n5}
+## Une cotisation plus forte
+
+Dans le fil rouge, calculer $m$ pour $\tau = 20\,\%$. De combien le capital et le salaire du palier baissent-ils ?
+:::
+
+**Solution.** $m = \dfrac{0{,}8}{1 + 0{,}2 \times 4/3} = 0{,}632$. Le capital est multiplié par $0{,}632^{1{,}5} = 0{,}50$ : il baisse de moitié. Le salaire est multiplié par $0{,}632^{0{,}5} = 0{,}79$ : il baisse de $21\,\%$.
+
+::: {#exr-gi-n6}
+## Trois boutons
+
+Une caisse a trois cotisants par retraité et une cotisation de $20\,\%$. Quelle pension paie-t-elle ? Le nombre tombe à deux. Quelle nouvelle pension, si la cotisation ne change pas ? Quelle cotisation, si la pension ne change pas ?
+:::
+
+**Solution.** $60\,\%$ du salaire. Puis $40\,\%$. Ou une cotisation de $30\,\%$.
+
+::: {#exr-gi-n7}
+## Une année de la caisse
+
+Il y a $8$ millions de cotisants et $3{,}5$ millions de retraités. $h = 2\,\%$, $a = 2{,}5\,\%$, $b = 5\,\%$. Calculer les deux nombres et leur rapport un an après. Vers quoi tend le rapport ?
+:::
+
+**Solution.** $8{,}16$, et $0{,}2 + 3{,}325 = 3{,}525$. Le rapport passe de $2{,}29$ à $2{,}31$. Il tend vers $7/2{,}5 = 2{,}8$. La direction est bonne. La vitesse est celle d'une barque.
+
+::: {#exr-gi-n8}
+## La pension moyenne
+
+La CNR verse $162$ milliards de dinars par mois à $3{,}5$ millions de personnes. Calculer la pension moyenne. Combien cela fait-il par an, en part du PIB de 2025 ($37\,775$ milliards) ?
+:::
+
+**Solution.** $162\,000/3{,}5 = 46\,300$ dinars par mois. Par an : $1\,944$ milliards, soit $5{,}1\,\%$ du PIB. (Les pensions datent de 2026 : c'est un ordre de grandeur.)
+
+::: {#exr-gi-n9}
+## Tenir jusqu'en 2050
+
+Avec les nombres de l'@exm-gi-2050, par combien faut-il multiplier la part des adultes qui cotisent pour garder $2{,}2$ cotisants par retraité en 2050 ? Si un adulte sur quatre cotise aujourd'hui, est-ce possible ?
+:::
+
+**Solution.** Par $25{,}7/11{,}1 = 2{,}3$. Il faudrait que $58\,\%$ des adultes cotisent. C'est haut, mais des pays le font. Cela ne ferait que garder le rapport d'aujourd'hui, qui ne suffit déjà pas.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-gi-s1}
+## Sujet A : juste assez
+
+Dans un pays, $\alpha = \tfrac{1}{3}$, $\beta = 1$ et $1 + n = 1{,}25$. Au palier, le salaire est de $150$.
+
+1. Calculer l'épargne d'un jeune, le capital par jeune et le rendement.
+2. Le pays a-t-il trop de capital ? Que dit la règle d'or ?
+3. Démontrer que le rendement du palier est $(1 + n)\,\dfrac{\alpha\,(1 + \beta)}{\beta\,(1 - \alpha)}$.
+4. Les gens deviennent plus pressés : $\beta = 0{,}5$. Calculer le nouveau rendement. De combien le capital du palier baisse-t-il ?
+5. « Ce pays devrait passer à la répartition. » Répondre en trois lignes, avant et après la question 4.
+:::
+
+**Solution.**
+
+1. $s = 75$, $k = 75/1{,}25 = 60$. Le produit est $225$, le capital reçoit $75$, et $R = 1{,}25$.
+2. $R = 1 + n$ : ni trop, ni trop peu. C'est exactement la règle d'or.
+3. C'est la preuve du @thm-gi-palier.
+4. $R = 1{,}25 \times 1{,}5 = 1{,}875$. L'épargne passe de $1/2$ à $1/3$ du salaire : $B$ est multiplié par $2/3$, et $k^*$ par $(2/3)^{1{,}5} = 0{,}544$. Il baisse de $46\,\%$.
+5. Avant : un dinar rend $1{,}25$ dans les deux systèmes, donc la répartition ne gagne rien, et elle réduit le capital. Après : elle rend moins que le placement, et elle réduit un capital déjà trop bas. Elle ferait un cadeau aux vieux d'aujourd'hui, payé par tous les autres. On peut le vouloir, s'ils sont pauvres. Mais il faut le dire.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#exr-gi-s2}
+## Sujet B : le passage
+
+Une répartition prend $30$ à chaque jeune. $1 + n = 1{,}2$ et $R = 1{,}8$, pour toujours.
+
+1. Calculer la pension, et la perte de chaque génération.
+2. Démontrer que la somme des pertes vaut $30$ par jeune du premier jour. Qui les a reçus ?
+3. On arrête le système. Les jeunes placent leurs $30$. Qui paie les derniers vieux, et combien ?
+4. L'État emprunte cette somme. Il veut ensuite garder une dette de $30$ par jeune, et fait payer le reste aux jeunes de chaque génération suivante. Combien chacun paie-t-il ?
+5. Calculer la valeur de tous ces impôts en dinars du jour de la réforme. Conclure en trois lignes.
+:::
+
+**Solution.**
+
+1. Pension : $36$, qui vaut $20$ aujourd'hui. Perte : $10$.
+2. $x = 1{,}2/1{,}8 = 2/3$, et $10 \times 3 = 30$. Les vieux du premier jour, qui n'avaient pas cotisé.
+3. Il faut $36$ par vieux, donc $30$ par jeune. Ce sont les vieux si l'on ne paie pas, les jeunes s'ils paient deux fois, ou les suivants si l'on emprunte.
+4. À la période suivante, la dette est de $30 \times 1{,}8 = 54$ par ancien jeune, donc $54/1{,}2 = 45$ par nouveau jeune. On en garde $30$. Chacun paie $15$.
+5. $15 \times \Bigl(\tfrac{2}{3} + \tfrac{4}{9} + \dots\Bigr) = 15 \times 2 = 30$. C'est exactement la dette du premier jour. La réforme a transformé une dette sans papier en une dette écrite. Elle n'a enrichi personne. Elle a seulement épargné les jeunes du jour, et chargé les suivants.
