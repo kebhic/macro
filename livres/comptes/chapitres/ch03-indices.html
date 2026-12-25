@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,51 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-ip" id="toc-ouverture-ip" class="nav-link active" data-scroll-target="#ouverture-ip">Le problème : neuf virgule quatre</a></li>
+  <li><a href="#sec-ip-etal" id="toc-sec-ip-etal" class="nav-link" data-scroll-target="#sec-ip-etal"><span class="header-section-number">3.1</span> L’étal : moyenner des étiquettes</a>
+  <ul class="collapse">
+  <li><a href="#trois-marchands-trois-réponses" id="toc-trois-marchands-trois-réponses" class="nav-link" data-scroll-target="#trois-marchands-trois-réponses"><span class="header-section-number">3.1.1</span> Trois marchands, trois réponses</a></li>
+  <li><a href="#le-test-de-laller-retour" id="toc-le-test-de-laller-retour" class="nav-link" data-scroll-target="#le-test-de-laller-retour"><span class="header-section-number">3.1.2</span> Le test de l’aller-retour</a></li>
+  </ul></li>
+  <li><a href="#sec-ip-etages" id="toc-sec-ip-etages" class="nav-link" data-scroll-target="#sec-ip-etages"><span class="header-section-number">3.2</span> Les étages : du produit au total</a></li>
+  <li><a href="#sec-ip-remplacer" id="toc-sec-ip-remplacer" class="nav-link" data-scroll-target="#sec-ip-remplacer"><span class="header-section-number">3.3</span> Le paquet : quand le produit change</a>
+  <ul class="collapse">
+  <li><a href="#même-prix-moins-de-biscuits" id="toc-même-prix-moins-de-biscuits" class="nav-link" data-scroll-target="#même-prix-moins-de-biscuits"><span class="header-section-number">3.3.1</span> Même prix, moins de biscuits</a></li>
+  </ul></li>
+  <li><a href="#sec-ip-saisons" id="toc-sec-ip-saisons" class="nav-link" data-scroll-target="#sec-ip-saisons"><span class="header-section-number">3.4</span> La saison : un mois n’est pas l’autre</a>
+  <ul class="collapse">
+  <li><a href="#un-mystère-dans-le-tableau" id="toc-un-mystère-dans-le-tableau" class="nav-link" data-scroll-target="#un-mystère-dans-le-tableau"><span class="header-section-number">3.4.1</span> Un mystère dans le tableau</a></li>
+  </ul></li>
+  <li><a href="#sec-ip-poids" id="toc-sec-ip-poids" class="nav-link" data-scroll-target="#sec-ip-poids"><span class="header-section-number">3.5</span> Les poids : un vieux panier penche</a>
+  <ul class="collapse">
+  <li><a href="#le-choix-que-lon-ne-voit-pas" id="toc-le-choix-que-lon-ne-voit-pas" class="nav-link" data-scroll-target="#le-choix-que-lon-ne-voit-pas"><span class="header-section-number">3.5.1</span> Le choix que l’on ne voit pas</a></li>
+  </ul></li>
+  <li><a href="#sec-ip-algerie" id="toc-sec-ip-algerie" class="nav-link" data-scroll-target="#sec-ip-algerie"><span class="header-section-number">3.6</span> Application : Alger, neuf ou six ?</a>
+  <ul class="collapse">
+  <li><a href="#refaire-le-nombre-de-la-radio" id="toc-refaire-le-nombre-de-la-radio" class="nav-link" data-scroll-target="#refaire-le-nombre-de-la-radio"><span class="header-section-number">3.6.1</span> Refaire le nombre de la radio</a></li>
+  <li><a href="#la-moitié-du-panier" id="toc-la-moitié-du-panier" class="nav-link" data-scroll-target="#la-moitié-du-panier"><span class="header-section-number">3.6.2</span> La moitié du panier</a></li>
+  <li><a href="#changer-les-poids" id="toc-changer-les-poids" class="nav-link" data-scroll-target="#changer-les-poids"><span class="header-section-number">3.6.3</span> Changer les poids</a></li>
+  </ul></li>
+  <li><a href="#sec-ip-code" id="toc-sec-ip-code" class="nav-link" data-scroll-target="#sec-ip-code"><span class="header-section-number">3.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">3.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">3.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-ip-synthese" id="toc-sec-ip-synthese" class="nav-link" data-scroll-target="#sec-ip-synthese"><span class="header-section-number">3.8</span> Synthèse</a></li>
+  <li><a href="#sec-ip-questions" id="toc-sec-ip-questions" class="nav-link" data-scroll-target="#sec-ip-questions"><span class="header-section-number">3.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-ip-exercices" id="toc-sec-ip-exercices" class="nav-link" data-scroll-target="#sec-ip-exercices"><span class="header-section-number">3.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">3.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">3.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">3.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +310,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Indices de prix</span></h1>
+<h1 class="title"><span id="sec-ip" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Indices de prix</span></span></h1>
 </div>
 
 
@@ -200,10 +327,833 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Comment mesurer la hausse des prix, si chacun achète autre chose ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« L’indice parle pour tout le monde. C’est pourquoi personne ne s’y reconnaît. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-ip" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-ip">Le problème : neuf virgule quatre</h2>
+<p>La radio annonce : en octobre 2026, à Alger, les prix ont monté de <span class="math inline">\(9{,}4\,\%\)</span> en un an.</p>
+<p>« Neuf ? dit Karim. La pomme de terre a pris soixante pour cent ! »</p>
+<p>« Neuf ? dit Samia. Mon loyer n’a pas bougé. »</p>
+<p>Nadia a la publication de l’Office national des statistiques sous les yeux. Huit pages de chiffres, avec tout : les poids, les indices, le prix du mouton et celui de la sardine. Elle pose un crayon sur la table.</p>
+<blockquote class="blockquote">
+<p><strong>Peut-on refaire ce <span class="math inline">\(9{,}4\)</span> à la main, et faut-il le croire ?</strong></p>
+</blockquote>
+<p>La réponse courte est : oui, et pas tout à fait. Ce chapitre part d’une étiquette sur un étal. Il monte, étage par étage, jusqu’au nombre de la radio. À chaque étage, quelqu’un a fait un <strong>choix</strong>. Le dernier choix est le plus grand, et il a vingt-six ans.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Trois étals.</strong> Un enquêteur relève le prix du kilo de tomates chez trois marchands. Le premier mois : <span class="math inline">\(60\)</span>, <span class="math inline">\(80\)</span> et <span class="math inline">\(100\)</span> dinars. Le mois suivant : <span class="math inline">\(90\)</span>, <span class="math inline">\(80\)</span> et <span class="math inline">\(80\)</span>.</p>
+<p><strong>Quatre produits.</strong> Une petite ville achète des pommes de terre, du mouton, un logement et des tickets de bus. Leurs indices sont <span class="math inline">\(200\)</span>, <span class="math inline">\(120\)</span>, <span class="math inline">\(101\)</span> et <span class="math inline">\(105\)</span>.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-ip-algerie" class="quarto-xref"><span>section 3.6</span></a> emploie l’indice n° 371 de l’Office national des statistiques (ONS).</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> <em>Macroéconomie 1</em> a défini l’indice, son panier et ses poids, et montré que chaque famille a son inflation. Ici, on <strong>fabrique</strong> l’indice. On verra ce que cette définition cachait.</p>
+<p><strong>Les moyens du chapitre.</strong> Une moyenne, un produit, une racine, une matrice <span class="math inline">\(2 \times 4\)</span>.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-ip-carte" class="quarto-xref">figure&nbsp;<span>3.1</span></a> donne le plan.</p>
+<div id="fig-ip-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ip-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/935be60c0d.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ip-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: Carte du chapitre. De l’étiquette d’un marchand au nombre de la radio.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1738</span> <span class="lieu">Paris</span>
+</div>
+<p>Nicolas Dutot compare deux époques en divisant une somme de prix par une autre. Vingt-six ans plus tard, l’Italien Carli fait autrement : la moyenne des hausses <span class="citation" data-cites="Diewert2021">(<a href="../references.html#ref-Diewert2021" role="doc-biblioref">Diewert, 2021</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1863</span> <span class="lieu">Londres</span>
+</div>
+<p>William Stanley Jevons cherche si l’or a perdu de sa valeur. Il prend une troisième moyenne, avec une <strong>racine</strong> <span class="citation" data-cites="Jevons1863">(<a href="../references.html#ref-Jevons1863" role="doc-biblioref">Jevons, 1863</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2000</span> <span class="lieu">Alger</span>
+</div>
+<p>L’ONS interroge <span class="math inline">\(12\,150\)</span> ménages sur leurs dépenses. Leurs réponses donnent encore, en 2026, les poids de l’indice algérien <span class="citation" data-cites="ONS371">(<a href="../references.html#ref-ONS371" role="doc-biblioref">Office national des statistiques, 2026</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2007</span> <span class="lieu">Buenos Aires</span>
+</div>
+<p>L’Argentine publie une inflation à laquelle beaucoup ne croient plus. Un chercheur ira lire les prix sur les sites des supermarchés <span class="citation" data-cites="Cavallo2013">(<a href="../references.html#ref-Cavallo2013" role="doc-biblioref">Cavallo, 2013</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2013</span> <span class="lieu">Londres</span>
+</div>
+<p>L’ancien indice britannique perd son label officiel. Son défaut principal : la moyenne de Carli <span class="citation" data-cites="Levell2015">(<a href="../references.html#ref-Levell2015" role="doc-biblioref">Levell, 2015</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-ip-etal" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sec-ip-etal"><span class="header-section-number">3.1</span> L’étal : moyenner des étiquettes</h2>
+<section id="trois-marchands-trois-réponses" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="trois-marchands-trois-réponses"><span class="header-section-number">3.1.1</span> Trois marchands, trois réponses</h3>
+<p>Tout commence par un enquêteur et son carnet. Trois marchands vendent des tomates. Personne ne sait combien chacun en vend. On a seulement les étiquettes.</p>
+<p>Comment dire, en un seul nombre, de combien « la tomate » a monté ? Il y a trois réponses honnêtes.</p>
+<div id="def-ip-elementaires" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 3.1 (Trois moyennes pour des étiquettes)</strong></span> On a <span class="math inline">\(n\)</span> prix, <span class="math inline">\(p_1, \dots, p_n\)</span> le premier mois et <span class="math inline">\(p'_1, \dots, p'_n\)</span> le second.</p>
+<ul>
+<li><strong>Dutot</strong> divise les prix moyens : <span class="math inline">\(D = \dfrac{p'_1 + \dots + p'_n}{p_1 + \dots + p_n}\)</span>.</li>
+<li><strong>Carli</strong> prend la moyenne des rapports : <span class="math inline">\(C = \dfrac{1}{n}\Bigl(\dfrac{p'_1}{p_1} + \dots + \dfrac{p'_n}{p_n}\Bigr)\)</span>.</li>
+<li><strong>Jevons</strong> prend la racine de leur produit : <span class="math inline">\(J = \Bigl(\dfrac{p'_1}{p_1} \times \dots \times \dfrac{p'_n}{p_n}\Bigr)^{1/n}\)</span>.</li>
+</ul>
+</div>
+<div id="exm-ip-tomates" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.1 (Un seul marché, trois hausses)</strong></span> (Le fil rouge.) Calculer les trois indices pour les tomates : <span class="math inline">\(60\)</span>, <span class="math inline">\(80\)</span>, <span class="math inline">\(100\)</span>, puis <span class="math inline">\(90\)</span>, <span class="math inline">\(80\)</span>, <span class="math inline">\(80\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> Dutot : <span class="math inline">\(250/240 = 1{,}042\)</span>. Carli : les rapports sont <span class="math inline">\(1{,}5\)</span> ; <span class="math inline">\(1\)</span> ; <span class="math inline">\(0{,}8\)</span>, et leur moyenne est <span class="math inline">\(1{,}10\)</span>. Jevons : <span class="math inline">\((1{,}5 \times 1 \times 0{,}8)^{1/3} = 1{,}2^{1/3} = 1{,}063\)</span>.</p>
+<p><strong>Résultat.</strong> La tomate a monté de <span class="math inline">\(4\)</span>, de <span class="math inline">\(6\)</span> ou de <span class="math inline">\(10\,\%\)</span>. Personne n’a menti. Personne n’a changé une étiquette. On a seulement changé de <strong>moyenne</strong>.</p>
+</section>
+<section id="le-test-de-laller-retour" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="le-test-de-laller-retour"><span class="header-section-number">3.1.2</span> Le test de l’aller-retour</h3>
+<p>Laquelle choisir ? Faisons un essai simple. Deux marchands échangent leurs prix : l’un passe de <span class="math inline">\(50\)</span> à <span class="math inline">\(100\)</span>, l’autre de <span class="math inline">\(100\)</span> à <span class="math inline">\(50\)</span>. Pour les clients, rien n’a changé.</p>
+<p>Carli trouve <span class="math inline">\(\frac{1}{2}(2 + 0{,}5) = 1{,}25\)</span>. Il annonce <span class="math inline">\(25\,\%\)</span> de hausse. Le mois suivant, ils échangent encore, et tout redevient comme au début. Carli annonce de nouveau <span class="math inline">\(+25\,\%\)</span>. En deux mois, <span class="math inline">\(1{,}25^2 = 1{,}56\)</span> : les prix auraient monté de <span class="math inline">\(56\,\%\)</span>, et ils sont <strong>exactement</strong> ceux du départ.</p>
+<div id="thm-ip-carli" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 3.1 (La moyenne qui invente de l’inflation)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>On a toujours <span class="math inline">\(C \geq J\)</span>. L’égalité n’arrive que si tous les prix varient dans la même proportion.</li>
+<li>Si les prix reviennent à leur départ, Jevons et Dutot donnent <span class="math inline">\(1\)</span> à la fin de l’aller-retour.</li>
+<li>Carli donne <strong>plus</strong> que <span class="math inline">\(1\)</span>, sauf si tous les prix ont varié dans la même proportion.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Point 1.</em> C’est l’inégalité entre la moyenne arithmétique et la moyenne géométrique de nombres positifs. L’égalité demande que tous les nombres soient égaux.</p>
+<p><em>Point 2.</em> Au retour, chaque rapport est l’inverse de celui de l’aller. Le produit des deux indices de Jevons est donc <span class="math inline">\(1\)</span>. Pour Dutot, le numérateur de l’aller est le dénominateur du retour.</p>
+<p><em>Point 3.</em> On note <span class="math inline">\(C'\)</span> et <span class="math inline">\(J'\)</span> les indices du retour. D’après le point 1, <span class="math inline">\(C\,C' \geq J\,J' = 1\)</span>. L’égalité demande que tous les rapports soient égaux.</p>
+</div>
+<p>Carli donne le même poids à une hausse de <span class="math inline">\(100\,\%\)</span> qu’à une baisse de <span class="math inline">\(100\,\%\)</span>. Or une hausse de <span class="math inline">\(100\,\%\)</span> s’efface avec une baisse de <span class="math inline">\(50\,\%\)</span>. Voilà d’où vient l’erreur.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Et l’ONS ?
+</div>
+<p>La note de l’ONS dit qu’il compare, pour chaque variété, le prix <strong>moyen</strong> du mois au prix moyen de 2001 <span class="citation" data-cites="ONS371">(<a href="../references.html#ref-ONS371" role="doc-biblioref">Office national des statistiques, 2026</a>)</span>. C’est la méthode de Dutot. Elle passe le test. Elle a un autre défaut : un marchand cher y compte plus qu’un marchand bon marché (<a href="#exr-ip-t5" class="quarto-xref">exercice&nbsp;<span>3.5</span></a>). Pour un même produit bien défini, ce n’est pas grave.</p>
+</div>
+</section>
+</section>
+<section id="sec-ip-etages" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-ip-etages"><span class="header-section-number">3.2</span> Les étages : du produit au total</h2>
+<p>On a un indice pour la tomate. Il en faut un pour les légumes, puis un pour l’alimentation, puis un pour tout. À chaque étage, on prend une moyenne avec des <strong>poids</strong> : la part de chaque chose dans les dépenses de l’année de base.</p>
+<p>A-t-on le droit de monter par étages ? Ou faut-il tout moyenner d’un coup ?</p>
+<div id="prp-ip-etages" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.1 (On peut monter par étages)</strong></span> Des produits d’indices <span class="math inline">\(I_1, \dots, I_n\)</span> ont pour poids <span class="math inline">\(w_1, \dots, w_n\)</span>, de somme <span class="math inline">\(1\)</span>. On les range en groupes. Le groupe <span class="math inline">\(g\)</span> a pour poids la somme <span class="math inline">\(W_g\)</span> de ses produits, et pour indice leur moyenne, avec les poids <span class="math inline">\(w_i/W_g\)</span>. Alors la moyenne des indices de groupe, avec les poids <span class="math inline">\(W_g\)</span>, est égale à la moyenne directe des produits.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>L’indice du groupe <span class="math inline">\(g\)</span> est <span class="math inline">\(\sum_{i \in g} \dfrac{w_i}{W_g}\,I_i\)</span>. On multiplie par <span class="math inline">\(W_g\)</span> : il reste <span class="math inline">\(\sum_{i \in g} w_i\,I_i\)</span>. On additionne les groupes, et chaque produit est compté une fois.</p>
+</div>
+<div id="exm-ip-etages" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.2 (Deux étages, à la main)</strong></span> (Le fil rouge.) Les poids sont <span class="math inline">\(0{,}10\)</span> pour la pomme de terre, <span class="math inline">\(0{,}30\)</span> pour le mouton, <span class="math inline">\(0{,}36\)</span> pour le logement et <span class="math inline">\(0{,}24\)</span> pour le bus. Calculer l’indice par étages, puis d’un coup.</p>
+</div>
+<p><strong>Résolution.</strong> Le groupe « alimentation » pèse <span class="math inline">\(0{,}40\)</span>, le reste <span class="math inline">\(0{,}60\)</span>. On écrit les poids à l’intérieur de chaque groupe dans une matrice, une ligne par groupe : <span class="math display">\[\begin{pmatrix} 0{,}25 &amp; 0{,}75 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0{,}6 &amp; 0{,}4 \end{pmatrix} \begin{pmatrix} 200 \\ 120 \\ 101 \\ 105 \end{pmatrix} = \begin{pmatrix} 140 \\ 102{,}6 \end{pmatrix} .\]</span> Puis <span class="math inline">\(0{,}4 \times 140 + 0{,}6 \times 102{,}6 = 117{,}56\)</span>. D’un coup : <span class="math inline">\(20 + 36 + 36{,}36 + 25{,}2 = 117{,}56\)</span>.</p>
+<p><strong>Résultat.</strong> La pomme de terre a <strong>doublé</strong>, et l’indice monte de <span class="math inline">\(17{,}6\,\%\)</span>. Karim a raison sur la pomme de terre. Il oublie qu’elle fait un dixième du budget.</p>
+<p>Cette propriété est une chance. Elle permet à chacun de vérifier. Et si l’on garde les <strong>poids</strong> d’un étage, on peut changer l’étage du dessous sans tout refaire.</p>
+</section>
+<section id="sec-ip-remplacer" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-ip-remplacer"><span class="header-section-number">3.3</span> Le paquet : quand le produit change</h2>
+<section id="même-prix-moins-de-biscuits" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="même-prix-moins-de-biscuits"><span class="header-section-number">3.3.1</span> Même prix, moins de biscuits</h3>
+<p>Un paquet de biscuits coûte <span class="math inline">\(120\)</span> dinars. Le mois suivant, il coûte toujours <span class="math inline">\(120\)</span>. Mais il pèse <span class="math inline">\(325\)</span> grammes, au lieu de <span class="math inline">\(360\)</span>. L’étiquette n’a pas bougé. Le prix, si : le gramme coûte <span class="math inline">\(10{,}8\,\%\)</span> de plus.</p>
+<p>Plus généralement, un produit disparaît, et un autre prend sa place. L’enquêteur doit continuer la série. Que faire de l’écart de prix entre les deux ? Est-ce une hausse de prix, ou une meilleure <strong>qualité</strong> ?</p>
+<div id="prp-ip-qualite" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.2 (Remplacer, c’est parier)</strong></span> L’ancien produit coûte <span class="math inline">\(p\)</span>. Le nouveau coûte <span class="math inline">\(n\)</span> le même mois, puis <span class="math inline">\(n'\)</span> à la fin. On note <span class="math inline">\(\kappa\)</span> le nombre d’anciens produits que <strong>vaut</strong> un nouveau pour l’acheteur. La vraie hausse de prix est <span class="math inline">\(\dfrac{n'}{\kappa\,p}\)</span>.</p>
+<ol type="1">
+<li>Si l’on <strong>compare</strong> directement, on trouve <span class="math inline">\(\dfrac{n'}{p}\)</span>. C’est juste si et seulement si <span class="math inline">\(\kappa = 1\)</span>.</li>
+<li>Si l’on <strong>raccorde</strong>, on trouve <span class="math inline">\(\dfrac{n'}{n}\)</span>. C’est juste si et seulement si <span class="math inline">\(\kappa = \dfrac{n}{p}\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Un nouveau produit vaut <span class="math inline">\(\kappa\)</span> anciens. À service égal, son prix de départ était donc <span class="math inline">\(\kappa\,p\)</span>, et la hausse est <span class="math inline">\(n'/(\kappa p)\)</span>. On égale cette expression à chacune des deux autres, et l’on simplifie.</p>
+</div>
+<div id="exm-ip-telephone" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.3 (Le téléphone de Karim)</strong></span> Son modèle coûtait <span class="math inline">\(30\,000\)</span>. Il n’est plus vendu. Le nouveau coûte <span class="math inline">\(36\,000\)</span> le même mois, et <span class="math inline">\(34\,000\)</span> un an après. Karim estime que le nouveau vaut <span class="math inline">\(10\,\%\)</span> de plus que l’ancien. Calculer la hausse selon les trois points de vue.</p>
+</div>
+<p><strong>Résolution.</strong> Comparaison directe : <span class="math inline">\(34/30 = 1{,}133\)</span>, soit <span class="math inline">\(+13{,}3\,\%\)</span>. Raccord : <span class="math inline">\(34/36 = 0{,}944\)</span>, soit <span class="math inline">\(-5{,}6\,\%\)</span>. Avec <span class="math inline">\(\kappa = 1{,}1\)</span> : <span class="math inline">\(34/33 = 1{,}030\)</span>, soit <span class="math inline">\(+3{,}0\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> De <span class="math inline">\(-6\)</span> à <span class="math inline">\(+13\,\%\)</span>, pour un seul téléphone. Et <span class="math inline">\(\kappa\)</span> n’est écrit sur aucune étiquette. Un indice contient des centaines de paris de ce genre. Le paquet de biscuits est le cas facile : <span class="math inline">\(\kappa = 325/360\)</span>, et la balance donne la réponse.</p>
+<p>L’ONS écrit le poids dans le nom même de l’article : « biscuit sec, paquet <span class="math inline">\(325\)</span> gr ». C’est une bonne habitude. Si le paquet rétrécit, l’enquêteur le voit.</p>
+</section>
+</section>
+<section id="sec-ip-saisons" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec-ip-saisons"><span class="header-section-number">3.4</span> La saison : un mois n’est pas l’autre</h2>
+<section id="un-mystère-dans-le-tableau" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="un-mystère-dans-le-tableau"><span class="header-section-number">3.4.1</span> Un mystère dans le tableau</h3>
+<p>Voici un vrai mystère, pages 4 et 6 de la publication. De septembre à octobre 2026, à Alger :</p>
+<ul>
+<li>la pomme de terre blanche passe de <span class="math inline">\(114{,}77\)</span> à <span class="math inline">\(97{,}92\)</span> dinars : <span class="math inline">\(-14{,}7\,\%\)</span> ;</li>
+<li>la pomme de terre rouge passe de <span class="math inline">\(103{,}22\)</span> à <span class="math inline">\(91{,}96\)</span> dinars : <span class="math inline">\(-10{,}9\,\%\)</span> ;</li>
+<li>l’indice « pomme de terre » baisse de <span class="math inline">\(17{,}1\,\%\)</span>.</li>
+</ul>
+<p>Une moyenne ne peut pas sortir de ses deux extrêmes. Alors, qui s’est trompé ?</p>
+<p>Personne. L’explication est dans une note en petits caractères. Pour les fruits et les légumes frais, l’ONS ne compare pas au prix moyen de 2001. Il compare au prix du <strong>même mois</strong> de 2001.</p>
+<div id="prp-ip-saison" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.3 (Deux mois, deux bases)</strong></span> L’indice d’un produit frais au mois <span class="math inline">\(m\)</span> est <span class="math inline">\(I_m = 100\,\dfrac{p_m}{b_m}\)</span>, où <span class="math inline">\(b_m\)</span> est son prix au même mois de l’année de base. Alors :</p>
+<ol type="1">
+<li>d’un mois au suivant, <span class="math inline">\(\dfrac{I_m}{I_{m-1}} = \dfrac{p_m}{p_{m-1}} \times \dfrac{b_{m-1}}{b_m}\)</span> : l’indice mélange la hausse d’aujourd’hui et la <strong>saison</strong> de l’année de base ;</li>
+<li>d’une année à la suivante, <span class="math inline">\(\dfrac{I_m}{I_{m-12}} = \dfrac{p_m}{p_{m-12}}\)</span> : la base s’en va, et la hausse est pure.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On divise les deux expressions. Pour deux mois voisins, il reste <span class="math inline">\(b_{m-1}/b_m\)</span>. Pour deux mois à un an d’écart, <span class="math inline">\(b\)</span> est le même, et se simplifie.</p>
+</div>
+<div id="exm-ip-patate" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.4 (Résoudre le mystère)</strong></span> En octobre 2001, le kilo de blanche coûtait <span class="math inline">\(31{,}81\)</span> dinars, celui de rouge <span class="math inline">\(28{,}95\)</span>. L’indice du groupe est <span class="math inline">\(311{,}58\)</span> en octobre 2026. Trouver le poids de chaque variété. Vérifier sur octobre 2025. Que valaient les bases de septembre ?</p>
+</div>
+<p><strong>Résolution.</strong> <em>Les poids.</em> En octobre 2026, les indices sont <span class="math inline">\(97{,}92/31{,}81 = 307{,}8\)</span> et <span class="math inline">\(91{,}96/28{,}95 = 317{,}7\)</span>. On cherche <span class="math inline">\(x\)</span> tel que <span class="math inline">\(307{,}8\,x + 317{,}7\,(1 - x) = 311{,}58\)</span> : <span class="math inline">\(x = 0{,}62\)</span>.</p>
+<p><em>La vérification.</em> En octobre 2025, les prix étaient <span class="math inline">\(60{,}53\)</span> et <span class="math inline">\(54{,}38\)</span>. Les indices : <span class="math inline">\(190{,}3\)</span> et <span class="math inline">\(187{,}8\)</span>. Avec les mêmes poids, on trouve <span class="math inline">\(189{,}4\)</span>. L’ONS donne une hausse de <span class="math inline">\(64{,}55\,\%\)</span> en un an, donc un indice de <span class="math inline">\(311{,}58/1{,}6455 = 189{,}4\)</span>. Tout se tient.</p>
+<p><em>Les bases.</em> Avec les bases d’octobre, l’indice de septembre serait <span class="math inline">\(359{,}2\)</span>. Or l’ONS avait <span class="math inline">\(311{,}58/0{,}8292 = 375{,}8\)</span>. Le rapport est <span class="math inline">\(1{,}046\)</span>. Si les deux variétés ont suivi la même saison, la pomme de terre coûtait donc <span class="math inline">\(4{,}6\,\%\)</span> de <strong>plus</strong> en octobre 2001 qu’en septembre 2001.</p>
+<p><strong>Résultat.</strong> En 2001, le prix montait en octobre. En 2026, il a baissé. L’indice additionne les deux surprises. L’ONS le dit dans sa note : comparer deux mois différents ne donne pas une hausse de prix « pure ». Sur un an, en revanche, il n’y a plus de problème.</p>
+<p>La leçon est simple à retenir. Pour les produits frais, ne commentez jamais un mois. Commentez une <strong>année</strong>.</p>
+</section>
+</section>
+<section id="sec-ip-poids" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sec-ip-poids"><span class="header-section-number">3.5</span> Les poids : un vieux panier penche</h2>
+<section id="le-choix-que-lon-ne-voit-pas" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="le-choix-que-lon-ne-voit-pas"><span class="header-section-number">3.5.1</span> Le choix que l’on ne voit pas</h3>
+<p>Il reste un étage, le dernier : les poids. À Alger, ils viennent d’une enquête sur les dépenses de l’an <strong>2000</strong>. L’indice garde donc les <strong>quantités</strong> de l’an 2000. C’est ce que veut dire « panier fixe ».</p>
+<p>Mais une quantité fixe ne donne pas une <strong>part</strong> fixe. Si le mouton devient six fois plus cher, et que l’on en mange autant, sa part dans le budget explose. <em>Macroéconomie 1</em> l’a montré : pour calculer la hausse sur un an, il faut les poids mis à jour, <span class="math inline">\(u_i = w_i\,r_i / \sum w_j\,r_j\)</span>, où <span class="math inline">\(r_i\)</span> est l’indice du poste au début de l’année.</p>
+<p>Dans la vie, les gens ne font pas cela. Ils mangent moins de mouton. Quelle différence cela fait-il ?</p>
+<div id="thm-ip-poids" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 3.2 (Un vieux panier penche vers ce qui a déjà monté)</strong></span> Un poste a pour poids d’origine <span class="math inline">\(w_i\)</span>, pour indice <span class="math inline">\(r_i\)</span> au début de l’année, et monte de <span class="math inline">\(g_i\)</span> dans l’année. On note <span class="math inline">\(\bar r = \sum w_i\,r_i\)</span>.</p>
+<ol type="1">
+<li>Avec un autre jeu de poids <span class="math inline">\(v_i\)</span>, l’écart entre la hausse à panier fixe et la nouvelle hausse est <span class="math display">\[\sum u_i\,g_i - \sum v_i\,g_i = \sum (u_i - v_i)\,g_i .\]</span></li>
+<li>Si les familles gardent les <strong>parts</strong> d’origine (<span class="math inline">\(v_i = w_i\)</span>), cet écart vaut <span class="math inline">\(\dfrac{\operatorname{cov}_w(r, g)}{\bar r}\)</span>, où la covariance est calculée avec les poids <span class="math inline">\(w_i\)</span>.</li>
+</ol>
+<p>Le vieux panier donne donc une hausse plus forte quand ce qui monte aujourd’hui est ce qui avait <strong>déjà</strong> monté.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Point 1.</em> C’est une soustraction.</p>
+<p><em>Point 2.</em> <span class="math inline">\(\sum u_i\,g_i = \dfrac{\sum w_i\,r_i\,g_i}{\bar r}\)</span>. Or <span class="math inline">\(\sum w_i\,r_i\,g_i = \operatorname{cov}_w(r, g) + \bar r \sum w_i\,g_i\)</span>, par définition de la covariance. On divise par <span class="math inline">\(\bar r\)</span>, et l’on soustrait <span class="math inline">\(\sum w_i\,g_i\)</span>.</p>
+</div>
+<div id="exm-ip-poids" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.5 (Deux postes, vingt-cinq ans)</strong></span> Deux postes pèsent la moitié chacun au départ. Au bout de vingt-cinq ans, le premier a l’indice <span class="math inline">\(500\)</span>, le second <span class="math inline">\(200\)</span>. Cette année, le premier monte de <span class="math inline">\(10\,\%\)</span>, le second ne bouge pas. Calculer la hausse à panier fixe, puis à parts fixes. Vérifier la formule.</p>
+</div>
+<p><strong>Résolution.</strong> Panier fixe : <span class="math inline">\(u_1 = 250/350 = 0{,}714\)</span>, donc <span class="math inline">\(+7{,}1\,\%\)</span>. Parts fixes : <span class="math inline">\(+5\,\%\)</span>. La covariance : <span class="math inline">\(\bar r = 350\)</span>, <span class="math inline">\(\bar g = 5\)</span>, et <span class="math inline">\(\operatorname{cov} = 0{,}5 \times 150 \times 5 + 0{,}5 \times (-150) \times (-5) = 750\)</span>. L’écart est <span class="math inline">\(750/350 = 2{,}1\)</span> points.</p>
+<p><strong>Résultat.</strong> Deux points d’inflation, sans qu’aucun prix soit faux. Ils viennent d’une seule question : que font les gens quand un prix monte depuis vingt-cinq ans ?</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+WJ
+</div>
+<div class="p-nom">
+William Stanley Jevons
+</div>
+<div class="p-dates">
+1835–1882
+</div>
+<div class="p-lieux">
+Liverpool, Sydney, Londres
+</div>
+</div>
+<div class="p-texte">
+<p><strong>L’essayeur d’or.</strong> Stanley Jevons naît à Liverpool, dans une famille de marchands de fer. L’entreprise fait faillite. Il étudie la chimie à Londres. En 1854, à dix-huit ans, il quitte l’université sans diplôme : on lui offre un bon salaire à la Monnaie de Sydney. Il pèse et analyse l’or des mines australiennes.</p>
+<p><strong>Le retour.</strong> Il rentre en 1859 pour finir ses études. Il se pose alors une question de son ancien métier : avec tout cet or neuf, l’or a-t-il perdu de sa valeur ? Autrement dit, les prix ont-ils monté ?</p>
+<p><strong>La racine.</strong> En 1863, il réunit des prix, et choisit la moyenne géométrique. Pour lui, un prix qui double et un autre qui tombe de moitié doivent s’annuler.</p>
+<p><strong>Curieux de tout.</strong> Il écrit aussi sur la logique, les nuages, le charbon et les chemins de fer. Il enseigne à Manchester, puis à Londres.</p>
+<p><strong>La mer.</strong> En 1882, il se noie près de Hastings. Il a quarante-six ans.</p>
+<p><strong>Lien avec le chapitre.</strong> Son choix de 1863 est celui que recommandent aujourd’hui les manuels pour les étiquettes d’un même produit.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Jevons1863">Jevons (<a href="../references.html#ref-Jevons1863" role="doc-biblioref">1863</a>)</span> ; sur sa vie, <span class="citation" data-cites="JevonsSEP">Stanford Encyclopedia of Philosophy (<a href="../references.html#ref-JevonsSEP" role="doc-biblioref">2007</a>)</span>.</p>
+</div>
+</div>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Le panier du confinement
+</div>
+<p><strong>Un panier qui change en un mois.</strong> Au printemps 2020, les gens restent chez eux. Ils dépensent moins en transport, et plus en nourriture. L’indice, lui, garde ses poids. Or, justement, le transport baisse et la nourriture monte.</p>
+<p><strong>La mesure.</strong> Alberto Cavallo utilise les paiements par carte bancaire aux États-Unis pour refaire les poids, mois par mois. Résultat : l’indice officiel <strong>sous-estimait</strong> l’inflation de 2020. Il trouve la même chose dans dix pays sur seize autres.</p>
+<p><strong>Qui était touché.</strong> Les ménages modestes, qui dépensent plus en nourriture, subissaient une hausse plus forte.</p>
+<p><strong>Lien avec le chapitre.</strong> C’est le <a href="#thm-ip-poids" class="quarto-xref">théorème&nbsp;<span>3.2</span></a>, dans l’autre sens. Un vieux panier peut pencher des deux côtés. Tout dépend de ce qui monte, et de ce que les gens achètent.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Cavallo2024">Cavallo (<a href="../references.html#ref-Cavallo2024" role="doc-biblioref">2024</a>)</span>.</p>
+</div>
+</div>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Et si l’on ment ?
+</div>
+<p><strong>Buenos Aires.</strong> De 2007 à 2011, l’Argentine annonce environ <span class="math inline">\(8\,\%\)</span> d’inflation par an. Les clients des marchés n’y croient pas.</p>
+<p><strong>Un ordinateur fait les courses.</strong> Alberto Cavallo relève chaque jour les prix sur les sites de grands supermarchés. Au Brésil, au Chili, en Colombie et au Venezuela, il retrouve à peu près les chiffres officiels. En Argentine, il trouve près de <strong>trois fois</strong> plus <span class="citation" data-cites="Cavallo2013">(<a href="../references.html#ref-Cavallo2013" role="doc-biblioref">Cavallo, 2013</a>)</span>.</p>
+<p><strong>La suite.</strong> En 2011, le gouvernement inflige des amendes à des économistes qui publient leurs propres indices. On ne pouvait pas en mettre à un programme installé à l’étranger <span class="citation" data-cites="CavalloRigobon2016">(<a href="../references.html#ref-CavalloRigobon2016" role="doc-biblioref">Cavallo et Rigobon, 2016</a>)</span>.</p>
+<p><strong>Ce qui reste ouvert.</strong> Les prix des sites ne sont pas tous les prix : ni le loyer, ni le marché du coin. Un indice en ligne ne remplace pas un office de statistique. Mais il permet de le <strong>vérifier</strong>. Le meilleur remède reste plus simple : publier les poids et les prix, pour que chacun puisse refaire le calcul. C’est ce que fait l’ONS, et c’est ce qui rend la section suivante possible.</p>
+</div>
+</section>
+</section>
+<section id="sec-ip-algerie" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="sec-ip-algerie"><span class="header-section-number">3.6</span> Application : Alger, neuf ou six ?</h2>
+<section id="refaire-le-nombre-de-la-radio" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="refaire-le-nombre-de-la-radio"><span class="header-section-number">3.6.1</span> Refaire le nombre de la radio</h3>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Alger, octobre 2026
+</div>
+<div id="tbl-ip-alger" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[27,15,13,16,14,15]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ip-alger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.1: Poids, indices et parts de budget
+</figcaption>
+<div aria-describedby="tbl-ip-alger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 15%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 14%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Groupe</th>
+<th style="text-align: right;">Poids de 2000 (‰)</th>
+<th style="text-align: right;">Indice</th>
+<th style="text-align: right;">Hausse sur un an</th>
+<th style="text-align: right;">Part au départ</th>
+<th style="text-align: right;">Part en 2022</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Alimentation, boissons</td>
+<td style="text-align: right;"><span class="math inline">\(430{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(331{,}57\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(11{,}48\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(45{,}2\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34{,}3\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Habillement, chaussures</td>
+<td style="text-align: right;"><span class="math inline">\(74{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(301{,}31\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}77\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7{,}7\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}2\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Logement, charges</td>
+<td style="text-align: right;"><span class="math inline">\(92{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(178{,}64\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}85\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5{,}8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(29{,}0\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Meubles, ameublement</td>
+<td style="text-align: right;"><span class="math inline">\(49{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(228{,}81\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}42\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}9\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}8\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Santé, hygiène</td>
+<td style="text-align: right;"><span class="math inline">\(62{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(252{,}98\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}02\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5{,}5\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8{,}2\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Transports, communication</td>
+<td style="text-align: right;"><span class="math inline">\(158{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(231{,}18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}59\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12{,}8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(11{,}4\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Éducation, culture, loisirs</td>
+<td style="text-align: right;"><span class="math inline">\(45{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(217{,}70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}73\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}4\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}6\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Divers</td>
+<td style="text-align: right;"><span class="math inline">\(86{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(637{,}53\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(23{,}14\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15{,}8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6{,}5\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Ensemble</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{1\,000}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{310{,}52}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{9{,}42\,\%}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{100\,\%}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{100\,\%}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Colonnes 2 à 4 : <span class="citation" data-cites="ONS371">Office national des statistiques (<a href="../references.html#ref-ONS371" role="doc-biblioref">2026</a>)</span>. « Part au départ » : la part que le panier de 2000 <strong>suppose</strong> en octobre 2025, calculée par l’auteur. « Part en 2022 » : enquête de l’ONS auprès des ménages de tout le pays <span class="citation" data-cites="ONS1031">(<a href="../references.html#ref-ONS1031" role="doc-biblioref">Office national des statistiques, 2024</a>)</span>, chiffres repris dans la presse <span class="citation" data-cites="TSA2024">(<a href="../references.html#ref-TSA2024" role="doc-biblioref">Merabet, 2024</a>)</span>.</p>
+</div>
+<p><em>Macroéconomie 1</em> a refait l’indice par les huit groupes. On peut maintenant le refaire par <strong>quatre</strong> catégories, ou par les quinze lignes de l’alimentation. D’après la <a href="#prp-ip-etages" class="quarto-xref">proposition&nbsp;<span>3.1</span></a>, tout doit tomber juste. Nous l’avons fait : on trouve <span class="math inline">\(310{,}52\)</span> par les deux chemins, et <span class="math inline">\(331{,}57\)</span> pour l’alimentation. L’ONS sait compter.</p>
+</section>
+<section id="la-moitié-du-panier" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="la-moitié-du-panier"><span class="header-section-number">3.6.2</span> La moitié du panier</h3>
+<p>Karim et Samia ont-ils tort ? On découpe l’alimentation en quinze lignes. Avec les sept autres groupes, cela fait vingt-deux lignes. On les range de la plus sage à la plus folle.</p>
+<div id="def-ip-mediane" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 3.2 (La hausse médiane)</strong></span> On range les postes par hausse croissante, et l’on additionne leurs parts. La <strong>hausse médiane</strong> est celle du poste où la somme passe la moitié. La moitié du budget monte moins, l’autre moitié monte plus.</p>
+</div>
+<div id="exm-ip-mediane" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.6 (La médiane d’Alger)</strong></span> Douze lignes ont monté de moins de <span class="math inline">\(4\,\%\)</span>. Voici leur part au départ, en pour cent : café <span class="math inline">\(1{,}6\)</span> ; sucre <span class="math inline">\(1{,}3\)</span> ; boissons <span class="math inline">\(1{,}6\)</span> ; transports <span class="math inline">\(12{,}8\)</span> ; logement <span class="math inline">\(5{,}8\)</span> ; pain <span class="math inline">\(7{,}6\)</span> ; santé <span class="math inline">\(5{,}5\)</span> ; huiles <span class="math inline">\(2{,}8\)</span> ; éducation <span class="math inline">\(3{,}4\)</span> ; lait <span class="math inline">\(3{,}1\)</span> ; habillement <span class="math inline">\(7{,}7\)</span> ; meubles <span class="math inline">\(3{,}9\)</span>. Trouver la médiane.</p>
+</div>
+<p><strong>Résolution.</strong> Jusqu’au lait, la somme est <span class="math inline">\(45{,}5\)</span>. Avec l’habillement, elle passe à <span class="math inline">\(53{,}2\)</span>. La médiane est donc la hausse de l’habillement : <span class="math inline">\(2{,}8\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> La <strong>moitié</strong> du budget a monté de moins de <span class="math inline">\(3\,\%\)</span>. La moyenne est de <span class="math inline">\(9{,}4\,\%\)</span>. Samia et Karim ont donc raison tous les deux. Ils vivent dans la même ville, et ne regardent pas la même moitié (<a href="#fig-ip-parts" class="quarto-xref">figure&nbsp;<span>3.2</span></a>).</p>
+<div id="fig-ip-parts" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ip-parts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/5d3ec260fb.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ip-parts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: Le budget d’Alger, rangé par hausse. La largeur est la part du budget, la hauteur est la hausse. La surface totale est l’inflation. Source : ONS <span class="citation" data-cites="ONS371">(<a href="../references.html#ref-ONS371" role="doc-biblioref">Office national des statistiques, 2026</a>)</span>, calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="changer-les-poids" class="level3" data-number="3.6.3">
+<h3 data-number="3.6.3" class="anchored" data-anchor-id="changer-les-poids"><span class="header-section-number">3.6.3</span> Changer les poids</h3>
+<p>Regardez maintenant les deux dernières colonnes du <a href="#tbl-ip-alger" class="quarto-xref">tableau&nbsp;<span>3.1</span></a>. Le panier de 2000 suppose que les « divers » font <span class="math inline">\(15{,}8\,\%\)</span> du budget. En 2022, les ménages ont répondu <span class="math inline">\(6{,}5\,\%\)</span>. Il suppose <span class="math inline">\(5{,}8\,\%\)</span> pour le logement. Ils ont répondu <span class="math inline">\(29{,}0\,\%\)</span>.</p>
+<div id="exm-ip-alger" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.7 (Le même mois, trois inflations)</strong></span> Calculer la hausse sur un an avec (a) le panier de 2000 ; (b) les parts de 2000 ; (c) les parts de 2022.</p>
+</div>
+<p><strong>Résolution.</strong> On multiplie toujours la même colonne des hausses, avec des poids différents.</p>
+<ol type="a">
+<li><p><span class="math inline">\(0{,}452 \times 11{,}48 + \dots + 0{,}158 \times 23{,}14 = 9{,}42\,\%\)</span>. C’est l’indice officiel.</p></li>
+<li><p><span class="math inline">\(0{,}4309 \times 11{,}48 + \dots + 0{,}0864 \times 23{,}14 = 7{,}64\,\%\)</span>.</p></li>
+<li><p><span class="math inline">\(0{,}343 \times 11{,}48 + \dots + 0{,}065 \times 23{,}14 = 6{,}10\,\%\)</span>.</p></li>
+</ol>
+<p>L’écart entre (a) et (c) est de <span class="math inline">\(3{,}3\)</span> points. Les « divers » en font <span class="math inline">\(2{,}1\)</span>, et l’alimentation <span class="math inline">\(1{,}2\)</span>.</p>
+<p><strong>Résultat.</strong> Les prix sont les mêmes. Les hausses sont les mêmes. Seule change la réponse à la question : « qu’achètent les gens ? »</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que cela apprend.</strong> Un tiers de l’inflation annoncée à Alger dépend de poids qui ont vingt-six ans. Le <a href="#thm-ip-poids" class="quarto-xref">théorème&nbsp;<span>3.2</span></a> dit pourquoi : les « divers » avaient déjà beaucoup monté, et ils montent encore.</p>
+<p><strong>Ce que cela ne dit pas.</strong> Notre <span class="math inline">\(6{,}1\,\%\)</span> n’est <strong>pas</strong> la bonne inflation. L’enquête de 2022 porte sur tout le pays, et non sur Alger. Elle compte <span class="math inline">\(3\,500\)</span> ménages. Ses parts datent de 2022, pas d’octobre 2025. Et nous ne savons pas ce que « logement » contient dans chaque enquête : un loyer payé, ou aussi la valeur du logement que l’on possède ? Si la réponse n’est pas la même, les deux colonnes ne se comparent pas.</p>
+<p><strong>La vraie conclusion.</strong> Le nombre de la radio est calculé sans faute. Mais il répond à une question ancienne : combien coûterait aujourd’hui la vie de l’an 2000 ? Pour savoir combien coûte la nôtre, il faut un panier neuf. L’enquête existe. Il reste à l’employer.</p>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Alger n’est pas l’Algérie
+</div>
+<p>En octobre 2026, l’indice national monte de <span class="math inline">\(7{,}6\,\%\)</span> sur un an, et non de <span class="math inline">\(9{,}4\)</span>. Sur le seul mois d’octobre, il <strong>baisse</strong> de <span class="math inline">\(0{,}7\,\%\)</span>, quand celui d’Alger monte de <span class="math inline">\(0{,}2\,\%\)</span>. Deux titres de journal contraires peuvent être vrais le même jour. Dites toujours la ville, et la durée.</p>
+</div>
+</section>
+</section>
+<section id="sec-ip-code" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="sec-ip-code"><span class="header-section-number">3.7</span> Vérifier en R, puis en Python</h2>
+<p>Les calculs sont faits. Le premier code compare les trois moyennes, puis il laisse des marchands changer leurs prix au hasard pendant deux ans, <strong>sans</strong> aucune hausse d’ensemble.</p>
+<section id="en-r" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">3.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dutot  <span class="ot">&lt;-</span> <span class="cf">function</span>(p, q) <span class="fu">sum</span>(q) <span class="sc">/</span> <span class="fu">sum</span>(p)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>carli  <span class="ot">&lt;-</span> <span class="cf">function</span>(p, q) <span class="fu">mean</span>(q <span class="sc">/</span> p)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>jevons <span class="ot">&lt;-</span> <span class="cf">function</span>(p, q) <span class="fu">exp</span>(<span class="fu">mean</span>(<span class="fu">log</span>(q <span class="sc">/</span> p)))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">80</span>, <span class="dv">100</span>); q <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">90</span>, <span class="dv">80</span>, <span class="dv">80</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">D =</span> <span class="fu">dutot</span>(p, q), <span class="at">C =</span> <span class="fu">carli</span>(p, q), <span class="at">J =</span> <span class="fu">jevons</span>(p, q)), <span class="dv">3</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1863</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">exp</span>(<span class="fu">rnorm</span>(<span class="dv">50</span> <span class="sc">*</span> <span class="dv">25</span>, <span class="dv">0</span>, .<span class="dv">15</span>)), <span class="dv">50</span>)   <span class="co"># 50 étals, 25 mois</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>chaine <span class="ot">&lt;-</span> <span class="cf">function</span>(f) <span class="fu">prod</span>(<span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">24</span>, <span class="cf">function</span>(m) <span class="fu">f</span>(P[, m], P[, m <span class="sc">+</span> <span class="dv">1</span>])))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">D =</span> <span class="fu">chaine</span>(dutot), <span class="at">C =</span> <span class="fu">chaine</span>(carli), <span class="at">J =</span> <span class="fu">chaine</span>(jevons)), <span class="dv">2</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    D     C     J 
+1.042 1.100 1.063 
+   D    C    J 
+0.97 1.64 0.97 </code></pre>
+</div>
+</div>
+<p>Les prix ne vont nulle part. Dutot et Jevons restent près de <span class="math inline">\(1\)</span>. Carli annonce une hausse énorme, mois après mois.</p>
+</section>
+<section id="en-python" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">3.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"../code/algerie_ipc_octobre_2026.csv"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    L <span class="op">=</span> <span class="bu">list</span>(csv.DictReader(f))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="kw">lambda</span> l, c: <span class="bu">float</span>(l[c])</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> [l <span class="cf">for</span> l <span class="kw">in</span> L <span class="cf">if</span> l[<span class="st">"niveau"</span>] <span class="op">==</span> <span class="st">"groupe"</span>]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> [l <span class="cf">for</span> l <span class="kw">in</span> L <span class="cf">if</span> l[<span class="st">"niveau"</span>] <span class="op">==</span> <span class="st">"aliment"</span>]</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>moyenne <span class="op">=</span> <span class="kw">lambda</span> w, y: <span class="bu">sum</span>(a <span class="op">*</span> b <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">zip</span>(w, y)) <span class="op">/</span> <span class="bu">sum</span>(w)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> [x(l, <span class="st">"poids"</span>) <span class="cf">for</span> l <span class="kw">in</span> G]<span class="op">;</span> g <span class="op">=</span> [x(l, <span class="st">"hausse_an"</span>) <span class="cf">for</span> l <span class="kw">in</span> G]</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>I <span class="op">=</span> [x(l, <span class="st">"indice"</span>) <span class="cf">for</span> l <span class="kw">in</span> G]</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> [i <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> h <span class="op">/</span> <span class="dv">100</span>) <span class="cf">for</span> i, h <span class="kw">in</span> <span class="bu">zip</span>(I, g)]     <span class="co"># indices d'octobre 2025</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> [a <span class="op">*</span> b <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">zip</span>(w, r)]                 <span class="co"># poids mis à jour</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> [x(l, <span class="st">"part_2022"</span>) <span class="cf">for</span> l <span class="kw">in</span> G]</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"indice   :"</span>, <span class="bu">round</span>(moyenne(w, I), <span class="dv">2</span>))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"aliments :"</span>, <span class="bu">round</span>(moyenne([x(l, <span class="st">"poids"</span>) <span class="cf">for</span> l <span class="kw">in</span> A],</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>                                  [x(l, <span class="st">"indice"</span>) <span class="cf">for</span> l <span class="kw">in</span> A]), <span class="dv">2</span>))</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"panier 2000, parts 2000, parts 2022 :"</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>      [<span class="bu">round</span>(moyenne(z, g), <span class="dv">2</span>) <span class="cf">for</span> z <span class="kw">in</span> (u, w, v)])</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>lignes <span class="op">=</span> [(h, a <span class="op">/</span> <span class="bu">sum</span>(u)) <span class="cf">for</span> h, a <span class="kw">in</span> <span class="bu">zip</span>(g[<span class="dv">1</span>:], u[<span class="dv">1</span>:])]</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> [x(l, <span class="st">"hausse_an"</span>) <span class="cf">for</span> l <span class="kw">in</span> A]</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [x(l, <span class="st">"poids"</span>) <span class="op">*</span> x(l, <span class="st">"indice"</span>) <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> x(l, <span class="st">"hausse_an"</span>) <span class="op">/</span> <span class="dv">100</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>     <span class="cf">for</span> l <span class="kw">in</span> A]</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>lignes <span class="op">+=</span> [(k, z <span class="op">/</span> <span class="bu">sum</span>(a) <span class="op">*</span> u[<span class="dv">0</span>] <span class="op">/</span> <span class="bu">sum</span>(u)) <span class="cf">for</span> k, z <span class="kw">in</span> <span class="bu">zip</span>(h, a)]</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>somme <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h, part <span class="kw">in</span> <span class="bu">sorted</span>(lignes):</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    somme <span class="op">+=</span> part</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> somme <span class="op">&gt;=</span> <span class="fl">.5</span>: <span class="cf">break</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"médiane  :"</span>, h, <span class="st">" sur"</span>, <span class="bu">len</span>(lignes), <span class="st">"lignes"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>indice   : 310.52
+aliments : 331.57
+panier 2000, parts 2000, parts 2022 : [9.42, 7.64, 6.1]
+médiane  : 2.77  sur 22 lignes</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ip-synthese" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="sec-ip-synthese"><span class="header-section-number">3.8</span> Synthèse</h2>
+<div id="tbl-ip-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[29,30,23,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ip-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.2: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-ip-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Quelle moyenne pour des étiquettes ?</td>
+<td style="text-align: left;">pas Carli : il invente de l’inflation</td>
+<td style="text-align: left;">des prix qui varient différemment</td>
+<td style="text-align: left;"><a href="#thm-ip-carli" class="quarto-xref">théorème&nbsp;<span>3.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Peut-on calculer par groupes ?</td>
+<td style="text-align: left;">oui, on trouve le même total</td>
+<td style="text-align: left;">poids de l’année de base</td>
+<td style="text-align: left;"><a href="#prp-ip-etages" class="quarto-xref">proposition&nbsp;<span>3.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Un produit est remplacé : que faire ?</td>
+<td style="text-align: left;">parier sur sa qualité <span class="math inline">\(\kappa\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\kappa\)</span> n’est pas observé</td>
+<td style="text-align: left;"><a href="#prp-ip-qualite" class="quarto-xref">proposition&nbsp;<span>3.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Peut-on lire un mois de légumes ?</td>
+<td style="text-align: left;">non ; une année, oui</td>
+<td style="text-align: left;">base du même mois</td>
+<td style="text-align: left;"><a href="#prp-ip-saison" class="quarto-xref">proposition&nbsp;<span>3.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Que change un vieux panier ?</td>
+<td style="text-align: left;">il penche vers ce qui a déjà monté</td>
+<td style="text-align: left;">poids de l’année de base</td>
+<td style="text-align: left;"><a href="#thm-ip-poids" class="quarto-xref">théorème&nbsp;<span>3.2</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Un indice est une suite de moyennes. À chaque étage, quelqu’un a choisi.</li>
+<li>La moyenne des hausses n’est pas la hausse de la moyenne.</li>
+<li>Un prix qui ne bouge pas peut cacher un paquet qui rétrécit.</li>
+<li>Pour les produits frais, on lit une année, jamais un mois.</li>
+<li>L’indice d’Alger est bien calculé. Son panier a vingt-six ans.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Nadia a refait le <span class="math inline">\(9{,}4\)</span>. Il est juste, au centième près. Karim a raison : la pomme de terre a pris <span class="math inline">\(65\,\%\)</span>. Samia a raison : son loyer n’a pas bougé. Et la radio a raison, pour une famille de l’an 2000. « Alors, dit Karim, qui a tort ? » Personne. Mais il faudrait demander aux gens ce qu’ils mangent <strong>aujourd’hui</strong>.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Nous savons compter ce qui est produit, et enlever les prix. Mais où va l’argent ensuite ? Le salaire de l’employée devient du pain, de l’impôt, de l’épargne. Cette épargne devient le four de quelqu’un d’autre. Peut-on suivre un dinar de compte en compte, sans le perdre ? C’est le chapitre 4.</p>
+</section>
+<section id="sec-ip-questions" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="sec-ip-questions"><span class="header-section-number">3.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Deux marchands échangent leurs prix. L’indice doit-il bouger ?</li>
+<li>Pourquoi une hausse de <span class="math inline">\(50\,\%\)</span>, suivie d’une baisse de <span class="math inline">\(50\,\%\)</span>, ne ramène-t-elle pas au départ ?</li>
+<li>Un yaourt garde son prix, mais le pot est plus petit. Que doit noter l’enquêteur ?</li>
+<li>En octobre, l’indice des légumes monte de <span class="math inline">\(4{,}7\,\%\)</span> en un mois. Peut-on dire : « Les légumes ont augmenté de <span class="math inline">\(4{,}7\,\%\)</span> » ?</li>
+<li>Le mouton devient très cher, et l’on en achète moins. L’indice à panier fixe le sait-il ?</li>
+<li>Comment vérifier un indice auquel on ne croit pas ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Non, si l’on ne sait pas qui vend le plus. Dutot et Jevons ne bougent pas. Carli monte.</li>
+<li>Parce que la baisse porte sur un prix plus grand. <span class="math inline">\(1{,}5 \times 0{,}5 = 0{,}75\)</span>.</li>
+<li>Le poids, et calculer le prix du kilo. C’est une hausse.</li>
+<li>Non. L’indice compare octobre à octobre 2001, et septembre à septembre 2001. La saison de 2001 est mélangée à la hausse.</li>
+<li>Non. Il suppose que l’on en achète toujours autant. Il lui donne donc une part trop grande.</li>
+<li>En demandant les poids et les prix, et en refaisant le calcul. Ou en relevant soi-même des prix, comme en Argentine.</li>
+</ol>
+</section>
+<section id="sec-ip-exercices" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="sec-ip-exercices"><span class="header-section-number">3.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="3.10.1">
+<h3 data-number="3.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">3.10.1</span> Démontrer</h3>
+<div id="exr-ip-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.1 (Au kilo ou au sachet)</strong></span> Un enquêteur relève le thé et le sel, chacun au kilo : <span class="math inline">\(2\,000\)</span> et <span class="math inline">\(50\)</span> dinars, puis <span class="math inline">\(2\,000\)</span> et <span class="math inline">\(100\)</span>. Calculer Dutot et Jevons. Il recommence avec le thé au sachet de <span class="math inline">\(25\)</span> grammes. Que deviennent les deux indices ?</p>
+</div>
+<p><strong>Solution.</strong> Au kilo : Dutot <span class="math inline">\(2\,100/2\,050 = 1{,}024\)</span>, Jevons <span class="math inline">\(\sqrt{1 \times 2} = 1{,}414\)</span>. Au sachet, le thé coûte <span class="math inline">\(50\)</span> : Dutot <span class="math inline">\(150/100 = 1{,}5\)</span>, Jevons <span class="math inline">\(1{,}414\)</span>. Jevons ne dépend que des rapports : l’unité s’en va. Dutot dépend de l’unité. Il n’a de sens que pour un <strong>même</strong> produit.</p>
+<div id="exr-ip-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.2 (Enchaîner ou comparer)</strong></span> Montrer que, pour Jevons, le produit des indices mensuels est égal à l’indice direct entre le premier et le dernier mois. Montrer sur un exemple que c’est faux pour Carli.</p>
+</div>
+<p><strong>Solution.</strong> Chaque produit de rapports se simplifie : <span class="math inline">\(\frac{p''}{p'} \times \frac{p'}{p} = \frac{p''}{p}\)</span>, et la racine d’un produit est le produit des racines. Pour Carli, l’échange des prix (<span class="math inline">\(50\)</span> et <span class="math inline">\(100\)</span>, puis <span class="math inline">\(100\)</span> et <span class="math inline">\(50\)</span>, puis retour) donne <span class="math inline">\(1{,}25 \times 1{,}25 = 1{,}56\)</span>, et l’indice direct vaut <span class="math inline">\(1\)</span>.</p>
+<div id="exr-ip-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.3 (L’autre erreur)</strong></span> La moyenne <strong>harmonique</strong> des rapports est <span class="math inline">\(H = n \Big/ \sum \dfrac{p_i}{p'_i}\)</span>. Montrer que <span class="math inline">\(H\)</span> est l’inverse de l’indice de Carli du retour, et que <span class="math inline">\(H \leq J \leq C\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{1}{n}\sum \frac{p_i}{p'_i}\)</span> est l’indice de Carli de <span class="math inline">\(p'\)</span> vers <span class="math inline">\(p\)</span> : son inverse est <span class="math inline">\(H\)</span>. On applique le <a href="#thm-ip-carli" class="quarto-xref">théorème&nbsp;<span>3.1</span></a> au retour : <span class="math inline">\(1/H \geq 1/J\)</span>, donc <span class="math inline">\(H \leq J\)</span>. L’erreur de Carli sur un aller-retour est <span class="math inline">\(C/H\)</span>.</p>
+<div id="exr-ip-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.4 (Combien Carli invente-t-il ?)</strong></span> On note <span class="math inline">\(x_i = \ln(p'_i/p_i)\)</span>, de moyenne <span class="math inline">\(m\)</span> et de variance <span class="math inline">\(s^2\)</span>. Montrer que, pour de petites variations, <span class="math inline">\(C \approx J\,\Bigl(1 + \dfrac{s^2}{2}\Bigr)\)</span>. Calculer l’erreur si <span class="math inline">\(s = 0{,}2\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(J = e^m\)</span>, et <span class="math inline">\(C = e^m \times \frac{1}{n}\sum e^{x_i - m}\)</span>. Au second ordre, <span class="math inline">\(e^{x_i - m} \approx 1 + (x_i - m) + \frac{(x_i - m)^2}{2}\)</span>, dont la moyenne est <span class="math inline">\(1 + s^2/2\)</span>. Pour <span class="math inline">\(s = 0{,}2\)</span> : <span class="math inline">\(2\,\%\)</span> d’inflation inventée à <strong>chaque</strong> relevé. Répété chaque mois, c’est énorme.</p>
+<div id="exr-ip-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.5 (Le marchand cher compte double)</strong></span> Montrer que l’indice de Dutot est une moyenne des rapports de prix, avec pour poids <span class="math inline">\(\dfrac{p_i}{\sum p_j}\)</span>. Vérifier sur les trois étals du fil rouge.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\dfrac{\sum p'_i}{\sum p_j} = \sum \dfrac{p_i}{\sum p_j} \cdot \dfrac{p'_i}{p_i}\)</span>. Ici : <span class="math inline">\(\frac{60}{240} \times 1{,}5 + \frac{80}{240} \times 1 + \frac{100}{240} \times 0{,}8 = 0{,}375 + 0{,}333 + 0{,}333 = 1{,}042\)</span>. Le marchand le plus cher pèse <span class="math inline">\(42\,\%\)</span>.</p>
+<div id="exr-ip-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.6 (Le nouveau supermarché)</strong></span> Un litre d’huile coûte <span class="math inline">\(100\)</span> à l’épicerie. Un supermarché ouvre et le vend <span class="math inline">\(90\)</span>, même marque. La moitié des clients y va. Les prix ne changent plus. Que dit un indice qui <strong>raccorde</strong> le nouveau magasin ? De combien le prix payé a-t-il baissé ?</p>
+</div>
+<p><strong>Solution.</strong> Dans chaque magasin, le prix ne bouge pas : l’indice raccordé dit <span class="math inline">\(0\,\%\)</span>. Le prix moyen payé passe de <span class="math inline">\(100\)</span> à <span class="math inline">\(95\)</span> : <span class="math inline">\(-5\,\%\)</span>. Le raccord suppose que l’écart de <span class="math inline">\(10\)</span> vient d’une différence de service (la proximité, le crédit de l’épicier). C’est peut-être vrai en partie. C’est encore un pari sur <span class="math inline">\(\kappa\)</span>.</p>
+<div id="exr-ip-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.7 (Douze mois qui se réparent)</strong></span> Dans la <a href="#prp-ip-saison" class="quarto-xref">proposition&nbsp;<span>3.3</span></a>, montrer que le produit des douze variations mensuelles de l’indice est égal à la vraie hausse sur un an, même si aucune des douze n’est une vraie hausse.</p>
+</div>
+<p><strong>Solution.</strong> Le produit des <span class="math inline">\(I_m/I_{m-1}\)</span> sur douze mois est <span class="math inline">\(I_m/I_{m-12}\)</span>. D’après le point 2, c’est <span class="math inline">\(p_m/p_{m-12}\)</span>. Les facteurs <span class="math inline">\(b_{m-1}/b_m\)</span> se simplifient en chaîne, car <span class="math inline">\(b_{m-12} = b_m\)</span>. Les erreurs de saison sont réelles chaque mois, et leur produit est <span class="math inline">\(1\)</span>.</p>
+<div id="exr-ip-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.8 (Quand le vieux panier ne se trompe pas)</strong></span> Dans le <a href="#thm-ip-poids" class="quarto-xref">théorème&nbsp;<span>3.2</span></a>, donner deux cas où l’écart entre panier fixe et parts fixes est nul. On suppose ensuite que <span class="math inline">\(g_i = a + b\,r_i\)</span>. Calculer l’écart.</p>
+</div>
+<p><strong>Solution.</strong> Il est nul si tous les <span class="math inline">\(r_i\)</span> sont égaux, ou si tous les <span class="math inline">\(g_i\)</span> le sont. Avec <span class="math inline">\(g_i = a + b\,r_i\)</span>, la covariance est <span class="math inline">\(b \operatorname{var}_w(r)\)</span>, et l’écart est <span class="math inline">\(b \operatorname{var}_w(r)/\bar r\)</span>. Il grandit avec la <strong>dispersion</strong> des indices. Or cette dispersion grandit avec l’âge du panier. C’est pour cela qu’il faut le changer souvent.</p>
+<div id="exr-ip-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.9 (La médiane ne tremble pas)</strong></span> La pomme de terre passe de <span class="math inline">\(+65\,\%\)</span> à <span class="math inline">\(+200\,\%\)</span>. Que devient la hausse médiane d’Alger ? Et la moyenne, si sa part est de <span class="math inline">\(1\,\%\)</span> ? Donner un défaut de la médiane.</p>
+</div>
+<p><strong>Solution.</strong> La médiane ne change pas : la pomme de terre reste du même côté. La moyenne gagne <span class="math inline">\(0{,}01 \times 135 = 1{,}4\)</span> point. Le défaut est le même que la qualité : elle ne voit pas les grandes hausses, même quand elles font très mal. Et elle dépend du découpage (<a href="#exr-ip-n7" class="quarto-xref">exercice&nbsp;<span>3.16</span></a>).</p>
+</section>
+<section id="calculer" class="level3" data-number="3.10.2">
+<h3 data-number="3.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">3.10.2</span> Calculer</h3>
+<div id="exr-ip-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.10 (Quatre étals)</strong></span> Prix : <span class="math inline">\(40\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(80\)</span>, puis <span class="math inline">\(60\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(40\)</span>, <span class="math inline">\(80\)</span>. Calculer les trois indices.</p>
+</div>
+<p><strong>Solution.</strong> Dutot : <span class="math inline">\(230/220 = 1{,}045\)</span>. Carli : <span class="math inline">\((1{,}5 + 1 + 0{,}8 + 1)/4 = 1{,}075\)</span>. Jevons : <span class="math inline">\(1{,}2^{1/4} = 1{,}047\)</span>.</p>
+<div id="exr-ip-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.11 (Un étage de plus)</strong></span> L’alimentation pèse <span class="math inline">\(0{,}5\)</span> : le pain <span class="math inline">\(0{,}3\)</span> (indice <span class="math inline">\(100\)</span>) et la viande <span class="math inline">\(0{,}2\)</span> (indice <span class="math inline">\(150\)</span>). Le logement pèse <span class="math inline">\(0{,}3\)</span> (indice <span class="math inline">\(105\)</span>) et le reste <span class="math inline">\(0{,}2\)</span> (indice <span class="math inline">\(110\)</span>). Calculer l’indice de l’alimentation, puis le total, par étages et d’un coup.</p>
+</div>
+<p><strong>Solution.</strong> Alimentation : <span class="math inline">\(0{,}6 \times 100 + 0{,}4 \times 150 = 120\)</span>. Total : <span class="math inline">\(60 + 31{,}5 + 22 = 113{,}5\)</span>. D’un coup : <span class="math inline">\(30 + 30 + 31{,}5 + 22 = 113{,}5\)</span>.</p>
+<div id="exr-ip-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.12 (Le pot de yaourt)</strong></span> Il passe de <span class="math inline">\(125\)</span> à <span class="math inline">\(110\)</span> grammes, et de <span class="math inline">\(25\)</span> à <span class="math inline">\(26\)</span> dinars. Quelle hausse voit le client ? Quelle est la vraie ?</p>
+</div>
+<p><strong>Solution.</strong> Il voit <span class="math inline">\(+4\,\%\)</span>. Le gramme passe de <span class="math inline">\(0{,}200\)</span> à <span class="math inline">\(0{,}2364\)</span> dinar : <span class="math inline">\(+18{,}2\,\%\)</span>.</p>
+<div id="exr-ip-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.13 (Une nouvelle voiture)</strong></span> L’ancien modèle coûtait <span class="math inline">\(2\)</span> millions. Le nouveau coûte <span class="math inline">\(2{,}5\)</span> millions le même mois, et <span class="math inline">\(2{,}6\)</span> un an après. Calculer la hausse par comparaison directe, par raccord, et si le nouveau vaut <span class="math inline">\(1{,}2\)</span> ancien.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(+30\,\%\)</span> ; <span class="math inline">\(+4\,\%\)</span> ; <span class="math inline">\(2{,}6/2{,}4 = 1{,}083\)</span>, soit <span class="math inline">\(+8{,}3\,\%\)</span>.</p>
+<div id="exr-ip-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.14 (Le poulet)</strong></span> À Alger, le kilo de poulet coûte <span class="math inline">\(396{,}43\)</span> dinars en octobre 2025, <span class="math inline">\(541{,}85\)</span> en septembre 2026 et <span class="math inline">\(465{,}38\)</span> en octobre 2026. Calculer les deux variations. Un journal veut titrer. Que lui conseiller ?</p>
+</div>
+<p><strong>Solution.</strong> Sur un mois : <span class="math inline">\(-14{,}1\,\%\)</span>. Sur un an : <span class="math inline">\(+17{,}4\,\%\)</span>. Il faut donner les deux. « Le poulet baisse, mais reste plus cher qu’il y a un an. »</p>
+<div id="exr-ip-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.15 (Alger en quatre lignes)</strong></span> Poids et indices d’octobre 2026 : produits frais, <span class="math inline">\(169{,}18\)</span> et <span class="math inline">\(487{,}67\)</span> ; aliments industriels, <span class="math inline">\(262{,}09\)</span> et <span class="math inline">\(230{,}81\)</span> ; biens manufacturés, <span class="math inline">\(398{,}91\)</span> et <span class="math inline">\(314{,}98\)</span> ; services, <span class="math inline">\(169{,}82\)</span> et <span class="math inline">\(246{,}60\)</span>. Retrouver l’indice général.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(82{,}50 + 60{,}49 + 125{,}65 + 41{,}88 = 310{,}52\)</span>. C’est celui de l’ONS.</p>
+<div id="exr-ip-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.16 (Une autre médiane)</strong></span> Chercher la hausse médiane avec les huit groupes du <a href="#tbl-ip-alger" class="quarto-xref">tableau&nbsp;<span>3.1</span></a>, au lieu des vingt-deux lignes. Comparer avec <span class="math inline">\(2{,}8\,\%\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Dans l’ordre : transports <span class="math inline">\(12{,}8\)</span> ; logement <span class="math inline">\(18{,}6\)</span> ; santé <span class="math inline">\(24{,}1\)</span> ; éducation <span class="math inline">\(27{,}5\)</span> ; habillement <span class="math inline">\(35{,}2\)</span> ; meubles <span class="math inline">\(39{,}1\)</span> ; puis l’alimentation, <span class="math inline">\(84{,}3\)</span>. La médiane est <span class="math inline">\(11{,}5\,\%\)</span>. Le groupe « alimentation » cache du pain qui ne bouge pas et du mouton qui s’envole. Une médiane demande des lignes <strong>fines</strong>.</p>
+<div id="exr-ip-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.17 (La tomate d’octobre)</strong></span> Le kilo passe de <span class="math inline">\(118{,}28\)</span> dinars en septembre à <span class="math inline">\(166{,}12\)</span> en octobre 2026. En octobre 2001, il coûtait <span class="math inline">\(35{,}62\)</span>. On suppose qu’en septembre 2001, il coûtait <span class="math inline">\(30\)</span>. Calculer la hausse du prix, puis celle de l’indice.</p>
+</div>
+<p><strong>Solution.</strong> Prix : <span class="math inline">\(+40{,}4\,\%\)</span>. Indices : <span class="math inline">\(394{,}3\)</span> puis <span class="math inline">\(466{,}4\)</span>, soit <span class="math inline">\(+18{,}3\,\%\)</span>. En 2001 aussi, la tomate montait en octobre. L’indice enlève cette partie. (Le prix de <span class="math inline">\(30\)</span> est inventé.)</p>
+<div id="exr-ip-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.18 (L’inflation de Samia)</strong></span> Son budget : alimentation <span class="math inline">\(30\,\%\)</span>, logement <span class="math inline">\(35\)</span>, transports <span class="math inline">\(15\)</span>, habillement <span class="math inline">\(5\)</span>, meubles <span class="math inline">\(3\)</span>, santé <span class="math inline">\(7\)</span>, éducation <span class="math inline">\(3\)</span>, divers <span class="math inline">\(2\)</span>. Calculer sa hausse sur un an, avec les hausses du <a href="#tbl-ip-alger" class="quarto-xref">tableau&nbsp;<span>3.1</span></a>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(3{,}44 + 0{,}30 + 0{,}09 + 0{,}14 + 0{,}10 + 0{,}07 + 0{,}05 + 0{,}46 = 4{,}7\,\%\)</span>. La moitié du nombre de la radio. Samia ne se plaint pas pour rien.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="3.10.3">
+<h3 data-number="3.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">3.10.3</span> Sujets d’examen</h3>
+<div id="exr-ip-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.19 (Sujet A : le marché du vendredi)</strong></span> Un indice ne contient que des tomates (poids <span class="math inline">\(0{,}3\)</span>) et du riz (<span class="math inline">\(0{,}7\)</span>). On relève deux étals pour chaque produit.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Mois 1</th>
+<th style="text-align: right;">Mois 2</th>
+<th style="text-align: right;">Mois 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Tomates, étal A</td>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tomates, étal B</td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Riz, étal A et étal B</td>
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(110\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(110\)</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Calculer l’indice des tomates au mois 2, selon Dutot, Carli et Jevons.</li>
+<li>Calculer l’indice général du mois 2, avec Dutot, puis avec Carli.</li>
+<li>Calculer l’indice du mois 3 en enchaînant, avec les deux méthodes. Qui se trompe, et de combien ?</li>
+<li>Démontrer que Carli ne peut pas donner moins que <span class="math inline">\(1\)</span> après un aller-retour.</li>
+<li>Au mois 3, l’enquêteur remarque que le sac de riz de <span class="math inline">\(1\)</span> kilo ne pèse plus que <span class="math inline">\(900\)</span> grammes. Refaire l’indice du mois 3 avec Dutot.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li>Dutot : <span class="math inline">\(120/100 = 1{,}20\)</span>. Carli : <span class="math inline">\((1{,}5 + 1)/2 = 1{,}25\)</span>. Jevons : <span class="math inline">\(\sqrt{1{,}5} = 1{,}225\)</span>.</li>
+<li>Le riz : <span class="math inline">\(1{,}10\)</span>. Dutot : <span class="math inline">\(0{,}3 \times 120 + 0{,}7 \times 110 = 113\)</span>. Carli : <span class="math inline">\(37{,}5 + 77 = 114{,}5\)</span>.</li>
+<li>Tomates au retour. Dutot : <span class="math inline">\(100/120\)</span>, et l’on revient à <span class="math inline">\(100\)</span>. Carli : <span class="math inline">\((0{,}667 + 1)/2 = 0{,}833\)</span>, et <span class="math inline">\(1{,}25 \times 0{,}833 = 1{,}042\)</span>. Total : <span class="math inline">\(30 + 77 = 107\)</span> avec Dutot, <span class="math inline">\(31{,}25 + 77 = 108{,}25\)</span> avec Carli. Les tomates sont à leur prix de départ : Carli se trompe de <span class="math inline">\(1{,}25\)</span> point.</li>
+<li>C’est la preuve du <a href="#thm-ip-carli" class="quarto-xref">théorème&nbsp;<span>3.1</span></a>.</li>
+<li>Le kilo de riz coûte <span class="math inline">\(110/0{,}9 = 122{,}2\)</span>. L’indice est <span class="math inline">\(30 + 0{,}7 \times 122{,}2 = 115{,}6\)</span>. La plus grande hausse du marché n’était écrite nulle part.</li>
+</ol>
+<div id="exr-ip-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.20 (Sujet B : quel panier pour Alger ?)</strong></span> Octobre 2025 à octobre 2026 (sources : ONS ; parts en pour cent) :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 16%">
+<col style="width: 32%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Hausse</th>
+<th style="text-align: right;">Part dans le panier de 2000</th>
+<th style="text-align: right;">Part en 2022</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Alimentation</td>
+<td style="text-align: right;"><span class="math inline">\(11{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(45{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34{,}3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Logement</td>
+<td style="text-align: right;"><span class="math inline">\(0{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(29{,}0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Divers</td>
+<td style="text-align: right;"><span class="math inline">\(23{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6{,}5\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tout le reste</td>
+<td style="text-align: right;"><span class="math inline">\(1{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(33{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30{,}2\)</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Calculer l’inflation avec chaque panier.</li>
+<li>Décomposer l’écart, ligne par ligne. Laquelle compte le plus ?</li>
+<li>Énoncer et démontrer le théorème du vieux panier.</li>
+<li>« L’inflation n’est que de <span class="math inline">\(6\,\%\)</span>, l’ONS exagère. » Donner trois raisons de ne pas écrire cette phrase.</li>
+<li>Un salaire est indexé sur les prix. Quel panier choisir ? Répondre en cinq lignes, du point de vue du salarié, puis de l’employeur.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li>Panier de 2000 : <span class="math inline">\(5{,}20 + 0{,}05 + 3{,}65 + 0{,}53 = 9{,}4\,\%\)</span>. Parts de 2022 : <span class="math inline">\(3{,}94 + 0{,}26 + 1{,}50 + 0{,}48 = 6{,}2\,\%\)</span>. (Avec les huit groupes : <span class="math inline">\(6{,}1\)</span>.)</li>
+<li>Alimentation : <span class="math inline">\(+1{,}25\)</span>. Logement : <span class="math inline">\(-0{,}21\)</span>. Divers : <span class="math inline">\(+2{,}15\)</span>. Reste : <span class="math inline">\(+0{,}05\)</span>. Total : <span class="math inline">\(3{,}2\)</span>. Les « divers » d’abord.</li>
+<li>Voir le <a href="#thm-ip-poids" class="quarto-xref">théorème&nbsp;<span>3.2</span></a>.</li>
+<li>L’enquête de 2022 couvre tout le pays, pas Alger. Ses parts ont trois ans au moment de la comparaison. Et le mot « logement » ne recouvre peut-être pas la même chose dans les deux sources. On peut dire que le résultat <strong>dépend</strong> des poids. On ne peut pas dire quel est le bon.</li>
+<li>Le salarié veut un panier qui ressemble au sien. S’il est modeste et mange beaucoup, il subit une forte hausse. L’employeur veut un indice stable et sans mois fou. Les deux ont intérêt à la même chose : un panier récent, publié, que chacun peut refaire. Un indice discuté chaque année coûte plus cher que l’enquête.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-Cavallo2013" class="csl-entry" role="listitem">
+Cavallo, A. (2013). <span>Online and Official Price Indexes: Measuring Argentina’s Inflation</span>. <em>Journal of Monetary Economics</em>, <em>60</em>(2), 152‑165. <a href="https://doi.org/10.1016/j.jmoneco.2012.10.002">https://doi.org/10.1016/j.jmoneco.2012.10.002</a>
+</div>
+<div id="ref-Cavallo2024" class="csl-entry" role="listitem">
+Cavallo, A. (2024). <span>Inflation with Covid Consumption Baskets</span>. <em>IMF Economic Review</em>, <em>72</em>(2), 902‑917. <a href="https://doi.org/10.1057/s41308-023-00213-y">https://doi.org/10.1057/s41308-023-00213-y</a>
+</div>
+<div id="ref-CavalloRigobon2016" class="csl-entry" role="listitem">
+Cavallo, A., et Rigobon, R. (2016). <span>The Billion Prices Project: Using Online Prices for Measurement and Research</span>. <em>Journal of Economic Perspectives</em>, <em>30</em>(2), 151‑178. <a href="https://doi.org/10.1257/jep.30.2.151">https://doi.org/10.1257/jep.30.2.151</a>
+</div>
+<div id="ref-Diewert2021" class="csl-entry" role="listitem">
+Diewert, W. E. (2021). <em><span>Elementary Indexes</span></em>. Chapitre 6 de Consumer Price Index Theory, Fonds monétaire international. <a href="https://econ.cms.arts.ubc.ca/wp-content/uploads/sites/38/2021/04/pdf_paper_diewert-erwin_IMFCPIChapter6.pdf">https://econ.cms.arts.ubc.ca/wp-content/uploads/sites/38/2021/04/pdf_paper_diewert-erwin_IMFCPIChapter6.pdf</a>
+</div>
+<div id="ref-Jevons1863" class="csl-entry" role="listitem">
+Jevons, W. S. (1863). <em><span>A Serious Fall in the Value of Gold Ascertained, and Its Social Effects Set Forth</span></em>. Edward Stanford.
+</div>
+<div id="ref-Levell2015" class="csl-entry" role="listitem">
+Levell, P. (2015). <span>Is the Carli Index Flawed? Assessing the Case for the New Retail Price Index RPIJ</span>. <em>Journal of the Royal Statistical Society, Series A</em>, <em>178</em>(2), 303‑336. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4309498/">https://pmc.ncbi.nlm.nih.gov/articles/PMC4309498/</a>
+</div>
+<div id="ref-TSA2024" class="csl-entry" role="listitem">
+Merabet, A. (2024). <em><span>Voici les 3 principaux postes de dépenses des ménages algériens</span></em>. TSA, 24 octobre 2024. <a href="https://www.tsa-algerie.com/voici-les-3-principaux-postes-de-depenses-des-menages-algeriens/">https://www.tsa-algerie.com/voici-les-3-principaux-postes-de-depenses-des-menages-algeriens/</a>
+</div>
+<div id="ref-ONS1031" class="csl-entry" role="listitem">
+Office national des statistiques. (2024). <em><span>Résultats de l’enquête légère sur les dépenses de consommation des ménages 2022</span></em> (N° 1031). ONS, Alger. <a href="https://www.ons.dz/IMG/pdf/Consom_menage2022.pdf">https://www.ons.dz/IMG/pdf/Consom_menage2022.pdf</a>
+</div>
+<div id="ref-ONS371" class="csl-entry" role="listitem">
+Office national des statistiques. (2026). <em><span>Indice des prix à la consommation, mois d’octobre 2026</span></em> (N° 371). ONS, Alger.
+</div>
+<div id="ref-JevonsSEP" class="csl-entry" role="listitem">
+Stanford Encyclopedia of Philosophy. (2007). <em><span>William Stanley Jevons</span></em>. Notice en ligne. <a href="https://plato.stanford.edu/entries/william-jevons/">https://plato.stanford.edu/entries/william-jevons/</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
