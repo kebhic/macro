@@ -1,0 +1,980 @@
+# Consommer aujourd'hui ou demain {#sec-cd}
+
+::: {.epigraphe}
+« Épargner, c'est envoyer un colis à quelqu'un que l'on ne connaît pas encore : soi-même, plus tard. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : la prime de Samia {#ouverture-cd .unnumbered}
+
+Le directeur appelle Samia un jeudi. L'année a été bonne. Elle recevra une prime de $42$, une seule fois.
+
+Le soir, chacun a son avis. Karim dit : « Change le réfrigérateur, on ne vit qu'une fois. » Nadia dit : « Garde tout, on ne sait jamais. » Yamina demande : « Combien la banque te donne-t-elle, si tu attends ? » Et la mère de Samia pose la meilleure question : « Est-ce que tu l'auras encore l'année prochaine ? »
+
+Depuis deux chapitres, nous écrivons « l'épargne est de $15\,\%$ », comme si un pays tournait un bouton. Mais un pays n'épargne pas. Des gens épargnent, un soir, autour d'une table.
+
+> **Samia reçoit une prime : la dépense-t-elle, ou la garde-t-elle ?**
+
+Les quatre avis contiennent toute la théorie : l'envie du présent, la peur, le taux d'intérêt, et la durée. Nous allons les mettre dans une seule équation.
+
+::: {.enonce titre="Le fil rouge"}
+**Samia.** Elle gagne $200$ par période, et reçoit une prime de $42$. Elle peut placer et emprunter.
+
+**La banque.** Le taux d'intérêt réel est $r = 5\,\%$, c'est-à-dire une fois la hausse des prix enlevée. On note $R = 1 + r$.
+
+**Karim.** Il gagne $100$ aujourd'hui, et $120$ demain. La banque le traite moins bien que Samia.
+
+Ces nombres sont **fictifs**. La @sec-cd-algerie emploie des chiffres publiés.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 1*, chapitre 5, a montré qu'une famille préfère une consommation régulière, avec un intérêt **nul** et une famille **patiente**. On enlève ici ces deux facilités.
+
+**Les moyens du chapitre.** La dérivée, une fonction concave, une somme géométrique, une moyenne. Un système de trois équations se résout avec une matrice.
+
+**Statut des résultats.** Cinq théorèmes et une proposition, tous démontrés. Ils supposent des gens qui savent compter et qui connaissent leurs goûts. La @sec-cd-resiste dit ce qui arrive quand c'est la banque qui ne veut pas.
+
+La @fig-cd-carte donne le plan.
+
+::: {#fig-cd-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faCalendar\\[2pt]
+        \textbf{\ref*{sec-cd-budget} Le budget}\\ deux périodes,\\ une richesse};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-cd-euler} Le choix}\\ l'équation\\ d'Euler};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faPercent\\[2pt]
+        \textbf{\ref*{sec-cd-taux} Le taux}\\ épargne-t-on\\ plus ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faClock\\[2pt]
+        \textbf{\ref*{sec-cd-durable} La durée}\\ un jour,\\ ou toujours};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faLock\\[2pt]
+        \textbf{\ref*{sec-cd-resiste} Le refus}\\ la banque\\ ne prête pas};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-cd-algerie} Algérie}\\ la prime\\ d'un pays};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-cd-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-cd-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Ce que l'on peut, ce que l'on veut, puis ce que l'on vous permet.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1834" lieu="Boston"}
+John Rae, un maître d'école venu d'Écosse au Canada, demande pourquoi certains peuples bâtissent pour après-demain, et d'autres pour ce soir [@Rae1834].
+:::
+
+::: {.jalon an="1937" lieu="Harvard"}
+Paul Samuelson, encore étudiant, écrit la formule qui compte demain un peu moins qu'aujourd'hui. Il prévient lui-même qu'elle est arbitraire [@Samuelson1937].
+:::
+
+::: {.jalon an="1952" lieu="Chicago"}
+Margaret Reid étudie les fermiers, dont le revenu change sans cesse, et sépare la bonne année de la bonne vie [@Reid1952].
+:::
+
+::: {.jalon an="1978" lieu="Stanford"}
+Robert Hall en tire une conclusion étrange : si les gens prévoient bien, leur consommation est **imprévisible** [@Hall1978].
+:::
+
+::: {.jalon an="1989" lieu="Princeton et Harvard"}
+John Campbell et Gregory Mankiw répondent par les chiffres : la moitié des gens, peut-être, dépensent ce qu'ils gagnent [@CampbellMankiw1989].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Deux périodes, un seul budget {#sec-cd-budget}
+
+### Le prix de demain
+
+Samia gagne $Y_1$ aujourd'hui et $Y_2$ demain. Elle consomme $C_1$, puis $C_2$. Ce qui reste, $S = Y_1 - C_1$, va à la banque et revient avec l'intérêt. Si $S$ est négatif, c'est un emprunt. Demain, elle aura donc
+$$C_2 = Y_2 + R\,(Y_1 - C_1), \qquad \text{ou encore} \qquad C_1 + \frac{C_2}{R} = Y_1 + \frac{Y_2}{R} = W .$$
+
+Le nombre $W$ est sa **richesse** : tout ce qu'elle gagnera, compté en dinars d'aujourd'hui. Lisez le membre de gauche comme un ticket de caisse. Il y a deux produits, « aujourd'hui » et « demain ». Le premier coûte $1$. Le second coûte $1/R$. Avec $r = 5\,\%$, une consommation de $1$ demain se paie $0{,}95$ aujourd'hui.
+
+> **Le taux d'intérêt est le prix d'aujourd'hui, compté en demain.** Quand il monte, demain est en promotion.
+
+::: {#exm-cd-prime}
+## La prime, coupée en deux
+
+(Le fil rouge, deux périodes.) Samia gagne $200$ et $200$, plus la prime de $42$ aujourd'hui. Elle veut consommer autant aujourd'hui que demain. Combien dépense-t-elle de la prime ?
+:::
+
+**Résolution.** Sans la prime, elle consomme $200$ et $200$. La prime ajoute $42$ à la richesse. On cherche $x$ tel que $x + x/1{,}05 = 42$. Donc $x = 42 \times 1{,}05/2{,}05 = 21{,}5$.
+
+**Résultat.** Elle dépense $21{,}5$ et garde $20{,}5$. Demain, ces $20{,}5$ sont devenus $21{,}5$. Chaque Samia a la même part, celle d'aujourd'hui et celle de demain.
+
+Mais pourquoi vouloir la **même** part ? C'est une hypothèse que nous venons de glisser dans l'énoncé. Il faut la regarder en face.
+
+## Le choix de Samia {#sec-cd-euler}
+
+### Deux traits de caractère
+
+Le premier est l'**impatience**. Un plaisir demain compte un peu moins qu'un plaisir aujourd'hui. Le second est la **souplesse**. Certains tiennent à des repas réguliers. D'autres acceptent de se serrer cette année, si l'année prochaine est belle.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#def-cd-gouts}
+## Impatience et souplesse
+
+Samia cherche la plus grande valeur de $u(C_1) + \beta\,u(C_2)$. La fonction $u$ est croissante et **strictement concave** : chaque dinar de plus fait un peu moins plaisir que le précédent.
+
+- Le nombre $\beta = \dfrac{1}{1 + \rho}$ dit ce que pèse demain. Le nombre $\rho$ est l'**impatience**.
+- Le nombre $\sigma = -\dfrac{u'(C)}{C\,u''(C)} > 0$ est la **souplesse**. Les livres disent « élasticité de substitution intertemporelle ».
+:::
+
+Dans ce chapitre, quand il faut des nombres, on prend une souplesse constante : $u'(C) = C^{-1/\sigma}$. Le cas $\sigma = 1$ est le logarithme, $u(C) = \ln C$. Quand $\sigma$ est très petit, Samia veut la même chose chaque jour. Quand il est grand, elle suit les promotions.
+
+### L'équation d'Euler
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-cd-euler}
+## L'équation d'Euler
+
+On suppose $W > 0$, $u$ dérivable, croissante, strictement concave, et $u'(C) \to +\infty$ quand $C \to 0$. Samia peut placer et emprunter au même taux $r$. Alors il existe un seul meilleur choix, et c'est le seul plan du budget qui vérifie
+$$u'(C_1) = \beta\,(1 + r)\,u'(C_2) .$$
+Si la souplesse est constante, cela s'écrit
+$$\frac{C_2}{C_1} = \bigl(\beta\,(1 + r)\bigr)^{\sigma} .$$
+:::
+
+::: {.proof}
+On remplace $C_2$ par $R\,(W - C_1)$. Il reste à choisir $C_1$ entre $0$ et $W$, pour rendre maximale $V(C_1) = u(C_1) + \beta\,u\bigl(R\,(W - C_1)\bigr)$. Sa dérivée est
+$$V'(C_1) = u'(C_1) - \beta R\,u'(C_2) .$$
+Comme $u'$ est strictement décroissante, $V'$ l'est aussi. Elle tend vers $+\infty$ quand $C_1 \to 0$, et vers $-\infty$ quand $C_1 \to W$, car alors $C_2 \to 0$. Elle s'annule donc une fois et une seule. $V$ monte avant ce point et descend après : c'est le maximum.
+
+Avec $u'(C) = C^{-1/\sigma}$, l'équation devient $(C_2/C_1)^{1/\sigma} = \beta R$. On élève à la puissance $\sigma$.
+:::
+
+Il existe une façon de lire cette équation sans rien dériver. Samia prend **un dinar** dans son assiette ce soir. Elle perd $u'(C_1)$. Elle le place. Demain il vaut $1 + r$, et chacun de ces dinars lui apporte $u'(C_2)$, qu'elle compte $\beta$ fois. Si le gain dépasse la perte, elle recommence. Si la perte dépasse le gain, elle fait l'inverse. Elle s'arrête quand les deux sont **égaux**. L'équation d'Euler dit seulement : il n'y a plus de dinar à déplacer.
+
+Trois cas se lisent d'un coup d'œil. Il suffit de comparer ce que donne la banque, $r$, et l'impatience, $\rho$.
+
+| Si… | alors $\beta(1 + r)$ est… | et la consommation… |
+|:--|:--|:--|
+| $r > \rho$ : la banque paie bien | plus grand que $1$ | **monte** avec le temps |
+| $r = \rho$ : juste ce qu'il faut | égal à $1$ | est **constante** |
+| $r < \rho$ : trop peu pour attendre | plus petit que $1$ | **baisse** avec le temps |
+
+: Un bras de fer entre la banque et l'envie {#tbl-cd-cas tbl-colwidths="[38,32,30]"}
+
+::: {#exm-cd-impatiente}
+## Samia patiente, Samia pressée
+
+(Le fil rouge, avec la prime.) La fonction $u$ est le logarithme, donc $\sigma = 1$. Que choisit Samia si $\beta = 1/1{,}05$ ? Et si $\beta = 0{,}9$ ?
+:::
+
+**Résolution.** Sa richesse est $W = 242 + 200/1{,}05 = 432{,}5$. Avec $\sigma = 1$, $C_2 = \beta R\,C_1$, donc $C_1 + \beta\,C_1 = W$ et $C_1 = W/(1 + \beta)$.
+
+- $\beta = 1/1{,}05$ : $C_1 = 432{,}5/1{,}952 = 221{,}5$. C'est le résultat de l'@exm-cd-prime.
+- $\beta = 0{,}9$ : $C_1 = 432{,}5/1{,}9 = 227{,}6$, et $C_2 = 0{,}9 \times 1{,}05 \times 227{,}6 = 215{,}1$.
+
+**Résultat.** La Samia pressée dépense $6$ de plus ce soir. La différence est petite, et c'est normal : même pressée, elle sait qu'elle mangera demain. Notez aussi ce qui ne compte pas. La date des revenus n'apparaît nulle part dans l'équation d'Euler. Elle n'agit que par la richesse.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-cd-choix fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.0215cm, y=0.0125cm, font=\small]
+  \draw[axe] (0,0) -- (490,0) node[below, xshift=-9mm, yshift=-4mm] {aujourd'hui, $C_1$}; \draw[axe] (0,0) -- (0,500) node[above, xshift=8mm] {demain, $C_2$};
+  \draw[grisA, line width=1.2pt] (0,410) -- (390.5,0);
+  \draw[bleuA, line width=1.4pt] (0,454.1) -- (432.5,0) node[above right, xshift=-1mm, yshift=1mm] {avec la prime};
+  \draw[grisA, line width=0.4pt] (95,300) -- (62,215); \node[grisA, below] at (62,218) {sans prime};
+  \draw[dashed, grisA] (0,0) -- (375,375) node[right] {parts égales};
+  \draw[orangeA, line width=1.2pt] plot[domain=112:470, samples=80] (\x,{exp(1.05*(5.40045/1.05 + 5.40045 - ln(\x)))});
+  \node[pt=grisA] at (200,200) {}; \draw[grisA, line width=0.4pt] (197,194) -- (165,108); \node[below] at (160,110) {$(200\,;200)$};
+  \node[pt=orangeA] at (221.5,221.5) {}; \node[right] at (232,232) {$(221{,}5\,;221{,}5)$};
+\end{tikzpicture}
+```
+
+Le budget de Samia. La prime pousse la droite. La courbe réunit les plans qui lui plaisent autant ; elle ne fait que toucher la droite, et l'équation d'Euler est vérifiée en ce point.
+
+:::
+
+### Trois années, et une matrice
+
+Rien ne change avec plus de deux périodes. On déplace un dinar entre deux années **voisines**, et l'on obtient une équation d'Euler par couple d'années. Avec le budget, cela fait autant d'équations que d'inconnues.
+
+::: {#exm-cd-matrice}
+## Trois Samia dans un tableau
+
+(Trois périodes, $\beta(1 + r) = 1$.) Samia gagne $200$ chaque année, et la prime de $42$ la première. Écrire le système, et le résoudre.
+:::
+
+**Résolution.** Les deux équations d'Euler disent $C_2 = C_1$ et $C_3 = C_2$. La richesse est $W = 242 + 200/1{,}05 + 200/1{,}1025 = 613{,}9$.
+$$\begin{pmatrix} 1 & \frac{1}{1{,}05} & \frac{1}{1{,}1025} \\ -1 & 1 & 0 \\ 0 & -1 & 1 \end{pmatrix} \begin{pmatrix} C_1 \\ C_2 \\ C_3 \end{pmatrix} = \begin{pmatrix} 613{,}9 \\ 0 \\ 0 \end{pmatrix} .$$
+Les deux dernières lignes donnent $C_1 = C_2 = C_3 = c$. La première donne $c\,(1 + 0{,}952 + 0{,}907) = 2{,}859\,c = 613{,}9$, donc $c = 214{,}7$.
+
+**Résultat.** Avec deux périodes, la prime ajoutait $21{,}5$ par an. Avec trois, elle ajoute $14{,}7$. Plus l'avenir est long, plus la prime est mince. La @sec-cd-durable va jusqu'au bout de cette idée.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-cd-pente}
+## La pente ne dépend pas du salaire
+
+Avec une souplesse constante, sur un nombre quelconque de périodes, la consommation grandit chaque année du même facteur $\bigl(\beta(1 + r)\bigr)^{\sigma}$. Son taux de croissance est donc
+$$g_C = \sigma\,\bigl(\ln(1 + r) - \ln(1 + \rho)\bigr) \approx \sigma\,(r - \rho) .$$
+:::
+
+::: {.proof}
+Si le plan est le meilleur, on ne gagne rien en déplaçant un dinar entre $t$ et $t + 1$. Le @thm-cd-euler, appliqué à ces deux années avec la richesse qui leur est réservée, donne $C_{t+1}/C_t = (\beta R)^{\sigma}$. On prend le logarithme, et $\ln(1 + x) \approx x$ pour un petit $x$.
+:::
+
+C'est un résultat fort, et il choque. Le salaire de Samia peut monter, baisser, sauter : sa consommation suit la même pente douce. Le revenu fixe la **hauteur**. Le caractère et la banque fixent la **pente**.
+
+## Le taux monte : épargne-t-on plus ? {#sec-cd-taux}
+
+### Trois forces à la fois
+
+Tout le monde connaît la réponse : si la banque paie mieux, on épargne plus. Yamina n'est pas d'accord. « Moi, dit-elle, je mets de côté pour le mariage de ma fille. Il me faut $300$. Si la banque paie mieux, j'ai besoin de mettre **moins**. »
+
+Les deux ont raison. Il y a deux forces, et elles tirent en sens contraires.
+
+- **La promotion.** Demain coûte moins cher. On en achète plus, et l'on réduit aujourd'hui.
+- **Le cadeau.** Celui qui a de l'argent à la banque devient plus riche. Il se permet un peu plus, **aujourd'hui aussi**.
+
+Celui qui doit de l'argent ne reçoit pas de cadeau. Il reçoit une facture. Pour lui, les deux forces tirent du même côté. Le théorème dit laquelle gagne.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-cd-taux}
+## Un seul nombre à comparer
+
+On garde les hypothèses du @thm-cd-euler, avec $u$ deux fois dérivable et $u'' < 0$. On note $\theta = \dfrac{R\,S}{C_2}$ la part de la consommation de demain qui est payée par l'épargne, et $\sigma$ la souplesse au point $C_2$. Quand le taux monte un peu :
+$$\text{l'épargne augmente si } \sigma > \theta, \qquad \text{elle baisse si } \sigma < \theta .$$
+En particulier :
+
+1. celui qui **emprunte** ($S < 0$) réduit toujours son emprunt ;
+2. celui qui n'aura **aucun** revenu demain ($\theta = 1$) épargne plus si $\sigma > 1$, et moins si $\sigma < 1$.
+:::
+
+::: {.proof}
+Le choix vérifie $u'(C_1) = \beta R\,u'(C_2)$, avec $C_1 = Y_1 - S$ et $C_2 = Y_2 + R\,S$. On dérive les deux membres par rapport à $R$, où $S$ dépend de $R$ :
+$$-u''(C_1)\,S' = \beta\,u'(C_2) + \beta R\,u''(C_2)\,(S + R\,S') .$$
+On rassemble les termes en $S'$ :
+$$-\bigl(u''(C_1) + \beta R^2 u''(C_2)\bigr)\,S' = \beta\,\bigl(u'(C_2) + R\,S\,u''(C_2)\bigr) .$$
+Le facteur devant $S'$ est positif, car $u'' < 0$. Donc $S'$ a le signe du membre de droite. Or $u''(C_2) = -u'(C_2)/(\sigma\,C_2)$, donc
+$$u'(C_2) + R\,S\,u''(C_2) = u'(C_2) \left(1 - \frac{\theta}{\sigma}\right) .$$
+Il est positif si et seulement si $\sigma > \theta$. Si $S < 0$, alors $\theta < 0 < \sigma$. Si $Y_2 = 0$, alors $R\,S = C_2$ et $\theta = 1$.
+:::
+
+La règle tient en une phrase. Demandez à quelqu'un : « Demain, quelle part de ton pain viendra de ton livret ? » Plus cette part est grande, plus le cadeau est gros, et moins on peut compter sur le taux pour le faire épargner.
+
+::: {#exm-cd-taux}
+## Quatre caractères, trois situations
+
+(Taux de $5\,\%$, puis de $10\,\%$, avec $\beta = 1/1{,}05$.) Calculer l'épargne pour trois profils de revenus, et pour $\sigma = 0{,}25$, $0{,}5$, $1$ et $2$.
+:::
+
+**Résolution.** On a $C_1 = W/\bigl(1 + (\beta R)^{\sigma}/R\bigr)$ et $S = Y_1 - C_1$. Pour $(300\,;100)$ à $5\,\%$ : $W = 395{,}2$, $C_1 = C_2 = 202{,}4$, $S = 97{,}6$, et $\theta = 1{,}05 \times 97{,}6/202{,}4 = 0{,}51$.
+
+| Revenus | $\theta$ | $S$ à $5\,\%$ | $\sigma = 0{,}25$ | $\sigma = 0{,}5$ | $\sigma = 1$ | $\sigma = 2$ |
+|:--|--:|--:|--:|--:|--:|--:|
+| $(300\,;0)$ | $1$ | $146{,}3$ | $143{,}7$ | $144{,}6$ | $146{,}3$ | $149{,}8$ |
+| $(300\,;100)$ | $0{,}51$ | $97{,}6$ | $96{,}4$ | $97{,}5$ | $99{,}8$ | $104{,}3$ |
+| $(100\,;300)$ | $-0{,}52$ | $-97{,}6$ | $-94{,}2$ | $-93{,}1$ | $-90{,}9$ | $-86{,}6$ |
+
+: L'épargne quand le taux passe à $10\,\%$, selon la souplesse {#tbl-cd-taux tbl-colwidths="[20,11,15,14,13,13,14]"}
+
+**Résultat.** Lisez la deuxième ligne, colonne $\sigma = 0{,}5$. Le taux **double**, et l'épargne passe de $97{,}6$ à $97{,}5$. Rien. Les deux forces s'annulent, parce que $\theta$ et $\sigma$ sont presque égaux. Seule la dernière ligne ne dépend pas du caractère : tous les emprunteurs réduisent leur dette.
+
+```{=latex}
+\needspace{23\baselineskip}
+```
+
+::: {#fig-cd-pivot fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.0225cm, y=0.0078cm, font=\small]
+  \draw[axe] (0,0) -- (460,0) node[below, xshift=-9mm, yshift=-4mm] {aujourd'hui, $C_1$}; \draw[axe] (0,0) -- (0,620) node[above, xshift=8mm] {demain, $C_2$};
+  \draw[grisA, line width=1.3pt] (0,415) -- (395.2,0) node[above right] {taux faible};
+  \draw[bleuA, line width=1.4pt] (0,580) -- (362.5,0); \node[bleuA, right] at (45,530) {taux élevé};
+  \node[pt=rougeA] at (300,100) {}; \draw[rougeA, line width=0.4pt] (304,108) -- (335,165); \node[rougeA, right] at (325,185) {revenus $(300\,;100)$};
+  \node[pt=grisA] at (202.4,202.4) {}; \node[left] at (196,192) {avant};
+  \node[pt=bleuA] at (185.7,282.9) {}; \node[right] at (196,300) {après, si $\sigma = 1$};
+\end{tikzpicture}
+```
+
+Quand le taux monte, la droite tourne autour du point des revenus. Celui qui épargne y gagne : une partie de la nouvelle droite est au-dessus de l'ancienne. Le taux élevé est ici de $60\,\%$, pour que l'image se lise.
+
+:::
+
+### Que vaut $\sigma$ dans la vie ?
+
+Tomáš Havránek et trois collègues ont rassemblé $2\,735$ mesures de la souplesse, venues de $169$ études et de $104$ pays. La moyenne est de $0{,}5$. Elle change beaucoup d'un pays à l'autre, et elle est plus grande dans les pays riches [@HavranekEtAl2015]. Une explication est simple : pour suivre les promotions, il faut avoir de la marge. Celui qui achète du pain ne peut pas attendre demain pour manger.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+::: {.attention titre="« Il faut monter les taux pour que les gens épargnent »"}
+La phrase n'est pas absurde. Elle est **fragile**. Avec une souplesse autour de $0{,}5$, l'effet sur l'épargne d'une personne est petit, et son signe dépend de ce qu'elle a déjà. En revanche, une hausse du taux freine bien ceux qui **empruntent**, et les entreprises qui investissent. C'est par là qu'une banque centrale agit, et non par les livrets.
+:::
+
+## Une prime d'un jour, ou une hausse pour toujours {#sec-cd-durable}
+
+### La question de la mère
+
+« Est-ce que tu l'auras encore l'année prochaine ? » Allongeons la vie de Samia. Supposons même qu'elle compte pour ses enfants, qui compteront pour les leurs. Le temps n'a plus de fin.
+
+Au début de l'année $t$, elle possède $A_t$. Elle reçoit $Y_t$, consomme $C_t$, et place le reste : $A_{t+1} = R\,(A_t + Y_t - C_t)$. Ses dettes ne peuvent pas grossir sans fin. En mettant bout à bout les années, son budget devient
+$$\sum_{t=0}^{\infty} \frac{C_t}{R^t} = A_0 + \sum_{t=0}^{\infty} \frac{Y_t}{R^t} = W .$$
+
+```{=latex}
+\needspace{23\baselineskip}
+```
+
+::: {#thm-cd-permanent}
+## Le revenu permanent
+
+On suppose $r > 0$, $\beta\,(1 + r) = 1$, des revenus connus d'avance, $W > 0$ fini, et $u$ concave et dérivable. Le meilleur plan est une consommation constante :
+$$C = \frac{r}{1 + r}\,W .$$
+C'est le **revenu permanent** : ce que l'on peut dépenser chaque année sans jamais s'appauvrir. Donc :
+
+1. une **prime** $P$, reçue une fois, augmente la consommation de $\dfrac{r}{1 + r}\,P$ par an ;
+2. une **hausse durable** $H$, reçue chaque année dès maintenant, l'augmente de $H$ ;
+3. la même hausse, **annoncée** aujourd'hui et versée à partir de l'année $\tau$, l'augmente de $\dfrac{H}{(1 + r)^{\tau}}$, **dès aujourd'hui**.
+:::
+
+::: {.proof}
+Soit $c = rW/(1 + r)$. Comme $\sum_t R^{-t} = \dfrac{1 + r}{r}$, le plan constant $c$ épuise juste le budget. Soit $(C_t)$ un autre plan possible, donc $\sum_t C_t/R^t \leq W$. La courbe d'une fonction concave est sous sa tangente :
+$$u(C_t) \leq u(c) + u'(c)\,(C_t - c) .$$
+On multiplie par $\beta^t = R^{-t}$, et l'on additionne toutes les années :
+$$\sum_t \beta^t u(C_t) \leq \sum_t \beta^t u(c) + u'(c) \left( \sum_t \frac{C_t}{R^t} - W \right) \leq \sum_t \beta^t u(c) .$$
+Aucun plan ne fait mieux que $c$. Pour les trois points, on regarde ce que chaque nouvelle ajoute à $W$ : $P$ ; puis $H\,\dfrac{1 + r}{r}$ ; puis la même somme divisée par $R^{\tau}$.
+:::
+
+::: {#exm-cd-toujours}
+## Trois nouvelles, le même montant
+
+($r = 5\,\%$.) Le directeur annonce $42$. De combien la consommation de Samia change-t-elle si c'est : une prime ; une hausse de salaire ; une hausse de salaire dans dix ans ?
+:::
+
+**Résolution.** Prime : $0{,}05/1{,}05 \times 42 = 2$. Hausse : $42$. Hausse dans dix ans : $42/1{,}05^{10} = 42/1{,}629 = 25{,}8$.
+
+**Résultat.** Le même nombre sur le papier donne $2$, $42$ ou $25{,}8$ dans l'assiette. La mère avait posé la bonne question. Le tableau donne la part d'une prime dépensée la première année, selon le nombre d'années sur lequel on l'étale (@exr-cd-t5).
+
+| Horizon, en années | $2$ | $5$ | $10$ | $20$ | $40$ | sans fin |
+|:--|--:|--:|--:|--:|--:|--:|
+| Dépense sur $42$ | $21{,}5$ | $9{,}2$ | $5{,}2$ | $3{,}2$ | $2{,}3$ | $2{,}0$ |
+| Part de la prime | $51\,\%$ | $22\,\%$ | $12\,\%$ | $8\,\%$ | $6\,\%$ | $5\,\%$ |
+
+: Ce qu'il reste d'une prime dans l'assiette de la première année {#tbl-cd-horizon tbl-colwidths="[28,12,12,12,12,12,12]"}
+
+### Et si elle dépense $3$ au lieu de $2$ ?
+
+Un dinar de trop par an, ce n'est rien. Regardons. Le système avance ainsi, où $c$ est la dépense tirée de la prime :
+$$\begin{pmatrix} A_{t+1} \\ c_{t+1} \end{pmatrix} = \begin{pmatrix} 1 + r & -(1 + r) \\ 0 & 1 \end{pmatrix} \begin{pmatrix} A_t \\ c_t \end{pmatrix} .$$
+La matrice est triangulaire. Ses valeurs propres sont $1{,}05$ et $1$. La première est plus grande que $1$ : toute erreur **grossit**.
+
+::: {#exm-cd-trop}
+## La prime fond
+
+(Le fil rouge.) La prime de $42$ est placée à $5\,\%$. Samia en tire $3$ au début de chaque année. Combien de temps dure-t-elle ?
+:::
+
+**Résolution.** $A_{t+1} = 1{,}05\,(A_t - 3)$. Le point fixe est $A^* = 1{,}05 \times 3/0{,}05 = 63$. L'écart est multiplié par $1{,}05$ chaque année : $A_t = 63 - 21 \times 1{,}05^t$. Il s'annule quand $1{,}05^t = 3$, soit $t = \ln 3/\ln 1{,}05 = 22{,}5$.
+
+**Résultat.** Il ne reste presque rien au bout de vingt-deux ans. À $2$ par an, elle dure toujours (@fig-cd-fonte). Retenez cette valeur propre plus grande que $1$. Au chapitre 6, elle s'appellera la dette d'un État. Au chapitre 8, elle choisira, parmi mille chemins, le seul qui ne tombe pas.
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+::: {#fig-cd-fonte fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.36cm, y=0.072cm, font=\small]
+  \draw[axe] (0,0) -- (27.5,0) node[below, xshift=-3mm, yshift=-4mm] {années}; \draw[axe] (0,0) -- (0,70) node[above, xshift=12mm] {ce qui reste de la prime};
+  \foreach \k in {20,42,60} \node[left] at (0,\k) {$\k$}; \foreach \x in {5,10,15,20,25} \node[below] at (\x,0) {$\x$};
+  \draw[vertA, line width=1.4pt] (0,42) -- (25,42) node[right] {$2$ par an};
+  \draw[bleuA, line width=1.4pt] plot[domain=0:16.2, samples=50] (\x,{31.5+10.5*exp(0.04879*\x)}); \node[bleuA, right] at (16.2,55) {$1{,}5$ par an};
+  \draw[rougeA, line width=1.4pt] plot[domain=0:22.5, samples=60] (\x,{63-21*exp(0.04879*\x)}); \node[rougeA, right] at (19.6,14) {$3$ par an};
+\end{tikzpicture}
+```
+
+Une seule dépense laisse la prime en place. Un peu moins, et elle grossit sans fin. Un peu plus, et elle disparaît.
+
+:::
+
+### Seules les nouvelles comptent
+
+Il reste une hypothèse trop belle : Samia connaît tous ses salaires futurs. Remplaçons « connaît » par « prévoit ». On note $\mathbb{E}_t$ la moyenne de ce qu'elle attend, avec ce qu'elle sait l'année $t$.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-cd-nouvelles}
+## La consommation suit les nouvelles
+
+On garde $\beta(1 + r) = 1$ et un horizon sans fin. Les revenus sont incertains. On suppose que $u'(C) = a - b\,C$, avec $b > 0$, et que Samia prévoit au mieux avec ce qu'elle sait. Alors :
+
+1. $\mathbb{E}_t\,C_{t+1} = C_t$ : ce qu'elle attend pour demain, c'est la consommation d'aujourd'hui ;
+2. sa consommation ne change que si ses **prévisions** de revenu changent :
+$$C_{t+1} - C_t = \frac{r}{1 + r} \sum_{j=0}^{\infty} \frac{\mathbb{E}_{t+1} Y_{t+1+j} - \mathbb{E}_t Y_{t+1+j}}{(1 + r)^j} .$$
+:::
+
+::: {.proof}
+*Point 1.* On déplace un dinar entre $t$ et $t + 1$. La perte est sûre, le gain est moyen : $u'(C_t) = \beta R\,\mathbb{E}_t\,u'(C_{t+1}) = \mathbb{E}_t\,u'(C_{t+1})$. Donc $a - b\,C_t = a - b\,\mathbb{E}_t C_{t+1}$. De même pour toutes les années suivantes : $\mathbb{E}_t C_{t+1+j} = C_t$.
+
+*Point 2.* À partir de $t + 1$, le budget est $\sum_j C_{t+1+j}/R^j = A_{t+1} + \sum_j Y_{t+1+j}/R^j$. On en prend la moyenne avec ce que l'on sait en $t + 1$, puis avec ce que l'on savait en $t$. La somme de $C_{t+1}$, puis de $C_t$, donne
+$$\frac{1 + r}{r}\,C_{t+1} = A_{t+1} + \sum_j \frac{\mathbb{E}_{t+1} Y_{t+1+j}}{R^j}, \qquad \frac{1 + r}{r}\,C_t = A_{t+1} + \sum_j \frac{\mathbb{E}_t Y_{t+1+j}}{R^j} .$$
+$A_{t+1}$ est le même, car il était déjà connu en $t$. On soustrait.
+:::
+
+C'est la phrase étrange de Robert Hall. Le jour où la hausse est **versée**, rien ne bouge. Tout a bougé le jour où elle a été **apprise**. Si Samia prévoit bien, personne ne peut prévoir ses changements : chacun d'eux est une surprise.
+
+::: {#exm-cd-persistance}
+## Une surprise qui dure plus ou moins
+
+($r = 5\,\%$.) Le revenu dépasse la prévision de $1$. L'an prochain, il en restera $\varphi$, puis $\varphi^2$, et ainsi de suite. De combien la consommation change-t-elle ?
+:::
+
+**Résolution.** Les prévisions montent de $1, \varphi, \varphi^2, \dots$ La somme vaut $\dfrac{1}{1 - \varphi/R}$. Donc $\Delta C = \dfrac{r}{1 + r - \varphi}$. Pour $\varphi = 0$ : $0{,}05$. Pour $0{,}5$ : $0{,}09$. Pour $0{,}9$ : $0{,}33$. Pour $1$ : $1$.
+
+**Résultat.** Entre une prime et une hausse, il y a tout un clavier. Et entre $0{,}9$ et $1$, le son change du tout au tout. Or, avec vingt ans de données, personne ne sait distinguer $0{,}9$ de $1$. Voilà pourquoi deux personnes honnêtes peuvent réagir très différemment à la même nouvelle.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.portrait nom="Margaret Reid" dates="1896 – 1991" lieux="Cardale, Ames, Chicago" initiales="MR" image="images/portraits/reid.jpg" index="Reid, Margaret"}
+**Une institutrice de campagne.** Margaret Gilpin Reid naît dans une ferme du Manitoba, au Canada. Elle enseigne dans des écoles rurales jusqu'en 1916. Puis elle étudie l'économie domestique, l'une des filières alors ouvertes aux femmes. Elle soutient sa thèse à Chicago en 1931, sous la direction d'une autre femme, Hazel Kyrk.
+
+**Compter ce que personne ne compte.** Son premier livre, en 1934, porte sur la production **à la maison** : cuisiner, laver, soigner. Tout cela est du travail, dit-elle, même si aucun comptable ne le voit.
+
+**Les fermiers.** Le revenu d'un fermier change avec la pluie. En 1952, elle montre que l'on se trompe sur son épargne si l'on mélange la bonne récolte et la vie ordinaire. À Chicago, elle en discute avec Dorothy Brady, Rose Friedman et Milton Friedman. L'idée du revenu permanent est née de ces conversations. Le livre célèbre, en 1957, ne porte qu'un nom.
+
+**Lien avec le chapitre.** Le @thm-cd-permanent met en équation ce que ces femmes lisaient dans des carnets de comptes. En 1980, elle est la première femme distinguée par l'Association américaine d'économie.
+
+::: {.plusloin}
+Voir @Reid1952, et l'article d'Evelyn Forget [@Forget2023].
+:::
+:::
+
+## Ce qui résiste {#sec-cd-resiste}
+
+### Ceux à qui la banque ne prête pas
+
+Karim a écouté poliment. « Très bien. Je gagne $100$ cette année, et $120$ l'an prochain, j'ai déjà signé. Je lisse. Je vais donc emprunter $10$. » La banque lui propose un taux de $40\,\%$. S'il plaçait, elle lui donnerait $2\,\%$. Pour la même personne, il y a **deux** taux. Et entre les deux, il y a un mur.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-cd-mur}
+## Dépenser tout, et avoir raison
+
+Karim place au taux $r_p$ et emprunte au taux $r_e > r_p$. Les hypothèses sur $u$ sont celles du @thm-cd-euler. Alors consommer **exactement** son revenu, $C_1 = Y_1$ et $C_2 = Y_2$, est son meilleur choix si et seulement si
+$$\beta\,(1 + r_p) \leq \frac{u'(Y_1)}{u'(Y_2)} \leq \beta\,(1 + r_e) .$$
+Si les deux inégalités sont strictes, une petite prime reçue aujourd'hui est dépensée **en entier**.
+:::
+
+::: {.proof}
+On note $S$ l'épargne. Demain, Karim a $Y_2 + (1 + r_p)\,S$ si $S \geq 0$, et $Y_2 + (1 + r_e)\,S$ si $S \leq 0$. C'est la plus petite de deux droites, donc une fonction concave de $S$. La satisfaction $V(S) = u(Y_1 - S) + \beta\,u(C_2)$ est donc concave elle aussi. $S = 0$ est le meilleur choix si et seulement si $V$ ne monte ni quand on épargne un peu, ni quand on emprunte un peu :
+$$-u'(Y_1) + \beta\,(1 + r_p)\,u'(Y_2) \leq 0 \qquad \text{et} \qquad -u'(Y_1) + \beta\,(1 + r_e)\,u'(Y_2) \geq 0 .$$
+Ce sont les deux inégalités. Une petite prime change peu $u'(Y_1)$. Si les inégalités sont strictes, elles restent vraies avec $Y_1 + P$. Karim consomme alors $Y_1 + P$.
+:::
+
+Si la banque refuse tout crédit, c'est comme si $r_e$ était infini : la seconde inégalité est toujours vraie.
+
+::: {#exm-cd-karim}
+## Karim devant le mur
+
+(Le fil rouge, $u = \ln$, $\beta = 1/1{,}05$.) Karim gagne $100$, puis $120$. Que ferait-il avec un seul taux, $5\,\%$ ? Que fait-il avec $2\,\%$ et $40\,\%$ ? Jusqu'à quel montant dépense-t-il toute une prime ?
+:::
+
+**Résolution.** Avec un seul taux : $W = 100 + 120/1{,}05 = 214{,}3$, donc $C = 214{,}3/1{,}952 = 109{,}8$. Il emprunte $9{,}8$. Avec deux taux et $u = \ln$, le rapport du théorème est $Y_2/Y_1 = 1{,}2$. Le mur va de $1{,}02/1{,}05 = 0{,}97$ à $1{,}40/1{,}05 = 1{,}33$. Il est dedans : $C_1 = 100$. Avec une prime $P$, il y reste tant que $120/(100 + P) \geq 0{,}971$, soit $P \leq 23{,}5$.
+
+**Résultat.** Karim dépense toute prime jusqu'à $23{,}5$. Samia, qui a les **mêmes** goûts, garde presque tout. Un visiteur dirait : « Samia est prévoyante, Karim est imprévoyant. » Il se tromperait. La différence n'est pas dans leur tête. Elle est au guichet.
+
+::: {.critique titre="Pressé, ou empêché ?"}
+**Le problème.** On observe quelqu'un qui n'épargne pas. Deux explications donnent le même comportement : il est impatient ($\rho$ grand), ou il est contre le mur. Les chiffres de son livret ne permettent pas de choisir.
+
+**Pourquoi c'est grave.** Si l'on croit au premier cas, on fait la morale. Si l'on croit au second, on ouvre un guichet. Ce ne sont pas les mêmes politiques.
+
+**Et le modèle lui-même ?** Shane Frederick, George Loewenstein et Ted O'Donoghue ont relu toutes les mesures de l'impatience. Elles vont dans tous les sens [@FrederickLoewensteinODonoghue2002]. La même personne semble très pressée pour ce soir, et très patiente pour dans dix ans. Le nombre $\beta$ est commode. Rien ne dit que nous en avons un.
+:::
+
+### La carte qui expire
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="Trois cartes de trois cents euros"}
+**L'expérience.** Johannes Boehm, Étienne Fize et Xavier Jaravel ont distribué au hasard, à des ménages français, des cartes de paiement de $300$ euros. Il y en avait trois sortes : une carte ordinaire ; une carte dont le solde disparaît après trois semaines ; une carte qui perd $10\,\%$ de son solde chaque semaine.
+
+**Ce que dit la théorie.** Les trois devraient donner presque la même chose. Chacun fait des courses pour plus de $300$ euros par mois. Il suffit de payer les courses habituelles avec la carte, et de garder son argent à la banque.
+
+**Ce qu'ils trouvent.** En un mois, la dépense de tous les jours augmente. Avec la carte ordinaire, la hausse représente $23\,\%$ du cadeau. Avec la carte qui fond, $35\,\%$. Avec celle qui expire, $61\,\%$. Même des ménages qui ont de l'argent disponible dépensent beaucoup.
+
+**Ce qu'on en conclut.** Le mur n'explique pas tout. Les gens rangent leur argent dans des tiroirs, et ne mélangent pas les tiroirs. Pour un État qui veut relancer vite, la **forme** de l'aide compte autant que le montant.
+
+::: {.plusloin}
+Voir @BoehmFizeJaravel2025.
+:::
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie, la prime d'un pays {#sec-cd-algerie}
+
+### Quand le pétrole monte, qui mange plus ?
+
+Un pays aussi reçoit des primes. De 2003 à 2011, le prix du pétrole fait bondir le revenu de l'Algérie. Après 2014, il le fait retomber. Qu'est devenue la consommation des familles ?
+
+Mesurons les deux dans la **même** unité : ce que l'on peut acheter dans les magasins. La Banque mondiale publie la consommation des ménages, une fois la hausse des prix enlevée, et sa part dans la production. En divisant la première par la seconde, on obtient tout le revenu du pays, compté en paniers de consommation.
+
+::: {.donnees titre="Vingt-cinq ans, par habitant"}
+
+| | 2000 | 2008 | 2011 | 2014 | 2019 | 2020 | 2025 |
+|:---|--:|--:|--:|--:|--:|--:|--:|
+| Revenu du pays | $2\,727$ | $4\,763$ | $5\,354$ | $5\,124$ | $4\,459$ | $3\,835$ | $4\,715$ |
+| Consommation des ménages | $1\,134$ | $1\,449$ | $1\,627$ | $1\,834$ | $1\,908$ | $1\,786$ | $1\,969$ |
+| Part consommée (%) | $41{,}6$ | $30{,}4$ | $30{,}4$ | $35{,}8$ | $42{,}8$ | $46{,}6$ | $41{,}8$ |
+
+: Dollars de 2015 par habitant, au prix de la consommation {#tbl-cd-algerie tbl-colwidths="[30,10,10,10,10,10,10,10]"}
+
+Source : Banque mondiale [@WDI2026] ; le revenu par habitant est calculé par nous. Le revenu est ici la production du pays, au prix des biens que les familles achètent.
+:::
+
+::: {#exm-cd-dz}
+## Huit années à contre-courant
+
+(De 2011 à 2019.) Retrouver le revenu de 2019. Calculer la variation du revenu, puis celle de la consommation.
+:::
+
+**Résolution.** $1\,908/0{,}428 = 4\,458$, soit $4\,459$ sans arrondir au passage. Revenu : $4\,459/5\,354 = 0{,}83$. Consommation : $1\,908/1\,627 = 1{,}17$.
+
+**Résultat.** Le revenu du pays baisse de $17\,\%$. La consommation des familles **augmente** de $17\,\%$. D'une année à l'autre, le revenu par habitant s'écarte de sa croissance moyenne de $8$ points environ, et la consommation de $2{,}3$ points. Quand la croissance du revenu gagne $1$ point, celle de la consommation gagne en moyenne $0{,}11$ point. C'est presque l'image du @thm-cd-permanent (@fig-cd-algerie).
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-cd-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.40cm, y=0.00095cm, font=\small]
+  \draw[axe] (0,0) -- (26.6,0); \draw[axe] (0,0) -- (0,5900) node[above, xshift=16mm] {dollars de 2015 par habitant};
+  \foreach \k/\t in {1000/1\,000,2000/2\,000,3000/3\,000,4000/4\,000,5000/5\,000} {\node[left] at (0,\k) {$\t$}; \draw[grisA!30, line width=0.3pt] (0,\k) -- (25.5,\k);}
+  \foreach \x/\a in {0/2000,5/2005,10/2010,15/2015,20/2020,25/2025} \node[below] at (\x,0) {\a};
+  \draw[orangeA, line width=1.4pt] (0,2727) -- (1,2740) -- (2,2801) -- (3,3100) -- (4,3364) -- (5,3795) -- (6,4160) -- (7,4322) -- (8,4763) -- (9,4145) -- (10,4732) -- (11,5354) -- (12,5344) -- (13,5157) -- (14,5124) -- (15,4686) -- (16,4567) -- (17,4476) -- (18,4540) -- (19,4459) -- (20,3835) -- (21,4213) -- (22,4795) -- (23,4589) -- (24,4630) -- (25,4715);
+  \draw[bleuA, line width=1.4pt] (0,1134) -- (1,1145) -- (2,1178) -- (3,1216) -- (4,1270) -- (5,1309) -- (6,1334) -- (7,1390) -- (8,1449) -- (9,1520) -- (10,1574) -- (11,1627) -- (12,1708) -- (13,1776) -- (14,1834) -- (15,1867) -- (16,1878) -- (17,1883) -- (18,1895) -- (19,1908) -- (20,1786) -- (21,1785) -- (22,1820) -- (23,1865) -- (24,1911) -- (25,1969);
+  \node[orangeA, right] at (14.6,5350) {revenu du pays}; \node[bleuA, right] at (13,2250) {consommation des ménages};
+\end{tikzpicture}
+```
+
+Une ligne brisée, une ligne calme. Source : Banque mondiale ; calculs de l'auteur.
+
+:::
+
+::: {.attention titre="Ce n'est pas Samia qui a lissé"}
+La courbe est belle, et le piège aussi. L'argent du pétrole n'arrive pas dans les familles. Il arrive à l'**État**. C'est lui qui a gardé une partie des bonnes années, puis puisé dans ses réserves pour payer les salaires, les logements et les prix soutenus. L'épargne de tout le pays passe de $57\,\%$ du PIB en 2008 à $33\,\%$ en 2020 [@WDI2026].
+
+Les familles ont pu ne rien décider du tout. Un pays qui lisse n'est pas un pays de gens qui lissent. Le chapitre 5 demandera si cela fait une différence.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### Qui peut attendre ?
+
+::: {.donnees titre="Le guichet, en 2024"}
+
+| Part des 15 ans et plus, en % | Femmes, Algérie | Hommes, Algérie | Femmes, pays comparables | Hommes, pays comparables |
+|:---|--:|--:|--:|--:|
+| Ont un compte | $18{,}1$ | $51{,}9$ | $82{,}5$ | $85{,}6$ |
+| Ont épargné sur un compte dans l'année | $10{,}0$ | $22{,}8$ | $52{,}7$ | $58{,}0$ |
+
+: Avoir un compte, et s'en servir pour attendre {#tbl-cd-comptes tbl-colwidths="[36,16,16,16,16]"}
+
+Source : Banque mondiale, enquête Findex [@BM2026genre]. « Pays comparables » : revenu intermédiaire, tranche supérieure. Les comptes de téléphone sont inclus dans la seconde ligne.
+:::
+
+Et le crédit ? En 2024, les banques comptent $43$ emprunteurs pour $1\,000$ adultes [@FMI2026FAS]. Pour les autres, l'emprunt existe, mais il porte un prénom : un frère, une cousine, un commerçant qui note dans un cahier.
+
+Reste la question de Yamina : combien la banque donne-t-elle, si l'on attend ?
+
+::: {#exm-cd-livret}
+## Cent dinars pendant vingt ans
+
+(De début 2006 à fin 2025.) Le taux moyen des dépôts publié pour l'Algérie est de $1{,}75\,\%$ chaque année. Sur la même période, les prix sont multipliés par $2{,}56$. Que valent $100$ dinars placés au début, en pouvoir d'achat, à la fin ?
+:::
+
+**Résolution.** Le livret donne $100 \times 1{,}0175^{20} = 141{,}5$ dinars. En pouvoir d'achat : $141{,}5/2{,}56 = 55$.
+
+**Résultat.** Celui qui a attendu a perdu $45$ paniers sur $100$. Le taux d'intérêt réel est en moyenne de $-2{,}9\,\%$ par an. Demain n'est pas en promotion. Il est taxé.
+
+::: {.interpretation}
+**Ce que cela apprend.** L'équation d'Euler dit qu'à ce prix, une personne qui peut tout prévoir devrait consommer beaucoup au début, et de moins en moins ensuite. Or la consommation par habitant **monte**. Il y a trois raisons possibles, et elles peuvent être vraies ensemble : le revenu des familles a grandi ; beaucoup sont contre le mur, et consomment ce qu'elles gagnent ; et l'on épargne par prudence, pour un mariage ou un logement, quel que soit le taux.
+
+**Ce que cela ne dit pas.** Le taux de $1{,}75\,\%$ est une moyenne ; certains placements rapportent plus. Beaucoup épargnent hors des banques, en or, en devises, en ciment. Certains refusent l'intérêt par conviction. Et nous n'avons pas trouvé, dans les comptes que nous avons pu lire, l'épargne des **ménages** seuls, année par année. Un économiste l'estime à $33{,}6\,\%$ de leur revenu en 2024, devant la presse, sans document à l'appui [@Algerie3602026].
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-cd-code}
+
+Les calculs sont faits. Le code cherche d'abord le meilleur plan sans connaître l'équation d'Euler, puis relit l'Algérie, puis fait vieillir la prime.
+
+### En R
+
+```{r}
+#| label: cd-epargne-r
+u <- function(C, s) if (s == 1) log(C) else C^(1 - 1/s) / (1 - 1/s)
+epargne <- function(Y1, Y2, r, s, b = 1/1.05) {
+  V <- function(C) u(C, s) + b * u(Y2 + (1 + r) * (Y1 - C), s)
+  bornes <- c(1, Y1 + Y2 / (1 + r) - 1)
+  Y1 - optimize(V, bornes, maximum = TRUE, tol = 1e-8)$maximum
+}
+souplesse <- c(.25, .5, 1, 2)
+t(sapply(list(c(300, 0), c(300, 100), c(100, 300)), function(Y)
+  round(c("5 %" = epargne(Y[1], Y[2], .05, 1),
+          sapply(setNames(nm = souplesse), epargne,
+                 Y1 = Y[1], Y2 = Y[2], r = .10)), 1)))
+```
+
+La première colonne est l'épargne à $5\,\%$. Les autres sont l'épargne à $10\,\%$, selon la souplesse. La machine a essayé des plans un par un. Elle retrouve le @tbl-cd-taux sans avoir lu le théorème.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+```{r}
+#| label: cd-algerie-r
+d <- read.csv("../code/algerie_consommation_2000_2025.csv")
+d$conso  <- 1000 * d$consommation / d$population
+d$revenu <- 100 * d$conso / d$part_pib
+round(d[d$annee %in% c(2000, 2008, 2011, 2019, 2025),
+        c("annee", "revenu", "conso")])
+gc <- 100 * diff(log(d$conso)); gy <- 100 * diff(log(d$revenu))
+round(c(ecart_revenu = sd(gy), ecart_conso = sd(gc),
+        pente = unname(coef(lm(gc ~ gy))[2])), 2)
+v <- d[d$annee >= 2006, ]
+round(100 * prod((1 + v$taux_depot / 100) / (1 + v$inflation / 100)))
+```
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: cd-prime-python
+import numpy as np
+
+R = 1.05
+# trois années : le budget, puis deux équations d'Euler
+M = np.array([[1, 1/R, 1/R**2], [-1, 1, 0], [0, -1, 1]])
+W = 242 + 200/R + 200/R**2
+print(np.linalg.solve(M, [W, 0, 0]).round(1))
+
+for c in (2, 3):                    # ce que Samia tire de la prime
+    A, t = 42., 0
+    while A >= c - 1e-9 and t < 1000:
+        A, t = R * (A - c), t + 1
+    print(c, "par an :", t, "années")
+
+for f in (0, .5, .9, 1):            # une surprise qui dure
+    print(f, round(.05 / (1.05 - f), 2))
+```
+
+Avec $2$ par an, l'ordinateur s'arrête à $1\,000$ parce que nous le lui avons demandé. La prime, elle, continue.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-cd-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Combien aujourd'hui, combien demain ? | $u'(C_1) = \beta(1 + r)\,u'(C_2)$ | un seul taux | @thm-cd-euler |
+| Qui fixe la pente ? | la banque et le caractère, pas le salaire | souplesse constante | @prp-cd-pente |
+| Le taux monte : plus d'épargne ? | oui si $\sigma > \theta$, non si $\sigma < \theta$ | petite hausse | @thm-cd-taux |
+| Une prime, ou une hausse ? | $\frac{r}{1 + r}\,P$, ou $H$ | $\beta(1 + r) = 1$, sans fin | @thm-cd-permanent |
+| Quand la consommation bouge-t-elle ? | quand on **apprend**, pas quand on touche | $u'$ linéaire, bonnes prévisions | @thm-cd-nouvelles |
+| Qui dépense toute la prime ? | celui qui est contre le mur | deux taux | @thm-cd-mur |
+
+: Les résultats du chapitre et leurs conditions {#tbl-cd-synthese tbl-colwidths="[27,32,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Le meilleur plan est celui où il n'y a plus de dinar à déplacer.
+- Un taux plus élevé rend demain moins cher, et l'épargnant plus riche. Les deux effets se combattent.
+- Une prime se garde. Une hausse durable se dépense.
+- On change de vie le jour où l'on apprend, pas le jour où l'on touche.
+- Celui qui dépense tout n'est pas toujours pressé. Il est peut-être contre un mur.
+:::
+
+**Retour au problème.** Samia change le réfrigérateur ? Oui, si elle le remplace par petites tranches : la prime vaut $2$ par an, pour toujours. Karim, avec la même prime, la dépense toute, et il a raison aussi. Les quatre avis du début étaient tous justes. Chacun parlait d'un nombre différent : Karim de $\rho$, Nadia de l'incertitude, Yamina de $r$, et la mère de la durée.
+
+**Ce qui n'est pas établi.** Nous avons donné la prime à Samia sans demander d'où venait l'argent. Un employeur la paie avec ses ventes. Mais un État ? S'il baisse les impôts de $42$ cette année en empruntant, il devra rendre $42$, avec l'intérêt. Samia lit le journal. Elle sait compter. Est-elle plus riche ? C'est l'objet du chapitre 5.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-cd-questions}
+
+1. Dire l'équation d'Euler sans aucun symbole.
+2. Pourquoi une hausse du taux peut-elle faire **baisser** l'épargne ?
+3. Samia apprend en janvier que son salaire montera en juin. Quand sa consommation change-t-elle ?
+4. Karim dépense toute sa prime. Est-il impatient ?
+5. Pourquoi une consommation bien prévue est-elle imprévisible ?
+6. En Algérie, de 2011 à 2019, la consommation monte et le revenu baisse. Les familles ont-elles lissé ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. À la fin, un dinar de plus ce soir et le même dinar placé jusqu'à demain font autant de bien.
+2. Parce que l'épargnant devient plus riche. Il peut atteindre son but avec moins.
+3. En janvier, si elle peut emprunter ou puiser dans son livret. En juin, si elle est contre le mur.
+4. Peut-être. Mais il peut être très patient, et ne pas trouver de crédit à un prix normal.
+5. Parce que tout ce qui était prévu est déjà dans la consommation d'hier. Il ne reste que les surprises.
+6. On ne peut pas le dire. L'État a reçu la prime, et c'est lui qui l'a étalée.
+
+## Exercices corrigés {#sec-cd-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-cd-t1}
+## Le logarithme, ce cas particulier
+
+Avec $u = \ln$, montrer que $C_1 = \dfrac{W}{1 + \beta}$. De quoi la part de la richesse dépensée aujourd'hui ne dépend-elle **pas** ? Le taux n'a-t-il alors aucun effet sur l'épargne ?
+:::
+
+**Solution.** Euler donne $C_2 = \beta R\,C_1$, donc $C_1 + C_2/R = (1 + \beta)\,C_1 = W$. La part $1/(1 + \beta)$ ne dépend pas du taux. Mais $W = Y_1 + Y_2/R$, elle, en dépend. Si $Y_2 > 0$, un taux plus élevé réduit $W$, donc $C_1$, et l'épargne monte. Si $Y_2 = 0$, l'effet est exactement nul.
+
+::: {#exr-cd-t2}
+## Peu importe la date
+
+Deux personnes ont les mêmes goûts et la même richesse $W$. L'une gagne tout aujourd'hui, l'autre tout demain. Elles empruntent et placent au même taux. Montrer qu'elles consomment la même chose. Épargnent-elles la même chose ?
+:::
+
+**Solution.** Le @thm-cd-euler ne contient que $W$, $\beta$, $r$ et $u$. Le plan est donc le même. L'épargne, elle, est $Y_1 - C_1$ : très différente. L'épargne n'est pas un goût. C'est l'écart entre le calendrier des revenus et celui des envies. Gardez cet exercice pour le chapitre 5.
+
+::: {#exr-cd-t3}
+## Demain y gagne
+
+Avec les hypothèses du @thm-cd-taux, montrer que si $S \geq 0$, la consommation de **demain** augmente toujours quand le taux monte.
+:::
+
+**Solution.** On dérive $u'(C_1) = \beta R\,u'(C_2)$ en gardant $C_1' = (S - C_2')/R$, qui vient du budget $C_2 = Y_2 + R\,(Y_1 - C_1)$. On obtient $u''(C_1)\,\dfrac{S - C_2'}{R} = \beta\,u'(C_2) + \beta R\,u''(C_2)\,C_2'$, puis
+$$\left( \beta R\,u''(C_2) + \frac{u''(C_1)}{R} \right) C_2' = \frac{u''(C_1)\,S}{R} - \beta\,u'(C_2) .$$
+Les deux facteurs sont négatifs, donc $C_2' > 0$. L'épargnant peut mettre moins de côté, et avoir quand même plus demain.
+
+::: {#exr-cd-t4}
+## Qui gagne quand le taux monte ?
+
+On note $V(R)$ la satisfaction du meilleur plan. Montrer que $V'(R) = \beta\,u'(C_2)\,S$. Qui gagne, et qui perd ?
+:::
+
+**Solution.** $V(R) = u(Y_1 - S) + \beta\,u(Y_2 + R\,S)$. En dérivant, les termes en $S'$ sont $S'\,\bigl(-u'(C_1) + \beta R\,u'(C_2)\bigr) = 0$, à cause de l'équation d'Euler. Il reste $\beta\,u'(C_2)\,S$. Le signe est celui de $S$ : les prêteurs gagnent, les emprunteurs perdent. Une hausse du taux n'est donc pas seulement un frein. C'est aussi un **transfert**, en général des jeunes ménages vers les plus âgés.
+
+::: {#exr-cd-t5}
+## Étaler sur $n$ années
+
+Avec $\beta(1 + r) = 1$ et $n$ périodes, montrer qu'une prime $P$ augmente la consommation de $\dfrac{r}{1 + r}\,\dfrac{P}{1 - (1 + r)^{-n}}$ par an. Vérifier les cas $n = 1$ et $n \to \infty$.
+:::
+
+**Solution.** La consommation est constante, donc $x \sum_{t=0}^{n-1} R^{-t} = P$. La somme vaut $\dfrac{1 - R^{-n}}{1 - R^{-1}} = \dfrac{(1 - R^{-n})(1 + r)}{r}$. On en déduit $x$. Pour $n = 1$ : $1 - R^{-1} = r/(1 + r)$, donc $x = P$. Pour $n \to \infty$ : $x = rP/(1 + r)$, le @thm-cd-permanent.
+
+::: {#exr-cd-t6}
+## Le taux d'un pays qui grandit
+
+Dans un pays, tout le monde est comme Samia, et la consommation grandit au taux $g$, comme les méthodes du chapitre 3. Trouver le taux d'intérêt compatible avec cette croissance. Le calculer pour $\rho = 2\,\%$, $g = 2\,\%$ et $\sigma = 0{,}5$, avec la formule approchée.
+:::
+
+**Solution.** La @prp-cd-pente donne $g = \sigma\,(r - \rho)$, donc $r = \rho + \dfrac{g}{\sigma}$. Ici : $r = 2 + 4 = 6\,\%$. Si demain sera plus riche, il faut une bonne raison de lui envoyer encore de l'argent. Cette relation est l'une des poutres du chapitre 8.
+
+::: {#exr-cd-t7}
+## La peur, démontrée
+
+Les revenus sont incertains et $\beta(1 + r) = 1$. On suppose que $u'$ est strictement **convexe**, comme pour $u = \ln$. Montrer que $\mathbb{E}_t\,C_{t+1} > C_t$, sauf si $C_{t+1}$ est sûr. Interpréter.
+:::
+
+**Solution.** L'équation d'Euler est $u'(C_t) = \mathbb{E}_t\,u'(C_{t+1})$. Pour une fonction strictement convexe, la moyenne des images dépasse l'image de la moyenne (inégalité de Jensen) : $u'(C_t) > u'(\mathbb{E}_t C_{t+1})$. Comme $u'$ est décroissante, $C_t < \mathbb{E}_t C_{t+1}$. Samia se retient aujourd'hui, à cause du risque. C'est l'**épargne de précaution**. Dans le @thm-cd-nouvelles, $u'$ est une droite : la peur y est absente par hypothèse.
+
+::: {#exr-cd-t8}
+## Deux sortes de gens
+
+Une part $\lambda$ du revenu va à des ménages qui consomment tout ce qu'ils gagnent. Les autres suivent le @thm-cd-nouvelles. Le revenu total monte de $\Delta Y$, et chacun s'y attendait depuis longtemps. De combien la consommation totale monte-t-elle ? Que mesure-t-on ainsi ?
+:::
+
+**Solution.** Les premiers montent de $\lambda\,\Delta Y$. Les autres ne bougent pas : rien de nouveau. Donc $\Delta C = \lambda\,\Delta Y$. En comparant la consommation à la partie **prévisible** du revenu, on mesure $\lambda$. C'est l'idée de Campbell et Mankiw, qui trouvent environ $0{,}5$ aux États-Unis [@CampbellMankiw1989]. Attention : la pente de $0{,}11$ de la @sec-cd-algerie n'est pas ce nombre. Nous n'avons pas séparé le prévu de l'imprévu.
+
+::: {#exr-cd-t9}
+## Le mur vu de haut
+
+Avec une souplesse constante, écrire le mur du @thm-cd-mur en fonction de $Y_2/Y_1$. Que devient-il quand $\sigma$ tend vers $0$ ? Quand la banque refuse tout crédit ? Qui est contre le mur dans ce dernier cas ?
+:::
+
+**Solution.** $u'(Y_1)/u'(Y_2) = (Y_2/Y_1)^{1/\sigma}$, donc le mur est $\bigl(\beta(1 + r_p)\bigr)^{\sigma} \leq Y_2/Y_1 \leq \bigl(\beta(1 + r_e)\bigr)^{\sigma}$. Quand $\sigma \to 0$, les deux bornes tendent vers $1$ : celui qui n'est pas souple du tout emprunte à n'importe quel prix pour lisser. Sans crédit, la borne de droite est infinie : tous ceux dont le revenu va **monter** assez sont contre le mur. Ce sont les jeunes, et les pays qui grandissent.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-cd-n1}
+## Un plan complet
+
+$Y_1 = 240$, $Y_2 = 110$, $r = 10\,\%$, $\beta = 0{,}9$ et $u = \ln$. Calculer $W$, $C_1$, $C_2$ et $S$. Vérifier le budget de demain.
+:::
+
+**Solution.** $W = 240 + 110/1{,}1 = 340$. $C_1 = 340/1{,}9 = 178{,}9$. $C_2 = 0{,}9 \times 1{,}1 \times 178{,}9 = 177{,}2$. $S = 61{,}1$. Demain : $110 + 1{,}1 \times 61{,}05 = 177{,}2$. C'est juste.
+
+::: {#exr-cd-n2}
+## Et si le taux monte ?
+
+Dans l'@exr-cd-n1, calculer $\theta$. Que fait l'épargne si le taux monte un peu ? Et si la souplesse valait $0{,}3$ ?
+:::
+
+**Solution.** $\theta = 1{,}1 \times 61{,}05/177{,}2 = 0{,}38$. Avec $\sigma = 1$, l'épargne monte. Avec $\sigma = 0{,}3$, le plan change à peine, $\theta$ reste $0{,}38$, et l'épargne **baisse**.
+
+::: {#exr-cd-n3}
+## La retraite, avec intérêt
+
+Une personne travaille $40$ ans à $200$ par an, puis vit $20$ ans sans revenu. $\beta(1 + r) = 1$. Combien consomme-t-elle par an si $r = 0$ ? Si $r = 3\,\%$ ?
+:::
+
+**Solution.** Si $r = 0$ : $200 \times 40/60 = 133$. Si $r = 3\,\%$, avec $v = 1/1{,}03$ : $C = 200 \times \dfrac{1 - v^{40}}{1 - v^{60}} = 200 \times \dfrac{0{,}693}{0{,}830} = 167$. Elle épargne $33$ par an au lieu de $67$. L'intérêt fait l'autre moitié du travail. Avec un taux réel **négatif**, c'est l'inverse : il faudrait épargner bien plus.
+
+::: {#exr-cd-n4}
+## Cent dinars, trois horizons
+
+$r = 2\,\%$ et $\beta(1 + r) = 1$. Combien une personne dépense-t-elle, la première année, d'une prime de $100$, si elle l'étale sur $2$ ans, sur $20$ ans, ou sans fin ?
+:::
+
+**Solution.** Avec l'@exr-cd-t5 : $50{,}5$ ; $6{,}0$ ; et $100 \times 0{,}02/1{,}02 = 2{,}0$.
+
+::: {#exr-cd-n5}
+## La promotion annoncée
+
+Samia apprend aujourd'hui qu'elle gagnera $30$ de plus par an, pour toujours, à partir de l'année $5$. $r = 5\,\%$. De combien sa consommation augmente-t-elle, et quand ? Quelle est sa dette au début de l'année $5$ ? Vérifier que la hausse suffit pour en payer l'intérêt.
+:::
+
+**Solution.** $30/1{,}05^5 = 23{,}5$, dès aujourd'hui. Elle emprunte $23{,}5$ pendant cinq ans. Au début de l'année $5$, la dette est $23{,}5 \times (1{,}05 + \dots + 1{,}05^5) = 23{,}5 \times 5{,}80 = 136{,}4$. Ensuite elle gagne $30$, consomme $23{,}5$, et rend $6{,}5$ par an. Or $136{,}4 \times 0{,}05/1{,}05 = 6{,}5$ : la dette ne grossit plus. Reste à trouver une banque qui prête sur une promesse.
+
+::: {#exr-cd-n6}
+## Karim, moins souple
+
+Reprendre l'@exm-cd-karim avec $\sigma = 0{,}5$. Karim est-il encore contre le mur ? Sinon, combien emprunte-t-il à $40\,\%$ ? Quelle part d'une petite prime dépense-t-il ?
+:::
+
+**Solution.** Le mur va de $\sqrt{0{,}971} = 0{,}99$ à $\sqrt{1{,}333} = 1{,}155$. Or $Y_2/Y_1 = 1{,}2$ : il est sorti, du côté de l'emprunt. $C_2 = 1{,}155\,C_1$ et $C_1 + C_2/1{,}4 = 100 + 120/1{,}4 = 185{,}7$. Donc $C_1 = 185{,}7/1{,}825 = 101{,}8$. Il emprunte $1{,}8$, très cher. D'une petite prime, il dépense $1/1{,}825 = 55\,\%$.
+
+::: {#exr-cd-n7}
+## La chute de 2009
+
+En Algérie, la consommation par habitant passe de $1\,449$ à $1\,520$ entre 2008 et 2009, et sa part dans la production de $30{,}43$ à $36{,}67\,\%$. Calculer le revenu par habitant des deux années, en paniers de consommation. Commenter.
+:::
+
+**Solution.** $1\,449/0{,}3043 = 4\,762$ et $1\,520/0{,}3667 = 4\,145$. Le revenu baisse de $13\,\%$, et la consommation monte de $4{,}9\,\%$. Le prix du pétrole s'est effondré en quelques mois. Les familles ne l'ont pas vu dans leur assiette, parce que le Trésor l'a vu à leur place.
+
+::: {#exr-cd-n8}
+## Six années de prix
+
+De début 2020 à fin 2025, les dépôts rapportent $1{,}75\,\%$ par an, et les prix montent de $2{,}42$, $7{,}23$, $9{,}27$, $9{,}32$, $4{,}05$ et $1{,}42\,\%$. Que valent à la fin $100$ dinars placés, en pouvoir d'achat ? Quel taux aurait juste gardé leur valeur ?
+:::
+
+**Solution.** Les prix sont multipliés par $1{,}0242 \times 1{,}0723 \times 1{,}0927 \times 1{,}0932 \times 1{,}0405 \times 1{,}0142 = 1{,}384$. Le dépôt donne $1{,}0175^6 = 1{,}110$. Il reste $100 \times 1{,}110/1{,}384 = 80$. Pour garder la valeur, il fallait $1{,}384^{1/6} - 1 = 5{,}6\,\%$ par an.
+
+```{=latex}
+\needspace{10\baselineskip}
+```
+
+::: {#exr-cd-n9}
+## Un pays pressé
+
+L'impatience est $\rho = 4\,\%$, le taux réel $r = 1\,\%$, et la souplesse $\sigma = 0{,}5$. Quelle est la croissance de la consommation d'une personne qui peut emprunter ? Où en est-elle après $20$ ans ? Quel taux la rendrait constante ?
+:::
+
+**Solution.** $g_C = 0{,}5 \times (\ln 1{,}01 - \ln 1{,}04) = -1{,}46\,\%$ par an. Après $20$ ans : $e^{-0{,}29} = 0{,}75$. Elle a perdu un quart. Le taux qui l'arrête est $r = \rho = 4\,\%$.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-cd-s1}
+## Sujet A : Nadia et le taux
+
+Nadia gagne $160$ aujourd'hui et $55$ demain. Le taux est $r = 10\,\%$, $u = \ln$, et $\beta = 1/1{,}1$.
+
+1. Écrire son budget et l'équation d'Euler. Trouver $C_1$, $C_2$ et $S$.
+2. Elle reçoit une prime de $21$ aujourd'hui. Combien en dépense-t-elle ? Et si elle recevait $21$ à **chaque** période ?
+3. Le taux passe à $20\,\%$. Prévoir le sens de variation de $S$ avec le @thm-cd-taux, puis calculer.
+4. Son frère a les mêmes goûts, mais gagne $55$ aujourd'hui et $160$ demain. Il ne peut pas emprunter. Que consomme-t-il ? Que fait-il d'une prime de $21$ ?
+5. « Le frère de Nadia est dépensier. » Répondre en trois lignes.
+:::
+
+**Solution.**
+
+1. $C_1 + C_2/1{,}1 = 160 + 50 = 210$, et $C_2 = \beta R\,C_1 = C_1$. Donc $C_1 = C_2 = 210 \times 1{,}1/2{,}1 = 110$, et $S = 50$.
+2. $x\,(1 + 1/1{,}1) = 21$ donne $x = 11$. À chaque période : $21$.
+3. $\theta = 1{,}1 \times 50/110 = 0{,}5 < \sigma = 1$ : l'épargne monte. $W = 160 + 55/1{,}2 = 205{,}8$, $C_1 = 205{,}8/1{,}909 = 107{,}8$, $S = 52{,}2$.
+4. Il voudrait $(55 + 160/1{,}1) \times 1{,}1/2{,}1 = 105$, mais ne peut pas. Il consomme $55$. Avec la prime : $76$, donc toute la prime, car $76$ est encore sous ce qu'il voudrait.
+5. Il a les goûts de Nadia. Il dépense tout parce que son revenu arrive tard et que personne ne lui avance l'argent. Avec un crédit à $10\,\%$, il garderait une part de la prime, comme elle.
+
+::: {#exr-cd-s2}
+## Sujet B : une prime, une promesse, une surprise
+
+L'horizon est sans fin, $r = 4\,\%$ et $\beta(1 + r) = 1$. Un ménage possède $A_0 = 52$ et gagne $100$ par an.
+
+1. Démontrer que la consommation est constante, et la calculer.
+2. Il gagne $260$ à une loterie. Que devient sa consommation ?
+3. À la place, on lui annonce une hausse de salaire de $26$ par an, à partir de l'an prochain. Que fait-il cette année ? Et l'an prochain ?
+4. À la place, son revenu dépasse la prévision de $14$, et l'effet garde $90\,\%$ de sa taille chaque année. De combien la consommation change-t-elle ?
+5. L'État verse $26$, une fois, à tous. La moitié du revenu va à des ménages qui dépensent tout ce qu'ils gagnent. Quelle part de l'aide est dépensée la première année ? L'État fait-il mieux en promettant l'aide chaque année ?
+:::
+
+**Solution.**
+
+1. C'est le @thm-cd-permanent : tangente à une fonction concave, puis somme. $W = 52 + 100 \times 26 = 2\,652$, et $C = 2\,652/26 = 102$ : le salaire, plus l'intérêt du patrimoine.
+2. $+260/26 = +10$ par an.
+3. $26/1{,}04 = 25$, **dès cette année**. L'an prochain, rien ne change : la nouvelle est déjà mangée.
+4. $\Delta C = 0{,}04/(1{,}04 - 0{,}9) \times 14 = 4$.
+5. $0{,}5 + 0{,}5/26 = 52\,\%$. Une promesse durable serait dépensée en entier, si on la croit. Mais elle coûte chaque année, et quelqu'un la paiera. Ceux qui comptent bien se poseront la question. C'est le chapitre 5.

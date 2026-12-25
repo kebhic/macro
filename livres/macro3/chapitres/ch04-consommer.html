@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -176,8 +260,58 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-cd" id="toc-ouverture-cd" class="nav-link active" data-scroll-target="#ouverture-cd">Le problème : la prime de Samia</a></li>
+  <li><a href="#sec-cd-budget" id="toc-sec-cd-budget" class="nav-link" data-scroll-target="#sec-cd-budget"><span class="header-section-number">4.1</span> Deux périodes, un seul budget</a>
+  <ul class="collapse">
+  <li><a href="#le-prix-de-demain" id="toc-le-prix-de-demain" class="nav-link" data-scroll-target="#le-prix-de-demain"><span class="header-section-number">4.1.1</span> Le prix de demain</a></li>
+  </ul></li>
+  <li><a href="#sec-cd-euler" id="toc-sec-cd-euler" class="nav-link" data-scroll-target="#sec-cd-euler"><span class="header-section-number">4.2</span> Le choix de Samia</a>
+  <ul class="collapse">
+  <li><a href="#deux-traits-de-caractère" id="toc-deux-traits-de-caractère" class="nav-link" data-scroll-target="#deux-traits-de-caractère"><span class="header-section-number">4.2.1</span> Deux traits de caractère</a></li>
+  <li><a href="#léquation-deuler" id="toc-léquation-deuler" class="nav-link" data-scroll-target="#léquation-deuler"><span class="header-section-number">4.2.2</span> L’équation d’Euler</a></li>
+  <li><a href="#trois-années-et-une-matrice" id="toc-trois-années-et-une-matrice" class="nav-link" data-scroll-target="#trois-années-et-une-matrice"><span class="header-section-number">4.2.3</span> Trois années, et une matrice</a></li>
+  </ul></li>
+  <li><a href="#sec-cd-taux" id="toc-sec-cd-taux" class="nav-link" data-scroll-target="#sec-cd-taux"><span class="header-section-number">4.3</span> Le taux monte : épargne-t-on plus ?</a>
+  <ul class="collapse">
+  <li><a href="#trois-forces-à-la-fois" id="toc-trois-forces-à-la-fois" class="nav-link" data-scroll-target="#trois-forces-à-la-fois"><span class="header-section-number">4.3.1</span> Trois forces à la fois</a></li>
+  <li><a href="#que-vaut-sigma-dans-la-vie" id="toc-que-vaut-sigma-dans-la-vie" class="nav-link" data-scroll-target="#que-vaut-sigma-dans-la-vie"><span class="header-section-number">4.3.2</span> Que vaut <span class="math inline">\(\sigma\)</span> dans la vie ?</a></li>
+  </ul></li>
+  <li><a href="#sec-cd-durable" id="toc-sec-cd-durable" class="nav-link" data-scroll-target="#sec-cd-durable"><span class="header-section-number">4.4</span> Une prime d’un jour, ou une hausse pour toujours</a>
+  <ul class="collapse">
+  <li><a href="#la-question-de-la-mère" id="toc-la-question-de-la-mère" class="nav-link" data-scroll-target="#la-question-de-la-mère"><span class="header-section-number">4.4.1</span> La question de la mère</a></li>
+  <li><a href="#et-si-elle-dépense-3-au-lieu-de-2" id="toc-et-si-elle-dépense-3-au-lieu-de-2" class="nav-link" data-scroll-target="#et-si-elle-dépense-3-au-lieu-de-2"><span class="header-section-number">4.4.2</span> Et si elle dépense <span class="math inline">\(3\)</span> au lieu de <span class="math inline">\(2\)</span> ?</a></li>
+  <li><a href="#seules-les-nouvelles-comptent" id="toc-seules-les-nouvelles-comptent" class="nav-link" data-scroll-target="#seules-les-nouvelles-comptent"><span class="header-section-number">4.4.3</span> Seules les nouvelles comptent</a></li>
+  </ul></li>
+  <li><a href="#sec-cd-resiste" id="toc-sec-cd-resiste" class="nav-link" data-scroll-target="#sec-cd-resiste"><span class="header-section-number">4.5</span> Ce qui résiste</a>
+  <ul class="collapse">
+  <li><a href="#ceux-à-qui-la-banque-ne-prête-pas" id="toc-ceux-à-qui-la-banque-ne-prête-pas" class="nav-link" data-scroll-target="#ceux-à-qui-la-banque-ne-prête-pas"><span class="header-section-number">4.5.1</span> Ceux à qui la banque ne prête pas</a></li>
+  <li><a href="#la-carte-qui-expire" id="toc-la-carte-qui-expire" class="nav-link" data-scroll-target="#la-carte-qui-expire"><span class="header-section-number">4.5.2</span> La carte qui expire</a></li>
+  </ul></li>
+  <li><a href="#sec-cd-algerie" id="toc-sec-cd-algerie" class="nav-link" data-scroll-target="#sec-cd-algerie"><span class="header-section-number">4.6</span> Application : l’Algérie, la prime d’un pays</a>
+  <ul class="collapse">
+  <li><a href="#quand-le-pétrole-monte-qui-mange-plus" id="toc-quand-le-pétrole-monte-qui-mange-plus" class="nav-link" data-scroll-target="#quand-le-pétrole-monte-qui-mange-plus"><span class="header-section-number">4.6.1</span> Quand le pétrole monte, qui mange plus ?</a></li>
+  <li><a href="#qui-peut-attendre" id="toc-qui-peut-attendre" class="nav-link" data-scroll-target="#qui-peut-attendre"><span class="header-section-number">4.6.2</span> Qui peut attendre ?</a></li>
+  </ul></li>
+  <li><a href="#sec-cd-code" id="toc-sec-cd-code" class="nav-link" data-scroll-target="#sec-cd-code"><span class="header-section-number">4.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">4.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">4.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-cd-synthese" id="toc-sec-cd-synthese" class="nav-link" data-scroll-target="#sec-cd-synthese"><span class="header-section-number">4.8</span> Synthèse</a></li>
+  <li><a href="#sec-cd-questions" id="toc-sec-cd-questions" class="nav-link" data-scroll-target="#sec-cd-questions"><span class="header-section-number">4.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-cd-exercices" id="toc-sec-cd-exercices" class="nav-link" data-scroll-target="#sec-cd-exercices"><span class="header-section-number">4.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">4.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">4.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">4.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -189,7 +323,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Consommer aujourd’hui ou demain</span></h1>
+<h1 class="title"><span id="sec-cd" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Consommer aujourd’hui ou demain</span></span></h1>
 </div>
 
 
@@ -206,10 +340,1002 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Samia reçoit une prime : la dépense-t-elle, ou la garde-t-elle ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Épargner, c’est envoyer un colis à quelqu’un que l’on ne connaît pas encore : soi-même, plus tard. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-cd" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-cd">Le problème : la prime de Samia</h2>
+<p>Le directeur appelle Samia un jeudi. L’année a été bonne. Elle recevra une prime de <span class="math inline">\(42\)</span>, une seule fois.</p>
+<p>Le soir, chacun a son avis. Karim dit : « Change le réfrigérateur, on ne vit qu’une fois. » Nadia dit : « Garde tout, on ne sait jamais. » Yamina demande : « Combien la banque te donne-t-elle, si tu attends ? » Et la mère de Samia pose la meilleure question : « Est-ce que tu l’auras encore l’année prochaine ? »</p>
+<p>Depuis deux chapitres, nous écrivons « l’épargne est de <span class="math inline">\(15\,\%\)</span> », comme si un pays tournait un bouton. Mais un pays n’épargne pas. Des gens épargnent, un soir, autour d’une table.</p>
+<blockquote class="blockquote">
+<p><strong>Samia reçoit une prime : la dépense-t-elle, ou la garde-t-elle ?</strong></p>
+</blockquote>
+<p>Les quatre avis contiennent toute la théorie : l’envie du présent, la peur, le taux d’intérêt, et la durée. Nous allons les mettre dans une seule équation.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Samia.</strong> Elle gagne <span class="math inline">\(200\)</span> par période, et reçoit une prime de <span class="math inline">\(42\)</span>. Elle peut placer et emprunter.</p>
+<p><strong>La banque.</strong> Le taux d’intérêt réel est <span class="math inline">\(r = 5\,\%\)</span>, c’est-à-dire une fois la hausse des prix enlevée. On note <span class="math inline">\(R = 1 + r\)</span>.</p>
+<p><strong>Karim.</strong> Il gagne <span class="math inline">\(100\)</span> aujourd’hui, et <span class="math inline">\(120\)</span> demain. La banque le traite moins bien que Samia.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-cd-algerie" class="quarto-xref"><span>section 4.6</span></a> emploie des chiffres publiés.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> <em>Macroéconomie 1</em>, chapitre 5, a montré qu’une famille préfère une consommation régulière, avec un intérêt <strong>nul</strong> et une famille <strong>patiente</strong>. On enlève ici ces deux facilités.</p>
+<p><strong>Les moyens du chapitre.</strong> La dérivée, une fonction concave, une somme géométrique, une moyenne. Un système de trois équations se résout avec une matrice.</p>
+<p><strong>Statut des résultats.</strong> Cinq théorèmes et une proposition, tous démontrés. Ils supposent des gens qui savent compter et qui connaissent leurs goûts. La <a href="#sec-cd-resiste" class="quarto-xref"><span>section 4.5</span></a> dit ce qui arrive quand c’est la banque qui ne veut pas.</p>
+<p>La <a href="#fig-cd-carte" class="quarto-xref">figure&nbsp;<span>4.1</span></a> donne le plan.</p>
+<div id="fig-cd-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cd-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/0cb6b6ae3a.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cd-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: Carte du chapitre. Ce que l’on peut, ce que l’on veut, puis ce que l’on vous permet.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1834</span> <span class="lieu">Boston</span>
+</div>
+<p>John Rae, un maître d’école venu d’Écosse au Canada, demande pourquoi certains peuples bâtissent pour après-demain, et d’autres pour ce soir <span class="citation" data-cites="Rae1834">(<a href="../references.html#ref-Rae1834" role="doc-biblioref">Rae, 1834</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1937</span> <span class="lieu">Harvard</span>
+</div>
+<p>Paul Samuelson, encore étudiant, écrit la formule qui compte demain un peu moins qu’aujourd’hui. Il prévient lui-même qu’elle est arbitraire <span class="citation" data-cites="Samuelson1937">(<a href="../references.html#ref-Samuelson1937" role="doc-biblioref">Samuelson, 1937</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1952</span> <span class="lieu">Chicago</span>
+</div>
+<p>Margaret Reid étudie les fermiers, dont le revenu change sans cesse, et sépare la bonne année de la bonne vie <span class="citation" data-cites="Reid1952">(<a href="../references.html#ref-Reid1952" role="doc-biblioref">Reid, 1952</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1978</span> <span class="lieu">Stanford</span>
+</div>
+<p>Robert Hall en tire une conclusion étrange : si les gens prévoient bien, leur consommation est <strong>imprévisible</strong> <span class="citation" data-cites="Hall1978">(<a href="../references.html#ref-Hall1978" role="doc-biblioref">Hall, 1978</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1989</span> <span class="lieu">Princeton et Harvard</span>
+</div>
+<p>John Campbell et Gregory Mankiw répondent par les chiffres : la moitié des gens, peut-être, dépensent ce qu’ils gagnent <span class="citation" data-cites="CampbellMankiw1989">(<a href="../references.html#ref-CampbellMankiw1989" role="doc-biblioref">Campbell et Mankiw, 1989</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-cd-budget" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-cd-budget"><span class="header-section-number">4.1</span> Deux périodes, un seul budget</h2>
+<section id="le-prix-de-demain" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="le-prix-de-demain"><span class="header-section-number">4.1.1</span> Le prix de demain</h3>
+<p>Samia gagne <span class="math inline">\(Y_1\)</span> aujourd’hui et <span class="math inline">\(Y_2\)</span> demain. Elle consomme <span class="math inline">\(C_1\)</span>, puis <span class="math inline">\(C_2\)</span>. Ce qui reste, <span class="math inline">\(S = Y_1 - C_1\)</span>, va à la banque et revient avec l’intérêt. Si <span class="math inline">\(S\)</span> est négatif, c’est un emprunt. Demain, elle aura donc <span class="math display">\[C_2 = Y_2 + R\,(Y_1 - C_1), \qquad \text{ou encore} \qquad C_1 + \frac{C_2}{R} = Y_1 + \frac{Y_2}{R} = W .\]</span></p>
+<p>Le nombre <span class="math inline">\(W\)</span> est sa <strong>richesse</strong> : tout ce qu’elle gagnera, compté en dinars d’aujourd’hui. Lisez le membre de gauche comme un ticket de caisse. Il y a deux produits, « aujourd’hui » et « demain ». Le premier coûte <span class="math inline">\(1\)</span>. Le second coûte <span class="math inline">\(1/R\)</span>. Avec <span class="math inline">\(r = 5\,\%\)</span>, une consommation de <span class="math inline">\(1\)</span> demain se paie <span class="math inline">\(0{,}95\)</span> aujourd’hui.</p>
+<blockquote class="blockquote">
+<p><strong>Le taux d’intérêt est le prix d’aujourd’hui, compté en demain.</strong> Quand il monte, demain est en promotion.</p>
+</blockquote>
+<div id="exm-cd-prime" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.1 (La prime, coupée en deux)</strong></span> (Le fil rouge, deux périodes.) Samia gagne <span class="math inline">\(200\)</span> et <span class="math inline">\(200\)</span>, plus la prime de <span class="math inline">\(42\)</span> aujourd’hui. Elle veut consommer autant aujourd’hui que demain. Combien dépense-t-elle de la prime ?</p>
+</div>
+<p><strong>Résolution.</strong> Sans la prime, elle consomme <span class="math inline">\(200\)</span> et <span class="math inline">\(200\)</span>. La prime ajoute <span class="math inline">\(42\)</span> à la richesse. On cherche <span class="math inline">\(x\)</span> tel que <span class="math inline">\(x + x/1{,}05 = 42\)</span>. Donc <span class="math inline">\(x = 42 \times 1{,}05/2{,}05 = 21{,}5\)</span>.</p>
+<p><strong>Résultat.</strong> Elle dépense <span class="math inline">\(21{,}5\)</span> et garde <span class="math inline">\(20{,}5\)</span>. Demain, ces <span class="math inline">\(20{,}5\)</span> sont devenus <span class="math inline">\(21{,}5\)</span>. Chaque Samia a la même part, celle d’aujourd’hui et celle de demain.</p>
+<p>Mais pourquoi vouloir la <strong>même</strong> part ? C’est une hypothèse que nous venons de glisser dans l’énoncé. Il faut la regarder en face.</p>
+</section>
+</section>
+<section id="sec-cd-euler" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-cd-euler"><span class="header-section-number">4.2</span> Le choix de Samia</h2>
+<section id="deux-traits-de-caractère" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="deux-traits-de-caractère"><span class="header-section-number">4.2.1</span> Deux traits de caractère</h3>
+<p>Le premier est l’<strong>impatience</strong>. Un plaisir demain compte un peu moins qu’un plaisir aujourd’hui. Le second est la <strong>souplesse</strong>. Certains tiennent à des repas réguliers. D’autres acceptent de se serrer cette année, si l’année prochaine est belle.</p>
+<div id="def-cd-gouts" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 4.1 (Impatience et souplesse)</strong></span> Samia cherche la plus grande valeur de <span class="math inline">\(u(C_1) + \beta\,u(C_2)\)</span>. La fonction <span class="math inline">\(u\)</span> est croissante et <strong>strictement concave</strong> : chaque dinar de plus fait un peu moins plaisir que le précédent.</p>
+<ul>
+<li>Le nombre <span class="math inline">\(\beta = \dfrac{1}{1 + \rho}\)</span> dit ce que pèse demain. Le nombre <span class="math inline">\(\rho\)</span> est l’<strong>impatience</strong>.</li>
+<li>Le nombre <span class="math inline">\(\sigma = -\dfrac{u'(C)}{C\,u''(C)} &gt; 0\)</span> est la <strong>souplesse</strong>. Les livres disent « élasticité de substitution intertemporelle ».</li>
+</ul>
+</div>
+<p>Dans ce chapitre, quand il faut des nombres, on prend une souplesse constante : <span class="math inline">\(u'(C) = C^{-1/\sigma}\)</span>. Le cas <span class="math inline">\(\sigma = 1\)</span> est le logarithme, <span class="math inline">\(u(C) = \ln C\)</span>. Quand <span class="math inline">\(\sigma\)</span> est très petit, Samia veut la même chose chaque jour. Quand il est grand, elle suit les promotions.</p>
+</section>
+<section id="léquation-deuler" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="léquation-deuler"><span class="header-section-number">4.2.2</span> L’équation d’Euler</h3>
+<div id="thm-cd-euler" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.1 (L’équation d’Euler)</strong></span> On suppose <span class="math inline">\(W &gt; 0\)</span>, <span class="math inline">\(u\)</span> dérivable, croissante, strictement concave, et <span class="math inline">\(u'(C) \to +\infty\)</span> quand <span class="math inline">\(C \to 0\)</span>. Samia peut placer et emprunter au même taux <span class="math inline">\(r\)</span>. Alors il existe un seul meilleur choix, et c’est le seul plan du budget qui vérifie <span class="math display">\[u'(C_1) = \beta\,(1 + r)\,u'(C_2) .\]</span> Si la souplesse est constante, cela s’écrit <span class="math display">\[\frac{C_2}{C_1} = \bigl(\beta\,(1 + r)\bigr)^{\sigma} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On remplace <span class="math inline">\(C_2\)</span> par <span class="math inline">\(R\,(W - C_1)\)</span>. Il reste à choisir <span class="math inline">\(C_1\)</span> entre <span class="math inline">\(0\)</span> et <span class="math inline">\(W\)</span>, pour rendre maximale <span class="math inline">\(V(C_1) = u(C_1) + \beta\,u\bigl(R\,(W - C_1)\bigr)\)</span>. Sa dérivée est <span class="math display">\[V'(C_1) = u'(C_1) - \beta R\,u'(C_2) .\]</span> Comme <span class="math inline">\(u'\)</span> est strictement décroissante, <span class="math inline">\(V'\)</span> l’est aussi. Elle tend vers <span class="math inline">\(+\infty\)</span> quand <span class="math inline">\(C_1 \to 0\)</span>, et vers <span class="math inline">\(-\infty\)</span> quand <span class="math inline">\(C_1 \to W\)</span>, car alors <span class="math inline">\(C_2 \to 0\)</span>. Elle s’annule donc une fois et une seule. <span class="math inline">\(V\)</span> monte avant ce point et descend après : c’est le maximum.</p>
+<p>Avec <span class="math inline">\(u'(C) = C^{-1/\sigma}\)</span>, l’équation devient <span class="math inline">\((C_2/C_1)^{1/\sigma} = \beta R\)</span>. On élève à la puissance <span class="math inline">\(\sigma\)</span>.</p>
+</div>
+<p>Il existe une façon de lire cette équation sans rien dériver. Samia prend <strong>un dinar</strong> dans son assiette ce soir. Elle perd <span class="math inline">\(u'(C_1)\)</span>. Elle le place. Demain il vaut <span class="math inline">\(1 + r\)</span>, et chacun de ces dinars lui apporte <span class="math inline">\(u'(C_2)\)</span>, qu’elle compte <span class="math inline">\(\beta\)</span> fois. Si le gain dépasse la perte, elle recommence. Si la perte dépasse le gain, elle fait l’inverse. Elle s’arrête quand les deux sont <strong>égaux</strong>. L’équation d’Euler dit seulement : il n’y a plus de dinar à déplacer.</p>
+<p>Trois cas se lisent d’un coup d’œil. Il suffit de comparer ce que donne la banque, <span class="math inline">\(r\)</span>, et l’impatience, <span class="math inline">\(\rho\)</span>.</p>
+<div id="tbl-cd-cas" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[38,32,30]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cd-cas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.1: Un bras de fer entre la banque et l’envie
+</figcaption>
+<div aria-describedby="tbl-cd-cas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 32%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Si…</th>
+<th style="text-align: left;">alors <span class="math inline">\(\beta(1 + r)\)</span> est…</th>
+<th style="text-align: left;">et la consommation…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(r &gt; \rho\)</span> : la banque paie bien</td>
+<td style="text-align: left;">plus grand que <span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><strong>monte</strong> avec le temps</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(r = \rho\)</span> : juste ce qu’il faut</td>
+<td style="text-align: left;">égal à <span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">est <strong>constante</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(r &lt; \rho\)</span> : trop peu pour attendre</td>
+<td style="text-align: left;">plus petit que <span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><strong>baisse</strong> avec le temps</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="exm-cd-impatiente" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.2 (Samia patiente, Samia pressée)</strong></span> (Le fil rouge, avec la prime.) La fonction <span class="math inline">\(u\)</span> est le logarithme, donc <span class="math inline">\(\sigma = 1\)</span>. Que choisit Samia si <span class="math inline">\(\beta = 1/1{,}05\)</span> ? Et si <span class="math inline">\(\beta = 0{,}9\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> Sa richesse est <span class="math inline">\(W = 242 + 200/1{,}05 = 432{,}5\)</span>. Avec <span class="math inline">\(\sigma = 1\)</span>, <span class="math inline">\(C_2 = \beta R\,C_1\)</span>, donc <span class="math inline">\(C_1 + \beta\,C_1 = W\)</span> et <span class="math inline">\(C_1 = W/(1 + \beta)\)</span>.</p>
+<ul>
+<li><span class="math inline">\(\beta = 1/1{,}05\)</span> : <span class="math inline">\(C_1 = 432{,}5/1{,}952 = 221{,}5\)</span>. C’est le résultat de l’<a href="#exm-cd-prime" class="quarto-xref">exemple&nbsp;<span>4.1</span></a>.</li>
+<li><span class="math inline">\(\beta = 0{,}9\)</span> : <span class="math inline">\(C_1 = 432{,}5/1{,}9 = 227{,}6\)</span>, et <span class="math inline">\(C_2 = 0{,}9 \times 1{,}05 \times 227{,}6 = 215{,}1\)</span>.</li>
+</ul>
+<p><strong>Résultat.</strong> La Samia pressée dépense <span class="math inline">\(6\)</span> de plus ce soir. La différence est petite, et c’est normal : même pressée, elle sait qu’elle mangera demain. Notez aussi ce qui ne compte pas. La date des revenus n’apparaît nulle part dans l’équation d’Euler. Elle n’agit que par la richesse.</p>
+<div id="fig-cd-choix" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cd-choix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/400fca3fad.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cd-choix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: Le budget de Samia. La prime pousse la droite. La courbe réunit les plans qui lui plaisent autant ; elle ne fait que toucher la droite, et l’équation d’Euler est vérifiée en ce point.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="trois-années-et-une-matrice" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="trois-années-et-une-matrice"><span class="header-section-number">4.2.3</span> Trois années, et une matrice</h3>
+<p>Rien ne change avec plus de deux périodes. On déplace un dinar entre deux années <strong>voisines</strong>, et l’on obtient une équation d’Euler par couple d’années. Avec le budget, cela fait autant d’équations que d’inconnues.</p>
+<div id="exm-cd-matrice" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.3 (Trois Samia dans un tableau)</strong></span> (Trois périodes, <span class="math inline">\(\beta(1 + r) = 1\)</span>.) Samia gagne <span class="math inline">\(200\)</span> chaque année, et la prime de <span class="math inline">\(42\)</span> la première. Écrire le système, et le résoudre.</p>
+</div>
+<p><strong>Résolution.</strong> Les deux équations d’Euler disent <span class="math inline">\(C_2 = C_1\)</span> et <span class="math inline">\(C_3 = C_2\)</span>. La richesse est <span class="math inline">\(W = 242 + 200/1{,}05 + 200/1{,}1025 = 613{,}9\)</span>. <span class="math display">\[\begin{pmatrix} 1 &amp; \frac{1}{1{,}05} &amp; \frac{1}{1{,}1025} \\ -1 &amp; 1 &amp; 0 \\ 0 &amp; -1 &amp; 1 \end{pmatrix} \begin{pmatrix} C_1 \\ C_2 \\ C_3 \end{pmatrix} = \begin{pmatrix} 613{,}9 \\ 0 \\ 0 \end{pmatrix} .\]</span> Les deux dernières lignes donnent <span class="math inline">\(C_1 = C_2 = C_3 = c\)</span>. La première donne <span class="math inline">\(c\,(1 + 0{,}952 + 0{,}907) = 2{,}859\,c = 613{,}9\)</span>, donc <span class="math inline">\(c = 214{,}7\)</span>.</p>
+<p><strong>Résultat.</strong> Avec deux périodes, la prime ajoutait <span class="math inline">\(21{,}5\)</span> par an. Avec trois, elle ajoute <span class="math inline">\(14{,}7\)</span>. Plus l’avenir est long, plus la prime est mince. La <a href="#sec-cd-durable" class="quarto-xref"><span>section 4.4</span></a> va jusqu’au bout de cette idée.</p>
+<div id="prp-cd-pente" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.1 (La pente ne dépend pas du salaire)</strong></span> Avec une souplesse constante, sur un nombre quelconque de périodes, la consommation grandit chaque année du même facteur <span class="math inline">\(\bigl(\beta(1 + r)\bigr)^{\sigma}\)</span>. Son taux de croissance est donc <span class="math display">\[g_C = \sigma\,\bigl(\ln(1 + r) - \ln(1 + \rho)\bigr) \approx \sigma\,(r - \rho) .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Si le plan est le meilleur, on ne gagne rien en déplaçant un dinar entre <span class="math inline">\(t\)</span> et <span class="math inline">\(t + 1\)</span>. Le <a href="#thm-cd-euler" class="quarto-xref">théorème&nbsp;<span>4.1</span></a>, appliqué à ces deux années avec la richesse qui leur est réservée, donne <span class="math inline">\(C_{t+1}/C_t = (\beta R)^{\sigma}\)</span>. On prend le logarithme, et <span class="math inline">\(\ln(1 + x) \approx x\)</span> pour un petit <span class="math inline">\(x\)</span>.</p>
+</div>
+<p>C’est un résultat fort, et il choque. Le salaire de Samia peut monter, baisser, sauter : sa consommation suit la même pente douce. Le revenu fixe la <strong>hauteur</strong>. Le caractère et la banque fixent la <strong>pente</strong>.</p>
+</section>
+</section>
+<section id="sec-cd-taux" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-cd-taux"><span class="header-section-number">4.3</span> Le taux monte : épargne-t-on plus ?</h2>
+<section id="trois-forces-à-la-fois" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="trois-forces-à-la-fois"><span class="header-section-number">4.3.1</span> Trois forces à la fois</h3>
+<p>Tout le monde connaît la réponse : si la banque paie mieux, on épargne plus. Yamina n’est pas d’accord. « Moi, dit-elle, je mets de côté pour le mariage de ma fille. Il me faut <span class="math inline">\(300\)</span>. Si la banque paie mieux, j’ai besoin de mettre <strong>moins</strong>. »</p>
+<p>Les deux ont raison. Il y a deux forces, et elles tirent en sens contraires.</p>
+<ul>
+<li><strong>La promotion.</strong> Demain coûte moins cher. On en achète plus, et l’on réduit aujourd’hui.</li>
+<li><strong>Le cadeau.</strong> Celui qui a de l’argent à la banque devient plus riche. Il se permet un peu plus, <strong>aujourd’hui aussi</strong>.</li>
+</ul>
+<p>Celui qui doit de l’argent ne reçoit pas de cadeau. Il reçoit une facture. Pour lui, les deux forces tirent du même côté. Le théorème dit laquelle gagne.</p>
+<div id="thm-cd-taux" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.2 (Un seul nombre à comparer)</strong></span> On garde les hypothèses du <a href="#thm-cd-euler" class="quarto-xref">théorème&nbsp;<span>4.1</span></a>, avec <span class="math inline">\(u\)</span> deux fois dérivable et <span class="math inline">\(u'' &lt; 0\)</span>. On note <span class="math inline">\(\theta = \dfrac{R\,S}{C_2}\)</span> la part de la consommation de demain qui est payée par l’épargne, et <span class="math inline">\(\sigma\)</span> la souplesse au point <span class="math inline">\(C_2\)</span>. Quand le taux monte un peu : <span class="math display">\[\text{l'épargne augmente si } \sigma &gt; \theta, \qquad \text{elle baisse si } \sigma &lt; \theta .\]</span> En particulier :</p>
+<ol type="1">
+<li>celui qui <strong>emprunte</strong> (<span class="math inline">\(S &lt; 0\)</span>) réduit toujours son emprunt ;</li>
+<li>celui qui n’aura <strong>aucun</strong> revenu demain (<span class="math inline">\(\theta = 1\)</span>) épargne plus si <span class="math inline">\(\sigma &gt; 1\)</span>, et moins si <span class="math inline">\(\sigma &lt; 1\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Le choix vérifie <span class="math inline">\(u'(C_1) = \beta R\,u'(C_2)\)</span>, avec <span class="math inline">\(C_1 = Y_1 - S\)</span> et <span class="math inline">\(C_2 = Y_2 + R\,S\)</span>. On dérive les deux membres par rapport à <span class="math inline">\(R\)</span>, où <span class="math inline">\(S\)</span> dépend de <span class="math inline">\(R\)</span> : <span class="math display">\[-u''(C_1)\,S' = \beta\,u'(C_2) + \beta R\,u''(C_2)\,(S + R\,S') .\]</span> On rassemble les termes en <span class="math inline">\(S'\)</span> : <span class="math display">\[-\bigl(u''(C_1) + \beta R^2 u''(C_2)\bigr)\,S' = \beta\,\bigl(u'(C_2) + R\,S\,u''(C_2)\bigr) .\]</span> Le facteur devant <span class="math inline">\(S'\)</span> est positif, car <span class="math inline">\(u'' &lt; 0\)</span>. Donc <span class="math inline">\(S'\)</span> a le signe du membre de droite. Or <span class="math inline">\(u''(C_2) = -u'(C_2)/(\sigma\,C_2)\)</span>, donc <span class="math display">\[u'(C_2) + R\,S\,u''(C_2) = u'(C_2) \left(1 - \frac{\theta}{\sigma}\right) .\]</span> Il est positif si et seulement si <span class="math inline">\(\sigma &gt; \theta\)</span>. Si <span class="math inline">\(S &lt; 0\)</span>, alors <span class="math inline">\(\theta &lt; 0 &lt; \sigma\)</span>. Si <span class="math inline">\(Y_2 = 0\)</span>, alors <span class="math inline">\(R\,S = C_2\)</span> et <span class="math inline">\(\theta = 1\)</span>.</p>
+</div>
+<p>La règle tient en une phrase. Demandez à quelqu’un : « Demain, quelle part de ton pain viendra de ton livret ? » Plus cette part est grande, plus le cadeau est gros, et moins on peut compter sur le taux pour le faire épargner.</p>
+<div id="exm-cd-taux" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.4 (Quatre caractères, trois situations)</strong></span> (Taux de <span class="math inline">\(5\,\%\)</span>, puis de <span class="math inline">\(10\,\%\)</span>, avec <span class="math inline">\(\beta = 1/1{,}05\)</span>.) Calculer l’épargne pour trois profils de revenus, et pour <span class="math inline">\(\sigma = 0{,}25\)</span>, <span class="math inline">\(0{,}5\)</span>, <span class="math inline">\(1\)</span> et <span class="math inline">\(2\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> On a <span class="math inline">\(C_1 = W/\bigl(1 + (\beta R)^{\sigma}/R\bigr)\)</span> et <span class="math inline">\(S = Y_1 - C_1\)</span>. Pour <span class="math inline">\((300\,;100)\)</span> à <span class="math inline">\(5\,\%\)</span> : <span class="math inline">\(W = 395{,}2\)</span>, <span class="math inline">\(C_1 = C_2 = 202{,}4\)</span>, <span class="math inline">\(S = 97{,}6\)</span>, et <span class="math inline">\(\theta = 1{,}05 \times 97{,}6/202{,}4 = 0{,}51\)</span>.</p>
+<div id="tbl-cd-taux" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,11,15,14,13,13,14]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cd-taux-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.2: L’épargne quand le taux passe à <span class="math inline">\(10\,\%\)</span>, selon la souplesse
+</figcaption>
+<div aria-describedby="tbl-cd-taux-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 14%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Revenus</th>
+<th style="text-align: right;"><span class="math inline">\(\theta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(S\)</span> à <span class="math inline">\(5\,\%\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma = 0{,}25\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma = 0{,}5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma = 1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\sigma = 2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((300\,;0)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(146{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(143{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(144{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(146{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(149{,}8\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((300\,;100)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}51\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(97{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(96{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(97{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(99{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(104{,}3\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((100\,;300)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}52\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-97{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-94{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-93{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-90{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-86{,}6\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Lisez la deuxième ligne, colonne <span class="math inline">\(\sigma = 0{,}5\)</span>. Le taux <strong>double</strong>, et l’épargne passe de <span class="math inline">\(97{,}6\)</span> à <span class="math inline">\(97{,}5\)</span>. Rien. Les deux forces s’annulent, parce que <span class="math inline">\(\theta\)</span> et <span class="math inline">\(\sigma\)</span> sont presque égaux. Seule la dernière ligne ne dépend pas du caractère : tous les emprunteurs réduisent leur dette.</p>
+<div id="fig-cd-pivot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cd-pivot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/e2be34c087.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cd-pivot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.3: Quand le taux monte, la droite tourne autour du point des revenus. Celui qui épargne y gagne : une partie de la nouvelle droite est au-dessus de l’ancienne. Le taux élevé est ici de <span class="math inline">\(60\,\%\)</span>, pour que l’image se lise.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="que-vaut-sigma-dans-la-vie" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="que-vaut-sigma-dans-la-vie"><span class="header-section-number">4.3.2</span> Que vaut <span class="math inline">\(\sigma\)</span> dans la vie ?</h3>
+<p>Tomáš Havránek et trois collègues ont rassemblé <span class="math inline">\(2\,735\)</span> mesures de la souplesse, venues de <span class="math inline">\(169\)</span> études et de <span class="math inline">\(104\)</span> pays. La moyenne est de <span class="math inline">\(0{,}5\)</span>. Elle change beaucoup d’un pays à l’autre, et elle est plus grande dans les pays riches <span class="citation" data-cites="HavranekEtAl2015">(<a href="../references.html#ref-HavranekEtAl2015" role="doc-biblioref">Havranek et al., 2015</a>)</span>. Une explication est simple : pour suivre les promotions, il faut avoir de la marge. Celui qui achète du pain ne peut pas attendre demain pour manger.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+« Il faut monter les taux pour que les gens épargnent »
+</div>
+<p>La phrase n’est pas absurde. Elle est <strong>fragile</strong>. Avec une souplesse autour de <span class="math inline">\(0{,}5\)</span>, l’effet sur l’épargne d’une personne est petit, et son signe dépend de ce qu’elle a déjà. En revanche, une hausse du taux freine bien ceux qui <strong>empruntent</strong>, et les entreprises qui investissent. C’est par là qu’une banque centrale agit, et non par les livrets.</p>
+</div>
+</section>
+</section>
+<section id="sec-cd-durable" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-cd-durable"><span class="header-section-number">4.4</span> Une prime d’un jour, ou une hausse pour toujours</h2>
+<section id="la-question-de-la-mère" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="la-question-de-la-mère"><span class="header-section-number">4.4.1</span> La question de la mère</h3>
+<p>« Est-ce que tu l’auras encore l’année prochaine ? » Allongeons la vie de Samia. Supposons même qu’elle compte pour ses enfants, qui compteront pour les leurs. Le temps n’a plus de fin.</p>
+<p>Au début de l’année <span class="math inline">\(t\)</span>, elle possède <span class="math inline">\(A_t\)</span>. Elle reçoit <span class="math inline">\(Y_t\)</span>, consomme <span class="math inline">\(C_t\)</span>, et place le reste : <span class="math inline">\(A_{t+1} = R\,(A_t + Y_t - C_t)\)</span>. Ses dettes ne peuvent pas grossir sans fin. En mettant bout à bout les années, son budget devient <span class="math display">\[\sum_{t=0}^{\infty} \frac{C_t}{R^t} = A_0 + \sum_{t=0}^{\infty} \frac{Y_t}{R^t} = W .\]</span></p>
+<div id="thm-cd-permanent" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.3 (Le revenu permanent)</strong></span> On suppose <span class="math inline">\(r &gt; 0\)</span>, <span class="math inline">\(\beta\,(1 + r) = 1\)</span>, des revenus connus d’avance, <span class="math inline">\(W &gt; 0\)</span> fini, et <span class="math inline">\(u\)</span> concave et dérivable. Le meilleur plan est une consommation constante : <span class="math display">\[C = \frac{r}{1 + r}\,W .\]</span> C’est le <strong>revenu permanent</strong> : ce que l’on peut dépenser chaque année sans jamais s’appauvrir. Donc :</p>
+<ol type="1">
+<li>une <strong>prime</strong> <span class="math inline">\(P\)</span>, reçue une fois, augmente la consommation de <span class="math inline">\(\dfrac{r}{1 + r}\,P\)</span> par an ;</li>
+<li>une <strong>hausse durable</strong> <span class="math inline">\(H\)</span>, reçue chaque année dès maintenant, l’augmente de <span class="math inline">\(H\)</span> ;</li>
+<li>la même hausse, <strong>annoncée</strong> aujourd’hui et versée à partir de l’année <span class="math inline">\(\tau\)</span>, l’augmente de <span class="math inline">\(\dfrac{H}{(1 + r)^{\tau}}\)</span>, <strong>dès aujourd’hui</strong>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Soit <span class="math inline">\(c = rW/(1 + r)\)</span>. Comme <span class="math inline">\(\sum_t R^{-t} = \dfrac{1 + r}{r}\)</span>, le plan constant <span class="math inline">\(c\)</span> épuise juste le budget. Soit <span class="math inline">\((C_t)\)</span> un autre plan possible, donc <span class="math inline">\(\sum_t C_t/R^t \leq W\)</span>. La courbe d’une fonction concave est sous sa tangente : <span class="math display">\[u(C_t) \leq u(c) + u'(c)\,(C_t - c) .\]</span> On multiplie par <span class="math inline">\(\beta^t = R^{-t}\)</span>, et l’on additionne toutes les années : <span class="math display">\[\sum_t \beta^t u(C_t) \leq \sum_t \beta^t u(c) + u'(c) \left( \sum_t \frac{C_t}{R^t} - W \right) \leq \sum_t \beta^t u(c) .\]</span> Aucun plan ne fait mieux que <span class="math inline">\(c\)</span>. Pour les trois points, on regarde ce que chaque nouvelle ajoute à <span class="math inline">\(W\)</span> : <span class="math inline">\(P\)</span> ; puis <span class="math inline">\(H\,\dfrac{1 + r}{r}\)</span> ; puis la même somme divisée par <span class="math inline">\(R^{\tau}\)</span>.</p>
+</div>
+<div id="exm-cd-toujours" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.5 (Trois nouvelles, le même montant)</strong></span> (<span class="math inline">\(r = 5\,\%\)</span>.) Le directeur annonce <span class="math inline">\(42\)</span>. De combien la consommation de Samia change-t-elle si c’est : une prime ; une hausse de salaire ; une hausse de salaire dans dix ans ?</p>
+</div>
+<p><strong>Résolution.</strong> Prime : <span class="math inline">\(0{,}05/1{,}05 \times 42 = 2\)</span>. Hausse : <span class="math inline">\(42\)</span>. Hausse dans dix ans : <span class="math inline">\(42/1{,}05^{10} = 42/1{,}629 = 25{,}8\)</span>.</p>
+<p><strong>Résultat.</strong> Le même nombre sur le papier donne <span class="math inline">\(2\)</span>, <span class="math inline">\(42\)</span> ou <span class="math inline">\(25{,}8\)</span> dans l’assiette. La mère avait posé la bonne question. Le tableau donne la part d’une prime dépensée la première année, selon le nombre d’années sur lequel on l’étale (<a href="#exr-cd-t5" class="quarto-xref">exercice&nbsp;<span>4.5</span></a>).</p>
+<div id="tbl-cd-horizon" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,12,12,12,12,12,12]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cd-horizon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.3: Ce qu’il reste d’une prime dans l’assiette de la première année
+</figcaption>
+<div aria-describedby="tbl-cd-horizon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Horizon, en années</th>
+<th style="text-align: right;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(10\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(20\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(40\)</span></th>
+<th style="text-align: right;">sans fin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dépense sur <span class="math inline">\(42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(21{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Part de la prime</td>
+<td style="text-align: right;"><span class="math inline">\(51\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(12\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\,\%\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="et-si-elle-dépense-3-au-lieu-de-2" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="et-si-elle-dépense-3-au-lieu-de-2"><span class="header-section-number">4.4.2</span> Et si elle dépense <span class="math inline">\(3\)</span> au lieu de <span class="math inline">\(2\)</span> ?</h3>
+<p>Un dinar de trop par an, ce n’est rien. Regardons. Le système avance ainsi, où <span class="math inline">\(c\)</span> est la dépense tirée de la prime : <span class="math display">\[\begin{pmatrix} A_{t+1} \\ c_{t+1} \end{pmatrix} = \begin{pmatrix} 1 + r &amp; -(1 + r) \\ 0 &amp; 1 \end{pmatrix} \begin{pmatrix} A_t \\ c_t \end{pmatrix} .\]</span> La matrice est triangulaire. Ses valeurs propres sont <span class="math inline">\(1{,}05\)</span> et <span class="math inline">\(1\)</span>. La première est plus grande que <span class="math inline">\(1\)</span> : toute erreur <strong>grossit</strong>.</p>
+<div id="exm-cd-trop" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.6 (La prime fond)</strong></span> (Le fil rouge.) La prime de <span class="math inline">\(42\)</span> est placée à <span class="math inline">\(5\,\%\)</span>. Samia en tire <span class="math inline">\(3\)</span> au début de chaque année. Combien de temps dure-t-elle ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(A_{t+1} = 1{,}05\,(A_t - 3)\)</span>. Le point fixe est <span class="math inline">\(A^* = 1{,}05 \times 3/0{,}05 = 63\)</span>. L’écart est multiplié par <span class="math inline">\(1{,}05\)</span> chaque année : <span class="math inline">\(A_t = 63 - 21 \times 1{,}05^t\)</span>. Il s’annule quand <span class="math inline">\(1{,}05^t = 3\)</span>, soit <span class="math inline">\(t = \ln 3/\ln 1{,}05 = 22{,}5\)</span>.</p>
+<p><strong>Résultat.</strong> Il ne reste presque rien au bout de vingt-deux ans. À <span class="math inline">\(2\)</span> par an, elle dure toujours (<a href="#fig-cd-fonte" class="quarto-xref">figure&nbsp;<span>4.4</span></a>). Retenez cette valeur propre plus grande que <span class="math inline">\(1\)</span>. Au chapitre 6, elle s’appellera la dette d’un État. Au chapitre 8, elle choisira, parmi mille chemins, le seul qui ne tombe pas.</p>
+<div id="fig-cd-fonte" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cd-fonte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/9e91ecafbd.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cd-fonte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.4: Une seule dépense laisse la prime en place. Un peu moins, et elle grossit sans fin. Un peu plus, et elle disparaît.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="seules-les-nouvelles-comptent" class="level3" data-number="4.4.3">
+<h3 data-number="4.4.3" class="anchored" data-anchor-id="seules-les-nouvelles-comptent"><span class="header-section-number">4.4.3</span> Seules les nouvelles comptent</h3>
+<p>Il reste une hypothèse trop belle : Samia connaît tous ses salaires futurs. Remplaçons « connaît » par « prévoit ». On note <span class="math inline">\(\mathbb{E}_t\)</span> la moyenne de ce qu’elle attend, avec ce qu’elle sait l’année <span class="math inline">\(t\)</span>.</p>
+<div id="thm-cd-nouvelles" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.4 (La consommation suit les nouvelles)</strong></span> On garde <span class="math inline">\(\beta(1 + r) = 1\)</span> et un horizon sans fin. Les revenus sont incertains. On suppose que <span class="math inline">\(u'(C) = a - b\,C\)</span>, avec <span class="math inline">\(b &gt; 0\)</span>, et que Samia prévoit au mieux avec ce qu’elle sait. Alors :</p>
+<ol type="1">
+<li><span class="math inline">\(\mathbb{E}_t\,C_{t+1} = C_t\)</span> : ce qu’elle attend pour demain, c’est la consommation d’aujourd’hui ;</li>
+<li>sa consommation ne change que si ses <strong>prévisions</strong> de revenu changent : <span class="math display">\[C_{t+1} - C_t = \frac{r}{1 + r} \sum_{j=0}^{\infty} \frac{\mathbb{E}_{t+1} Y_{t+1+j} - \mathbb{E}_t Y_{t+1+j}}{(1 + r)^j} .\]</span></li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Point 1.</em> On déplace un dinar entre <span class="math inline">\(t\)</span> et <span class="math inline">\(t + 1\)</span>. La perte est sûre, le gain est moyen : <span class="math inline">\(u'(C_t) = \beta R\,\mathbb{E}_t\,u'(C_{t+1}) = \mathbb{E}_t\,u'(C_{t+1})\)</span>. Donc <span class="math inline">\(a - b\,C_t = a - b\,\mathbb{E}_t C_{t+1}\)</span>. De même pour toutes les années suivantes : <span class="math inline">\(\mathbb{E}_t C_{t+1+j} = C_t\)</span>.</p>
+<p><em>Point 2.</em> À partir de <span class="math inline">\(t + 1\)</span>, le budget est <span class="math inline">\(\sum_j C_{t+1+j}/R^j = A_{t+1} + \sum_j Y_{t+1+j}/R^j\)</span>. On en prend la moyenne avec ce que l’on sait en <span class="math inline">\(t + 1\)</span>, puis avec ce que l’on savait en <span class="math inline">\(t\)</span>. La somme de <span class="math inline">\(C_{t+1}\)</span>, puis de <span class="math inline">\(C_t\)</span>, donne <span class="math display">\[\frac{1 + r}{r}\,C_{t+1} = A_{t+1} + \sum_j \frac{\mathbb{E}_{t+1} Y_{t+1+j}}{R^j}, \qquad \frac{1 + r}{r}\,C_t = A_{t+1} + \sum_j \frac{\mathbb{E}_t Y_{t+1+j}}{R^j} .\]</span> <span class="math inline">\(A_{t+1}\)</span> est le même, car il était déjà connu en <span class="math inline">\(t\)</span>. On soustrait.</p>
+</div>
+<p>C’est la phrase étrange de Robert Hall. Le jour où la hausse est <strong>versée</strong>, rien ne bouge. Tout a bougé le jour où elle a été <strong>apprise</strong>. Si Samia prévoit bien, personne ne peut prévoir ses changements : chacun d’eux est une surprise.</p>
+<div id="exm-cd-persistance" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.7 (Une surprise qui dure plus ou moins)</strong></span> (<span class="math inline">\(r = 5\,\%\)</span>.) Le revenu dépasse la prévision de <span class="math inline">\(1\)</span>. L’an prochain, il en restera <span class="math inline">\(\varphi\)</span>, puis <span class="math inline">\(\varphi^2\)</span>, et ainsi de suite. De combien la consommation change-t-elle ?</p>
+</div>
+<p><strong>Résolution.</strong> Les prévisions montent de <span class="math inline">\(1, \varphi, \varphi^2, \dots\)</span> La somme vaut <span class="math inline">\(\dfrac{1}{1 - \varphi/R}\)</span>. Donc <span class="math inline">\(\Delta C = \dfrac{r}{1 + r - \varphi}\)</span>. Pour <span class="math inline">\(\varphi = 0\)</span> : <span class="math inline">\(0{,}05\)</span>. Pour <span class="math inline">\(0{,}5\)</span> : <span class="math inline">\(0{,}09\)</span>. Pour <span class="math inline">\(0{,}9\)</span> : <span class="math inline">\(0{,}33\)</span>. Pour <span class="math inline">\(1\)</span> : <span class="math inline">\(1\)</span>.</p>
+<p><strong>Résultat.</strong> Entre une prime et une hausse, il y a tout un clavier. Et entre <span class="math inline">\(0{,}9\)</span> et <span class="math inline">\(1\)</span>, le son change du tout au tout. Or, avec vingt ans de données, personne ne sait distinguer <span class="math inline">\(0{,}9\)</span> de <span class="math inline">\(1\)</span>. Voilà pourquoi deux personnes honnêtes peuvent réagir très différemment à la même nouvelle.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+MR
+</div>
+<div class="p-nom">
+Margaret Reid
+</div>
+<div class="p-dates">
+1896 – 1991
+</div>
+<div class="p-lieux">
+Cardale, Ames, Chicago
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Une institutrice de campagne.</strong> Margaret Gilpin Reid naît dans une ferme du Manitoba, au Canada. Elle enseigne dans des écoles rurales jusqu’en 1916. Puis elle étudie l’économie domestique, l’une des filières alors ouvertes aux femmes. Elle soutient sa thèse à Chicago en 1931, sous la direction d’une autre femme, Hazel Kyrk.</p>
+<p><strong>Compter ce que personne ne compte.</strong> Son premier livre, en 1934, porte sur la production <strong>à la maison</strong> : cuisiner, laver, soigner. Tout cela est du travail, dit-elle, même si aucun comptable ne le voit.</p>
+<p><strong>Les fermiers.</strong> Le revenu d’un fermier change avec la pluie. En 1952, elle montre que l’on se trompe sur son épargne si l’on mélange la bonne récolte et la vie ordinaire. À Chicago, elle en discute avec Dorothy Brady, Rose Friedman et Milton Friedman. L’idée du revenu permanent est née de ces conversations. Le livre célèbre, en 1957, ne porte qu’un nom.</p>
+<p><strong>Lien avec le chapitre.</strong> Le <a href="#thm-cd-permanent" class="quarto-xref">théorème&nbsp;<span>4.3</span></a> met en équation ce que ces femmes lisaient dans des carnets de comptes. En 1980, elle est la première femme distinguée par l’Association américaine d’économie.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Reid1952">Reid (<a href="../references.html#ref-Reid1952" role="doc-biblioref">1952</a>)</span>, et l’article d’Evelyn Forget <span class="citation" data-cites="Forget2023">(<a href="../references.html#ref-Forget2023" role="doc-biblioref">Forget, 2023</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-cd-resiste" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-cd-resiste"><span class="header-section-number">4.5</span> Ce qui résiste</h2>
+<section id="ceux-à-qui-la-banque-ne-prête-pas" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="ceux-à-qui-la-banque-ne-prête-pas"><span class="header-section-number">4.5.1</span> Ceux à qui la banque ne prête pas</h3>
+<p>Karim a écouté poliment. « Très bien. Je gagne <span class="math inline">\(100\)</span> cette année, et <span class="math inline">\(120\)</span> l’an prochain, j’ai déjà signé. Je lisse. Je vais donc emprunter <span class="math inline">\(10\)</span>. » La banque lui propose un taux de <span class="math inline">\(40\,\%\)</span>. S’il plaçait, elle lui donnerait <span class="math inline">\(2\,\%\)</span>. Pour la même personne, il y a <strong>deux</strong> taux. Et entre les deux, il y a un mur.</p>
+<div id="thm-cd-mur" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.5 (Dépenser tout, et avoir raison)</strong></span> Karim place au taux <span class="math inline">\(r_p\)</span> et emprunte au taux <span class="math inline">\(r_e &gt; r_p\)</span>. Les hypothèses sur <span class="math inline">\(u\)</span> sont celles du <a href="#thm-cd-euler" class="quarto-xref">théorème&nbsp;<span>4.1</span></a>. Alors consommer <strong>exactement</strong> son revenu, <span class="math inline">\(C_1 = Y_1\)</span> et <span class="math inline">\(C_2 = Y_2\)</span>, est son meilleur choix si et seulement si <span class="math display">\[\beta\,(1 + r_p) \leq \frac{u'(Y_1)}{u'(Y_2)} \leq \beta\,(1 + r_e) .\]</span> Si les deux inégalités sont strictes, une petite prime reçue aujourd’hui est dépensée <strong>en entier</strong>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On note <span class="math inline">\(S\)</span> l’épargne. Demain, Karim a <span class="math inline">\(Y_2 + (1 + r_p)\,S\)</span> si <span class="math inline">\(S \geq 0\)</span>, et <span class="math inline">\(Y_2 + (1 + r_e)\,S\)</span> si <span class="math inline">\(S \leq 0\)</span>. C’est la plus petite de deux droites, donc une fonction concave de <span class="math inline">\(S\)</span>. La satisfaction <span class="math inline">\(V(S) = u(Y_1 - S) + \beta\,u(C_2)\)</span> est donc concave elle aussi. <span class="math inline">\(S = 0\)</span> est le meilleur choix si et seulement si <span class="math inline">\(V\)</span> ne monte ni quand on épargne un peu, ni quand on emprunte un peu : <span class="math display">\[-u'(Y_1) + \beta\,(1 + r_p)\,u'(Y_2) \leq 0 \qquad \text{et} \qquad -u'(Y_1) + \beta\,(1 + r_e)\,u'(Y_2) \geq 0 .\]</span> Ce sont les deux inégalités. Une petite prime change peu <span class="math inline">\(u'(Y_1)\)</span>. Si les inégalités sont strictes, elles restent vraies avec <span class="math inline">\(Y_1 + P\)</span>. Karim consomme alors <span class="math inline">\(Y_1 + P\)</span>.</p>
+</div>
+<p>Si la banque refuse tout crédit, c’est comme si <span class="math inline">\(r_e\)</span> était infini : la seconde inégalité est toujours vraie.</p>
+<div id="exm-cd-karim" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.8 (Karim devant le mur)</strong></span> (Le fil rouge, <span class="math inline">\(u = \ln\)</span>, <span class="math inline">\(\beta = 1/1{,}05\)</span>.) Karim gagne <span class="math inline">\(100\)</span>, puis <span class="math inline">\(120\)</span>. Que ferait-il avec un seul taux, <span class="math inline">\(5\,\%\)</span> ? Que fait-il avec <span class="math inline">\(2\,\%\)</span> et <span class="math inline">\(40\,\%\)</span> ? Jusqu’à quel montant dépense-t-il toute une prime ?</p>
+</div>
+<p><strong>Résolution.</strong> Avec un seul taux : <span class="math inline">\(W = 100 + 120/1{,}05 = 214{,}3\)</span>, donc <span class="math inline">\(C = 214{,}3/1{,}952 = 109{,}8\)</span>. Il emprunte <span class="math inline">\(9{,}8\)</span>. Avec deux taux et <span class="math inline">\(u = \ln\)</span>, le rapport du théorème est <span class="math inline">\(Y_2/Y_1 = 1{,}2\)</span>. Le mur va de <span class="math inline">\(1{,}02/1{,}05 = 0{,}97\)</span> à <span class="math inline">\(1{,}40/1{,}05 = 1{,}33\)</span>. Il est dedans : <span class="math inline">\(C_1 = 100\)</span>. Avec une prime <span class="math inline">\(P\)</span>, il y reste tant que <span class="math inline">\(120/(100 + P) \geq 0{,}971\)</span>, soit <span class="math inline">\(P \leq 23{,}5\)</span>.</p>
+<p><strong>Résultat.</strong> Karim dépense toute prime jusqu’à <span class="math inline">\(23{,}5\)</span>. Samia, qui a les <strong>mêmes</strong> goûts, garde presque tout. Un visiteur dirait : « Samia est prévoyante, Karim est imprévoyant. » Il se tromperait. La différence n’est pas dans leur tête. Elle est au guichet.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Pressé, ou empêché ?
+</div>
+<p><strong>Le problème.</strong> On observe quelqu’un qui n’épargne pas. Deux explications donnent le même comportement : il est impatient (<span class="math inline">\(\rho\)</span> grand), ou il est contre le mur. Les chiffres de son livret ne permettent pas de choisir.</p>
+<p><strong>Pourquoi c’est grave.</strong> Si l’on croit au premier cas, on fait la morale. Si l’on croit au second, on ouvre un guichet. Ce ne sont pas les mêmes politiques.</p>
+<p><strong>Et le modèle lui-même ?</strong> Shane Frederick, George Loewenstein et Ted O’Donoghue ont relu toutes les mesures de l’impatience. Elles vont dans tous les sens <span class="citation" data-cites="FrederickLoewensteinODonoghue2002">(<a href="../references.html#ref-FrederickLoewensteinODonoghue2002" role="doc-biblioref">Frederick et al., 2002</a>)</span>. La même personne semble très pressée pour ce soir, et très patiente pour dans dix ans. Le nombre <span class="math inline">\(\beta\)</span> est commode. Rien ne dit que nous en avons un.</p>
+</div>
+</section>
+<section id="la-carte-qui-expire" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="la-carte-qui-expire"><span class="header-section-number">4.5.2</span> La carte qui expire</h3>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Trois cartes de trois cents euros
+</div>
+<p><strong>L’expérience.</strong> Johannes Boehm, Étienne Fize et Xavier Jaravel ont distribué au hasard, à des ménages français, des cartes de paiement de <span class="math inline">\(300\)</span> euros. Il y en avait trois sortes : une carte ordinaire ; une carte dont le solde disparaît après trois semaines ; une carte qui perd <span class="math inline">\(10\,\%\)</span> de son solde chaque semaine.</p>
+<p><strong>Ce que dit la théorie.</strong> Les trois devraient donner presque la même chose. Chacun fait des courses pour plus de <span class="math inline">\(300\)</span> euros par mois. Il suffit de payer les courses habituelles avec la carte, et de garder son argent à la banque.</p>
+<p><strong>Ce qu’ils trouvent.</strong> En un mois, la dépense de tous les jours augmente. Avec la carte ordinaire, la hausse représente <span class="math inline">\(23\,\%\)</span> du cadeau. Avec la carte qui fond, <span class="math inline">\(35\,\%\)</span>. Avec celle qui expire, <span class="math inline">\(61\,\%\)</span>. Même des ménages qui ont de l’argent disponible dépensent beaucoup.</p>
+<p><strong>Ce qu’on en conclut.</strong> Le mur n’explique pas tout. Les gens rangent leur argent dans des tiroirs, et ne mélangent pas les tiroirs. Pour un État qui veut relancer vite, la <strong>forme</strong> de l’aide compte autant que le montant.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="BoehmFizeJaravel2025">Boehm et al. (<a href="../references.html#ref-BoehmFizeJaravel2025" role="doc-biblioref">2025</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-cd-algerie" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-cd-algerie"><span class="header-section-number">4.6</span> Application : l’Algérie, la prime d’un pays</h2>
+<section id="quand-le-pétrole-monte-qui-mange-plus" class="level3" data-number="4.6.1">
+<h3 data-number="4.6.1" class="anchored" data-anchor-id="quand-le-pétrole-monte-qui-mange-plus"><span class="header-section-number">4.6.1</span> Quand le pétrole monte, qui mange plus ?</h3>
+<p>Un pays aussi reçoit des primes. De 2003 à 2011, le prix du pétrole fait bondir le revenu de l’Algérie. Après 2014, il le fait retomber. Qu’est devenue la consommation des familles ?</p>
+<p>Mesurons les deux dans la <strong>même</strong> unité : ce que l’on peut acheter dans les magasins. La Banque mondiale publie la consommation des ménages, une fois la hausse des prix enlevée, et sa part dans la production. En divisant la première par la seconde, on obtient tout le revenu du pays, compté en paniers de consommation.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Vingt-cinq ans, par habitant
+</div>
+<div id="tbl-cd-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,10,10,10,10,10,10,10]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cd-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.4: Dollars de 2015 par habitant, au prix de la consommation
+</figcaption>
+<div aria-describedby="tbl-cd-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">2000</th>
+<th style="text-align: right;">2008</th>
+<th style="text-align: right;">2011</th>
+<th style="text-align: right;">2014</th>
+<th style="text-align: right;">2019</th>
+<th style="text-align: right;">2020</th>
+<th style="text-align: right;">2025</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Revenu du pays</td>
+<td style="text-align: right;"><span class="math inline">\(2\,727\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,763\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\,354\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\,124\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,459\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\,835\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,715\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Consommation des ménages</td>
+<td style="text-align: right;"><span class="math inline">\(1\,134\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,449\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,627\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,834\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,908\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,786\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,969\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Part consommée (%)</td>
+<td style="text-align: right;"><span class="math inline">\(41{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(42{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(46{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(41{,}8\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Source : Banque mondiale <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026b</a>)</span> ; le revenu par habitant est calculé par nous. Le revenu est ici la production du pays, au prix des biens que les familles achètent.</p>
+</div>
+<div id="exm-cd-dz" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.9 (Huit années à contre-courant)</strong></span> (De 2011 à 2019.) Retrouver le revenu de 2019. Calculer la variation du revenu, puis celle de la consommation.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(1\,908/0{,}428 = 4\,458\)</span>, soit <span class="math inline">\(4\,459\)</span> sans arrondir au passage. Revenu : <span class="math inline">\(4\,459/5\,354 = 0{,}83\)</span>. Consommation : <span class="math inline">\(1\,908/1\,627 = 1{,}17\)</span>.</p>
+<p><strong>Résultat.</strong> Le revenu du pays baisse de <span class="math inline">\(17\,\%\)</span>. La consommation des familles <strong>augmente</strong> de <span class="math inline">\(17\,\%\)</span>. D’une année à l’autre, le revenu par habitant s’écarte de sa croissance moyenne de <span class="math inline">\(8\)</span> points environ, et la consommation de <span class="math inline">\(2{,}3\)</span> points. Quand la croissance du revenu gagne <span class="math inline">\(1\)</span> point, celle de la consommation gagne en moyenne <span class="math inline">\(0{,}11\)</span> point. C’est presque l’image du <a href="#thm-cd-permanent" class="quarto-xref">théorème&nbsp;<span>4.3</span></a> (<a href="#fig-cd-algerie" class="quarto-xref">figure&nbsp;<span>4.5</span></a>).</p>
+<div id="fig-cd-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cd-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/6063781287.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cd-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.5: Une ligne brisée, une ligne calme. Source : Banque mondiale ; calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Ce n’est pas Samia qui a lissé
+</div>
+<p>La courbe est belle, et le piège aussi. L’argent du pétrole n’arrive pas dans les familles. Il arrive à l’<strong>État</strong>. C’est lui qui a gardé une partie des bonnes années, puis puisé dans ses réserves pour payer les salaires, les logements et les prix soutenus. L’épargne de tout le pays passe de <span class="math inline">\(57\,\%\)</span> du PIB en 2008 à <span class="math inline">\(33\,\%\)</span> en 2020 <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026b</a>)</span>.</p>
+<p>Les familles ont pu ne rien décider du tout. Un pays qui lisse n’est pas un pays de gens qui lissent. Le chapitre 5 demandera si cela fait une différence.</p>
+</div>
+</section>
+<section id="qui-peut-attendre" class="level3" data-number="4.6.2">
+<h3 data-number="4.6.2" class="anchored" data-anchor-id="qui-peut-attendre"><span class="header-section-number">4.6.2</span> Qui peut attendre ?</h3>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Le guichet, en 2024
+</div>
+<div id="tbl-cd-comptes" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[36,16,16,16,16]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cd-comptes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.5: Avoir un compte, et s’en servir pour attendre
+</figcaption>
+<div aria-describedby="tbl-cd-comptes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part des 15 ans et plus, en %</th>
+<th style="text-align: right;">Femmes, Algérie</th>
+<th style="text-align: right;">Hommes, Algérie</th>
+<th style="text-align: right;">Femmes, pays comparables</th>
+<th style="text-align: right;">Hommes, pays comparables</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ont un compte</td>
+<td style="text-align: right;"><span class="math inline">\(18{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(51{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(82{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(85{,}6\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ont épargné sur un compte dans l’année</td>
+<td style="text-align: right;"><span class="math inline">\(10{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(52{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(58{,}0\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Source : Banque mondiale, enquête Findex <span class="citation" data-cites="BM2026genre">(<a href="../references.html#ref-BM2026genre" role="doc-biblioref">Banque mondiale, 2026a</a>)</span>. « Pays comparables » : revenu intermédiaire, tranche supérieure. Les comptes de téléphone sont inclus dans la seconde ligne.</p>
+</div>
+<p>Et le crédit ? En 2024, les banques comptent <span class="math inline">\(43\)</span> emprunteurs pour <span class="math inline">\(1\,000\)</span> adultes <span class="citation" data-cites="FMI2026FAS">(<a href="../references.html#ref-FMI2026FAS" role="doc-biblioref">Fonds monétaire international, 2026</a>)</span>. Pour les autres, l’emprunt existe, mais il porte un prénom : un frère, une cousine, un commerçant qui note dans un cahier.</p>
+<p>Reste la question de Yamina : combien la banque donne-t-elle, si l’on attend ?</p>
+<div id="exm-cd-livret" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.10 (Cent dinars pendant vingt ans)</strong></span> (De début 2006 à fin 2025.) Le taux moyen des dépôts publié pour l’Algérie est de <span class="math inline">\(1{,}75\,\%\)</span> chaque année. Sur la même période, les prix sont multipliés par <span class="math inline">\(2{,}56\)</span>. Que valent <span class="math inline">\(100\)</span> dinars placés au début, en pouvoir d’achat, à la fin ?</p>
+</div>
+<p><strong>Résolution.</strong> Le livret donne <span class="math inline">\(100 \times 1{,}0175^{20} = 141{,}5\)</span> dinars. En pouvoir d’achat : <span class="math inline">\(141{,}5/2{,}56 = 55\)</span>.</p>
+<p><strong>Résultat.</strong> Celui qui a attendu a perdu <span class="math inline">\(45\)</span> paniers sur <span class="math inline">\(100\)</span>. Le taux d’intérêt réel est en moyenne de <span class="math inline">\(-2{,}9\,\%\)</span> par an. Demain n’est pas en promotion. Il est taxé.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que cela apprend.</strong> L’équation d’Euler dit qu’à ce prix, une personne qui peut tout prévoir devrait consommer beaucoup au début, et de moins en moins ensuite. Or la consommation par habitant <strong>monte</strong>. Il y a trois raisons possibles, et elles peuvent être vraies ensemble : le revenu des familles a grandi ; beaucoup sont contre le mur, et consomment ce qu’elles gagnent ; et l’on épargne par prudence, pour un mariage ou un logement, quel que soit le taux.</p>
+<p><strong>Ce que cela ne dit pas.</strong> Le taux de <span class="math inline">\(1{,}75\,\%\)</span> est une moyenne ; certains placements rapportent plus. Beaucoup épargnent hors des banques, en or, en devises, en ciment. Certains refusent l’intérêt par conviction. Et nous n’avons pas trouvé, dans les comptes que nous avons pu lire, l’épargne des <strong>ménages</strong> seuls, année par année. Un économiste l’estime à <span class="math inline">\(33{,}6\,\%\)</span> de leur revenu en 2024, devant la presse, sans document à l’appui <span class="citation" data-cites="Algerie3602026">(<a href="../references.html#ref-Algerie3602026" role="doc-biblioref">Algérie360, 2026</a>)</span>.</p>
+</div>
+</section>
+</section>
+<section id="sec-cd-code" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="sec-cd-code"><span class="header-section-number">4.7</span> Vérifier en R, puis en Python</h2>
+<p>Les calculs sont faits. Le code cherche d’abord le meilleur plan sans connaître l’équation d’Euler, puis relit l’Algérie, puis fait vieillir la prime.</p>
+<section id="en-r" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">4.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>u <span class="ot">&lt;-</span> <span class="cf">function</span>(C, s) <span class="cf">if</span> (s <span class="sc">==</span> <span class="dv">1</span>) <span class="fu">log</span>(C) <span class="cf">else</span> C<span class="sc">^</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="dv">1</span><span class="sc">/</span>s) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="dv">1</span><span class="sc">/</span>s)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>epargne <span class="ot">&lt;-</span> <span class="cf">function</span>(Y1, Y2, r, s, <span class="at">b =</span> <span class="dv">1</span><span class="sc">/</span><span class="fl">1.05</span>) {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  V <span class="ot">&lt;-</span> <span class="cf">function</span>(C) <span class="fu">u</span>(C, s) <span class="sc">+</span> b <span class="sc">*</span> <span class="fu">u</span>(Y2 <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> r) <span class="sc">*</span> (Y1 <span class="sc">-</span> C), s)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  bornes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, Y1 <span class="sc">+</span> Y2 <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> r) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  Y1 <span class="sc">-</span> <span class="fu">optimize</span>(V, bornes, <span class="at">maximum =</span> <span class="cn">TRUE</span>, <span class="at">tol =</span> <span class="fl">1e-8</span>)<span class="sc">$</span>maximum</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>souplesse <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">25</span>, .<span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">list</span>(<span class="fu">c</span>(<span class="dv">300</span>, <span class="dv">0</span>), <span class="fu">c</span>(<span class="dv">300</span>, <span class="dv">100</span>), <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">300</span>)), <span class="cf">function</span>(Y)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="fu">c</span>(<span class="st">"5 %"</span> <span class="ot">=</span> <span class="fu">epargne</span>(Y[<span class="dv">1</span>], Y[<span class="dv">2</span>], .<span class="dv">05</span>, <span class="dv">1</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>          <span class="fu">sapply</span>(<span class="fu">setNames</span>(<span class="at">nm =</span> souplesse), epargne,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">Y1 =</span> Y[<span class="dv">1</span>], <span class="at">Y2 =</span> Y[<span class="dv">2</span>], <span class="at">r =</span> .<span class="dv">10</span>)), <span class="dv">1</span>)))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       5 %  0.25   0.5     1     2
+[1,] 146.3 143.7 144.6 146.3 149.8
+[2,]  97.6  96.4  97.5  99.8 104.3
+[3,] -97.6 -94.2 -93.1 -90.9 -86.6</code></pre>
+</div>
+</div>
+<p>La première colonne est l’épargne à <span class="math inline">\(5\,\%\)</span>. Les autres sont l’épargne à <span class="math inline">\(10\,\%\)</span>, selon la souplesse. La machine a essayé des plans un par un. Elle retrouve le <a href="#tbl-cd-taux" class="quarto-xref">tableau&nbsp;<span>4.2</span></a> sans avoir lu le théorème.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../code/algerie_consommation_2000_2025.csv"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>conso  <span class="ot">&lt;-</span> <span class="dv">1000</span> <span class="sc">*</span> d<span class="sc">$</span>consommation <span class="sc">/</span> d<span class="sc">$</span>population</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>revenu <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> d<span class="sc">$</span>conso <span class="sc">/</span> d<span class="sc">$</span>part_pib</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(d[d<span class="sc">$</span>annee <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2000</span>, <span class="dv">2008</span>, <span class="dv">2011</span>, <span class="dv">2019</span>, <span class="dv">2025</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">c</span>(<span class="st">"annee"</span>, <span class="st">"revenu"</span>, <span class="st">"conso"</span>)])</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>gc <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">diff</span>(<span class="fu">log</span>(d<span class="sc">$</span>conso)); gy <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">diff</span>(<span class="fu">log</span>(d<span class="sc">$</span>revenu))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">ecart_revenu =</span> <span class="fu">sd</span>(gy), <span class="at">ecart_conso =</span> <span class="fu">sd</span>(gc),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">pente =</span> <span class="fu">unname</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(gc <span class="sc">~</span> gy))[<span class="dv">2</span>])), <span class="dv">2</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> d[d<span class="sc">$</span>annee <span class="sc">&gt;=</span> <span class="dv">2006</span>, ]</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">prod</span>((<span class="dv">1</span> <span class="sc">+</span> v<span class="sc">$</span>taux_depot <span class="sc">/</span> <span class="dv">100</span>) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> v<span class="sc">$</span>inflation <span class="sc">/</span> <span class="dv">100</span>)))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   annee revenu conso
+1   2000   2727  1134
+9   2008   4763  1449
+12  2011   5354  1627
+20  2019   4459  1908
+26  2025   4715  1969
+ecart_revenu  ecart_conso        pente 
+        7.98         2.34         0.11 
+[1] 55</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">4.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> <span class="fl">1.05</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># trois années : le budget, puis deux équations d'Euler</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">1</span><span class="op">/</span>R, <span class="dv">1</span><span class="op">/</span>R<span class="op">**</span><span class="dv">2</span>], [<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>W <span class="op">=</span> <span class="dv">242</span> <span class="op">+</span> <span class="dv">200</span><span class="op">/</span>R <span class="op">+</span> <span class="dv">200</span><span class="op">/</span>R<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.solve(M, [W, <span class="dv">0</span>, <span class="dv">0</span>]).<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> (<span class="dv">2</span>, <span class="dv">3</span>):                    <span class="co"># ce que Samia tire de la prime</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    A, t <span class="op">=</span> <span class="fl">42.</span>, <span class="dv">0</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> A <span class="op">&gt;=</span> c <span class="op">-</span> <span class="fl">1e-9</span> <span class="kw">and</span> t <span class="op">&lt;</span> <span class="dv">1000</span>:</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        A, t <span class="op">=</span> R <span class="op">*</span> (A <span class="op">-</span> c), t <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(c, <span class="st">"par an :"</span>, t, <span class="st">"années"</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> (<span class="dv">0</span>, <span class="fl">.5</span>, <span class="fl">.9</span>, <span class="dv">1</span>):            <span class="co"># une surprise qui dure</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(f, <span class="bu">round</span>(<span class="fl">.05</span> <span class="op">/</span> (<span class="fl">1.05</span> <span class="op">-</span> f), <span class="dv">2</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[214.7 214.7 214.7]
+2 par an : 1000 années
+3 par an : 22 années
+0 0.05
+0.5 0.09
+0.9 0.33
+1 1.0</code></pre>
+</div>
+</div>
+<p>Avec <span class="math inline">\(2\)</span> par an, l’ordinateur s’arrête à <span class="math inline">\(1\,000\)</span> parce que nous le lui avons demandé. La prime, elle, continue.</p>
+</section>
+</section>
+<section id="sec-cd-synthese" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="sec-cd-synthese"><span class="header-section-number">4.8</span> Synthèse</h2>
+<div id="tbl-cd-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[27,32,23,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cd-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.6: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-cd-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 32%">
+<col style="width: 23%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Combien aujourd’hui, combien demain ?</td>
+<td style="text-align: left;"><span class="math inline">\(u'(C_1) = \beta(1 + r)\,u'(C_2)\)</span></td>
+<td style="text-align: left;">un seul taux</td>
+<td style="text-align: left;"><a href="#thm-cd-euler" class="quarto-xref">théorème&nbsp;<span>4.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qui fixe la pente ?</td>
+<td style="text-align: left;">la banque et le caractère, pas le salaire</td>
+<td style="text-align: left;">souplesse constante</td>
+<td style="text-align: left;"><a href="#prp-cd-pente" class="quarto-xref">proposition&nbsp;<span>4.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Le taux monte : plus d’épargne ?</td>
+<td style="text-align: left;">oui si <span class="math inline">\(\sigma &gt; \theta\)</span>, non si <span class="math inline">\(\sigma &lt; \theta\)</span></td>
+<td style="text-align: left;">petite hausse</td>
+<td style="text-align: left;"><a href="#thm-cd-taux" class="quarto-xref">théorème&nbsp;<span>4.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Une prime, ou une hausse ?</td>
+<td style="text-align: left;"><span class="math inline">\(\frac{r}{1 + r}\,P\)</span>, ou <span class="math inline">\(H\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\beta(1 + r) = 1\)</span>, sans fin</td>
+<td style="text-align: left;"><a href="#thm-cd-permanent" class="quarto-xref">théorème&nbsp;<span>4.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quand la consommation bouge-t-elle ?</td>
+<td style="text-align: left;">quand on <strong>apprend</strong>, pas quand on touche</td>
+<td style="text-align: left;"><span class="math inline">\(u'\)</span> linéaire, bonnes prévisions</td>
+<td style="text-align: left;"><a href="#thm-cd-nouvelles" class="quarto-xref">théorème&nbsp;<span>4.4</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qui dépense toute la prime ?</td>
+<td style="text-align: left;">celui qui est contre le mur</td>
+<td style="text-align: left;">deux taux</td>
+<td style="text-align: left;"><a href="#thm-cd-mur" class="quarto-xref">théorème&nbsp;<span>4.5</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Le meilleur plan est celui où il n’y a plus de dinar à déplacer.</li>
+<li>Un taux plus élevé rend demain moins cher, et l’épargnant plus riche. Les deux effets se combattent.</li>
+<li>Une prime se garde. Une hausse durable se dépense.</li>
+<li>On change de vie le jour où l’on apprend, pas le jour où l’on touche.</li>
+<li>Celui qui dépense tout n’est pas toujours pressé. Il est peut-être contre un mur.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Samia change le réfrigérateur ? Oui, si elle le remplace par petites tranches : la prime vaut <span class="math inline">\(2\)</span> par an, pour toujours. Karim, avec la même prime, la dépense toute, et il a raison aussi. Les quatre avis du début étaient tous justes. Chacun parlait d’un nombre différent : Karim de <span class="math inline">\(\rho\)</span>, Nadia de l’incertitude, Yamina de <span class="math inline">\(r\)</span>, et la mère de la durée.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Nous avons donné la prime à Samia sans demander d’où venait l’argent. Un employeur la paie avec ses ventes. Mais un État ? S’il baisse les impôts de <span class="math inline">\(42\)</span> cette année en empruntant, il devra rendre <span class="math inline">\(42\)</span>, avec l’intérêt. Samia lit le journal. Elle sait compter. Est-elle plus riche ? C’est l’objet du chapitre 5.</p>
+</section>
+<section id="sec-cd-questions" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="sec-cd-questions"><span class="header-section-number">4.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Dire l’équation d’Euler sans aucun symbole.</li>
+<li>Pourquoi une hausse du taux peut-elle faire <strong>baisser</strong> l’épargne ?</li>
+<li>Samia apprend en janvier que son salaire montera en juin. Quand sa consommation change-t-elle ?</li>
+<li>Karim dépense toute sa prime. Est-il impatient ?</li>
+<li>Pourquoi une consommation bien prévue est-elle imprévisible ?</li>
+<li>En Algérie, de 2011 à 2019, la consommation monte et le revenu baisse. Les familles ont-elles lissé ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>À la fin, un dinar de plus ce soir et le même dinar placé jusqu’à demain font autant de bien.</li>
+<li>Parce que l’épargnant devient plus riche. Il peut atteindre son but avec moins.</li>
+<li>En janvier, si elle peut emprunter ou puiser dans son livret. En juin, si elle est contre le mur.</li>
+<li>Peut-être. Mais il peut être très patient, et ne pas trouver de crédit à un prix normal.</li>
+<li>Parce que tout ce qui était prévu est déjà dans la consommation d’hier. Il ne reste que les surprises.</li>
+<li>On ne peut pas le dire. L’État a reçu la prime, et c’est lui qui l’a étalée.</li>
+</ol>
+</section>
+<section id="sec-cd-exercices" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="sec-cd-exercices"><span class="header-section-number">4.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="4.10.1">
+<h3 data-number="4.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">4.10.1</span> Démontrer</h3>
+<div id="exr-cd-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.1 (Le logarithme, ce cas particulier)</strong></span> Avec <span class="math inline">\(u = \ln\)</span>, montrer que <span class="math inline">\(C_1 = \dfrac{W}{1 + \beta}\)</span>. De quoi la part de la richesse dépensée aujourd’hui ne dépend-elle <strong>pas</strong> ? Le taux n’a-t-il alors aucun effet sur l’épargne ?</p>
+</div>
+<p><strong>Solution.</strong> Euler donne <span class="math inline">\(C_2 = \beta R\,C_1\)</span>, donc <span class="math inline">\(C_1 + C_2/R = (1 + \beta)\,C_1 = W\)</span>. La part <span class="math inline">\(1/(1 + \beta)\)</span> ne dépend pas du taux. Mais <span class="math inline">\(W = Y_1 + Y_2/R\)</span>, elle, en dépend. Si <span class="math inline">\(Y_2 &gt; 0\)</span>, un taux plus élevé réduit <span class="math inline">\(W\)</span>, donc <span class="math inline">\(C_1\)</span>, et l’épargne monte. Si <span class="math inline">\(Y_2 = 0\)</span>, l’effet est exactement nul.</p>
+<div id="exr-cd-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.2 (Peu importe la date)</strong></span> Deux personnes ont les mêmes goûts et la même richesse <span class="math inline">\(W\)</span>. L’une gagne tout aujourd’hui, l’autre tout demain. Elles empruntent et placent au même taux. Montrer qu’elles consomment la même chose. Épargnent-elles la même chose ?</p>
+</div>
+<p><strong>Solution.</strong> Le <a href="#thm-cd-euler" class="quarto-xref">théorème&nbsp;<span>4.1</span></a> ne contient que <span class="math inline">\(W\)</span>, <span class="math inline">\(\beta\)</span>, <span class="math inline">\(r\)</span> et <span class="math inline">\(u\)</span>. Le plan est donc le même. L’épargne, elle, est <span class="math inline">\(Y_1 - C_1\)</span> : très différente. L’épargne n’est pas un goût. C’est l’écart entre le calendrier des revenus et celui des envies. Gardez cet exercice pour le chapitre 5.</p>
+<div id="exr-cd-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.3 (Demain y gagne)</strong></span> Avec les hypothèses du <a href="#thm-cd-taux" class="quarto-xref">théorème&nbsp;<span>4.2</span></a>, montrer que si <span class="math inline">\(S \geq 0\)</span>, la consommation de <strong>demain</strong> augmente toujours quand le taux monte.</p>
+</div>
+<p><strong>Solution.</strong> On dérive <span class="math inline">\(u'(C_1) = \beta R\,u'(C_2)\)</span> en gardant <span class="math inline">\(C_1' = (S - C_2')/R\)</span>, qui vient du budget <span class="math inline">\(C_2 = Y_2 + R\,(Y_1 - C_1)\)</span>. On obtient <span class="math inline">\(u''(C_1)\,\dfrac{S - C_2'}{R} = \beta\,u'(C_2) + \beta R\,u''(C_2)\,C_2'\)</span>, puis <span class="math display">\[\left( \beta R\,u''(C_2) + \frac{u''(C_1)}{R} \right) C_2' = \frac{u''(C_1)\,S}{R} - \beta\,u'(C_2) .\]</span> Les deux facteurs sont négatifs, donc <span class="math inline">\(C_2' &gt; 0\)</span>. L’épargnant peut mettre moins de côté, et avoir quand même plus demain.</p>
+<div id="exr-cd-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.4 (Qui gagne quand le taux monte ?)</strong></span> On note <span class="math inline">\(V(R)\)</span> la satisfaction du meilleur plan. Montrer que <span class="math inline">\(V'(R) = \beta\,u'(C_2)\,S\)</span>. Qui gagne, et qui perd ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(V(R) = u(Y_1 - S) + \beta\,u(Y_2 + R\,S)\)</span>. En dérivant, les termes en <span class="math inline">\(S'\)</span> sont <span class="math inline">\(S'\,\bigl(-u'(C_1) + \beta R\,u'(C_2)\bigr) = 0\)</span>, à cause de l’équation d’Euler. Il reste <span class="math inline">\(\beta\,u'(C_2)\,S\)</span>. Le signe est celui de <span class="math inline">\(S\)</span> : les prêteurs gagnent, les emprunteurs perdent. Une hausse du taux n’est donc pas seulement un frein. C’est aussi un <strong>transfert</strong>, en général des jeunes ménages vers les plus âgés.</p>
+<div id="exr-cd-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.5 (Étaler sur <span class="math inline">\(n\)</span> années)</strong></span> Avec <span class="math inline">\(\beta(1 + r) = 1\)</span> et <span class="math inline">\(n\)</span> périodes, montrer qu’une prime <span class="math inline">\(P\)</span> augmente la consommation de <span class="math inline">\(\dfrac{r}{1 + r}\,\dfrac{P}{1 - (1 + r)^{-n}}\)</span> par an. Vérifier les cas <span class="math inline">\(n = 1\)</span> et <span class="math inline">\(n \to \infty\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> La consommation est constante, donc <span class="math inline">\(x \sum_{t=0}^{n-1} R^{-t} = P\)</span>. La somme vaut <span class="math inline">\(\dfrac{1 - R^{-n}}{1 - R^{-1}} = \dfrac{(1 - R^{-n})(1 + r)}{r}\)</span>. On en déduit <span class="math inline">\(x\)</span>. Pour <span class="math inline">\(n = 1\)</span> : <span class="math inline">\(1 - R^{-1} = r/(1 + r)\)</span>, donc <span class="math inline">\(x = P\)</span>. Pour <span class="math inline">\(n \to \infty\)</span> : <span class="math inline">\(x = rP/(1 + r)\)</span>, le <a href="#thm-cd-permanent" class="quarto-xref">théorème&nbsp;<span>4.3</span></a>.</p>
+<div id="exr-cd-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.6 (Le taux d’un pays qui grandit)</strong></span> Dans un pays, tout le monde est comme Samia, et la consommation grandit au taux <span class="math inline">\(g\)</span>, comme les méthodes du chapitre 3. Trouver le taux d’intérêt compatible avec cette croissance. Le calculer pour <span class="math inline">\(\rho = 2\,\%\)</span>, <span class="math inline">\(g = 2\,\%\)</span> et <span class="math inline">\(\sigma = 0{,}5\)</span>, avec la formule approchée.</p>
+</div>
+<p><strong>Solution.</strong> La <a href="#prp-cd-pente" class="quarto-xref">proposition&nbsp;<span>4.1</span></a> donne <span class="math inline">\(g = \sigma\,(r - \rho)\)</span>, donc <span class="math inline">\(r = \rho + \dfrac{g}{\sigma}\)</span>. Ici : <span class="math inline">\(r = 2 + 4 = 6\,\%\)</span>. Si demain sera plus riche, il faut une bonne raison de lui envoyer encore de l’argent. Cette relation est l’une des poutres du chapitre 8.</p>
+<div id="exr-cd-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.7 (La peur, démontrée)</strong></span> Les revenus sont incertains et <span class="math inline">\(\beta(1 + r) = 1\)</span>. On suppose que <span class="math inline">\(u'\)</span> est strictement <strong>convexe</strong>, comme pour <span class="math inline">\(u = \ln\)</span>. Montrer que <span class="math inline">\(\mathbb{E}_t\,C_{t+1} &gt; C_t\)</span>, sauf si <span class="math inline">\(C_{t+1}\)</span> est sûr. Interpréter.</p>
+</div>
+<p><strong>Solution.</strong> L’équation d’Euler est <span class="math inline">\(u'(C_t) = \mathbb{E}_t\,u'(C_{t+1})\)</span>. Pour une fonction strictement convexe, la moyenne des images dépasse l’image de la moyenne (inégalité de Jensen) : <span class="math inline">\(u'(C_t) &gt; u'(\mathbb{E}_t C_{t+1})\)</span>. Comme <span class="math inline">\(u'\)</span> est décroissante, <span class="math inline">\(C_t &lt; \mathbb{E}_t C_{t+1}\)</span>. Samia se retient aujourd’hui, à cause du risque. C’est l’<strong>épargne de précaution</strong>. Dans le <a href="#thm-cd-nouvelles" class="quarto-xref">théorème&nbsp;<span>4.4</span></a>, <span class="math inline">\(u'\)</span> est une droite : la peur y est absente par hypothèse.</p>
+<div id="exr-cd-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.8 (Deux sortes de gens)</strong></span> Une part <span class="math inline">\(\lambda\)</span> du revenu va à des ménages qui consomment tout ce qu’ils gagnent. Les autres suivent le <a href="#thm-cd-nouvelles" class="quarto-xref">théorème&nbsp;<span>4.4</span></a>. Le revenu total monte de <span class="math inline">\(\Delta Y\)</span>, et chacun s’y attendait depuis longtemps. De combien la consommation totale monte-t-elle ? Que mesure-t-on ainsi ?</p>
+</div>
+<p><strong>Solution.</strong> Les premiers montent de <span class="math inline">\(\lambda\,\Delta Y\)</span>. Les autres ne bougent pas : rien de nouveau. Donc <span class="math inline">\(\Delta C = \lambda\,\Delta Y\)</span>. En comparant la consommation à la partie <strong>prévisible</strong> du revenu, on mesure <span class="math inline">\(\lambda\)</span>. C’est l’idée de Campbell et Mankiw, qui trouvent environ <span class="math inline">\(0{,}5\)</span> aux États-Unis <span class="citation" data-cites="CampbellMankiw1989">(<a href="../references.html#ref-CampbellMankiw1989" role="doc-biblioref">Campbell et Mankiw, 1989</a>)</span>. Attention : la pente de <span class="math inline">\(0{,}11\)</span> de la <a href="#sec-cd-algerie" class="quarto-xref"><span>section 4.6</span></a> n’est pas ce nombre. Nous n’avons pas séparé le prévu de l’imprévu.</p>
+<div id="exr-cd-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.9 (Le mur vu de haut)</strong></span> Avec une souplesse constante, écrire le mur du <a href="#thm-cd-mur" class="quarto-xref">théorème&nbsp;<span>4.5</span></a> en fonction de <span class="math inline">\(Y_2/Y_1\)</span>. Que devient-il quand <span class="math inline">\(\sigma\)</span> tend vers <span class="math inline">\(0\)</span> ? Quand la banque refuse tout crédit ? Qui est contre le mur dans ce dernier cas ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(u'(Y_1)/u'(Y_2) = (Y_2/Y_1)^{1/\sigma}\)</span>, donc le mur est <span class="math inline">\(\bigl(\beta(1 + r_p)\bigr)^{\sigma} \leq Y_2/Y_1 \leq \bigl(\beta(1 + r_e)\bigr)^{\sigma}\)</span>. Quand <span class="math inline">\(\sigma \to 0\)</span>, les deux bornes tendent vers <span class="math inline">\(1\)</span> : celui qui n’est pas souple du tout emprunte à n’importe quel prix pour lisser. Sans crédit, la borne de droite est infinie : tous ceux dont le revenu va <strong>monter</strong> assez sont contre le mur. Ce sont les jeunes, et les pays qui grandissent.</p>
+</section>
+<section id="calculer" class="level3" data-number="4.10.2">
+<h3 data-number="4.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">4.10.2</span> Calculer</h3>
+<div id="exr-cd-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.10 (Un plan complet)</strong></span> <span class="math inline">\(Y_1 = 240\)</span>, <span class="math inline">\(Y_2 = 110\)</span>, <span class="math inline">\(r = 10\,\%\)</span>, <span class="math inline">\(\beta = 0{,}9\)</span> et <span class="math inline">\(u = \ln\)</span>. Calculer <span class="math inline">\(W\)</span>, <span class="math inline">\(C_1\)</span>, <span class="math inline">\(C_2\)</span> et <span class="math inline">\(S\)</span>. Vérifier le budget de demain.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(W = 240 + 110/1{,}1 = 340\)</span>. <span class="math inline">\(C_1 = 340/1{,}9 = 178{,}9\)</span>. <span class="math inline">\(C_2 = 0{,}9 \times 1{,}1 \times 178{,}9 = 177{,}2\)</span>. <span class="math inline">\(S = 61{,}1\)</span>. Demain : <span class="math inline">\(110 + 1{,}1 \times 61{,}05 = 177{,}2\)</span>. C’est juste.</p>
+<div id="exr-cd-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.11 (Et si le taux monte ?)</strong></span> Dans l’<a href="#exr-cd-n1" class="quarto-xref">exercice&nbsp;<span>4.10</span></a>, calculer <span class="math inline">\(\theta\)</span>. Que fait l’épargne si le taux monte un peu ? Et si la souplesse valait <span class="math inline">\(0{,}3\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\theta = 1{,}1 \times 61{,}05/177{,}2 = 0{,}38\)</span>. Avec <span class="math inline">\(\sigma = 1\)</span>, l’épargne monte. Avec <span class="math inline">\(\sigma = 0{,}3\)</span>, le plan change à peine, <span class="math inline">\(\theta\)</span> reste <span class="math inline">\(0{,}38\)</span>, et l’épargne <strong>baisse</strong>.</p>
+<div id="exr-cd-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.12 (La retraite, avec intérêt)</strong></span> Une personne travaille <span class="math inline">\(40\)</span> ans à <span class="math inline">\(200\)</span> par an, puis vit <span class="math inline">\(20\)</span> ans sans revenu. <span class="math inline">\(\beta(1 + r) = 1\)</span>. Combien consomme-t-elle par an si <span class="math inline">\(r = 0\)</span> ? Si <span class="math inline">\(r = 3\,\%\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> Si <span class="math inline">\(r = 0\)</span> : <span class="math inline">\(200 \times 40/60 = 133\)</span>. Si <span class="math inline">\(r = 3\,\%\)</span>, avec <span class="math inline">\(v = 1/1{,}03\)</span> : <span class="math inline">\(C = 200 \times \dfrac{1 - v^{40}}{1 - v^{60}} = 200 \times \dfrac{0{,}693}{0{,}830} = 167\)</span>. Elle épargne <span class="math inline">\(33\)</span> par an au lieu de <span class="math inline">\(67\)</span>. L’intérêt fait l’autre moitié du travail. Avec un taux réel <strong>négatif</strong>, c’est l’inverse : il faudrait épargner bien plus.</p>
+<div id="exr-cd-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.13 (Cent dinars, trois horizons)</strong></span> <span class="math inline">\(r = 2\,\%\)</span> et <span class="math inline">\(\beta(1 + r) = 1\)</span>. Combien une personne dépense-t-elle, la première année, d’une prime de <span class="math inline">\(100\)</span>, si elle l’étale sur <span class="math inline">\(2\)</span> ans, sur <span class="math inline">\(20\)</span> ans, ou sans fin ?</p>
+</div>
+<p><strong>Solution.</strong> Avec l’<a href="#exr-cd-t5" class="quarto-xref">exercice&nbsp;<span>4.5</span></a> : <span class="math inline">\(50{,}5\)</span> ; <span class="math inline">\(6{,}0\)</span> ; et <span class="math inline">\(100 \times 0{,}02/1{,}02 = 2{,}0\)</span>.</p>
+<div id="exr-cd-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.14 (La promotion annoncée)</strong></span> Samia apprend aujourd’hui qu’elle gagnera <span class="math inline">\(30\)</span> de plus par an, pour toujours, à partir de l’année <span class="math inline">\(5\)</span>. <span class="math inline">\(r = 5\,\%\)</span>. De combien sa consommation augmente-t-elle, et quand ? Quelle est sa dette au début de l’année <span class="math inline">\(5\)</span> ? Vérifier que la hausse suffit pour en payer l’intérêt.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(30/1{,}05^5 = 23{,}5\)</span>, dès aujourd’hui. Elle emprunte <span class="math inline">\(23{,}5\)</span> pendant cinq ans. Au début de l’année <span class="math inline">\(5\)</span>, la dette est <span class="math inline">\(23{,}5 \times (1{,}05 + \dots + 1{,}05^5) = 23{,}5 \times 5{,}80 = 136{,}4\)</span>. Ensuite elle gagne <span class="math inline">\(30\)</span>, consomme <span class="math inline">\(23{,}5\)</span>, et rend <span class="math inline">\(6{,}5\)</span> par an. Or <span class="math inline">\(136{,}4 \times 0{,}05/1{,}05 = 6{,}5\)</span> : la dette ne grossit plus. Reste à trouver une banque qui prête sur une promesse.</p>
+<div id="exr-cd-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.15 (Karim, moins souple)</strong></span> Reprendre l’<a href="#exm-cd-karim" class="quarto-xref">exemple&nbsp;<span>4.8</span></a> avec <span class="math inline">\(\sigma = 0{,}5\)</span>. Karim est-il encore contre le mur ? Sinon, combien emprunte-t-il à <span class="math inline">\(40\,\%\)</span> ? Quelle part d’une petite prime dépense-t-il ?</p>
+</div>
+<p><strong>Solution.</strong> Le mur va de <span class="math inline">\(\sqrt{0{,}971} = 0{,}99\)</span> à <span class="math inline">\(\sqrt{1{,}333} = 1{,}155\)</span>. Or <span class="math inline">\(Y_2/Y_1 = 1{,}2\)</span> : il est sorti, du côté de l’emprunt. <span class="math inline">\(C_2 = 1{,}155\,C_1\)</span> et <span class="math inline">\(C_1 + C_2/1{,}4 = 100 + 120/1{,}4 = 185{,}7\)</span>. Donc <span class="math inline">\(C_1 = 185{,}7/1{,}825 = 101{,}8\)</span>. Il emprunte <span class="math inline">\(1{,}8\)</span>, très cher. D’une petite prime, il dépense <span class="math inline">\(1/1{,}825 = 55\,\%\)</span>.</p>
+<div id="exr-cd-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.16 (La chute de 2009)</strong></span> En Algérie, la consommation par habitant passe de <span class="math inline">\(1\,449\)</span> à <span class="math inline">\(1\,520\)</span> entre 2008 et 2009, et sa part dans la production de <span class="math inline">\(30{,}43\)</span> à <span class="math inline">\(36{,}67\,\%\)</span>. Calculer le revenu par habitant des deux années, en paniers de consommation. Commenter.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1\,449/0{,}3043 = 4\,762\)</span> et <span class="math inline">\(1\,520/0{,}3667 = 4\,145\)</span>. Le revenu baisse de <span class="math inline">\(13\,\%\)</span>, et la consommation monte de <span class="math inline">\(4{,}9\,\%\)</span>. Le prix du pétrole s’est effondré en quelques mois. Les familles ne l’ont pas vu dans leur assiette, parce que le Trésor l’a vu à leur place.</p>
+<div id="exr-cd-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.17 (Six années de prix)</strong></span> De début 2020 à fin 2025, les dépôts rapportent <span class="math inline">\(1{,}75\,\%\)</span> par an, et les prix montent de <span class="math inline">\(2{,}42\)</span>, <span class="math inline">\(7{,}23\)</span>, <span class="math inline">\(9{,}27\)</span>, <span class="math inline">\(9{,}32\)</span>, <span class="math inline">\(4{,}05\)</span> et <span class="math inline">\(1{,}42\,\%\)</span>. Que valent à la fin <span class="math inline">\(100\)</span> dinars placés, en pouvoir d’achat ? Quel taux aurait juste gardé leur valeur ?</p>
+</div>
+<p><strong>Solution.</strong> Les prix sont multipliés par <span class="math inline">\(1{,}0242 \times 1{,}0723 \times 1{,}0927 \times 1{,}0932 \times 1{,}0405 \times 1{,}0142 = 1{,}384\)</span>. Le dépôt donne <span class="math inline">\(1{,}0175^6 = 1{,}110\)</span>. Il reste <span class="math inline">\(100 \times 1{,}110/1{,}384 = 80\)</span>. Pour garder la valeur, il fallait <span class="math inline">\(1{,}384^{1/6} - 1 = 5{,}6\,\%\)</span> par an.</p>
+<div id="exr-cd-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.18 (Un pays pressé)</strong></span> L’impatience est <span class="math inline">\(\rho = 4\,\%\)</span>, le taux réel <span class="math inline">\(r = 1\,\%\)</span>, et la souplesse <span class="math inline">\(\sigma = 0{,}5\)</span>. Quelle est la croissance de la consommation d’une personne qui peut emprunter ? Où en est-elle après <span class="math inline">\(20\)</span> ans ? Quel taux la rendrait constante ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(g_C = 0{,}5 \times (\ln 1{,}01 - \ln 1{,}04) = -1{,}46\,\%\)</span> par an. Après <span class="math inline">\(20\)</span> ans : <span class="math inline">\(e^{-0{,}29} = 0{,}75\)</span>. Elle a perdu un quart. Le taux qui l’arrête est <span class="math inline">\(r = \rho = 4\,\%\)</span>.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="4.10.3">
+<h3 data-number="4.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">4.10.3</span> Sujets d’examen</h3>
+<div id="exr-cd-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.19 (Sujet A : Nadia et le taux)</strong></span> Nadia gagne <span class="math inline">\(160\)</span> aujourd’hui et <span class="math inline">\(55\)</span> demain. Le taux est <span class="math inline">\(r = 10\,\%\)</span>, <span class="math inline">\(u = \ln\)</span>, et <span class="math inline">\(\beta = 1/1{,}1\)</span>.</p>
+<ol type="1">
+<li>Écrire son budget et l’équation d’Euler. Trouver <span class="math inline">\(C_1\)</span>, <span class="math inline">\(C_2\)</span> et <span class="math inline">\(S\)</span>.</li>
+<li>Elle reçoit une prime de <span class="math inline">\(21\)</span> aujourd’hui. Combien en dépense-t-elle ? Et si elle recevait <span class="math inline">\(21\)</span> à <strong>chaque</strong> période ?</li>
+<li>Le taux passe à <span class="math inline">\(20\,\%\)</span>. Prévoir le sens de variation de <span class="math inline">\(S\)</span> avec le <a href="#thm-cd-taux" class="quarto-xref">théorème&nbsp;<span>4.2</span></a>, puis calculer.</li>
+<li>Son frère a les mêmes goûts, mais gagne <span class="math inline">\(55\)</span> aujourd’hui et <span class="math inline">\(160\)</span> demain. Il ne peut pas emprunter. Que consomme-t-il ? Que fait-il d’une prime de <span class="math inline">\(21\)</span> ?</li>
+<li>« Le frère de Nadia est dépensier. » Répondre en trois lignes.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(C_1 + C_2/1{,}1 = 160 + 50 = 210\)</span>, et <span class="math inline">\(C_2 = \beta R\,C_1 = C_1\)</span>. Donc <span class="math inline">\(C_1 = C_2 = 210 \times 1{,}1/2{,}1 = 110\)</span>, et <span class="math inline">\(S = 50\)</span>.</li>
+<li><span class="math inline">\(x\,(1 + 1/1{,}1) = 21\)</span> donne <span class="math inline">\(x = 11\)</span>. À chaque période : <span class="math inline">\(21\)</span>.</li>
+<li><span class="math inline">\(\theta = 1{,}1 \times 50/110 = 0{,}5 &lt; \sigma = 1\)</span> : l’épargne monte. <span class="math inline">\(W = 160 + 55/1{,}2 = 205{,}8\)</span>, <span class="math inline">\(C_1 = 205{,}8/1{,}909 = 107{,}8\)</span>, <span class="math inline">\(S = 52{,}2\)</span>.</li>
+<li>Il voudrait <span class="math inline">\((55 + 160/1{,}1) \times 1{,}1/2{,}1 = 105\)</span>, mais ne peut pas. Il consomme <span class="math inline">\(55\)</span>. Avec la prime : <span class="math inline">\(76\)</span>, donc toute la prime, car <span class="math inline">\(76\)</span> est encore sous ce qu’il voudrait.</li>
+<li>Il a les goûts de Nadia. Il dépense tout parce que son revenu arrive tard et que personne ne lui avance l’argent. Avec un crédit à <span class="math inline">\(10\,\%\)</span>, il garderait une part de la prime, comme elle.</li>
+</ol>
+<div id="exr-cd-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.20 (Sujet B : une prime, une promesse, une surprise)</strong></span> L’horizon est sans fin, <span class="math inline">\(r = 4\,\%\)</span> et <span class="math inline">\(\beta(1 + r) = 1\)</span>. Un ménage possède <span class="math inline">\(A_0 = 52\)</span> et gagne <span class="math inline">\(100\)</span> par an.</p>
+<ol type="1">
+<li>Démontrer que la consommation est constante, et la calculer.</li>
+<li>Il gagne <span class="math inline">\(260\)</span> à une loterie. Que devient sa consommation ?</li>
+<li>À la place, on lui annonce une hausse de salaire de <span class="math inline">\(26\)</span> par an, à partir de l’an prochain. Que fait-il cette année ? Et l’an prochain ?</li>
+<li>À la place, son revenu dépasse la prévision de <span class="math inline">\(14\)</span>, et l’effet garde <span class="math inline">\(90\,\%\)</span> de sa taille chaque année. De combien la consommation change-t-elle ?</li>
+<li>L’État verse <span class="math inline">\(26\)</span>, une fois, à tous. La moitié du revenu va à des ménages qui dépensent tout ce qu’ils gagnent. Quelle part de l’aide est dépensée la première année ? L’État fait-il mieux en promettant l’aide chaque année ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li>C’est le <a href="#thm-cd-permanent" class="quarto-xref">théorème&nbsp;<span>4.3</span></a> : tangente à une fonction concave, puis somme. <span class="math inline">\(W = 52 + 100 \times 26 = 2\,652\)</span>, et <span class="math inline">\(C = 2\,652/26 = 102\)</span> : le salaire, plus l’intérêt du patrimoine.</li>
+<li><span class="math inline">\(+260/26 = +10\)</span> par an.</li>
+<li><span class="math inline">\(26/1{,}04 = 25\)</span>, <strong>dès cette année</strong>. L’an prochain, rien ne change : la nouvelle est déjà mangée.</li>
+<li><span class="math inline">\(\Delta C = 0{,}04/(1{,}04 - 0{,}9) \times 14 = 4\)</span>.</li>
+<li><span class="math inline">\(0{,}5 + 0{,}5/26 = 52\,\%\)</span>. Une promesse durable serait dépensée en entier, si on la croit. Mais elle coûte chaque année, et quelqu’un la paiera. Ceux qui comptent bien se poseront la question. C’est le chapitre 5.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-Algerie3602026" class="csl-entry" role="listitem">
+Algérie360. (2026). <em><span>Épargne des ménages en Algérie : entre 57 et 65&nbsp;% des fonds échappent encore aux banques</span></em>. Article de presse, 17 décembre 2026. <a href="https://www.algerie360.com/epargne-algerie-informel-bank-abc-inclusion-financiere/">https://www.algerie360.com/epargne-algerie-informel-bank-abc-inclusion-financiere/</a>
+</div>
+<div id="ref-BM2026genre" class="csl-entry" role="listitem">
+Banque mondiale. (2026a). <em><span>Algeria: Gender Data Landscape, 2026 edition</span></em>. Banque mondiale, Washington. <a href="https://documents1.worldbank.org/curated/en/099937206302259005/pdf/IDU0d31ffc340e63f04e680a47905901a1465378.pdf">https://documents1.worldbank.org/curated/en/099937206302259005/pdf/IDU0d31ffc340e63f04e680a47905901a1465378.pdf</a>
+</div>
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026b). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-BoehmFizeJaravel2025" class="csl-entry" role="listitem">
+Boehm, J., Fize, E., et Jaravel, X. (2025). <span>Five Facts about MPCs: Evidence from a Randomized Experiment</span>. <em>American Economic Review</em>, <em>115</em>(1), 1‑42. <a href="https://doi.org/10.1257/aer.20240138">https://doi.org/10.1257/aer.20240138</a>
+</div>
+<div id="ref-CampbellMankiw1989" class="csl-entry" role="listitem">
+Campbell, J. Y., et Mankiw, N. G. (1989). <span>Consumption, Income, and Interest Rates: Reinterpreting the Time Series Evidence</span>. Dans <em><span>NBER Macroeconomics Annual 1989</span></em> (Vol. 4, p. 185‑246). MIT Press. <a href="https://www.nber.org/chapters/c10965">https://www.nber.org/chapters/c10965</a>
+</div>
+<div id="ref-FMI2026FAS" class="csl-entry" role="listitem">
+Fonds monétaire international. (2026). <em><span>Financial Access Survey: Borrowers from Commercial Banks per 1,000 Adults, Algeria</span></em>. Série DZAFCRODCANUM, base FRED, Federal Reserve Bank of St. Louis. <a href="https://fred.stlouisfed.org/series/DZAFCRODCANUM">https://fred.stlouisfed.org/series/DZAFCRODCANUM</a>
+</div>
+<div id="ref-Forget2023" class="csl-entry" role="listitem">
+Forget, E. L. (2023). <span>Retrospectives: Margaret Reid, Chicago, and Permanent Income</span>. <em>Journal of Economic Perspectives</em>, <em>37</em>(4), 251‑264. <a href="https://doi.org/10.1257/jep.37.4.251">https://doi.org/10.1257/jep.37.4.251</a>
+</div>
+<div id="ref-FrederickLoewensteinODonoghue2002" class="csl-entry" role="listitem">
+Frederick, S., Loewenstein, G., et O’Donoghue, T. (2002). <span>Time Discounting and Time Preference: A Critical Review</span>. <em>Journal of Economic Literature</em>, <em>40</em>(2), 351‑401. <a href="https://doi.org/10.1257/002205102320161311">https://doi.org/10.1257/002205102320161311</a>
+</div>
+<div id="ref-Hall1978" class="csl-entry" role="listitem">
+Hall, R. E. (1978). <span>Stochastic Implications of the Life Cycle-Permanent Income Hypothesis: Theory and Evidence</span>. <em>Journal of Political Economy</em>, <em>86</em>(6), 971‑987. <a href="https://doi.org/10.1086/260724">https://doi.org/10.1086/260724</a>
+</div>
+<div id="ref-HavranekEtAl2015" class="csl-entry" role="listitem">
+Havranek, T., Horvath, R., Irsova, Z., et Rusnak, M. (2015). <span>Cross-Country Heterogeneity in Intertemporal Substitution</span>. <em>Journal of International Economics</em>, <em>96</em>(1), 100‑118. <a href="https://doi.org/10.1016/j.jinteco.2015.01.012">https://doi.org/10.1016/j.jinteco.2015.01.012</a>
+</div>
+<div id="ref-Rae1834" class="csl-entry" role="listitem">
+Rae, J. (1834). <em><span>Statement of Some New Principles on the Subject of Political Economy</span></em>. <span>Hilliard, Gray and Co.</span>
+</div>
+<div id="ref-Reid1952" class="csl-entry" role="listitem">
+Reid, M. G. (1952). <span>Effect of Income Concept upon Expenditure Curves of Farm Families</span>. Dans <em><span>Studies in Income and Wealth, volume 15</span></em> (p. 131‑174). National Bureau of Economic Research. <a href="https://www.nber.org/chapters/c9768">https://www.nber.org/chapters/c9768</a>
+</div>
+<div id="ref-Samuelson1937" class="csl-entry" role="listitem">
+Samuelson, P. A. (1937). <span>A Note on Measurement of Utility</span>. <em>The Review of Economic Studies</em>, <em>4</em>(2), 155‑161. <a href="https://doi.org/10.2307/2967612">https://doi.org/10.2307/2967612</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
