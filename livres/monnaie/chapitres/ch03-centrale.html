@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -164,8 +248,53 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-bc" id="toc-ouverture-bc" class="nav-link active" data-scroll-target="#ouverture-bc">Le problème : la file d’attente</a></li>
+  <li><a href="#sec-bc-bilan" id="toc-sec-bc-bilan" class="nav-link" data-scroll-target="#sec-bc-bilan"><span class="header-section-number">3.1</span> D’où viennent les billets</a>
+  <ul class="collapse">
+  <li><a href="#un-bilan-à-lenvers" id="toc-un-bilan-à-lenvers" class="nav-link" data-scroll-target="#un-bilan-à-lenvers"><span class="header-section-number">3.1.1</span> Un bilan à l’envers</a></li>
+  </ul></li>
+  <li><a href="#sec-bc-preteur" id="toc-sec-bc-preteur" class="nav-link" data-scroll-target="#sec-bc-preteur"><span class="header-section-number">3.2</span> Le dernier qui prête</a>
+  <ul class="collapse">
+  <li><a href="#emprunter-au-lieu-de-vendre" id="toc-emprunter-au-lieu-de-vendre" class="nav-link" data-scroll-target="#emprunter-au-lieu-de-vendre"><span class="header-section-number">3.2.1</span> Emprunter au lieu de vendre</a></li>
+  </ul></li>
+  <li><a href="#sec-bc-prix" id="toc-sec-bc-prix" class="nav-link" data-scroll-target="#sec-bc-prix"><span class="header-section-number">3.3</span> Un prix qui trie</a>
+  <ul class="collapse">
+  <li><a href="#pas-gratuit" id="toc-pas-gratuit" class="nav-link" data-scroll-target="#pas-gratuit"><span class="header-section-number">3.3.1</span> Pas gratuit</a></li>
+  </ul></li>
+  <li><a href="#sec-bc-couloir" id="toc-sec-bc-couloir" class="nav-link" data-scroll-target="#sec-bc-couloir"><span class="header-section-number">3.4</span> Le couloir</a>
+  <ul class="collapse">
+  <li><a href="#un-prix-entre-deux-portes" id="toc-un-prix-entre-deux-portes" class="nav-link" data-scroll-target="#un-prix-entre-deux-portes"><span class="header-section-number">3.4.1</span> Un prix entre deux portes</a></li>
+  </ul></li>
+  <li><a href="#sec-bc-devises" id="toc-sec-bc-devises" class="nav-link" data-scroll-target="#sec-bc-devises"><span class="header-section-number">3.5</span> Ce qu’elle n’écrit pas</a>
+  <ul class="collapse">
+  <li><a href="#des-dinars-tant-quon-veut.-des-dollars-non." id="toc-des-dinars-tant-quon-veut.-des-dollars-non." class="nav-link" data-scroll-target="#des-dinars-tant-quon-veut.-des-dollars-non."><span class="header-section-number">3.5.1</span> Des dinars, tant qu’on veut. Des dollars, non.</a></li>
+  </ul></li>
+  <li><a href="#sec-bc-algerie" id="toc-sec-bc-algerie" class="nav-link" data-scroll-target="#sec-bc-algerie"><span class="header-section-number">3.6</span> Application : cinq ans d’un bilan</a>
+  <ul class="collapse">
+  <li><a href="#les-trois-portes-de-la-banque-dalgérie" id="toc-les-trois-portes-de-la-banque-dalgérie" class="nav-link" data-scroll-target="#les-trois-portes-de-la-banque-dalgérie"><span class="header-section-number">3.6.1</span> Les trois portes de la Banque d’Algérie</a></li>
+  <li><a href="#le-couloir-dalger" id="toc-le-couloir-dalger" class="nav-link" data-scroll-target="#le-couloir-dalger"><span class="header-section-number">3.6.2</span> Le couloir d’Alger</a></li>
+  <li><a href="#pourrait-elle-sauver-tout-le-monde" id="toc-pourrait-elle-sauver-tout-le-monde" class="nav-link" data-scroll-target="#pourrait-elle-sauver-tout-le-monde"><span class="header-section-number">3.6.3</span> Pourrait-elle sauver tout le monde ?</a></li>
+  </ul></li>
+  <li><a href="#sec-bc-code" id="toc-sec-bc-code" class="nav-link" data-scroll-target="#sec-bc-code"><span class="header-section-number">3.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">3.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">3.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-bc-synthese" id="toc-sec-bc-synthese" class="nav-link" data-scroll-target="#sec-bc-synthese"><span class="header-section-number">3.8</span> Synthèse</a></li>
+  <li><a href="#sec-bc-questions" id="toc-sec-bc-questions" class="nav-link" data-scroll-target="#sec-bc-questions"><span class="header-section-number">3.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-bc-exercices" id="toc-sec-bc-exercices" class="nav-link" data-scroll-target="#sec-bc-exercices"><span class="header-section-number">3.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">3.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">3.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">3.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -177,7 +306,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">La banque centrale</span></h1>
+<h1 class="title"><span id="sec-bc" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">La banque centrale</span></span></h1>
 </div>
 
 
@@ -194,10 +323,713 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Qui prête à la banque quand tout le monde vient chercher son argent ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Tout le monde peut avoir peur de manquer de monnaie, sauf celui qui la fabrique. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-bc" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-bc">Le problème : la file d’attente</h2>
+<p>Quelqu’un a parlé au café. Ce n’était pas Da Arezki. Ce matin, soixante personnes attendent devant la banque de Samia.</p>
+<p>Samia téléphone à une autre banque. « Prête-moi quatre-vingt-dix, pour un mois. Mes crédits sont bons. »</p>
+<p>« Je te crois, dit la voix. Mais j’ai déjà vingt personnes devant ma porte. »</p>
+<p>Karim traverse la rue avec sa caisse sous le bras. « J’ai huit dinars. C’est tout ce que j’ai. »</p>
+<p>Samia sourit, malgré la peur. « Garde-les, Karim. »</p>
+<p>La directrice entre. Elle est calme. « J’ai appelé Alger. L’argent arrive à midi. »</p>
+<p>« De qui ? demande Samia. Tout le monde a peur. »</p>
+<p>« De la seule maison qui ne peut pas avoir peur. »</p>
+<blockquote class="blockquote">
+<p><strong>Qui prête à la banque quand tout le monde vient chercher son argent ?</strong></p>
+</blockquote>
+<p>La réponse courte : la <strong>banque centrale</strong>. Elle prête une monnaie qu’elle écrit elle-même. Elle n’a donc pas besoin de l’avoir. Mais elle ne prête pas à n’importe qui, ni à n’importe quel prix. Et il existe une chose qu’elle ne sait pas écrire : les dollars.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>La banque de Samia.</strong> Comme au chapitre 2 : <span class="math inline">\(10\)</span> de réserves, <span class="math inline">\(100\)</span> de crédits, <span class="math inline">\(100\)</span> de dépôts, <span class="math inline">\(10\)</span> de fonds propres. Vendus en urgence, ses crédits ne donnent que <span class="math inline">\(60\,\%\)</span> de leur valeur.</p>
+<p><strong>La banque centrale.</strong> Elle possède <span class="math inline">\(30\)</span> en devises, <span class="math inline">\(40\)</span> de dettes de l’État, et <span class="math inline">\(10\)</span> de prêts aux banques. Elle a donc mis dans le pays <span class="math inline">\(80\)</span> de billets et de réserves.</p>
+<p><strong>Le prix.</strong> Elle prête au taux de <span class="math inline">\(5\,\%\)</span>, le temps que les crédits reviennent. Elle demande des crédits en gage, et les compte à <span class="math inline">\(90\,\%\)</span> de leur valeur.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-bc-algerie" class="quarto-xref"><span>section 3.6</span></a> emploie ceux de la Banque d’Algérie.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> Une banque saine peut tomber si elle doit vendre vite (chapitre 2). La banque centrale ne peut pas choisir à la fois la quantité de monnaie et le taux : <em>Macroéconomie 1</em>, chapitre 9. Ici, on ouvre la maison. Que possède-t-elle ? À qui prête-t-elle ? Comment tient-elle un taux ?</p>
+<p><strong>Les moyens du chapitre.</strong> Une addition, une inégalité, une moyenne de deux taux.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-bc-carte" class="quarto-xref">figure&nbsp;<span>3.1</span></a> donne le plan.</p>
+<div id="fig-bc-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bc-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/8b51f96209.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bc-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: Carte du chapitre. De la file d’attente au dollar.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1668</span> <span class="lieu">Stockholm</span>
+</div>
+<p>Sur les ruines de la banque de Palmstruch naît la plus ancienne banque centrale encore ouverte <span class="citation" data-cites="Riksbank1668">(<a href="../references.html#ref-Riksbank1668" role="doc-biblioref">Sveriges Riksbank, 2024</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1802</span> <span class="lieu">Londres</span>
+</div>
+<p>Un banquier, Henry Thornton, explique pourquoi une banque centrale doit prêter <strong>davantage</strong> quand les autres ont peur <span class="citation" data-cites="Thornton1802">(<a href="../references.html#ref-Thornton1802" role="doc-biblioref">Thornton, 1802</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1866</span> <span class="lieu">Londres</span>
+</div>
+<p>Une grande maison de crédit tombe. La Banque d’Angleterre refuse de la sauver, puis prête à presque toutes les autres <span class="citation" data-cites="BoE2016">(<a href="../references.html#ref-BoE2016" role="doc-biblioref">Sowerbutts et al., 2016</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1962</span> <span class="lieu">Alger</span>
+</div>
+<p>Le 13 décembre, une loi crée la Banque centrale d’Algérie <span class="citation" data-cites="BAHistoire">(<a href="../references.html#ref-BAHistoire" role="doc-biblioref">Banque d’Algérie, 2026a</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2008</span> <span class="lieu">Washington, Francfort, Londres</span>
+</div>
+<p>Les banques d’Europe manquent de <strong>dollars</strong>. Leurs banques centrales n’en fabriquent pas. Elles en empruntent à celle des États-Unis <span class="citation" data-cites="BahajReis2022">(<a href="../references.html#ref-BahajReis2022" role="doc-biblioref">Bahaj et Reis, 2022</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-bc-bilan" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sec-bc-bilan"><span class="header-section-number">3.1</span> D’où viennent les billets</h2>
+<section id="un-bilan-à-lenvers" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="un-bilan-à-lenvers"><span class="header-section-number">3.1.1</span> Un bilan à l’envers</h3>
+<p>Pour une banque ordinaire, les réserves sont ce qu’elle possède. Pour la banque centrale, elles sont ce qu’elle <strong>doit</strong>. Les billets aussi. Son passif, c’est notre monnaie de base. Cette dette a une qualité rare : pour la payer, il suffit d’écrire la même.</p>
+<div id="def-bc-base" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 3.1 (La base monétaire)</strong></span> La <strong>base monétaire</strong> <span class="math inline">\(H\)</span> est la somme des billets en circulation et des réserves des banques à la banque centrale. On note <span class="math inline">\(F\)</span> ses devises, <span class="math inline">\(G\)</span> ce que lui doit l’État, <span class="math inline">\(B\)</span> ce que lui doivent les banques, et <span class="math inline">\(Z\)</span> la somme, avec son signe, de tous ses autres postes.</p>
+</div>
+<div id="prp-bc-base" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.1 (Trois portes, et pas une de plus)</strong></span> À tout instant, <span class="math inline">\(H = F + G + B + Z\)</span>. Un paiement entre deux clients, un prêt d’une banque ordinaire, un retrait de billets ne changent pas <span class="math inline">\(H\)</span>. Chaque fois que la banque centrale achète ou prête <span class="math inline">\(X\)</span>, <span class="math inline">\(H\)</span> monte de <span class="math inline">\(X\)</span>. Elle ne peut donc jamais manquer de sa propre monnaie.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>L’égalité est celle de ses deux colonnes. Un paiement déplace des réserves d’une banque à une autre. Un prêt ordinaire crée un dépôt, qui n’est pas dans <span class="math inline">\(H\)</span>. Un retrait change des réserves en billets. Dans les trois cas, aucun poste de <span class="math inline">\(F\)</span>, <span class="math inline">\(G\)</span>, <span class="math inline">\(B\)</span> ou <span class="math inline">\(Z\)</span> ne bouge. Si elle achète ou prête <span class="math inline">\(X\)</span>, l’un d’eux monte de <span class="math inline">\(X\)</span>, et elle paie en écrivant <span class="math inline">\(X\)</span> sur un compte de réserves, ou en donnant des billets.</p>
+</div>
+<div id="exm-bc-base" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.1 (Midi)</strong></span> (Le fil rouge.) La banque centrale prête <span class="math inline">\(90\)</span> à la banque de Samia. Que devient la base ? Et un mois plus tard, quand le prêt est rendu ?</p>
+</div>
+<p><strong>Résolution.</strong> Avant : <span class="math inline">\(H = 30 + 40 + 10 = 80\)</span>. À midi : <span class="math inline">\(B = 100\)</span>, donc <span class="math inline">\(H = 170\)</span>. Un mois plus tard : <span class="math inline">\(B = 10\)</span> et <span class="math inline">\(H = 80\)</span>.</p>
+<p><strong>Résultat.</strong> La base a doublé en une minute. Puis elle est revenue. Personne n’a imprimé d’argent « pour toujours ». On a répondu à une <strong>demande</strong> de billets qui n’a duré qu’un mois. Refuser aurait gardé la base à <span class="math inline">\(80\)</span>, et tué la banque.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+HT
+</div>
+<div class="p-nom">
+Henry Thornton
+</div>
+<div class="p-dates">
+1760–1815
+</div>
+<div class="p-lieux">
+Clapham, Londres
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Un banquier au Parlement.</strong> Il naît à Clapham, dans une famille de marchands. Il est élu député à vingt-deux ans. Deux ans plus tard, il entre dans une banque de Londres. Il fera les deux métiers toute sa vie.</p>
+<p><strong>La maison de Battersea Rise.</strong> Il y reçoit ses amis, dont son cousin William Wilberforce. Ensemble, ils mènent pendant vingt ans la campagne contre la traite des esclaves. La loi est votée en 1807.</p>
+<p><strong>1802.</strong> Il publie un livre sur le « crédit de papier ». Beaucoup pensent alors que, dans une panique, la Banque d’Angleterre doit garder son or et moins prêter. Il montre l’inverse. Quand chacun cache ses billets, il en <strong>manque</strong>. Il faut en donner plus, non moins.</p>
+<p><strong>Oublié, puis retrouvé.</strong> On cite souvent Bagehot, qui écrit soixante et onze ans après lui. Il a fallu attendre le vingtième siècle pour relire Thornton.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Thornton1802">Thornton (<a href="../references.html#ref-Thornton1802" role="doc-biblioref">1802</a>)</span> et <span class="citation" data-cites="Bagehot1873">Bagehot (<a href="../references.html#ref-Bagehot1873" role="doc-biblioref">1873</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-bc-preteur" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-bc-preteur"><span class="header-section-number">3.2</span> Le dernier qui prête</h2>
+<section id="emprunter-au-lieu-de-vendre" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="emprunter-au-lieu-de-vendre"><span class="header-section-number">3.2.1</span> Emprunter au lieu de vendre</h3>
+<p>Au chapitre 2, la banque de Samia tombait parce qu’elle devait <strong>vendre</strong>. Ses crédits valaient <span class="math inline">\(100\)</span>, et on lui en donnait <span class="math inline">\(60\)</span>. Si elle peut emprunter en les laissant en gage, elle ne les vend plus. Ils reviennent à leur heure. Reste à savoir si cela suffit toujours.</p>
+<div id="thm-bc-preteur" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 3.1 (Qui peut être sauvé)</strong></span> Une banque a des réserves <span class="math inline">\(R\)</span>, des crédits <span class="math inline">\(K\)</span>, des dépôts <span class="math inline">\(D &gt; R\)</span> et des fonds propres <span class="math inline">\(E = R + K - D\)</span>. La banque centrale lui prête, au taux <span class="math inline">\(\rho \geq 0\)</span>, jusqu’à la part <span class="math inline">\(a\)</span> de ses crédits. La banque peut alors payer <strong>tous</strong> les déposants, quel que soit leur nombre, puis rendre le prêt, si et seulement si <span class="math display">\[a \geq \frac{D - R}{K} \qquad \text{et} \qquad \rho \leq \frac{E}{D - R} .\]</span> En particulier, aucun taux ne sauve une banque dont les fonds propres sont négatifs.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Si <span class="math inline">\(w D\)</span> est retiré, elle emprunte <span class="math inline">\(w D - R\)</span>. À la fin, elle reçoit <span class="math inline">\(K\)</span>, et doit <span class="math inline">\((1 - w)\,D + (1 + \rho)\,(w D - R)\)</span>. Cette somme augmente avec <span class="math inline">\(w\)</span> : le pire est <span class="math inline">\(w = 1\)</span>. Alors elle emprunte <span class="math inline">\(D - R\)</span>. Il faut assez de gage : <span class="math inline">\(a\,K \geq D - R\)</span>. Et il faut pouvoir rendre : <span class="math inline">\((1 + \rho)\,(D - R) \leq K\)</span>, soit <span class="math inline">\(\rho\,(D - R) \leq K - D + R = E\)</span>. Si <span class="math inline">\(E &lt; 0\)</span>, c’est impossible avec <span class="math inline">\(\rho \geq 0\)</span>.</p>
+</div>
+<div id="exm-bc-preteur" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.2 (Soixante personnes, puis plus une seule)</strong></span> (Le fil rouge.) Vérifier les deux conditions pour la banque de Samia. Que lui coûte la journée si tout le monde vient ? Et une banque voisine, qui n’a que <span class="math inline">\(85\)</span> de bons crédits, avec les mêmes réserves et les mêmes dépôts ?</p>
+</div>
+<p><strong>Résolution.</strong> <em>Samia.</em> <span class="math inline">\(D - R = 90\)</span>. Gage : <span class="math inline">\(90/100 = 90\,\%\)</span>, juste ce que la banque centrale accepte. Taux : <span class="math inline">\(10/90 = 11{,}1\,\%\)</span>, au-dessus de <span class="math inline">\(5\,\%\)</span>. Coût : <span class="math inline">\(0{,}05 \times 90 = 4{,}5\)</span>. Il lui reste <span class="math inline">\(5{,}5\)</span> de fonds propres.</p>
+<p><em>La voisine.</em> <span class="math inline">\(E = 10 + 85 - 100 = -5\)</span>. Même à <span class="math inline">\(0\,\%\)</span>, elle doit rendre <span class="math inline">\(90\)</span> avec <span class="math inline">\(85\)</span>.</p>
+<p><strong>Résultat.</strong> À midi, un camion s’arrête devant la porte. Des sacs. On ouvre les guichets en grand. Da Arezki regarde les billets, et rentre chez lui. Les autres aussi. Quand on <strong>sait</strong> que l’on sera payé, on n’a plus besoin de l’être tout de suite. Souvent, le prêt n’est même pas utilisé.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Saine, ou ruinée ? Le soir même, on ne sait pas
+</div>
+<p><strong>La règle.</strong> Prêter à la banque saine, laisser tomber la ruinée. Le théorème le dit.</p>
+<p><strong>La difficulté.</strong> Pour savoir si <span class="math inline">\(E\)</span> est positif, il faut connaître la valeur des crédits. La nuit d’une panique, personne ne la connaît. Charles Goodhart appelle cela un <strong>mythe</strong> : croire que l’on peut toujours distinguer une banque sans billets d’une banque sans avenir <span class="citation" data-cites="Goodhart1999">(<a href="../references.html#ref-Goodhart1999" role="doc-biblioref">Goodhart, 1999</a>)</span>.</p>
+<p><strong>Une réponse.</strong> Deux économistes montrent qu’il existe des cas où la banque est saine, où les autres banques refusent pourtant de lui prêter, et où la banque centrale a raison de le faire <span class="citation" data-cites="RochetVives2004">(<a href="../references.html#ref-RochetVives2004" role="doc-biblioref">Rochet et Vives, 2004</a>)</span>.</p>
+<p><strong>Ce qui reste.</strong> Le gage protège mieux que le jugement. Et si l’on se trompe, c’est l’État, propriétaire de la banque centrale, qui paie.</p>
+</div>
+</section>
+</section>
+<section id="sec-bc-prix" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-bc-prix"><span class="header-section-number">3.3</span> Un prix qui trie</h2>
+<section id="pas-gratuit" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="pas-gratuit"><span class="header-section-number">3.3.1</span> Pas gratuit</h3>
+<p>Si la banque centrale prêtait toujours, et pour rien, plus aucune banque ne garderait de réserves. Il faut donc un prix. Trop bas, tout le monde vient. Trop haut, autant vendre ses crédits. Entre les deux, le prix fait un travail utile : il <strong>trie</strong>.</p>
+<div id="prp-bc-tri" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.2 (Le taux qui trie)</strong></span> Une banque manque de billets. Elle a trois moyens. Emprunter à une autre banque, au taux <span class="math inline">\(r\)</span>, si on lui fait confiance. Emprunter à la banque centrale, au taux <span class="math inline">\(\rho\)</span>. Vendre des crédits, qui ne donnent que la part <span class="math inline">\(\ell\)</span>. Si <span class="math display">\[r &lt; \rho &lt; \frac{1}{\ell} - 1 ,\]</span> les banques à qui l’on fait confiance n’appellent pas la banque centrale. Celles que tout le monde évite l’appellent. Aucune ne vend dans l’urgence.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Pour avoir un dinar aujourd’hui, le premier moyen coûte <span class="math inline">\(r\)</span>, le second <span class="math inline">\(\rho\)</span>. Pour le troisième, il faut céder <span class="math inline">\(1/\ell\)</span> de crédits, et l’on perd <span class="math inline">\(1/\ell - 1\)</span>. Chacune prend le moins cher de ceux qui lui sont ouverts : <span class="math inline">\(r\)</span> si on lui prête, <span class="math inline">\(\rho\)</span> sinon.</p>
+</div>
+<div id="exm-bc-tri" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.3 (Trois factures)</strong></span> (Le fil rouge.) Les banques se prêtent à <span class="math inline">\(3\,\%\)</span>. La banque centrale prête à <span class="math inline">\(5\,\%\)</span>. Il faut trouver <span class="math inline">\(90\)</span>. Calculer les trois factures.</p>
+</div>
+<p><strong>Résolution.</strong> Une autre banque : <span class="math inline">\(0{,}03 \times 90 = 2{,}7\)</span>. La banque centrale : <span class="math inline">\(0{,}05 \times 90 = 4{,}5\)</span>. Vendre : <span class="math inline">\(1/0{,}6 - 1 = 67\,\%\)</span>, soit <span class="math inline">\(60\)</span>.</p>
+<p><strong>Résultat.</strong> <span class="math inline">\(2{,}7\)</span>, <span class="math inline">\(4{,}5\)</span> ou <span class="math inline">\(60\)</span>. En temps calme, Samia appelle ses collègues. Un jour de panique, ils ne répondent plus, et elle appelle Alger. Dans aucun cas elle ne perd <span class="math inline">\(60\)</span>. C’est la règle que l’on attribue à Bagehot : prêter <strong>largement</strong>, contre de <strong>bons gages</strong>, à un taux <strong>un peu élevé</strong> <span class="citation" data-cites="Bagehot1873">(<a href="../references.html#ref-Bagehot1873" role="doc-biblioref">Bagehot, 1873</a>)</span>.</p>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Londres, mai 1866
+</div>
+<p><strong>Une maison plus grande que les autres.</strong> Overend et Gurney ne sont pas une banque ordinaire. Toutes les banques leur confient de l’argent.</p>
+<p><strong>Le 9 mai.</strong> Ils demandent de l’aide à la Banque d’Angleterre. Elle envoie des gens lire leurs livres. La réponse est non : la maison est <strong>ruinée</strong>. Le lendemain, elle ferme.</p>
+<p><strong>La panique.</strong> La foule court vers les autres banques. Cette fois, la Banque d’Angleterre dit oui. En une semaine, elle fait plus que doubler ses prêts habituels, contre de bons gages.</p>
+<p><strong>Le journaliste.</strong> Walter Bagehot raconte et défend ce choix. Il en tire un livre, sept ans plus tard. C’est notre théorème, joué dans la rue : la ruinée est laissée, les saines sont servies.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="BoE2016">Sowerbutts et al. (<a href="../references.html#ref-BoE2016" role="doc-biblioref">2016</a>)</span> et <span class="citation" data-cites="FlandreauUgolini2013">Flandreau et Ugolini (<a href="../references.html#ref-FlandreauUgolini2013" role="doc-biblioref">2013</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-bc-couloir" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec-bc-couloir"><span class="header-section-number">3.4</span> Le couloir</h2>
+<section id="un-prix-entre-deux-portes" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="un-prix-entre-deux-portes"><span class="header-section-number">3.4.1</span> Un prix entre deux portes</h3>
+<p>Les paniques sont rares. Tous les autres jours, la banque centrale fait un travail plus discret. Elle veut que les banques se prêtent entre elles à <strong>son</strong> taux. Elle ne donne pas d’ordre. Elle ouvre deux portes. À la première, on peut toujours emprunter, au taux <span class="math inline">\(i_h\)</span>. À la seconde, on peut toujours déposer, au taux <span class="math inline">\(i_b\)</span>, plus bas.</p>
+<p>Le soir, chaque banque fait ses comptes. Des paiements sont arrivés, d’autres sont partis. Elle ne sait pas d’avance si elle finira en manque ou en trop.</p>
+<div id="thm-bc-couloir" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 3.2 (Le taux est une probabilité)</strong></span> En fin de journée, une banque sera en manque avec la probabilité <span class="math inline">\(p\)</span>, et en trop sinon. En manque, elle emprunte à <span class="math inline">\(i_h\)</span>. En trop, elle dépose à <span class="math inline">\(i_b\)</span>. Alors les banques se prêtent, dans la journée, au taux <span class="math display">\[r = i_b + p\,(i_h - i_b) .\]</span> Le taux reste dans le couloir. Plus il y a de réserves, plus <span class="math inline">\(p\)</span> est petit, et plus <span class="math inline">\(r\)</span> est proche du bas.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Une banque emprunte un dinar de plus dans la journée, au taux <span class="math inline">\(r\)</span>. Ce soir, ou bien elle est en manque, et ce dinar lui évite de payer <span class="math inline">\(i_h\)</span>. Ou bien elle est en trop, et elle le dépose à <span class="math inline">\(i_b\)</span>. Il lui rapporte donc en moyenne <span class="math inline">\(p\,i_h + (1 - p)\,i_b\)</span>. Si <span class="math inline">\(r\)</span> est plus petit, toutes veulent emprunter, et <span class="math inline">\(r\)</span> monte. S’il est plus grand, toutes veulent prêter, et il descend. Il s’arrête à l’égalité.</p>
+</div>
+<p>William Poole a donné ce raisonnement en 1968 <span class="citation" data-cites="Poole1968">(<a href="../references.html#ref-Poole1968" role="doc-biblioref">Poole, 1968</a>)</span>. Pour l’employer, il faut <span class="math inline">\(p\)</span>. Prenons le cas le plus simple : les paiements du soir ajoutent ou enlèvent aux réserves un montant qui peut être, avec les mêmes chances, tout nombre entre <span class="math inline">\(-m\)</span> et <span class="math inline">\(+m\)</span>. Si la banque a <span class="math inline">\(X\)</span> de réserves de plus que ce qu’il lui faut, elle finit en manque avec la probabilité <span class="math display">\[p = \frac{m - X}{2\,m} \qquad \text{pour } -m \leq X \leq m .\]</span></p>
+<div id="exm-bc-couloir" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.4 (Tenir trois pour cent)</strong></span> Le couloir va de <span class="math inline">\(1\,\%\)</span> à <span class="math inline">\(5\,\%\)</span>. Les paiements du soir vont de <span class="math inline">\(-10\)</span> à <span class="math inline">\(+10\)</span>. (a) Quel est le taux si <span class="math inline">\(X = 0\)</span> ? si <span class="math inline">\(X = 5\)</span> ? si <span class="math inline">\(X = 10\)</span> ? (b) La banque centrale veut <span class="math inline">\(3\,\%\)</span>. Un jour, l’État paie les salaires, et les banques reçoivent <span class="math inline">\(5\)</span> de réserves. Que doit-elle faire ?</p>
+</div>
+<p><strong>Résolution.</strong> (a) <span class="math inline">\(p = 0{,}5\)</span> ; <span class="math inline">\(0{,}25\)</span> ; <span class="math inline">\(0\)</span>. Donc <span class="math inline">\(r = 1 + 4p = 3\,\%\)</span> ; <span class="math inline">\(2\,\%\)</span> ; <span class="math inline">\(1\,\%\)</span>. (b) <span class="math inline">\(X\)</span> passe de <span class="math inline">\(0\)</span> à <span class="math inline">\(5\)</span> : le taux tomberait à <span class="math inline">\(2\,\%\)</span>. Elle reprend <span class="math inline">\(5\)</span> aux banques.</p>
+<p><strong>Résultat.</strong> Tenir un taux, c’est tenir une <strong>quantité</strong> au dinar près, chaque matin (<a href="#fig-bc-couloir" class="quarto-xref">figure&nbsp;<span>3.2</span></a>). Et s’il y a trop de réserves, le taux tombe au plancher. Alors le taux « directeur » ne dirige plus rien. C’est le taux du bas qui commande.</p>
+<div id="fig-bc-couloir" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bc-couloir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/58d2b04d80.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bc-couloir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: Le couloir. Au milieu, une pente : chaque dinar de réserves compte. Aux deux bouts, il ne compte plus.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Deux façons de conduire.</strong> Avec peu de réserves, on dirige par la <strong>quantité</strong> : c’est la pente. Avec beaucoup, on dirige par le <strong>plancher</strong> : on change <span class="math inline">\(i_b\)</span>, et tout le monde suit. Beaucoup de grandes banques centrales sont passées de la première à la seconde après 2008.</p>
+<p><strong>Et Yamina ?</strong> Son taux part de <span class="math inline">\(r\)</span>. On y ajoute les frais et la peur : c’est <em>Macroéconomie 1</em>. La banque centrale tient le premier étage de la maison. Elle ne tient pas les autres.</p>
+</div>
+</section>
+</section>
+<section id="sec-bc-devises" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sec-bc-devises"><span class="header-section-number">3.5</span> Ce qu’elle n’écrit pas</h2>
+<section id="des-dinars-tant-quon-veut.-des-dollars-non." class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="des-dinars-tant-quon-veut.-des-dollars-non."><span class="header-section-number">3.5.1</span> Des dinars, tant qu’on veut. Des dollars, non.</h3>
+<p>Midi, devant la banque de Samia. On a distribué des dinars. Mais certains clients ne les veulent pas pour les garder. Ils vont droit au bureau de change. Ils veulent des <strong>dollars</strong>. Et la banque centrale a promis un prix fixe.</p>
+<div id="prp-bc-devises" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.3 (La limite du sauveteur)</strong></span> La banque centrale possède <span class="math inline">\(F\)</span> dollars, et les vend au prix fixe de <span class="math inline">\(e\)</span> dinars. Elle prête <span class="math inline">\(X\)</span> dinars aux banques. Une part <span class="math inline">\(m\)</span> de cet argent sert à acheter des dollars. Elle peut tenir son prix si et seulement si <span class="math display">\[X \leq \frac{e\,F}{m} .\]</span> La base ne monte alors que de <span class="math inline">\((1 - m)\,X\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On lui demande <span class="math inline">\(m X/e\)</span> dollars, et elle en a <span class="math inline">\(F\)</span> : d’où la condition. Le prêt ajoute <span class="math inline">\(X\)</span> à la base. En vendant ses dollars, elle reprend <span class="math inline">\(m X\)</span> dinars, qui disparaissent. Il reste <span class="math inline">\((1 - m)\,X\)</span>.</p>
+</div>
+<div id="exm-bc-devises" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.5 (Quatre-vingt-dix dinars, et deux dollars)</strong></span> (Le fil rouge.) Elle a <span class="math inline">\(2\)</span> dollars, à <span class="math inline">\(15\)</span> dinars. Elle doit prêter <span class="math inline">\(90\)</span>. Peut-elle tenir son prix si un dinar sur cinq cherche des dollars ? un sur deux ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(e F = 30\)</span>. <em>Un sur cinq</em> : <span class="math inline">\(X \leq 30/0{,}2 = 150\)</span>. Elle peut. Il lui reste <span class="math inline">\(30 - 18 = 12\)</span> en devises, et la base monte de <span class="math inline">\(72\)</span>. <em>Un sur deux</em> : <span class="math inline">\(X \leq 60\)</span>. Elle ne peut pas : on lui demanderait <span class="math inline">\(45\)</span>.</p>
+<p><strong>Résultat.</strong> Dans le second cas, il ne reste que de mauvais choix. Laisser le dinar perdre de sa valeur. Fermer le bureau de change. Emprunter des dollars. Ou ne pas sauver la banque. Le prêteur en dernier ressort est tout-puissant <strong>dans sa monnaie</strong>. Ailleurs, il est un client comme un autre.</p>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Quand une banque centrale emprunte à une autre
+</div>
+<p><strong>2008.</strong> Des banques d’Europe ont prêté en dollars, et les empruntaient au jour le jour. En automne, plus personne ne leur en prête. La Banque centrale européenne peut créer des euros sans limite. Pas des dollars.</p>
+<p><strong>La solution.</strong> La banque centrale des États-Unis prête des dollars aux autres banques centrales, contre leur monnaie. On appelle cela une <strong>ligne d’échange</strong>. Les autres les prêtent à leurs banques.</p>
+<p><strong>Ce que l’on mesure.</strong> Deux économistes ont étudié ces lignes. Elles mettent un <strong>plafond</strong> à ce que coûte un dollar hors des États-Unis. C’est un couloir, à l’échelle du monde.</p>
+<p><strong>Qui y a droit ?</strong> Quelques pays, choisis par Washington. Les autres gardent des réserves de change. C’est cher, mais on n’a besoin de demander à personne.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="BahajReis2022">Bahaj et Reis (<a href="../references.html#ref-BahajReis2022" role="doc-biblioref">2022</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-bc-algerie" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="sec-bc-algerie"><span class="header-section-number">3.6</span> Application : cinq ans d’un bilan</h2>
+<section id="les-trois-portes-de-la-banque-dalgérie" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="les-trois-portes-de-la-banque-dalgérie"><span class="header-section-number">3.6.1</span> Les trois portes de la Banque d’Algérie</h3>
+<div id="tbl-bc-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[35,13,13,13,13,13]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bc-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.1: Le bilan simplifié de la Banque d’Algérie. Source : <span class="citation" data-cites="BA2024">Banque d’Algérie (<a href="../references.html#ref-BA2024" role="doc-biblioref">2025</a>)</span>, arrondis de l’auteur
+</figcaption>
+<div aria-describedby="tbl-bc-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Fin d’année, milliards de dinars</th>
+<th style="text-align: right;">2020</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Avoirs extérieurs nets</td>
+<td style="text-align: right;"><span class="math inline">\(6\,576\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\,597\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\,716\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\,473\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(11\,327\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Crédits à l’État</td>
+<td style="text-align: right;"><span class="math inline">\(6\,480\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\,116\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,807\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\,865\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\,119\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Crédits aux banques</td>
+<td style="text-align: right;"><span class="math inline">\(206\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,680\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,637\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,632\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(333\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Autres postes, avec leur signe</td>
+<td style="text-align: right;"><span class="math inline">\(-6\,383\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-6\,250\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\,940\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5\,491\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-7\,488\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Base monétaire</strong></td>
+<td style="text-align: right;"><span class="math inline">\(6\,879\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8\,143\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\,219\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9\,478\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\,291\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="exm-bc-2024" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.6 (Par quelle porte ?)</strong></span> De combien la base monte-t-elle en 2024 ? Partager cette hausse entre les trois portes et le reste. Puis en 2021 : quelle porte s’ouvre ?</p>
+</div>
+<p><strong>Résolution.</strong> 2024 : <span class="math inline">\(10\,291 - 9\,478 = 813\)</span>. Extérieur : <span class="math inline">\(+1\,854\)</span>. État : <span class="math inline">\(+2\,254\)</span>. Banques : <span class="math inline">\(-1\,299\)</span>. Reste : <span class="math inline">\(-1\,997\)</span>. Somme : <span class="math inline">\(812\)</span>, à l’arrondi près. 2021 : banques, <span class="math inline">\(1\,680 - 206 = +1\,474\)</span>.</p>
+<p><strong>Résultat.</strong> En 2021, la Banque d’Algérie prête aux banques, par un programme spécial de <span class="math inline">\(2\,100\)</span> milliards au plus. En 2024, elles <strong>remboursent</strong>. La même année, l’État emprunte plus. Une porte se ferme, une autre s’ouvre (<a href="#fig-bc-portes" class="quarto-xref">figure&nbsp;<span>3.3</span></a>). La base, elle, ne monte que de <span class="math inline">\(9\,\%\)</span>.</p>
+<div id="fig-bc-portes" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bc-portes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/6ea4983f33.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bc-portes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.3: Les trois portes de la monnaie de base, de 2020 à 2024. Source : <span class="citation" data-cites="BA2024">Banque d’Algérie (<a href="../references.html#ref-BA2024" role="doc-biblioref">2025</a>)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="le-couloir-dalger" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="le-couloir-dalger"><span class="header-section-number">3.6.2</span> Le couloir d’Alger</h3>
+<p>En novembre 2026, le site de la Banque d’Algérie donne trois taux : <span class="math inline">\(0\,\%\)</span> pour déposer, <span class="math inline">\(2{,}5\,\%\)</span> pour le taux directeur, <span class="math inline">\(4{,}5\,\%\)</span> pour emprunter en dernier recours <span class="citation" data-cites="BATaux2026">(<a href="../references.html#ref-BATaux2026" role="doc-biblioref">Banque d’Algérie, 2026b</a>)</span>.</p>
+<div id="exm-bc-alger" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.7 (Que dit le couloir ?)</strong></span> Pour que les banques se prêtent au taux directeur, quelle doit être la probabilité <span class="math inline">\(p\)</span> ? Les réserves obligatoires sont de <span class="math inline">\(178{,}7\)</span> milliards, soit <span class="math inline">\(1\,\%\)</span> des dépôts retenus. Fin 2024, les banques avaient <span class="math inline">\(1\,295\)</span> milliards de liquidités <span class="citation" data-cites="BA2024">(<a href="../references.html#ref-BA2024" role="doc-biblioref">Banque d’Algérie, 2025</a>)</span>. Si elles avaient la même somme aujourd’hui, où serait le taux ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(2{,}5 = 0 + p \times 4{,}5\)</span>, donc <span class="math inline">\(p = 56\,\%\)</span>. Liquidités : <span class="math inline">\(1\,295/178{,}7 = 7{,}2\)</span> fois l’obligation. Avec un tel excès, une banque n’est presque jamais en manque : <span class="math inline">\(p\)</span> est proche de <span class="math inline">\(0\)</span>, et le taux aussi.</p>
+<p><strong>Résultat.</strong> Le taux directeur ne dirige que si les réserves sont <strong>rares</strong>. Le sont-elles en 2026 ? Un indice dit oui : fin novembre, les banques doivent à la Banque d’Algérie <span class="math inline">\(712 + 270 = 982\)</span> milliards <span class="citation" data-cites="BATaux2026">(<a href="../references.html#ref-BATaux2026" role="doc-biblioref">Banque d’Algérie, 2026b</a>)</span>, trois fois plus que fin 2024. Un indice dit non : ces mêmes prêts ont rempli leurs comptes. Il faudrait le taux auquel elles se prêtent vraiment. Nous ne l’avons pas trouvé.</p>
+<p>Une étude du Fonds monétaire international conclut que le <strong>canal du taux</strong> est assez faible en Algérie, parce que la Banque d’Algérie agit surtout sur les quantités <span class="citation" data-cites="PlebaniGbohoui2025">(<a href="../references.html#ref-PlebaniGbohoui2025" role="doc-biblioref">Plebani et Gbohoui, 2025</a>)</span>. C’est ce que dit le couloir : loin de la pente, le taux ne compte plus.</p>
+</section>
+<section id="pourrait-elle-sauver-tout-le-monde" class="level3" data-number="3.6.3">
+<h3 data-number="3.6.3" class="anchored" data-anchor-id="pourrait-elle-sauver-tout-le-monde"><span class="header-section-number">3.6.3</span> Pourrait-elle sauver tout le monde ?</h3>
+<div id="exm-bc-tous" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.8 (Le pire matin du pays)</strong></span> Imaginons que tous les déposants viennent. Avec les nombres de fin 2024 : dépôts <span class="math inline">\(16\,246\)</span>, liquidités <span class="math inline">\(1\,295\)</span>, crédits à l’économie et à l’État <span class="math inline">\(18\,563\)</span>, fonds propres <span class="math inline">\(2\,071\)</span> (chapitre 2). Quel gage faut-il ? Quel taux au plus ? Quelle part des dinars pourrait chercher des devises ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(D - R = 14\,951\)</span>. Gage : <span class="math inline">\(14\,951/18\,563 = 81\,\%\)</span>. Taux : <span class="math inline">\(2\,071/14\,951 = 14\,\%\)</span> au plus. Devises : <span class="math inline">\(11\,327/14\,951 = 76\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> En dinars, oui, sans difficulté, si les crédits sont bons. Un sur cinq ne l’est pas : c’est la vraie faiblesse. En devises, la réserve est grande aujourd’hui. Et l’accès au change est limité par la loi. Le bouclier de l’Algérie n’est pas seulement à la Banque d’Algérie. Il est dans la porte de l’<strong>extérieur</strong>, donc dans le pétrole et le gaz.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Ce que ces nombres ne disent pas
+</div>
+<p><strong>Des avoirs en dinars.</strong> Les avoirs extérieurs sont comptés en dinars. Quand le dinar perd de sa valeur, ils montent sans qu’un dollar entre.</p>
+<p><strong>Les « autres postes ».</strong> Ils valent <span class="math inline">\(-7\,488\)</span> milliards en 2024. On y trouve, entre autres, l’argent que l’État laisse à la Banque d’Algérie, et les gains de change. Ils comptent autant que les portes, et le tableau n’en donne pas le détail.</p>
+<p><strong>Deux dates.</strong> Le bilan est de fin 2024, les taux de fin 2026. Nous n’avons pas trouvé de bilan complet plus récent.</p>
+<p><strong>Un matin imaginaire.</strong> L’<a href="#exm-bc-tous" class="quarto-xref">exemple&nbsp;<span>3.8</span></a> n’est pas une prévision. C’est une mesure de taille.</p>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Un pouvoir immense, et deux murs.</strong> Dans sa monnaie, la banque centrale peut tout payer. Elle ne peut pas rendre bon un mauvais crédit. Elle ne peut pas écrire un dollar. Et il y a peut-être un troisième mur. Si elle peut tout payer, pourquoi ne paie-t-elle pas <strong>tout</strong> ?</p>
+</div>
+</section>
+</section>
+<section id="sec-bc-code" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="sec-bc-code"><span class="header-section-number">3.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code refait les calculs à la main, puis relit le bilan de la Banque d’Algérie. Le second fait vivre le couloir : des milliers de soirs, avec des paiements tirés au hasard.</p>
+<section id="en-r" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">3.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>R <span class="ot">&lt;-</span> <span class="dv">10</span>; K <span class="ot">&lt;-</span> <span class="dv">100</span>; D <span class="ot">&lt;-</span> <span class="dv">100</span>; E <span class="ot">&lt;-</span> R <span class="sc">+</span> K <span class="sc">-</span> D</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">c</span>(<span class="at">gage =</span> (D <span class="sc">-</span> R) <span class="sc">/</span> K, <span class="at">taux_max =</span> E <span class="sc">/</span> (D <span class="sc">-</span> R)), <span class="dv">1</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">marche =</span> .<span class="dv">03</span>, <span class="at">centrale =</span> .<span class="dv">05</span>, <span class="at">vente =</span> <span class="dv">1</span> <span class="sc">/</span> .<span class="dv">6</span> <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (D <span class="sc">-</span> R)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>couloir <span class="ot">&lt;-</span> <span class="cf">function</span>(X, <span class="at">m =</span> <span class="dv">10</span>, <span class="at">bas =</span> <span class="dv">1</span>, <span class="at">haut =</span> <span class="dv">5</span>) {</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>((m <span class="sc">-</span> X) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> m), <span class="dv">0</span>), <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  bas <span class="sc">+</span> p <span class="sc">*</span> (haut <span class="sc">-</span> bas)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">couloir</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../code/banque_algerie_2020_2024.csv"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>portes <span class="ot">&lt;-</span> b<span class="sc">$</span>exterieur <span class="sc">+</span> b<span class="sc">$</span>etat <span class="sc">+</span> b<span class="sc">$</span>banques <span class="sc">+</span> b<span class="sc">$</span>autres</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(portes <span class="sc">-</span> b<span class="sc">$</span>base, <span class="dv">1</span>)                        <span class="co"># presque zéro</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(b[, <span class="sc">-</span><span class="dv">1</span>], <span class="dv">2</span>, diff)[<span class="dv">4</span>, ]                     <span class="co"># l'année 2024</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    gage taux_max 
+    90.0     11.1 
+  marche centrale    vente 
+     2.7      4.5     60.0 
+[1] 5 3 2 1 1
+[1] 0.0 0.0 0.1 0.1 0.0
+exterieur      etat   banques    autres      base 
+   1854.6    2253.6   -1298.3   -1997.0     813.0 </code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">3.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>random.seed(<span class="dv">3</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> valeur(X, m<span class="op">=</span><span class="dv">10</span>, bas<span class="op">=</span><span class="dv">1</span>, haut<span class="op">=</span><span class="dv">5</span>, soirs<span class="op">=</span><span class="dv">100000</span>):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""ce que rapporte un dinar de plus, en moyenne"""</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(soirs):</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        fin <span class="op">=</span> X <span class="op">+</span> random.uniform(<span class="op">-</span>m, m)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> haut <span class="cf">if</span> fin <span class="op">&lt;</span> <span class="dv">0</span> <span class="cf">else</span> bas</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total <span class="op">/</span> soirs</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> X <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>):</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"X = </span><span class="sc">{</span>X<span class="sc">:&gt;2}</span><span class="ss"> : taux </span><span class="sc">{</span>valeur(X)<span class="sc">:.2f}</span><span class="ss"> %"</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sauver(R, K, D, a, rho):</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""la banque paie-t-elle tout le monde, même si tous viennent ?"""</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    pret <span class="op">=</span> D <span class="op">-</span> R</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a <span class="op">*</span> K <span class="op">&gt;=</span> pret <span class="kw">and</span> (<span class="dv">1</span> <span class="op">+</span> rho) <span class="op">*</span> pret <span class="op">&lt;=</span> K</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Samia     "</span>, sauver(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">100</span>, <span class="fl">.9</span>, <span class="fl">.05</span>))</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"la voisine"</span>, sauver(<span class="dv">10</span>, <span class="dv">85</span>, <span class="dv">100</span>, <span class="dv">1</span>, <span class="dv">0</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>X =  0 : taux 3.01 %
+X =  5 : taux 1.98 %
+X = 10 : taux 1.00 %
+X = 15 : taux 1.00 %
+Samia      True
+la voisine False</code></pre>
+</div>
+</div>
+<p><strong>Lecture.</strong> Le hasard retrouve le couloir : <span class="math inline">\(3\)</span>, <span class="math inline">\(2\)</span>, puis <span class="math inline">\(1\)</span>, et ensuite plus rien ne bouge. Et l’ordinateur donne la même réponse qu’à Londres, en 1866 : oui à l’une, non à l’autre.</p>
+</section>
+</section>
+<section id="sec-bc-synthese" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="sec-bc-synthese"><span class="header-section-number">3.8</span> Synthèse</h2>
+<div id="tbl-bc-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,35,23,17]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bc-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.2: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-bc-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 35%">
+<col style="width: 23%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">D’où vient la base ?</td>
+<td style="text-align: left;"><span class="math inline">\(H = F + G + B + Z\)</span></td>
+<td style="text-align: left;">toujours</td>
+<td style="text-align: left;"><a href="#prp-bc-base" class="quarto-xref">proposition&nbsp;<span>3.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qui peut-on sauver ?</td>
+<td style="text-align: left;"><span class="math inline">\(a \geq \frac{D-R}{K}\)</span> et <span class="math inline">\(\rho \leq \frac{E}{D-R}\)</span></td>
+<td style="text-align: left;">crédits bons, mais lents</td>
+<td style="text-align: left;"><a href="#thm-bc-preteur" class="quarto-xref">théorème&nbsp;<span>3.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">À quel prix ?</td>
+<td style="text-align: left;"><span class="math inline">\(r &lt; \rho &lt; \frac{1}{\ell} - 1\)</span></td>
+<td style="text-align: left;">trois moyens</td>
+<td style="text-align: left;"><a href="#prp-bc-tri" class="quarto-xref">proposition&nbsp;<span>3.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Où est le taux ?</td>
+<td style="text-align: left;"><span class="math inline">\(r = i_b + p\,(i_h - i_b)\)</span></td>
+<td style="text-align: left;">deux portes ouvertes</td>
+<td style="text-align: left;"><a href="#thm-bc-couloir" class="quarto-xref">théorème&nbsp;<span>3.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Où s’arrête-t-elle ?</td>
+<td style="text-align: left;"><span class="math inline">\(X \leq e F/m\)</span></td>
+<td style="text-align: left;">prix du dollar fixe</td>
+<td style="text-align: left;"><a href="#prp-bc-devises" class="quarto-xref">proposition&nbsp;<span>3.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>La banque centrale ne peut pas manquer de sa propre monnaie.</li>
+<li>Elle sauve les banques saines. Aucun taux ne sauve une banque ruinée.</li>
+<li>Le taux entre banques est une moyenne des deux bords du couloir.</li>
+<li>Quand les réserves abondent, le taux tombe au plancher.</li>
+<li>Elle n’écrit pas de dollars.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Treize heures. La rue est vide. Samia range les sacs. Ils sont presque pleins.</p>
+<p>« On ne les a pas utilisés », dit-elle.</p>
+<p>« C’est pour cela qu’ils étaient là », répond la directrice.</p>
+<p>Lila est entrée avec Karim. Elle a tout regardé. Elle a une question, bien sûr.</p>
+<p>« Si Alger peut écrire autant d’argent qu’elle veut, pourquoi elle n’en écrit pas pour tout le monde ? On serait tous riches. »</p>
+<p>Personne ne répond. Karim regarde ses étagères. Il y a trente kilos de sucre. Demain, si chacun a deux fois plus d’argent, il y aura toujours trente kilos de sucre.</p>
+<p>« Je crois, dit-il lentement, que je changerais mes <strong>étiquettes</strong>. »</p>
+<p><strong>Ce qui n’est pas établi.</strong> Karim a une intuition. Est-elle juste ? Si l’on double la monnaie, double-t-on les prix ? Toujours ? Tout de suite ? Et le sucre, ne pourrait-on pas en produire plus ? C’est l’une des plus vieilles questions de l’économie. C’est le chapitre 4.</p>
+</section>
+<section id="sec-bc-questions" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="sec-bc-questions"><span class="header-section-number">3.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Une banque ordinaire prête <span class="math inline">\(50\)</span> à un client. La base monétaire change-t-elle ?</li>
+<li>Pourquoi un camion rempli de billets peut-il arrêter une file sans que l’on ouvre les sacs ?</li>
+<li>La banque centrale prête à <span class="math inline">\(0\,\%\)</span> un jour de panique. Quel est le danger ?</li>
+<li>Toutes les banques ont beaucoup trop de réserves. La banque centrale baisse son taux directeur. Que se passe-t-il sur le marché ?</li>
+<li>Un pays emploie le dollar comme monnaie. Qui peut être le prêteur en dernier ressort ?</li>
+<li>Une banque centrale a perdu de l’argent. Peut-elle encore payer en dinars ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Non. Un dépôt apparaît, et les dépôts ne sont pas dans la base.</li>
+<li>Les clients venaient par peur de ne pas être payés. Le camion enlève la peur.</li>
+<li>Tout le monde emprunte, même ceux qui n’en ont pas besoin. Le prix ne trie plus.</li>
+<li>Presque rien. Le taux est déjà au plancher. C’est le taux de dépôt qu’il faut changer.</li>
+<li>Personne dans le pays. Il faut des réserves, ou l’accord de quelqu’un d’autre.</li>
+<li>Oui. Elle écrit sa monnaie. Mais si elle le fait trop, cette monnaie vaudra moins : chapitres 4 et 5.</li>
+</ol>
+</section>
+<section id="sec-bc-exercices" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="sec-bc-exercices"><span class="header-section-number">3.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="3.10.1">
+<h3 data-number="3.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">3.10.1</span> Démontrer</h3>
+<div id="exr-bc-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.1 (Rendre détruit)</strong></span> Montrer que la base baisse de <span class="math inline">\(X\)</span> quand une banque rend <span class="math inline">\(X\)</span> à la banque centrale. Et l’intérêt ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(B\)</span> baisse de <span class="math inline">\(X\)</span>, et les réserves aussi. L’intérêt baisse encore les réserves : il va dans <span class="math inline">\(Z\)</span>, comme bénéfice de la banque centrale.</p>
+<div id="exr-bc-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.2 (Le jour des salaires)</strong></span> L’État a de l’argent sur son compte à la banque centrale. Il paie <span class="math inline">\(S\)</span> de salaires. Montrer que la base monte de <span class="math inline">\(S\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Ce compte est une dette de la banque centrale qui n’est pas dans <span class="math inline">\(H\)</span> : il est dans <span class="math inline">\(Z\)</span>, avec le signe moins. Il baisse de <span class="math inline">\(S\)</span>, donc <span class="math inline">\(Z\)</span> monte de <span class="math inline">\(S\)</span>, et <span class="math inline">\(H\)</span> aussi. Les réserves des banques montent.</p>
+<div id="exr-bc-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.3 (Un gage trop petit)</strong></span> La banque centrale n’accepte que la part <span class="math inline">\(a &lt; (D - R)/K\)</span>. Quelle part <span class="math inline">\(w\)</span> des déposants la banque peut-elle payer sans vendre ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(w D \leq R + a K\)</span>, soit <span class="math inline">\(w \leq (R + a K)/D\)</span>. Avec <span class="math inline">\(a = 0{,}6\)</span>, on retrouve pour Samia <span class="math inline">\(70\,\%\)</span>.</p>
+<div id="exr-bc-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.4 (Aider sans rien perdre)</strong></span> Montrer que, sous les conditions du <a href="#thm-bc-preteur" class="quarto-xref">théorème&nbsp;<span>3.1</span></a>, la banque centrale est toujours remboursée, intérêt compris.</p>
+</div>
+<p><strong>Solution.</strong> La banque reçoit <span class="math inline">\(K\)</span> et doit au plus <span class="math inline">\((1 + \rho)\,(D - R) \leq K\)</span>. Sauver une banque saine ne coûte rien à l’État. Il y gagne même <span class="math inline">\(\rho\,(D - R)\)</span>.</p>
+<div id="exr-bc-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.5 (La probabilité du soir)</strong></span> Démontrer que <span class="math inline">\(p = (m - X)/(2m)\)</span> quand le paiement du soir est tiré au hasard entre <span class="math inline">\(-m\)</span> et <span class="math inline">\(m\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> On est en manque si le paiement est plus petit que <span class="math inline">\(-X\)</span>. Cet intervalle, de <span class="math inline">\(-m\)</span> à <span class="math inline">\(-X\)</span>, a pour longueur <span class="math inline">\(m - X\)</span>, sur une longueur totale de <span class="math inline">\(2m\)</span>.</p>
+<div id="exr-bc-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.6 (Un couloir plus large)</strong></span> On élargit le couloir de la même quantité <span class="math inline">\(c\)</span> en haut et en bas. Montrer que <span class="math inline">\(r\)</span> ne change pas si <span class="math inline">\(p = 1/2\)</span>. Que se passe-t-il si <span class="math inline">\(p &lt; 1/2\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(r = i_b - c + p\,(i_h - i_b + 2c)\)</span> : il change de <span class="math inline">\(c\,(2p - 1)\)</span>. Nul si <span class="math inline">\(p = 1/2\)</span>. Négatif si <span class="math inline">\(p &lt; 1/2\)</span> : le taux s’éloigne du milieu.</p>
+<div id="exr-bc-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.7 (Combien de réserves ?)</strong></span> La banque centrale veut le taux <span class="math inline">\(r^{*}\)</span>. Montrer qu’elle doit laisser <span class="math inline">\(X = m\left(1 - 2\,\dfrac{r^{*} - i_b}{i_h - i_b}\right)\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Il faut <span class="math inline">\(p = (r^{*} - i_b)/(i_h - i_b)\)</span>, et <span class="math inline">\(X = m - 2 m p\)</span>. Au milieu du couloir, <span class="math inline">\(X = 0\)</span>.</p>
+<div id="exr-bc-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.8 (Le taux maximal)</strong></span> Montrer que le taux le plus haut qui sauve encore la banque augmente quand elle garde plus de réserves, les fonds propres et les dépôts étant fixes.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(E/(D - R)\)</span> augmente avec <span class="math inline">\(R\)</span>. Une banque prudente peut payer plus cher, parce qu’elle a moins à emprunter.</p>
+<div id="exr-bc-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.9 (Laisser filer le dollar)</strong></span> Elle n’a pas assez de dollars, et laisse le prix monter à <span class="math inline">\(e'\)</span>. Quel prix permet de prêter <span class="math inline">\(X\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(m X \leq e' F\)</span>, donc <span class="math inline">\(e' \geq m X/F\)</span>. Dans l’<a href="#exm-bc-devises" class="quarto-xref">exemple&nbsp;<span>3.5</span></a> : <span class="math inline">\(45/2 = 22{,}5\)</span> dinars au lieu de <span class="math inline">\(15\)</span>. Le dinar perd un tiers de sa valeur.</p>
+</section>
+<section id="calculer" class="level3" data-number="3.10.2">
+<h3 data-number="3.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">3.10.2</span> Calculer</h3>
+<div id="exr-bc-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.10 (Une base)</strong></span> <span class="math inline">\(F = 50\)</span>, <span class="math inline">\(G = 30\)</span>, <span class="math inline">\(B = 20\)</span>, <span class="math inline">\(Z = -10\)</span>. Calculer <span class="math inline">\(H\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(90\)</span>.</p>
+<div id="exr-bc-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.11 (Deux opérations)</strong></span> Elle prête <span class="math inline">\(15\)</span> aux banques et achète pour <span class="math inline">\(5\)</span> de devises. Que devient <span class="math inline">\(H\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(90 + 15 + 5 = 110\)</span>.</p>
+<div id="exr-bc-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.12 (Peut-on la sauver ?)</strong></span> <span class="math inline">\(R = 8\)</span>, <span class="math inline">\(K = 92\)</span>, <span class="math inline">\(D = 90\)</span>. Calculer <span class="math inline">\(E\)</span>, le gage nécessaire et le taux maximal.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(E = 10\)</span>. Gage : <span class="math inline">\(82/92 = 89\,\%\)</span>. Taux : <span class="math inline">\(10/82 = 12\,\%\)</span>.</p>
+<div id="exr-bc-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.13 (La facture)</strong></span> La même banque emprunte tout ce qu’il lui faut à <span class="math inline">\(6\,\%\)</span>. Que reste-t-il de ses fonds propres ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(0{,}06 \times 82 = 4{,}9\)</span>. Il reste <span class="math inline">\(5{,}1\)</span>.</p>
+<div id="exr-bc-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.14 (Un autre couloir)</strong></span> De <span class="math inline">\(2\,\%\)</span> à <span class="math inline">\(6\,\%\)</span>, avec <span class="math inline">\(p = 30\,\%\)</span>. Quel est le taux ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(2 + 0{,}3 \times 4 = 3{,}2\,\%\)</span>.</p>
+<div id="exr-bc-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.15 (Des réserves qui manquent)</strong></span> Même couloir, <span class="math inline">\(m = 20\)</span>, <span class="math inline">\(X = -4\)</span>. Calculer <span class="math inline">\(p\)</span> et <span class="math inline">\(r\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(p = 24/40 = 0{,}6\)</span> et <span class="math inline">\(r = 4{,}4\,\%\)</span>.</p>
+<div id="exr-bc-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.16 (Viser cinq pour cent)</strong></span> Même couloir, <span class="math inline">\(m = 20\)</span>. Combien de réserves faut-il laisser pour avoir <span class="math inline">\(5\,\%\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(p = 0{,}75\)</span> ; <span class="math inline">\(X = 20 - 30 = -10\)</span>. Il faut en retirer.</p>
+<div id="exr-bc-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.17 (Trois dollars)</strong></span> <span class="math inline">\(F = 3\)</span>, <span class="math inline">\(e = 20\)</span>, <span class="math inline">\(m = 40\,\%\)</span>. Combien peut-elle prêter au plus ? De combien monte alors la base ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(60/0{,}4 = 150\)</span>, et la base monte de <span class="math inline">\(90\)</span>.</p>
+<div id="exr-bc-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.18 (L’année 2023)</strong></span> Avec le <a href="#tbl-bc-algerie" class="quarto-xref">tableau&nbsp;<span>3.1</span></a>, de combien monte la base en 2023 ? Par quelles portes ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(9\,478 - 9\,219 = 259\)</span>. Extérieur : <span class="math inline">\(+757\)</span>. État : <span class="math inline">\(-942\)</span>. Banques : <span class="math inline">\(-5\)</span>. Reste : <span class="math inline">\(+449\)</span>. L’État a remboursé.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="3.10.3">
+<h3 data-number="3.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">3.10.3</span> Sujets d’examen</h3>
+<div id="exr-bc-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.19 (Sujet A : une nuit à la banque centrale)</strong></span> (Nombres fictifs.) Une banque a <span class="math inline">\(R = 5\)</span>, <span class="math inline">\(K = 75\)</span>, <span class="math inline">\(D = 70\)</span>. Un bruit court.</p>
+<ol type="1">
+<li>Calculer ses fonds propres. Avec <span class="math inline">\(\ell = 0{,}5\)</span>, calculer le seuil de la panique (chapitre 2).</li>
+<li>Quel gage et quel taux au plus permettent de la sauver, quoi qu’il arrive ?</li>
+<li>On prête à <span class="math inline">\(4\,\%\)</span> tout ce qu’il faut. Que lui coûte la nuit ?</li>
+<li>Le couloir va de <span class="math inline">\(1\)</span> à <span class="math inline">\(4\,\%\)</span>, et <span class="math inline">\(p = 1/3\)</span>. Quel est le taux entre banques ? Le taux de <span class="math inline">\(4\,\%\)</span> trie-t-il ?</li>
+<li>Démontrer le théorème « Qui peut être sauvé ».</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(E = 10\)</span> ; <span class="math inline">\(w^{*} = 5/70 + 10/70 = 21\,\%\)</span>.</li>
+<li><span class="math inline">\(65/75 = 87\,\%\)</span> et <span class="math inline">\(10/65 = 15\,\%\)</span>.</li>
+<li><span class="math inline">\(0{,}04 \times 65 = 2{,}6\)</span>.</li>
+<li><span class="math inline">\(2\,\%\)</span>. Oui : <span class="math inline">\(2 &lt; 4 &lt; 100\)</span>.</li>
+<li>C’est la preuve du <a href="#thm-bc-preteur" class="quarto-xref">théorème&nbsp;<span>3.1</span></a>.</li>
+</ol>
+<div id="exr-bc-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.20 (Sujet B : commenter quatre phrases)</strong></span> Quatre phrases, notées de a à d.&nbsp;Phrase a : « La banque centrale doit toujours sauver une banque. » Phrase b : « Baisser le taux directeur fait toujours baisser le taux entre banques. » Phrase c : « Une banque centrale peut faire faillite, comme les autres. » Phrase d : « En 2024, la Banque d’Algérie a prêté beaucoup aux banques. »</p>
+<ol type="1">
+<li>Corriger la phrase a avec le signe de <span class="math inline">\(E\)</span>.</li>
+<li>Dans quel cas la phrase b est-elle fausse ?</li>
+<li>Discuter la phrase c : dans quelle monnaie ?</li>
+<li>Corriger la phrase d avec le tableau.</li>
+<li>Démontrer le théorème du couloir.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li>Elle peut sauver celle dont les fonds propres sont positifs. Pour les autres, elle ne fait que payer les pertes.</li>
+<li>Quand les réserves abondent, le taux est déjà au plancher.</li>
+<li>Elle paie toujours dans la sienne. Elle peut manquer de devises, et l’on peut perdre confiance dans sa monnaie.</li>
+<li>C’est l’inverse : ses prêts sont passés de <span class="math inline">\(1\,632\)</span> à <span class="math inline">\(333\)</span> milliards. C’est à l’État qu’elle a prêté davantage.</li>
+<li>C’est la preuve du <a href="#thm-bc-couloir" class="quarto-xref">théorème&nbsp;<span>3.2</span></a>.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-Bagehot1873" class="csl-entry" role="listitem">
+Bagehot, W. (1873). <em><span>Lombard Street: A Description of the Money Market</span></em>. Henry S. King, Londres.
+</div>
+<div id="ref-BahajReis2022" class="csl-entry" role="listitem">
+Bahaj, S., et Reis, R. (2022). <span>Central Bank Swap Lines: Evidence on the Effects of the Lender of Last Resort</span>. <em>Review of Economic Studies</em>, <em>89</em>(4), 1654‑1693. <a href="https://doi.org/10.1093/restud/rdab074">https://doi.org/10.1093/restud/rdab074</a>
+</div>
+<div id="ref-BA2024" class="csl-entry" role="listitem">
+Banque d’Algérie. (2025). <em><span>Rapport annuel 2024 : évolution économique et monétaire</span></em>. Banque d’Algérie, Alger. <a href="https://www.bank-of-algeria.dz/stoodroa/2025/09/Rapport-2024-fr.pdf">https://www.bank-of-algeria.dz/stoodroa/2025/09/Rapport-2024-fr.pdf</a>
+</div>
+<div id="ref-BAHistoire" class="csl-entry" role="listitem">
+Banque d’Algérie. (2026a). <em><span>Histoire de la Banque</span></em>. Page consultée en décembre 2026. <a href="https://www.bank-of-algeria.dz/histoire-de-la-banque/">https://www.bank-of-algeria.dz/histoire-de-la-banque/</a>
+</div>
+<div id="ref-BATaux2026" class="csl-entry" role="listitem">
+Banque d’Algérie. (2026b). <em><span>Statistiques associées : principaux taux du marché monétaire et opérations</span></em>. Page consultée en décembre 2026. <a href="https://www.bank-of-algeria.dz/statistiques-associees/">https://www.bank-of-algeria.dz/statistiques-associees/</a>
+</div>
+<div id="ref-FlandreauUgolini2013" class="csl-entry" role="listitem">
+Flandreau, M., et Ugolini, S. (2013). <span>Where It All Began: Lending of Last Resort at the Bank of England during the Overend-Gurney Panic of 1866</span>. Dans <em>The Origins, History, and Future of the Federal Reserve</em>. Cambridge University Press. <a href="https://doi.org/10.1017/cbo9781139005166.006">https://doi.org/10.1017/cbo9781139005166.006</a>
+</div>
+<div id="ref-Goodhart1999" class="csl-entry" role="listitem">
+Goodhart, C. (1999). <span>Myths about the Lender of Last Resort</span>. <em>International Finance</em>, <em>2</em>(3), 339‑360. <a href="https://doi.org/10.1111/1468-2362.00033">https://doi.org/10.1111/1468-2362.00033</a>
+</div>
+<div id="ref-PlebaniGbohoui2025" class="csl-entry" role="listitem">
+Plebani, G., et Gbohoui, W. (2025). <em><span>Améliorer la transmission de la politique monétaire en Algérie</span></em> (N° 2025/131). Fonds monétaire international, Questions générales. <a href="https://www.imf.org/-/media/files/publications/selected-issues-papers/2025/french/sipfa2025131.pdf">https://www.imf.org/-/media/files/publications/selected-issues-papers/2025/french/sipfa2025131.pdf</a>
+</div>
+<div id="ref-Poole1968" class="csl-entry" role="listitem">
+Poole, W. (1968). <span>Commercial Bank Reserve Management in a Stochastic Model: Implications for Monetary Policy</span>. <em>Journal of Finance</em>, <em>23</em>(5), 769‑791. <a href="https://doi.org/10.1111/j.1540-6261.1968.tb00316.x">https://doi.org/10.1111/j.1540-6261.1968.tb00316.x</a>
+</div>
+<div id="ref-RochetVives2004" class="csl-entry" role="listitem">
+Rochet, J.-C., et Vives, X. (2004). <span>Coordination Failures and the Lender of Last Resort: Was Bagehot Right after All?</span> <em>Journal of the European Economic Association</em>, <em>2</em>(6), 1116‑1147. <a href="https://doi.org/10.1162/1542476042813850">https://doi.org/10.1162/1542476042813850</a>
+</div>
+<div id="ref-BoE2016" class="csl-entry" role="listitem">
+Sowerbutts, R., Schneebalg, M., et Hubert, F. (2016). <span>The Demise of Overend Gurney</span>. <em>Bank of England Quarterly Bulletin</em>, <em>56</em>(2), 94‑106. <a href="https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2016/the-demise-of-overend-gurney">https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2016/the-demise-of-overend-gurney</a>
+</div>
+<div id="ref-Riksbank1668" class="csl-entry" role="listitem">
+Sveriges Riksbank. (2024). <em><span>1668: Sveriges Riksbank Is Founded</span></em>. Page d’histoire de la banque centrale de Suède. <a href="https://www.riksbank.se/en-gb/about-the-riksbank/history/historical-timeline/1600-1699/sveriges-riksbank-is-founded/">https://www.riksbank.se/en-gb/about-the-riksbank/history/historical-timeline/1600-1699/sveriges-riksbank-is-founded/</a>
+</div>
+<div id="ref-Thornton1802" class="csl-entry" role="listitem">
+Thornton, H. (1802). <em><span>An Enquiry into the Nature and Effects of the Paper Credit of Great Britain</span></em>. J. Hatchard, Londres.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -1,0 +1,839 @@
+# La banque centrale {#sec-bc}
+
+::: {.epigraphe}
+« Tout le monde peut avoir peur de manquer de monnaie, sauf celui qui la fabrique. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : la file d'attente {#ouverture-bc .unnumbered}
+
+Quelqu'un a parlé au café. Ce n'était pas Da Arezki. Ce matin, soixante personnes attendent devant la banque de Samia.
+
+Samia téléphone à une autre banque. « Prête-moi quatre-vingt-dix, pour un mois. Mes crédits sont bons. »
+
+« Je te crois, dit la voix. Mais j'ai déjà vingt personnes devant ma porte. »
+
+Karim traverse la rue avec sa caisse sous le bras. « J'ai huit dinars. C'est tout ce que j'ai. »
+
+Samia sourit, malgré la peur. « Garde-les, Karim. »
+
+La directrice entre. Elle est calme. « J'ai appelé Alger. L'argent arrive à midi. »
+
+« De qui ? demande Samia. Tout le monde a peur. »
+
+« De la seule maison qui ne peut pas avoir peur. »
+
+> **Qui prête à la banque quand tout le monde vient chercher son argent ?**
+
+La réponse courte : la **banque centrale**. Elle prête une monnaie qu'elle écrit elle-même. Elle n'a donc pas besoin de l'avoir. Mais elle ne prête pas à n'importe qui, ni à n'importe quel prix. Et il existe une chose qu'elle ne sait pas écrire : les dollars.
+
+::: {.enonce titre="Le fil rouge"}
+**La banque de Samia.** Comme au chapitre 2 : $10$ de réserves, $100$ de crédits, $100$ de dépôts, $10$ de fonds propres. Vendus en urgence, ses crédits ne donnent que $60\,\%$ de leur valeur.
+
+**La banque centrale.** Elle possède $30$ en devises, $40$ de dettes de l'État, et $10$ de prêts aux banques. Elle a donc mis dans le pays $80$ de billets et de réserves.
+
+**Le prix.** Elle prête au taux de $5\,\%$, le temps que les crédits reviennent. Elle demande des crédits en gage, et les compte à $90\,\%$ de leur valeur.
+
+Ces nombres sont **fictifs**. La @sec-bc-algerie emploie ceux de la Banque d'Algérie.
+:::
+
+**Ce que l'on sait déjà.** Une banque saine peut tomber si elle doit vendre vite (chapitre 2). La banque centrale ne peut pas choisir à la fois la quantité de monnaie et le taux : *Macroéconomie 1*, chapitre 9. Ici, on ouvre la maison. Que possède-t-elle ? À qui prête-t-elle ? Comment tient-elle un taux ?
+
+**Les moyens du chapitre.** Une addition, une inégalité, une moyenne de deux taux.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-bc-carte donne le plan.
+
+::: {#fig-bc-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faLandmark\\[2pt]
+        \textbf{\ref*{sec-bc-bilan} Son bilan}\\ d'où viennent\\ les billets};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faLifeRing\\[2pt]
+        \textbf{\ref*{sec-bc-preteur} Sauver}\\ le dernier\\ qui prête};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faFilter\\[2pt]
+        \textbf{\ref*{sec-bc-prix} Le prix}\\ un taux\\ qui trie};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faArrowsAltV\\[2pt]
+        \textbf{\ref*{sec-bc-couloir} Le couloir}\\ tenir\\ un taux};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faDollarSign\\[2pt]
+        \textbf{\ref*{sec-bc-devises} La limite}\\ ce qu'elle\\ n'écrit pas};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faLightbulb\\[2pt]
+        \textbf{\ref*{sec-bc-algerie} Alger}\\ cinq ans\\ d'un bilan};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-bc-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-bc-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. De la file d'attente au dollar.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1668" lieu="Stockholm"}
+Sur les ruines de la banque de Palmstruch naît la plus ancienne banque centrale encore ouverte [@Riksbank1668].
+:::
+
+::: {.jalon an="1802" lieu="Londres"}
+Un banquier, Henry Thornton, explique pourquoi une banque centrale doit prêter **davantage** quand les autres ont peur [@Thornton1802].
+:::
+
+::: {.jalon an="1866" lieu="Londres"}
+Une grande maison de crédit tombe. La Banque d'Angleterre refuse de la sauver, puis prête à presque toutes les autres [@BoE2016].
+:::
+
+::: {.jalon an="1962" lieu="Alger"}
+Le 13 décembre, une loi crée la Banque centrale d'Algérie [@BAHistoire].
+:::
+
+::: {.jalon an="2008" lieu="Washington, Francfort, Londres"}
+Les banques d'Europe manquent de **dollars**. Leurs banques centrales n'en fabriquent pas. Elles en empruntent à celle des États-Unis [@BahajReis2022].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## D'où viennent les billets {#sec-bc-bilan}
+
+### Un bilan à l'envers
+
+Pour une banque ordinaire, les réserves sont ce qu'elle possède. Pour la banque centrale, elles sont ce qu'elle **doit**. Les billets aussi. Son passif, c'est notre monnaie de base. Cette dette a une qualité rare : pour la payer, il suffit d'écrire la même.
+
+::: {#def-bc-base}
+## La base monétaire
+
+La **base monétaire** $H$ est la somme des billets en circulation et des réserves des banques à la banque centrale. On note $F$ ses devises, $G$ ce que lui doit l'État, $B$ ce que lui doivent les banques, et $Z$ la somme, avec son signe, de tous ses autres postes.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#prp-bc-base}
+## Trois portes, et pas une de plus
+
+À tout instant, $H = F + G + B + Z$. Un paiement entre deux clients, un prêt d'une banque ordinaire, un retrait de billets ne changent pas $H$. Chaque fois que la banque centrale achète ou prête $X$, $H$ monte de $X$. Elle ne peut donc jamais manquer de sa propre monnaie.
+:::
+
+::: {.proof}
+L'égalité est celle de ses deux colonnes. Un paiement déplace des réserves d'une banque à une autre. Un prêt ordinaire crée un dépôt, qui n'est pas dans $H$. Un retrait change des réserves en billets. Dans les trois cas, aucun poste de $F$, $G$, $B$ ou $Z$ ne bouge. Si elle achète ou prête $X$, l'un d'eux monte de $X$, et elle paie en écrivant $X$ sur un compte de réserves, ou en donnant des billets.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bc-base}
+## Midi
+
+(Le fil rouge.) La banque centrale prête $90$ à la banque de Samia. Que devient la base ? Et un mois plus tard, quand le prêt est rendu ?
+:::
+
+**Résolution.** Avant : $H = 30 + 40 + 10 = 80$. À midi : $B = 100$, donc $H = 170$. Un mois plus tard : $B = 10$ et $H = 80$.
+
+**Résultat.** La base a doublé en une minute. Puis elle est revenue. Personne n'a imprimé d'argent « pour toujours ». On a répondu à une **demande** de billets qui n'a duré qu'un mois. Refuser aurait gardé la base à $80$, et tué la banque.
+
+::: {.portrait nom="Henry Thornton" dates="1760–1815" lieux="Clapham, Londres" initiales="HT" image="images/portraits/thornton.jpg" index="Thornton, Henry"}
+**Un banquier au Parlement.** Il naît à Clapham, dans une famille de marchands. Il est élu député à vingt-deux ans. Deux ans plus tard, il entre dans une banque de Londres. Il fera les deux métiers toute sa vie.
+
+**La maison de Battersea Rise.** Il y reçoit ses amis, dont son cousin William Wilberforce. Ensemble, ils mènent pendant vingt ans la campagne contre la traite des esclaves. La loi est votée en 1807.
+
+**1802.** Il publie un livre sur le « crédit de papier ». Beaucoup pensent alors que, dans une panique, la Banque d'Angleterre doit garder son or et moins prêter. Il montre l'inverse. Quand chacun cache ses billets, il en **manque**. Il faut en donner plus, non moins.
+
+**Oublié, puis retrouvé.** On cite souvent Bagehot, qui écrit soixante et onze ans après lui. Il a fallu attendre le vingtième siècle pour relire Thornton.
+
+::: {.plusloin}
+Voir @Thornton1802 et @Bagehot1873.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le dernier qui prête {#sec-bc-preteur}
+
+### Emprunter au lieu de vendre
+
+Au chapitre 2, la banque de Samia tombait parce qu'elle devait **vendre**. Ses crédits valaient $100$, et on lui en donnait $60$. Si elle peut emprunter en les laissant en gage, elle ne les vend plus. Ils reviennent à leur heure. Reste à savoir si cela suffit toujours.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-bc-preteur}
+## Qui peut être sauvé
+
+Une banque a des réserves $R$, des crédits $K$, des dépôts $D > R$ et des fonds propres $E = R + K - D$. La banque centrale lui prête, au taux $\rho \geq 0$, jusqu'à la part $a$ de ses crédits. La banque peut alors payer **tous** les déposants, quel que soit leur nombre, puis rendre le prêt, si et seulement si
+$$a \geq \frac{D - R}{K} \qquad \text{et} \qquad \rho \leq \frac{E}{D - R} .$$
+En particulier, aucun taux ne sauve une banque dont les fonds propres sont négatifs.
+:::
+
+::: {.proof}
+Si $w D$ est retiré, elle emprunte $w D - R$. À la fin, elle reçoit $K$, et doit $(1 - w)\,D + (1 + \rho)\,(w D - R)$. Cette somme augmente avec $w$ : le pire est $w = 1$. Alors elle emprunte $D - R$. Il faut assez de gage : $a\,K \geq D - R$. Et il faut pouvoir rendre : $(1 + \rho)\,(D - R) \leq K$, soit $\rho\,(D - R) \leq K - D + R = E$. Si $E < 0$, c'est impossible avec $\rho \geq 0$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bc-preteur}
+## Soixante personnes, puis plus une seule
+
+(Le fil rouge.) Vérifier les deux conditions pour la banque de Samia. Que lui coûte la journée si tout le monde vient ? Et une banque voisine, qui n'a que $85$ de bons crédits, avec les mêmes réserves et les mêmes dépôts ?
+:::
+
+**Résolution.** *Samia.* $D - R = 90$. Gage : $90/100 = 90\,\%$, juste ce que la banque centrale accepte. Taux : $10/90 = 11{,}1\,\%$, au-dessus de $5\,\%$. Coût : $0{,}05 \times 90 = 4{,}5$. Il lui reste $5{,}5$ de fonds propres.
+
+*La voisine.* $E = 10 + 85 - 100 = -5$. Même à $0\,\%$, elle doit rendre $90$ avec $85$.
+
+**Résultat.** À midi, un camion s'arrête devant la porte. Des sacs. On ouvre les guichets en grand. Da Arezki regarde les billets, et rentre chez lui. Les autres aussi. Quand on **sait** que l'on sera payé, on n'a plus besoin de l'être tout de suite. Souvent, le prêt n'est même pas utilisé.
+
+::: {.critique titre="Saine, ou ruinée ? Le soir même, on ne sait pas"}
+**La règle.** Prêter à la banque saine, laisser tomber la ruinée. Le théorème le dit.
+
+**La difficulté.** Pour savoir si $E$ est positif, il faut connaître la valeur des crédits. La nuit d'une panique, personne ne la connaît. Charles Goodhart appelle cela un **mythe** : croire que l'on peut toujours distinguer une banque sans billets d'une banque sans avenir [@Goodhart1999].
+
+**Une réponse.** Deux économistes montrent qu'il existe des cas où la banque est saine, où les autres banques refusent pourtant de lui prêter, et où la banque centrale a raison de le faire [@RochetVives2004].
+
+**Ce qui reste.** Le gage protège mieux que le jugement. Et si l'on se trompe, c'est l'État, propriétaire de la banque centrale, qui paie.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un prix qui trie {#sec-bc-prix}
+
+### Pas gratuit
+
+Si la banque centrale prêtait toujours, et pour rien, plus aucune banque ne garderait de réserves. Il faut donc un prix. Trop bas, tout le monde vient. Trop haut, autant vendre ses crédits. Entre les deux, le prix fait un travail utile : il **trie**.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#prp-bc-tri}
+## Le taux qui trie
+
+Une banque manque de billets. Elle a trois moyens. Emprunter à une autre banque, au taux $r$, si on lui fait confiance. Emprunter à la banque centrale, au taux $\rho$. Vendre des crédits, qui ne donnent que la part $\ell$. Si
+$$r < \rho < \frac{1}{\ell} - 1 ,$$
+les banques à qui l'on fait confiance n'appellent pas la banque centrale. Celles que tout le monde évite l'appellent. Aucune ne vend dans l'urgence.
+:::
+
+::: {.proof}
+Pour avoir un dinar aujourd'hui, le premier moyen coûte $r$, le second $\rho$. Pour le troisième, il faut céder $1/\ell$ de crédits, et l'on perd $1/\ell - 1$. Chacune prend le moins cher de ceux qui lui sont ouverts : $r$ si on lui prête, $\rho$ sinon.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bc-tri}
+## Trois factures
+
+(Le fil rouge.) Les banques se prêtent à $3\,\%$. La banque centrale prête à $5\,\%$. Il faut trouver $90$. Calculer les trois factures.
+:::
+
+**Résolution.** Une autre banque : $0{,}03 \times 90 = 2{,}7$. La banque centrale : $0{,}05 \times 90 = 4{,}5$. Vendre : $1/0{,}6 - 1 = 67\,\%$, soit $60$.
+
+**Résultat.** $2{,}7$, $4{,}5$ ou $60$. En temps calme, Samia appelle ses collègues. Un jour de panique, ils ne répondent plus, et elle appelle Alger. Dans aucun cas elle ne perd $60$. C'est la règle que l'on attribue à Bagehot : prêter **largement**, contre de **bons gages**, à un taux **un peu élevé** [@Bagehot1873].
+
+::: {.vivante titre="Londres, mai 1866"}
+**Une maison plus grande que les autres.** Overend et Gurney ne sont pas une banque ordinaire. Toutes les banques leur confient de l'argent.
+
+**Le 9 mai.** Ils demandent de l'aide à la Banque d'Angleterre. Elle envoie des gens lire leurs livres. La réponse est non : la maison est **ruinée**. Le lendemain, elle ferme.
+
+**La panique.** La foule court vers les autres banques. Cette fois, la Banque d'Angleterre dit oui. En une semaine, elle fait plus que doubler ses prêts habituels, contre de bons gages.
+
+**Le journaliste.** Walter Bagehot raconte et défend ce choix. Il en tire un livre, sept ans plus tard. C'est notre théorème, joué dans la rue : la ruinée est laissée, les saines sont servies.
+
+::: {.plusloin}
+Voir @BoE2016 et @FlandreauUgolini2013.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le couloir {#sec-bc-couloir}
+
+### Un prix entre deux portes
+
+Les paniques sont rares. Tous les autres jours, la banque centrale fait un travail plus discret. Elle veut que les banques se prêtent entre elles à **son** taux. Elle ne donne pas d'ordre. Elle ouvre deux portes. À la première, on peut toujours emprunter, au taux $i_h$. À la seconde, on peut toujours déposer, au taux $i_b$, plus bas.
+
+Le soir, chaque banque fait ses comptes. Des paiements sont arrivés, d'autres sont partis. Elle ne sait pas d'avance si elle finira en manque ou en trop.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-bc-couloir}
+## Le taux est une probabilité
+
+En fin de journée, une banque sera en manque avec la probabilité $p$, et en trop sinon. En manque, elle emprunte à $i_h$. En trop, elle dépose à $i_b$. Alors les banques se prêtent, dans la journée, au taux
+$$r = i_b + p\,(i_h - i_b) .$$
+Le taux reste dans le couloir. Plus il y a de réserves, plus $p$ est petit, et plus $r$ est proche du bas.
+:::
+
+::: {.proof}
+Une banque emprunte un dinar de plus dans la journée, au taux $r$. Ce soir, ou bien elle est en manque, et ce dinar lui évite de payer $i_h$. Ou bien elle est en trop, et elle le dépose à $i_b$. Il lui rapporte donc en moyenne $p\,i_h + (1 - p)\,i_b$. Si $r$ est plus petit, toutes veulent emprunter, et $r$ monte. S'il est plus grand, toutes veulent prêter, et il descend. Il s'arrête à l'égalité.
+:::
+
+William Poole a donné ce raisonnement en 1968 [@Poole1968]. Pour l'employer, il faut $p$. Prenons le cas le plus simple : les paiements du soir ajoutent ou enlèvent aux réserves un montant qui peut être, avec les mêmes chances, tout nombre entre $-m$ et $+m$. Si la banque a $X$ de réserves de plus que ce qu'il lui faut, elle finit en manque avec la probabilité
+$$p = \frac{m - X}{2\,m} \qquad \text{pour } -m \leq X \leq m .$$
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bc-couloir}
+## Tenir trois pour cent
+
+Le couloir va de $1\,\%$ à $5\,\%$. Les paiements du soir vont de $-10$ à $+10$. (a) Quel est le taux si $X = 0$ ? si $X = 5$ ? si $X = 10$ ? (b) La banque centrale veut $3\,\%$. Un jour, l'État paie les salaires, et les banques reçoivent $5$ de réserves. Que doit-elle faire ?
+:::
+
+**Résolution.** (a) $p = 0{,}5$ ; $0{,}25$ ; $0$. Donc $r = 1 + 4p = 3\,\%$ ; $2\,\%$ ; $1\,\%$. (b) $X$ passe de $0$ à $5$ : le taux tomberait à $2\,\%$. Elle reprend $5$ aux banques.
+
+**Résultat.** Tenir un taux, c'est tenir une **quantité** au dinar près, chaque matin (@fig-bc-couloir). Et s'il y a trop de réserves, le taux tombe au plancher. Alors le taux « directeur » ne dirige plus rien. C'est le taux du bas qui commande.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-bc-couloir fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.27cm, y=0.62cm, font=\small]
+  \fill[bleuA!7] (-16,1) rectangle (18,5); \draw[rougeA, line width=1pt] (-16,5) -- (18,5) node[right] {$i_h = 5\,\%$}; \draw[tealA, line width=1pt] (-16,1) -- (18,1) node[right] {$i_b = 1\,\%$};
+  \draw[axe] (-16,0) -- (20,0) node[right] {$X$}; \draw[axe] (-16,0) -- (-16,6.1) node[right, xshift=1mm] {taux entre banques, en \%}; \foreach \x in {-10,-5,0,5,10,15} \node[below] at (\x,0) {$\x$}; \foreach \v in {1,3,5} \node[left] at (-16,\v) {$\v$};
+  \draw[bleuA, line width=1.8pt] (-16,5) -- (-10,5) -- (10,1) -- (18,1); \fill[orangeA] (0,3) circle (2.6pt); \draw[orangeA, dashed] (-16,3) -- (0,3) -- (0,0); \fill[bleuA] (5,2) circle (2.4pt); \node[above right] at (0,3) {le taux voulu}; \node[above right] at (5,2) {un jour de salaires};
+  \node[below] at (13.6,1) {trop : le plancher}; \node[align=center] at (-13,4.3) {pas assez};
+\end{tikzpicture}
+```
+
+Le couloir. Au milieu, une pente : chaque dinar de réserves compte. Aux deux bouts, il ne compte plus.
+
+:::
+
+::: {.interpretation}
+**Deux façons de conduire.** Avec peu de réserves, on dirige par la **quantité** : c'est la pente. Avec beaucoup, on dirige par le **plancher** : on change $i_b$, et tout le monde suit. Beaucoup de grandes banques centrales sont passées de la première à la seconde après 2008.
+
+**Et Yamina ?** Son taux part de $r$. On y ajoute les frais et la peur : c'est *Macroéconomie 1*. La banque centrale tient le premier étage de la maison. Elle ne tient pas les autres.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Ce qu'elle n'écrit pas {#sec-bc-devises}
+
+### Des dinars, tant qu'on veut. Des dollars, non.
+
+Midi, devant la banque de Samia. On a distribué des dinars. Mais certains clients ne les veulent pas pour les garder. Ils vont droit au bureau de change. Ils veulent des **dollars**. Et la banque centrale a promis un prix fixe.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-bc-devises}
+## La limite du sauveteur
+
+La banque centrale possède $F$ dollars, et les vend au prix fixe de $e$ dinars. Elle prête $X$ dinars aux banques. Une part $m$ de cet argent sert à acheter des dollars. Elle peut tenir son prix si et seulement si
+$$X \leq \frac{e\,F}{m} .$$
+La base ne monte alors que de $(1 - m)\,X$.
+:::
+
+::: {.proof}
+On lui demande $m X/e$ dollars, et elle en a $F$ : d'où la condition. Le prêt ajoute $X$ à la base. En vendant ses dollars, elle reprend $m X$ dinars, qui disparaissent. Il reste $(1 - m)\,X$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bc-devises}
+## Quatre-vingt-dix dinars, et deux dollars
+
+(Le fil rouge.) Elle a $2$ dollars, à $15$ dinars. Elle doit prêter $90$. Peut-elle tenir son prix si un dinar sur cinq cherche des dollars ? un sur deux ?
+:::
+
+**Résolution.** $e F = 30$. *Un sur cinq* : $X \leq 30/0{,}2 = 150$. Elle peut. Il lui reste $30 - 18 = 12$ en devises, et la base monte de $72$. *Un sur deux* : $X \leq 60$. Elle ne peut pas : on lui demanderait $45$.
+
+**Résultat.** Dans le second cas, il ne reste que de mauvais choix. Laisser le dinar perdre de sa valeur. Fermer le bureau de change. Emprunter des dollars. Ou ne pas sauver la banque. Le prêteur en dernier ressort est tout-puissant **dans sa monnaie**. Ailleurs, il est un client comme un autre.
+
+::: {.vivante titre="Quand une banque centrale emprunte à une autre"}
+**2008.** Des banques d'Europe ont prêté en dollars, et les empruntaient au jour le jour. En automne, plus personne ne leur en prête. La Banque centrale européenne peut créer des euros sans limite. Pas des dollars.
+
+**La solution.** La banque centrale des États-Unis prête des dollars aux autres banques centrales, contre leur monnaie. On appelle cela une **ligne d'échange**. Les autres les prêtent à leurs banques.
+
+**Ce que l'on mesure.** Deux économistes ont étudié ces lignes. Elles mettent un **plafond** à ce que coûte un dollar hors des États-Unis. C'est un couloir, à l'échelle du monde.
+
+**Qui y a droit ?** Quelques pays, choisis par Washington. Les autres gardent des réserves de change. C'est cher, mais on n'a besoin de demander à personne.
+
+::: {.plusloin}
+Voir @BahajReis2022.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : cinq ans d'un bilan {#sec-bc-algerie}
+
+### Les trois portes de la Banque d'Algérie
+
+| Fin d'année, milliards de dinars | 2020 | 2021 | 2022 | 2023 | 2024 |
+|:-------------------------|---------:|---------:|---------:|---------:|---------:|
+| Avoirs extérieurs nets | $6\,576$ | $6\,597$ | $8\,716$ | $9\,473$ | $11\,327$ |
+| Crédits à l'État | $6\,480$ | $6\,116$ | $4\,807$ | $3\,865$ | $6\,119$ |
+| Crédits aux banques | $206$ | $1\,680$ | $1\,637$ | $1\,632$ | $333$ |
+| Autres postes, avec leur signe | $-6\,383$ | $-6\,250$ | $-5\,940$ | $-5\,491$ | $-7\,488$ |
+| **Base monétaire** | $6\,879$ | $8\,143$ | $9\,219$ | $9\,478$ | $10\,291$ |
+
+: Le bilan simplifié de la Banque d'Algérie. Source : @BA2024, arrondis de l'auteur {#tbl-bc-algerie tbl-colwidths="[35,13,13,13,13,13]"}
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bc-2024}
+## Par quelle porte ?
+
+De combien la base monte-t-elle en 2024 ? Partager cette hausse entre les trois portes et le reste. Puis en 2021 : quelle porte s'ouvre ?
+:::
+
+**Résolution.** 2024 : $10\,291 - 9\,478 = 813$. Extérieur : $+1\,854$. État : $+2\,254$. Banques : $-1\,299$. Reste : $-1\,997$. Somme : $812$, à l'arrondi près. 2021 : banques, $1\,680 - 206 = +1\,474$.
+
+**Résultat.** En 2021, la Banque d'Algérie prête aux banques, par un programme spécial de $2\,100$ milliards au plus. En 2024, elles **remboursent**. La même année, l'État emprunte plus. Une porte se ferme, une autre s'ouvre (@fig-bc-portes). La base, elle, ne monte que de $9\,\%$.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-bc-portes fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.1cm, y=0.00042cm, font=\small]
+  \draw[axe] (0,0) -- (4.5,0) node[right] {année}; \draw[axe] (0,0) -- (0,12600) node[right, xshift=1mm] {milliards de dinars}; \foreach \v/\t in {3000/{3\,000},6000/{6\,000},9000/{9\,000},12000/{12\,000}} {\node[left] at (0,\v) {$\t$}; \draw[grisA!25] (0,\v) -- (4,\v);} \foreach \x/\t in {0/2020,1/2021,2/2022,3/2023,4/2024} \node[below] at (\x,0) {$\t$};
+  \draw[tealA, line width=1.7pt] plot coordinates {(0,6576) (1,6597) (2,8716) (3,9473) (4,11327)}; \draw[orangeA, line width=1.7pt] plot coordinates {(0,6480) (1,6116) (2,4807) (3,3865) (4,6119)}; \draw[bleuA, line width=1.7pt] plot coordinates {(0,206) (1,1680) (2,1637) (3,1632) (4,333)};
+  \node[tealA!80!black, right] at (4.05,11327) {l'extérieur}; \node[orangeA!85!black, right] at (4.05,6119) {l'État}; \node[bleuA, right] at (4.05,800) {les banques};
+\end{tikzpicture}
+```
+
+Les trois portes de la monnaie de base, de 2020 à 2024. Source : @BA2024.
+
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Le couloir d'Alger
+
+En novembre 2026, le site de la Banque d'Algérie donne trois taux : $0\,\%$ pour déposer, $2{,}5\,\%$ pour le taux directeur, $4{,}5\,\%$ pour emprunter en dernier recours [@BATaux2026].
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+::: {#exm-bc-alger}
+## Que dit le couloir ?
+
+Pour que les banques se prêtent au taux directeur, quelle doit être la probabilité $p$ ? Les réserves obligatoires sont de $178{,}7$ milliards, soit $1\,\%$ des dépôts retenus. Fin 2024, les banques avaient $1\,295$ milliards de liquidités [@BA2024]. Si elles avaient la même somme aujourd'hui, où serait le taux ?
+:::
+
+**Résolution.** $2{,}5 = 0 + p \times 4{,}5$, donc $p = 56\,\%$. Liquidités : $1\,295/178{,}7 = 7{,}2$ fois l'obligation. Avec un tel excès, une banque n'est presque jamais en manque : $p$ est proche de $0$, et le taux aussi.
+
+**Résultat.** Le taux directeur ne dirige que si les réserves sont **rares**. Le sont-elles en 2026 ? Un indice dit oui : fin novembre, les banques doivent à la Banque d'Algérie $712 + 270 = 982$ milliards [@BATaux2026], trois fois plus que fin 2024. Un indice dit non : ces mêmes prêts ont rempli leurs comptes. Il faudrait le taux auquel elles se prêtent vraiment. Nous ne l'avons pas trouvé.
+
+Une étude du Fonds monétaire international conclut que le **canal du taux** est assez faible en Algérie, parce que la Banque d'Algérie agit surtout sur les quantités [@PlebaniGbohoui2025]. C'est ce que dit le couloir : loin de la pente, le taux ne compte plus.
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+### Pourrait-elle sauver tout le monde ?
+
+```{=latex}
+\needspace{6\baselineskip}
+```
+
+::: {#exm-bc-tous}
+## Le pire matin du pays
+
+Imaginons que tous les déposants viennent. Avec les nombres de fin 2024 : dépôts $16\,246$, liquidités $1\,295$, crédits à l'économie et à l'État $18\,563$, fonds propres $2\,071$ (chapitre 2). Quel gage faut-il ? Quel taux au plus ? Quelle part des dinars pourrait chercher des devises ?
+:::
+
+**Résolution.** $D - R = 14\,951$. Gage : $14\,951/18\,563 = 81\,\%$. Taux : $2\,071/14\,951 = 14\,\%$ au plus. Devises : $11\,327/14\,951 = 76\,\%$.
+
+**Résultat.** En dinars, oui, sans difficulté, si les crédits sont bons. Un sur cinq ne l'est pas : c'est la vraie faiblesse. En devises, la réserve est grande aujourd'hui. Et l'accès au change est limité par la loi. Le bouclier de l'Algérie n'est pas seulement à la Banque d'Algérie. Il est dans la porte de l'**extérieur**, donc dans le pétrole et le gaz.
+
+::: {.donnees titre="Ce que ces nombres ne disent pas"}
+**Des avoirs en dinars.** Les avoirs extérieurs sont comptés en dinars. Quand le dinar perd de sa valeur, ils montent sans qu'un dollar entre.
+
+**Les « autres postes ».** Ils valent $-7\,488$ milliards en 2024. On y trouve, entre autres, l'argent que l'État laisse à la Banque d'Algérie, et les gains de change. Ils comptent autant que les portes, et le tableau n'en donne pas le détail.
+
+**Deux dates.** Le bilan est de fin 2024, les taux de fin 2026. Nous n'avons pas trouvé de bilan complet plus récent.
+
+**Un matin imaginaire.** L'@exm-bc-tous n'est pas une prévision. C'est une mesure de taille.
+:::
+
+::: {.interpretation}
+**Un pouvoir immense, et deux murs.** Dans sa monnaie, la banque centrale peut tout payer. Elle ne peut pas rendre bon un mauvais crédit. Elle ne peut pas écrire un dollar. Et il y a peut-être un troisième mur. Si elle peut tout payer, pourquoi ne paie-t-elle pas **tout** ?
+:::
+
+
+```{=latex}
+\needspace{42\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-bc-code}
+
+Le premier code refait les calculs à la main, puis relit le bilan de la Banque d'Algérie. Le second fait vivre le couloir : des milliers de soirs, avec des paiements tirés au hasard.
+
+### En R
+
+```{r}
+#| label: bc-calculs-r
+R <- 10; K <- 100; D <- 100; E <- R + K - D
+round(100 * c(gage = (D - R) / K, taux_max = E / (D - R)), 1)
+c(marche = .03, centrale = .05, vente = 1 / .6 - 1) * (D - R)
+couloir <- function(X, m = 10, bas = 1, haut = 5) {
+  p <- pmin(pmax((m - X) / (2 * m), 0), 1)
+  bas + p * (haut - bas)
+}
+couloir(c(-10, 0, 5, 10, 15))
+
+b <- read.csv("../code/banque_algerie_2020_2024.csv")
+portes <- b$exterieur + b$etat + b$banques + b$autres
+round(portes - b$base, 1)                        # presque zéro
+apply(b[, -1], 2, diff)[4, ]                     # l'année 2024
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: bc-couloir-python
+import random
+random.seed(3)
+
+def valeur(X, m=10, bas=1, haut=5, soirs=100000):
+    """ce que rapporte un dinar de plus, en moyenne"""
+    total = 0
+    for _ in range(soirs):
+        fin = X + random.uniform(-m, m)
+        total += haut if fin < 0 else bas
+    return total / soirs
+
+for X in (0, 5, 10, 15):
+    print(f"X = {X:>2} : taux {valeur(X):.2f} %")
+
+def sauver(R, K, D, a, rho):
+    """la banque paie-t-elle tout le monde, même si tous viennent ?"""
+    pret = D - R
+    return a * K >= pret and (1 + rho) * pret <= K
+
+print("Samia     ", sauver(10, 100, 100, .9, .05))
+print("la voisine", sauver(10, 85, 100, 1, 0))
+```
+
+**Lecture.** Le hasard retrouve le couloir : $3$, $2$, puis $1$, et ensuite plus rien ne bouge. Et l'ordinateur donne la même réponse qu'à Londres, en 1866 : oui à l'une, non à l'autre.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-bc-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| D'où vient la base ? | $H = F + G + B + Z$ | toujours | @prp-bc-base |
+| Qui peut-on sauver ? | $a \geq \frac{D-R}{K}$ et $\rho \leq \frac{E}{D-R}$ | crédits bons, mais lents | @thm-bc-preteur |
+| À quel prix ? | $r < \rho < \frac{1}{\ell} - 1$ | trois moyens | @prp-bc-tri |
+| Où est le taux ? | $r = i_b + p\,(i_h - i_b)$ | deux portes ouvertes | @thm-bc-couloir |
+| Où s'arrête-t-elle ? | $X \leq e F/m$ | prix du dollar fixe | @prp-bc-devises |
+
+: Les résultats du chapitre et leurs conditions {#tbl-bc-synthese tbl-colwidths="[25,35,23,17]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- La banque centrale ne peut pas manquer de sa propre monnaie.
+- Elle sauve les banques saines. Aucun taux ne sauve une banque ruinée.
+- Le taux entre banques est une moyenne des deux bords du couloir.
+- Quand les réserves abondent, le taux tombe au plancher.
+- Elle n'écrit pas de dollars.
+:::
+
+**Retour au problème.** Treize heures. La rue est vide. Samia range les sacs. Ils sont presque pleins.
+
+« On ne les a pas utilisés », dit-elle.
+
+« C'est pour cela qu'ils étaient là », répond la directrice.
+
+Lila est entrée avec Karim. Elle a tout regardé. Elle a une question, bien sûr.
+
+« Si Alger peut écrire autant d'argent qu'elle veut, pourquoi elle n'en écrit pas pour tout le monde ? On serait tous riches. »
+
+Personne ne répond. Karim regarde ses étagères. Il y a trente kilos de sucre. Demain, si chacun a deux fois plus d'argent, il y aura toujours trente kilos de sucre.
+
+« Je crois, dit-il lentement, que je changerais mes **étiquettes**. »
+
+**Ce qui n'est pas établi.** Karim a une intuition. Est-elle juste ? Si l'on double la monnaie, double-t-on les prix ? Toujours ? Tout de suite ? Et le sucre, ne pourrait-on pas en produire plus ? C'est l'une des plus vieilles questions de l'économie. C'est le chapitre 4.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-bc-questions}
+
+1. Une banque ordinaire prête $50$ à un client. La base monétaire change-t-elle ?
+2. Pourquoi un camion rempli de billets peut-il arrêter une file sans que l'on ouvre les sacs ?
+3. La banque centrale prête à $0\,\%$ un jour de panique. Quel est le danger ?
+4. Toutes les banques ont beaucoup trop de réserves. La banque centrale baisse son taux directeur. Que se passe-t-il sur le marché ?
+5. Un pays emploie le dollar comme monnaie. Qui peut être le prêteur en dernier ressort ?
+6. Une banque centrale a perdu de l'argent. Peut-elle encore payer en dinars ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Non. Un dépôt apparaît, et les dépôts ne sont pas dans la base.
+2. Les clients venaient par peur de ne pas être payés. Le camion enlève la peur.
+3. Tout le monde emprunte, même ceux qui n'en ont pas besoin. Le prix ne trie plus.
+4. Presque rien. Le taux est déjà au plancher. C'est le taux de dépôt qu'il faut changer.
+5. Personne dans le pays. Il faut des réserves, ou l'accord de quelqu'un d'autre.
+6. Oui. Elle écrit sa monnaie. Mais si elle le fait trop, cette monnaie vaudra moins : chapitres 4 et 5.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-bc-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-bc-t1}
+## Rendre détruit
+
+Montrer que la base baisse de $X$ quand une banque rend $X$ à la banque centrale. Et l'intérêt ?
+:::
+
+**Solution.** $B$ baisse de $X$, et les réserves aussi. L'intérêt baisse encore les réserves : il va dans $Z$, comme bénéfice de la banque centrale.
+
+::: {#exr-bc-t2}
+## Le jour des salaires
+
+L'État a de l'argent sur son compte à la banque centrale. Il paie $S$ de salaires. Montrer que la base monte de $S$.
+:::
+
+**Solution.** Ce compte est une dette de la banque centrale qui n'est pas dans $H$ : il est dans $Z$, avec le signe moins. Il baisse de $S$, donc $Z$ monte de $S$, et $H$ aussi. Les réserves des banques montent.
+
+::: {#exr-bc-t3}
+## Un gage trop petit
+
+La banque centrale n'accepte que la part $a < (D - R)/K$. Quelle part $w$ des déposants la banque peut-elle payer sans vendre ?
+:::
+
+**Solution.** $w D \leq R + a K$, soit $w \leq (R + a K)/D$. Avec $a = 0{,}6$, on retrouve pour Samia $70\,\%$.
+
+::: {#exr-bc-t4}
+## Aider sans rien perdre
+
+Montrer que, sous les conditions du @thm-bc-preteur, la banque centrale est toujours remboursée, intérêt compris.
+:::
+
+**Solution.** La banque reçoit $K$ et doit au plus $(1 + \rho)\,(D - R) \leq K$. Sauver une banque saine ne coûte rien à l'État. Il y gagne même $\rho\,(D - R)$.
+
+::: {#exr-bc-t5}
+## La probabilité du soir
+
+Démontrer que $p = (m - X)/(2m)$ quand le paiement du soir est tiré au hasard entre $-m$ et $m$.
+:::
+
+**Solution.** On est en manque si le paiement est plus petit que $-X$. Cet intervalle, de $-m$ à $-X$, a pour longueur $m - X$, sur une longueur totale de $2m$.
+
+::: {#exr-bc-t6}
+## Un couloir plus large
+
+On élargit le couloir de la même quantité $c$ en haut et en bas. Montrer que $r$ ne change pas si $p = 1/2$. Que se passe-t-il si $p < 1/2$ ?
+:::
+
+**Solution.** $r = i_b - c + p\,(i_h - i_b + 2c)$ : il change de $c\,(2p - 1)$. Nul si $p = 1/2$. Négatif si $p < 1/2$ : le taux s'éloigne du milieu.
+
+::: {#exr-bc-t7}
+## Combien de réserves ?
+
+La banque centrale veut le taux $r^{*}$. Montrer qu'elle doit laisser $X = m\left(1 - 2\,\dfrac{r^{*} - i_b}{i_h - i_b}\right)$.
+:::
+
+**Solution.** Il faut $p = (r^{*} - i_b)/(i_h - i_b)$, et $X = m - 2 m p$. Au milieu du couloir, $X = 0$.
+
+::: {#exr-bc-t8}
+## Le taux maximal
+
+Montrer que le taux le plus haut qui sauve encore la banque augmente quand elle garde plus de réserves, les fonds propres et les dépôts étant fixes.
+:::
+
+**Solution.** $E/(D - R)$ augmente avec $R$. Une banque prudente peut payer plus cher, parce qu'elle a moins à emprunter.
+
+::: {#exr-bc-t9}
+## Laisser filer le dollar
+
+Elle n'a pas assez de dollars, et laisse le prix monter à $e'$. Quel prix permet de prêter $X$ ?
+:::
+
+**Solution.** $m X \leq e' F$, donc $e' \geq m X/F$. Dans l'@exm-bc-devises : $45/2 = 22{,}5$ dinars au lieu de $15$. Le dinar perd un tiers de sa valeur.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-bc-n1}
+## Une base
+
+$F = 50$, $G = 30$, $B = 20$, $Z = -10$. Calculer $H$.
+:::
+
+**Solution.** $90$.
+
+::: {#exr-bc-n2}
+## Deux opérations
+
+Elle prête $15$ aux banques et achète pour $5$ de devises. Que devient $H$ ?
+:::
+
+**Solution.** $90 + 15 + 5 = 110$.
+
+::: {#exr-bc-n3}
+## Peut-on la sauver ?
+
+$R = 8$, $K = 92$, $D = 90$. Calculer $E$, le gage nécessaire et le taux maximal.
+:::
+
+**Solution.** $E = 10$. Gage : $82/92 = 89\,\%$. Taux : $10/82 = 12\,\%$.
+
+::: {#exr-bc-n4}
+## La facture
+
+La même banque emprunte tout ce qu'il lui faut à $6\,\%$. Que reste-t-il de ses fonds propres ?
+:::
+
+**Solution.** $0{,}06 \times 82 = 4{,}9$. Il reste $5{,}1$.
+
+::: {#exr-bc-n5}
+## Un autre couloir
+
+De $2\,\%$ à $6\,\%$, avec $p = 30\,\%$. Quel est le taux ?
+:::
+
+**Solution.** $2 + 0{,}3 \times 4 = 3{,}2\,\%$.
+
+::: {#exr-bc-n6}
+## Des réserves qui manquent
+
+Même couloir, $m = 20$, $X = -4$. Calculer $p$ et $r$.
+:::
+
+**Solution.** $p = 24/40 = 0{,}6$ et $r = 4{,}4\,\%$.
+
+::: {#exr-bc-n7}
+## Viser cinq pour cent
+
+Même couloir, $m = 20$. Combien de réserves faut-il laisser pour avoir $5\,\%$ ?
+:::
+
+**Solution.** $p = 0{,}75$ ; $X = 20 - 30 = -10$. Il faut en retirer.
+
+::: {#exr-bc-n8}
+## Trois dollars
+
+$F = 3$, $e = 20$, $m = 40\,\%$. Combien peut-elle prêter au plus ? De combien monte alors la base ?
+:::
+
+**Solution.** $60/0{,}4 = 150$, et la base monte de $90$.
+
+::: {#exr-bc-n9}
+## L'année 2023
+
+Avec le @tbl-bc-algerie, de combien monte la base en 2023 ? Par quelles portes ?
+:::
+
+**Solution.** $9\,478 - 9\,219 = 259$. Extérieur : $+757$. État : $-942$. Banques : $-5$. Reste : $+449$. L'État a remboursé.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-bc-s1}
+## Sujet A : une nuit à la banque centrale
+
+(Nombres fictifs.) Une banque a $R = 5$, $K = 75$, $D = 70$. Un bruit court.
+
+1. Calculer ses fonds propres. Avec $\ell = 0{,}5$, calculer le seuil de la panique (chapitre 2).
+2. Quel gage et quel taux au plus permettent de la sauver, quoi qu'il arrive ?
+3. On prête à $4\,\%$ tout ce qu'il faut. Que lui coûte la nuit ?
+4. Le couloir va de $1$ à $4\,\%$, et $p = 1/3$. Quel est le taux entre banques ? Le taux de $4\,\%$ trie-t-il ?
+5. Démontrer le théorème « Qui peut être sauvé ».
+:::
+
+**Solution.**
+
+1. $E = 10$ ; $w^{*} = 5/70 + 10/70 = 21\,\%$.
+2. $65/75 = 87\,\%$ et $10/65 = 15\,\%$.
+3. $0{,}04 \times 65 = 2{,}6$.
+4. $2\,\%$. Oui : $2 < 4 < 100$.
+5. C'est la preuve du @thm-bc-preteur.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-bc-s2}
+## Sujet B : commenter quatre phrases
+
+Quatre phrases, notées de a à d. Phrase a : « La banque centrale doit toujours sauver une banque. » Phrase b : « Baisser le taux directeur fait toujours baisser le taux entre banques. » Phrase c : « Une banque centrale peut faire faillite, comme les autres. » Phrase d : « En 2024, la Banque d'Algérie a prêté beaucoup aux banques. »
+
+1. Corriger la phrase a avec le signe de $E$.
+2. Dans quel cas la phrase b est-elle fausse ?
+3. Discuter la phrase c : dans quelle monnaie ?
+4. Corriger la phrase d avec le tableau.
+5. Démontrer le théorème du couloir.
+:::
+
+**Solution.**
+
+1. Elle peut sauver celle dont les fonds propres sont positifs. Pour les autres, elle ne fait que payer les pertes.
+2. Quand les réserves abondent, le taux est déjà au plancher.
+3. Elle paie toujours dans la sienne. Elle peut manquer de devises, et l'on peut perdre confiance dans sa monnaie.
+4. C'est l'inverse : ses prêts sont passés de $1\,632$ à $333$ milliards. C'est à l'État qu'elle a prêté davantage.
+5. C'est la preuve du @thm-bc-couloir.
