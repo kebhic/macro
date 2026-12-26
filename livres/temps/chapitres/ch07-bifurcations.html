@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,56 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-bi" id="toc-ouverture-bi" class="nav-link active" data-scroll-target="#ouverture-bi">Le problème : un poisson de plus</a></li>
+  <li><a href="#sec-bi-pli" id="toc-sec-bi-pli" class="nav-link" data-scroll-target="#sec-bi-pli"><span class="header-section-number">7.1</span> Le pli : un bol disparaît</a>
+  <ul class="collapse">
+  <li><a href="#tourner-un-bouton" id="toc-tourner-un-bouton" class="nav-link" data-scroll-target="#tourner-un-bouton"><span class="header-section-number">7.1.1</span> Tourner un bouton</a></li>
+  <li><a href="#le-théorème" id="toc-le-théorème" class="nav-link" data-scroll-target="#le-théorème"><span class="header-section-number">7.1.2</span> Le théorème</a></li>
+  <li><a href="#avant-la-chute-on-ralentit" id="toc-avant-la-chute-on-ralentit" class="nav-link" data-scroll-target="#avant-la-chute-on-ralentit"><span class="header-section-number">7.1.3</span> Avant la chute, on ralentit</a></li>
+  </ul></li>
+  <li><a href="#sec-bi-retour" id="toc-sec-bi-retour" class="nav-link" data-scroll-target="#sec-bi-retour"><span class="header-section-number">7.2</span> Le retour coûte plus cher que l’aller</a>
+  <ul class="collapse">
+  <li><a href="#fermer-la-porte-après" id="toc-fermer-la-porte-après" class="nav-link" data-scroll-target="#fermer-la-porte-après"><span class="header-section-number">7.2.1</span> Fermer la porte après</a></li>
+  <li><a href="#deux-bols-pour-une-même-nouvelle" id="toc-deux-bols-pour-une-même-nouvelle" class="nav-link" data-scroll-target="#deux-bols-pour-une-même-nouvelle"><span class="header-section-number">7.2.2</span> Deux bols pour une même nouvelle</a></li>
+  </ul></li>
+  <li><a href="#sec-bi-boucle" id="toc-sec-bi-boucle" class="nav-link" data-scroll-target="#sec-bi-boucle"><span class="header-section-number">7.3</span> La naissance d’une boucle</a>
+  <ul class="collapse">
+  <li><a href="#quand-le-foyer-change-de-sens" id="toc-quand-le-foyer-change-de-sens" class="nav-link" data-scroll-target="#quand-le-foyer-change-de-sens"><span class="header-section-number">7.3.1</span> Quand le foyer change de sens</a></li>
+  <li><a href="#la-machine-de-kaldor" id="toc-la-machine-de-kaldor" class="nav-link" data-scroll-target="#la-machine-de-kaldor"><span class="header-section-number">7.3.2</span> La machine de Kaldor</a></li>
+  </ul></li>
+  <li><a href="#sec-bi-double" id="toc-sec-bi-double" class="nav-link" data-scroll-target="#sec-bi-double"><span class="header-section-number">7.4</span> La danse qui se dédouble</a>
+  <ul class="collapse">
+  <li><a href="#la-règle-dune-seule-ligne" id="toc-la-règle-dune-seule-ligne" class="nav-link" data-scroll-target="#la-règle-dune-seule-ligne"><span class="header-section-number">7.4.1</span> La règle d’une seule ligne</a></li>
+  </ul></li>
+  <li><a href="#sec-bi-alarme" id="toc-sec-bi-alarme" class="nav-link" data-scroll-target="#sec-bi-alarme"><span class="header-section-number">7.5</span> L’alarme sonne-t-elle avant ?</a>
+  <ul class="collapse">
+  <li><a href="#une-idée-simple-et-belle" id="toc-une-idée-simple-et-belle" class="nav-link" data-scroll-target="#une-idée-simple-et-belle"><span class="header-section-number">7.5.1</span> Une idée simple et belle</a></li>
+  <li><a href="#lessayer-là-où-lon-connaît-la-réponse" id="toc-lessayer-là-où-lon-connaît-la-réponse" class="nav-link" data-scroll-target="#lessayer-là-où-lon-connaît-la-réponse"><span class="header-section-number">7.5.2</span> L’essayer là où l’on connaît la réponse</a></li>
+  </ul></li>
+  <li><a href="#sec-bi-algerie" id="toc-sec-bi-algerie" class="nav-link" data-scroll-target="#sec-bi-algerie"><span class="header-section-number">7.6</span> Application : avant 1990</a>
+  <ul class="collapse">
+  <li><a href="#un-basculement-et-vingt-ans-pour-le-voir-venir" id="toc-un-basculement-et-vingt-ans-pour-le-voir-venir" class="nav-link" data-scroll-target="#un-basculement-et-vingt-ans-pour-le-voir-venir"><span class="header-section-number">7.6.1</span> Un basculement, et vingt ans pour le voir venir</a></li>
+  </ul></li>
+  <li><a href="#sec-bi-code" id="toc-sec-bi-code" class="nav-link" data-scroll-target="#sec-bi-code"><span class="header-section-number">7.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">7.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">7.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-bi-synthese" id="toc-sec-bi-synthese" class="nav-link" data-scroll-target="#sec-bi-synthese"><span class="header-section-number">7.8</span> Synthèse</a></li>
+  <li><a href="#sec-bi-questions" id="toc-sec-bi-questions" class="nav-link" data-scroll-target="#sec-bi-questions"><span class="header-section-number">7.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-bi-exercices" id="toc-sec-bi-exercices" class="nav-link" data-scroll-target="#sec-bi-exercices"><span class="header-section-number">7.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">7.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">7.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">7.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +315,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Bifurcations</span></h1>
+<h1 class="title"><span id="sec-bi" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Bifurcations</span></span></h1>
 </div>
 
 
@@ -200,10 +332,872 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Un réglage change d’un rien, et tout bascule. Pourquoi ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Hier, un poisson de plus ne changeait rien. Aujourd’hui, il change tout. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-bi" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-bi">Le problème : un poisson de plus</h2>
+<p>Chaque printemps, Da Arezki, le garde du lac, compte les poissons. Puis la commune décide combien l’on peut en pêcher.</p>
+<p>« Trente-deux », dit-elle une année. Il y a <span class="math inline">\(800\)</span> poissons.</p>
+<p>Puis trente-six. Puis quarante. Le lac baisse un peu. Personne ne s’inquiète. Quarante-quatre. Quarante-huit. Il reste <span class="math inline">\(600\)</span> poissons. « Vous voyez, dit le maire. On pêche moitié plus, et le lac n’a perdu qu’un quart. »</p>
+<p>Alors on passe à cinquante et un.</p>
+<p>Lila regarde l’eau. Elle ne voit rien de spécial.</p>
+<p>Des années plus tard, il n’y a plus un seul poisson.</p>
+<blockquote class="blockquote">
+<p><strong>Un réglage change d’un rien, et tout bascule. Pourquoi ? Et pouvait-on le voir venir ?</strong></p>
+</blockquote>
+<p>La réponse courte : quand on tourne un réglage, le bol et le toit du chapitre 6 <strong>bougent</strong>. Un jour, ils se rencontrent, et ils disparaissent ensemble. Ce jour-là s’appelle une <strong>bifurcation</strong>. Ce chapitre en montre trois : le bol qui disparaît, la boucle qui naît, la danse qui se dédouble. Puis il pose la question du garde : y a-t-il un signe avant la chute ?</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le lac.</strong> <span class="math inline">\(\dot P = 0{,}2\,P\,(1 - P/1\,000) - h\)</span>, où <span class="math inline">\(h\)</span> est la pêche permise, en poissons par an.</p>
+<p><strong>La confiance.</strong> Des clients font confiance à une banque, ou non : <span class="math inline">\(\dot x = \mu + x - x^3\)</span>. <span class="math inline">\(x\)</span> est la confiance, <span class="math inline">\(\mu\)</span> les nouvelles.</p>
+<p><strong>Les machines.</strong> Une ville : <span class="math inline">\(\dot y = m\,y - y^3 - k\)</span> et <span class="math inline">\(\dot k = y\)</span>. <span class="math inline">\(y\)</span> est l’écart des ventes à leur niveau normal, <span class="math inline">\(k\)</span> celui des machines, <span class="math inline">\(m\)</span> l’élan.</p>
+<p><strong>Les oignons.</strong> La part du champ semée en oignons suit <span class="math inline">\(x_{t+1} = r\,x_t\,(1 - x_t)\)</span>.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-bi-algerie" class="quarto-xref"><span>section 7.6</span></a> emploie la hausse des prix en Algérie, de 1970 à 1997.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> Le signe de la pente dit si un point calme est un bol ou un toit. Avec deux grandeurs, on regarde <span class="math inline">\(T\)</span> et <span class="math inline">\(D\)</span>. Si la pente est nulle, ou si <span class="math inline">\(T = 0\)</span>, la loupe ne voit rien. C’est là que tout arrive.</p>
+<p><strong>Les moyens du chapitre.</strong> La dérivée, la courbe en S de Verhulst, une équation du second degré.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés. Deux théorèmes plus généraux, celui de Hopf et celui de Poincaré et Bendixson, sont cités sans preuve.</p>
+<p>La <a href="#fig-bi-carte" class="quarto-xref">figure&nbsp;<span>7.1</span></a> donne le plan.</p>
+<div id="fig-bi-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bi-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/15cc5a22b8.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bi-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Carte du chapitre. D’un poisson de plus à une alarme.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1885</span> <span class="lieu">Paris</span>
+</div>
+<p>Henri Poincaré étudie une masse d’eau qui tourne. Quand elle tourne plus vite, une forme calme se partage en deux. Il parle de <strong>bifurcation</strong> <span class="citation" data-cites="Poincare1885">(<a href="../references.html#ref-Poincare1885" role="doc-biblioref">Poincaré, 1885</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1940</span> <span class="lieu">Angleterre</span>
+</div>
+<p>Nicholas Kaldor plie une droite en forme de S, et l’économie se met à tourner <strong>toute seule</strong> <span class="citation" data-cites="Kaldor1940">(<a href="../references.html#ref-Kaldor1940" role="doc-biblioref">Kaldor, 1940</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1942</span> <span class="lieu">Leipzig</span>
+</div>
+<p>Eberhard Hopf démontre comment une <strong>boucle</strong> naît d’un point calme, avec autant de grandeurs que l’on veut <span class="citation" data-cites="Hopf1942">(<a href="../references.html#ref-Hopf1942" role="doc-biblioref">Hopf, 1942</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1976</span> <span class="lieu">Cambridge</span>
+</div>
+<p>Robert May montre qu’une règle d’une seule ligne peut paraître aussi folle que le <strong>hasard</strong> <span class="citation" data-cites="May1976">(<a href="../references.html#ref-May1976" role="doc-biblioref">May, 1976</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2009</span> <span class="lieu">Wageningue</span>
+</div>
+<p>Marten Scheffer et ses collègues cherchent des signes d’alarme : avant de basculer, un système <strong>ralentit</strong> <span class="citation" data-cites="SchefferEtAl2009">(<a href="../references.html#ref-SchefferEtAl2009" role="doc-biblioref">Scheffer et al., 2009</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-bi-pli" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-bi-pli"><span class="header-section-number">7.1</span> Le pli : un bol disparaît</h2>
+<section id="tourner-un-bouton" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="tourner-un-bouton"><span class="header-section-number">7.1.1</span> Tourner un bouton</h3>
+<div id="def-bi-bifurcation" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 7.1 (Bifurcation)</strong></span> Soit <span class="math inline">\(\dot x = f(x, \mu)\)</span>, où <span class="math inline">\(\mu\)</span> est un réglage. Une valeur <span class="math inline">\(\mu_0\)</span> est une <strong>bifurcation</strong> si le dessin change de nature quand <span class="math inline">\(\mu\)</span> la traverse : des points calmes naissent, disparaissent, ou changent de camp.</p>
+</div>
+<div id="exm-bi-lac" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.1 (Le lac, année après année)</strong></span> (Le fil rouge.) Trouver les points calmes du lac pour une pêche <span class="math inline">\(h\)</span>. Que se passe-t-il à <span class="math inline">\(32\)</span> ? à <span class="math inline">\(48\)</span> ? à <span class="math inline">\(50\)</span> ? à <span class="math inline">\(51\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(0{,}2\,P\,(1 - P/1\,000) = h\)</span> donne <span class="math inline">\(P = 500\,\bigl(1 \pm \sqrt{1 - h/50}\bigr)\)</span>. La pente au point du haut est <span class="math inline">\(-0{,}2\,\sqrt{1 - h/50}\)</span>.</p>
+<div id="tbl-bi-lac" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[18,17,17,22,26]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bi-lac-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;7.1: Le bol et le toit se rapprochent
+</figcaption>
+<div aria-describedby="tbl-bi-lac-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 22%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Pêche <span class="math inline">\(h\)</span></th>
+<th style="text-align: right;">Le bol</th>
+<th style="text-align: right;">Le toit</th>
+<th style="text-align: right;">Pente du bol</th>
+<th style="text-align: right;">Moitié de l’écart</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(800\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5{,}8\)</span> ans</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(42\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(700\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(300\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}08\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8{,}7\)</span> ans</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(48\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(600\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(400\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}04\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17{,}3\)</span> ans</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(49{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(550\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(450\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34{,}7\)</span> ans</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">jamais</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> À <span class="math inline">\(50\)</span>, ils se touchent. À <span class="math inline">\(51\)</span>, il n’y a plus de point calme du tout : quoi que l’on fasse, le lac se vide. Regardez la dernière colonne. Le nombre de poissons baisse doucement, et rassure. Mais le retour, lui, devient de plus en plus <strong>lent</strong> (<a href="#fig-bi-lac" class="quarto-xref">figure&nbsp;<span>7.2</span></a>).</p>
+<div id="fig-bi-lac" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bi-lac-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/eb28b99297.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bi-lac-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: Le lac, vu par son bouton. En trait plein, les bols. En pointillé, les toits. À droite du pli, plus rien.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="le-théorème" class="level3" data-number="7.1.2">
+<h3 data-number="7.1.2" class="anchored" data-anchor-id="le-théorème"><span class="header-section-number">7.1.2</span> Le théorème</h3>
+<div id="thm-bi-pli" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 7.1 (Le pli)</strong></span> Soit <span class="math inline">\(f(x, \mu)\)</span>, deux fois dérivable, de dérivées continues. En <span class="math inline">\((0, 0)\)</span>, on suppose <span class="math inline">\(f = 0\)</span>, <span class="math inline">\(\partial f/\partial x = 0\)</span>, <span class="math inline">\(\partial f/\partial \mu &lt; 0\)</span> et <span class="math inline">\(\partial^2 f/\partial x^2 &lt; 0\)</span>. Alors, tout près de <span class="math inline">\((0,0)\)</span> :</p>
+<ol type="1">
+<li>si <span class="math inline">\(\mu &lt; 0\)</span>, il y a deux points calmes, un bol en haut et un toit en bas ;</li>
+<li>si <span class="math inline">\(\mu = 0\)</span>, il n’y en a qu’un ;</li>
+<li>si <span class="math inline">\(\mu &gt; 0\)</span>, il n’y en a aucun.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Comme <span class="math inline">\(\partial f/\partial \mu \neq 0\)</span>, le théorème des fonctions implicites donne les points calmes sous la forme <span class="math inline">\(\mu = m(x)\)</span>, avec <span class="math inline">\(m(0) = 0\)</span>. L’astuce est là : on ne cherche pas <span class="math inline">\(x\)</span> selon <span class="math inline">\(\mu\)</span>, mais <span class="math inline">\(\mu\)</span> selon <span class="math inline">\(x\)</span>.</p>
+<p>On dérive <span class="math inline">\(f(x, m(x)) = 0\)</span> : <span class="math display">\[\frac{\partial f}{\partial x} + \frac{\partial f}{\partial \mu}\,m'(x) = 0 . \qquad (*)\]</span> En <span class="math inline">\(0\)</span>, cela donne <span class="math inline">\(m'(0) = 0\)</span>. On dérive encore, en <span class="math inline">\(0\)</span> : <span class="math inline">\(m''(0) = -\dfrac{\partial^2 f/\partial x^2}{\partial f/\partial \mu} &lt; 0\)</span>. Donc <span class="math inline">\(m\)</span> a un <strong>sommet</strong> en <span class="math inline">\(0\)</span> : elle monte jusqu’à <span class="math inline">\(0\)</span>, puis redescend. Une ligne horizontale, à <span class="math inline">\(\mu\)</span> constant, la coupe deux fois en dessous du sommet, une fois au sommet, jamais au-dessus.</p>
+<p>Pour la nature des points, on relit <span class="math inline">\((*)\)</span> : <span class="math inline">\(\dfrac{\partial f}{\partial x} = -\dfrac{\partial f}{\partial \mu}\,m'(x)\)</span> a le signe de <span class="math inline">\(m'(x)\)</span>. À droite du sommet, <span class="math inline">\(m' &lt; 0\)</span> : la pente est négative, c’est un bol. À gauche, c’est un toit.</p>
+</div>
+<p>Les deux signes choisis sont ceux du lac : pêcher plus fait baisser le lac, et la courbe est bombée. Avec d’autres signes, on retourne le dessin, et rien d’autre ne change.</p>
+</section>
+<section id="avant-la-chute-on-ralentit" class="level3" data-number="7.1.3">
+<h3 data-number="7.1.3" class="anchored" data-anchor-id="avant-la-chute-on-ralentit"><span class="header-section-number">7.1.3</span> Avant la chute, on ralentit</h3>
+<div id="prp-bi-lenteur" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 7.1 (Le ralentissement)</strong></span> Dans le théorème du pli, quand <span class="math inline">\(\mu &lt; 0\)</span> s’approche de <span class="math inline">\(0\)</span>, la pente au bol vaut environ <span class="math display">\[-\sqrt{2\,\left|\frac{\partial f}{\partial \mu}\right|\,\left|\frac{\partial^2 f}{\partial x^2}\right|\,|\mu|} ,\]</span> et tend donc vers zéro. Le temps pour diviser un écart par deux devient aussi long que l’on veut.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Près du sommet, <span class="math inline">\(\mu = m(x) \approx \frac12 m''(0)\,x^2\)</span>, donc <span class="math inline">\(x \approx \sqrt{2\,|\mu|/|m''(0)|}\)</span> au bol, avec <span class="math inline">\(|m''(0)| = \left|\dfrac{\partial^2 f/\partial x^2}{\partial f/\partial \mu}\right|\)</span>. Et la pente au bol vaut environ <span class="math inline">\(\dfrac{\partial^2 f}{\partial x^2}\,x\)</span>. On remplace <span class="math inline">\(x\)</span>. Le temps du <a href="ch06-stabilite.html#thm-sl-pente" class="quarto-xref">théorème&nbsp;<span>6.1</span></a> est <span class="math inline">\(\ln 2\)</span> divisé par cette pente.</p>
+</div>
+<p>Pour le lac, <span class="math inline">\(\mu = h - 50\)</span>, et les deux dérivées valent <span class="math inline">\(-1\)</span> et <span class="math inline">\(-0{,}0004\)</span>. Avec <span class="math inline">\(h = 32\)</span> : <span class="math inline">\(\sqrt{2 \times 0{,}0004 \times 18} = 0{,}12\)</span>. C’est bien la première ligne du tableau.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Le lac fantôme.</strong> À <span class="math inline">\(51\)</span>, il n’y a plus de bol. Pourtant, à <span class="math inline">\(500\)</span> poissons, le lac perd à peine <strong>un</strong> poisson la première année, et <strong>dix</strong> en dix ans. Il faut un siècle pour le vider. Celui qui visite le lac pendant ces dix ans dira : « Tout est calme ici. »</p>
+<p>La chute la plus dangereuse ne fait pas de bruit. Le bol n’est plus là, mais sa place retient encore un peu la bille.</p>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+La morue de Terre-Neuve
+</div>
+<p><strong>La pêche.</strong> Au large de Terre-Neuve, au Canada, on a pêché la morue pendant près de cinq siècles.</p>
+<p><strong>La chute.</strong> Le 2 juillet 1992, le gouvernement ferme la pêche. Les stocks avaient été mal estimés, et les quotas étaient trop hauts. Les morues en âge de se reproduire ne sont plus qu’un <strong>centième</strong> de leur plus haut niveau estimé.</p>
+<p><strong>Le retour.</strong> On pensait attendre deux ans. On a attendu trente-deux ans, avec seulement une petite pêche surveillée. En 2024, la fermeture est levée, avec <span class="math inline">\(18\,000\)</span> tonnes permises. Et les scientifiques du ministère disaient alors que le stock ne grandissait plus depuis 2016.</p>
+<p><strong>Ce qui se discute.</strong> Était-ce un pli ? Peut-être. L’eau a changé, et les petits poissons que mange la morue aussi. Avec une seule histoire, on ne peut pas séparer les causes.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="EncyclopedieMorue">Berry et Poulin (<a href="../references.html#ref-EncyclopedieMorue" role="doc-biblioref">2020</a>)</span> et <span class="citation" data-cites="CanadaMorue2024">Pêches et Océans Canada (<a href="../references.html#ref-CanadaMorue2024" role="doc-biblioref">2024</a>)</span> ; sur la prudence des scientifiques, <span class="citation" data-cites="CBCMorue2024">CBC News (<a href="../references.html#ref-CBCMorue2024" role="doc-biblioref">2024</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-bi-retour" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-bi-retour"><span class="header-section-number">7.2</span> Le retour coûte plus cher que l’aller</h2>
+<section id="fermer-la-porte-après" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="fermer-la-porte-après"><span class="header-section-number">7.2.1</span> Fermer la porte après</h3>
+<p>Le maire comprend. « Revenons à trente-deux, dit-il. Avec trente-deux, il y avait <span class="math inline">\(800\)</span> poissons. »</p>
+<div id="exm-bi-fermer" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.2 (Trop tard ?)</strong></span> (Le fil rouge.) Il reste <span class="math inline">\(100\)</span> poissons. On revient à <span class="math inline">\(h = 32\)</span>. Que se passe-t-il ? Quelle pêche faut-il permettre pour que le lac remonte ?</p>
+</div>
+<p><strong>Résolution.</strong> À <span class="math inline">\(100\)</span> poissons, il naît <span class="math inline">\(0{,}2 \times 100 \times 0{,}9 = 18\)</span> poissons de plus qu’il n’en meurt. On en pêche <span class="math inline">\(32\)</span> : on perd <span class="math inline">\(14\)</span> poissons par an.</p>
+<p><strong>Résultat.</strong> Le lac continue de se vider. Il faut descendre <strong>sous</strong> <span class="math inline">\(18\)</span>. Le même réglage, trente-deux, donnait <span class="math inline">\(800\)</span> poissons à l’aller, et n’en donne aucun au retour. Le lac se souvient du chemin.</p>
+</section>
+<section id="deux-bols-pour-une-même-nouvelle" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="deux-bols-pour-une-même-nouvelle"><span class="header-section-number">7.2.2</span> Deux bols pour une même nouvelle</h3>
+<p>Passons à la banque de Nadia. La confiance se nourrit d’elle-même : on a confiance quand les autres ont confiance. Mais elle ne monte pas jusqu’au ciel. C’est <span class="math inline">\(\dot x = \mu + x - x^3\)</span>.</p>
+<div id="prp-bi-memoire" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 7.2 (La mémoire du chemin)</strong></span> Soit <span class="math inline">\(\mu_c = \dfrac{2}{3\sqrt3} \approx 0{,}385\)</span>.</p>
+<ol type="1">
+<li>Si <span class="math inline">\(|\mu| &lt; \mu_c\)</span>, il y a <strong>deux bols</strong>, un haut et un bas, séparés par un toit.</li>
+<li>En partant du bol du haut, si <span class="math inline">\(\mu\)</span> baisse lentement, on y reste jusqu’à <span class="math inline">\(-\mu_c\)</span>. Puis on tombe dans le bol du bas.</li>
+<li>Pour remonter, il ne suffit pas de revenir à <span class="math inline">\(-\mu_c\)</span>. Il faut aller jusqu’à <span class="math inline">\(+\mu_c\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Les points calmes sont donnés par <span class="math inline">\(\mu = x^3 - x\)</span>. Cette courbe monte, descend, puis monte : ses sommets sont en <span class="math inline">\(x = \mp 1/\sqrt3\)</span>, où elle vaut <span class="math inline">\(\pm\mu_c\)</span>. Une ligne <span class="math inline">\(\mu\)</span> constante la coupe donc trois fois si <span class="math inline">\(|\mu| &lt; \mu_c\)</span>, une fois si <span class="math inline">\(|\mu| &gt; \mu_c\)</span>.</p>
+<p>La pente de la règle est <span class="math inline">\(1 - 3x^2\)</span> : négative si <span class="math inline">\(|x| &gt; 1/\sqrt3\)</span> (les deux branches du dehors, des bols), positive entre les deux (un toit).</p>
+<p>La branche du haut n’existe que pour <span class="math inline">\(\mu \geq -\mu_c\)</span>, et celle du bas pour <span class="math inline">\(\mu \leq \mu_c\)</span>. Chacune finit par un pli. Tant que sa branche existe, le bol retient la bille. Quand elle finit, il ne reste que l’autre bol.</p>
+</div>
+<div id="fig-bi-retour" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bi-retour-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/75328e02e7.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bi-retour-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.3: On tombe à gauche. On remonte à droite. Entre les deux, la même nouvelle donne deux banques différentes.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que cela change pour un ministre.</strong> Sans mémoire, une erreur se répare en l’annulant. Avec deux bols, elle se répare en payant <strong>plus</strong>. C’est vrai, dans ce modèle, d’une confiance perdue et d’un lac vidé. Savoir si c’est vrai d’un pays, c’est une autre question : il faut des données, et le chapitre 6 nous a montré combien il en faut.</p>
+</div>
+</section>
+</section>
+<section id="sec-bi-boucle" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-bi-boucle"><span class="header-section-number">7.3</span> La naissance d’une boucle</h2>
+<section id="quand-le-foyer-change-de-sens" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="quand-le-foyer-change-de-sens"><span class="header-section-number">7.3.1</span> Quand le foyer change de sens</h3>
+<p>Avec deux grandeurs, un point calme peut perdre son calme sans rencontrer personne. Le foyer aspirait, il se met à pousser. Où va-t-on alors ? Le plus simple des exemples se calcule jusqu’au bout.</p>
+<div id="thm-bi-boucle" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 7.2 (Une boucle naît)</strong></span> Soit, avec <span class="math inline">\(r^2 = x^2 + y^2\)</span> : <span class="math display">\[\dot x = \mu\,x - y - x\,r^2, \qquad \dot y = x + \mu\,y - y\,r^2 .\]</span></p>
+<ol type="1">
+<li>Si <span class="math inline">\(\mu \leq 0\)</span>, tous les chemins vont au point calme <span class="math inline">\((0, 0)\)</span>.</li>
+<li>Si <span class="math inline">\(\mu &gt; 0\)</span>, le point calme est instable. Le cercle de rayon <span class="math inline">\(\sqrt\mu\)</span> est une boucle, parcourue en <span class="math inline">\(2\pi\)</span>. Et <strong>tous</strong> les autres chemins vont vers elle, du dedans comme du dehors.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Soit <span class="math inline">\(\rho = r^2\)</span>. Alors <span class="math inline">\(\dot\rho = 2x\,\dot x + 2y\,\dot y = 2\,\rho\,(\mu - \rho)\)</span> : c’est l’équation de Verhulst du chapitre 3. L’angle <span class="math inline">\(\theta\)</span> vérifie <span class="math inline">\(r^2\,\dot\theta = x\,\dot y - y\,\dot x = r^2\)</span> : il avance de <span class="math inline">\(1\)</span> par unité de temps, toujours.</p>
+<p><em>Si <span class="math inline">\(\mu &gt; 0\)</span>.</em> La solution est <span class="math inline">\(\rho = \dfrac{\mu}{1 + (\mu/\rho_0 - 1)\,e^{-2\mu t}}\)</span>. Elle tend vers <span class="math inline">\(\mu\)</span>, quel que soit <span class="math inline">\(\rho_0 &gt; 0\)</span>. Et si <span class="math inline">\(\rho_0 = \mu\)</span>, elle ne bouge pas : c’est la boucle.</p>
+<p><em>Si <span class="math inline">\(\mu &lt; 0\)</span>.</em> <span class="math inline">\(\dot\rho \leq 2\mu\,\rho\)</span>, donc <span class="math inline">\(\rho \leq \rho_0\,e^{2\mu t}\)</span>, qui tend vers zéro. <em>Si <span class="math inline">\(\mu = 0\)</span></em>, <span class="math inline">\(\rho = \dfrac{\rho_0}{1 + 2\rho_0\,t}\)</span> tend vers zéro aussi, lentement.</p>
+</div>
+<p>La boucle naît toute petite, puis grandit comme <span class="math inline">\(\sqrt\mu\)</span>. Hopf a démontré que cet exemple n’est pas un hasard : si <span class="math inline">\(T\)</span> change de signe en gardant <span class="math inline">\(D &gt; 0\)</span>, une boucle naît presque toujours. Nous citons son théorème sans le démontrer <span class="citation" data-cites="Hopf1942">(<a href="../references.html#ref-Hopf1942" role="doc-biblioref">Hopf, 1942</a>)</span>.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+HP
+</div>
+<div class="p-nom">
+Henri Poincaré
+</div>
+<div class="p-dates">
+1854–1912
+</div>
+<div class="p-lieux">
+Nancy, Caen, Paris
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Un fils de médecin.</strong> Henri Poincaré naît à Nancy. Son père y enseigne la médecine. Il étudie à Polytechnique, puis aux Mines, et travaille un moment comme ingénieur des mines, à Vesoul.</p>
+<p><strong>Des dessins au lieu de formules.</strong> De 1881 à 1886, il publie un long mémoire sur les courbes que dessinent les équations. Il ne cherche plus la solution. Il demande : où va-t-on ? Y a-t-il une boucle ? Il appelle certaines boucles des <strong>cycles limites</strong>.</p>
+<p><strong>L’erreur.</strong> En 1889, il gagne le prix du roi de Suède. Au moment d’imprimer, on trouve une faute dans son travail. Il la reconnaît, et réécrit tout. La nouvelle version paraît en 1890.</p>
+<p><strong>L’eau qui tourne.</strong> En 1885, il étudie la même question que celle posée au jeune Liapounov : une masse d’eau qui tourne. Les deux hommes ont cherché la même chose, chacun de son côté.</p>
+<p><strong>Lien avec le chapitre.</strong> Le mot « bifurcation », et l’idée du cycle limite, viennent de lui.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Poincare1885">Poincaré (<a href="../references.html#ref-Poincare1885" role="doc-biblioref">1885</a>)</span> ; sur sa vie, <span class="citation" data-cites="MacTutorPoincare">O’Connor et Robertson (<a href="../references.html#ref-MacTutorPoincare" role="doc-biblioref">2026</a>)</span> ; sur les cycles limites, <span class="citation" data-cites="Ginoux2015">Ginoux (<a href="../references.html#ref-Ginoux2015" role="doc-biblioref">2015</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="la-machine-de-kaldor" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="la-machine-de-kaldor"><span class="header-section-number">7.3.2</span> La machine de Kaldor</h3>
+<p>Au chapitre 5, la roue de Goodwin tournait, mais au moindre choc elle changeait de boucle. Voici une machine plus solide. Elle suit l’idée de <span class="citation" data-cites="Kaldor1940">Kaldor (<a href="../references.html#ref-Kaldor1940" role="doc-biblioref">1940</a>)</span>.</p>
+<p>Quand les ventes montent, on investit plus que l’on n’épargne : les ventes montent encore. C’est l’élan <span class="math inline">\(m\)</span>. Mais il a une limite, le terme <span class="math inline">\(-y^3\)</span> : les ateliers sont pleins, ou vides. Et les machines s’accumulent : quand il y en a trop, <span class="math inline">\(-k\)</span>, on n’en achète plus.</p>
+<div id="exm-bi-kaldor" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.3 (Une ville qui tourne)</strong></span> (Le fil rouge.) Étudier le point calme <span class="math inline">\((0,0)\)</span> de <span class="math inline">\(\dot y = m\,y - y^3 - k\)</span>, <span class="math inline">\(\dot k = y\)</span>. Où pousse la machine ? Où freine-t-elle ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(J = \begin{pmatrix} m &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\)</span>, donc <span class="math inline">\(T = m\)</span> et <span class="math inline">\(D = 1\)</span>. Le calme est perdu dès que <span class="math inline">\(m &gt; 0\)</span>. On regarde ensuite l’énergie <span class="math inline">\(E = \frac12(y^2 + k^2)\)</span> : <span class="math display">\[\dot E = y\,\dot y + k\,\dot k = m\,y^2 - y^4 = y^2\,(m - y^2) .\]</span></p>
+<p><strong>Résultat.</strong> Si <span class="math inline">\(m &gt; 0\)</span>, l’énergie monte quand les ventes sont près de la normale (<span class="math inline">\(|y| &lt; \sqrt m\)</span>), et baisse quand elles en sont loin. Trop calme, la machine s’agite. Trop agitée, elle se calme. Entre les deux, elle tourne : avec <span class="math inline">\(m = 0{,}3\)</span>, les ventes vont et viennent entre <span class="math inline">\(-0{,}63\)</span> et <span class="math inline">\(0{,}63\)</span>, en <span class="math inline">\(6{,}3\)</span> années environ (<a href="#fig-bi-kaldor" class="quarto-xref">figure&nbsp;<span>7.4</span></a>). Pour <strong>démontrer</strong> qu’il y a bien une boucle, il faut le théorème de Poincaré et Bendixson. <span class="citation" data-cites="ChangSmyth1971">Chang et Smyth (<a href="../references.html#ref-ChangSmyth1971" role="doc-biblioref">1971</a>)</span> l’ont fait pour le modèle de Kaldor. Nous le lisons ici sur le calcul.</p>
+<div id="fig-bi-kaldor" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bi-kaldor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/a29490827f.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bi-kaldor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.4: À gauche, sans élan, on revient au calme. À droite, on part de tout près (bleu) ou de très loin (orange) : on arrive sur la même boucle (rouge).
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Des chocs, ou une machine ?
+</div>
+<p><strong>La question.</strong> Pourquoi y a-t-il de bonnes et de mauvaises années ? Deux réponses se battent depuis un siècle. Pour l’une, l’économie est un bol, et des coups la secouent : c’était Slutsky, au chapitre 2. Pour l’autre, c’est une machine qui tourne seule : c’est Kaldor.</p>
+<p><strong>Ce que dit ce chapitre.</strong> Une boucle solide est <strong>possible</strong>. Elle demande une chose précise : que l’économie pousse près du calme, et freine loin de lui. Le chapitre 2 a montré des économistes qui la cherchent encore dans les données <span class="citation" data-cites="BeaudryGaliziaPortier2020">(<a href="../references.html#ref-BeaudryGaliziaPortier2020" role="doc-biblioref">Beaudry et al., 2020</a>)</span>.</p>
+<p><strong>Ce qu’il ne dit pas.</strong> Que nos pays marchent ainsi. Une série de quarante ans se lit souvent aussi bien des deux façons.</p>
+</div>
+</section>
+</section>
+<section id="sec-bi-double" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-bi-double"><span class="header-section-number">7.4</span> La danse qui se dédouble</h2>
+<section id="la-règle-dune-seule-ligne" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="la-règle-dune-seule-ligne"><span class="header-section-number">7.4.1</span> La règle d’une seule ligne</h3>
+<p>Samia sème une part <span class="math inline">\(x\)</span> de son champ en oignons. L’an prochain, elle en sèmera <span class="math inline">\(r\,x\,(1 - x)\)</span> : si peu de gens en sèment, le prix est bon, et l’on sème plus. Si tout le monde en sème, le prix s’écroule. Le réglage <span class="math inline">\(r\)</span> dit combien l’on réagit.</p>
+<div id="prp-bi-double" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 7.3 (Une saison sur deux)</strong></span> Soit <span class="math inline">\(x_{t+1} = r\,x_t\,(1 - x_t)\)</span>, avec <span class="math inline">\(r &gt; 1\)</span>.</p>
+<ol type="1">
+<li>Le point calme <span class="math inline">\(x^* = 1 - 1/r\)</span> attire si <span class="math inline">\(1 &lt; r &lt; 3\)</span>. Il est instable si <span class="math inline">\(r &gt; 3\)</span>.</li>
+<li>Si <span class="math inline">\(r &gt; 3\)</span>, une danse à <strong>deux temps</strong> apparaît. Elle attire tant que <span class="math inline">\(r &lt; 1 + \sqrt6 \approx 3{,}45\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Point 1.</em> La pente en <span class="math inline">\(x^*\)</span> est <span class="math inline">\(r\,(1 - 2x^*) = 2 - r\)</span>. La <a href="ch06-stabilite.html#prp-sl-pas" class="quarto-xref">proposition&nbsp;<span>6.1</span></a> conclut.</p>
+<p><em>Point 2.</em> On cherche <span class="math inline">\(x \neq x'\)</span> avec <span class="math inline">\(x' = r x (1 - x)\)</span> et <span class="math inline">\(x = r x' (1 - x')\)</span>. On soustrait, et l’on divise par <span class="math inline">\(x' - x\)</span> : <span class="math inline">\(-1 = r\,(1 - x - x')\)</span>, donc la somme est <span class="math inline">\(S = \dfrac{r + 1}{r}\)</span>. On additionne : <span class="math inline">\(S = r\,(S - S^2 + 2Q)\)</span>, où <span class="math inline">\(Q\)</span> est le produit, donc <span class="math inline">\(Q = \dfrac{r + 1}{r^2}\)</span>. Ces deux nombres sont les racines de <span class="math inline">\(X^2 - S X + Q\)</span>, réelles et distinctes si <span class="math inline">\(S^2 &gt; 4Q\)</span>, c’est-à-dire si <span class="math inline">\(r &gt; 3\)</span>.</p>
+<p>La danse attire si la pente de <strong>deux pas</strong> est plus petite que <span class="math inline">\(1\)</span> en taille. Cette pente est <span class="math display">\[r^2\,(1 - 2x)(1 - 2x') = r^2\,(1 - 2S + 4Q) = 4 + 2r - r^2 .\]</span> Elle vaut <span class="math inline">\(1\)</span> en <span class="math inline">\(r = 3\)</span>, puis descend, et atteint <span class="math inline">\(-1\)</span> quand <span class="math inline">\(r^2 - 2r - 5 = 0\)</span>, soit <span class="math inline">\(r = 1 + \sqrt6\)</span>.</p>
+</div>
+<div id="exm-bi-double" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.4 (Une année beaucoup, une année peu)</strong></span> (Le fil rouge.) Trouver la danse pour <span class="math inline">\(r = 3{,}2\)</span>. Puis, pour <span class="math inline">\(r = 4\)</span>, suivre deux champs qui partent de <span class="math inline">\(0{,}200\)</span> et de <span class="math inline">\(0{,}201\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(S = 4{,}2/3{,}2 = 1{,}3125\)</span> et <span class="math inline">\(Q = 4{,}2/10{,}24 = 0{,}4102\)</span>. Les racines sont <span class="math inline">\(0{,}513\)</span> et <span class="math inline">\(0{,}799\)</span>. La pente de deux pas est <span class="math inline">\(4 + 6{,}4 - 10{,}24 = 0{,}16\)</span> : on y arrive vite.</p>
+<p>Pour <span class="math inline">\(r = 4\)</span>, à la main : <span class="math inline">\(0{,}200\)</span> ; <span class="math inline">\(0{,}640\)</span> ; <span class="math inline">\(0{,}922\)</span> ; <span class="math inline">\(0{,}289\)</span> ; <span class="math inline">\(0{,}822\)</span>. Et : <span class="math inline">\(0{,}201\)</span> ; <span class="math inline">\(0{,}642\)</span> ; <span class="math inline">\(0{,}919\)</span> ; <span class="math inline">\(0{,}298\)</span> ; <span class="math inline">\(0{,}837\)</span>.</p>
+<p><strong>Résultat.</strong> À <span class="math inline">\(3{,}2\)</span>, le champ passe de la moitié à quatre cinquièmes, puis revient, pour toujours. À <span class="math inline">\(4\)</span>, il n’y a plus de danse. Les deux champs se suivent quelques années. Neuf ans plus tard, l’un est à <span class="math inline">\(0{,}96\)</span>, et l’autre à <span class="math inline">\(0{,}45\)</span>. Un écart d’un millième au départ, et il ne reste rien de commun (<a href="#fig-bi-arbre" class="quarto-xref">figure&nbsp;<span>7.5</span></a>). On appelle cela le <strong>chaos</strong>.</p>
+<div id="fig-bi-arbre" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bi-arbre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/dd82efa79f.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bi-arbre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.5: Les parts que l’on revoit sans cesse, pour chaque réglage. Une branche, puis deux, puis quatre, puis un nuage.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Pas de hasard, et pourtant.</strong> Cette règle ne contient aucun dé. Qui connaît <span class="math inline">\(x_0\)</span> exactement connaît tout l’avenir. Mais personne ne connaît rien exactement. Prévoir à trois ans reste possible. Prévoir à dix ans ne l’est plus, et de meilleurs ordinateurs n’y changeraient presque rien.</p>
+<p><strong>Ne pas en abuser.</strong> Le chaos est possible, ce n’est pas une preuve qu’il est là. Une série qui a l’air folle peut aussi être une droite, avec beaucoup de coups.</p>
+</div>
+</section>
+</section>
+<section id="sec-bi-alarme" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-bi-alarme"><span class="header-section-number">7.5</span> L’alarme sonne-t-elle avant ?</h2>
+<section id="une-idée-simple-et-belle" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="une-idée-simple-et-belle"><span class="header-section-number">7.5.1</span> Une idée simple et belle</h3>
+<p>Avant un pli, on ralentit. Un système lent se reconnaît de l’extérieur, même sans connaître sa règle. Après un petit coup, il met longtemps à revenir. Donc :</p>
+<ul>
+<li>sa <strong>mémoire</strong> monte : une année ressemble à la précédente ;</li>
+<li>ses <strong>écarts</strong> grandissent : les coups s’ajoutent, au lieu de s’effacer.</li>
+</ul>
+<p>La première idée se lit au chapitre 1 : la mémoire d’une règle droite est sa pente <span class="math inline">\(a = e^{-c}\)</span>, où <span class="math inline">\(c\)</span> est la vitesse du retour. Si <span class="math inline">\(c\)</span> tend vers zéro, <span class="math inline">\(a\)</span> tend vers <span class="math inline">\(1\)</span>. Et la taille des écarts, <span class="math inline">\(\sigma^2/(1 - a^2)\)</span>, devient immense. En 2009, dix chercheurs ont réuni cette idée et ses traces, dans des lacs, des climats, des cerveaux <span class="citation" data-cites="SchefferEtAl2009">(<a href="../references.html#ref-SchefferEtAl2009" role="doc-biblioref">Scheffer et al., 2009</a>)</span>.</p>
+</section>
+<section id="lessayer-là-où-lon-connaît-la-réponse" class="level3" data-number="7.5.2">
+<h3 data-number="7.5.2" class="anchored" data-anchor-id="lessayer-là-où-lon-connaît-la-réponse"><span class="header-section-number">7.5.2</span> L’essayer là où l’on connaît la réponse</h3>
+<p>Une alarme se juge avec <strong>deux</strong> questions. Sonne-t-elle quand il y a un danger ? Se tait-elle quand il n’y en a pas ? Le lac peut répondre : c’est nous qui tournons le bouton.</p>
+<p>On fabrique vingt mille lacs, avec des coups au hasard, observés une fois par an pendant vingt ans. Dans la moitié des essais, la pêche reste à <span class="math inline">\(32\)</span>. Dans l’autre, elle monte de <span class="math inline">\(32\)</span> à <span class="math inline">\(49\)</span>, tout près du pli. L’alarme sonne si la mémoire <strong>et</strong> les écarts ont monté entre les dix premières années et les dix dernières.</p>
+<div id="tbl-bi-alarme" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,36,36]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bi-alarme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;7.2: L’alarme, dans un monde que l’on connaît
+</figcaption>
+<div aria-describedby="tbl-bi-alarme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Observation</th>
+<th style="text-align: right;">L’alarme sonne, avec danger</th>
+<th style="text-align: right;">L’alarme sonne, sans danger</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(20\)</span> ans</td>
+<td style="text-align: right;"><span class="math inline">\(56\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(60\)</span> ans</td>
+<td style="text-align: right;"><span class="math inline">\(56\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(41\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(200\)</span> ans</td>
+<td style="text-align: right;"><span class="math inline">\(67\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(44\,\%\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> L’alarme sonne plus souvent quand le danger est vrai. Mais elle se trompe presque aussi souvent. Avec vingt ans de données, elle vaut à peine mieux qu’une pièce de monnaie.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+On l’avait bien vu venir
+</div>
+<p><strong>Le piège.</strong> Après une crise, on cherche les signes. On les trouve toujours. On oublie les pays où les mêmes signes n’ont été suivis de rien.</p>
+<p><strong>Un exemple précis.</strong> Deux chercheurs ont simulé des systèmes sans aucun pli, qui tombent par pure malchance. Puis ils n’ont gardé que ceux qui étaient tombés. Les signes d’alarme y apparaissaient bien trop souvent <span class="citation" data-cites="BoettigerHastings2012">(<a href="../references.html#ref-BoettigerHastings2012" role="doc-biblioref">Boettiger et Hastings, 2012</a>)</span>. Choisir les catastrophes, c’est déjà fabriquer des signes.</p>
+<p><strong>La règle.</strong> Une alarme se juge sur tous les pays, pas seulement sur ceux qui ont brûlé.</p>
+</div>
+</section>
+</section>
+<section id="sec-bi-algerie" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-bi-algerie"><span class="header-section-number">7.6</span> Application : avant 1990</h2>
+<section id="un-basculement-et-vingt-ans-pour-le-voir-venir" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="un-basculement-et-vingt-ans-pour-le-voir-venir"><span class="header-section-number">7.6.1</span> Un basculement, et vingt ans pour le voir venir</h3>
+<p>De 1970 à 1989, la hausse des prix en Algérie est en moyenne de <span class="math inline">\(8{,}6\,\%\)</span>. Puis elle saute : <span class="math inline">\(16{,}7\)</span> en 1990, <span class="math inline">\(25{,}9\)</span> en 1991, <span class="math inline">\(31{,}7\)</span> en 1992 <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>. Au chapitre 6, nous avons vu que son point calme était alors monté jusqu’à <span class="math inline">\(22\,\%\)</span>.</p>
+<p>L’Algérie ralentissait-elle, avant ?</p>
+<div id="exm-bi-algerie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.5 (Chercher le signe)</strong></span> Calculer la mémoire et la taille des écarts de 1970 à 1979, puis de 1980 à 1989. L’alarme sonne-t-elle ?</p>
+</div>
+<p><strong>Résolution.</strong> La mémoire est la corrélation entre une année et la suivante. La taille est l’écart type.</p>
+<div id="tbl-bi-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[34,33,33]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bi-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;7.3: Vingt ans avant le saut
+</figcaption>
+<div aria-describedby="tbl-bi-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Période</th>
+<th style="text-align: right;">Mémoire</th>
+<th style="text-align: right;">Taille des écarts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1970 à 1979</td>
+<td style="text-align: right;"><span class="math inline">\(0{,}65\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}5\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1980 à 1989</td>
+<td style="text-align: right;"><span class="math inline">\(0{,}02\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}9\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> C’est le <strong>contraire</strong> de l’alarme. Juste avant le saut, la mémoire est presque nulle, et les écarts sont plus petits. Tout semblait plus calme qu’avant (<a href="#fig-bi-algerie" class="quarto-xref">figure&nbsp;<span>7.6</span></a>).</p>
+<div id="fig-bi-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bi-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/916575f45f.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bi-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.6: Les vingt années avant le saut. Rien n’annonce 1990. Source : Banque mondiale <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span> ; calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Trois lectures.</strong> La première : l’alarme est trop faible. Avec vingt points, elle se tait près d’une fois sur deux, même face à un vrai pli.</p>
+<p>La deuxième : ce n’était pas un pli. Un bol peut s’user lentement. Il peut aussi être <strong>déplacé</strong> d’un coup, par une décision, ou par un choc venu d’ailleurs. Dans ce cas, il n’y a rien à voir avant. Le prix du pétrole était tombé en 1986. Autour de 1990, l’État a laissé bouger beaucoup de prix qu’il fixait. Ce sont des pistes. Nous ne les avons pas testées.</p>
+<p>La troisième : les prix fixés ne parlent pas. Si l’État tient les prix, la série est calme parce qu’on la tient, pas parce que l’économie est calme. Un thermomètre que l’on garde dans la main ne dit rien du temps qu’il fait.</p>
+<p><strong>Ce que l’on ne dira pas.</strong> Que la crise « était écrite » dans les prix. Elle ne l’était pas. Pas dans ceux-là.</p>
+</div>
+</section>
+</section>
+<section id="sec-bi-code" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="sec-bi-code"><span class="header-section-number">7.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code retrouve le tableau du lac, la boucle de Kaldor, et les deux nombres de l’Algérie. Le second essaie l’alarme sur quatre mille lacs seulement, pour aller vite : il trouve <span class="math inline">\(55\)</span> et <span class="math inline">\(36\)</span>, au lieu de <span class="math inline">\(56\)</span> et <span class="math inline">\(38\)</span>.</p>
+<section id="en-r" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">7.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">32</span>, <span class="dv">42</span>, <span class="dv">48</span>, <span class="fl">49.5</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> h <span class="sc">/</span> <span class="dv">50</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cbind</span>(h, <span class="at">bol =</span> <span class="dv">500</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> s), <span class="at">toit =</span> <span class="dv">500</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> s),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">pente =</span> <span class="sc">-</span>.<span class="dv">2</span> <span class="sc">*</span> s, <span class="at">moitie =</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> (.<span class="dv">2</span> <span class="sc">*</span> s)), <span class="dv">2</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>ville <span class="ot">&lt;-</span> <span class="cf">function</span>(y, k, <span class="at">m =</span> .<span class="dv">3</span>, <span class="at">d =</span> .<span class="dv">001</span>) {    <span class="co"># la machine de Kaldor</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  haut <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fl">2e5</span>) {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> m <span class="sc">*</span> y <span class="sc">-</span> y<span class="sc">^</span><span class="dv">3</span> <span class="sc">-</span> k</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    k <span class="ot">&lt;-</span> k <span class="sc">+</span> d <span class="sc">*</span> y; y <span class="ot">&lt;-</span> y <span class="sc">+</span> d <span class="sc">*</span> v</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (i <span class="sc">&gt;</span> <span class="fl">1.9e5</span>) haut <span class="ot">&lt;-</span> <span class="fu">max</span>(haut, y) }</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  haut }</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">de_pres =</span> <span class="fu">ville</span>(.<span class="dv">05</span>, <span class="dv">0</span>), <span class="at">de_loin =</span> <span class="fu">ville</span>(<span class="dv">2</span>, <span class="dv">0</span>)), <span class="dv">2</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../code/algerie_monnaie_prix_1970_2025.csv"</span>)<span class="sc">$</span>prix</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>signe <span class="ot">&lt;-</span> <span class="cf">function</span>(x) { z <span class="ot">&lt;-</span> x <span class="sc">-</span> <span class="fu">mean</span>(x); n <span class="ot">&lt;-</span> <span class="fu">length</span>(x)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">memoire =</span> <span class="fu">sum</span>(z[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">*</span> z[<span class="sc">-</span>n]) <span class="sc">/</span> <span class="fu">sum</span>(z<span class="sc">^</span><span class="dv">2</span>), <span class="at">ecarts =</span> <span class="fu">sd</span>(x)) }</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">avant =</span> <span class="fu">signe</span>(p[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]), <span class="at">apres =</span> <span class="fu">signe</span>(p[<span class="dv">11</span><span class="sc">:</span><span class="dv">20</span>])), <span class="dv">2</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        h bol toit pente moitie
+[1,] 32.0 800  200 -0.12   5.78
+[2,] 42.0 700  300 -0.08   8.66
+[3,] 48.0 600  400 -0.04  17.33
+[4,] 49.5 550  450 -0.02  34.66
+de_pres de_loin 
+   0.63    0.63 
+      memoire ecarts
+avant    0.65   4.51
+apres    0.02   2.86</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="7.7.2">
+<h3 data-number="7.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">7.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>hasard <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> memoire(X):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    Z <span class="op">=</span> X <span class="op">-</span> X.mean(<span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (Z[:, <span class="dv">1</span>:] <span class="op">*</span> Z[:, :<span class="op">-</span><span class="dv">1</span>]).<span class="bu">sum</span>(<span class="dv">1</span>) <span class="op">/</span> (Z<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(<span class="dv">1</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> alarme(h_fin, n<span class="op">=</span><span class="dv">4000</span>, ans<span class="op">=</span><span class="dv">20</span>, d<span class="op">=</span><span class="fl">.05</span>):</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    P, releve <span class="op">=</span> np.full(n, <span class="fl">800.</span>), []</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    peche <span class="op">=</span> np.r_[np.full(<span class="dv">600</span>, <span class="dv">32</span>), np.linspace(<span class="dv">32</span>, h_fin, <span class="dv">20</span> <span class="op">*</span> ans)]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, h <span class="kw">in</span> <span class="bu">enumerate</span>(peche):              <span class="co"># vingt pas par an</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        coup <span class="op">=</span> <span class="dv">12</span> <span class="op">*</span> np.sqrt(d) <span class="op">*</span> hasard.standard_normal(n)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        P <span class="op">=</span> P <span class="op">+</span> d <span class="op">*</span> (<span class="fl">.2</span> <span class="op">*</span> P <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> P <span class="op">/</span> <span class="dv">1000</span>) <span class="op">-</span> h) <span class="op">+</span> coup</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> i <span class="op">&gt;=</span> <span class="dv">600</span> <span class="kw">and</span> i <span class="op">%</span> <span class="dv">20</span> <span class="op">==</span> <span class="dv">19</span>:</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>            releve.append(P)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> np.array(releve).T</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    a, b <span class="op">=</span> X[:, :ans <span class="op">//</span> <span class="dv">2</span>], X[:, ans <span class="op">//</span> <span class="dv">2</span>:]</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    sonne <span class="op">=</span> (memoire(b) <span class="op">&gt;</span> memoire(a)) <span class="op">&amp;</span> (b.std(<span class="dv">1</span>) <span class="op">&gt;</span> a.std(<span class="dv">1</span>))</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> sonne.mean())</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"avec danger :"</span>, alarme(<span class="dv">49</span>), <span class="st">"%"</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sans danger :"</span>, alarme(<span class="dv">32</span>), <span class="st">"%"</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="fl">.200</span>, <span class="fl">.201</span>])                     <span class="co"># deux champs presque pareils</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> an <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">10</span>):</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="dv">4</span> <span class="op">*</span> x <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> x)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"neuf ans plus tard :"</span>, x.<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>avec danger : 55 %
+sans danger : 36 %
+neuf ans plus tard : [0.96 0.45]</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-bi-synthese" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="sec-bi-synthese"><span class="header-section-number">7.8</span> Synthèse</h2>
+<div id="tbl-bi-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[29,30,23,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bi-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;7.4: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-bi-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pourquoi tout bascule ?</td>
+<td style="text-align: left;">le bol et le toit se rencontrent</td>
+<td style="text-align: left;">pente nulle, courbe bombée</td>
+<td style="text-align: left;"><a href="#thm-bi-pli" class="quarto-xref">théorème&nbsp;<span>7.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Un signe avant ?</td>
+<td style="text-align: left;">le retour ralentit</td>
+<td style="text-align: left;">près d’un pli</td>
+<td style="text-align: left;"><a href="#prp-bi-lenteur" class="quarto-xref">proposition&nbsp;<span>7.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Suffit-il de revenir ?</td>
+<td style="text-align: left;">non : il faut aller plus loin</td>
+<td style="text-align: left;">deux bols</td>
+<td style="text-align: left;"><a href="#prp-bi-memoire" class="quarto-xref">proposition&nbsp;<span>7.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D’où vient une boucle ?</td>
+<td style="text-align: left;">le foyer change de sens</td>
+<td style="text-align: left;"><span class="math inline">\(T\)</span> passe par zéro</td>
+<td style="text-align: left;"><a href="#thm-bi-boucle" class="quarto-xref">théorème&nbsp;<span>7.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Et pas à pas ?</td>
+<td style="text-align: left;">la danse se dédouble</td>
+<td style="text-align: left;">la pente passe <span class="math inline">\(-1\)</span></td>
+<td style="text-align: left;"><a href="#prp-bi-double" class="quarto-xref">proposition&nbsp;<span>7.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Un petit réglage peut effacer un bol. Alors tout change.</li>
+<li>Avant un pli, le retour ralentit. Le niveau, lui, rassure.</li>
+<li>Quand il y a deux bols, revenir coûte plus cher que partir.</li>
+<li>Une boucle solide pousse près du calme, et freine loin de lui.</li>
+<li>L’alarme existe, mais avec vingt points elle se trompe souvent.</li>
+</ul>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+Le livre en sept phrases
+</div>
+<ul>
+<li>Une dette suit une règle. La règle dit si elle s’éteint.</li>
+<li>Avec deux souvenirs, une règle peut faire des vagues.</li>
+<li>Sans horloge, on cherche une vitesse, pas un pas.</li>
+<li>Plusieurs grandeurs ensemble : on cherche leurs directions.</li>
+<li>Sans formule, on dessine des flèches, et on les suit.</li>
+<li>Immobile ne veut pas dire stable. On souffle.</li>
+<li>Quand la règle change, le paysage peut disparaître.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> On a fermé la pêche. Da Arezki a remis cent poissons dans le lac. Il les compte chaque printemps.</p>
+<p>« Combien ? » demande Lila.</p>
+<p>« Cent dix-neuf. »</p>
+<p>Elle fait la multiplication dans sa tête. Elle a dix ans, maintenant. « Ce sera long. »</p>
+<p>« Oui, dit Karim. Mais cette fois, c’est nous qui tenons le bouton. »</p>
+<p>Elle sort de sa poche un bateau de papier, et le pose sur l’eau. Il ne bouge pas. Elle souffle.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Dans tout ce livre, les règles regardent <strong>derrière</strong> elles : demain dépend d’hier. Les gens, eux, regardent aussi <strong>devant</strong>. Un marchand qui attend une hausse monte ses prix aujourd’hui. Alors l’avenir agit sur le présent, et un « toit » peut devenir le seul chemin raisonnable. C’est une autre mathématique, et elle demandera un autre livre.</p>
+</section>
+<section id="sec-bi-questions" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="sec-bi-questions"><span class="header-section-number">7.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Le lac est passé de <span class="math inline">\(800\)</span> à <span class="math inline">\(600\)</span> poissons. Le maire dit : « Une baisse régulière, rien d’inquiétant. » Que répondre ?</li>
+<li>Pourquoi le lac met-il un siècle à se vider à <span class="math inline">\(51\)</span>, alors qu’il n’y a plus de bol ?</li>
+<li>Une banque a perdu la confiance de ses clients. Elle corrige l’erreur qui l’a causée. Est-ce assez ?</li>
+<li>Quelle est la différence entre la boucle de Goodwin et celle de Kaldor ?</li>
+<li>Une règle sans hasard peut-elle être imprévisible ?</li>
+<li>Un article montre que dix pays ralentissaient avant leur crise. Que faut-il lui demander ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Regarder la vitesse du retour, pas le niveau. Elle est passée de <span class="math inline">\(5{,}8\)</span> à <span class="math inline">\(17{,}3\)</span> ans.</li>
+<li>Près de l’endroit où le bol a disparu, la vitesse est presque nulle : un poisson par an.</li>
+<li>Peut-être pas. S’il y a deux bols, il faut faire <strong>mieux</strong> qu’avant.</li>
+<li>Un choc change la boucle de Goodwin pour toujours. Celle de Kaldor ramène à elle.</li>
+<li>Oui, si un tout petit écart grandit à chaque pas.</li>
+<li>Combien de pays ralentissaient <strong>sans</strong> avoir de crise.</li>
+</ol>
+</section>
+<section id="sec-bi-exercices" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="sec-bi-exercices"><span class="header-section-number">7.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="7.10.1">
+<h3 data-number="7.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">7.10.1</span> Démontrer</h3>
+<div id="exr-bi-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.1 (La pêche la plus grande)</strong></span> Montrer que, pour <span class="math inline">\(\dot P = a\,P\,(1 - P/K) - h\)</span>, le pli est en <span class="math inline">\(h = a\,K/4\)</span>, à <span class="math inline">\(P = K/2\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(a\,P\,(1 - P/K)\)</span> est la plus grande en <span class="math inline">\(K/2\)</span>, et vaut <span class="math inline">\(aK/4\)</span>. Au-dessus, plus de point calme. La pêche la plus grande est aussi la plus dangereuse : elle est juste au bord.</p>
+<div id="exr-bi-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.2 (Pêcher une part)</strong></span> On pêche une <strong>part</strong> <span class="math inline">\(e\)</span> du lac : <span class="math inline">\(\dot P = a\,P\,(1 - P/K) - e\,P\)</span>. Trouver les points calmes et leur nature. Y a-t-il un pli ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(0\)</span> et <span class="math inline">\(K(1 - e/a)\)</span>. Pentes : <span class="math inline">\(a - e\)</span> et <span class="math inline">\(-(a - e)\)</span>. Si <span class="math inline">\(e &lt; a\)</span>, le point positif est un bol, et zéro un toit. Pas de pli : le bol descend doucement jusqu’à zéro. Fixer une part est bien plus sûr que fixer un nombre.</p>
+<div id="exr-bi-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.3 (L’échange des rôles)</strong></span> Étudier <span class="math inline">\(\dot x = \mu\,x - x^2\)</span> quand <span class="math inline">\(\mu\)</span> traverse zéro.</p>
+</div>
+<p><strong>Solution.</strong> Points calmes <span class="math inline">\(0\)</span> (pente <span class="math inline">\(\mu\)</span>) et <span class="math inline">\(\mu\)</span> (pente <span class="math inline">\(-\mu\)</span>). Ils se croisent, et échangent leurs rôles. C’est ce qui se passe dans l’exercice précédent, à <span class="math inline">\(e = a\)</span>.</p>
+<div id="exr-bi-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.4 (La fourche)</strong></span> Étudier <span class="math inline">\(\dot x = \mu\,x - x^3\)</span>. Combien de bols si <span class="math inline">\(\mu &lt; 0\)</span> ? si <span class="math inline">\(\mu &gt; 0\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\mu &lt; 0\)</span> : un seul bol, en <span class="math inline">\(0\)</span>. <span class="math inline">\(\mu &gt; 0\)</span> : <span class="math inline">\(0\)</span> devient un toit (pente <span class="math inline">\(\mu\)</span>), et deux bols apparaissent en <span class="math inline">\(\pm\sqrt\mu\)</span> (pente <span class="math inline">\(-2\mu\)</span>).</p>
+<div id="exr-bi-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.5 (Le temps du fantôme)</strong></span> Pour <span class="math inline">\(\dot x = -\varepsilon - b\,x^2\)</span>, avec <span class="math inline">\(\varepsilon, b &gt; 0\)</span>, montrer que l’on va de <span class="math inline">\(+\infty\)</span> à <span class="math inline">\(-\infty\)</span> en un temps <span class="math inline">\(\pi/\sqrt{\varepsilon\,b}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\dfrac{dx}{\varepsilon + b\,x^2} = -dt\)</span>, dont l’intégrale est <span class="math inline">\(\dfrac{1}{\sqrt{\varepsilon b}}\arctan\bigl(x\sqrt{b/\varepsilon}\bigr)\)</span>. Elle change de <span class="math inline">\(\pi/\sqrt{\varepsilon b}\)</span>. Quatre fois plus près du pli, on attend deux fois plus.</p>
+<div id="exr-bi-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.6 (Pourquoi pas de boucle avec une seule grandeur)</strong></span> Montrer que <span class="math inline">\(\dot x = f(x)\)</span> n’a jamais de boucle.</p>
+</div>
+<p><strong>Solution.</strong> Soit <span class="math inline">\(U = -\int f\)</span>. Alors <span class="math inline">\(\dot U = -f^2 \leq 0\)</span>, et <span class="math inline">\(\dot U &lt; 0\)</span> hors des points calmes. On ne peut pas revenir au même <span class="math inline">\(U\)</span>. Pour tourner, il faut deux grandeurs, ou une horloge.</p>
+<div id="exr-bi-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.7 (Machine usée)</strong></span> Dans la machine de Kaldor, les machines s’usent : <span class="math inline">\(\dot k = y - \delta\,k\)</span>, avec <span class="math inline">\(0 &lt; \delta &lt; 1\)</span>. Où le calme est-il perdu ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(T = m - \delta\)</span> et <span class="math inline">\(D = 1 - m\,\delta\)</span>. À <span class="math inline">\(m = \delta\)</span>, <span class="math inline">\(D = 1 - \delta^2 &gt; 0\)</span> : le foyer change de sens. L’usure retarde la boucle.</p>
+<div id="exr-bi-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.8 (L’énergie sur la boucle)</strong></span> Montrer que, sur la boucle de Kaldor, la moyenne de <span class="math inline">\(y^2\,(m - y^2)\)</span> est nulle. En déduire que <span class="math inline">\(|y|\)</span> dépasse <span class="math inline">\(\sqrt m\)</span> à certains moments.</p>
+</div>
+<p><strong>Solution.</strong> Sur un tour, <span class="math inline">\(E\)</span> revient à sa valeur : l’intégrale de <span class="math inline">\(\dot E\)</span> est nulle. Si <span class="math inline">\(|y| \leq \sqrt m\)</span> toujours, <span class="math inline">\(\dot E \geq 0\)</span>, sans être toujours nulle : impossible. Si <span class="math inline">\(y \approx A\cos t\)</span>, les moyennes <span class="math inline">\(m A^2/2\)</span> et <span class="math inline">\(3A^4/8\)</span> sont égales : <span class="math inline">\(A = 2\sqrt{m/3}\)</span>.</p>
+<div id="exr-bi-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.9 (Mémoire et vitesse)</strong></span> Un écart revient à la vitesse <span class="math inline">\(c\)</span>, et l’on mesure une fois par an. Montrer que la mémoire est <span class="math inline">\(a = e^{-c}\)</span>, et que <span class="math inline">\(1/(1 - a^2) \to \infty\)</span> quand <span class="math inline">\(c \to 0\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> En un an, l’écart est multiplié par <span class="math inline">\(e^{-c}\)</span> (chapitre 3). Et <span class="math inline">\(1 - e^{-2c} \approx 2c\)</span>.</p>
+</section>
+<section id="calculer" class="level3" data-number="7.10.2">
+<h3 data-number="7.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">7.10.2</span> Calculer</h3>
+<div id="exr-bi-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.10 (Quarante-cinq poissons)</strong></span> Pour <span class="math inline">\(h = 45\)</span>, trouver le bol, le toit et le temps pour diviser l’écart par deux.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\sqrt{0{,}1} = 0{,}316\)</span> : <span class="math inline">\(658\)</span> et <span class="math inline">\(342\)</span>. Pente <span class="math inline">\(-0{,}063\)</span>, donc <span class="math inline">\(11{,}0\)</span> ans.</p>
+<div id="exr-bi-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.11 (Le lac fantôme)</strong></span> Pour <span class="math inline">\(h = 51\)</span>, écrire <span class="math inline">\(\dot P\)</span> avec <span class="math inline">\(u = P - 500\)</span>. En combien de temps passe-t-on de <span class="math inline">\(500\)</span> à <span class="math inline">\(0\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\dot u = -1 - 0{,}0002\,u^2\)</span>. Le temps est <span class="math inline">\(\dfrac{\arctan(500\sqrt{0{,}0002})}{\sqrt{0{,}0002}} = \dfrac{1{,}430}{0{,}01414} = 101\)</span> ans.</p>
+<div id="exr-bi-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.12 (Quel quota pour remonter ?)</strong></span> Il reste <span class="math inline">\(50\)</span> poissons. Quelle est la plus grande pêche qui laisse le lac remonter ? Et avec <span class="math inline">\(300\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(0{,}2 \times 50 \times 0{,}95 = 9{,}5\)</span>. Avec <span class="math inline">\(300\)</span> : <span class="math inline">\(0{,}2 \times 300 \times 0{,}7 = 42\)</span>. Agir tôt coûte quatre fois moins cher.</p>
+<div id="exr-bi-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.13 (La confiance)</strong></span> Pour <span class="math inline">\(\mu = 0\)</span>, trouver les trois points calmes de <span class="math inline">\(\dot x = \mu + x - x^3\)</span>, leurs pentes et le temps pour diviser l’écart par deux dans les bols.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(-1\)</span>, <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>. Pentes <span class="math inline">\(-2\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(-2\)</span>. Temps : <span class="math inline">\(\ln 2/2 = 0{,}35\)</span>.</p>
+<div id="exr-bi-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.14 (Où tombe-t-on ?)</strong></span> À <span class="math inline">\(\mu = -\mu_c\)</span>, on quitte le bol du haut, en <span class="math inline">\(x = 1/\sqrt3\)</span>. Où arrive-t-on ?</p>
+</div>
+<p><strong>Solution.</strong> La somme des trois racines de <span class="math inline">\(x^3 - x - \mu\)</span> est nulle, et <span class="math inline">\(1/\sqrt3\)</span> compte deux fois : <span class="math inline">\(x = -2/\sqrt3 = -1{,}155\)</span>. La confiance passe de <span class="math inline">\(0{,}577\)</span> à <span class="math inline">\(-1{,}155\)</span>.</p>
+<div id="exr-bi-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.15 (La boucle qui grandit)</strong></span> Dans le théorème de la boucle, <span class="math inline">\(\mu = 0{,}25\)</span>, et l’on part de <span class="math inline">\(r = 0{,}1\)</span>. Vers quel rayon va-t-on ? Où est-on à <span class="math inline">\(t = 10\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(0{,}5\)</span>. <span class="math inline">\(\rho = \dfrac{0{,}25}{1 + 24\,e^{-5}} = 0{,}215\)</span>, donc <span class="math inline">\(r = 0{,}464\)</span>.</p>
+<div id="exr-bi-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.16 (L’élan)</strong></span> Dans la machine de Kaldor, quelle est la taille approchée de la boucle pour <span class="math inline">\(m = 0{,}03\)</span> ? pour <span class="math inline">\(m = 0{,}3\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(2\sqrt{0{,}01} = 0{,}20\)</span>, puis <span class="math inline">\(2\sqrt{0{,}1} = 0{,}63\)</span>. Un élan dix fois plus grand donne une boucle trois fois plus grande.</p>
+<div id="exr-bi-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.17 (Deux temps)</strong></span> Pour <span class="math inline">\(r = 3{,}4\)</span>, trouver la danse à deux temps et sa pente de deux pas.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(x = \dfrac{4{,}4 \pm \sqrt{4{,}4 \times 0{,}4}}{6{,}8}\)</span> : <span class="math inline">\(0{,}452\)</span> et <span class="math inline">\(0{,}842\)</span>. Pente <span class="math inline">\(4 + 6{,}8 - 11{,}56 = -0{,}76\)</span> : elle attire encore, en dansant.</p>
+<div id="exr-bi-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.18 (Juger une alarme)</strong></span> Sur <span class="math inline">\(100\)</span> pays, <span class="math inline">\(10\)</span> vont avoir une crise. L’alarme sonne dans <span class="math inline">\(56\,\%\)</span> des vrais cas et dans <span class="math inline">\(38\,\%\)</span> des autres. Elle sonne chez vous. Quelle est la chance d’une crise ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(5{,}6\)</span> vrais et <span class="math inline">\(34{,}2\)</span> faux : <span class="math inline">\(5{,}6/39{,}8 = 14\,\%\)</span>. Avant l’alarme, c’était <span class="math inline">\(10\,\%\)</span>. On a appris très peu.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="7.10.3">
+<h3 data-number="7.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">7.10.3</span> Sujets d’examen</h3>
+<div id="exr-bi-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.19 (Sujet A : le pâturage)</strong></span> L’herbe d’un pâturage suit <span class="math inline">\(\dot G = G\,(1 - G/8) - h\)</span>, en tonnes et en mois.</p>
+<ol type="1">
+<li>Trouver les points calmes si <span class="math inline">\(h = 1{,}5\)</span>. Dire leur nature.</li>
+<li>En combien de temps l’écart se divise-t-il par deux, près du bol ?</li>
+<li>Où est le pli ?</li>
+<li>On coupe maintenant une part <span class="math inline">\(e\)</span> de l’herbe. Quelle part donne aussi <span class="math inline">\(1{,}5\)</span> tonne par mois au point calme du haut ? Pourquoi est-ce plus sûr ?</li>
+<li>Démontrer que la pente s’annule au pli.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(G^2 - 8G + 12 = 0\)</span> : <span class="math inline">\(2\)</span> et <span class="math inline">\(6\)</span>. Pente <span class="math inline">\(1 - G/4\)</span> : <span class="math inline">\(+0{,}5\)</span> en <span class="math inline">\(2\)</span> (toit), <span class="math inline">\(-0{,}5\)</span> en <span class="math inline">\(6\)</span> (bol).</li>
+<li><span class="math inline">\(\ln 2/0{,}5 = 1{,}4\)</span> mois.</li>
+<li><span class="math inline">\(h = 2\)</span>, à <span class="math inline">\(G = 4\)</span>.</li>
+<li><span class="math inline">\(e \times 6 = 1{,}5\)</span>, donc <span class="math inline">\(e = 0{,}25\)</span>. S’il reste moins d’herbe, on coupe moins. Le toit a disparu : on revient toujours à <span class="math inline">\(6\)</span>.</li>
+<li>En dérivant <span class="math inline">\(f(x, m(x)) = 0\)</span> au sommet de <span class="math inline">\(m\)</span>, où <span class="math inline">\(m' = 0\)</span>, il reste <span class="math inline">\(\partial f/\partial x = 0\)</span>.</li>
+</ol>
+<div id="exr-bi-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.20 (Sujet B : commenter trois phrases)</strong></span> &nbsp;</p>
+<ol type="a">
+<li>« Le stock n’a baissé que d’un quart, tout va bien. » (b) « On annule la mesure, et tout redeviendra comme avant. » (c) « La crise de 1990 se voyait dans les prix. »</li>
+</ol>
+<ol type="1">
+<li>Discuter (a), avec le tableau du lac.</li>
+<li>Discuter (b), avec les deux bols.</li>
+<li>Discuter (c). Que valent la mémoire et les écarts, avant 1990 ?</li>
+<li>Pourquoi une alarme qui sonne à <span class="math inline">\(56\,\%\)</span> contre <span class="math inline">\(38\,\%\)</span> est-elle presque inutile ?</li>
+<li>Démontrer le théorème de la boucle.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li>Le niveau rassure, la vitesse inquiète : le retour est trois fois plus lent.</li>
+<li>C’est vrai avec un seul bol. Avec deux, il faut aller plus loin que le point de départ.</li>
+<li>La mémoire tombe de <span class="math inline">\(0{,}65\)</span> à <span class="math inline">\(0{,}02\)</span>, et les écarts de <span class="math inline">\(4{,}5\)</span> à <span class="math inline">\(2{,}9\)</span>. C’est le contraire du signe attendu.</li>
+<li>Parce que les crises sont rares : presque toutes les alarmes sont fausses.</li>
+<li>C’est la preuve du <a href="#thm-bi-boucle" class="quarto-xref">théorème&nbsp;<span>7.2</span></a>.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-BeaudryGaliziaPortier2020" class="csl-entry" role="listitem">
+Beaudry, P., Galizia, D., et Portier, F. (2020). <span>Putting the Cycle Back into Business Cycle Analysis</span>. <em>American Economic Review</em>, <em>110</em>(1), 1‑47. <a href="https://doi.org/10.1257/aer.20190789">https://doi.org/10.1257/aer.20190789</a>
+</div>
+<div id="ref-EncyclopedieMorue" class="csl-entry" role="listitem">
+Berry, D., et Poulin, J. (2020). <em><span>Cod Moratorium of 1992</span></em>. L’Encyclopédie canadienne, mise à jour en 2026. <a href="https://thecanadianencyclopedia.ca/en/article/cod-moratorium-of-1992">https://thecanadianencyclopedia.ca/en/article/cod-moratorium-of-1992</a>
+</div>
+<div id="ref-BoettigerHastings2012" class="csl-entry" role="listitem">
+Boettiger, C., et Hastings, A. (2012). <span>Early Warning Signals and the Prosecutor’s Fallacy</span>. <em>Proceedings of the Royal Society B</em>, <em>279</em>(1748), 4734‑4739. <a href="https://doi.org/10.1098/rspb.2012.2085">https://doi.org/10.1098/rspb.2012.2085</a>
+</div>
+<div id="ref-CBCMorue2024" class="csl-entry" role="listitem">
+CBC News. (2024). <em><span>End of cod moratorium touted after 32 years as Ottawa approves small increase in commercial catch</span></em>. Article en ligne, juin. <a href="https://www.cbc.ca/1.7246735">https://www.cbc.ca/1.7246735</a>
+</div>
+<div id="ref-ChangSmyth1971" class="csl-entry" role="listitem">
+Chang, W. W., et Smyth, D. J. (1971). <span>The Existence and Persistence of Cycles in a Non-linear Model: Kaldor’s 1940 Model Re-examined</span>. <em>The Review of Economic Studies</em>, <em>38</em>(1), 37‑44.
+</div>
+<div id="ref-Ginoux2015" class="csl-entry" role="listitem">
+Ginoux, J.-M. (2015). <em><span>Henri Poincaré et l’émergence du concept de cycle limite</span></em>. arXiv 1501.03281. <a href="https://arxiv.org/abs/1501.03281">https://arxiv.org/abs/1501.03281</a>
+</div>
+<div id="ref-Hopf1942" class="csl-entry" role="listitem">
+Hopf, E. (1942). <span>Abzweigung einer periodischen Lösung von einer stationären Lösung eines Differentialsystems</span>. <em>Berichte der Sächsischen Akademie der Wissenschaften zu Leipzig</em>, <em>94</em>, 3‑22.
+</div>
+<div id="ref-Kaldor1940" class="csl-entry" role="listitem">
+Kaldor, N. (1940). <span>A Model of the Trade Cycle</span>. <em>The Economic Journal</em>, <em>50</em>, 78‑92.
+</div>
+<div id="ref-May1976" class="csl-entry" role="listitem">
+May, R. M. (1976). <span>Simple Mathematical Models with Very Complicated Dynamics</span>. <em>Nature</em>, <em>261</em>, 459‑467. <a href="https://doi.org/10.1038/261459a0">https://doi.org/10.1038/261459a0</a>
+</div>
+<div id="ref-MacTutorPoincare" class="csl-entry" role="listitem">
+O’Connor, J. J., et Robertson, E. F. (2026). <em><span>Jules Henri Poincaré</span></em>. MacTutor, Université de St Andrews, page consultée en 2026. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Poincare/">https://mathshistory.st-andrews.ac.uk/Biographies/Poincare/</a>
+</div>
+<div id="ref-CanadaMorue2024" class="csl-entry" role="listitem">
+Pêches et Océans Canada. (2024). <em><span>The Government of Canada announces the historic return of the commercial Northern cod fishery in Newfoundland and Labrador</span></em>. Communiqué, 26 juin. <a href="https://www.canada.ca/en/fisheries-oceans/news/2024/06/the-government-of-canada-announces-the-historic-return-of-the-commercial-northern-cod-fishery-in-newfoundland-and-labrador.html">https://www.canada.ca/en/fisheries-oceans/news/2024/06/the-government-of-canada-announces-the-historic-return-of-the-commercial-northern-cod-fishery-in-newfoundland-and-labrador.html</a>
+</div>
+<div id="ref-Poincare1885" class="csl-entry" role="listitem">
+Poincaré, H. (1885). <span>Sur l’équilibre d’une masse fluide animée d’un mouvement de rotation</span>. <em>Acta Mathematica</em>, <em>7</em>, 259‑380.
+</div>
+<div id="ref-SchefferEtAl2009" class="csl-entry" role="listitem">
+Scheffer, M., Bascompte, J., Brock, W. A., Brovkin, V., Carpenter, S. R., Dakos, V., Held, H., Nes, E. H. van, Rietkerk, M., et Sugihara, G. (2009). <span>Early-Warning Signals for Critical Transitions</span>. <em>Nature</em>, <em>461</em>, 53‑59. <a href="https://doi.org/10.1038/nature08227">https://doi.org/10.1038/nature08227</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

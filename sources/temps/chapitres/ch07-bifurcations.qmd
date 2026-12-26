@@ -1,0 +1,964 @@
+# Bifurcations {#sec-bi}
+
+::: {.epigraphe}
+« Hier, un poisson de plus ne changeait rien. Aujourd'hui, il change tout. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : un poisson de plus {#ouverture-bi .unnumbered}
+
+Chaque printemps, Da Arezki, le garde du lac, compte les poissons. Puis la commune décide combien l'on peut en pêcher.
+
+« Trente-deux », dit-elle une année. Il y a $800$ poissons.
+
+Puis trente-six. Puis quarante. Le lac baisse un peu. Personne ne s'inquiète. Quarante-quatre. Quarante-huit. Il reste $600$ poissons. « Vous voyez, dit le maire. On pêche moitié plus, et le lac n'a perdu qu'un quart. »
+
+Alors on passe à cinquante et un.
+
+Lila regarde l'eau. Elle ne voit rien de spécial.
+
+Des années plus tard, il n'y a plus un seul poisson.
+
+> **Un réglage change d'un rien, et tout bascule. Pourquoi ? Et pouvait-on le voir venir ?**
+
+La réponse courte : quand on tourne un réglage, le bol et le toit du chapitre 6 **bougent**. Un jour, ils se rencontrent, et ils disparaissent ensemble. Ce jour-là s'appelle une **bifurcation**. Ce chapitre en montre trois : le bol qui disparaît, la boucle qui naît, la danse qui se dédouble. Puis il pose la question du garde : y a-t-il un signe avant la chute ?
+
+::: {.enonce titre="Le fil rouge"}
+**Le lac.** $\dot P = 0{,}2\,P\,(1 - P/1\,000) - h$, où $h$ est la pêche permise, en poissons par an.
+
+**La confiance.** Des clients font confiance à une banque, ou non : $\dot x = \mu + x - x^3$. $x$ est la confiance, $\mu$ les nouvelles.
+
+**Les machines.** Une ville : $\dot y = m\,y - y^3 - k$ et $\dot k = y$. $y$ est l'écart des ventes à leur niveau normal, $k$ celui des machines, $m$ l'élan.
+
+**Les oignons.** La part du champ semée en oignons suit $x_{t+1} = r\,x_t\,(1 - x_t)$.
+
+Ces nombres sont **fictifs**. La @sec-bi-algerie emploie la hausse des prix en Algérie, de 1970 à 1997.
+:::
+
+**Ce que l'on sait déjà.** Le signe de la pente dit si un point calme est un bol ou un toit. Avec deux grandeurs, on regarde $T$ et $D$. Si la pente est nulle, ou si $T = 0$, la loupe ne voit rien. C'est là que tout arrive.
+
+**Les moyens du chapitre.** La dérivée, la courbe en S de Verhulst, une équation du second degré.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés. Deux théorèmes plus généraux, celui de Hopf et celui de Poincaré et Bendixson, sont cités sans preuve.
+
+La @fig-bi-carte donne le plan.
+
+::: {#fig-bi-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faFish\\[2pt]
+        \textbf{\ref*{sec-bi-pli} Le pli}\\ un bol\\ disparaît};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faUndo\\[2pt]
+        \textbf{\ref*{sec-bi-retour} Le retour}\\ coûte plus cher\\ que l'aller};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faSyncAlt\\[2pt]
+        \textbf{\ref*{sec-bi-boucle} La boucle}\\ un cycle\\ qui résiste};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faCodeBranch\\[2pt]
+        \textbf{\ref*{sec-bi-double} La danse}\\ se dédouble,\\ puis se perd};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faBell\\[2pt]
+        \textbf{\ref*{sec-bi-alarme} L'alarme}\\ sonne-t-elle\\ avant ?};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faTags\\[2pt]
+        \textbf{\ref*{sec-bi-algerie} Algérie}\\ avant 1990};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-bi-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-bi-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'un poisson de plus à une alarme.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1885" lieu="Paris"}
+Henri Poincaré étudie une masse d'eau qui tourne. Quand elle tourne plus vite, une forme calme se partage en deux. Il parle de **bifurcation** [@Poincare1885].
+:::
+
+::: {.jalon an="1940" lieu="Angleterre"}
+Nicholas Kaldor plie une droite en forme de S, et l'économie se met à tourner **toute seule** [@Kaldor1940].
+:::
+
+::: {.jalon an="1942" lieu="Leipzig"}
+Eberhard Hopf démontre comment une **boucle** naît d'un point calme, avec autant de grandeurs que l'on veut [@Hopf1942].
+:::
+
+::: {.jalon an="1976" lieu="Cambridge"}
+Robert May montre qu'une règle d'une seule ligne peut paraître aussi folle que le **hasard** [@May1976].
+:::
+
+::: {.jalon an="2009" lieu="Wageningue"}
+Marten Scheffer et ses collègues cherchent des signes d'alarme : avant de basculer, un système **ralentit** [@SchefferEtAl2009].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Le pli : un bol disparaît {#sec-bi-pli}
+
+### Tourner un bouton
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#def-bi-bifurcation}
+## Bifurcation
+
+Soit $\dot x = f(x, \mu)$, où $\mu$ est un réglage. Une valeur $\mu_0$ est une **bifurcation** si le dessin change de nature quand $\mu$ la traverse : des points calmes naissent, disparaissent, ou changent de camp.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-bi-lac}
+## Le lac, année après année
+
+(Le fil rouge.) Trouver les points calmes du lac pour une pêche $h$. Que se passe-t-il à $32$ ? à $48$ ? à $50$ ? à $51$ ?
+:::
+
+**Résolution.** $0{,}2\,P\,(1 - P/1\,000) = h$ donne $P = 500\,\bigl(1 \pm \sqrt{1 - h/50}\bigr)$. La pente au point du haut est $-0{,}2\,\sqrt{1 - h/50}$.
+
+| Pêche $h$ | Le bol | Le toit | Pente du bol | Moitié de l'écart |
+|--:|--:|--:|--:|--:|
+| $32$ | $800$ | $200$ | $-0{,}12$ | $5{,}8$ ans |
+| $42$ | $700$ | $300$ | $-0{,}08$ | $8{,}7$ ans |
+| $48$ | $600$ | $400$ | $-0{,}04$ | $17{,}3$ ans |
+| $49{,}5$ | $550$ | $450$ | $-0{,}02$ | $34{,}7$ ans |
+| $50$ | $500$ | $500$ | $0$ | jamais |
+
+: Le bol et le toit se rapprochent {#tbl-bi-lac tbl-colwidths="[18,17,17,22,26]"}
+
+**Résultat.** À $50$, ils se touchent. À $51$, il n'y a plus de point calme du tout : quoi que l'on fasse, le lac se vide. Regardez la dernière colonne. Le nombre de poissons baisse doucement, et rassure. Mais le retour, lui, devient de plus en plus **lent** (@fig-bi-lac).
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-bi-lac fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.95cm, y=0.52cm, font=\small]
+  \draw[axe] (0,0) -- (12.2,0) node[right] {pêche $h$}; \draw[axe] (0,0) -- (0,10.8) node[right, xshift=1mm] {poissons au calme}; \foreach \x/\t in {2/10,4/20,6/30,8/40,10/50} \node[below] at (\x,0) {$\t$}; \foreach \y/\t in {2/200,4/400,6/600,8/800,10/1\,000} \node[left] at (0,\y) {$\t$};
+  \draw[bleuA, line width=1.7pt] plot[smooth] coordinates {(0.00,10.00) (0.98,9.75) (1.90,9.50) (2.77,9.25) (3.60,9.00) (4.38,8.75) (5.10,8.50) (5.78,8.25) (6.40,8.00) (6.97,7.75) (7.50,7.50) (7.97,7.25) (8.40,7.00) (8.77,6.75) (9.10,6.50) (9.38,6.25) (9.60,6.00) (9.78,5.75) (9.90,5.50) (9.97,5.25) (10.00,5.00)};
+  \draw[rougeA, line width=1.5pt, dashed] plot[smooth] coordinates {(0.00,0.00) (0.97,0.25) (1.90,0.50) (2.77,0.75) (3.60,1.00) (4.38,1.25) (5.10,1.50) (5.78,1.75) (6.40,2.00) (6.97,2.25) (7.50,2.50) (7.97,2.75) (8.40,3.00) (8.78,3.25) (9.10,3.50) (9.38,3.75) (9.60,4.00) (9.77,4.25) (9.90,4.50) (9.97,4.75) (10.00,5.00)};
+  \fill[orangeA] (10,5) circle (3pt); \node[orangeA, right] at (10.1,5) {le pli}; \node[bleuA, above] at (5.6,9.05) {le bol}; \node[rougeA, below] at (5.6,1.35) {le toit};
+\end{tikzpicture}
+```
+
+Le lac, vu par son bouton. En trait plein, les bols. En pointillé, les toits. À droite du pli, plus rien.
+
+:::
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+### Le théorème
+
+::: {#thm-bi-pli}
+## Le pli
+
+Soit $f(x, \mu)$, deux fois dérivable, de dérivées continues. En $(0, 0)$, on suppose $f = 0$, $\partial f/\partial x = 0$, $\partial f/\partial \mu < 0$ et $\partial^2 f/\partial x^2 < 0$. Alors, tout près de $(0,0)$ :
+
+1. si $\mu < 0$, il y a deux points calmes, un bol en haut et un toit en bas ;
+2. si $\mu = 0$, il n'y en a qu'un ;
+3. si $\mu > 0$, il n'y en a aucun.
+:::
+
+::: {.proof}
+Comme $\partial f/\partial \mu \neq 0$, le théorème des fonctions implicites donne les points calmes sous la forme $\mu = m(x)$, avec $m(0) = 0$. L'astuce est là : on ne cherche pas $x$ selon $\mu$, mais $\mu$ selon $x$.
+
+On dérive $f(x, m(x)) = 0$ :
+$$\frac{\partial f}{\partial x} + \frac{\partial f}{\partial \mu}\,m'(x) = 0 . \qquad (*)$$
+En $0$, cela donne $m'(0) = 0$. On dérive encore, en $0$ : $m''(0) = -\dfrac{\partial^2 f/\partial x^2}{\partial f/\partial \mu} < 0$. Donc $m$ a un **sommet** en $0$ : elle monte jusqu'à $0$, puis redescend. Une ligne horizontale, à $\mu$ constant, la coupe deux fois en dessous du sommet, une fois au sommet, jamais au-dessus.
+
+Pour la nature des points, on relit $(*)$ : $\dfrac{\partial f}{\partial x} = -\dfrac{\partial f}{\partial \mu}\,m'(x)$ a le signe de $m'(x)$. À droite du sommet, $m' < 0$ : la pente est négative, c'est un bol. À gauche, c'est un toit.
+:::
+
+Les deux signes choisis sont ceux du lac : pêcher plus fait baisser le lac, et la courbe est bombée. Avec d'autres signes, on retourne le dessin, et rien d'autre ne change.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### Avant la chute, on ralentit
+
+::: {#prp-bi-lenteur}
+## Le ralentissement
+
+Dans le théorème du pli, quand $\mu < 0$ s'approche de $0$, la pente au bol vaut environ
+$$-\sqrt{2\,\left|\frac{\partial f}{\partial \mu}\right|\,\left|\frac{\partial^2 f}{\partial x^2}\right|\,|\mu|} ,$$
+et tend donc vers zéro. Le temps pour diviser un écart par deux devient aussi long que l'on veut.
+:::
+
+::: {.proof}
+Près du sommet, $\mu = m(x) \approx \frac12 m''(0)\,x^2$, donc $x \approx \sqrt{2\,|\mu|/|m''(0)|}$ au bol, avec $|m''(0)| = \left|\dfrac{\partial^2 f/\partial x^2}{\partial f/\partial \mu}\right|$. Et la pente au bol vaut environ $\dfrac{\partial^2 f}{\partial x^2}\,x$. On remplace $x$. Le temps du @thm-sl-pente est $\ln 2$ divisé par cette pente.
+:::
+
+Pour le lac, $\mu = h - 50$, et les deux dérivées valent $-1$ et $-0{,}0004$. Avec $h = 32$ : $\sqrt{2 \times 0{,}0004 \times 18} = 0{,}12$. C'est bien la première ligne du tableau.
+
+::: {.interpretation}
+**Le lac fantôme.** À $51$, il n'y a plus de bol. Pourtant, à $500$ poissons, le lac perd à peine **un** poisson la première année, et **dix** en dix ans. Il faut un siècle pour le vider. Celui qui visite le lac pendant ces dix ans dira : « Tout est calme ici. »
+
+La chute la plus dangereuse ne fait pas de bruit. Le bol n'est plus là, mais sa place retient encore un peu la bille.
+:::
+
+::: {.vivante titre="La morue de Terre-Neuve"}
+**La pêche.** Au large de Terre-Neuve, au Canada, on a pêché la morue pendant près de cinq siècles.
+
+**La chute.** Le 2 juillet 1992, le gouvernement ferme la pêche. Les stocks avaient été mal estimés, et les quotas étaient trop hauts. Les morues en âge de se reproduire ne sont plus qu'un **centième** de leur plus haut niveau estimé.
+
+**Le retour.** On pensait attendre deux ans. On a attendu trente-deux ans, avec seulement une petite pêche surveillée. En 2024, la fermeture est levée, avec $18\,000$ tonnes permises. Et les scientifiques du ministère disaient alors que le stock ne grandissait plus depuis 2016.
+
+**Ce qui se discute.** Était-ce un pli ? Peut-être. L'eau a changé, et les petits poissons que mange la morue aussi. Avec une seule histoire, on ne peut pas séparer les causes.
+
+::: {.plusloin}
+Voir @EncyclopedieMorue et @CanadaMorue2024 ; sur la prudence des scientifiques, @CBCMorue2024.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Le retour coûte plus cher que l'aller {#sec-bi-retour}
+
+### Fermer la porte après
+
+Le maire comprend. « Revenons à trente-deux, dit-il. Avec trente-deux, il y avait $800$ poissons. »
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exm-bi-fermer}
+## Trop tard ?
+
+(Le fil rouge.) Il reste $100$ poissons. On revient à $h = 32$. Que se passe-t-il ? Quelle pêche faut-il permettre pour que le lac remonte ?
+:::
+
+**Résolution.** À $100$ poissons, il naît $0{,}2 \times 100 \times 0{,}9 = 18$ poissons de plus qu'il n'en meurt. On en pêche $32$ : on perd $14$ poissons par an.
+
+**Résultat.** Le lac continue de se vider. Il faut descendre **sous** $18$. Le même réglage, trente-deux, donnait $800$ poissons à l'aller, et n'en donne aucun au retour. Le lac se souvient du chemin.
+
+### Deux bols pour une même nouvelle
+
+Passons à la banque de Nadia. La confiance se nourrit d'elle-même : on a confiance quand les autres ont confiance. Mais elle ne monte pas jusqu'au ciel. C'est $\dot x = \mu + x - x^3$.
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+::: {#prp-bi-memoire}
+## La mémoire du chemin
+
+Soit $\mu_c = \dfrac{2}{3\sqrt3} \approx 0{,}385$.
+
+1. Si $|\mu| < \mu_c$, il y a **deux bols**, un haut et un bas, séparés par un toit.
+2. En partant du bol du haut, si $\mu$ baisse lentement, on y reste jusqu'à $-\mu_c$. Puis on tombe dans le bol du bas.
+3. Pour remonter, il ne suffit pas de revenir à $-\mu_c$. Il faut aller jusqu'à $+\mu_c$.
+:::
+
+::: {.proof}
+Les points calmes sont donnés par $\mu = x^3 - x$. Cette courbe monte, descend, puis monte : ses sommets sont en $x = \mp 1/\sqrt3$, où elle vaut $\pm\mu_c$. Une ligne $\mu$ constante la coupe donc trois fois si $|\mu| < \mu_c$, une fois si $|\mu| > \mu_c$.
+
+La pente de la règle est $1 - 3x^2$ : négative si $|x| > 1/\sqrt3$ (les deux branches du dehors, des bols), positive entre les deux (un toit).
+
+La branche du haut n'existe que pour $\mu \geq -\mu_c$, et celle du bas pour $\mu \leq \mu_c$. Chacune finit par un pli. Tant que sa branche existe, le bol retient la bille. Quand elle finit, il ne reste que l'autre bol.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-bi-retour fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=4.6cm, y=1.5cm, font=\small]
+  \draw[axe] (-1.1,0) -- (1.15,0) node[right] {nouvelles $\mu$}; \draw[axe] (0,-1.6) -- (0,1.7) node[right, xshift=1mm] {confiance $x$};
+  \draw[bleuA, line width=1.7pt] plot[smooth] coordinates {(-0.38,0.58) (-0.38,0.61) (-0.38,0.64) (-0.37,0.68) (-0.35,0.71) (-0.33,0.74) (-0.31,0.77) (-0.28,0.81) (-0.25,0.84) (-0.21,0.87) (-0.16,0.90) (-0.11,0.94) (-0.06,0.97) (0.01,1.00) (0.07,1.04) (0.15,1.07) (0.23,1.10) (0.32,1.13) (0.42,1.17) (0.53,1.20) (0.64,1.23) (0.76,1.26) (0.89,1.30) (1.02,1.33)};
+  \draw[bleuA, line width=1.7pt] plot[smooth] coordinates {(-1.02,-1.33) (-0.89,-1.30) (-0.76,-1.26) (-0.64,-1.23) (-0.53,-1.20) (-0.42,-1.17) (-0.32,-1.13) (-0.23,-1.10) (-0.15,-1.07) (-0.07,-1.04) (-0.01,-1.00) (0.06,-0.97) (0.11,-0.94) (0.16,-0.90) (0.21,-0.87) (0.25,-0.84) (0.28,-0.81) (0.31,-0.77) (0.33,-0.74) (0.35,-0.71) (0.37,-0.68) (0.38,-0.64) (0.38,-0.61) (0.38,-0.58)};
+  \draw[rougeA, line width=1.4pt, dashed] plot[smooth] coordinates {(0.38,-0.58) (0.38,-0.53) (0.37,-0.48) (0.35,-0.43) (0.32,-0.38) (0.29,-0.33) (0.26,-0.28) (0.21,-0.23) (0.17,-0.18) (0.12,-0.13) (0.07,-0.08) (0.03,-0.03) (-0.03,0.03) (-0.07,0.08) (-0.12,0.13) (-0.17,0.18) (-0.21,0.23) (-0.26,0.28) (-0.29,0.33) (-0.32,0.38) (-0.35,0.43) (-0.37,0.48) (-0.38,0.53) (-0.38,0.58)};
+  \draw[->, orangeA, line width=1.3pt] (-0.385,0.52) -- (-0.385,-1.05); \draw[->, tealA, line width=1.3pt] (0.385,-0.52) -- (0.385,1.05);
+  \node[orangeA, left] at (-0.41,-0.35) {la chute}; \node[tealA, right] at (0.41,0.4) {la remontée}; \node[below right] at (0.385,0) {$0{,}385$}; \node[above left] at (-0.385,0) {$-0{,}385$};
+\end{tikzpicture}
+```
+
+On tombe à gauche. On remonte à droite. Entre les deux, la même nouvelle donne deux banques différentes.
+
+:::
+
+::: {.interpretation}
+**Ce que cela change pour un ministre.** Sans mémoire, une erreur se répare en l'annulant. Avec deux bols, elle se répare en payant **plus**. C'est vrai, dans ce modèle, d'une confiance perdue et d'un lac vidé. Savoir si c'est vrai d'un pays, c'est une autre question : il faut des données, et le chapitre 6 nous a montré combien il en faut.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## La naissance d'une boucle {#sec-bi-boucle}
+
+### Quand le foyer change de sens
+
+Avec deux grandeurs, un point calme peut perdre son calme sans rencontrer personne. Le foyer aspirait, il se met à pousser. Où va-t-on alors ? Le plus simple des exemples se calcule jusqu'au bout.
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+::: {#thm-bi-boucle}
+## Une boucle naît
+
+Soit, avec $r^2 = x^2 + y^2$ :
+$$\dot x = \mu\,x - y - x\,r^2, \qquad \dot y = x + \mu\,y - y\,r^2 .$$
+
+1. Si $\mu \leq 0$, tous les chemins vont au point calme $(0, 0)$.
+2. Si $\mu > 0$, le point calme est instable. Le cercle de rayon $\sqrt\mu$ est une boucle, parcourue en $2\pi$. Et **tous** les autres chemins vont vers elle, du dedans comme du dehors.
+:::
+
+::: {.proof}
+Soit $\rho = r^2$. Alors $\dot\rho = 2x\,\dot x + 2y\,\dot y = 2\,\rho\,(\mu - \rho)$ : c'est l'équation de Verhulst du chapitre 3. L'angle $\theta$ vérifie $r^2\,\dot\theta = x\,\dot y - y\,\dot x = r^2$ : il avance de $1$ par unité de temps, toujours.
+
+*Si $\mu > 0$.* La solution est $\rho = \dfrac{\mu}{1 + (\mu/\rho_0 - 1)\,e^{-2\mu t}}$. Elle tend vers $\mu$, quel que soit $\rho_0 > 0$. Et si $\rho_0 = \mu$, elle ne bouge pas : c'est la boucle.
+
+*Si $\mu < 0$.* $\dot\rho \leq 2\mu\,\rho$, donc $\rho \leq \rho_0\,e^{2\mu t}$, qui tend vers zéro. *Si $\mu = 0$*, $\rho = \dfrac{\rho_0}{1 + 2\rho_0\,t}$ tend vers zéro aussi, lentement.
+:::
+
+La boucle naît toute petite, puis grandit comme $\sqrt\mu$. Hopf a démontré que cet exemple n'est pas un hasard : si $T$ change de signe en gardant $D > 0$, une boucle naît presque toujours. Nous citons son théorème sans le démontrer [@Hopf1942].
+
+::: {.portrait nom="Henri Poincaré" dates="1854–1912" lieux="Nancy, Caen, Paris" initiales="HP" image="images/portraits/poincare.jpg" index="Poincaré, Henri"}
+**Un fils de médecin.** Henri Poincaré naît à Nancy. Son père y enseigne la médecine. Il étudie à Polytechnique, puis aux Mines, et travaille un moment comme ingénieur des mines, à Vesoul.
+
+**Des dessins au lieu de formules.** De 1881 à 1886, il publie un long mémoire sur les courbes que dessinent les équations. Il ne cherche plus la solution. Il demande : où va-t-on ? Y a-t-il une boucle ? Il appelle certaines boucles des **cycles limites**.
+
+**L'erreur.** En 1889, il gagne le prix du roi de Suède. Au moment d'imprimer, on trouve une faute dans son travail. Il la reconnaît, et réécrit tout. La nouvelle version paraît en 1890.
+
+**L'eau qui tourne.** En 1885, il étudie la même question que celle posée au jeune Liapounov : une masse d'eau qui tourne. Les deux hommes ont cherché la même chose, chacun de son côté.
+
+**Lien avec le chapitre.** Le mot « bifurcation », et l'idée du cycle limite, viennent de lui.
+
+::: {.plusloin}
+Voir @Poincare1885 ; sur sa vie, @MacTutorPoincare ; sur les cycles limites, @Ginoux2015.
+:::
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### La machine de Kaldor
+
+Au chapitre 5, la roue de Goodwin tournait, mais au moindre choc elle changeait de boucle. Voici une machine plus solide. Elle suit l'idée de @Kaldor1940.
+
+Quand les ventes montent, on investit plus que l'on n'épargne : les ventes montent encore. C'est l'élan $m$. Mais il a une limite, le terme $-y^3$ : les ateliers sont pleins, ou vides. Et les machines s'accumulent : quand il y en a trop, $-k$, on n'en achète plus.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-bi-kaldor}
+## Une ville qui tourne
+
+(Le fil rouge.) Étudier le point calme $(0,0)$ de $\dot y = m\,y - y^3 - k$, $\dot k = y$. Où pousse la machine ? Où freine-t-elle ?
+:::
+
+**Résolution.** $J = \begin{pmatrix} m & -1 \\ 1 & 0 \end{pmatrix}$, donc $T = m$ et $D = 1$. Le calme est perdu dès que $m > 0$. On regarde ensuite l'énergie $E = \frac12(y^2 + k^2)$ :
+$$\dot E = y\,\dot y + k\,\dot k = m\,y^2 - y^4 = y^2\,(m - y^2) .$$
+
+**Résultat.** Si $m > 0$, l'énergie monte quand les ventes sont près de la normale ($|y| < \sqrt m$), et baisse quand elles en sont loin. Trop calme, la machine s'agite. Trop agitée, elle se calme. Entre les deux, elle tourne : avec $m = 0{,}3$, les ventes vont et viennent entre $-0{,}63$ et $0{,}63$, en $6{,}3$ années environ (@fig-bi-kaldor). Pour **démontrer** qu'il y a bien une boucle, il faut le théorème de Poincaré et Bendixson. @ChangSmyth1971 l'ont fait pour le modèle de Kaldor. Nous le lisons ici sur le calcul.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-bi-kaldor fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.5cm, y=1.5cm, font=\small]
+  \begin{scope}[shift={(0.0,0)}] \node at (0,1.75) {$m = -0{,}3$ : on se calme}; \draw[axe] (-1.5,0) -- (1.6,0) node[right] {$y$}; \draw[axe] (0,-1.45) -- (0,1.45) node[right] {$k$};
+    \draw[bleuA, line width=1pt] plot[smooth] coordinates {(1.10,0.00) (0.88,0.16) (0.73,0.29) (0.59,0.39) (0.47,0.48) (0.36,0.54) (0.25,0.59) (0.14,0.62) (0.04,0.64) (-0.07,0.64) (-0.16,0.62) (-0.25,0.59) (-0.32,0.54) (-0.38,0.48) (-0.42,0.42) (-0.45,0.35) (-0.46,0.28) (-0.46,0.20) (-0.45,0.13) (-0.43,0.06) (-0.40,-0.01) (-0.37,-0.07) (-0.33,-0.12) (-0.29,-0.17) (-0.24,-0.22) (-0.19,-0.25) (-0.14,-0.28) (-0.09,-0.30) (-0.04,-0.31) (0.01,-0.31) (0.06,-0.30) (0.10,-0.29) (0.14,-0.27) (0.17,-0.24) (0.20,-0.21) (0.22,-0.18) (0.23,-0.14) (0.24,-0.10) (0.24,-0.07) (0.23,-0.03) (0.22,0.01) (0.21,0.04) (0.19,0.07) (0.16,0.10) (0.14,0.13) (0.11,0.15) (0.08,0.16) (0.05,0.17) (0.02,0.18) (-0.01,0.18) (-0.04,0.17) (-0.06,0.17) (-0.08,0.16) (-0.10,0.14) (-0.12,0.12) (-0.13,0.10) (-0.14,0.08) (-0.14,0.06) (-0.14,0.04) (-0.14,0.01) (-0.13,-0.01) (-0.12,-0.03) (-0.11,-0.05) (-0.10,-0.06) (-0.08,-0.08) (-0.06,-0.09) (-0.05,-0.10) (-0.03,-0.10) (-0.01,-0.11) (0.01,-0.11) (0.02,-0.11) (0.04,-0.10) (0.05,-0.09) (0.06,-0.08) (0.07,-0.07) (0.08,-0.06) (0.08,-0.05) (0.09,-0.03) (0.09,-0.02) (0.08,-0.01) (0.08,0.01) (0.07,0.02) (0.07,0.03) (0.06,0.04) (0.05,0.05) (0.04,0.06) (0.03,0.06) (0.02,0.06) (0.01,0.07) (-0.01,0.07) (-0.02,0.06) (-0.02,0.06) (-0.03,0.06) (-0.04,0.05) (-0.05,0.04) (-0.05,0.04) (-0.05,0.03) (-0.05,0.02) (-0.05,0.01) (-0.05,0.00) (-0.05,-0.01) (-0.05,-0.01) (-0.04,-0.02) (-0.04,-0.03) (-0.03,-0.03) (-0.02,-0.04) (-0.02,-0.04) (-0.01,-0.04) (-0.00,-0.04) (0.00,-0.04) (0.01,-0.04) (0.02,-0.04) (0.02,-0.03) (0.02,-0.03) (0.03,-0.03) (0.03,-0.02) (0.03,-0.02) (0.03,-0.01) (0.03,-0.01) (0.03,-0.00) (0.03,0.00) (0.03,0.01) (0.02,0.01) (0.02,0.02) (0.02,0.02) (0.01,0.02) (0.01,0.02) (0.00,0.02) (0.00,0.03) (-0.00,0.03) (-0.01,0.02) (-0.01,0.02) (-0.01,0.02) (-0.02,0.02) (-0.02,0.02) (-0.02,0.01) (-0.02,0.01) (-0.02,0.01)};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}] \node at (0,1.75) {$m = 0{,}3$ : une boucle}; \draw[axe] (-1.5,0) -- (1.6,0) node[right] {$y$}; \draw[axe] (0,-1.45) -- (0,1.45) node[right] {$k$};
+    \draw[bleuA, line width=1pt] plot[smooth] coordinates {(0.08,0.00) (0.08,0.01) (0.08,0.03) (0.08,0.04) (0.08,0.05) (0.07,0.06) (0.06,0.08) (0.05,0.09) (0.04,0.09) (0.03,0.10) (0.01,0.10) (-0.00,0.10) (-0.02,0.10) (-0.04,0.10) (-0.05,0.09) (-0.07,0.08) (-0.09,0.07) (-0.10,0.05) (-0.11,0.04) (-0.12,0.02) (-0.13,-0.00) (-0.13,-0.02) (-0.13,-0.04) (-0.13,-0.07) (-0.12,-0.09) (-0.11,-0.11) (-0.10,-0.12) (-0.08,-0.14) (-0.06,-0.15) (-0.04,-0.16) (-0.02,-0.16) (0.01,-0.16) (0.03,-0.16) (0.06,-0.15) (0.09,-0.14) (0.11,-0.12) (0.14,-0.10) (0.16,-0.08) (0.18,-0.05) (0.19,-0.02) (0.20,0.01) (0.21,0.04) (0.20,0.07) (0.20,0.11) (0.19,0.14) (0.17,0.17) (0.15,0.19) (0.12,0.21) (0.09,0.23) (0.06,0.24) (0.02,0.25) (-0.02,0.25) (-0.06,0.24) (-0.10,0.23) (-0.14,0.21) (-0.18,0.18) (-0.22,0.15) (-0.25,0.11) (-0.27,0.07) (-0.29,0.03) (-0.30,-0.02) (-0.30,-0.07) (-0.30,-0.12) (-0.29,-0.16) (-0.27,-0.21) (-0.24,-0.25) (-0.21,-0.29) (-0.16,-0.31) (-0.12,-0.34) (-0.07,-0.35) (-0.01,-0.36) (0.05,-0.36) (0.11,-0.34) (0.16,-0.32) (0.22,-0.29) (0.28,-0.25) (0.32,-0.20) (0.36,-0.15) (0.39,-0.09) (0.41,-0.03) (0.41,0.04) (0.41,0.11) (0.40,0.17) (0.37,0.23) (0.34,0.29) (0.30,0.34) (0.25,0.39) (0.20,0.42) (0.13,0.45) (0.07,0.47) (-0.01,0.47) (-0.08,0.46) (-0.16,0.44) (-0.24,0.41) (-0.31,0.37) (-0.38,0.31) (-0.43,0.25) (-0.47,0.17) (-0.50,0.10) (-0.51,0.02) (-0.51,-0.07) (-0.50,-0.15) (-0.47,-0.22) (-0.44,-0.30) (-0.39,-0.36) (-0.34,-0.42) (-0.28,-0.47) (-0.21,-0.51) (-0.13,-0.54) (-0.05,-0.55) (0.04,-0.55) (0.13,-0.54) (0.22,-0.51) (0.31,-0.47) (0.39,-0.41) (0.46,-0.34) (0.51,-0.27) (0.55,-0.18) (0.57,-0.09) (0.57,0.00) (0.56,0.09) (0.54,0.18) (0.51,0.27) (0.46,0.34) (0.41,0.41) (0.35,0.48) (0.28,0.53) (0.20,0.56) (0.12,0.59) (0.02,0.60) (-0.07,0.60) (-0.17,0.58) (-0.27,0.54) (-0.36,0.49) (-0.45,0.42) (-0.51,0.35) (-0.56,0.26) (-0.59,0.17) (-0.61,0.07) (-0.60,-0.03) (-0.59,-0.12) (-0.56,-0.21) (-0.52,-0.30) (-0.47,-0.38) (-0.41,-0.45) (-0.34,-0.51) (-0.27,-0.56) (-0.18,-0.59) (-0.09,-0.62) (0.00,-0.62) (0.11,-0.61)};
+    \draw[orangeA, line width=1pt] plot[smooth] coordinates {(1.35,0.00) (1.10,0.19) (0.94,0.36) (0.81,0.50) (0.69,0.62) (0.57,0.72) (0.45,0.80) (0.33,0.86) (0.20,0.90) (0.05,0.92) (-0.09,0.92) (-0.25,0.89) (-0.39,0.84) (-0.53,0.77) (-0.64,0.67) (-0.72,0.56) (-0.77,0.44) (-0.79,0.32) (-0.79,0.19) (-0.77,0.07) (-0.74,-0.06) (-0.70,-0.17) (-0.64,-0.28) (-0.58,-0.38) (-0.52,-0.46) (-0.44,-0.54) (-0.36,-0.61) (-0.27,-0.66) (-0.17,-0.69) (-0.06,-0.71) (0.05,-0.71) (0.17,-0.69) (0.29,-0.65) (0.40,-0.60) (0.49,-0.53) (0.57,-0.44) (0.63,-0.35) (0.66,-0.24) (0.68,-0.13) (0.67,-0.03) (0.65,0.08) (0.62,0.18) (0.58,0.28) (0.53,0.37) (0.47,0.45) (0.40,0.52) (0.32,0.57) (0.23,0.62) (0.14,0.65) (0.04,0.66) (-0.07,0.66) (-0.18,0.64) (-0.29,0.60) (-0.39,0.55) (-0.48,0.48) (-0.55,0.40) (-0.60,0.30)};
+    \draw[rougeA, line width=2pt] plot[smooth] coordinates {(-0.63,0.06) (-0.62,-0.04) (-0.60,-0.14) (-0.57,-0.23) (-0.52,-0.32) (-0.47,-0.40) (-0.41,-0.47) (-0.34,-0.53) (-0.26,-0.58) (-0.17,-0.61) (-0.08,-0.63) (0.02,-0.64) (0.13,-0.63) (0.23,-0.60) (0.33,-0.55) (0.43,-0.49) (0.51,-0.42) (0.57,-0.33) (0.61,-0.24) (0.63,-0.14) (0.63,-0.04) (0.62,0.07) (0.60,0.16) (0.56,0.25) (0.51,0.34) (0.46,0.42) (0.39,0.49) (0.32,0.54) (0.24,0.59) (0.15,0.62) (0.05,0.64) (-0.05,0.64) (-0.15,0.62) (-0.26,0.59) (-0.36,0.54) (-0.45,0.47) (-0.52,0.39) (-0.58,0.31) (-0.61,0.21) (-0.63,0.11)};
+  \end{scope}
+\end{tikzpicture}
+```
+
+À gauche, sans élan, on revient au calme. À droite, on part de tout près (bleu) ou de très loin (orange) : on arrive sur la même boucle (rouge).
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {.critique titre="Des chocs, ou une machine ?"}
+**La question.** Pourquoi y a-t-il de bonnes et de mauvaises années ? Deux réponses se battent depuis un siècle. Pour l'une, l'économie est un bol, et des coups la secouent : c'était Slutsky, au chapitre 2. Pour l'autre, c'est une machine qui tourne seule : c'est Kaldor.
+
+**Ce que dit ce chapitre.** Une boucle solide est **possible**. Elle demande une chose précise : que l'économie pousse près du calme, et freine loin de lui. Le chapitre 2 a montré des économistes qui la cherchent encore dans les données [@BeaudryGaliziaPortier2020].
+
+**Ce qu'il ne dit pas.** Que nos pays marchent ainsi. Une série de quarante ans se lit souvent aussi bien des deux façons.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## La danse qui se dédouble {#sec-bi-double}
+
+### La règle d'une seule ligne
+
+Samia sème une part $x$ de son champ en oignons. L'an prochain, elle en sèmera $r\,x\,(1 - x)$ : si peu de gens en sèment, le prix est bon, et l'on sème plus. Si tout le monde en sème, le prix s'écroule. Le réglage $r$ dit combien l'on réagit.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#prp-bi-double}
+## Une saison sur deux
+
+Soit $x_{t+1} = r\,x_t\,(1 - x_t)$, avec $r > 1$.
+
+1. Le point calme $x^* = 1 - 1/r$ attire si $1 < r < 3$. Il est instable si $r > 3$.
+2. Si $r > 3$, une danse à **deux temps** apparaît. Elle attire tant que $r < 1 + \sqrt6 \approx 3{,}45$.
+:::
+
+::: {.proof}
+*Point 1.* La pente en $x^*$ est $r\,(1 - 2x^*) = 2 - r$. La @prp-sl-pas conclut.
+
+*Point 2.* On cherche $x \neq x'$ avec $x' = r x (1 - x)$ et $x = r x' (1 - x')$. On soustrait, et l'on divise par $x' - x$ : $-1 = r\,(1 - x - x')$, donc la somme est $S = \dfrac{r + 1}{r}$. On additionne : $S = r\,(S - S^2 + 2Q)$, où $Q$ est le produit, donc $Q = \dfrac{r + 1}{r^2}$. Ces deux nombres sont les racines de $X^2 - S X + Q$, réelles et distinctes si $S^2 > 4Q$, c'est-à-dire si $r > 3$.
+
+La danse attire si la pente de **deux pas** est plus petite que $1$ en taille. Cette pente est
+$$r^2\,(1 - 2x)(1 - 2x') = r^2\,(1 - 2S + 4Q) = 4 + 2r - r^2 .$$
+Elle vaut $1$ en $r = 3$, puis descend, et atteint $-1$ quand $r^2 - 2r - 5 = 0$, soit $r = 1 + \sqrt6$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-bi-double}
+## Une année beaucoup, une année peu
+
+(Le fil rouge.) Trouver la danse pour $r = 3{,}2$. Puis, pour $r = 4$, suivre deux champs qui partent de $0{,}200$ et de $0{,}201$.
+:::
+
+**Résolution.** $S = 4{,}2/3{,}2 = 1{,}3125$ et $Q = 4{,}2/10{,}24 = 0{,}4102$. Les racines sont $0{,}513$ et $0{,}799$. La pente de deux pas est $4 + 6{,}4 - 10{,}24 = 0{,}16$ : on y arrive vite.
+
+Pour $r = 4$, à la main : $0{,}200$ ; $0{,}640$ ; $0{,}922$ ; $0{,}289$ ; $0{,}822$. Et : $0{,}201$ ; $0{,}642$ ; $0{,}919$ ; $0{,}298$ ; $0{,}837$.
+
+**Résultat.** À $3{,}2$, le champ passe de la moitié à quatre cinquièmes, puis revient, pour toujours. À $4$, il n'y a plus de danse. Les deux champs se suivent quelques années. Neuf ans plus tard, l'un est à $0{,}96$, et l'autre à $0{,}45$. Un écart d'un millième au départ, et il ne reste rien de commun (@fig-bi-arbre). On appelle cela le **chaos**.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-bi-arbre fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+  \draw[axe] (0,0) -- (11,0) node[right] {réglage $r$}; \draw[axe] (0,0) -- (0,5.4) node[right, xshift=1mm] {part semée}; \foreach \x/\t in {0/2{,}6,3/3,6.37/3{,}45,10.5/4} \node[below] at (\x,0) {$\t$}; \foreach \y/\t in {1/0{,}2,2/0{,}4,3/0{,}6,4/0{,}8,5/1} \node[left] at (0,\y) {$\t$};
+  \foreach \x/\y in {0.00/3.10,0.09/3.10,0.19/3.10,0.28/3.10,0.38/3.10,0.47/3.10,0.56/3.15,0.66/3.15,0.75/3.15,0.84/3.15,0.94/3.15,1.03/3.15,1.13/3.20,1.22/3.20,1.31/3.20,1.41/3.20,1.50/3.20,1.59/3.20,1.69/3.25,1.78/3.25,1.88/3.25,1.97/3.25,2.06/3.25,2.16/3.25,2.25/3.30,2.34/3.30,2.44/3.30,2.53/3.30,2.63/3.30,2.72/3.30,2.81/3.30,2.91/3.35,3.00/3.30,3.00/3.40,3.09/3.15,3.09/3.50,3.19/3.05,3.19/3.60,3.28/3.00,3.28/3.65,3.38/2.95,3.38/3.70,3.47/2.90,3.47/3.75,3.56/2.85,3.56/3.75,3.66/2.85,3.66/3.80,3.75/2.80,3.75/3.80,3.84/2.75,3.84/3.85,3.94/2.75,3.94/3.85,4.03/2.70,4.03/3.90,4.13/2.65,4.13/3.90,4.22/2.65,4.22/3.95,4.31/2.60,4.31/3.95,4.41/2.60,4.41/4.00,4.50/2.55,4.50/4.00,4.59/2.55,4.59/4.00,4.69/2.50,4.69/4.05,4.78/2.50,4.78/4.05,4.88/2.50,4.88/4.05,4.97/2.45,4.97/4.10,5.06/2.45,5.06/4.10,5.16/2.40,5.16/4.10,5.25/2.40,5.25/4.10,5.34/2.40,5.34/4.15,5.44/2.35,5.44/4.15,5.53/2.35,5.53/4.15,5.63/2.35,5.63/4.15,5.72/2.30,5.72/4.20,5.81/2.30,5.81/4.20,5.91/2.30,5.91/4.20,6.00/2.25,6.00/4.20,6.09/2.25,6.09/4.20,6.19/2.25,6.19/4.25,6.28/2.20,6.28/4.25,6.38/2.15,6.38/2.25,6.38/4.25,6.47/2.05,6.47/2.35,6.47/4.20,6.47/4.30,6.56/2.00,6.56/2.40,6.56/4.15,6.56/4.35,6.66/1.95,6.66/2.45,6.66/4.15,6.66/4.35,6.75/1.90,6.75/2.50,6.75/4.15,6.75/4.35,6.84/1.90,6.84/2.55,6.84/4.10,6.84/4.40,6.94/1.85,6.94/2.55,6.94/4.10,6.94/4.40,7.03/1.85,7.03/2.60,7.03/4.10,7.03/4.40,7.13/1.75,7.13/1.85,7.13/2.55,7.13/2.70,7.13/4.05,7.13/4.15,7.13/4.40,7.13/4.45,7.22/1.75,7.22/1.85,7.22/2.45,7.22/2.75,7.22/4.05,7.22/4.15,7.22/4.40,7.22/4.45,7.31/1.70,7.31/1.75,7.31/1.80,7.31/1.90,7.31/1.95,7.31/2.30,7.31/2.40,7.31/2.60,7.31/2.65,7.31/2.70,7.31/2.75,7.31/2.80,7.31/2.85,7.31/4.00,7.31/4.05,7.31/4.10,7.31/4.20,7.31/4.25,7.31/4.40,7.31/4.45,7.41/1.65,7.41/1.70,7.41/1.75,7.41/1.85,7.41/1.90,7.41/2.00,7.41/2.20,7.41/2.30,7.41/2.40,7.41/2.45,7.41/2.65,7.41/2.75,7.41/2.80,7.41/2.90,7.41/4.00,7.41/4.05,7.41/4.10,7.41/4.20,7.41/4.25,7.41/4.30,7.41/4.35,7.41/4.40,7.41/4.45,7.41/4.50,7.50/1.60,7.50/1.65,7.50/1.70,7.50/1.85,7.50/1.90,7.50/1.95,7.50/2.00,7.50/2.10,7.50/2.15,7.50/2.25,7.50/2.30,7.50/2.35,7.50/2.40,7.50/2.45,7.50/2.80,7.50/2.85,7.50/2.95,7.50/3.00,7.50/3.95,7.50/4.00,7.50/4.05,7.50/4.20,7.50/4.25,7.50/4.30,7.50/4.35,7.50/4.40,7.50/4.50,7.59/1.60,7.59/1.65,7.59/1.75,7.59/1.80,7.59/1.85,7.59/1.95,7.59/2.05,7.59/2.10,7.59/2.20,7.59/2.25,7.59/2.35,7.59/2.55,7.59/2.60,7.59/2.70,7.59/2.90,7.59/2.95,7.59/3.05,7.59/3.90,7.59/3.95,7.59/4.00,7.59/4.10,7.59/4.15,7.59/4.25,7.59/4.30,7.59/4.35,7.59/4.40,7.59/4.45,7.59/4.50,7.69/1.55,7.69/1.60,7.69/1.70,7.69/1.80,7.69/1.85,7.69/1.95,7.69/2.00,7.69/2.05,7.69/2.10,7.69/2.15,7.69/2.25,7.69/2.35,7.69/2.40,7.69/2.45,7.69/2.70,7.69/2.80,7.69/2.95,7.69/3.05,7.69/3.15,7.69/3.20,7.69/3.85,7.69/3.90,7.69/3.95,7.69/4.05,7.69/4.10,7.69/4.20,7.69/4.25,7.69/4.30,7.69/4.35,7.69/4.40,7.69/4.45,7.69/4.50,7.69/4.55,7.78/1.50,7.78/1.55,7.78/2.40,7.78/2.45,7.78/2.55,7.78/2.65,7.78/3.15,7.78/3.20,7.78/3.25,7.78/3.85,7.78/3.90,7.78/4.10,7.78/4.15,7.78/4.20,7.78/4.25,7.78/4.55,7.88/1.45,7.88/1.60,7.88/1.65,7.88/1.75,7.88/1.90,7.88/1.95,7.88/2.00,7.88/2.05,7.88/2.10,7.88/2.15,7.88/2.25,7.88/2.50,7.88/2.60,7.88/2.80,7.88/2.95,7.88/3.00,7.88/3.35,7.88/3.40,7.88/3.75,7.88/3.80,7.88/3.95,7.88/4.00,7.88/4.05,7.88/4.15,7.88/4.20,7.88/4.30,7.88/4.35,7.88/4.40,7.88/4.45,7.88/4.50,7.88/4.55,7.97/1.40,7.97/2.50,7.97/3.25,7.97/3.50,7.97/3.70,7.97/3.85,7.97/4.20,7.97/4.60,8.06/1.35,8.06/1.40,8.06/1.45,8.06/1.50,8.06/1.75,8.06/1.85,8.06/2.05,8.06/2.10,8.06/2.25,8.06/2.30,8.06/2.50,8.06/2.60,8.06/2.90,8.06/3.05,8.06/3.10,8.06/3.15,8.06/3.40,8.06/3.45,8.06/3.55,8.06/3.60,8.06/3.65,8.06/3.70,8.06/3.75,8.06/3.80,8.06/3.90,8.06/3.95,8.06/4.00,8.06/4.15,8.06/4.20,8.06/4.25,8.06/4.30,8.06/4.35,8.06/4.45,8.06/4.55,8.06/4.60,8.16/1.35,8.16/1.40,8.16/1.45,8.16/1.50,8.16/1.65,8.16/1.85,8.16/2.10,8.16/2.25,8.16/2.45,8.16/2.70,8.16/2.75,8.16/3.00,8.16/3.10,8.16/3.25,8.16/3.30,8.16/3.35,8.16/3.40,8.16/3.45,8.16/3.55,8.16/3.60,8.16/3.70,8.16/3.75,8.16/3.80,8.16/3.85,8.16/3.95,8.16/4.00,8.16/4.10,8.16/4.15,8.16/4.20,8.16/4.30,8.16/4.35,8.16/4.45,8.16/4.50,8.16/4.55,8.16/4.60,8.25/1.35,8.25/1.40,8.25/1.80,8.25/1.90,8.25/1.95,8.25/2.00,8.25/2.30,8.25/2.35,8.25/3.00,8.25/3.05,8.25/3.30,8.25/3.45,8.25/3.55,8.25/3.60,8.25/3.65,8.25/3.70,8.25/3.75,8.25/3.85,8.25/3.95,8.25/4.00,8.25/4.25,8.25/4.30,8.25/4.40,8.25/4.45,8.25/4.60,8.34/1.30,8.34/1.35,8.34/1.45,8.34/1.60,8.34/1.65,8.34/1.90,8.34/1.95,8.34/2.10,8.34/2.30,8.34/2.65,8.34/2.80,8.34/2.85,8.34/2.90,8.34/3.05,8.34/3.20,8.34/3.35,8.34/3.40,8.34/3.45,8.34/3.50,8.34/3.55,8.34/3.60,8.34/3.70,8.34/3.75,8.34/3.80,8.34/3.85,8.34/3.90,8.34/3.95,8.34/4.05,8.34/4.10,8.34/4.15,8.34/4.25,8.34/4.35,8.34/4.40,8.34/4.45,8.34/4.50,8.34/4.55,8.34/4.60,8.44/1.20,8.44/1.30,8.44/1.40,8.44/1.45,8.44/1.50,8.44/1.60,8.44/1.70,8.44/2.20,8.44/2.30,8.44/2.40,8.44/2.60,8.44/2.85,8.44/2.90,8.44/2.95,8.44/3.15,8.44/3.20,8.44/3.25,8.44/3.40,8.44/3.45,8.44/3.50,8.44/3.60,8.44/3.75,8.44/3.80,8.44/3.85,8.44/3.90,8.44/4.00,8.44/4.05,8.44/4.15,8.44/4.25,8.44/4.30,8.44/4.50,8.44/4.55,8.44/4.60,8.44/4.65,8.53/1.15,8.53/1.20,8.53/1.30,8.53/1.45,8.53/2.35,8.53/2.40,8.53/2.50,8.53/2.55,8.53/2.60,8.53/2.75,8.53/2.85,8.53/3.25,8.53/3.30,8.53/3.35,8.53/3.40,8.53/3.55,8.53/3.60,8.53/3.75,8.53/3.85,8.53/3.90,8.53/4.05,8.53/4.10,8.53/4.15,8.53/4.20,8.53/4.25,8.53/4.55,8.53/4.60,8.53/4.65,8.63/1.10,8.63/1.25,8.63/1.30,8.63/1.50,8.63/1.70,8.63/1.85,8.63/2.10,8.63/2.20,8.63/2.25,8.63/2.50,8.63/3.05,8.63/3.20,8.63/3.50,8.63/3.60,8.63/3.75,8.63/3.90,8.63/3.95,8.63/4.20,8.63/4.30,8.63/4.35,8.63/4.45,8.63/4.55,8.63/4.65,8.63/4.70,8.72/1.05,8.72/1.10,8.72/1.20,8.72/1.30,8.72/1.45,8.72/1.60,8.72/2.00,8.72/2.20,8.72/2.40,8.72/2.45,8.72/2.65,8.72/2.75,8.72/2.90,8.72/3.15,8.72/3.20,8.72/3.30,8.72/3.35,8.72/3.45,8.72/3.60,8.72/3.80,8.72/3.85,8.72/4.05,8.72/4.10,8.72/4.15,8.72/4.25,8.72/4.35,8.72/4.40,8.72/4.55,8.72/4.60,8.72/4.65,8.72/4.70,8.81/1.00,8.81/1.25,8.81/1.30,8.81/1.65,8.81/1.70,8.81/2.45,8.81/2.50,8.81/2.55,8.81/2.80,8.81/3.05,8.81/3.30,8.81/3.40,8.81/3.55,8.81/3.60,8.81/3.80,8.81/3.85,8.81/4.10,8.81/4.20,8.81/4.25,8.81/4.50,8.81/4.65,8.81/4.70,8.91/0.95,8.91/1.20,8.91/1.35,8.91/1.40,8.91/1.45,8.91/2.20,8.91/2.50,8.91/2.55,8.91/2.90,8.91/2.95,8.91/3.25,8.91/3.30,8.91/3.35,8.91/3.45,8.91/3.55,8.91/3.65,8.91/3.70,8.91/3.75,8.91/3.80,8.91/3.85,8.91/3.90,8.91/4.05,8.91/4.20,8.91/4.35,8.91/4.60,8.91/4.65,8.91/4.75,9.00/0.90,9.00/0.95,9.00/1.05,9.00/1.15,9.00/1.20,9.00/1.30,9.00/1.40,9.00/1.55,9.00/1.85,9.00/1.90,9.00/2.00,9.00/2.50,9.00/2.60,9.00/2.75,9.00/2.80,9.00/2.85,9.00/2.90,9.00/2.95,9.00/3.15,9.00/3.35,9.00/3.40,9.00/3.45,9.00/3.60,9.00/3.65,9.00/3.75,9.00/3.85,9.00/4.10,9.00/4.15,9.00/4.20,9.00/4.40,9.00/4.45,9.00/4.55,9.00/4.60,9.00/4.65,9.00/4.70,9.00/4.75,9.09/0.85,9.09/0.95,9.09/1.00,9.09/1.05,9.09/1.25,9.09/1.30,9.09/1.40,9.09/1.55,9.09/2.05,9.09/2.20,9.09/2.30,9.09/2.55,9.09/2.75,9.09/2.80,9.09/2.90,9.09/3.00,9.09/3.05,9.09/3.20,9.09/3.25,9.09/3.30,9.09/3.35,9.09/3.55,9.09/3.65,9.09/3.75,9.09/3.85,9.09/3.90,9.09/4.05,9.09/4.10,9.09/4.20,9.09/4.30,9.09/4.35,9.09/4.40,9.09/4.55,9.09/4.60,9.09/4.65,9.09/4.70,9.09/4.75,9.19/0.90,9.19/0.95,9.19/1.00,9.19/1.15,9.19/1.30,9.19/1.50,9.19/1.70,9.19/1.75,9.19/2.25,9.19/2.30,9.19/2.80,9.19/2.90,9.19/2.95,9.19/3.00,9.19/3.10,9.19/3.25,9.19/3.45,9.19/3.55,9.19/3.65,9.19/3.75,9.19/3.90,9.19/4.00,9.19/4.10,9.19/4.30,9.19/4.50,9.19/4.60,9.19/4.65,9.19/4.70,9.19/4.75,9.28/0.75,9.28/2.45,9.28/4.80,9.38/0.70,9.38/0.75,9.38/0.80,9.38/2.30,9.38/2.35,9.38/2.45,9.38/2.50,9.38/2.55,9.38/2.60,9.38/4.80,9.47/0.65,9.47/0.70,9.47/0.75,9.47/0.80,9.47/0.90,9.47/0.95,9.47/1.20,9.47/1.70,9.47/2.15,9.47/2.20,9.47/2.25,9.47/2.30,9.47/2.35,9.47/2.50,9.47/2.65,9.47/2.80,9.47/2.85,9.47/2.95,9.47/3.15,9.47/3.55,9.47/4.00,9.47/4.35,9.47/4.50,9.47/4.65,9.47/4.75,9.47/4.80,9.47/4.85,9.56/0.60,9.56/0.65,9.56/0.75,9.56/0.85,9.56/0.95,9.56/1.10,9.56/1.15,9.56/1.20,9.56/1.40,9.56/1.45,9.56/1.75,9.56/2.00,9.56/2.10,9.56/2.15,9.56/2.25,9.56/2.35,9.56/2.45,9.56/2.70,9.56/2.80,9.56/2.95,9.56/3.05,9.56/3.15,9.56/3.35,9.56/3.45,9.56/3.55,9.56/3.90,9.56/3.95,9.56/4.00,9.56/4.15,9.56/4.30,9.56/4.40,9.56/4.50,9.56/4.60,9.56/4.65,9.56/4.70,9.56/4.75,9.56/4.80,9.56/4.85,9.66/0.55,9.66/0.60,9.66/0.70,9.66/0.85,9.66/0.90,9.66/1.00,9.66/1.25,9.66/1.40,9.66/1.50,9.66/1.55,9.66/1.90,9.66/1.95,9.66/2.05,9.66/2.10,9.66/2.35,9.66/2.40,9.66/2.65,9.66/2.75,9.66/2.85,9.66/3.00,9.66/3.10,9.66/3.20,9.66/3.35,9.66/3.60,9.66/3.90,9.66/3.95,9.66/4.05,9.66/4.10,9.66/4.20,9.66/4.30,9.66/4.45,9.66/4.55,9.66/4.60,9.66/4.65,9.66/4.75,9.66/4.80,9.66/4.85,9.75/0.50,9.75/0.65,9.75/0.70,9.75/0.80,9.75/1.05,9.75/1.25,9.75/1.65,9.75/1.75,9.75/1.85,9.75/1.95,9.75/2.05,9.75/2.20,9.75/2.25,9.75/2.40,9.75/2.55,9.75/2.85,9.75/3.20,9.75/3.30,9.75/3.50,9.75/3.65,9.75/3.70,9.75/3.75,9.75/3.85,9.75/4.10,9.75/4.30,9.75/4.35,9.75/4.40,9.75/4.45,9.75/4.55,9.75/4.65,9.75/4.70,9.75/4.80,9.75/4.85,9.84/0.40,9.84/0.45,9.84/0.60,9.84/0.65,9.84/0.75,9.84/0.80,9.84/0.90,9.84/1.05,9.84/1.50,9.84/1.60,9.84/1.65,9.84/2.00,9.84/2.10,9.84/2.15,9.84/2.25,9.84/2.45,9.84/2.50,9.84/2.60,9.84/2.65,9.84/2.75,9.84/2.85,9.84/3.30,9.84/4.10,9.84/4.15,9.84/4.25,9.84/4.35,9.84/4.40,9.84/4.70,9.84/4.75,9.84/4.80,9.84/4.85,9.84/4.90,9.94/0.35,9.94/0.40,9.94/0.80,9.94/1.25,9.94/1.30,9.94/1.40,9.94/1.95,9.94/2.50,9.94/2.60,9.94/2.90,9.94/3.05,9.94/3.25,9.94/3.40,9.94/3.50,9.94/3.55,9.94/3.60,9.94/3.65,9.94/3.70,9.94/3.75,9.94/3.80,9.94/3.85,9.94/3.90,9.94/3.95,9.94/4.05,9.94/4.10,9.94/4.25,9.94/4.45,9.94/4.60,9.94/4.65,9.94/4.80,9.94/4.90,10.03/0.45,10.03/0.50,10.03/0.55,10.03/0.65,10.03/1.05,10.03/1.15,10.03/1.35,10.03/1.40,10.03/1.65,10.03/1.75,10.03/1.80,10.03/1.90,10.03/1.95,10.03/2.00,10.03/2.15,10.03/2.25,10.03/2.30,10.03/2.75,10.03/2.80,10.03/3.25,10.03/3.30,10.03/3.50,10.03/3.85,10.03/3.95,10.03/4.15,10.03/4.35,10.03/4.45,10.03/4.50,10.03/4.55,10.03/4.60,10.03/4.65,10.03/4.70,10.03/4.85,10.03/4.90,10.13/0.25,10.13/0.30,10.13/0.35,10.13/0.40,10.13/0.45,10.13/0.60,10.13/0.75,10.13/0.85,10.13/0.95,10.13/1.10,10.13/1.35,10.13/1.50,10.13/1.65,10.13/2.05,10.13/2.10,10.13/2.15,10.13/2.25,10.13/2.45,10.13/2.65,10.13/2.70,10.13/2.75,10.13/3.00,10.13/3.05,10.13/3.35,10.13/3.90,10.13/4.15,10.13/4.20,10.13/4.35,10.13/4.40,10.13/4.75,10.13/4.80,10.13/4.85,10.13/4.90,10.13/4.95,10.22/0.20,10.22/0.35,10.22/0.40,10.22/0.60,10.22/0.70,10.22/0.75,10.22/0.85,10.22/1.20,10.22/1.35,10.22/1.40,10.22/1.60,10.22/2.05,10.22/2.10,10.22/2.15,10.22/2.40,10.22/2.45,10.22/2.50,10.22/2.55,10.22/2.75,10.22/3.10,10.22/3.20,10.22/3.35,10.22/3.60,10.22/4.00,10.22/4.05,10.22/4.30,10.22/4.40,10.22/4.55,10.22/4.70,10.22/4.80,10.22/4.85,10.22/4.90,10.22/4.95,10.31/0.15,10.31/0.30,10.31/0.40,10.31/0.50,10.31/0.65,10.31/1.10,10.31/1.25,10.31/1.45,10.31/1.50,10.31/1.60,10.31/1.70,10.31/1.75,10.31/1.80,10.31/1.85,10.31/2.20,10.31/2.25,10.31/2.40,10.31/2.50,10.31/2.80,10.31/2.90,10.31/3.10,10.31/3.45,10.31/3.60,10.31/3.70,10.31/3.75,10.31/3.80,10.31/4.05,10.31/4.10,10.31/4.15,10.31/4.25,10.31/4.30,10.31/4.45,10.31/4.50,10.31/4.55,10.31/4.65,10.31/4.85,10.31/4.90,10.31/4.95,10.41/0.05,10.41/0.10,10.41/0.15,10.41/0.25,10.41/0.30,10.41/0.45,10.41/0.50,10.41/0.80,10.41/1.00,10.41/1.05,10.41/1.20,10.41/1.25,10.41/1.40,10.41/1.55,10.41/1.70,10.41/1.80,10.41/1.85,10.41/2.00,10.41/2.35,10.41/2.40,10.41/2.55,10.41/2.65,10.41/3.10,10.41/3.15,10.41/3.25,10.41/3.35,10.41/3.45,10.41/3.60,10.41/3.65,10.41/3.80,10.41/3.90,10.41/4.00,10.41/4.05,10.41/4.25,10.41/4.30,10.41/4.45,10.41/4.50,10.41/4.60,10.41/4.65,10.41/4.70,10.41/4.80,10.41/4.95,10.41/5.00,10.50/0.00,10.50/0.05,10.50/0.10,10.50/0.15,10.50/0.20,10.50/0.35,10.50/0.50,10.50/0.55,10.50/0.70,10.50/0.75,10.50/0.90,10.50/1.10,10.50/1.15,10.50/1.20,10.50/1.35,10.50/1.80,10.50/1.95,10.50/2.25,10.50/2.30,10.50/2.45,10.50/2.55,10.50/3.00,10.50/3.10,10.50/3.15,10.50/3.40,10.50/3.60,10.50/3.90,10.50/4.05,10.50/4.35,10.50/4.70,10.50/4.75,10.50/4.80,10.50/4.95,10.50/5.00} \fill[bleuA] (\x,\y) circle (0.45pt);
+  \draw[grisA, dashed] (3,0) -- (3,4.8) (6.37,0) -- (6.37,4.8);
+\end{tikzpicture}
+```
+
+Les parts que l'on revoit sans cesse, pour chaque réglage. Une branche, puis deux, puis quatre, puis un nuage.
+
+:::
+
+::: {.interpretation}
+**Pas de hasard, et pourtant.** Cette règle ne contient aucun dé. Qui connaît $x_0$ exactement connaît tout l'avenir. Mais personne ne connaît rien exactement. Prévoir à trois ans reste possible. Prévoir à dix ans ne l'est plus, et de meilleurs ordinateurs n'y changeraient presque rien.
+
+**Ne pas en abuser.** Le chaos est possible, ce n'est pas une preuve qu'il est là. Une série qui a l'air folle peut aussi être une droite, avec beaucoup de coups.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## L'alarme sonne-t-elle avant ? {#sec-bi-alarme}
+
+### Une idée simple et belle
+
+Avant un pli, on ralentit. Un système lent se reconnaît de l'extérieur, même sans connaître sa règle. Après un petit coup, il met longtemps à revenir. Donc :
+
+- sa **mémoire** monte : une année ressemble à la précédente ;
+- ses **écarts** grandissent : les coups s'ajoutent, au lieu de s'effacer.
+
+La première idée se lit au chapitre 1 : la mémoire d'une règle droite est sa pente $a = e^{-c}$, où $c$ est la vitesse du retour. Si $c$ tend vers zéro, $a$ tend vers $1$. Et la taille des écarts, $\sigma^2/(1 - a^2)$, devient immense. En 2009, dix chercheurs ont réuni cette idée et ses traces, dans des lacs, des climats, des cerveaux [@SchefferEtAl2009].
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### L'essayer là où l'on connaît la réponse
+
+Une alarme se juge avec **deux** questions. Sonne-t-elle quand il y a un danger ? Se tait-elle quand il n'y en a pas ? Le lac peut répondre : c'est nous qui tournons le bouton.
+
+On fabrique vingt mille lacs, avec des coups au hasard, observés une fois par an pendant vingt ans. Dans la moitié des essais, la pêche reste à $32$. Dans l'autre, elle monte de $32$ à $49$, tout près du pli. L'alarme sonne si la mémoire **et** les écarts ont monté entre les dix premières années et les dix dernières.
+
+| Observation | L'alarme sonne, avec danger | L'alarme sonne, sans danger |
+|:--|--:|--:|
+| $20$ ans | $56\,\%$ | $38\,\%$ |
+| $60$ ans | $56\,\%$ | $41\,\%$ |
+| $200$ ans | $67\,\%$ | $44\,\%$ |
+
+: L'alarme, dans un monde que l'on connaît {#tbl-bi-alarme tbl-colwidths="[28,36,36]"}
+
+**Résultat.** L'alarme sonne plus souvent quand le danger est vrai. Mais elle se trompe presque aussi souvent. Avec vingt ans de données, elle vaut à peine mieux qu'une pièce de monnaie.
+
+::: {.critique titre="On l'avait bien vu venir"}
+**Le piège.** Après une crise, on cherche les signes. On les trouve toujours. On oublie les pays où les mêmes signes n'ont été suivis de rien.
+
+**Un exemple précis.** Deux chercheurs ont simulé des systèmes sans aucun pli, qui tombent par pure malchance. Puis ils n'ont gardé que ceux qui étaient tombés. Les signes d'alarme y apparaissaient bien trop souvent [@BoettigerHastings2012]. Choisir les catastrophes, c'est déjà fabriquer des signes.
+
+**La règle.** Une alarme se juge sur tous les pays, pas seulement sur ceux qui ont brûlé.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : avant 1990 {#sec-bi-algerie}
+
+### Un basculement, et vingt ans pour le voir venir
+
+De 1970 à 1989, la hausse des prix en Algérie est en moyenne de $8{,}6\,\%$. Puis elle saute : $16{,}7$ en 1990, $25{,}9$ en 1991, $31{,}7$ en 1992 [@WDI2026]. Au chapitre 6, nous avons vu que son point calme était alors monté jusqu'à $22\,\%$.
+
+L'Algérie ralentissait-elle, avant ?
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#exm-bi-algerie}
+## Chercher le signe
+
+Calculer la mémoire et la taille des écarts de 1970 à 1979, puis de 1980 à 1989. L'alarme sonne-t-elle ?
+:::
+
+**Résolution.** La mémoire est la corrélation entre une année et la suivante. La taille est l'écart type.
+
+| Période | Mémoire | Taille des écarts |
+|:--|--:|--:|
+| 1970 à 1979 | $0{,}65$ | $4{,}5$ |
+| 1980 à 1989 | $0{,}02$ | $2{,}9$ |
+
+: Vingt ans avant le saut {#tbl-bi-algerie tbl-colwidths="[34,33,33]"}
+
+**Résultat.** C'est le **contraire** de l'alarme. Juste avant le saut, la mémoire est presque nulle, et les écarts sont plus petits. Tout semblait plus calme qu'avant (@fig-bi-algerie).
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-bi-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.38cm, y=0.15cm, font=\small]
+  \fill[tealA!12] (-0.4,0) rectangle (9.5,34); \fill[orA!16] (9.5,0) rectangle (19.5,34);
+  \draw[axe] (-0.4,0) -- (28.5,0) node[right] {année}; \draw[axe] (-0.4,0) -- (-0.4,36.5) node[right, xshift=1mm] {hausse des prix, en \%}; \foreach \x/\t in {0/1970,10/1980,20/1990,27/1997} \node[below] at (\x,0) {$\t$}; \foreach \y in {10,20,30} \node[left] at (-0.4,\y) {$\y$};
+  \draw[bleuA, line width=1.5pt] (0,6.60) -- (1,2.63) -- (2,3.66) -- (3,6.17) -- (4,4.70) -- (5,8.23) -- (6,9.43) -- (7,11.99) -- (8,17.52) -- (9,11.35) -- (10,9.52) -- (11,14.65) -- (12,6.54) -- (13,5.97) -- (14,8.12) -- (15,10.48) -- (16,12.37) -- (17,7.44) -- (18,5.91) -- (19,9.30) -- (20,16.65) -- (21,25.89) -- (22,31.67) -- (23,20.54) -- (24,29.05) -- (25,29.78) -- (26,18.68) -- (27,5.73);
+  \foreach \x/\y in {0/6.60,1/2.63,2/3.66,3/6.17,4/4.70,5/8.23,6/9.43,7/11.99,8/17.52,9/11.35,10/9.52,11/14.65,12/6.54,13/5.97,14/8.12,15/10.48,16/12.37,17/7.44,18/5.91,19/9.30,20/16.65,21/25.89,22/31.67,23/20.54,24/29.05,25/29.78,26/18.68,27/5.73} \fill[bleuA] (\x,\y) circle (1.6pt);
+  \node[tealA, align=center] at (4.55,28) {mémoire $0{,}65$\\ écarts $4{,}5$}; \node[orA!80!black, align=center] at (14.5,28) {mémoire $0{,}02$\\ écarts $2{,}9$};
+\end{tikzpicture}
+```
+
+Les vingt années avant le saut. Rien n'annonce 1990. Source : Banque mondiale [@WDI2026] ; calculs de l'auteur.
+
+:::
+
+::: {.interpretation}
+**Trois lectures.** La première : l'alarme est trop faible. Avec vingt points, elle se tait près d'une fois sur deux, même face à un vrai pli.
+
+La deuxième : ce n'était pas un pli. Un bol peut s'user lentement. Il peut aussi être **déplacé** d'un coup, par une décision, ou par un choc venu d'ailleurs. Dans ce cas, il n'y a rien à voir avant. Le prix du pétrole était tombé en 1986. Autour de 1990, l'État a laissé bouger beaucoup de prix qu'il fixait. Ce sont des pistes. Nous ne les avons pas testées.
+
+La troisième : les prix fixés ne parlent pas. Si l'État tient les prix, la série est calme parce qu'on la tient, pas parce que l'économie est calme. Un thermomètre que l'on garde dans la main ne dit rien du temps qu'il fait.
+
+**Ce que l'on ne dira pas.** Que la crise « était écrite » dans les prix. Elle ne l'était pas. Pas dans ceux-là.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-bi-code}
+
+Le premier code retrouve le tableau du lac, la boucle de Kaldor, et les deux nombres de l'Algérie. Le second essaie l'alarme sur quatre mille lacs seulement, pour aller vite : il trouve $55$ et $36$, au lieu de $56$ et $38$.
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+### En R
+
+```{r}
+#| label: bi-lac-r
+h <- c(32, 42, 48, 49.5)
+s <- sqrt(1 - h / 50)
+round(cbind(h, bol = 500 * (1 + s), toit = 500 * (1 - s),
+            pente = -.2 * s, moitie = log(2) / (.2 * s)), 2)
+
+ville <- function(y, k, m = .3, d = .001) {    # la machine de Kaldor
+  haut <- 0
+  for (i in 1:2e5) {
+    v <- m * y - y^3 - k
+    k <- k + d * y; y <- y + d * v
+    if (i > 1.9e5) haut <- max(haut, y) }
+  haut }
+round(c(de_pres = ville(.05, 0), de_loin = ville(2, 0)), 2)
+
+p <- read.csv("../code/algerie_monnaie_prix_1970_2025.csv")$prix
+signe <- function(x) { z <- x - mean(x); n <- length(x)
+  c(memoire = sum(z[-1] * z[-n]) / sum(z^2), ecarts = sd(x)) }
+round(rbind(avant = signe(p[1:10]), apres = signe(p[11:20])), 2)
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: bi-alarme-python
+import numpy as np
+
+hasard = np.random.default_rng(1)
+
+def memoire(X):
+    Z = X - X.mean(1, keepdims=True)
+    return (Z[:, 1:] * Z[:, :-1]).sum(1) / (Z**2).sum(1)
+
+def alarme(h_fin, n=4000, ans=20, d=.05):
+    P, releve = np.full(n, 800.), []
+    peche = np.r_[np.full(600, 32), np.linspace(32, h_fin, 20 * ans)]
+    for i, h in enumerate(peche):              # vingt pas par an
+        coup = 12 * np.sqrt(d) * hasard.standard_normal(n)
+        P = P + d * (.2 * P * (1 - P / 1000) - h) + coup
+        if i >= 600 and i % 20 == 19:
+            releve.append(P)
+    X = np.array(releve).T
+    a, b = X[:, :ans // 2], X[:, ans // 2:]
+    sonne = (memoire(b) > memoire(a)) & (b.std(1) > a.std(1))
+    return round(100 * sonne.mean())
+
+print("avec danger :", alarme(49), "%")
+print("sans danger :", alarme(32), "%")
+
+x = np.array([.200, .201])                     # deux champs presque pareils
+for an in range(1, 10):
+    x = 4 * x * (1 - x)
+print("neuf ans plus tard :", x.round(2))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-bi-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Pourquoi tout bascule ? | le bol et le toit se rencontrent | pente nulle, courbe bombée | @thm-bi-pli |
+| Un signe avant ? | le retour ralentit | près d'un pli | @prp-bi-lenteur |
+| Suffit-il de revenir ? | non : il faut aller plus loin | deux bols | @prp-bi-memoire |
+| D'où vient une boucle ? | le foyer change de sens | $T$ passe par zéro | @thm-bi-boucle |
+| Et pas à pas ? | la danse se dédouble | la pente passe $-1$ | @prp-bi-double |
+
+: Les résultats du chapitre et leurs conditions {#tbl-bi-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Un petit réglage peut effacer un bol. Alors tout change.
+- Avant un pli, le retour ralentit. Le niveau, lui, rassure.
+- Quand il y a deux bols, revenir coûte plus cher que partir.
+- Une boucle solide pousse près du calme, et freine loin de lui.
+- L'alarme existe, mais avec vingt points elle se trompe souvent.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {.retenir titre="Le livre en sept phrases"}
+- Une dette suit une règle. La règle dit si elle s'éteint.
+- Avec deux souvenirs, une règle peut faire des vagues.
+- Sans horloge, on cherche une vitesse, pas un pas.
+- Plusieurs grandeurs ensemble : on cherche leurs directions.
+- Sans formule, on dessine des flèches, et on les suit.
+- Immobile ne veut pas dire stable. On souffle.
+- Quand la règle change, le paysage peut disparaître.
+:::
+
+**Retour au problème.** On a fermé la pêche. Da Arezki a remis cent poissons dans le lac. Il les compte chaque printemps.
+
+« Combien ? » demande Lila.
+
+« Cent dix-neuf. »
+
+Elle fait la multiplication dans sa tête. Elle a dix ans, maintenant. « Ce sera long. »
+
+« Oui, dit Karim. Mais cette fois, c'est nous qui tenons le bouton. »
+
+Elle sort de sa poche un bateau de papier, et le pose sur l'eau. Il ne bouge pas. Elle souffle.
+
+**Ce qui n'est pas établi.** Dans tout ce livre, les règles regardent **derrière** elles : demain dépend d'hier. Les gens, eux, regardent aussi **devant**. Un marchand qui attend une hausse monte ses prix aujourd'hui. Alors l'avenir agit sur le présent, et un « toit » peut devenir le seul chemin raisonnable. C'est une autre mathématique, et elle demandera un autre livre.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-bi-questions}
+
+1. Le lac est passé de $800$ à $600$ poissons. Le maire dit : « Une baisse régulière, rien d'inquiétant. » Que répondre ?
+2. Pourquoi le lac met-il un siècle à se vider à $51$, alors qu'il n'y a plus de bol ?
+3. Une banque a perdu la confiance de ses clients. Elle corrige l'erreur qui l'a causée. Est-ce assez ?
+4. Quelle est la différence entre la boucle de Goodwin et celle de Kaldor ?
+5. Une règle sans hasard peut-elle être imprévisible ?
+6. Un article montre que dix pays ralentissaient avant leur crise. Que faut-il lui demander ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Regarder la vitesse du retour, pas le niveau. Elle est passée de $5{,}8$ à $17{,}3$ ans.
+2. Près de l'endroit où le bol a disparu, la vitesse est presque nulle : un poisson par an.
+3. Peut-être pas. S'il y a deux bols, il faut faire **mieux** qu'avant.
+4. Un choc change la boucle de Goodwin pour toujours. Celle de Kaldor ramène à elle.
+5. Oui, si un tout petit écart grandit à chaque pas.
+6. Combien de pays ralentissaient **sans** avoir de crise.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-bi-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-bi-t1}
+## La pêche la plus grande
+
+Montrer que, pour $\dot P = a\,P\,(1 - P/K) - h$, le pli est en $h = a\,K/4$, à $P = K/2$.
+:::
+
+**Solution.** $a\,P\,(1 - P/K)$ est la plus grande en $K/2$, et vaut $aK/4$. Au-dessus, plus de point calme. La pêche la plus grande est aussi la plus dangereuse : elle est juste au bord.
+
+::: {#exr-bi-t2}
+## Pêcher une part
+
+On pêche une **part** $e$ du lac : $\dot P = a\,P\,(1 - P/K) - e\,P$. Trouver les points calmes et leur nature. Y a-t-il un pli ?
+:::
+
+**Solution.** $0$ et $K(1 - e/a)$. Pentes : $a - e$ et $-(a - e)$. Si $e < a$, le point positif est un bol, et zéro un toit. Pas de pli : le bol descend doucement jusqu'à zéro. Fixer une part est bien plus sûr que fixer un nombre.
+
+::: {#exr-bi-t3}
+## L'échange des rôles
+
+Étudier $\dot x = \mu\,x - x^2$ quand $\mu$ traverse zéro.
+:::
+
+**Solution.** Points calmes $0$ (pente $\mu$) et $\mu$ (pente $-\mu$). Ils se croisent, et échangent leurs rôles. C'est ce qui se passe dans l'exercice précédent, à $e = a$.
+
+::: {#exr-bi-t4}
+## La fourche
+
+Étudier $\dot x = \mu\,x - x^3$. Combien de bols si $\mu < 0$ ? si $\mu > 0$ ?
+:::
+
+**Solution.** $\mu < 0$ : un seul bol, en $0$. $\mu > 0$ : $0$ devient un toit (pente $\mu$), et deux bols apparaissent en $\pm\sqrt\mu$ (pente $-2\mu$).
+
+::: {#exr-bi-t5}
+## Le temps du fantôme
+
+Pour $\dot x = -\varepsilon - b\,x^2$, avec $\varepsilon, b > 0$, montrer que l'on va de $+\infty$ à $-\infty$ en un temps $\pi/\sqrt{\varepsilon\,b}$.
+:::
+
+**Solution.** $\dfrac{dx}{\varepsilon + b\,x^2} = -dt$, dont l'intégrale est $\dfrac{1}{\sqrt{\varepsilon b}}\arctan\bigl(x\sqrt{b/\varepsilon}\bigr)$. Elle change de $\pi/\sqrt{\varepsilon b}$. Quatre fois plus près du pli, on attend deux fois plus.
+
+::: {#exr-bi-t6}
+## Pourquoi pas de boucle avec une seule grandeur
+
+Montrer que $\dot x = f(x)$ n'a jamais de boucle.
+:::
+
+**Solution.** Soit $U = -\int f$. Alors $\dot U = -f^2 \leq 0$, et $\dot U < 0$ hors des points calmes. On ne peut pas revenir au même $U$. Pour tourner, il faut deux grandeurs, ou une horloge.
+
+::: {#exr-bi-t7}
+## Machine usée
+
+Dans la machine de Kaldor, les machines s'usent : $\dot k = y - \delta\,k$, avec $0 < \delta < 1$. Où le calme est-il perdu ?
+:::
+
+**Solution.** $T = m - \delta$ et $D = 1 - m\,\delta$. À $m = \delta$, $D = 1 - \delta^2 > 0$ : le foyer change de sens. L'usure retarde la boucle.
+
+::: {#exr-bi-t8}
+## L'énergie sur la boucle
+
+Montrer que, sur la boucle de Kaldor, la moyenne de $y^2\,(m - y^2)$ est nulle. En déduire que $|y|$ dépasse $\sqrt m$ à certains moments.
+:::
+
+**Solution.** Sur un tour, $E$ revient à sa valeur : l'intégrale de $\dot E$ est nulle. Si $|y| \leq \sqrt m$ toujours, $\dot E \geq 0$, sans être toujours nulle : impossible. Si $y \approx A\cos t$, les moyennes $m A^2/2$ et $3A^4/8$ sont égales : $A = 2\sqrt{m/3}$.
+
+::: {#exr-bi-t9}
+## Mémoire et vitesse
+
+Un écart revient à la vitesse $c$, et l'on mesure une fois par an. Montrer que la mémoire est $a = e^{-c}$, et que $1/(1 - a^2) \to \infty$ quand $c \to 0$.
+:::
+
+**Solution.** En un an, l'écart est multiplié par $e^{-c}$ (chapitre 3). Et $1 - e^{-2c} \approx 2c$.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-bi-n1}
+## Quarante-cinq poissons
+
+Pour $h = 45$, trouver le bol, le toit et le temps pour diviser l'écart par deux.
+:::
+
+**Solution.** $\sqrt{0{,}1} = 0{,}316$ : $658$ et $342$. Pente $-0{,}063$, donc $11{,}0$ ans.
+
+::: {#exr-bi-n2}
+## Le lac fantôme
+
+Pour $h = 51$, écrire $\dot P$ avec $u = P - 500$. En combien de temps passe-t-on de $500$ à $0$ ?
+:::
+
+**Solution.** $\dot u = -1 - 0{,}0002\,u^2$. Le temps est $\dfrac{\arctan(500\sqrt{0{,}0002})}{\sqrt{0{,}0002}} = \dfrac{1{,}430}{0{,}01414} = 101$ ans.
+
+::: {#exr-bi-n3}
+## Quel quota pour remonter ?
+
+Il reste $50$ poissons. Quelle est la plus grande pêche qui laisse le lac remonter ? Et avec $300$ ?
+:::
+
+**Solution.** $0{,}2 \times 50 \times 0{,}95 = 9{,}5$. Avec $300$ : $0{,}2 \times 300 \times 0{,}7 = 42$. Agir tôt coûte quatre fois moins cher.
+
+::: {#exr-bi-n4}
+## La confiance
+
+Pour $\mu = 0$, trouver les trois points calmes de $\dot x = \mu + x - x^3$, leurs pentes et le temps pour diviser l'écart par deux dans les bols.
+:::
+
+**Solution.** $-1$, $0$, $1$. Pentes $-2$, $1$, $-2$. Temps : $\ln 2/2 = 0{,}35$.
+
+::: {#exr-bi-n5}
+## Où tombe-t-on ?
+
+À $\mu = -\mu_c$, on quitte le bol du haut, en $x = 1/\sqrt3$. Où arrive-t-on ?
+:::
+
+**Solution.** La somme des trois racines de $x^3 - x - \mu$ est nulle, et $1/\sqrt3$ compte deux fois : $x = -2/\sqrt3 = -1{,}155$. La confiance passe de $0{,}577$ à $-1{,}155$.
+
+::: {#exr-bi-n6}
+## La boucle qui grandit
+
+Dans le théorème de la boucle, $\mu = 0{,}25$, et l'on part de $r = 0{,}1$. Vers quel rayon va-t-on ? Où est-on à $t = 10$ ?
+:::
+
+**Solution.** $0{,}5$. $\rho = \dfrac{0{,}25}{1 + 24\,e^{-5}} = 0{,}215$, donc $r = 0{,}464$.
+
+::: {#exr-bi-n7}
+## L'élan
+
+Dans la machine de Kaldor, quelle est la taille approchée de la boucle pour $m = 0{,}03$ ? pour $m = 0{,}3$ ?
+:::
+
+**Solution.** $2\sqrt{0{,}01} = 0{,}20$, puis $2\sqrt{0{,}1} = 0{,}63$. Un élan dix fois plus grand donne une boucle trois fois plus grande.
+
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-bi-n8}
+## Deux temps
+
+Pour $r = 3{,}4$, trouver la danse à deux temps et sa pente de deux pas.
+:::
+
+**Solution.** $x = \dfrac{4{,}4 \pm \sqrt{4{,}4 \times 0{,}4}}{6{,}8}$ : $0{,}452$ et $0{,}842$. Pente $4 + 6{,}8 - 11{,}56 = -0{,}76$ : elle attire encore, en dansant.
+
+::: {#exr-bi-n9}
+## Juger une alarme
+
+Sur $100$ pays, $10$ vont avoir une crise. L'alarme sonne dans $56\,\%$ des vrais cas et dans $38\,\%$ des autres. Elle sonne chez vous. Quelle est la chance d'une crise ?
+:::
+
+**Solution.** $5{,}6$ vrais et $34{,}2$ faux : $5{,}6/39{,}8 = 14\,\%$. Avant l'alarme, c'était $10\,\%$. On a appris très peu.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-bi-s1}
+## Sujet A : le pâturage
+
+L'herbe d'un pâturage suit $\dot G = G\,(1 - G/8) - h$, en tonnes et en mois.
+
+1. Trouver les points calmes si $h = 1{,}5$. Dire leur nature.
+2. En combien de temps l'écart se divise-t-il par deux, près du bol ?
+3. Où est le pli ?
+4. On coupe maintenant une part $e$ de l'herbe. Quelle part donne aussi $1{,}5$ tonne par mois au point calme du haut ? Pourquoi est-ce plus sûr ?
+5. Démontrer que la pente s'annule au pli.
+:::
+
+**Solution.**
+
+1. $G^2 - 8G + 12 = 0$ : $2$ et $6$. Pente $1 - G/4$ : $+0{,}5$ en $2$ (toit), $-0{,}5$ en $6$ (bol).
+2. $\ln 2/0{,}5 = 1{,}4$ mois.
+3. $h = 2$, à $G = 4$.
+4. $e \times 6 = 1{,}5$, donc $e = 0{,}25$. S'il reste moins d'herbe, on coupe moins. Le toit a disparu : on revient toujours à $6$.
+5. En dérivant $f(x, m(x)) = 0$ au sommet de $m$, où $m' = 0$, il reste $\partial f/\partial x = 0$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-bi-s2}
+## Sujet B : commenter trois phrases
+
+(a) « Le stock n'a baissé que d'un quart, tout va bien. » (b) « On annule la mesure, et tout redeviendra comme avant. » (c) « La crise de 1990 se voyait dans les prix. »
+
+1. Discuter (a), avec le tableau du lac.
+2. Discuter (b), avec les deux bols.
+3. Discuter (c). Que valent la mémoire et les écarts, avant 1990 ?
+4. Pourquoi une alarme qui sonne à $56\,\%$ contre $38\,\%$ est-elle presque inutile ?
+5. Démontrer le théorème de la boucle.
+:::
+
+**Solution.**
+
+1. Le niveau rassure, la vitesse inquiète : le retour est trois fois plus lent.
+2. C'est vrai avec un seul bol. Avec deux, il faut aller plus loin que le point de départ.
+3. La mémoire tombe de $0{,}65$ à $0{,}02$, et les écarts de $4{,}5$ à $2{,}9$. C'est le contraire du signe attendu.
+4. Parce que les crises sont rares : presque toutes les alarmes sont fausses.
+5. C'est la preuve du @thm-bi-boucle.
