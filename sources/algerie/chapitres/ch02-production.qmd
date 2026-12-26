@@ -1,0 +1,897 @@
+# Production et structure {#sec-ps}
+
+::: {.epigraphe}
+« On voit le puits de loin. On ne voit pas les mille mains autour. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le pays s'arrête-t-il ? {#ouverture-ps .unnumbered}
+
+Karim baisse le son de la radio. Le baril a encore perdu dix dollars.
+
+« Voilà, dit-il. Le pays s'arrête. »
+
+Lila regarde par la fenêtre. Yamina sort une fournée. Samia décharge ses oignons. Un maçon monte un sac de ciment. Un bus passe, plein. Le médecin ouvre son cabinet.
+
+« Ils ne sont pas au courant ? » demande-t-elle.
+
+« L'Algérie, c'est le pétrole », répond Karim.
+
+Nadia sort un papier de son sac. « En 2024, dit-elle, sur cent dinars produits, dix-sept viennent des hydrocarbures. »
+
+> **Que produit l'Algérie, une fois le pétrole mis de côté ? Et pourquoi a-t-on l'impression qu'il est partout ?**
+
+La réponse courte : l'Algérie vit surtout de services, de construction et d'agriculture, faits par des entreprises privées, presque toutes minuscules. Le pétrole pèse un sixième de la production. Mais il pèse presque tout le **mouvement** : c'est lui qui fait bondir et tomber les chiffres. Ce chapitre apprend à lire une structure : ce que dit une part, comment elle voyage, combien de moteurs a un pays, et combien d'entreprises il compte. La dernière question est la plus difficile.
+
+::: {.enonce titre="Le fil rouge"}
+**La part du pétrole.** $16{,}8\,\%$ du PIB en 2021, $25{,}7$ en 2022, $19{,}1$ en 2023, $17{,}0$ en 2024 [@ONS1067].
+
+**Public et privé.** En 1999, le privé fait $1\,288$ milliards de dinars de valeur ajoutée hors hydrocarbures, et le public $420$. En 2021 : $10\,334$ et $1\,427$ [@BPME2004; @BPME2022].
+
+**Les PME.** $625\,069$ fin 2009, dit un bulletin. $587\,494$ fin 2009, dit le suivant.
+
+Tous ces nombres sont **réels**.
+:::
+
+**Ce que l'on sait déjà.** La croissance est la somme des contributions des branches (*Macroéconomie 1*, chapitre 2). Une nouvelle base montre ce que l'on ne voyait pas (@thm-sq-base). La courbe en S de Verhulst décrit ce qui sature (*Mathématiques du temps*, chapitre 3).
+
+**Les moyens du chapitre.** Une part, un logarithme, une variance.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés. Les données viennent de deux familles de documents : l'ONS, et trente-neuf *Bulletins d'information statistique de la PME*, publiés par le ministère chargé des petites entreprises, de 2003 à 2022.
+
+La @fig-ps-carte donne le plan.
+
+::: {#fig-ps-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faChartPie\\[2pt]
+        \textbf{\ref*{sec-ps-part} Une part}\\ quantité,\\ ou prix ?};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faExchange*\\[2pt]
+        \textbf{\ref*{sec-ps-prive} Le privé}\\ une part\\ en forme de S};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faCogs\\[2pt]
+        \textbf{\ref*{sec-ps-moteurs} Les moteurs}\\ combien\\ vraiment ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faBolt\\[2pt]
+        \textbf{\ref*{sec-ps-risque} Le risque}\\ un moteur\\ qui tremble};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faStore\\[2pt]
+        \textbf{\ref*{sec-ps-pme} Les PME}\\ combien\\ sont-elles ?};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faLightbulb\\[2pt]
+        \textbf{\ref*{sec-ps-base} La base}\\ ce que l'on\\ ne voyait pas};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-ps-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-ps-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'une part à une petite boutique.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1940" lieu="Londres"}
+Colin Clark range les métiers en trois : la terre, l'usine, et **tout le reste**. Il montre que le reste grandit [@Clark1940].
+:::
+
+::: {.jalon an="1966" lieu="Grenoble"}
+Gérard Destanne de Bernis cherche les industries qui en font **naître** d'autres. L'Algérie l'écoute [@Bernis1966].
+:::
+
+::: {.jalon an="2001" lieu="Alger"}
+Une loi dit ce qu'est une **PME** : de $1$ à $250$ personnes, et un chiffre d'affaires limité [@BPME2010].
+:::
+
+::: {.jalon an="2011" lieu="Alger"}
+Premier **recensement économique** du pays : $934\,250$ entités économiques [@RecensementEco2012].
+:::
+
+::: {.jalon an="2016" lieu="Cambridge, Massachusetts"}
+Dani Rodrik montre que beaucoup de pays quittent l'usine **avant** d'être riches [@Rodrik2016].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Une part a deux moteurs {#sec-ps-part}
+
+### Le tableau de départ
+
+Que produit l'Algérie ? L'ONS répond en six grands secteurs.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+| Part du PIB, en % | 2021 | 2022 | 2023 | 2024 |
+|:--|--:|--:|--:|--:|
+| Services | $46{,}6$ | $41{,}2$ | $43{,}7$ | $44{,}8$ |
+| Hydrocarbures | $16{,}8$ | $25{,}7$ | $19{,}1$ | $17{,}0$ |
+| Agriculture et pêche | $11{,}2$ | $10{,}6$ | $13{,}4$ | $14{,}0$ |
+| Construction | $13{,}7$ | $12{,}0$ | $12{,}8$ | $13{,}3$ |
+| Industrie | $4{,}3$ | $4{,}2$ | $4{,}4$ | $4{,}6$ |
+| Électricité et gaz | $1{,}5$ | $1{,}2$ | $1{,}3$ | $1{,}3$ |
+
+: De quoi est fait le PIB de l'Algérie {#tbl-ps-parts tbl-colwidths="[40,15,15,15,15]"}
+
+Source : ONS n° 1067 [@ONS1067] ; calculs de l'auteur. Le reste, environ $5\,\%$, ce sont les impôts sur les produits et les importations.
+
+En 2022, la part des services tombe de plus de cinq points. Les coiffeurs, les bus et les banques ont-ils travaillé moins ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-ps-part}
+## Quantité et prix dans une part
+
+Soit $s$ la part d'une branche dans le PIB en valeur. D'une année à l'autre,
+$$\frac{s_1}{s_0} = \frac{1 + q_i}{1 + q} \times \frac{1 + p_i}{1 + p} ,$$
+où $q_i$ et $p_i$ sont les hausses de volume et de prix de la branche, $q$ et $p$ celles du PIB. Une part peut donc monter sans que la branche produise davantage : il suffit que son **prix** monte plus que les autres.
+:::
+
+::: {.proof}
+La valeur ajoutée de la branche est multipliée par $(1 + q_i)(1 + p_i)$, et le PIB par $(1 + q)(1 + p)$. On divise.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-ps-petrole}
+## La part du pétrole en 2022
+
+(Le fil rouge.) Entre 2021 et 2022, le volume des hydrocarbures change de $-0{,}2\,\%$, et leur prix est multiplié par $1{,}944$. Pour le PIB : $+3{,}6\,\%$ en volume, et un prix multiplié par $1{,}229$. Refaire la hausse de la part.
+:::
+
+**Résolution.** Quantité : $0{,}998/1{,}036 = 0{,}963$. Prix : $1{,}944/1{,}229 = 1{,}582$. Produit : $1{,}524$. Et $16{,}8 \times 1{,}524 = 25{,}7$ : c'est bien la part de 2022.
+
+**Résultat.** Côté quantité, la part du pétrole a **baissé**. Sans les prix, elle serait passée de $16{,}8$ à $16{,}2\,\%$. Toute la hausse vient du baril. Et les coiffeurs ? Leur production a augmenté de plus de $4\,\%$. Leur part a baissé parce que le gâteau a gonflé d'un seul côté (@fig-ps-petrole).
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-ps-petrole fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.05cm, y=0.17cm, font=\small]
+  \draw[axe] (0,0) -- (11.6,0); \draw[axe] (0,0) -- (0,29) node[right, xshift=1mm] {part des hydrocarbures dans le PIB, en \%}; \foreach \v in {10,20} \node[left] at (0,\v) {$\v$};
+  \foreach \x/\a/\b/\c/\an in {0.8/16.8/16.2/25.7/2022,4.6/25.7/25.5/19.1/2023,8.4/19.1/18.2/17.0/2024} {
+    \fill[grisA!35] (\x,0) rectangle ++(0.75,\a); \fill[tealA!75] (\x+0.85,0) rectangle ++(0.75,\b); \fill[orangeA!85] (\x+1.7,0) rectangle ++(0.75,\c); \node[below] at (\x+1.22,0) {\an};}
+  \fill[grisA!35] (2.6,-6.2) rectangle ++(0.35,1.7); \node[right] at (2.95,-5.4) {l'année d'avant}; \fill[tealA!75] (5.6,-6.2) rectangle ++(0.35,1.7); \node[right] at (5.95,-5.4) {sans les prix}; \fill[orangeA!85] (8.2,-6.2) rectangle ++(0.35,1.7); \node[right] at (8.55,-5.4) {observée};
+\end{tikzpicture}
+```
+
+Sans changement de prix, la part du pétrole ne bouge presque pas, et elle baisse trois fois. Source : ONS n° 1067 ; calculs de l'auteur.
+
+:::
+
+::: {.attention titre="« Le pays s'est diversifié »"}
+De 2022 à 2024, la part du pétrole passe de $25{,}7$ à $17\,\%$. Un journal pourrait titrer : « L'Algérie sort du pétrole. » La proposition dit d'attendre. Sur ces neuf points, près de huit viennent de prix qui **baissent**, et non d'une production qui recule. Pour parler de structure, on compare des parts aux **mêmes** prix.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Une part en forme de S {#sec-ps-prive}
+
+### Vingt-trois ans de bulletins
+
+Chaque année, les bulletins de la PME recopient un tableau de l'ONS : la valeur ajoutée hors hydrocarbures, partagée entre le public et le privé. Aucun ne donne plus de six ans à la fois. En les mettant bout à bout, on obtient une série de 1999 à 2021.
+
+En 1999, le privé en fait les trois quarts. Comment une telle part voyage-t-elle ?
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#thm-ps-s}
+## La part en S
+
+Deux grandeurs croissent à des taux continus constants, $g_1$ et $g_2$. Soit $s$ la part de la première dans le total. Alors :
+
+1. le **rapport** $s/(1 - s)$ est multiplié par $e^{g_1 - g_2}$ chaque année ; son logarithme est une **droite** ;
+2. la part suit la courbe de Verhulst : $\dot s = (g_1 - g_2)\,s\,(1 - s)$ ;
+3. la part va vite au milieu, et ralentit près de $100\,\%$, même si les deux taux ne changent pas.
+:::
+
+::: {.proof}
+*Point 1.* $\dfrac{s}{1 - s} = \dfrac{X_1}{X_2} = \dfrac{X_1(0)}{X_2(0)}\,e^{(g_1 - g_2)\,t}$. *Point 2.* On dérive $\ln s - \ln(1 - s)$ : $\dfrac{\dot s}{s} + \dfrac{\dot s}{1 - s} = \dfrac{\dot s}{s\,(1 - s)} = g_1 - g_2$. *Point 3.* $s\,(1 - s)$ est le plus grand en $1/2$, et tend vers zéro près de $1$.
+:::
+
+Voilà pourquoi une part se compare mal d'une époque à l'autre. Gagner un point entre $50$ et $51$ est facile. Gagner un point entre $90$ et $91$ demande bien plus.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-ps-prive}
+## Le privé, de 1999 à 2021
+
+(Le fil rouge.) En 2010, le privé fait $4\,681{,}7$ et le public $827{,}5$ [@BPME2011]. Calculer le rythme de 1999 à 2010. Prévoir la part de 2021. Comparer.
+:::
+
+**Résolution.** Rapports : $1\,288/420 = 3{,}07$ en 1999, et $4\,681{,}7/827{,}5 = 5{,}66$ en 2010. Rythme : $\ln(5{,}66/3{,}07)/11 = 5{,}6\,\%$ par an : le privé croît chaque année de $5{,}6$ points de plus que le public.
+
+Onze ans plus tard, on attend un rapport de $5{,}66 \times 5{,}66/3{,}07 = 10{,}4$, donc une part de $10{,}4/11{,}4 = 91{,}3\,\%$.
+
+**Résultat.** On observe $87{,}9\,\%$. La prévision est trop haute. Regardons mieux : la part atteint $88{,}0\,\%$ dès **2012**. Neuf ans plus tard, elle est au même endroit (@fig-ps-prive). Ce n'est pas la courbe en S qui ralentit : c'est l'écart entre les deux rythmes qui a **disparu**.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-ps-prive fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.5cm, y=0.21cm, font=\small]
+  \draw[axe] (0,0) -- (23.4,0) node[right] {année}; \draw[axe] (0,0) -- (0,25) node[right, xshift=1mm] {part du privé, en \%}; \foreach \v/\t in {0/70,5/75,10/80,15/85,20/90} \node[left] at (0,\v) {$\t$}; \foreach \x/\t in {0/1999,5/2004,11/2010,16/2015,22/2021} \node[below] at (\x,0) {$\t$};
+  \draw[orangeA, line width=1.3pt, dashed] plot[smooth] coordinates {(0.00,5.41) (2.00,7.42) (4.00,9.30) (6.00,11.07) (8.00,12.72) (10.00,14.25) (12.00,15.68) (14.00,16.99) (16.00,18.20) (18.00,19.31) (20.00,20.33) (22.00,21.26)};
+  \draw[bleuA, line width=1.5pt] plot coordinates {(0.00,5.41) (1.00,4.77) (2.00,6.42) (3.00,6.88) (4.00,7.39) (5.00,8.19) (6.00,8.41) (7.00,9.56) (8.00,10.79) (9.00,12.45) (10.00,13.59) (11.00,14.98) (12.00,14.77) (13.00,17.99) (14.00,18.30) (15.00,16.07) (16.00,15.78) (17.00,15.77) (18.00,17.22) (19.00,17.49) (20.00,17.34) (21.00,17.77) (22.00,17.87)};
+  \foreach \x/\y in {0/5.41,1/4.77,2/6.42,3/6.88,4/7.39,5/8.19,6/8.41,7/9.56,8/10.79,9/12.45,10/13.59,11/14.98,12/14.77,13/17.99,14/18.30,15/16.07,16/15.78,17/15.77,18/17.22,19/17.49,20/17.34,21/17.77,22/17.87} \fill[bleuA] (\x,\y) circle (1.7pt);
+  \node[orangeA, right] at (17.2,23.2) {le rythme de 1999–2010, prolongé}; \node[bleuA, right] at (13.4,14.4) {observé};
+\end{tikzpicture}
+```
+
+La part du privé dans la valeur ajoutée hors hydrocarbures. Elle monte jusqu'en 2012, puis ne monte plus. L'axe part de $70$. Source : ONS, dans les bulletins de la PME ; calculs de l'auteur.
+
+:::
+
+::: {.interpretation}
+**Une hypothèse, pas une explication.** En 2012, la valeur ajoutée du public tombe d'un coup, de $923$ à $793$ milliards, puis repart. Une entreprise publique changée de case ? Une révision ? Le bulletin ne dit rien. Le saut de 2012 est donc peut-être un accident de **classement**. Mais l'arrêt qui suit est là, bulletin après bulletin.
+
+**Ce que « privé » veut dire ici.** Presque toute l'agriculture ($99\,\%$ en 2021), le commerce ($94\,\%$), les industries alimentaires ($87\,\%$), les transports ($85\,\%$), la construction ($82\,\%$) [@BPME2022]. Les hydrocarbures ne sont **pas** dans le tableau, et l'administration ne semble pas y être non plus. « Le privé fait $88\,\%$ de l'économie » serait donc faux.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Combien de moteurs ? {#sec-ps-moteurs}
+
+### Compter autrement
+
+Un pays a six secteurs. En a-t-il vraiment six, si l'un fait la moitié et un autre un centième ?
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#prp-ps-herfindahl}
+## Le nombre de moteurs
+
+Soient $s_1, \dots, s_n$ des parts, de somme $1$, et $H = s_1^2 + \dots + s_n^2$. Alors :
+
+1. $\dfrac1n \leq H \leq 1$, et $H = \dfrac1n$ seulement si toutes les parts sont égales ;
+2. $n^* = 1/H$ est le nombre de secteurs **égaux** qui donneraient la même valeur de $H$ ;
+3. réunir deux secteurs fait toujours monter $H$ : le résultat dépend du **découpage**.
+:::
+
+::: {.proof}
+*Point 1.* $\sum (s_i - \frac1n)^2 = H - \frac2n + \frac1n = H - \frac1n \geq 0$, avec égalité si toutes les parts valent $1/n$. Et $s_i^2 \leq s_i$, donc $H \leq 1$. *Point 2.* Avec $m$ parts égales, $H = 1/m$. *Point 3.* $(a + b)^2 = a^2 + b^2 + 2ab \geq a^2 + b^2$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-ps-herfindahl}
+## Les moteurs de l'Algérie en 2024
+
+Dans la valeur ajoutée de 2024, les parts sont : services $47{,}2\,\%$, hydrocarbures $17{,}9$, agriculture $14{,}7$, construction $14{,}0$, industrie $4{,}9$, électricité $1{,}3$. Combien de moteurs ?
+:::
+
+**Résolution.** $0{,}472^2 + 0{,}179^2 + 0{,}147^2 + 0{,}140^2 + 0{,}049^2 + 0{,}013^2 = 0{,}223 + 0{,}032 + 0{,}022 + 0{,}020 + 0{,}002 + 0{,}000 = 0{,}299$. Et $1/0{,}299 = 3{,}3$.
+
+**Résultat.** Six noms, un peu plus de **trois** moteurs. Et le plus gros, « les services », est un sac : le commerce, le bus, la banque, l'école, l'hôpital. Le petit, l'industrie, est celui que tout le monde attend. Moins de cinq dinars sur cent.
+
+::: {.portrait nom="Gérard Destanne de Bernis" dates="1928–2010" lieux="Lille, Tunis, Grenoble" initiales="GB" image="images/portraits/debernis.jpg" index="Destanne de Bernis, Gérard"}
+**Un homme du Sud-Ouest.** Une source le fait naître à Bordeaux, une autre dans le Lot-et-Garonne. Il en garde une passion pour l'agriculture. Il enseigne à Lille, puis à Tunis, et s'installe à Grenoble en 1959. François Perroux est son maître.
+
+**L'idée.** Toutes les usines ne se valent pas. Certaines, comme l'acier, la chimie ou les machines, donnent des outils à toutes les autres. Il les appelle les industries **industrialisantes**. Il faut commencer par elles.
+
+**L'Algérie.** Le pays vient de naître. Son ministre de l'Industrie, Belaïd Abdesselam, adopte l'idée : le pétrole paiera les usines, et les usines feront le reste.
+
+**Ce qui est arrivé.** De grandes usines ont été construites. Le reste n'a pas suivi comme prévu. L'idée, ou la façon de l'appliquer ? On en discute encore.
+
+**Lien avec le chapitre.** Un demi-siècle plus tard, l'industrie fait $4{,}6\,\%$ du PIB.
+
+::: {.plusloin}
+Voir @Bernis1966 et @Bernis1971 ; sur sa vie, @BernisIsmea et @BernisArchives ; sur Belaïd Abdesselam, @Kapitalis2020.
+:::
+:::
+
+::: {.vivante titre="Quitter l'usine trop tôt"}
+**Le chemin ancien.** L'Angleterre, l'Allemagne, la Corée ont suivi la même route : les gens quittent la terre pour l'usine, puis, une fois riches, l'usine pour le bureau.
+
+**Ce que voit Rodrik.** En 2016, Dani Rodrik regarde des dizaines de pays. Le sommet de l'usine arrive de plus en plus **tôt**, et de plus en plus **bas**. Des pays passent aux services avant d'avoir vraiment connu l'industrie. L'Amérique latine est très touchée. L'Asie, beaucoup moins.
+
+**Pourquoi c'est grave.** L'usine a longtemps su employer beaucoup de monde sans diplôme, et produire davantage chaque année. Peu de services savent faire les deux.
+
+**Ce qui se discute.** Certains services, comme le logiciel, ressemblent de plus en plus à des usines. Et le calcul dépend des prix : à prix constants, l'industrie des pays riches se porte mieux qu'on ne le dit.
+
+**Et ici ?** L'Algérie n'est pas un exemple de son étude que nous ayons vérifié. Mais une part de $4{,}6\,\%$ pose la question.
+
+::: {.plusloin}
+Voir @Rodrik2016.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Un moteur qui tremble {#sec-ps-risque}
+
+### Petit, mais bruyant
+
+Le pétrole pèse dix-sept pour cent. Pourquoi Karim croit-il qu'il est tout ? Parce qu'il **bouge**. En 2022, le PIB en dinars gagne $27{,}3\,\%$. Les hydrocarbures en apportent $(8\,218{,}3 - 4\,235{,}5)/25\,153{,}2 = 15{,}8$ points. Un sixième du poids, plus de la moitié du mouvement.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-ps-risque}
+## Le risque et la part
+
+La croissance du pays est $g = s\,h + (1 - s)\,n$, où $h$ est celle d'un secteur de part $s$, et $n$ celle du reste. Leurs écarts types sont $\sigma_h$ et $\sigma_n$, leur corrélation $\rho$. Alors
+$$\operatorname{var}(g) = s^2\,\sigma_h^2 + (1 - s)^2\,\sigma_n^2 + 2\,s\,(1 - s)\,\rho\,\sigma_h\,\sigma_n ,$$
+et cette variance est la plus petite pour
+$$s^* = \frac{\sigma_n^2 - \rho\,\sigma_h\,\sigma_n}{\sigma_h^2 + \sigma_n^2 - 2\,\rho\,\sigma_h\,\sigma_n} .$$
+Au-delà de $s^*$, chaque point de part ajouté au secteur rend le pays plus **instable**.
+:::
+
+::: {.proof}
+La première formule est la variance d'une somme. C'est un polynôme du second degré en $s$, et le coefficient de $s^2$ est $\sigma_h^2 + \sigma_n^2 - 2\rho\,\sigma_h\sigma_n = \operatorname{var}(h - n) > 0$ : la courbe est un bol. On dérive, et l'on annule : $s\,\operatorname{var}(h - n) = \sigma_n^2 - \rho\,\sigma_h\,\sigma_n$. À droite du fond du bol, la variance monte.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-ps-risque}
+## Un secteur quatre fois plus nerveux
+
+(Nombres fictifs.) Le reste du pays a un écart type de $1$ point, le secteur nerveux de $4$, sans corrélation. Trouver $s^*$. Que vaut l'écart type du pays pour $s = 20\,\%$ ? pour $40\,\%$ ?
+:::
+
+**Résolution.** $s^* = 1/(16 + 1) = 5{,}9\,\%$. Pour $20\,\%$ : $\sqrt{0{,}04 \times 16 + 0{,}64 \times 1} = 1{,}13$. Pour $40\,\%$ : $\sqrt{0{,}16 \times 16 + 0{,}36} = 1{,}71$.
+
+**Résultat.** Un peu d'un secteur nerveux **calme** le pays : on ne met pas tous ses œufs dans le même panier. Mais le fond du bol est tout près de zéro (@fig-ps-risque). Et une corrélation positive, quand le pétrole paie les chantiers, le rapproche encore : ici, dès que $\rho$ dépasse $1/4$, la meilleure part est **zéro**.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-ps-risque fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.95cm, y=1.05cm, font=\small]
+  \draw[axe] (0,0) -- (11,0) node[right] {part du secteur, en \%}; \draw[axe] (0,0) -- (0,4.5) node[right, xshift=1mm] {écart type de la croissance du pays}; \foreach \x/\t in {2/20,4/40,6/60,8/80,10/100} \node[below] at (\x,0) {$\t$}; \foreach \y in {1,2,3,4} \node[left] at (0,\y) {$\y$};
+  \draw[bleuA, line width=1.6pt] plot[smooth] coordinates {(0.00,1.00) (0.50,0.97) (1.00,0.98) (1.50,1.04) (2.00,1.13) (2.50,1.25) (3.00,1.39) (3.50,1.54) (4.00,1.71) (4.50,1.88) (5.00,2.06) (5.50,2.25) (6.00,2.43) (6.50,2.62) (7.00,2.82) (7.50,3.01) (8.00,3.21) (8.50,3.40) (9.00,3.60) (9.50,3.80) (10.00,4.00)};
+  \fill[tealA] (0.59,0.97) circle (3pt); \node[tealA, right] at (0.35,1.95) {le fond, à $5{,}9\,\%$}; \fill[orangeA] (2,1.13) circle (2.6pt) (4,1.71) circle (2.6pt); \draw[orangeA, dashed] (2,0) -- (2,1.13) (4,0) -- (4,1.71);
+\end{tikzpicture}
+```
+
+Le bol du risque. À gauche du fond, diversifier par un secteur nerveux aide. À droite, il fait trembler tout le pays.
+
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Combien de PME ? {#sec-ps-pme}
+
+### Quatre réponses
+
+Karim tient une boutique. Est-il une PME ? La loi de 2001 dit oui, dès une personne. Mais pour être **comptée**, il faut être inscrite quelque part.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+| Qui compte | Quand | Combien | Ce qui est compté |
+|:----------------|:----------|---------:|:-------------------------------|
+| Bulletin de la PME | fin 2011 | $659\,309$ | Affiliés aux caisses sociales |
+| ONS, recensement | 2011 | $934\,250$ | Entités vues sur le **terrain** |
+| Bulletin de la PME | mi-2017 | $1\,060\,289$ | Affiliés aux caisses sociales |
+| Registre du commerce | mi-2017 | $1\,930\,000$ | Inscrits au **registre** |
+
+: Le même tissu, compté par quatre portes {#tbl-ps-portes tbl-colwidths="[25,14,16,45]"}
+
+Sources : @BPME2011 ; @RecensementEco2012 ; @BPME2017 ; @CNRC2017.
+
+Presque du simple au double, à la même date. Personne ne ment. Une boutique peut être ouverte sans être affiliée, ou inscrite au registre et fermée depuis des années. C'est la question du **champ**, au chapitre 1.
+
+### Quand la série saute
+
+Dans les bulletins eux-mêmes, la série saute deux fois.
+
+- **Fin 2008**, on ajoute les professions libérales : $70\,626$ d'un coup. Le total « gagne » $26\,\%$ [@BPME2008].
+- **Fin 2009**, un bulletin compte $625\,069$ PME. Le suivant en compte $587\,494$, à la même date. Les entreprises, elles, n'ont pas changé : $345\,902$ dans les deux. Ce sont les personnes seules, artisans et libéraux, qui passent de $278\,576$ à $241\,001$, avec un autre fichier [@BPME2009; @BPME2010].
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#prp-ps-raccord}
+## Raccorder deux séries
+
+Deux séries mesurent la même chose, $A$ jusqu'à la date $T$, et $B$ à partir de $T$. On pose $C_t = A_t\,\dfrac{B_T}{A_T}$ avant $T$, et $C_t = B_t$ après. Alors :
+
+1. $C$ n'a plus de saut, et garde toutes les **croissances** de $A$, puis de $B$ ;
+2. $C$ est la vraie série dans la nouvelle mesure seulement si le rapport $B/A$ était déjà le même avant $T$.
+:::
+
+::: {.proof}
+*Point 1.* Avant $T$, multiplier par une constante ne change pas $C_t/C_{t-1}$. En $T$, les deux définitions donnent $B_T$. *Point 2.* On veut $C_t = B_t$, donc $B_t/A_t = B_T/A_T$ pour tout $t < T$. C'est la condition du @thm-sq-base : un oubli de taille constante.
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-ps-raccord}
+## Combien de fois plus ?
+
+(Le fil rouge.) Les bulletins donnent $312\,959$ PME fin 2004 et $1\,359\,803$ fin 2022. Par combien leur nombre a-t-il été multiplié ? Raccorder en 2009. Puis refaire le calcul avec les seules **entreprises** (personnes morales) : $225\,449$, puis $762\,769$.
+:::
+
+**Résolution.** Sans précaution : $1\,359\,803/312\,959 = 4{,}3$. Raccord : $587\,494/625\,069 = 0{,}940$, et $312\,959 \times 0{,}940 = 294\,147$, donc $4{,}6$. Mais il reste, dedans, les professions libérales ajoutées en 2008. Avec les entreprises seules : $762\,769/225\,449 = 3{,}4$, soit $\ln(3{,}4)/18 = 6{,}8\,\%$ par an.
+
+**Résultat.** Trois méthodes, trois réponses. La meilleure est la dernière. Un raccord répare un changement de **mesure**. Il ne répare pas un changement de **définition**. Quand une partie de la série n'a jamais changé de sens, on garde celle-là (@fig-ps-pme).
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-ps-pme fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.58cm, y=0.36cm, font=\small]
+  \draw[axe] (0,0) -- (19.2,0) node[right] {année}; \draw[axe] (0,0) -- (0,15) node[right, xshift=1mm] {centaines de milliers}; \foreach \v in {2,4,6,8,10,12,14} \node[left] at (0,\v) {$\v$}; \foreach \x/\t in {0/2004,4/2008,5/,6/2010,11/2015,18/2022} \node[below] at (\x,0) {$\t$};
+  \draw[bleuA, line width=1.5pt] plot coordinates {(5.00,5.87) (6.00,6.19) (7.00,6.59) (8.00,7.12) (9.00,7.78) (10.00,8.52) (11.00,9.35) (12.00,10.23) (13.00,10.75) (14.00,11.42) (15.00,11.93) (16.00,12.31) (17.00,12.86) (18.00,13.60)};
+  \draw[grisA, line width=1.3pt] plot coordinates {(0.00,3.13) (1.00,3.43) (2.00,3.77) (3.00,4.11) (4.00,5.20) (5.00,6.25)};
+  \draw[tealA, line width=1.5pt] plot coordinates {(0,2.254) (1,2.458) (4,3.214) (5,3.459) (6,3.693) (17,7.205) (18,7.628)};
+  \draw[rougeA, line width=1.4pt] (5,6.25) -- (5,5.875); \fill[rougeA] (5,6.25) circle (2pt) (5,5.875) circle (2pt); \node[rougeA, above left] at (5.2,6.4) {deux fins de 2009};
+  \node[bleuA, left] at (13.4,12) {toutes les PME}; \node[tealA, right] at (12.2,4.5) {les entreprises seules};
+\end{tikzpicture}
+```
+
+Le nombre de PME. En gris, l'ancienne façon de compter. En vert, la seule courbe qui n'a jamais changé de sens. Source : bulletins de la PME.
+
+:::
+
+::: {.critique titre="« Quatre-vingt mille PME créées cette année »"}
+**Le chiffre.** En 2022, $80\,531$ PME sont créées [@BPME2022]. On le lit partout, et il fait plaisir.
+
+**Le compte complet.** La même année, $19\,179$ sont radiées, et $12\,088$ rouvrent. Le total avance de $80\,531 - 19\,179 + 12\,088 = 73\,440$. Le compte tombe juste : c'est un bon bulletin.
+
+**Ce qu'il ne dit pas.** Une radiation est un acte administratif. Une boutique qui ferme sans prévenir reste dans le fichier. Le nombre de vivants est donc sans doute **trop grand**, et il le devient un peu plus chaque année.
+
+**La taille.** Parmi les PME ajoutées en 2022, $98{,}5\,\%$ ont moins de dix salariés. Compter les entreprises, c'est surtout compter des boutiques.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : ce que l'on ne voyait pas {#sec-ps-base}
+
+### Une trouvaille dans un vieux bulletin
+
+Au chapitre 1, il nous manquait l'ancienne série de l'ONS, celle d'avant 2023. En voici un morceau. Le bulletin publié en avril 2023 donne la valeur ajoutée de plusieurs activités en 2021. Huit mois plus tard, l'ONS changeait de base. Le n° 1067 donne les mêmes activités, la même année, dans la **nouvelle** base. On peut enfin demander : qui était mal vu ?
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+| Activité, en 2021 | Bulletin, avril 2023 | ONS n° 1067, 2025 | Écart |
+|:------------------------------|----------:|----------:|------:|
+| Construction | $2\,455{,}4$ | $3\,441{,}5$ | $+40\,\%$ |
+| Transport et communication | $2\,125{,}8$ | $2\,838{,}5$ | $+34\,\%$ |
+| Agriculture | $2\,688{,}3$ | $2\,826{,}1$ | $+5\,\%$ |
+| Commerce | $2\,620{,}9$ | $2\,741{,}3$ | $+5\,\%$ |
+| Industries alimentaires | $489{,}0$ | $476{,}3$ | $-3\,\%$ |
+| Hôtels et restaurants | $256{,}6$ | $204{,}2$ | $-20\,\%$ |
+| **Les six ensemble** | $\mathbf{10\,635{,}9}$ | $\mathbf{12\,527{,}9}$ | $\mathbf{+18\,\%}$ |
+
+: L'année 2021, vue deux fois, en milliards de dinars {#tbl-ps-revelation tbl-colwidths="[37,23,24,16]"}
+
+Sources : @BPME2022 et @ONS1067 ; calculs de l'auteur.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-ps-revelation}
+## Qui a apporté le nouveau ?
+
+Dans les $1\,892$ milliards qui apparaissent, quelle est la part de la construction ? des transports ?
+:::
+
+**Résolution.** Construction : $3\,441{,}5 - 2\,455{,}4 = 986$, soit $986/1\,892 = 52\,\%$. Transport : $713$, soit $38\,\%$. Agriculture et commerce ensemble : $258$, soit $14\,\%$. Les deux dernières lignes retirent $65$, soit $-3\,\%$.
+
+**Résultat.** Neuf dixièmes de ce qui était caché sont sur des **chantiers** et sur des **routes** (@fig-ps-revelation). Ce n'est pas si étonnant. Depuis 1989, le téléphone mobile est né, et il est rangé avec les transports. Et un maçon, avec deux ouvriers et un camion, laisse peu de papiers.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-ps-revelation fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.0062cm, y=0.62cm, font=\small]
+  \draw[grisA, line width=0.8pt] (0,-0.1) -- (0,6);
+  \foreach \i/\n/\v/\l in {5.5/Construction/986/{+986},4.5/Transport et communication/713/{+713},3.5/Agriculture/138/{+138},2.5/Commerce/120/{+120}} {\fill[tealA!75] (0,\i-0.32) rectangle (\v,\i+0.32); \node[left] at (-90,\i) {\n}; \node[right] at (\v,\i) {$\l$};}
+  \foreach \i/\n/\v/\l in {1.5/Industries alimentaires/-13/{-13},0.5/Hôtels et restaurants/-52/{-52}} {\fill[rougeA!75] (0,\i-0.32) rectangle (\v,\i+0.32); \node[left] at (-90,\i) {\n}; \node[right] at (0,\i) {$\l$};}
+\end{tikzpicture}
+```
+
+Ce que la nouvelle mesure ajoute, ou retire, en 2021, en milliards de dinars.
+
+:::
+
+::: {.donnees titre="Trois raisons d'être prudent"}
+**Le bulletin ne dit pas sa base.** Il écrit seulement « source : ONS ». Nous pensons que c'est l'ancienne, car la nouvelle n'était pas encore publiée. C'est une déduction.
+
+**Les étiquettes se ressemblent, elles ne sont pas identiques.** « Transport et communication » et « Transports et communications » ne contiennent peut-être pas les mêmes entreprises. Un bout de l'écart peut venir de là.
+
+**2021 a pu être révisée.** Le chiffre d'avril 2023 était récent. Une révision ordinaire vaut moins d'un pour cent, avons-nous vu. Elle n'explique pas quarante.
+:::
+
+::: {.interpretation}
+**La réponse à Karim.** Le pays ne s'arrête pas quand le baril baisse. Mais regardons la première ligne du tableau : la construction. Qui paie les chantiers ? Pour une grande part, l'État. Et qui remplit la caisse de l'État ? Un pays peut produire peu de pétrole, et en **dépendre** beaucoup. La valeur ajoutée dit qui travaille. Elle ne dit pas qui paie. Il faudra le chapitre 6 pour le voir.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-ps-code}
+
+Le premier code refait la part du pétrole, la part du privé et le nombre de moteurs. Le second compare les deux mesures de 2021, et cherche le fond du bol du risque.
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+### En R
+
+```{r}
+#| label: ps-parts-r
+v <- read.csv("../code/algerie_volumes_2021_2024.csv", encoding = "UTF-8")
+v <- v[v$tableau == "secteurs", ]
+val <- function(p, a, col) v[v$poste == p & v$annee == a, col]
+H <- "Hydrocarbures"; Y <- "Produit Intérieur Brut"
+part <- function(a, col) 100 * val(H, a, col) / val(Y, a, col)
+an <- 2022:2024
+round(rbind(avant     = sapply(an - 1, part, col = "prix_courants"),
+            sans_prix = sapply(an, part, col = "prix_precedents"),
+            observee  = sapply(an, part, col = "prix_courants")), 1)
+
+d <- read.csv("../code/algerie_public_prive_1999_2021.csv")
+r <- log(d$prive / d$public)                    # le logarithme du rapport
+rythme <- c(avant_2010 = (r[12] - r[1]) / 11,
+            apres_2012 = (r[23] - r[14]) / 9)
+round(100 * rythme, 1)                          # points de croissance par an
+round(100 * plogis(r[12] + 11 * rythme[[1]]), 1)   # prévu pour 2021
+round(100 * plogis(r[c(14, 23)]), 1)            # observé en 2012 et 2021
+
+s <- c(47.2, 17.9, 14.7, 14.0, 4.9, 1.3) / 100
+round(c(H = sum(s^2), moteurs = 1 / sum(s^2)), 2)
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: ps-base-python
+import numpy as np
+
+nom = ["construction", "transport", "agriculture", "commerce",
+       "alimentaire", "hôtels"]
+vieux = np.array([2455.37, 2125.75, 2688.32, 2620.94, 488.95, 256.60])
+neuf = np.array([3441.46, 2838.48, 2826.07, 2741.28, 476.33, 204.23])
+gain = neuf - vieux
+for n, e, p in zip(nom, 100 * (neuf / vieux - 1), 100 * gain / gain.sum()):
+    print(f"{n:14s} écart {e:+4.0f} %   part du nouveau {p:4.0f} %")
+print("ensemble", round(100 * (neuf.sum() / vieux.sum() - 1)), "%")
+
+s = np.linspace(0, 1, 1001)
+for rho in (0, .25, .5):
+    var = 16 * s**2 + (1 - s)**2 + 2 * s * (1 - s) * rho * 4
+    print("corrélation", rho, ": meilleure part",
+          round(100 * s[var.argmin()], 1), "%")
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-ps-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Pourquoi une part bouge ? | quantité, ou prix | branche contre PIB | @prp-ps-part |
+| Comment voyage-t-elle ? | en forme de S | deux rythmes constants | @thm-ps-s |
+| Combien de moteurs ? | $1/\sum s_i^2$ | pour un découpage donné | @prp-ps-herfindahl |
+| Un secteur nerveux est-il dangereux ? | oui, au-delà de $s^*$ | variances connues | @thm-ps-risque |
+| Que faire d'une série qui saute ? | la raccorder | mesure changée, pas définition | @prp-ps-raccord |
+
+: Les résultats du chapitre et leurs conditions {#tbl-ps-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Le pétrole : un sixième de la production, plus de la moitié du mouvement en 2022.
+- Une part qui monte ne veut pas dire que l'on produit plus.
+- La part du privé, hors hydrocarbures, ne monte plus depuis 2012.
+- « Combien de PME ? » n'a pas de réponse sans « comptées par qui ? ».
+- La nouvelle base a surtout révélé des chantiers et des routes.
+:::
+
+**Retour au problème.** Karim regarde le papier de Nadia. Dix-sept sur cent.
+
+« Et moi, demande-t-il, je suis où ? »
+
+« Dans le commerce. Onze sur cent à peu près, avec tous les autres. »
+
+« Et dans les PME ? »
+
+« Si tu paies tes cotisations. »
+
+Karim se tait un moment. « Je suis dans le commerce », dit-il.
+
+**Ce qui n'est pas établi.** Nous avons mesuré des parts en dinars, et des dinars qui changent de valeur. Pour comparer deux années, il faut savoir de combien les prix ont monté. Mais les prix de qui ? Ceux de Karim, qui vend de tout ? Ceux d'une famille qui n'achète que du pain et des oignons ? C'est le chapitre 3.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-ps-questions}
+
+1. La part d'une branche double en un an. Sa production a-t-elle doublé ?
+2. Pourquoi la part du privé ne peut-elle pas gagner deux points par an pour toujours ?
+3. Un pays compte vingt secteurs. L'un fait $90\,\%$. Combien de moteurs, à peu près ?
+4. Pourquoi un secteur nerveux peut-il parfois calmer un pays ?
+5. Deux bulletins donnent deux nombres de PME pour la même date. Que cherche-t-on d'abord ?
+6. L'Algérie produit peu de pétrole par rapport au reste. Peut-elle en dépendre quand même ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Pas forcément. Son prix a pu doubler.
+2. Elle ne peut pas dépasser $100\,\%$. Elle ralentit donc en s'en approchant.
+3. À peine plus d'un : $1/0{,}81 = 1{,}2$.
+4. Ses coups ne tombent pas en même temps que les autres. Une petite dose les compense.
+5. Si l'on compte la même chose : le champ, puis le fichier.
+6. Oui, si son argent paie les autres.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-ps-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-ps-t1}
+## La part constante
+
+Montrer que la part d'une branche est constante si et seulement si sa valeur croît au même taux que le PIB. Donner un cas où elle est constante alors que le volume baisse.
+:::
+
+**Solution.** $s_1/s_0 = 1$ équivaut à $(1 + q_i)(1 + p_i) = (1 + q)(1 + p)$. Volume $-5\,\%$, et un prix relatif qui monte d'autant.
+
+::: {#exr-ps-t2}
+## Les perdants par addition
+
+Un seul secteur voit sa valeur multipliée par $1 + v$. Montrer que la part de chacun des autres est divisée par $1 + s\,v$, où $s$ est la part de ce secteur.
+:::
+
+**Solution.** Le PIB est multiplié par $1 + s\,v$, et les autres n'ont pas bougé. C'est l'exercice des « parts des autres » du chapitre 1, avec un prix à la place d'une base.
+
+::: {#exr-ps-t3}
+## Le temps de la traversée
+
+Avec le théorème de la part en S, montrer que le temps pour passer de $s_0$ à $s_1$ est $\dfrac{1}{g_1 - g_2}\ln\dfrac{s_1\,(1 - s_0)}{s_0\,(1 - s_1)}$. Montrer qu'il faut autant de temps de $50$ à $75$ que de $75$ à $90$.
+:::
+
+**Solution.** Le logarithme du rapport avance de $g_1 - g_2$ par an. Rapports : $1$, $3$, $9$. Deux fois un facteur trois.
+
+::: {#exr-ps-t4}
+## Trois secteurs
+
+Avec trois grandeurs de taux constants $g_1 > g_2 > g_3$, montrer que la part de la deuxième peut monter, puis descendre.
+:::
+
+**Solution.** $\dot s_2 = s_2\,(g_2 - g)$, où $g = \sum s_i g_i$ est le taux moyen. Au début, si le troisième domine, $g < g_2$ : la part monte. À la fin, le premier domine, $g > g_2$ : elle descend. C'est le chemin de l'usine.
+
+::: {#exr-ps-t5}
+## Moteurs et variance
+
+Montrer que $H = \frac1n + n\,V$, où $V$ est la variance des parts.
+:::
+
+**Solution.** $V = \frac1n\sum(s_i - \frac1n)^2 = \frac1n\bigl(H - \frac1n\bigr)$. Plus les parts sont inégales, moins il y a de moteurs.
+
+::: {#exr-ps-t6}
+## Découper plus fin
+
+On coupe chaque secteur en $m$ morceaux égaux. Que devient le nombre de moteurs ?
+:::
+
+**Solution.** $\sum m\,(s_i/m)^2 = H/m$ : il est multiplié par $m$. On ne compare donc jamais deux pays découpés différemment.
+
+::: {#exr-ps-t7}
+## Quand la meilleure part est zéro
+
+Dans le théorème du risque, montrer que $s^* \leq 0$ si et seulement si $\rho \geq \sigma_n/\sigma_h$.
+:::
+
+**Solution.** Le numérateur est $\sigma_n\,(\sigma_n - \rho\,\sigma_h)$. Avec $\sigma_h = 4$ et $\sigma_n = 1$ : dès $\rho = 0{,}25$.
+
+::: {#exr-ps-t8}
+## Moins risqué que chacun
+
+Si $\rho = 0$, montrer que la plus petite variance est $\dfrac{\sigma_h^2\,\sigma_n^2}{\sigma_h^2 + \sigma_n^2}$, et qu'elle est plus petite que $\sigma_n^2$.
+:::
+
+**Solution.** On remplace $s^* = \sigma_n^2/(\sigma_h^2 + \sigma_n^2)$. Le résultat est $\sigma_n^2$ multiplié par un nombre plus petit que $1$.
+
+::: {#exr-ps-t9}
+## L'ordre du raccord
+
+On raccorde la même rupture en gardant l'**ancienne** mesure : $C'_t = A_t$ avant $T$, $C'_t = B_t\,A_T/B_T$ après. Montrer que $C$ et $C'$ ont les mêmes croissances. Lequel choisir ?
+:::
+
+**Solution.** $C'_t = C_t\,A_T/B_T$ partout : un facteur constant. Les croissances sont les mêmes, les niveaux non. On garde le niveau de la mesure que l'on croit la meilleure, en général la nouvelle.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-ps-n1}
+## La part de 2023
+
+En 2023, le volume des hydrocarbures monte de $3{,}65\,\%$ et leur prix est multiplié par $0{,}756$. Pour le PIB : $+4{,}13\,\%$ et $1{,}010$. Retrouver la part, à partir de $25{,}7\,\%$.
+:::
+
+**Solution.** $\dfrac{1{,}0365}{1{,}0413} \times \dfrac{0{,}756}{1{,}010} = 0{,}745$, et $25{,}7 \times 0{,}745 = 19{,}1\,\%$. Ils ont produit plus, et leur part a baissé d'un quart.
+
+::: {#exr-ps-n2}
+## Le privé après 2012
+
+Le privé fait $5\,813{,}0$ en 2012 et $10\,334{,}1$ en 2021. Le public : $793{,}4$ et $1\,426{,}6$. Calculer les deux croissances annuelles moyennes, en taux continu.
+:::
+
+**Solution.** $\ln(10\,334{,}1/5\,813{,}0)/9 = 6{,}4\,\%$ et $\ln(1\,426{,}6/793{,}4)/9 = 6{,}5\,\%$. Les deux avancent du même pas.
+
+::: {#exr-ps-n3}
+## Une traversée
+
+Une part passe de $60$ à $80\,\%$ avec un écart de taux de $4\,\%$ par an. En combien d'années ?
+:::
+
+**Solution.** $\ln\dfrac{0{,}8 \times 0{,}4}{0{,}6 \times 0{,}2}/0{,}04 = \ln(2{,}67)/0{,}04 = 24{,}5$ ans.
+
+::: {#exr-ps-n4}
+## Les moteurs de 2022
+
+Parts dans la valeur ajoutée de 2022 : services $43{,}4\,\%$, hydrocarbures $27{,}0$, construction $12{,}6$, agriculture $11{,}2$, industrie $4{,}4$, électricité $1{,}3$. Combien de moteurs ? Le pays s'est-il diversifié par rapport à 2024 ?
+:::
+
+**Solution.** $H = 0{,}292$, donc $3{,}4$ : un peu **plus** qu'en 2024. Non : le prix du baril a gonflé le deuxième secteur, et l'a rapproché du premier. Un indice ne remplace pas une réflexion.
+
+::: {#exr-ps-n5}
+## Un pays à deux moteurs
+
+$\sigma_h = 3$, $\sigma_n = 1{,}5$, $\rho = 0{,}2$. Trouver $s^*$.
+:::
+
+**Solution.** $\dfrac{2{,}25 - 0{,}9}{9 + 2{,}25 - 1{,}8} = \dfrac{1{,}35}{9{,}45} = 14{,}3\,\%$.
+
+::: {#exr-ps-n6}
+## 2008 sans les libéraux
+
+Fin 2007 : $410\,959$ PME. Fin 2008 : $519\,526$, dont $70\,626$ professions libérales, comptées pour la première fois. Croissance affichée ? Croissance à champ constant ?
+:::
+
+**Solution.** $+26{,}4\,\%$. Puis $(519\,526 - 70\,626)/410\,959 = 1{,}092$ : $+9{,}2\,\%$. Les deux tiers de la hausse étaient une nouvelle colonne.
+
+::: {#exr-ps-n7}
+## Naître et mourir
+
+En 2022, parmi les entreprises (personnes morales) : $720\,495$ au départ, $37\,932$ créations, $4\,799$ radiations, $9\,141$ réouvertures. Nombre final ? Taux de création et de radiation ?
+:::
+
+**Solution.** $762\,769$. Créations : $5{,}3\,\%$. Radiations : $0{,}7\,\%$. Une entreprise vivrait en moyenne $150$ ans, à ce rythme. C'est peu crédible : beaucoup de fermetures ne sont pas déclarées.
+
+::: {#exr-ps-n8}
+## Combien d'emplois ?
+
+Fin 2022, les PME déclarent $3\,307\,821$ emplois, dont $1\,359\,580$ sont les patrons eux-mêmes [@BPME2022]. Combien de salariés par PME, sur $1\,359\,803$ ?
+:::
+
+**Solution.** $(3\,307\,821 - 1\,359\,580)/1\,359\,803 = 1{,}4$. Un patron, et un salarié et demi.
+
+::: {#exr-ps-n9}
+## Densité
+
+Au recensement de 2011, $934\,250$ entités économiques, dont $932$ de $250$ personnes et plus. Quelle part ? Si $97{,}8\,\%$ ont moins de dix personnes, combien sont entre les deux ?
+:::
+
+**Solution.** $0{,}1\,\%$. Et $934\,250 \times 0{,}022 - 932 \approx 19\,600$. Un pays de boutiques et de quelques géants : le milieu manque.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-ps-s1}
+## Sujet A : le pays minier
+
+(Nombres fictifs.) Un pays produit $1\,000$ : la mine fait $200$, le reste $800$. L'an prochain, la mine produit $5\,\%$ de moins, mais son prix monte de $60\,\%$. Le reste produit $4\,\%$ de plus, et son prix monte de $5\,\%$.
+
+1. Calculer la croissance du PIB en volume.
+2. Calculer la nouvelle part de la mine. La décomposer en quantité et en prix.
+3. Un ministre dit : « La mine est notre avenir : sa part augmente. » Répondre.
+4. Les écarts types sont $6$ pour la mine et $1{,}5$ pour le reste, sans corrélation. Trouver $s^*$. Le pays est-il au-delà ?
+5. Démontrer le théorème de la part en S.
+:::
+
+**Solution.**
+
+1. $190 + 832 = 1\,022$ : $+2{,}2\,\%$.
+2. $304$ et $873{,}6$ : part de $25{,}8\,\%$. Quantité : $0{,}95/1{,}022 = 0{,}930$. Prix : $1{,}60/1{,}152 = 1{,}389$. Produit : $1{,}291$.
+3. Elle produit moins. Seul son prix a monté. Il peut redescendre.
+4. $2{,}25/(36 + 2{,}25) = 5{,}9\,\%$. Oui, très au-delà.
+5. C'est la preuve du @thm-ps-s.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-ps-s2}
+## Sujet B : commenter trois phrases
+
+(a) « L'Algérie, c'est le pétrole. » (b) « Le nombre de PME a été multiplié par $4{,}3$ depuis 2004. » (c) « La part du pétrole est tombée de $26$ à $17\,\%$ : le pays s'est diversifié. »
+
+1. Discuter (a), avec la part, puis avec le mouvement de 2022.
+2. Corriger (b). Quelle série choisir, et pourquoi ?
+3. Discuter (c), avec la proposition sur les parts.
+4. Dans le tableau de 2021 vu deux fois, quelles activités étaient mal vues ? Donner une raison possible, et une réserve.
+5. Démontrer le théorème du risque.
+:::
+
+**Solution.**
+
+1. $17\,\%$ de la production en 2024. Mais $15{,}8$ points sur les $27{,}3$ de hausse du PIB en dinars en 2022.
+2. $3{,}4$, avec les seules entreprises : la seule partie dont la définition n'a pas changé.
+3. Près de neuf dixièmes de la baisse viennent des prix. D'une année à l'autre, à prix constants, la part bouge de moins d'un point.
+4. La construction et les transports. Petites entreprises, téléphone mobile. Réserve : les étiquettes ne sont peut-être pas identiques.
+5. C'est la preuve du @thm-ps-risque.
