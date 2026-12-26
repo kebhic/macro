@@ -1,0 +1,501 @@
+## {.plain}
+
+```{=latex}
+\couverture{.45}{Équations différentielles, exposé 2 sur 3}
+```
+
+## Le marché fou
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Au chapitre 1, le prix des oignons \cle{s'affolait}.
+
+
+\onslide<2->
+
+Les fermiers plantaient selon le prix d'hier. Trop, puis pas assez, puis trop.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Le prix tournait autour de 80. À chaque saison, il s'en éloignait davantage.
+
+
+\onslide<4->
+
+On appelle cela la toile \cle{d'araignée}.
+
+
+\onslide<5->
+
+Aujourd'hui, nous allons la chercher dans le monde sans pas.
+
+
+```{=latex}
+\resultat{Et nous n'allons pas la \textbf{trouver}.}
+```
+
+:::
+::::
+
+## Les mêmes oignons
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Les familles achètent $176 - p$. Les fermiers offrent $1{,}2\,p$, \cle{tout de suite}.
+
+
+\onslide<2->
+
+Le prix monte quand il manque des oignons :
+
+
+```{=latex}
+\formule{\dot p = 0{,}5\,(176 - p - 1{,}2\,p)}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+On calcule :
+
+
+```{=latex}
+\formule{\dot p = 88 - 1{,}1\,p}
+```
+
+
+
+\onslide<4->
+
+Le point fixe : $88 / 1{,}1 = \dep{80}$.
+
+
+\onslide<5->
+
+On part de 90 :
+
+
+```{=latex}
+\formule{p(t) = 80 + 10\,e^{-1{,}1 t}}
+```
+
+
+
+```{=latex}
+\resultat{Le prix descend de 90 à 80. Sans une \textbf{seule} danse.}
+```
+
+:::
+::::
+
+## Ce qui a changé
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Les mêmes familles. Les mêmes fermiers. Le même équilibre : \cle{80}.
+
+
+\onslide<2->
+
+Une seule chose a changé.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Avant, la réponse arrivait une saison plus \cle{tard}.
+
+
+\onslide<4->
+
+Maintenant, elle arrive tout de suite.
+
+
+\onslide<5->
+
+Le marché n'était pas fou. Il était \cle{en retard}.
+
+
+```{=latex}
+\resultat{C'est le retard qui danse, pas la \textbf{raison}.}
+```
+
+:::
+::::
+
+## Pas de retour en arrière
+
+:::: {.columns .onlytextwidth}
+::: {.column width="46%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} On suppose que $\dot x = f(x)$, avec $f$ continue. Alors $x$ monte toujours, ou descend toujours. Il ne fait \dep{ni vague, ni toile}.}
+```
+
+
+:::
+::: {.column width="50%"}
+
+
+\onslide<2->
+
+\cle{L'idée.} La vitesse ne dépend que de l'\cle{endroit}.
+
+
+\onslide<3->
+
+Je passe devant la boulangerie. À cet endroit, la règle dit : monte.
+
+
+\onslide<4->
+
+Je ne peux donc jamais repasser ici en \cle{descendant}.
+
+
+```{=latex}
+\resultat{Un endroit, une seule \textbf{direction}.}
+```
+
+:::
+::::
+
+## La preuve
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Supposons que $x$ prenne deux fois la même valeur, en $s$ et en $t$.
+
+
+\onslide<2->
+
+On additionne le \cle{carré} de la vitesse, entre les deux :
+
+
+```{=latex}
+\formule{\int_s^t \dot x^2\,du = \int_s^t f(x)\,\dot x\,du}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Soit $F$ une primitive de $f$. L'intégrale vaut
+
+
+```{=latex}
+\formule{F(x(t)) - F(x(s)) = \dep{0}}
+```
+
+
+
+\onslide<4->
+
+Un carré n'est jamais négatif. Si son total est nul, il est \cle{toujours} nul.
+
+
+\onslide<5->
+
+Donc $x$ n'a pas bougé. Faire demi-tour est impossible. $\blacksquare$
+:::
+::::
+
+## L’ordinateur fait des pas
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Un ordinateur ne connaît pas « sans arrêt ». Il avance par \cle{petits pas}.
+
+
+\onslide<2->
+
+C'est la méthode d'Euler, publiée en 1768.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Pour $\dot x = -k\,x$, avec un pas $h$ :
+
+
+```{=latex}
+\formule{x_{n+1} = x_n - k\,h\,x_n}
+```
+
+
+
+\onslide<4->
+
+On met $x_n$ en facteur :
+
+
+```{=latex}
+\formule{x_{n+1} = \dep{(1 - k\,h)}\,x_n}
+```
+
+
+
+```{=latex}
+\resultat{C'est une récurrence. Alors la danse peut \textbf{revenir}.}
+```
+
+:::
+::::
+
+## La toile est dans le pas
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} Pour $\dot x = -k\,x$, avec un pas $h$ : \par\vspace{1mm} $h < \dfrac{1}{k}$ : on \dep{descend}. \par $\dfrac{1}{k} < h < \dfrac{2}{k}$ : on \dep{danse}, et l'on revient. \par $h > \dfrac{2}{k}$ : on \dep{s'envole}.}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} À chaque pas, on multiplie par $1 - k\,h$.
+
+
+\onslide<3->
+
+Si ce nombre est négatif, on saute de l'autre côté. C'est le cas quand $k\,h > 1$.
+
+
+\onslide<4->
+
+S'il est plus petit que $-1$, on saute plus loin. C'est le cas quand $k\,h > 2$. $\blacksquare$
+:::
+::::
+
+## À la main
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Prenons $k = 1$, et partons de 10.
+
+
+\onslide<2->
+
+Le pas $h = 0{,}5$ multiplie par 0,5 :
+
+
+```{=latex}
+\formule{10,\ 5,\ 2{,}5,\ \dep{1{,}25}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Le pas $h = 1{,}5$ multiplie par $-0{,}5$ :
+
+
+```{=latex}
+\formule{10,\ -5,\ 2{,}5,\ \dep{-1{,}25}}
+```
+
+
+
+\onslide<4->
+
+Le pas $h = 2{,}2$ multiplie par $-1{,}2$ :
+
+
+```{=latex}
+\formule{10,\ -12,\ 14{,}4,\ \dep{-17{,}3}}
+```
+
+
+
+```{=latex}
+\resultat{La même équation. Trois pas, trois \textbf{destins}.}
+```
+
+:::
+::::
+
+## Trois pas, une seule vérité
+
+:::: {.columns .onlytextwidth}
+::: {.column width="28%"}
+En pâle, la \cle{vraie} courbe.
+
+En couleur, ce que l'on \cle{calcule}.
+
+\onslide<4->
+
+L'équation n'a jamais dansé. Le calcul, si.
+
+:::
+::: {.column width="68%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{3mm}
+\begin{tikzpicture}[x=9mm,y=9mm]
+  \onslide<1->{\begin{scope}[shift={(0.00,0)}] \draw[encre] (0,-1.9)--(0,2.1); \draw[encre,opacity=.4] (0,0)--(2.8,0); \node[et] at (1.4,2.6){$h = 0{,}5$}; \draw[encre,opacity=.45,line width=1.2pt] plot[smooth] coordinates {(0.00,1.70) (0.15,1.03) (0.30,0.63) (0.45,0.38) (0.60,0.23) (0.75,0.14) (0.90,0.08) (1.05,0.05) (1.20,0.03) (1.35,0.02) (1.50,0.01) (1.65,0.01) (1.80,0.00) (1.95,0.00) (2.10,0.00) (2.25,0.00) (2.40,0.00) (2.55,0.00) (2.70,0.00)}; \draw[eau,line width=1.6pt] (0.000,1.700)--(0.150,0.850)--(0.300,0.425)--(0.450,0.213)--(0.600,0.106)--(0.750,0.053)--(0.900,0.027)--(1.050,0.013)--(1.200,0.007)--(1.350,0.003)--(1.500,0.002)--(1.650,0.001)--(1.800,0.000)--(1.950,0.000)--(2.100,0.000)--(2.250,0.000)--(2.400,0.000)--(2.550,0.000)--(2.700,0.000); \end{scope}}
+  \onslide<2->{\begin{scope}[shift={(3.40,0)}] \draw[encre] (0,-1.9)--(0,2.1); \draw[encre,opacity=.4] (0,0)--(2.8,0); \node[et] at (1.4,2.6){$h = 1{,}5$}; \draw[encre,opacity=.45,line width=1.2pt] plot[smooth] coordinates {(0.00,1.70) (0.15,1.03) (0.30,0.63) (0.45,0.38) (0.60,0.23) (0.75,0.14) (0.90,0.08) (1.05,0.05) (1.20,0.03) (1.35,0.02) (1.50,0.01) (1.65,0.01) (1.80,0.00) (1.95,0.00) (2.10,0.00) (2.25,0.00) (2.40,0.00) (2.55,0.00) (2.70,0.00)}; \draw[eau,line width=1.6pt] (0.000,1.700)--(0.450,-0.850)--(0.900,0.425)--(1.350,-0.213)--(1.800,0.106)--(2.250,-0.053)--(2.700,0.027); \end{scope}}
+  \onslide<3->{\begin{scope}[shift={(6.80,0)}] \draw[encre] (0,-1.9)--(0,2.1); \draw[encre,opacity=.4] (0,0)--(2.8,0); \node[et] at (1.4,2.6){$h = 2{,}2$}; \draw[encre,opacity=.45,line width=1.2pt] plot[smooth] coordinates {(0.00,0.68) (0.15,0.41) (0.30,0.25) (0.45,0.15) (0.60,0.09) (0.75,0.06) (0.90,0.03) (1.05,0.02) (1.20,0.01) (1.35,0.01) (1.50,0.00) (1.65,0.00) (1.80,0.00) (1.95,0.00) (2.10,0.00) (2.25,0.00) (2.40,0.00) (2.55,0.00) (2.70,0.00)}; \draw[eau,line width=1.6pt] (0.000,0.680)--(0.660,-0.816)--(1.320,0.979)--(1.980,-1.175)--(2.640,1.410); \end{scope}}
+\end{tikzpicture}\\[1mm]
+\legende{La même équation, $\dot x = -x$, avec trois pas. La troisième part de 4, et non de 10.}
+```
+:::
+::::
+
+## Si votre programme danse
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Votre modèle saute dans tous les sens. L'économie est-elle \cle{folle} ?
+
+
+\onslide<2->
+
+Peut-être. Mais commencez par votre pas.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Divisez-le par deux. Recommencez.
+
+
+\onslide<4->
+
+Si la danse s'arrête, elle venait du \cle{calcul}.
+
+
+\onslide<5->
+
+Si elle reste, elle vient du modèle. Alors, cherchez le \cle{retard}.
+
+
+```{=latex}
+\resultat{Une minute de vérification peut sauver un \textbf{chapitre}.}
+```
+
+:::
+::::
+
+## Trop fort, trop tard
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Une banque centrale réagit une fois par an, et très \cle{fort}.
+
+
+\onslide<2->
+
+Quand elle agit, la situation a déjà changé.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Elle pousse trop loin. L'année suivante, elle tire trop loin dans l'autre sens.
+
+
+\onslide<4->
+
+La même action, donnée par \cle{petites} touches, ramène au calme.
+
+
+\onslide<5->
+
+Mais attention : la récolte, elle, vient une fois par an. On ne peut pas supprimer la \cle{saison}.
+
+
+```{=latex}
+\resultat{Le bon modèle a le même temps que la \textbf{chose}.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+La méthode d'Euler, avec trois pas différents.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+euler <- function(h, x = 10) {
+  for (n in 1:5)
+    x[n + 1] <- x[n] - h * x[n]
+  round(x, 2)
+}
+rbind(euler(.5), euler(1.5),
+      euler(2.2))
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+def euler(h):
+    x = [10]
+    for n in range(5):
+        x.append(x[-1] - h * x[-1])
+    return [round(v, 2) for v in x]
+for h in (.5, 1.5, 2.2):
+    print(euler(h))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{Le premier descend. Le deuxième danse et revient. Le troisième s'envole, jusqu'à \textbf{$-$24,88}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Une seule grandeur, sans retard, ne danse jamais.
+- La danse vient du retard, ou d'un pas trop long.
+- Avant d'accuser l'économie, on divise le pas par deux.
+
+Et si la grandeur freine d'elle-même ? On obtient une très belle courbe, et une très grosse erreur. C'est le troisième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+On suit $\dot x = -0{,}5\,x$ par la méthode d'Euler. Que se passe-t-il avec un pas de 3 ? Et de 5 ?
+\onslide<2->{\par\ruban{Réponse}
+On multiplie par $1 - 1{,}5 = -0{,}5$ : on danse, et l'on \textbf{revient}. Avec 5, par $-1{,}5$ : on \textbf{s'envole}.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Mathématiques du temps}, chapitre 3.}}
+```
+:::
+::::

@@ -1,0 +1,529 @@
+## {.plain}
+
+```{=latex}
+\couverture{.55}{Équations différentielles, exposé 3 sur 3}
+```
+
+## Combien serons-nous ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+En 1960, l'Algérie compte \cle{11,4} millions d'habitants.
+
+
+\onslide<2->
+
+En 2024 : \cle{46,8} millions.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Et la croissance ralentit, depuis quelques années.
+
+
+\onslide<4->
+
+On aimerait donc un nombre. Le \cle{plafond}. Celui où tout s'arrête.
+
+```{=latex}
+\onslide<2->{\legende{Banque mondiale.}}
+```
+
+
+```{=latex}
+\resultat{Une équation célèbre promet de le \textbf{donner}.}
+```
+
+:::
+::::
+
+## Une rumeur au village
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+« Samia vend ses oignons à moitié prix. » Ce matin, \cle{dix} personnes le savent.
+
+
+\onslide<2->
+
+La nouvelle grandit de 50 \% par jour.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Le village compte \cle{mille} personnes.
+
+
+\onslide<4->
+
+Bientôt, on raconte à des gens qui savent déjà.
+
+
+\onslide<5->
+
+La rumeur ralentit, parce qu'elle a \cle{réussi}.
+
+
+```{=latex}
+\resultat{Elle freine toute \textbf{seule}.}
+```
+
+:::
+::::
+
+## L’équation de Verhulst
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+$P$ : ceux qui savent. $K$ : tout le village.
+
+
+\onslide<2->
+
+La part de ceux qui ignorent encore : $1 - \dfrac{P}{K}$.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+La vitesse est donc :
+
+
+```{=latex}
+\formule{\dot P = r\,P\,\Bigl(\dep{1 - \frac{P}{K}}\Bigr)}
+```
+
+
+
+\onslide<4->
+
+Au début, la parenthèse vaut presque 1 : on \cle{accélère}.
+
+
+\onslide<5->
+
+À la fin, elle vaut presque 0 : on \cle{s'arrête}.
+
+
+```{=latex}
+\resultat{Pierre-François Verhulst l'écrit en 1838. Il parle des \textbf{populations}.}
+```
+
+:::
+::::
+
+## La courbe en S
+
+:::: {.columns .onlytextwidth}
+::: {.column width="44%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} Si $0 < P_0 < K$, alors \[\dep{P(t) = \frac{K}{1 + C\,e^{-r t}}}\] avec $C = \dfrac{K - P_0}{P_0}$.}
+```
+
+
+
+\onslide<2->
+
+Elle monte toujours, vers $K$.
+
+:::
+::: {.column width="52%"}
+
+
+\onslide<3->
+
+\cle{La preuve.} On regarde l'\cle{inverse} : $y = 1/P$.
+
+
+```{=latex}
+\formule{\dot y = -\frac{\dot P}{P^2} = -r\,y + \frac{r}{K}}
+```
+
+
+
+\onslide<4->
+
+C'est l'équation du café ! Son point fixe est $1/K$.
+
+
+\onslide<5->
+
+On a donc $y$ avec la formule du premier exposé. On prend l'inverse. $\blacksquare$
+:::
+::::
+
+## À la main
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+$K = 1000$, $P_0 = 10$, $r = 0{,}5$.
+
+
+```{=latex}
+\formule{C = \frac{990}{10} = \dep{99}}
+```
+
+
+
+\onslide<2->
+
+Après cinq jours :
+
+
+```{=latex}
+\formule{\frac{1000}{1 + 99 \times 0{,}082} = \dep{110}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+La moitié du village, c'est quand $99\,e^{-0{,}5 t} = 1$ :
+
+
+```{=latex}
+\formule{t = 2 \times \ln 99 = \dep{9{,}2}}
+```
+
+
+
+\onslide<4->
+
+Neuf jours. C'est là que la rumeur va le plus \cle{vite}.
+
+
+```{=latex}
+\resultat{Cinq jours : un habitant sur dix. Quinze jours : \textbf{presque} tous.}
+```
+
+:::
+::::
+
+## Une très belle courbe
+
+:::: {.columns .onlytextwidth}
+::: {.column width="28%"}
+D'abord, on ne voit \cle{rien}.
+
+\onslide<2->
+
+Puis tout le monde en parle.
+
+\onslide<3->
+
+Et c'est déjà \cle{fini}.
+
+:::
+::: {.column width="68%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=3.7mm,y=.037mm]
+  \foreach \v in {250,500,750} {\draw[encre,opacity=.2] (0,\v)--(20,\v); \node[et,left] at (0,\v){\v};} \draw[encre,dash pattern=on 4pt off 3pt] (0,1000)--(20,1000); \node[et,left] at (0,1000){1000}; \draw[encre] (0,0)--(20,0);
+  \foreach \x in {5,10,15,20} \node[et,below] at (\x,0){\x};
+  \draw[encre,line width=1.6pt] plot[smooth] coordinates {(0.00,10.00) (0.67,13.90) (1.33,19.29) (2.00,26.72) (2.67,36.91) (3.33,50.76) (4.00,69.45) (4.67,94.34) (5.33,126.92) (6.00,168.66)};
+  \onslide<2->{\draw[eau,line width=2pt] plot[smooth] coordinates {(6.00,168.66) (6.67,220.67) (7.33,283.24) (8.00,355.46) (8.67,434.92) (9.33,517.88) (10.00,599.86) (10.67,676.61) (11.33,744.89) (12.00,802.96) (12.67,850.46) (13.33,888.11) (14.00,917.20)}; \fill[eau] (9.19,500) circle (2.6pt); \node[etg,text=eau,right] at (9.6,440){la moitié : le plus vite};}
+  \onslide<3->{\draw[encre,line width=1.6pt] plot[smooth] coordinates {(14.00,917.20) (14.67,939.24) (15.33,955.70) (16.00,967.86) (16.67,976.76) (17.33,983.23) (18.00,987.93) (18.67,991.32) (19.33,993.77) (20.00,995.53)};}
+\end{tikzpicture}\\[1mm]
+\legende{Ceux qui savent. En bas : les jours. Nombres fictifs.}
+```
+:::
+::::
+
+## 197 millions, pas un de plus
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+En 1920, Raymond Pearl et Lowell Reed étudient les \cle{États-Unis}.
+
+
+\onslide<2->
+
+Ils ont les recensements, de 1790 à 1910. La courbe en S passe \cle{merveilleusement}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Ils lisent le plafond : \dep{197 millions} d'habitants.
+
+
+\onslide<4->
+
+Le pays dépasse ce nombre à la fin des années 1960.
+
+
+\onslide<5->
+
+En 2020, il en compte environ \dep{330 millions}.
+
+
+```{=latex}
+\resultat{La courbe passait près de tous les points. Elle n'allait pas au bon \textbf{endroit}.}
+```
+
+:::
+::::
+
+## Pourquoi l’erreur ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Au début du S, la courbe ressemble à une simple \cle{exponentielle}.
+
+
+\onslide<2->
+
+Le plafond ne se voit pas encore.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+On le devine à un tout petit ralentissement.
+
+
+\onslide<4->
+
+Une guerre fait le même. Une crise aussi. Une vague d'émigration aussi.
+
+
+\onslide<5->
+
+Pour le village, on connaît $K$ d'avance. Pour un pays, \cle{non}.
+
+
+```{=latex}
+\resultat{Alors $K$ n'est pas une mesure. C'est un \textbf{souhait}.}
+```
+
+:::
+::::
+
+## Refaisons la faute, exprès
+
+:::: {.columns .onlytextwidth}
+::: {.column width="40%"}
+Nous prenons la population de l'Algérie.
+
+
+\onslide<2->
+
+Nous faisons semblant d'être en 2000. Nous cherchons la meilleure courbe en S.
+
+
+\onslide<3->
+
+Puis nous recommençons à d'autres \cle{dates}.
+
+
+```{=latex}
+\resultat{Le plafond ne décrit pas le pays. Il décrit \textbf{l'année} du calcul.}
+```
+
+
+:::
+::: {.column width="56%"}
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{16}\selectfont\begin{tabular}{@{}r@{\hskip 9mm}r@{\hskip 9mm}r@{}}\toprule
+On est en & Plafond & Prévu pour 2024\\ \midrule
+1995 & aucun & 66,7\\
+2000 & \dep{\textbf{96}} & 51,4\\
+2005 & 58 & 43,8\\
+2010 & \dep{\textbf{53}} & 42,4\\
+2015 & 57 & 43,5\\
+2024 & \dep{\textbf{72}} & 46,1\\ \bottomrule
+\end{tabular}\par}
+\legende{En millions. En vrai, en 2024 : 46,8. Banque mondiale ; nos calculs.}
+```
+:::
+::::
+
+## Un pays, trois avenirs
+
+:::: {.columns .onlytextwidth}
+::: {.column width="26%"}
+Les points : \cle{la réalité}.
+
+\onslide<2->
+
+Le calcul de 2000.
+
+\onslide<3->
+
+Celui de 2010.
+
+\onslide<4->
+
+Celui de 2024.
+
+:::
+::: {.column width="70%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=.66mm,y=.5mm]
+  \foreach \v in {0,20,40,60,80} {\draw[encre,opacity=.2] (0,\v)--(100,\v); \node[et,left] at (0,\v){\v};}
+  \foreach \x/\t in {0/1960,20/1980,40/2000,60/2020,80/2040,100/2060} \node[et,below] at (\x,0){\t};
+  \onslide<2->{\draw[eau,line width=1.6pt] plot[smooth] coordinates {(40.00,31.82) (44.00,34.87) (48.00,38.05) (52.00,41.32) (56.00,44.65) (60.00,48.02) (64.00,51.40) (68.00,54.74) (72.00,58.01) (76.00,61.20) (80.00,64.27) (84.00,67.20) (88.00,69.97) (92.00,72.57) (96.00,74.99) (100.00,77.23)}; \node[etg,text=eau,right] at (100.5,77.5){en 2000};}
+  \onslide<3->{\draw[eau,line width=1.6pt] plot[smooth] coordinates {(50.00,36.18) (54.00,38.15) (58.00,39.98) (62.00,41.65) (66.00,43.16) (70.00,44.51) (74.00,45.71) (78.00,46.76) (82.00,47.69) (86.00,48.49) (90.00,49.18) (94.00,49.78) (98.00,50.29) (100.00,50.51)}; \node[etg,text=eau,right] at (100.5,50.5){en 2010};}
+  \onslide<4->{\draw[encre,dash pattern=on 4pt off 2pt,line width=1.6pt] plot[smooth] coordinates {(64.00,46.07) (68.00,48.45) (72.00,50.71) (76.00,52.84) (80.00,54.84) (84.00,56.69) (88.00,58.40) (92.00,59.96) (96.00,61.38) (100.00,62.66)}; \node[etg,right] at (100.5,63){en 2024};}
+  \foreach \x/\y in {0/11.4,3/12.0,6/12.6,9/13.5,12/14.4,15/15.7,18/17.5,21/19.2,24/21.3,27/23.4,30/25.4,33/27.3,36/29.0,39/30.5,42/31.8,45/33.1,48/34.8,51/36.9,54/39.2,57/41.7,60/44.0,63/46.2} \fill[encre] (\x,\y) circle (1.3pt);
+\end{tikzpicture}\\[1mm]
+\legende{Millions d'habitants. Banque mondiale ; nos calculs.}
+```
+:::
+::::
+
+## Ce que le S ne sait pas faire
+
+:::: {.columns .onlytextwidth}
+::: {.column width="38%"}
+Dans une courbe en S, la croissance, en pour cent, \cle{baisse} toujours.
+
+:::
+::: {.column width="58%"}
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{17}\selectfont\begin{tabular}{@{}r@{\hskip 5.5mm}r@{\hskip 5.5mm}r@{\hskip 5.5mm}r@{\hskip 5.5mm}r@{\hskip 5.5mm}r@{}}\toprule
+1976 & 1985 & 1995 & 2003 & 2016 & 2024\\ \midrule
+4,6 & 3,4 & 2,1 & \dep{\textbf{1,3}} & \dep{\textbf{2,1}} & 1,4\\ \bottomrule
+\end{tabular}\par}
+\legende{Croissance de la population, en \% par an. Banque mondiale ; nos calculs.}
+```
+
+
+\onslide<2->
+
+De 2003 à 2016, elle est \cle{remontée}.
+
+
+\onslide<3->
+
+Une explication possible : les enfants nombreux des années 1980 sont devenus parents.
+
+
+```{=latex}
+\resultat{Une population a une mémoire : son \textbf{âge}. L'équation ne la voit pas.}
+```
+
+:::
+::::
+
+## Et les Nations unies ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Elles ne tracent pas une courbe. Elles comptent les femmes, \cle{âge par âge}, et leurs enfants.
+
+
+\onslide<2->
+
+Pour 2050, elles attendent \dep{59,6} millions. Notre S de 2024 dit \dep{59,2}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+C'est presque pareil ! Faut-il se réjouir ?
+
+
+\onslide<4->
+
+Non. Vers 2100, elles voient la population \cle{baisser} un peu.
+
+
+\onslide<5->
+
+La courbe en S, elle, monte toujours. Elle ne sait pas descendre.
+
+```{=latex}
+\onslide<2->{\legende{Nations unies, 2024, variante moyenne ; nos calculs.}}
+```
+
+
+```{=latex}
+\resultat{Tomber d'accord un jour ne veut pas dire avoir \textbf{raison}.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+Le plafond calculé avec trois points : 1980, 2000 et 2020.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+K <- function(a, b, c) {
+  y <- 1 / c(a, b, c)
+  (y[1] + y[3] - 2*y[2]) /
+    (y[1]*y[3] - y[2]^2)
+}
+K(18.607, 30.904, 44.042)
+K(18.607, 30.904, 43.2)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+def K(a, b, c):
+    x, y, z = 1/a, 1/b, 1/c
+    haut = x + z - 2*y
+    return haut / (x*z - y*y)
+print(K(18.607, 30.904, 44.042))
+print(K(18.607, 30.904, 43.2))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{Le plafond : \textbf{67,7} millions. On change le dernier point de 2~\% : \textbf{61,8}. Six millions d'habitants disparaissent.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- La courbe en S est belle quand on connaît la limite.
+- Quand on ne la connaît pas, elle l'invente.
+- Le nombre final dépend de familles qui n'existent pas encore.
+
+Une grandeur seule ne danse pas. Mais deux grandeurs qui se répondent ? C'est le chapitre 4.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Un téléphone a 50 clients, sur un marché de 500. La vitesse est 0,3 par mois. Quand vend-on le plus vite ?
+\onslide<2->{\par\ruban{Réponse}
+À la moitié. $C = 450/50 = 9$, donc $t = \ln 9 / 0{,}3 = $ \textbf{7,3} mois.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Mathématiques du temps}, chapitre 3.}}
+```
+:::
+::::
