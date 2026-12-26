@@ -1,0 +1,924 @@
+# Monnaies numériques {#sec-nu}
+
+::: {.epigraphe}
+« Le téléphone ne contient pas d'argent. Il contient une promesse, et le nom de celui qui l'a faite. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : l'affiche de Karim {#ouverture-nu .unnumbered}
+
+Lila entre dans la boutique. Elle n'a pas de billet. Elle a son téléphone.
+
+« Un kilo de sucre, s'il te plaît. Je paie avec ça. »
+
+Karim regarde l'écran. « Avec quoi ? »
+
+« Avec ça ! Il te faut juste une petite affiche, avec un carré noir et blanc. Je la prends en photo, et c'est payé. »
+
+Karim hausse les épaules. « Personne ne me l'a jamais demandé. »
+
+« Personne ne te le demande parce que tu n'as pas l'affiche ! »
+
+« Et je n'ai pas l'affiche parce que personne ne la demande. »
+
+Ils se regardent. Ils ont tous les deux raison.
+
+Walid lève la tête de ses exercices. « Moi, j'ai lu qu'il existe une monnaie sans affiche, sans banque et sans État. »
+
+Hocine sourit. « Et qui rembourse, quand elle perd la moitié de sa valeur ? »
+
+> **Un téléphone peut-il remplacer un billet ?**
+
+La réponse courte : oui, mais il faut poser **trois** questions avant. Qui doit l'argent qui est dans le téléphone ? Qui commence, le client ou le marchand ? Et qui décide de la quantité ? Selon les réponses, on obtient une carte bancaire, un bitcoin, ou un billet de la banque centrale. Ce n'est pas la même monnaie.
+
+::: {.enonce titre="Le fil rouge"}
+**Le quartier de Karim.** Un client qui paie avec son téléphone gagne jusqu'à $30$ dinars de confort par mois, si **tous** les marchands l'acceptent. Le changement le gêne : d'un peu, ou de beaucoup, selon les gens. La gêne va de $0$ à $20$.
+
+**Les marchands.** Un marchand gagne jusqu'à $12$, si **tous** les clients paient ainsi. L'affiche et l'appareil le gênent de $0$ à $20$.
+
+**La banque de Samia.** Elle a $1\,000$ clients, $100$ millions de dinars de dépôts, et $10$ millions de réserves.
+
+Ces nombres sont **fictifs**. La @sec-nu-algerie emploie ceux de l'Algérie, en 2025 et 2026.
+:::
+
+**Ce que l'on sait déjà.** On accepte une monnaie quand assez d'autres l'acceptent (chapitre 1). Un dépôt est une dette de la banque (chapitre 2). La banque centrale prête aux banques en échange d'un gage (chapitre 3). Une quantité fixe ne garantit pas un prix fixe, car on peut vouloir garder plus ou moins de monnaie (chapitres 4 et 5). Ce chapitre rassemble les cinq autres.
+
+**Les moyens du chapitre.** Une somme de carrés, une suite multipliée par un nombre fixe, une équation du second degré.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-nu-carte donne le plan.
+
+::: {#fig-nu-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faMobile\\[2pt]
+        \textbf{\ref*{sec-nu-dette} La dette}\\ qui a promis,\\ et à qui ?};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-nu-depart} Le départ}\\ qui commence,\\ et quand ça prend};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faLink\\[2pt]
+        \textbf{\ref*{sec-nu-chaine} Le cahier}\\ une monnaie\\ sans banque};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faLock\\[2pt]
+        \textbf{\ref*{sec-nu-fixe} Le nombre fixe}\\ un prix\\ qui bouge};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faUniversity\\[2pt]
+        \textbf{\ref*{sec-nu-centrale} Le billet}\\ numérique, et\\ son plafond};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faLightbulb\\[2pt]
+        \textbf{\ref*{sec-nu-algerie} L'Algérie}\\ des cartes pour\\ sortir des billets};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-nu-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-nu-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Trois questions, et trois monnaies.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1982" lieu="Californie"}
+Un étudiant, David Chaum, imagine une monnaie électronique que la banque ne peut pas suivre [@Chaum1983].
+:::
+
+::: {.jalon an="2007" lieu="Nairobi"}
+Une compagnie de téléphone lance M-Pesa. Neuf ans plus tard, deux économistes estiment que ce service a sorti $194\,000$ familles kényanes de la grande pauvreté [@SuriJack2016].
+:::
+
+::: {.jalon an="2009" lieu="nulle part"}
+Bitcoin démarre. Son auteur signe Satoshi Nakamoto. On ne sait pas qui c'est [@Nakamoto2008].
+:::
+
+::: {.jalon an="2020" lieu="Nassau"}
+Les Bahamas émettent le premier billet numérique d'une banque centrale, pour tout le pays [@BanxaCBDC2026].
+:::
+
+::: {.jalon an="2025" lieu="Alger"}
+En juillet, une loi interdit les cryptomonnaies : les émettre, les acheter, les vendre, et même les garder [@AlgerieEcoCrypto].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Ce qu'il y a dans le téléphone {#sec-nu-dette}
+
+### Qui a promis ?
+
+Un billet est une dette de la banque centrale. Un dépôt est une dette d'une banque. Quand Lila paie avec son téléphone, elle ne donne pas d'argent. Elle donne un **ordre** : « Ma banque, paie la banque de Karim. »
+
+| La monnaie | Qui la doit ? | Qui décide de la quantité ? | Sans banque ? |
+|:------------------------------|:-----------------------|:------------------------|:-------------|
+| Un billet | la banque centrale | la banque centrale | oui |
+| Un compte, une carte, un QR | la banque ou la poste | les banques, en prêtant | non |
+| Un billet **numérique** | la banque centrale | la banque centrale | cela dépend |
+| Un bitcoin | **personne** | une règle écrite en 2008 | oui |
+
+: Quatre monnaies, et quatre débiteurs {#tbl-nu-dettes tbl-colwidths="[31,24,28,17]"}
+
+La colonne du milieu dit presque tout. Si la banque ferme, le compte est en danger, et le billet ne l'est pas. Si personne ne doit rien, personne ne peut faire faillite. Mais personne n'a rien **promis** non plus.
+
+### Deux réseaux qui ne se parlent pas
+
+Il reste un problème simple. Lila est à la poste, et Karim à la banque de Samia. Si les deux ne se parlent pas, l'affiche ne sert à rien.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-nu-reseau}
+## Un réseau coupé en morceaux
+
+Les habitants sont partagés entre $n$ réseaux qui ne communiquent pas. Le réseau $i$ a la part $s_i$, avec $\sum s_i = 1$. Deux personnes prises au hasard peuvent se payer avec la probabilité
+$$R = \sum_{i=1}^{n} s_i^2 , \qquad \text{et} \qquad \frac1n \leq R \leq 1 .$$
+Relier les réseaux $i$ et $j$ ajoute $2\,s_i s_j$.
+:::
+
+::: {.proof}
+Les deux sont dans le réseau $i$ avec la probabilité $s_i \times s_i$. On additionne. Comme $s_i \leq 1$, $\sum s_i^2 \leq \sum s_i = 1$. Et $0 \leq \sum (s_i - \frac1n)^2 = \sum s_i^2 - \frac2n + \frac1n = R - \frac1n$. Si $i$ et $j$ sont reliés, $s_i^2 + s_j^2$ devient $(s_i + s_j)^2$, qui dépasse de $2 s_i s_j$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-nu-reseau}
+## La poste et la banque
+
+La poste a $60\,\%$ des clients, une banque $40\,\%$. Quelle part des paiements est possible ? Et avec sept banques de même taille ? Que gagne-t-on à les relier ?
+:::
+
+**Résolution.** $0{,}6^2 + 0{,}4^2 = 0{,}52$. Avec sept : $1/7 = 14\,\%$. Si l'on relie tout : $100\,\%$.
+
+**Résultat.** Avec deux réseaux, **la moitié** des paiements est perdue. Avec sept, presque tous. Un billet, lui, passe d'une main à l'autre sans demander quelle est votre banque. C'est sa grande force.
+
+::: {.attention titre="Quatre mots que l'on confond"}
+**Le paiement électronique.** Une carte, un QR. C'est de la monnaie **bancaire**, en dinars, qui circule autrement. Rien de neuf dans la monnaie.
+
+**La cryptomonnaie.** Bitcoin, par exemple. Une autre unité, que personne ne doit.
+
+**Le jeton stable** (*stablecoin*). Une entreprise promet qu'il vaut toujours un dollar. C'est donc une dette de cette entreprise. Tout dépend de ce qu'elle a en caisse, comme pour une banque.
+
+**La monnaie numérique de banque centrale.** Un billet sans papier. La même unité, et le même débiteur, que le billet.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Qui commence ? {#sec-nu-depart}
+
+### L'affiche et le téléphone
+
+Le client attend le marchand, et le marchand attend le client. Au chapitre 1, il y avait **un** groupe et un seuil. Ici, il y en a **deux**, et chacun regarde l'autre. On note $x_t$ la part des marchands qui ont l'affiche, et $y_t$ la part des clients qui paient par téléphone.
+
+Un client gagne $G\,x_t$ : plus il y a d'affiches, plus c'est utile. Il change si ce gain dépasse sa gêne. Les gênes sont réparties également entre $0$ et $C$. La part des clients qui changent est donc $G\,x_t/C$, ou $1$ si ce nombre dépasse $1$. On pose $a = G/C$, le gain divisé par la plus grande gêne. Pour les marchands, on note $b$ le même rapport.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-nu-depart}
+## C'est le produit qui décide
+
+Chaque mois, $y_{t+1} = \min(1,\, a\,x_t)$ et $x_{t+1} = \min(1,\, b\,y_t)$, avec $a > 0$ et $b > 0$. On part d'une part $x_0 > 0$ de marchands.
+
+1. Si $a\,b < 1$, le nouveau moyen de paiement **disparaît**, même si $x_0$ est grand.
+2. Si $a\,b > 1$, il **s'installe**, même si $x_0$ est petit : après un nombre fini de mois, la part des marchands atteint $\min(1, b)$.
+:::
+
+::: {.proof}
+On regarde de deux mois en deux mois :
+$$x_{t+2} = \min\bigl(1,\, b \min(1, a\,x_t)\bigr) = \min(1,\, b,\, ab\,x_t) .$$
+
+*Premier cas.* $x_{t+2} \leq ab\,x_t$. Donc $x_{2k} \leq (ab)^k x_0$, qui tend vers $0$.
+
+*Second cas.* On montre que $x_{2k} = \min\bigl(1, b, (ab)^k x_0\bigr)$ pour $k \geq 1$. C'est vrai pour $k = 1$. Si c'est vrai pour $k$, alors $x_{2k+2} = \min\bigl(1, b, ab\,\min(1, b, (ab)^k x_0)\bigr)$. Comme $ab > 1$, $ab \min(1, b) \geq \min(1, b)$, et il reste $\min\bigl(1, b, (ab)^{k+1} x_0\bigr)$. Et $(ab)^k x_0$ grandit sans limite : il dépasse $\min(1, b)$ au bout d'un moment.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-nu-depart}
+## Le quartier de Karim
+
+(Le fil rouge.) Vingt marchands sur cent ont l'affiche. Que va-t-il se passer ? Et si la banque prête l'appareil, de sorte que la plus grande gêne des marchands tombe de $20$ à $15$ ?
+:::
+
+**Résolution.** $a = 30/20 = 1{,}5$ et $b = 12/20 = 0{,}6$. Produit : $0{,}9$. Tous les deux mois, la part des marchands est multipliée par $0{,}9$ : $20$, $18$, $16{,}2$, $14{,}6$… Avec l'appareil prêté, $b = 12/15 = 0{,}8$, et le produit est $1{,}2$ : $20$, $24$, $28{,}8$, $34{,}6$, $41{,}5$, $49{,}8$, $59{,}7$, $71{,}7$, puis $80\,\%$.
+
+**Résultat.** Une petite aide change **tout**. Entre $0{,}9$ et $1{,}2$, il y a la différence entre un échec et un succès (@fig-nu-depart). Et le théorème dit une chose de plus : seul le **produit** compte. On peut aider les marchands, ou aider les clients. Il vaut mieux choisir le côté où un dinar change le plus de choses.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-nu-depart fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.5cm, y=0.047cm, font=\small]
+  \draw[axe] (0,0) -- (21.2,0) node[right] {mois}; \draw[axe] (0,0) -- (0,96) node[right, xshift=1mm] {marchands, en \%}; \foreach \v in {20,40,60,80} {\node[left] at (0,\v) {$\v$}; \draw[grisA!25] (0,\v) -- (20,\v);} \foreach \x in {0,4,8,12,16,20} \node[below] at (\x,0) {$\x$};
+  \draw[bleuA, line width=1.7pt] plot[mark=*, mark size=1.5pt] coordinates {(0,20) (2,24) (4,28.8) (6,34.56) (8,41.47) (10,49.77) (12,59.72) (14,71.66) (16,80) (18,80) (20,80)};
+  \draw[orangeA, line width=1.7pt] plot[mark=*, mark size=1.5pt] coordinates {(0,20) (2,18) (4,16.2) (6,14.58) (8,13.12) (10,11.81) (12,10.63) (14,9.57) (16,8.61) (18,7.75) (20,6.97)};
+  \node[bleuA, right] at (20.2,80) {$ab = 1{,}2$}; \node[orangeA!85!black, right] at (20.2,8) {$ab = 0{,}9$};
+\end{tikzpicture}
+```
+
+Le même quartier, le même départ. L'appareil prêté, ou non.
+
+:::
+
+::: {.vivante titre="Le jour où un pays a dit : tout le monde commence"}
+**L'expérience.** En septembre 2021, le Salvador fait du bitcoin une monnaie **légale**. Tous les commerces doivent l'accepter. L'État crée une application, Chivo, sans frais. Il donne $30$ dollars à chaque personne qui la télécharge.
+
+**L'enquête.** Trois économistes envoient des enquêteurs dans $1\,800$ familles.
+
+**Ce qu'ils trouvent.** Moins de $60\,\%$ des gens qui ont un téléphone connecté l'ont téléchargée. Parmi eux, un sur **cinq** a continué après avoir dépensé le cadeau. Et, malgré la loi, seul un commerce sur cinq accepte le bitcoin.
+
+**Avec notre théorème.** Le cadeau a changé $x_0$ et $y_0$, le point de départ. Il n'a pas changé $a$ et $b$. Or, quand $ab < 1$, le départ ne compte pas : on revient à zéro. Les gens disaient qu'ils préféraient l'argent liquide, et qu'ils n'avaient pas confiance.
+
+::: {.plusloin}
+Voir @AlvarezArgenteVanPatten2023.
+:::
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un cahier que personne ne tient {#sec-nu-chaine}
+
+### Dépenser deux fois
+
+Un billet donné n'est plus dans la poche. Mais un fichier se copie. Si l'argent est un fichier, Walid peut l'envoyer à Karim, puis envoyer **le même** à Samia. C'est la **double dépense**. D'habitude, la banque l'empêche : elle tient le cahier des comptes. Peut-on s'en passer ?
+
+L'idée de Nakamoto tient en trois phrases.
+
+- Tout le monde a une copie du cahier.
+- Pour ajouter une **page**, il faut gagner une loterie. Chaque ticket coûte de l'électricité.
+- En cas de désaccord, on garde le cahier le plus **long**.
+
+Pour tricher, Walid doit donc écrire, tout seul, un autre cahier, sans son paiement à Karim, et le rendre plus long que celui des autres. Il a une part $q$ des tickets. Les honnêtes ont $p = 1 - q$.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-nu-chaine}
+## Rattraper les honnêtes
+
+À chaque page, le tricheur gagne avec la probabilité $q$, et les honnêtes avec la probabilité $p = 1 - q$. Le tricheur a $z$ pages de retard. S'il peut essayer aussi longtemps qu'il veut, il les rattrape avec la probabilité
+$$\Bigl(\frac{q}{p}\Bigr)^{z} \ \text{ si } q < \tfrac12 , \qquad \text{et } 1 \ \text{ si } q \geq \tfrac12 .$$
+:::
+
+::: {.proof}
+Soit $r$ la probabilité de regagner **une** page de retard, un jour ou l'autre. Au premier tirage, ou bien il gagne (probabilité $q$), et c'est fait. Ou bien il perd (probabilité $p$), et il doit regagner **deux** pages, l'une après l'autre : $r \times r$. Donc
+$$r = q + p\,r^2 , \qquad \text{soit} \qquad (r - 1)(p\,r - q) = 0 .$$
+Ainsi $r = 1$ ou $r = q/p$.
+
+Si $q \geq p$, le second nombre n'est pas plus petit que $1$. Donc $r = 1$.
+
+Si $q < p$, il faut choisir. Soit $R_n$ la probabilité de regagner une page en $n$ tirages au plus. On a $R_0 = 0$ et $R_{n+1} \leq q + p\,R_n^2$. Si $R_n \leq q/p$, alors $R_{n+1} \leq q + q^2/p = q\,(p + q)/p = q/p$. Donc $R_n \leq q/p$ pour tout $n$, et $r \leq q/p < 1$. Il reste $r = q/p$.
+
+Pour $z$ pages, il faut réussir $z$ fois de suite : $r^z$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-nu-chaine}
+## Attendre six pages
+
+Karim attend que $z$ pages soient écrites après le paiement, puis il donne le sucre. Quel est son risque si Walid a $10\,\%$ des tickets ? $30\,\%$ ? $45\,\%$ ?
+:::
+
+**Résolution.** Pour $10\,\%$ : $q/p = 1/9$.
+
+| Part du tricheur | Une page | Six pages |
+|:---------------------|---------:|-----------------:|
+| $10\,\%$ | $11\,\%$ | $2$ sur un million |
+| $30\,\%$ | $43\,\%$ | $0{,}6\,\%$ |
+| $45\,\%$ | $82\,\%$ | $30\,\%$ |
+| $50\,\%$ | $100\,\%$ | $100\,\%$ |
+
+: La probabilité de rattraper son retard {#tbl-nu-chaine tbl-colwidths="[36,30,34]"}
+
+**Résultat.** Tant que le tricheur est petit, l'attente suffit. S'il a la **moitié** des tickets, rien ne suffit. La sécurité ne vient donc pas des mathématiques seules. Elle vient de ce que la moitié des tickets coûte **trop cher**. (Le calcul complet de Nakamoto ajoute une chose : pendant que Karim attend, le tricheur écrit déjà. Son risque est donc un peu plus grand.)
+
+::: {.critique titre="Que coûte la confiance ?"}
+**Le compte.** Bitcoin écrit une page toutes les dix minutes, soit $144$ par jour. Chaque page rapporte $3{,}125$ bitcoins neufs à celui qui la gagne. Au prix du 25 décembre 2026, $49\,451$ dollars, cela fait $22$ millions de dollars par **jour**, et $8$ milliards par an [@CoinDesk2026].
+
+**Pourquoi si cher ?** Eric Budish montre que ce n'est pas un défaut que l'on peut réparer. Pour que tricher ne rapporte rien, il faut que la loterie coûte, **tout le temps**, autant que ce que l'on pourrait voler. Plus la monnaie a de valeur, plus la surveillance doit coûter [@Budish2025].
+
+**La comparaison.** Une banque se protège autrement : un tribunal, une police, un registre du commerce. La menace suffit, et on ne paie pas chaque jour le prix du vol. Se passer de confiance est possible. Ce n'est pas gratuit.
+:::
+
+::: {.portrait nom="David Chaum" dates="né en 1955" lieux="Californie, Amsterdam" initiales="DC" image="images/portraits/chaum.jpg" index="Chaum, David"}
+**Une inquiétude.** Au début des années 1980, à Berkeley, un étudiant en informatique se demande ce que deviendra la vie privée quand tous les paiements passeront par des machines.
+
+**L'enveloppe.** Il invente une signature **aveugle**. Imaginez une enveloppe avec un papier carbone. La banque signe dessus sans voir ce qu'il y a dedans. Elle garantit la pièce, et ne peut pas la reconnaître plus tard.
+
+**L'entreprise.** Il fonde DigiCash à Amsterdam. Une banque américaine essaie sa monnaie. Il y a trop peu de marchands, et trop peu de clients. L'entreprise fait faillite en 1998.
+
+**La leçon.** La technique marchait. C'est le produit $ab$ qui manquait. Dix ans plus tard, Bitcoin repart de la même question, sans banque du tout.
+
+::: {.plusloin}
+Voir @Chaum1983.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un nombre fixe, un prix qui bouge {#sec-nu-fixe}
+
+### Vingt et un millions, et pas un de plus
+
+Hocine a bien appris le chapitre 5. « Une monnaie que personne ne peut imprimer ! C'est la solution. »
+
+La règle de Bitcoin est écrite d'avance : il y aura au plus $21$ millions de pièces. Pas d'État pressé, pas de cent mille milliards. Mais la valeur d'une monnaie a **deux** côtés : combien il y en a, et combien on veut en garder.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-nu-fixe}
+## Une quantité fixe laisse tout au prix
+
+Les gens veulent garder, en pièces, une valeur $D_t$ comptée en paniers. Il y a $N_t$ pièces. Le prix d'une pièce est alors $p_t = D_t/N_t$.
+
+1. Si $N_t$ est fixe, $\dfrac{p_{t+1}}{p_t} = \dfrac{D_{t+1}}{D_t}$ : tout changement d'humeur passe, en entier, dans le prix.
+2. Le prix est stable si, et seulement si, la quantité suit la demande : $\dfrac{N_{t+1}}{N_t} = \dfrac{D_{t+1}}{D_t}$.
+:::
+
+::: {.proof}
+Les pièces existantes sont toutes dans une poche : leur valeur totale $p_t N_t$ est ce que les gens veulent garder, $D_t$. On divise deux dates l'une par l'autre : $\dfrac{p_{t+1}}{p_t} = \dfrac{D_{t+1}}{D_t} \times \dfrac{N_t}{N_{t+1}}$. Si $N$ est fixe, le dernier facteur vaut $1$. Et le rapport vaut $1$ exactement quand $N$ et $D$ sont multipliés par le même nombre.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-nu-fixe}
+## Le loyer de Yamina
+
+Il y a $21$ pièces. Les gens veulent garder $2\,100$ paniers. Le loyer de Yamina est de $2$ pièces. Une mauvaise nouvelle arrive, et l'on ne veut plus garder que $1\,050$ paniers. Que devient le loyer, en paniers ? Et si une bonne nouvelle double la demande ?
+:::
+
+**Résolution.** Le prix passe de $100$ à $50$ paniers. Le loyer passe de $200$ à $100$. Avec la bonne nouvelle : prix $200$, loyer $400$.
+
+**Résultat.** Personne n'a triché, et personne n'a imprimé. Pourtant, le loyer a changé du simple au quadruple. En vrai : en 2026, un bitcoin a valu $97\,861$ dollars le 14 janvier, et $40\,864$ le 5 décembre [@CoinGlass2026]. C'est $58\,\%$ de moins. On peut **parier** là-dessus. On peut difficilement y écrire un salaire.
+
+::: {.interpretation}
+**Deux dangers opposés.** Quand quelqu'un peut décider de la quantité, il peut en abuser : c'est le chapitre 5. Quand **personne** ne peut décider, personne ne peut non plus calmer le prix. Une bonne monnaie a besoin d'une main, et cette main a besoin d'une **règle**.
+
+**Les trois notes du chapitre 1.** Payer : peu de marchands l'acceptent. Compter : personne n'écrit ses prix en bitcoins. Garder : cela dépend du jour. C'est pourquoi beaucoup d'économistes parlent d'un **actif**, plutôt que d'une monnaie [@Yermack2015].
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le billet numérique {#sec-nu-centrale}
+
+### La poche de la banque centrale
+
+La banque centrale peut aussi faire un billet sans papier. Chacun aurait, dans son téléphone, une petite poche garantie par elle. C'est une vraie nouveauté : aujourd'hui, seules les **banques** ont un compte chez elle.
+
+Samia n'aime pas cette idée. « Si c'est plus sûr que chez moi, tout le monde va partir. »
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-nu-plafond}
+## Le plafond qui protège les banques
+
+Une banque a $N$ clients, des dépôts $D$ et des réserves $A$. Chaque client peut garder au plus $h$ dans sa poche numérique, prise sur son compte.
+
+1. Si $N\,h \leq A$, la banque paie toutes les sorties avec ses réserves, quoi que fassent les clients.
+2. Si $N\,h > A$, elle peut manquer de $N\,h - A$, au pire. Si la banque centrale lui **prête** ce montant contre un gage, elle garde tous ses crédits.
+:::
+
+::: {.proof}
+Quand un client remplit sa poche de $f$, le dépôt baisse de $f$, et la banque verse $f$ de réserves à la banque centrale, qui crée la poche. Le total des sorties est $F \leq N h$. Point 1 : $F \leq N h \leq A$. Point 2 : il manque au plus $N h - A$. Si la banque centrale prête $F - A$, le bilan de la banque s'écrit : à l'actif, les mêmes crédits ; au passif, $F$ de dépôts en moins et $F - A$ de dette envers la banque centrale en plus, les réserves $A$ étant parties. Les deux côtés baissent de $A$. Aucun crédit n'est touché.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-nu-plafond}
+## La banque de Samia
+
+(Le fil rouge.) $1\,000$ clients, $100$ millions de dépôts, $10$ millions de réserves. Quel plafond ne demande aucune aide ? Que se passe-t-il avec un plafond de $30\,000$ dinars ?
+:::
+
+**Résolution.** $10\,000\,000/1\,000 = 10\,000$ dinars par client. Avec $30\,000$ : $30$ millions peuvent sortir. Il en manque $20$.
+
+**Résultat.** La banque centrale prête $20$ millions, et Samia garde ses crédits. Mais elle a changé de prêteur. Avant, ses clients lui prêtaient sans intérêt. Maintenant, la banque centrale lui demande son taux. Le billet numérique ne détruit pas le crédit. Il peut le rendre plus **cher**.
+
+Ce n'est pas un problème d'école. Le 10 décembre 2026, l'Union européenne s'est mise d'accord sur les règles d'un **euro numérique**. Le plafond serait d'environ $3\,000$ euros par personne, et l'émission commencerait au plus tôt en 2029 [@EuroNumerique2026]. Et les pays qui l'ont déjà fait ? En mai 2026, il n'y en avait que **trois** : les Bahamas, la Jamaïque et le Nigeria. Aux Bahamas, le billet numérique ne représente que $0{,}4\,\%$ de la monnaie en circulation [@BanxaCBDC2026].
+
+Ici encore, le @thm-nu-depart décide. Une banque centrale peut émettre un billet. Elle ne peut pas décider que Karim ait l'affiche.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : des cartes pour sortir des billets {#sec-nu-algerie}
+
+### L'année 2025, usage par usage
+
+Fin 2025, l'Algérie compte près de $22$ millions de cartes. En 2025, le paiement électronique atteint $939$ milliards de dinars, soit $46\,\%$ de plus en un an [@Horizons2026]. C'est le chiffre des journaux. Ouvrons-le.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-nu-usages fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.00198cm, y=0.72cm, font=\small]
+  \foreach \y/\v/\t/\c/\l in {4/4397/{Retirer des billets}/orangeA/{4\,397},3/647.4/{Envoyer à un proche}/bleuA/{647},2/145/{Payer sur internet}/tealA/{145},1/89.5/{Payer au terminal}/tealA/{89{,}5},0/57.3/{Payer par QR}/tealA/{57{,}3}} {\fill[\c] (0,\y-0.27) rectangle (\v,\y+0.27); \node[left] at (0,\y) {\t}; \node[right] at (\v,\y) {$\l$};}
+  \draw[axe] (0,-0.5) -- (0,4.6);
+\end{tikzpicture}
+```
+
+Ce que les Algériens ont fait avec leurs cartes et leurs téléphones en 2025, en milliards de dinars. Source : GIE Monétique, d'après @Horizons2026.
+
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-nu-cartes}
+## Que font vingt-deux millions de cartes ?
+
+Avec la @fig-nu-usages, retrouver les $939$ milliards. Quelle part est un vrai **achat** ? Pour $100$ dinars qui sortent d'une carte, combien sortent en billets ?
+:::
+
+**Résolution.** $647{,}4 + 145 + 89{,}5 + 57{,}3 = 939{,}2$. Achats : $145 + 89{,}5 + 57{,}3 = 291{,}8$, soit $31\,\%$. Les cartes servent au distributeur, sur internet et au terminal : $4\,397/(4\,397 + 145 + 89{,}5) = 95\,\%$.
+
+**Résultat.** Sur cent dinars qui sortent d'une carte, **quatre-vingt-quinze** sortent en billets. La carte ne remplace pas le billet. Elle est devenue la façon la plus pratique d'en **obtenir**. Et plus des deux tiers du « paiement électronique » sont des envois d'une personne à une autre : à un frère, à un ami, parfois à un vendeur.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Puis tout s'accélère
+
+| Premier semestre 2026 | Milliards de dinars | En un an |
+|:--------------------------------|---------:|---------:|
+| Retraits de billets | $2\,448$ | $+15\,\%$ |
+| Envois à un proche | $397$ | $+33\,\%$ |
+| Paiements sur internet | $345{,}6$ | $\times 9{,}7$ |
+| Paiements au terminal | $82$ | $+106\,\%$ |
+| Paiements par QR | $34{,}8$ | $+32\,\%$ |
+
+: Six mois qui changent l'image. Source : GIE Monétique, d'après @GIE2026S1 {#tbl-nu-semestre tbl-colwidths="[46,30,24]"}
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-nu-semestre}
+## Un vrai départ ?
+
+Refaire le calcul des $95\,\%$ pour le premier semestre 2026. Il y a $119\,430$ terminaux, et $8{,}05$ millions de paiements. Combien par terminal et par mois ?
+:::
+
+**Résolution.** $2\,448/(2\,448 + 345{,}6 + 82) = 85\,\%$. Par terminal : $8\,050\,000/119\,430 = 67$ en six mois, soit $11$ par mois.
+
+**Résultat.** De $95$ à $85$ en six mois : c'est rapide. Mais presque tout vient d'internet. En décembre 2025, les premiers versements du programme de logement AADL avaient déjà fait bondir ces paiements [@Horizons2026]. Il est probable que cela continue en 2026. Payer un logement une fois n'est pas encore une habitude. De plus, un terminal ne sert, en moyenne, qu'**un jour sur trois**. L'appareil est là. L'habitude, pas encore. Avec les mots du théorème : on a beaucoup travaillé sur les marchands, et le produit $ab$ dépend maintenant des **clients**.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Le réseau coupé
+
+Payer par QR marche bien **à l'intérieur** d'une même banque : $38{,}3$ millions de paiements au premier semestre 2026. Pour payer **d'une banque à l'autre**, il existe depuis 2025 un service commun, DZ Mob Pay. Il en a compté $23\,552$ [@GIE2026S1].
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-nu-mobpay}
+## Un sur mille six cents
+
+Quelle part des paiements par QR passe d'une banque à l'autre ? Que dit la @prp-nu-reseau ?
+:::
+
+**Résolution.** $23\,552/(38\,288\,737 + 23\,552) = 0{,}06\,\%$, soit un sur $1\,600$.
+
+**Résultat.** Le pont est construit, et presque personne ne passe dessus. Le service compte $126\,114$ particuliers et $18\,294$ commerçants, mais il fait plus que doubler en un an. Relier les réseaux est sans doute la mesure la moins chère, et celle qui rapporte le plus : elle augmente $a$ **et** $b$ à la fois.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Ce que dit la loi
+
+**Les cryptomonnaies sont interdites.** Depuis juillet 2025, il est interdit en Algérie de les émettre, de les acheter, de les vendre, de les **garder**, d'en faire la promotion ou de les « miner ». La peine va de deux mois à un an de prison, et de $200\,000$ à un million de dinars d'amende, ou l'une des deux [@AlgerieEcoCrypto]. Ce chapitre les étudie comme on étudie la fausse monnaie : pour comprendre, non pour s'en servir.
+
+**Le dinar numérique est prévu.** La loi monétaire et bancaire de juin 2023 dit que le billet « peut prendre une forme numérique », émise par la Banque d'Algérie [@LegalDoctrine2309]. À notre connaissance, il n'est pas encore émis.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-nu-dinar}
+## Un plafond pour le dinar numérique
+
+En septembre 2024, les banques ont $2\,325$ milliards de dinars de réserves à la Banque d'Algérie [@BABulletin68]. Le pays compte $46{,}8$ millions d'habitants. Quel plafond par personne n'obligerait la Banque d'Algérie à aucun prêt ?
+:::
+
+**Résolution.** $2\,325\,000/46{,}8 = 49\,700$ dinars.
+
+**Résultat.** Environ $50\,000$ dinars par habitant, enfants compris. C'est de quoi faire les courses d'un mois, pas de quoi garder une fortune. Chacun a aujourd'hui, en moyenne, $190\,000$ dinars en billets (chapitre 1). Un dinar numérique avec ce plafond ne viderait donc ni les banques, ni les armoires.
+
+::: {.donnees titre="Ce que ces nombres ne disent pas"}
+**Un retrait n'est pas une dépense.** Un billet retiré peut servir dix fois, ou dormir dans une armoire. On compare des sorties d'argent, non des habitudes d'achat.
+
+**Un envoi peut être un achat.** Beaucoup de petits vendeurs demandent un envoi sur leur compte personnel. Une partie des $647$ milliards est donc du commerce. Personne ne sait laquelle.
+
+**Des réserves en partie obligatoires.** Les banques ne peuvent pas toutes les utiliser. Le vrai plafond sans aide est plus bas que $50\,000$.
+
+**Un modèle à deux nombres.** Dans la vie, $a$ et $b$ changent : l'inflation, une panne, une taxe, une pénurie de billets. En 2016, l'Inde a retiré d'un coup ses plus gros billets. Des commerçants ont alors adopté le paiement par téléphone, et beaucoup ont continué une fois les billets revenus [@CrouzetGuptaMezzanotti2023].
+:::
+
+```{=latex}
+\needspace{42\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-nu-code}
+
+Le premier code suit le quartier de Karim, puis fait jouer le tricheur vingt mille fois. Le second refait les comptes algériens.
+
+### En R
+
+```{r}
+#| label: nu-calculs-r
+quartier <- function(a, b, x, pas = 8) {
+  parts <- x
+  for (k in 1:pas) {
+    x <- min(1, b * min(1, a * x))        # deux mois
+    parts <- c(parts, x)
+  }
+  round(100 * parts, 1)
+}
+rbind(sans_aide = quartier(1.5, 0.6, 0.20),
+      avec_aide = quartier(1.5, 0.8, 0.20))
+
+set.seed(2026)
+rattrape <- function(q, z, essais = 20000, pages = 400) {
+  retard <- rep(z, essais); gagne <- rep(FALSE, essais)
+  for (k in 1:pages) {
+    retard <- retard + ifelse(runif(essais) < q, -1, 1)
+    gagne <- gagne | retard <= 0
+  }
+  mean(gagne)
+}
+q <- c(0.10, 0.30, 0.45)
+round(rbind(formule = (q / (1 - q))^2,
+            hasard = sapply(q, rattrape, z = 2)), 3)
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: nu-algerie-python
+an = {"retraits": 4397, "envois": 647.4, "internet": 145,
+      "terminal": 89.5, "qr": 57.3}
+s1 = {"retraits": 2448, "envois": 397, "internet": 345.58,
+      "terminal": 82, "qr": 34.8}
+
+for nom, d in (("2025", an), ("1er semestre 2026", s1)):
+    achats = d["internet"] + d["terminal"] + d["qr"]
+    carte = d["retraits"] + d["internet"] + d["terminal"]
+    part = 100 * d["retraits"] / carte
+    print(f"{nom:<18} achats : {achats:6.1f}   "
+          f"billets, pour 100 DA de carte : {part:.0f}")
+
+print("par terminal et par mois :", round(8053920 / 119430 / 6, 1))
+print("QR entre banques : 1 sur", round((38288737 + 23552) / 23552))
+print("plafond, en dinars :", round(2324.9e9 / 46.8e6, -2))
+
+parts = (0.6, 0.4)
+print("réseau coupé en deux :", round(sum(s ** 2 for s in parts), 2))
+```
+
+**Lecture.** Le hasard retrouve la formule, à un centième près. Et la part des billets recule, sans que le billet disparaisse.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-nu-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:------------------------|:----------------------------|:---------------------|:---------------|
+| Et si les réseaux s'ignorent ? | $R = \sum s_i^2$ | on se paie au hasard | @prp-nu-reseau |
+| Qui commence ? | tout dépend de $ab > 1$ | gênes bien réparties | @thm-nu-depart |
+| Peut-on tricher ? | $(q/p)^z$ | moins de la moitié | @thm-nu-chaine |
+| Un nombre fixe suffit-il ? | non : $p$ suit $D$ | quantité fixe | @prp-nu-fixe |
+| Les banques vont-elles se vider ? | non, si $N h \leq A$ | un plafond | @prp-nu-plafond |
+
+: Les résultats du chapitre et leurs conditions {#tbl-nu-synthese tbl-colwidths="[29,29,24,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Dans un téléphone, il y a une dette. Demandez toujours : de qui ?
+- Un nouveau paiement s'installe si $ab > 1$. Un cadeau de départ ne suffit pas.
+- Sans banque, la confiance s'achète avec de l'électricité.
+- Une quantité fixe ne donne pas un prix fixe.
+- En Algérie, en 2025, $95$ dinars sur $100$ sortent des cartes sous forme de billets.
+:::
+
+**Retour au problème.** Le lendemain, Karim a collé une affiche sur sa vitre. Un petit carré noir et blanc.
+
+« Tu vois, dit-il à Lila, j'ai commencé. »
+
+Elle paie son sucre. Le téléphone fait « bip ». Karim regarde le sien. C'est arrivé.
+
+« Et si la lumière coupe ? » demande Ouardia, derrière elle.
+
+Karim ouvre sa caisse. Il en sort un vieux billet. Il le tourne : du papier, de l'encre, un dessin.
+
+« Alors, dit-il, il nous reste celui-là. »
+
+Lila regarde la vitre. À côté de l'affiche, Karim a collé autre chose. Un lion, une montagne, un grand « $1\,000$ ». C'était son premier billet.
+
+**La réponse.** Oui, un téléphone peut remplacer un billet. Il le fait déjà, quand les réseaux se parlent, quand les deux côtés y gagnent, et quand quelqu'un de sérieux a signé la promesse. Mais un pays sage garde les deux.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Le livre en six phrases {.unnumbered}
+
+1. On accepte un billet parce que l'on croit que les autres l'accepteront.
+2. La banque crée l'argent qu'elle prête, et une panique peut la tuer.
+3. La banque centrale prête en dernier, mais elle ne sait pas écrire des dollars.
+4. À la longue, les prix suivent la monnaie. En attendant, il se passe des choses.
+5. L'État qui imprime lève un impôt, et cet impôt a un sommet.
+6. Une monnaie est une promesse. Changer de support ne change pas la question : **qui l'a faite ?**
+
+**Ce qui n'est pas établi.** Faut-il qu'un État voie tous nos paiements ? Un dinar numérique doit-il rapporter un intérêt ? Que devient la politique monétaire si l'on paie avec la promesse d'une entreprise étrangère ? Personne n'a encore de réponse sûre. Ces questions attendent ceux qui viennent de fermer ce livre.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-nu-questions}
+
+1. Votre banque ferme. Que devient l'argent de votre carte ? Et le billet dans votre poche ?
+2. Pourquoi un pays peut-il avoir beaucoup de terminaux et peu de paiements ?
+3. Une ville offre un téléphone à $5\,\%$ des marchands. Dans quel cas cela suffit-il ?
+4. Pourquoi un vendeur prudent attend-il plusieurs pages avant de livrer ?
+5. « Il n'y aura jamais plus de $21$ millions de bitcoins. Son prix est donc stable. » Où est l'erreur ?
+6. Pourquoi mettre un plafond à un billet numérique, et pas à un billet de papier ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. L'argent de la carte est une dette de la banque : la garantie des dépôts en rend une partie. Le billet est une dette de la banque centrale : il vaut toujours autant.
+2. Les clients ne changent pas encore. Il faut les deux côtés.
+3. Si $ab > 1$. Sinon, on revient à zéro.
+4. Plus il y a de pages à rattraper, plus la triche est improbable.
+5. La quantité est fixe, mais l'envie d'en garder change. Tout passe dans le prix.
+6. On peut remplir un téléphone en une seconde, de son lit. Vider une banque en billets demande des heures, et une file d'attente.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-nu-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le livre.
+
+### Démontrer
+
+::: {#exr-nu-t1}
+## Le pire découpage
+
+Montrer que $R = \frac1n$ seulement si les $n$ réseaux ont la même taille.
+:::
+
+**Solution.** $R - \frac1n = \sum (s_i - \frac1n)^2$. Une somme de carrés est nulle seulement si chaque carré l'est.
+
+::: {#exr-nu-t2}
+## Quel pont construire ?
+
+On ne peut relier que deux réseaux. Lesquels choisir ?
+:::
+
+**Solution.** Le gain est $2 s_i s_j$. Il est le plus grand pour les deux plus **gros** réseaux.
+
+::: {#exr-nu-t3}
+## Aider un côté, ou l'autre
+
+Le produit $ab$ vaut $0{,}8$. Montrer que multiplier $a$ par $1{,}5$, ou multiplier $b$ par $1{,}5$, permet le même départ. Le point d'arrivée est-il le même ?
+:::
+
+**Solution.** Dans les deux cas, $ab = 1{,}2 > 1$. Les marchands arrivent à $\min(1, b)$ : ce n'est pas le même nombre si $b < 1$. Aider les marchands en attire davantage.
+
+::: {#exr-nu-t4}
+## Sur le fil
+
+Que se passe-t-il si $ab = 1$ ?
+:::
+
+**Solution.** $x_{t+2} = \min(1, b, x_t)$. La part des marchands ne bouge plus. Le moindre changement de $a$ ou de $b$ décide de tout.
+
+::: {#exr-nu-t5}
+## Combien de pages attendre ?
+
+Le vendeur accepte un risque $\varepsilon$. Montrer qu'il doit attendre au moins $z = \dfrac{\ln \varepsilon}{\ln(q/p)}$ pages.
+:::
+
+**Solution.** On veut $(q/p)^z \leq \varepsilon$. On prend le logarithme. Comme $\ln(q/p) < 0$, l'inégalité change de sens.
+
+::: {#exr-nu-t6}
+## Vingt et un millions
+
+Bitcoin donne $50$ pièces par page pendant $210\,000$ pages, puis $25$, puis $12{,}5$, et ainsi de suite. Montrer que le total ne dépasse pas $21$ millions.
+:::
+
+**Solution.** $210\,000 \times 50 \times (1 + \frac12 + \frac14 + \dots) = 210\,000 \times 50 \times 2 = 21\,000\,000$.
+
+::: {#exr-nu-t7}
+## Une dette en pièces fixes
+
+L'envie de garder des pièces grandit de $g$ par an, et $N$ est fixe. Karim emprunte $L$ pièces, sans intérêt, et les rend un an plus tard. Que rend-il, en paniers ?
+:::
+
+**Solution.** Le prix passe de $p$ à $p(1 + g)$. Il a reçu $Lp$ paniers, et il en rend $Lp(1 + g)$. Une monnaie qui prend de la valeur est dure pour ceux qui doivent.
+
+::: {#exr-nu-t8}
+## Une promesse d'entreprise
+
+Une entreprise a émis $J$ jetons à un dollar. Elle a $kJ$ dollars en caisse, avec $k < 1$, et le reste dans un placement vendu avec une perte $\ell$ en cas d'urgence. Quand peut-elle rembourser tout le monde ?
+:::
+
+**Solution.** Il faut $kJ + (1 - k)(1 - \ell)\,J \geq J$, soit $(1 - k)\,\ell \leq 0$ : seulement si $\ell = 0$. C'est la banque du chapitre 2, sans la garantie.
+
+::: {#exr-nu-t9}
+## Rien ne se perd
+
+On additionne le bilan de la banque et celui de la banque centrale. Montrer que le passage de $F$ dinars du compte à la poche numérique, suivi d'un prêt de $F$ de la banque centrale à la banque, ne change pas le total des crédits à l'économie.
+:::
+
+**Solution.** Les dépôts baissent de $F$, les poches montent de $F$ : même dette envers le public. Le prêt de $F$ est un actif de l'une et une dette de l'autre : il s'efface. L'actif restant, les crédits, est inchangé.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-nu-n1}
+## Trois réseaux
+
+Trois réseaux ont $50$, $30$ et $20\,\%$ des clients. Quelle part des paiements est possible ? Et si les deux petits se relient ?
+:::
+
+**Solution.** $0{,}25 + 0{,}09 + 0{,}04 = 38\,\%$. Puis $0{,}25 + 0{,}25 = 50\,\%$.
+
+::: {#exr-nu-n2}
+## Ça prend, ou pas ?
+
+$a = 1{,}2$ et $b = 0{,}7$. Le paiement s'installe-t-il ? À partir de quel $b$ ?
+:::
+
+**Solution.** $ab = 0{,}84 < 1$ : non. Il faut $b > 1/1{,}2 = 0{,}83$.
+
+::: {#exr-nu-n3}
+## Le temps du départ
+
+$ab = 1{,}25$, $b = 1$, et $10\,\%$ des marchands ont commencé. Combien de mois pour dépasser la moitié ?
+:::
+
+**Solution.** $1{,}25^k \geq 5$ donne $k \geq 7{,}2$. Il faut $8$ étapes de deux mois, soit $16$ mois.
+
+::: {#exr-nu-n4}
+## Un tricheur moyen
+
+Un tricheur a $20\,\%$ des tickets. Quel est le risque avec trois pages ? Combien de pages pour un risque de moins d'un pour mille ?
+:::
+
+**Solution.** $q/p = 1/4$. $(1/4)^3 = 1{,}6\,\%$. $(1/4)^5 = 1/1\,024$ : cinq pages.
+
+::: {#exr-nu-n5}
+## Descendre, puis remonter
+
+En 2026, le bitcoin passe de $97\,861$ à $40\,864$ dollars. De combien baisse-t-il ? De combien doit-il monter pour revenir ?
+:::
+
+**Solution.** $-58\,\%$. $97\,861/40\,864 = 2{,}39$ : il doit monter de $139\,\%$.
+
+::: {#exr-nu-n6}
+## Les pièces neuves
+
+Il y a $20{,}13$ millions de bitcoins, et $450$ nouveaux par jour. De combien leur nombre augmente-t-il en un an, en % ?
+:::
+
+**Solution.** $450 \times 365/20\,130\,000 = 0{,}8\,\%$.
+
+::: {#exr-nu-n7}
+## Un autre plafond
+
+Une banque a $2\,000$ clients et $30$ millions de réserves. Quel plafond évite toute aide ? Avec un plafond de $40\,000$, combien peut-il manquer ?
+:::
+
+**Solution.** $15\,000$ dinars. $80 - 30 = 50$ millions.
+
+::: {#exr-nu-n8}
+## Un panier moyen
+
+Au premier semestre 2026, $8{,}054$ millions de paiements au terminal font $82$ milliards de dinars. Sur internet, $15{,}432$ millions font $345{,}6$ milliards. Quel est le paiement moyen de chaque côté ?
+:::
+
+**Solution.** $10\,200$ dinars au terminal, $22\,400$ sur internet. On ne sort pas encore sa carte pour un kilo de sucre.
+
+::: {#exr-nu-n9}
+## Des distributeurs
+
+Au même semestre, $131{,}3$ millions de retraits font $2\,448$ milliards, sur $4\,919$ distributeurs. Quel est le retrait moyen ? Combien de retraits par appareil et par jour, en comptant $181$ jours ?
+:::
+
+**Solution.** $18\,600$ dinars. $131\,300\,000/(4\,919 \times 181) = 147$ par jour : un toutes les dix minutes, jour et nuit.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-nu-s1}
+## Sujet A : le campus sans billets
+
+(Nombres fictifs.) Une université lance un paiement par téléphone. Un étudiant gagne jusqu'à $18$, et sa gêne va de $0$ à $15$. Un commerçant du campus gagne jusqu'à $16$, et sa gêne va de $0$ à $20$.
+
+1. Calculer $a$, $b$ et $ab$. Que va-t-il se passer si $30\,\%$ des commerçants commencent ?
+2. L'université paie une partie de l'appareil : la plus grande gêne des commerçants tombe à $16$. Même question.
+3. Après combien de mois tous les commerçants ont-ils commencé ?
+4. Les étudiants sont partagés entre deux applications, $70\,\%$ et $30\,\%$, qui ne se parlent pas. Quelle part des paiements entre étudiants est possible ?
+5. Démontrer le théorème « C'est le produit qui décide ».
+:::
+
+**Solution.**
+
+1. $a = 1{,}2$, $b = 0{,}8$, $ab = 0{,}96$. Lentement, le système disparaît.
+2. $b = 1$, $ab = 1{,}2$. Il s'installe.
+3. $0{,}30 \times 1{,}2^k \geq 1$ donne $k \geq 6{,}6$ : $7$ étapes, soit $14$ mois.
+4. $0{,}49 + 0{,}09 = 58\,\%$.
+5. C'est la preuve du @thm-nu-depart.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-nu-s2}
+## Sujet B : commenter quatre phrases
+
+Quatre phrases, notées de a à d. Phrase a : « L'argent de mon téléphone est à moi, il est dans mon téléphone. » Phrase b : « En 2025, les Algériens ont payé $939$ milliards de dinars par voie électronique : le billet recule. » Phrase c : « Une monnaie que personne ne peut imprimer garde sa valeur. » Phrase d : « Il suffit d'une loi pour qu'une monnaie soit acceptée. »
+
+1. Corriger la phrase a en une ligne.
+2. Répondre à la phrase b avec la @fig-nu-usages.
+3. Réfuter la phrase c avec la @prp-nu-fixe.
+4. Répondre à la phrase d avec un exemple.
+5. Démontrer le théorème « Rattraper les honnêtes ».
+:::
+
+**Solution.**
+
+1. Le téléphone transmet un ordre. L'argent est une dette de la banque ou de la poste.
+2. Plus des deux tiers sont des envois entre personnes. Dans le même temps, on a retiré $4\,397$ milliards en billets.
+3. Si l'on ne veut plus la garder, son prix tombe, et rien ne l'arrête.
+4. Au Salvador, la loi obligeait à accepter le bitcoin. Un commerce sur cinq l'a fait.
+5. C'est la preuve du @thm-nu-chaine.
