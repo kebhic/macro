@@ -7,5 +7,7 @@
 - `algerie_prix_groupes_oct2026.csv` : hausse des prix sur un an, tout le pays, octobre 2026 (ONS n° 371), et parts du budget en 2011 et 2022. Les parts de 2011 des meubles et de l'éducation sont calculées par différence avec 2022.
 - `algerie_ipc_alger_national_2025_2026.csv` : indices mensuels, base 2001 = 100 (ONS n° 371).
 - `algerie_prix_1999_2025.csv` : hausse annuelle moyenne des prix à la consommation, en % (Banque mondiale).
+- `algerie_emploi_declare_pme.csv` : emplois déclarés par les PME privées en fin d'année, salariés et employeurs (bulletins de la PME). Pas de valeur pour 2018.
+- `algerie_emploi_2024_groupes.csv` : enquête emploi de l'ONS, octobre 2024, premiers résultats repris par la presse. Actifs en milliers. Les hommes actifs sont calculés par différence.
 
-`python3 verif_ch01.py` refait tous les nombres du chapitre 1, `verif_ch02.py` et `verif_ch03.py` ceux des chapitres 2 et 3.
+`python3 verif_ch01.py` refait tous les nombres du chapitre 1, `verif_ch02.py`, `verif_ch03.py` et `verif_ch04.py` ceux des chapitres 2 à 4.

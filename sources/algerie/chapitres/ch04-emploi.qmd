@@ -1,0 +1,847 @@
+# Emploi {#sec-tv}
+
+::: {.epigraphe}
+« On compte ceux qui signent. Les autres ont pourtant mal au dos. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : Walid est-il là ? {#ouverture-tv .unnumbered}
+
+Walid a dix-neuf ans. C'est le neveu de Karim. Chaque soir, il porte les caisses, il rend la monnaie, il ferme le rideau. Karim lui donne mille dinars.
+
+Un matin, une dame entre avec un questionnaire. « Le jeune homme travaille ici ? »
+
+« Lui ? dit Karim. Il m'aide. »
+
+L'après-midi, un homme de la caisse sociale passe à son tour. « Combien d'employés ? »
+
+« Aucun », dit Karim.
+
+Lila lève les yeux de son cahier. « Mais il est là, Walid. Je le vois. »
+
+« Oui, dit Karim. Mais il n'est pas **écrit**. »
+
+> **Qui travaille en Algérie, et qui ne le dit pas ?**
+
+La réponse courte : en 2019, l'enquête de l'ONS compte onze millions de personnes au travail. Plus de quatre sur dix ne sont inscrites à aucune caisse. On les trouve en comparant deux listes : ceux qui répondent chez eux, et ceux qui sont déclarés. Et derrière le nombre du chômage se cachent plusieurs pays : celui des hommes, celui des femmes, celui des diplômés. Dans celui des femmes, l'essentiel n'est même pas le chômage.
+
+::: {.enonce titre="Le fil rouge"}
+**Mai 2019.** Environ $11{,}3$ millions de personnes occupées ; $6{,}6$ millions affiliées à la sécurité sociale [@Conjoncture2020].
+
+**Octobre 2024.** Sur cent hommes de quinze ans et plus, $63{,}9$ travaillent ou cherchent. Sur cent femmes, $19{,}2$. Taux de chômage : $9{,}0$ et $25{,}4\,\%$ [@AlgerieEco2025emploi].
+
+**Les bulletins.** Les PME privées déclarent $2{,}11$ millions d'emplois fin 2014, et $3{,}29$ millions fin 2022 [@BPME2014; @BPME2022].
+
+Ces nombres sont **réels**. Walid, lui, est inventé.
+:::
+
+**Ce que l'on sait déjà.** Qui est chômeur, qui est occupé, et la correction de $12{,}7$ à $9{,}7\,\%$ en 2025 : *Comptes nationaux*, chapitre 5. Le « halo » : *Macroéconomie 1*, chapitre 3. Nous employons ici les premiers résultats d'octobre 2024, les seuls à être détaillés.
+
+**Les moyens du chapitre.** Des proportions, un logarithme, un tableau à quatre cases.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-tv-carte donne le plan.
+
+::: {#fig-tv-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faClipboardList\\[2pt]
+        \textbf{\ref*{sec-tv-trou} Le trou}\\ deux façons\\ de compter};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faUserSecret\\[2pt]
+        \textbf{\ref*{sec-tv-listes} Les listes}\\ compter\\ les invisibles};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-tv-seuil} Le calcul}\\ pourquoi\\ se cacher ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faFemale\\[2pt]
+        \textbf{\ref*{sec-tv-femmes} Les femmes}\\ chômage,\\ ou absence ?};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faGraduationCap\\[2pt]
+        \textbf{\ref*{sec-tv-taux} Les taux}\\ une part\\ n'est pas un taux};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faLightbulb\\[2pt]
+        \textbf{\ref*{sec-tv-pme} Les PME}\\ embaucher,\\ ou déclarer ?};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-tv-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-tv-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'une boutique à treize millions de personnes.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1802" lieu="Paris"}
+Laplace compte la France sans la compter : il compare deux **listes**, les naissances et quelques communes bien tenues [@USGSLaplace].
+:::
+
+::: {.jalon an="1949" lieu="Près de Calcutta"}
+Chandra Sekar et Deming comparent un registre et une enquête. Ils estiment ceux qui manquent dans les **deux** [@ChandraDeming1949].
+:::
+
+::: {.jalon an="1970" lieu="Copenhague"}
+Ester Boserup montre que le travail des femmes reste hors des statistiques [@Boserup1970].
+:::
+
+::: {.jalon an="1973" lieu="Accra"}
+Keith Hart suit des migrants venus du nord du Ghana. Ils ne sont pas sans travail. Leur travail est **informel** [@Hart1973].
+:::
+
+::: {.jalon an="2025" lieu="Alger"}
+Après presque six ans de silence, l'ONS publie une enquête sur l'emploi [@AlgerieEco2025emploi].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Deux façons de compter {#sec-tv-trou}
+
+### La dame et l'homme
+
+La dame au questionnaire va dans les **maisons**. Elle demande : « Avez-vous travaillé cette semaine ? » Elle ne demande pas le nom du patron. L'homme de la caisse regarde un **fichier**. La différence entre leurs deux nombres, c'est Walid.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#prp-tv-trou}
+## Le trou, et son erreur
+
+Une enquête trouve $E$ personnes occupées. $A$ d'entre elles sont affiliées à une caisse. Le nombre de personnes **non déclarées** est $I = E - A$. Si l'enquête se trompe de $x\,\%$ sur $E$, et que $A$ est exact, l'erreur sur $I$ est de
+$$x \times \frac{E}{E - A}\ \% .$$
+Plus le trou est petit, plus il est mal mesuré.
+:::
+
+::: {.proof}
+Si $E$ devient $E\,(1 + x)$, le trou devient $E - A + x\,E$. Il a changé de $x\,E$. On divise par $E - A$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-tv-trou}
+## Le trou de 2019
+
+(Le fil rouge.) $E = 11\,300$ et $A = 6\,600$, en milliers. Calculer le trou, sa part, et l'effet d'une erreur de $2\,\%$ sur $E$. Le secteur public emploie $4\,300$ de ces personnes. On **suppose** que toutes sont déclarées. Quelle part du privé ne l'est pas ?
+:::
+
+**Résolution.** $I = 4\,700$, soit $4\,700/11\,300 = 41{,}6\,\%$. L'erreur est multipliée par $11\,300/4\,700 = 2{,}4$ : deux pour cent deviennent presque cinq. Dans le privé : $11\,300 - 4\,300 = 7\,000$ personnes, et $4\,700/7\,000 = 67\,\%$.
+
+**Résultat.** Quatre personnes sur dix dans le pays. Deux sur trois dans le privé (@fig-tv-trou). Walid n'est pas une exception. Il est la **règle**.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#fig-tv-trou fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.02cm, y=1cm, font=\small]
+  \fill[bleuA!65] (0,0) rectangle (4.3,1); \fill[tealA!65] (4.3,0) rectangle (6.6,1); \fill[orangeA!80] (6.6,0) rectangle (10.2,1); \fill[orangeA!45] (10.2,0) rectangle (11.3,1);
+  \node[white, font=\small\bfseries] at (2.15,0.5) {4,3}; \node[white, font=\small\bfseries] at (5.45,0.5) {2,3}; \node[white, font=\small\bfseries] at (8.4,0.5) {3,6}; \node[font=\small\bfseries] at (10.75,0.5) {1,1};
+  \node[below, align=center] at (2.15,0) {public}; \node[below, align=center] at (5.45,0) {privé,\\ déclaré}; \node[below, align=center] at (8.4,0) {non déclaré,\\ hors agriculture}; \node[below, align=center] at (10.85,0) {non déclaré,\\ agriculture};
+  \draw[decorate, decoration={brace, amplitude=5pt}] (6.6,1.12) -- (11.3,1.12) node[midway, above=5pt] {le trou : 4,7 millions};
+\end{tikzpicture}
+```
+
+Les $11{,}3$ millions de personnes occupées en mai 2019, en millions. Source : ONS, enquête emploi, reprise par @Conjoncture2020.
+
+:::
+
+::: {.attention titre="Et les bulletins de la PME ?"}
+Fin 2019, les bulletins comptent $2{,}86$ millions d'emplois déclarés dans les PME privées [@BPME2020], patrons compris. L'enquête, elle, n'en trouve que $2{,}3$ dans **tout** le privé. Un demi-million d'écart, sur les déclarés eux-mêmes ! Un homme peut être inscrit deux fois, ou inscrit et sans activité. Un autre peut ne pas savoir que son patron le déclare. Selon la source, la part cachée du privé va donc de $59$ à $67\,\%$. Six ou sept sur dix : on ne sait pas mieux.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Combien d'invisibles ? {#sec-tv-listes}
+
+### Et ceux que personne n'a vus ?
+
+La dame peut manquer Walid, elle aussi. Karim a dit : « Il m'aide. » Alors il n'est dans **aucune** des deux listes. Peut-on compter des gens que personne n'a vus ? Oui, si l'on accepte une hypothèse.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-tv-listes}
+## Compter avec deux listes
+
+Dans une population de taille $N$ inconnue, une première liste contient $n_1$ personnes, une seconde $n_2$, et $m$ personnes sont dans les deux. Si être dans une liste ne change rien à la chance d'être dans l'autre, alors
+$$\hat N = \frac{n_1\,n_2}{m} , \qquad \text{et le nombre d'invisibles est} \quad \frac{(n_1 - m)(n_2 - m)}{m} .$$
+Si ceux qui se cachent de l'une se cachent aussi de l'autre, ce calcul donne un nombre trop **petit**.
+:::
+
+::: {.proof}
+On range les personnes dans quatre cases : $m$ dans les deux listes, $b = n_1 - m$ dans la première seule, $c = n_2 - m$ dans la seconde seule, $d$ dans aucune. Sans lien entre les listes, la proportion est la même des deux côtés : $m/b = c/d$, donc $d = bc/m$. Et $m + b + c + bc/m = (m + b)(m + c)/m = n_1 n_2/m$. Si ceux qui évitent une liste évitent aussi l'autre, on a $m\,d > b\,c$ : le vrai $d$ dépasse $bc/m$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-tv-listes}
+## Le quartier de Karim
+
+(Nombres fictifs.) Dans le quartier, la caisse connaît $120$ personnes au travail. L'enquêtrice en trouve $150$. On compare les noms : $90$ sont dans les deux listes. Combien de personnes travaillent ? Combien d'invisibles ? Et si le lien entre les deux listes multipliait les invisibles par trois ?
+:::
+
+**Résolution.** $\hat N = 120 \times 150/90 = 200$. Vus par quelqu'un : $120 + 150 - 90 = 180$. Invisibles : $30 \times 60/90 = 20$. Avec un lien de trois : $60$ invisibles, et $240$ personnes.
+
+**Résultat.** On a compté vingt personnes sans en rencontrer une seule. C'est beau, et c'est fragile. Walid se cache des **deux** visiteurs : l'hypothèse est fausse pour lui. Vingt est donc un **minimum**.
+
+::: {.interpretation}
+**Pour l'Algérie.** Il faudrait comparer les noms de l'enquête et ceux des caisses. Nous n'avons trouvé aucun travail publié qui le fasse. Les deux totaux ne suffisent pas : le nombre important est $m$, et il manque. L'opération se fait dans d'autres pays, avec des noms remplacés par des codes pour protéger les gens.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Pourquoi se cacher ? {#sec-tv-seuil}
+
+### Le calcul de Karim
+
+Karim n'est pas un bandit. Il fait un calcul. Déclarer Walid coûte. Ne pas le déclarer coûte aussi, si on l'attrape.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-tv-seuil}
+## Le seuil du contrôle
+
+Déclarer un employé coûte $s$ par an en cotisations. S'il est contrôlé, celui qui ne déclare pas paie $s$ et une amende $F$. Il est contrôlé avec la probabilité $p$. Un patron qui ne regarde que l'argent déclare si et seulement si
+$$p \geq p^{*} = \frac{s}{s + F} .$$
+Si chaque employé non déclaré peut parler, avec la probabilité $r$, un patron de $n$ employés est découvert avec la probabilité $1 - (1 - r)^n$. Il se cache donc seulement s'il est **petit** :
+$$n < n^{*} = \frac{\ln(1 - p^{*})}{\ln(1 - r)} .$$
+:::
+
+::: {.proof}
+Se cacher coûte $p\,(s + F)$ en moyenne. Déclarer coûte $s$. On compare. Pour la seconde partie, la probabilité que personne ne parle est $(1 - r)^n$. On écrit $1 - (1 - r)^n \geq p^{*}$, et l'on prend le logarithme. L'inégalité change de sens, car $\ln(1 - r)$ est négatif.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-tv-seuil}
+## Un salaire minimum, une amende
+
+En 2026, le salaire minimum est de $24\,000$ dinars. Les cotisations font $34{,}5\,\%$ du salaire [@DzairZoom2026]. Depuis 2015, l'amende va de $100\,000$ à $200\,000$ dinars par employé [@CMS2015]. Calculer $s$, puis $p^{*}$ pour les deux amendes. Avec $r = 5\,\%$ (nombre fictif), trouver $n^{*}$ pour la plus forte.
+:::
+
+**Résolution.** $s = 0{,}345 \times 24\,000 \times 12 = 99\,360$ dinars. Avec $F = 200\,000$ : $p^{*} = 99\,360/299\,360 = 33\,\%$. Avec $F = 100\,000$ : $50\,\%$. Et $n^{*} = \ln(0{,}668)/\ln(0{,}95) = 7{,}9$.
+
+**Résultat.** Pour que le calcul de Karim change, il faudrait le contrôler une année sur **trois**. Et à partir de huit employés, le silence devient trop risqué (@fig-tv-seuil). Voilà une raison de rester petit.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-tv-seuil fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.36cm, y=0.056cm, font=\small]
+  \draw[axe] (0,0) -- (31.5,0) node[right] {employés}; \draw[axe] (0,0) -- (0,90) node[right, xshift=1mm] {chance d'être découvert dans l'année, en \%}; \foreach \v in {20,40,60,80} \node[left] at (0,\v) {$\v$}; \foreach \x in {5,10,15,20,25,30} \node[below] at (\x,0) {$\x$};
+  \draw[bleuA, line width=1.7pt] plot[smooth] coordinates {(0.00,0.00) (2.00,9.75) (4.00,18.55) (6.00,26.49) (8.00,33.66) (10.00,40.13) (12.00,45.96) (14.00,51.23) (16.00,55.99) (18.00,60.28) (20.00,64.15) (22.00,67.65) (24.00,70.80) (26.00,73.65) (28.00,76.22) (30.00,78.54)};
+  \draw[orangeA, dashed, line width=1.2pt] (0,33.2) -- (30,33.2); \node[orangeA, above left] at (30.6,33.2) {le seuil : 33 \%}; \fill[orangeA] (7.86,33.2) circle (3pt); \draw[orangeA, dashed] (7.86,0) -- (7.86,33.2);
+  \node[orangeA, align=center, font=\footnotesize] at (5.3,5.5) {on se cache}; \node[bleuA, align=center, font=\footnotesize] at (17,5.5) {on déclare};
+\end{tikzpicture}
+```
+
+Le même calcul, dans une boutique et dans une usine. Une plainte sur vingt employés par an est un nombre fictif.
+
+:::
+
+::: {.vivante titre="Aider, ou contrôler ?"}
+**Une expérience au Brésil.** À Belo Horizonte, des chercheurs tirent au sort de petites entreprises informelles. Au premier groupe, on explique comment s'inscrire. Au deuxième, on offre l'inscription et un comptable. Au troisième, on envoie un inspecteur.
+
+**Le résultat.** L'information et la gratuité ne font **rien**. Recevoir vraiment la visite d'un inspecteur augmente l'inscription de $21$ à $27$ points.
+
+**Ce que cela dit.** Ces petits patrons savaient déjà. Ils avaient fait le calcul de Karim.
+
+**Ce que cela ne dit pas.** Une boutique qui ferme après le contrôle ne déclare personne non plus. Et le théorème oublie l'essentiel pour Walid : sans déclaration, il n'a ni retraite, ni assurance en cas d'accident. Une autre voie serait de rendre la déclaration **utile** pour lui.
+
+::: {.plusloin}
+Voir @AndradeEtAl2016.
+:::
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Les femmes : chômage, ou absence ? {#sec-tv-femmes}
+
+### Deux raisons de ne pas travailler
+
+En octobre 2024, sur cent femmes de quinze ans et plus, quatorze ont un emploi. Sur cent hommes, cinquante-huit. D'où vient l'écart ? On répond souvent : « Le chômage des femmes est presque trois fois plus élevé. » C'est vrai. Est-ce la bonne explication ?
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-tv-emploi}
+## Emploi, participation, chômage
+
+Soit $a$ le taux d'activité (ceux qui travaillent ou cherchent) et $u$ le taux de chômage. Le taux d'emploi est $e = a\,(1 - u)$. Entre deux groupes, l'écart se partage donc exactement en deux :
+$$\ln \frac{e_H}{e_F} = \ln \frac{a_H}{a_F} + \ln \frac{1 - u_H}{1 - u_F} .$$
+:::
+
+::: {.proof}
+Parmi $P$ personnes, $aP$ sont actives, et une part $1 - u$ d'entre elles a un emploi. On prend le logarithme du produit, pour les deux groupes, et l'on soustrait.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-tv-femmes}
+## Quarante-quatre points
+
+(Le fil rouge.) Retrouver les deux taux d'emploi. Partager l'écart. Quel serait le taux d'emploi des femmes si leur chômage était celui des hommes ? si leur activité était celle des hommes ?
+:::
+
+**Résolution.** Hommes : $0{,}639 \times 0{,}910 = 58{,}1\,\%$. Femmes : $0{,}192 \times 0{,}746 = 14{,}3\,\%$. Activité : $\ln(63{,}9/19{,}2) = 1{,}20$. Chômage : $\ln(0{,}910/0{,}746) = 0{,}20$. En tout $1{,}40$ : l'activité fait $86\,\%$ de l'écart.
+
+Avec le chômage des hommes : $0{,}192 \times 0{,}910 = 17{,}5\,\%$. Avec leur activité : $0{,}639 \times 0{,}746 = 47{,}7\,\%$.
+
+**Résultat.** Supprimer l'écart de chômage donnerait trois points. Supprimer l'écart d'activité en donnerait **trente-trois** (@fig-tv-femmes). La grande question n'est pas : « Pourquoi ne trouvent-elles pas ? » C'est : « Pourquoi ne sont-elles pas comptées parmi celles qui cherchent ? »
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-tv-femmes fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.1cm, y=1cm, font=\small]
+  \foreach \y/\n/\a/\b in {1.3/Hommes/58.1/63.9,0/Femmes/14.3/19.2} {\fill[tealA!75] (0,\y) rectangle (\a,\y+0.8); \fill[orangeA!85] (\a,\y) rectangle (\b,\y+0.8); \fill[grisA!25] (\b,\y) rectangle (100,\y+0.8); \node[left] at (0,\y+0.4) {\n};}
+  \node[white, font=\small\bfseries] at (29,1.7) {58}; \node[white, font=\small\bfseries] at (7,0.4) {14}; \node[font=\small\bfseries] at (82,1.7) {36}; \node[font=\small\bfseries] at (60,0.4) {81}; \node[white, font=\small\bfseries] at (61,1.7) {6}; \node[white, font=\small\bfseries] at (16.8,0.4) {5};
+  \foreach \x/\c/\n in {0/tealA!75/a un emploi,32/orangeA!85/en cherche un,66/grisA!25/ni l'un ni l'autre} {\fill[\c] (\x,-0.75) rectangle ++(3,0.3); \node[right] at (\x+3.5,-0.6) {\n};}
+\end{tikzpicture}
+```
+
+Cent hommes et cent femmes de quinze ans et plus, en octobre 2024. Source : ONS, premiers résultats, repris par la presse ; calculs de l'auteur.
+
+:::
+
+::: {.portrait nom="Ester Boserup" dates="1910–1999" lieux="Copenhague, Genève, Inde, Sénégal" initiales="EB" image="images/portraits/boserup.jpg" index="Boserup, Ester"}
+**Une enfance serrée.** Son père, ingénieur, meurt quand elle a deux ans. Sa mère lui dit d'étudier : sans diplôme, elle n'aura pas grand-chose. Elle sort de l'université de Copenhague en 1935.
+
+**Voir de près.** Elle travaille pour l'État danois, puis pour les Nations unies. À la fin des années cinquante, elle vit en Inde. Plus tard, une année au Sénégal. Elle regarde qui est dans les champs.
+
+**1970.** Son livre dit une chose simple : dans une grande partie de l'Afrique, ce sont les **femmes** qui cultivent. Les experts, eux, parlent aux hommes. Et les statistiques rangent ces femmes parmi celles qui ne travaillent pas.
+
+**La suite.** On la lit, et l'on commence à compter autrement. Les Nations unies en font un sujet mondial.
+
+**Lien avec le chapitre.** Un nombre bas peut dire : « elles ne travaillent pas ». Ou : « personne n'a posé la question ».
+
+::: {.plusloin}
+Voir @Boserup1970 ; sur sa vie, @EncycloBoserup et @WikiBoserup.
+:::
+:::
+
+::: {.interpretation}
+**Ni l'un ni l'autre, vraiment ?** *Comptes nationaux* (chapitre 7) l'a mesuré : en 2012, les femmes passaient plus de cinq heures par jour aux travaux de la maison. Les hommes, une heure trente-six. Les quatre-vingt-une femmes de la dernière case ne sont pas au repos.
+
+**Et l'emploi caché.** Une femme qui coud chez elle pour une voisine dira peut-être à l'enquêtrice : « Je ne travaille pas. » Combien sont-elles ? Nous ne le savons pas.
+
+**Ce que ces nombres ne disent pas.** Ils ne disent pas ce que ces femmes **veulent**. Certaines ont choisi, d'autres non, d'autres encore ont renoncé. Parmi celles qui disent vouloir travailler sans chercher, un quart environ des raisons données, hommes et femmes ensemble, sont familiales.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Une part n'est pas un taux {#sec-tv-taux}
+
+### « Un chômeur sur trois est diplômé »
+
+En 2024, $31{,}4\,\%$ des chômeurs ont un diplôme du supérieur, et $42{,}5\,\%$ n'ont aucun diplôme. Un journal écrit : « Le chômage frappe surtout les non-diplômés. » Un autre : « Le diplôme ne protège plus. » Lequel a raison ?
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#prp-tv-part}
+## Du taux à la part
+
+Un groupe fait la proportion $q_g$ des actifs, et son taux de chômage est $u_g$. Sa part parmi les chômeurs est
+$$c_g = q_g \times \frac{u_g}{u} , \qquad \text{où } u = \sum_g q_g\,u_g .$$
+Un groupe peut faire une grande part des chômeurs parce qu'il est très **touché**, ou seulement parce qu'il est très **nombreux**.
+:::
+
+::: {.proof}
+Il y a $q_g L$ actifs dans le groupe, donc $u_g\,q_g L$ chômeurs, sur $u L$ en tout. On divise. En additionnant les groupes, les parts font $1$, ce qui donne $u$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-tv-diplome}
+## Remonter aux actifs
+
+Les taux de chômage publiés sont $9{,}6\,\%$ sans diplôme, $14{,}6$ avec une formation professionnelle, $19{,}0$ avec le supérieur [@Carrefour2025]. Les parts parmi les chômeurs sont $42{,}5$, $26{,}1$ et $31{,}4\,\%$. Le taux du pays est $12{,}7$. Retrouver la place de chaque groupe parmi les actifs. Le total fait-il $100$ ?
+:::
+
+**Résolution.** $q = c \times 12{,}7/u_g$. Sans diplôme : $42{,}5 \times 12{,}7/9{,}6 = 56{,}2\,\%$. Formation : $26{,}1 \times 12{,}7/14{,}6 = 22{,}7$. Supérieur : $31{,}4 \times 12{,}7/19{,}0 = 21{,}0$. Total : $99{,}9$.
+
+**Résultat.** Le total tombe juste. Six nombres pris dans deux journaux se confirment l'un l'autre. Et la réponse est claire (@fig-tv-diplome) : les diplômés du supérieur font un cinquième des actifs, et presque un tiers des chômeurs. Leur risque est le **double** de celui des sans-diplôme.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-tv-diplome fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.05cm, y=0.075cm, font=\small]
+  \draw[axe] (0,0) -- (11.4,0); \draw[axe] (0,0) -- (0,68) node[right, xshift=1mm] {en \%}; \foreach \v in {20,40,60} \node[left] at (0,\v) {$\v$};
+  \foreach \x/\a/\b/\c/\n in {0.5/56.2/42.5/9.6/sans diplôme,4.2/22.7/26.1/14.6/formation professionnelle,7.9/21.0/31.4/19.0/supérieur} {
+    \fill[grisA!45] (\x,0) rectangle ++(0.85,\a); \fill[bleuA!70] (\x+0.95,0) rectangle ++(0.85,\b); \fill[orangeA!85] (\x+1.9,0) rectangle ++(0.85,\c); \node[below] at (\x+1.38,0) {\n};}
+  \fill[grisA!45] (0.3,-17) rectangle ++(0.35,4.4); \node[right] at (0.65,-14.8) {part des actifs}; \fill[bleuA!70] (4,-17) rectangle ++(0.35,4.4); \node[right] at (4.35,-14.8) {part des chômeurs}; \fill[orangeA!85] (7.9,-17) rectangle ++(0.35,4.4); \node[right] at (8.25,-14.8) {taux de chômage};
+\end{tikzpicture}
+```
+
+Trois hauteurs, trois questions. De gauche à droite, le taux monte alors que le groupe rétrécit. Source : ONS, octobre 2024, repris par la presse ; les parts des actifs sont calculées.
+
+:::
+
+::: {.critique titre="« Les diplômes ne servent à rien »"}
+**Le constat est réel.** Le risque de chômage double avec le diplôme. Chez les femmes diplômées du supérieur, il atteint $27{,}5\,\%$.
+
+**Première explication : le prix de l'attente.** Un diplômé peut attendre un poste **déclaré**, par exemple dans le public. Walid, lui, ne peut pas attendre : il porte des caisses, et l'enquête le compte occupé. Un taux bas peut cacher de mauvais emplois.
+
+**Deuxième explication : qui sont-ils ?** Les diplômés sont sans doute plus jeunes, et plus souvent des femmes. L'âge et le sexe comptent aussi. Pour isoler le diplôme, il faudrait comparer des gens du même âge et du même sexe. Les tableaux publiés ne le permettent pas.
+
+**Ce que l'on peut dire.** Le taux de chômage des diplômés mesure une **attente** autant qu'un échec.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : embaucher, ou déclarer ? {#sec-tv-pme}
+
+### Vos petites entreprises, de 2010 à 2022
+
+Les bulletins de la PME donnent, chaque année, les emplois **déclarés** par les petites entreprises privées : les salariés, et les patrons eux-mêmes. De fin 2010 à fin 2022, ils passent de $1{,}58$ à $3{,}29$ millions. Le double en douze ans.
+
+L'économie a-t-elle créé un million sept cent mille emplois ? Pas forcément. Le jour où Karim déclarera Walid, le bulletin comptera un emploi de plus. Walid, lui, portera les mêmes caisses.
+
+Soit $E$ le nombre de personnes occupées et $d$ la part de ce nombre que les PME déclarent. Les emplois déclarés sont $D = d\,E$, donc $\ln D$ augmente de la hausse de $\ln E$, plus celle de $\ln d$. La première est l'**embauche**. La seconde, la **déclaration**, ou un passage du public et des grandes entreprises vers les petites.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-tv-pme}
+## De 2014 à 2019
+
+En 2014, le pays compte $10\,565$ milliers de personnes occupées. En 2019, $11\,281$. Les PME privées déclarent $2\,111$ milliers d'emplois fin 2014, et $2\,865$ fin 2019. Partager la hausse.
+:::
+
+**Résolution.** Déclarés : $\ln(2\,865/2\,111) = 0{,}305$. Occupés : $\ln(11\,281/10\,565) = 0{,}066$. Reste : $0{,}240$. La part des occupés déclarée par les PME passe de $20{,}0$ à $25{,}4\,\%$.
+
+**Résultat.** Un cinquième de la hausse suit l'emploi du pays. Les **quatre cinquièmes** sont autre chose. D'ailleurs, les PME déclarent $754$ mille emplois de plus, et le pays entier n'en a gagné que $716$ (@fig-tv-pme). On a donc surtout **vu** des emplois qui existaient déjà, ici ou ailleurs.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-tv-pme fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.86cm, y=1.45cm, font=\small]
+  \fill[bleuA!25] (0,0) -- plot coordinates {(0.00,0.96) (1.00,1.02) (2.00,1.09) (3.00,1.18) (4.00,1.26) (5.00,1.39) (6.00,1.49) (7.00,1.56) (9.00,1.67) (10.00,1.74) (11.00,1.83) (12.00,1.93)} -- (12,0) -- cycle;
+  \fill[orangeA!35] plot coordinates {(0.00,0.96) (1.00,1.02) (2.00,1.09) (3.00,1.18) (4.00,1.26) (5.00,1.39) (6.00,1.49) (7.00,1.56) (9.00,1.67) (10.00,1.74) (11.00,1.83) (12.00,1.93)} -- plot coordinates {(12.00,3.29) (11.00,3.11) (10.00,2.97) (9.00,2.86) (7.00,2.63) (6.00,2.51) (5.00,2.33) (4.00,2.11) (3.00,1.95) (2.00,1.80) (1.00,1.68) (0.00,1.58)} -- cycle;
+  \draw[orangeA, line width=1.6pt] plot coordinates {(0.00,1.58) (1.00,1.68) (2.00,1.80) (3.00,1.95) (4.00,2.11) (5.00,2.33) (6.00,2.51) (7.00,2.63) (9.00,2.86) (10.00,2.97) (11.00,3.11) (12.00,3.29)}; \draw[bleuA, line width=1.3pt] plot coordinates {(0.00,0.96) (1.00,1.02) (2.00,1.09) (3.00,1.18) (4.00,1.26) (5.00,1.39) (6.00,1.49) (7.00,1.56) (9.00,1.67) (10.00,1.74) (11.00,1.83) (12.00,1.93)};
+  \draw[axe] (0,0) -- (12.7,0) node[right] {année}; \draw[axe] (0,0) -- (0,3.7) node[right, xshift=1mm] {millions d'emplois déclarés, en fin d'année}; \foreach \v in {1,2,3} \node[left] at (0,\v) {$\v$}; \foreach \x/\t in {0/2010,4/2014,9/2019,12/2022} \node[below] at (\x,0) {$\t$};
+  \node[bleuA!80!black] at (7,0.75) {salariés}; \node[orangeA!70!black] at (8,2.02) {patrons};
+\end{tikzpicture}
+```
+
+Les emplois déclarés par les PME privées. Pas de bulletin pour fin 2018 dans l'archive : la ligne passe tout droit. Source : bulletins de la PME.
+
+:::
+
+::: {.donnees titre="Quatre réserves"}
+**Un patron, un emploi.** Les bulletins comptent un patron par entreprise. Leur nombre suit donc exactement celui des PME, avec les défauts vus au chapitre 2 : une boutique fermée sans le dire garde son patron.
+
+**Des dates décalées.** L'enquête de 2014 est d'avril, celle de 2019 est de mai. Les bulletins sont de décembre.
+
+**Déclaré n'est pas bien déclaré.** On peut inscrire quelqu'un au salaire minimum, et lui donner le reste de la main à la main.
+
+**Le grand silence.** De mai 2019 à octobre 2024, nous n'avons trouvé aucune enquête publiée. La pandémie est tombée dans ce trou. Les bulletins, eux, ont continué : fin 2020, les PME déclarent $104$ mille emplois de **plus** que fin 2019. Un fichier se souvient des gens longtemps après leur départ.
+:::
+
+::: {.interpretation}
+**Ce que l'on peut répondre à Lila.** Qui travaille ? Environ douze millions de personnes en 2024, plus toutes celles que l'on n'a pas su demander. Qui ne le dit pas ? En 2019, à peu près quatre sur dix. Depuis, nous n'avons pas trouvé de nombre publié. La hausse des déclarations dans les PME laisse penser que cette part a baissé. Penser n'est pas mesurer.
+:::
+
+```{=latex}
+\needspace{42\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-tv-code}
+
+Le premier code refait le trou de 2019, le seuil de Karim, et l'écart entre les hommes et les femmes. Le second compte les invisibles d'un quartier imaginaire, puis partage la hausse des emplois déclarés.
+
+### En R
+
+```{r}
+#| label: tv-seuil-r
+E <- 11300; A <- 6600; public <- 4300        # mai 2019, en milliers
+round(100 * c(pays = (E - A) / E, prive = (E - A) / (E - public)), 1)
+
+s <- 0.345 * 24000 * 12                      # cotisations d'une année
+amende <- c(100000, 200000)
+seuil <- s / (s + amende)
+round(100 * seuil)
+round(log(1 - seuil[2]) / log(1 - 0.05), 1)  # à partir de combien d'employés
+
+a <- c(hommes = 63.9, femmes = 19.2) / 100   # activité, octobre 2024
+u <- c(hommes = 9.0, femmes = 25.4) / 100    # chômage
+round(100 * a * (1 - u), 1)
+k <- c(activite = log(a[[1]] / a[[2]]),
+       chomage = log((1 - u[[1]]) / (1 - u[[2]])))
+round(100 * k / sum(k))                      # le partage de l'écart
+
+part <- c(sans = 42.5, formation = 26.1, superieur = 31.4)
+taux <- c(9.6, 14.6, 19.0)
+q <- part * 12.7 / taux
+round(c(q, total = sum(q)), 1)               # les parts des actifs
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: tv-listes-python
+import csv
+import math
+import random
+
+def quartier(lien, N=2000, essais=300, p=0.6):
+    """moyenne de l'estimation ; lien : les mêmes se cachent des deux"""
+    random.seed(4)
+    total = 0
+    for _ in range(essais):
+        n1 = n2 = m = 0
+        for _ in range(N):
+            discret = random.random() < 0.5
+            q = p - lien if discret else p + lien
+            x, y = random.random() < q, random.random() < q
+            n1 += x; n2 += y; m += x and y
+        total += n1 * n2 / m
+    return total / essais
+
+for lien in (0, 0.2, 0.35):
+    print(f"lien {lien:.2f} : on trouve {quartier(lien):.0f} au lieu de 2000")
+
+fichier = open("../code/algerie_emploi_declare_pme.csv", encoding="utf-8")
+D = {int(r["annee"]): (int(r["salaries"]) + int(r["employeurs"])) / 1000
+     for r in csv.DictReader(fichier)}
+E = {2014: 10565, 2019: 11281}
+hausse = math.log(D[2019] / D[2014])
+embauche = math.log(E[2019] / E[2014])
+print(f"hausse {hausse:.3f}, dont embauche {embauche:.3f}, "
+      f"autre {hausse - embauche:.3f}")
+print("part des occupés, en % :",
+      [round(100 * D[y] / E[y], 1) for y in E])
+```
+
+**Lecture.** Sans lien, l'estimation est juste. Plus les mêmes personnes se cachent des deux listes, plus elle est basse. C'est la fin du théorème.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-tv-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Combien de non-déclarés ? | occupés moins affiliés | erreur agrandie | @prp-tv-trou |
+| Combien d'invisibles ? | $(n_1 - m)(n_2 - m)/m$ | listes sans lien | @thm-tv-listes |
+| Pourquoi ne pas déclarer ? | contrôle sous $s/(s + F)$ | seul l'argent compte | @thm-tv-seuil |
+| D'où vient l'écart d'emploi ? | activité, puis chômage | partage exact | @prp-tv-emploi |
+| Une grande part, un grand risque ? | pas forcément | tailles des groupes | @prp-tv-part |
+
+: Les résultats du chapitre et leurs conditions {#tbl-tv-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- En 2019, quatre occupés sur dix n'étaient inscrits nulle part ; dans le privé, six ou sept sur dix.
+- Deux listes permettent de compter ceux que personne n'a vus, au minimum.
+- Un petit patron se cache parce que le contrôle est rare.
+- L'écart d'emploi entre hommes et femmes vient surtout de l'activité, pas du chômage.
+- Plus d'emplois déclarés ne veut pas dire plus d'emplois.
+:::
+
+**Retour au problème.** Lila a dessiné quatre cases sur son cahier. Dans la dernière, elle a écrit un nom.
+
+« C'est qui ? » demande Walid.
+
+« C'est toi. Tu es dans la case de ceux que personne ne voit. »
+
+Walid regarde la case. « Et on en sort comment ? »
+
+Karim ne dit rien. Il cherche un stylo.
+
+**Ce qui n'est pas établi.** Nous savons à peu près qui travaille. Mais une partie de ce que ces gens mangent, portent et conduisent vient d'ailleurs, sur des bateaux. Il faut le payer en dollars. Et les dollars viennent presque tous d'une seule chose. Que se passe-t-il quand le baril baisse de dix dollars ? C'est le chapitre 5.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-tv-questions}
+
+1. Walid travaille quatre heures par soir, payé, sans contrat. Pour l'enquête, est-il chômeur ?
+2. Pourquoi une petite erreur d'enquête devient-elle grande quand on calcule le nombre de non-déclarés ?
+3. Deux listes n'ont que très peu de noms communs. Qu'est-ce que cela dit de la population ?
+4. On double l'amende. Le seuil de contrôle monte-t-il ou baisse-t-il ?
+5. Le taux de chômage des femmes baisse. Leur emploi a-t-il augmenté ?
+6. Le nombre d'emplois déclarés augmente pendant une crise. Donner une explication.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Non. Il est occupé. Non déclaré, mais occupé.
+2. On soustrait deux grands nombres. L'erreur reste entière, et le résultat est plus petit.
+3. Elle est bien plus grande que chaque liste : $m$ est petit, donc $n_1 n_2/m$ est grand.
+4. Il baisse : $s/(s + F)$ diminue quand $F$ augmente. Il faut moins de contrôles.
+5. Pas forcément. Certaines ont pu cesser de chercher.
+6. On déclare des gens qui travaillaient déjà. Ou bien le fichier n'efface pas ceux qui sont partis.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-tv-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-tv-t1}
+## Deux erreurs à la fois
+
+L'enquête se trompe de $x\,\%$ sur $E$, et le fichier de $y\,\%$ sur $A$. Donner l'erreur sur $I = E - A$. Dans quel cas est-elle la plus grande ?
+:::
+
+**Solution.** $I$ change de $xE - yA$, soit $\dfrac{xE - yA}{E - A}$. Elle est la plus grande quand les deux erreurs sont de signes contraires.
+
+::: {#exr-tv-t2}
+## Les invisibles
+
+À partir de $\hat N = n_1 n_2/m$, retrouver le nombre d'invisibles en retirant ceux qui sont vus au moins une fois.
+:::
+
+**Solution.** $\dfrac{n_1 n_2}{m} - (n_1 + n_2 - m) = \dfrac{n_1 n_2 - m n_1 - m n_2 + m^2}{m} = \dfrac{(n_1 - m)(n_2 - m)}{m}$.
+
+::: {#exr-tv-t3}
+## Une liste dans l'autre
+
+Que donne la méthode si la seconde liste est contenue dans la première ? Pourquoi est-ce dangereux ?
+:::
+
+**Solution.** $m = n_2$, donc $\hat N = n_1$ : zéro invisible. La méthode croit que la première liste est complète. Or la seconde n'apporte rien : elle n'est pas un vrai témoin.
+
+::: {#exr-tv-t4}
+## Le lien, mesuré
+
+On pose $\theta = m\,d/(b\,c)$. Montrer que la vraie population est $\hat N + (\theta - 1)\,bc/m$.
+:::
+
+**Solution.** $d = \theta\,bc/m$. La population est $m + b + c + d$, et $\hat N = m + b + c + bc/m$. On soustrait.
+
+::: {#exr-tv-t5}
+## Baisser les cotisations, ou augmenter l'amende
+
+Montrer que $p^{*}$ ne dépend que du rapport $F/s$. Que faut-il faire à $F$ pour garder le même seuil quand les salaires montent de $20\,\%$ ?
+:::
+
+**Solution.** $p^{*} = 1/(1 + F/s)$. Les cotisations $s$ montent de $20\,\%$ : l'amende doit monter de $20\,\%$ aussi. Une amende fixe s'use avec le temps.
+
+::: {#exr-tv-t6}
+## Déclarer la moitié
+
+Un patron déclare un salaire $w' < w$. Il économise $\tau\,(w - w')$. L'amende pour cela est $F'$. Montrer que le seuil est $\dfrac{\tau (w - w')}{\tau (w - w') + F'}$, et le comparer au précédent si $F' = F$.
+:::
+
+**Solution.** Même preuve, avec $s$ remplacé par ce qu'il cache. Le seuil est plus **bas** : à amende égale, tricher un peu est vite dissuadé. Mais si $F'$ est petite, ou si personne ne regarde les salaires, c'est l'inverse.
+
+::: {#exr-tv-t7}
+## Un taux entre deux taux
+
+Montrer que le taux de chômage du pays est compris entre celui des hommes et celui des femmes, et plus proche du groupe le plus nombreux.
+:::
+
+**Solution.** $u = q_H u_H + q_F u_F$ avec $q_H + q_F = 1$. La distance à $u_H$ est $q_F\,(u_F - u_H)$, celle à $u_F$ est $q_H\,(u_F - u_H)$. Avec $q_H = 77\,\%$, on est près des hommes.
+
+::: {#exr-tv-t8}
+## Tout baisse, et le total monte
+
+Montrer par un exemple que le taux de chômage des hommes et celui des femmes peuvent baisser tous les deux pendant que le taux du pays monte.
+:::
+
+**Solution.** Avant : $90\,\%$ d'hommes à $10\,\%$, $10\,\%$ de femmes à $30$ : $12\,\%$. Après : $70\,\%$ d'hommes à $9\,\%$, $30\,\%$ de femmes à $28$ : $14{,}7\,\%$. Les femmes sont entrées dans l'activité. C'est l'effet de **composition**.
+
+::: {#exr-tv-t9}
+## Ajouter le halo
+
+On ajoute $H$ personnes qui voudraient travailler, aux chômeurs $U$ et aux actifs $L$. Montrer que le taux élargi est toujours plus grand, et qu'il augmente plus dans un groupe où $H/L$ est grand.
+:::
+
+**Solution.** $\dfrac{U + H}{L + H} - \dfrac UL = \dfrac{H\,(L - U)}{L\,(L + H)} = (1 - u)\,\dfrac{H/L}{1 + H/L} > 0$, et cette expression croît avec $H/L$.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-tv-n1}
+## Un autre trou
+
+Une enquête trouve $12\,000$ occupés, dont $9\,000$ affiliés. Quelle part n'est pas déclarée ? Une erreur de $3\,\%$ sur les occupés donne quelle erreur sur ce nombre ?
+:::
+
+**Solution.** $25\,\%$. Erreur : $3 \times 12\,000/3\,000 = 12\,\%$.
+
+::: {#exr-tv-n2}
+## Un autre quartier
+
+$n_1 = 200$, $n_2 = 150$, $m = 100$. Combien de personnes ? d'invisibles ? Avec un lien $\theta = 2$ ?
+:::
+
+**Solution.** $300$, et $50$ invisibles. Avec $\theta = 2$ : $100$ invisibles, et $350$ personnes.
+
+::: {#exr-tv-n3}
+## Un bon salaire
+
+Même calcul que pour Walid, avec un salaire de $60\,000$ dinars et une amende de $200\,000$. Commenter.
+:::
+
+**Solution.** $s = 248\,400$, $p^{*} = 248\,400/448\,400 = 55\,\%$. L'amende ne dépend pas du salaire : elle fait moins peur quand le salaire est élevé.
+
+::: {#exr-tv-n4}
+## La récidive
+
+En cas de récidive, l'amende peut atteindre $500\,000$ dinars [@CMS2015]. Quel est le seuil au salaire minimum ?
+:::
+
+**Solution.** $99\,360/599\,360 = 17\,\%$. Une année sur six.
+
+::: {#exr-tv-n5}
+## Qui sont les chômeurs ?
+
+En 2024 : $10\,651$ milliers d'hommes actifs, $3\,163$ de femmes. Taux : $9{,}0$ et $25{,}4\,\%$. Quelle est la part des femmes parmi les actifs ? parmi les chômeurs ?
+:::
+
+**Solution.** $22{,}9\,\%$ des actifs. Chômeurs : $959$ et $803$, donc $46\,\%$ de femmes. Deux fois leur place.
+
+::: {#exr-tv-n6}
+## Les jeunes
+
+Les $16$–$24$ ans font $29{,}2\,\%$ des chômeurs, et leur taux est de $29{,}3\,\%$. Combien sont actifs, sur $13\,814$ milliers ? Attention aux deux nombres.
+:::
+
+**Solution.** $q = 29{,}2 \times 12{,}7/29{,}3 = 12{,}7\,\%$, soit $1\,750$ milliers. Les deux nombres se ressemblent par hasard : l'un est une part, l'autre un taux.
+
+::: {#exr-tv-n7}
+## Le halo, par sexe
+
+Le halo compte $1\,984$ milliers de personnes, dont $57{,}9\,\%$ de femmes. Calculer le chômage élargi des hommes et des femmes.
+:::
+
+**Solution.** Femmes : $1\,149$ ; $(803 + 1\,149)/(3\,163 + 1\,149) = 45\,\%$. Hommes : $835$ ; $(959 + 835)/(10\,651 + 835) = 16\,\%$. L'écart passe de seize à vingt-neuf points.
+
+::: {#exr-tv-n8}
+## Des entreprises plus petites
+
+Fin 2010, les PME privées déclarent $958\,515$ salariés pour $618\,515$ patrons. Fin 2022 : $1\,928\,633$ et $1\,359\,580$. Combien de salariés par patron ?
+:::
+
+**Solution.** $1{,}55$ puis $1{,}42$. Le nombre d'entreprises double, et leur taille baisse un peu.
+
+::: {#exr-tv-n9}
+## Le rythme
+
+De fin 2014 à fin 2022, les emplois déclarés passent de $2\,111$ à $3\,288$ milliers. Rythme annuel ? À ce rythme, quand atteindraient-ils $5$ millions ?
+:::
+
+**Solution.** $\ln(3\,288/2\,111)/8 = 5{,}5\,\%$ par an. $\ln(5\,000/3\,288)/0{,}055 = 7{,}6$ ans, vers 2030. Prolonger une droite n'est pas prévoir.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-tv-s1}
+## Sujet A : la ville et ses deux listes
+
+(Nombres fictifs.) Dans une ville, une enquête trouve $50\,000$ personnes occupées, dont $32\,000$ affiliées. La caisse en connaît $36\,000$. On compare les noms : $30\,000$ sont dans les deux listes.
+
+1. Calculer la part des non-affiliés d'après l'enquête.
+2. Avec les deux listes, estimer le nombre total de personnes au travail, puis le nombre d'invisibles.
+3. Pourquoi les nombres $32\,000$ et $30\,000$ ne sont-ils pas égaux ? Donner deux raisons.
+4. Les cotisations coûtent $100\,000$ dinars par an, l'amende est de $150\,000$. Calculer le seuil de contrôle.
+5. Démontrer le théorème des deux listes.
+:::
+
+**Solution.**
+
+1. $18\,000/50\,000 = 36\,\%$.
+2. $50\,000 \times 36\,000/30\,000 = 60\,000$. Invisibles : $20\,000 \times 6\,000/30\,000 = 4\,000$.
+3. Des gens se disent affiliés sans l'être, ou leur nom est mal écrit dans un des deux fichiers.
+4. $100/250 = 40\,\%$.
+5. C'est la preuve du @thm-tv-listes.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-tv-s2}
+## Sujet B : commenter trois phrases
+
+(a) « Le chômage explique pourquoi si peu de femmes travaillent en Algérie. » (b) « Un tiers des chômeurs sont diplômés du supérieur : il y a trop de diplômés. » (c) « Les petites entreprises ont créé $754\,000$ emplois de 2014 à 2019. »
+
+1. Discuter (a) avec le partage de l'écart.
+2. Discuter (b) : que dit la part ? que dit le taux ? que ne disent-ils pas ?
+3. Corriger (c).
+4. Quelle opération permettrait de savoir combien de personnes ne sont dans aucune liste ?
+5. Démontrer le théorème du seuil.
+:::
+
+**Solution.**
+
+1. Le chômage fait $14\,\%$ de l'écart d'emploi avec les hommes, l'activité $86\,\%$.
+2. La part, $31\,\%$, dépend de la taille du groupe. Le taux, $19\,\%$, montre un risque double. Ni l'un ni l'autre ne dit s'il y a « trop » de diplômés : il manque les postes, l'âge et la durée de l'attente.
+3. Elles ont **déclaré** $754\,000$ emplois de plus. Le pays entier n'en a gagné que $716\,000$.
+4. Comparer les noms, codés, d'une enquête et d'un fichier de caisse.
+5. C'est la preuve du @thm-tv-seuil.
