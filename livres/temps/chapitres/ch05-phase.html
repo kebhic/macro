@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,52 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-pp" id="toc-ouverture-pp" class="nav-link active" data-scroll-target="#ouverture-pp">Le problème : le bateau de Lila</a></li>
+  <li><a href="#sec-pp-fleches" id="toc-sec-pp-fleches" class="nav-link" data-scroll-target="#sec-pp-fleches"><span class="header-section-number">5.1</span> Les flèches : un champ, des chemins</a>
+  <ul class="collapse">
+  <li><a href="#une-feuille-au-lieu-dune-horloge" id="toc-une-feuille-au-lieu-dune-horloge" class="nav-link" data-scroll-target="#une-feuille-au-lieu-dune-horloge"><span class="header-section-number">5.1.1</span> Une feuille au lieu d’une horloge</a></li>
+  </ul></li>
+  <li><a href="#sec-pp-arret" id="toc-sec-pp-arret" class="nav-link" data-scroll-target="#sec-pp-arret"><span class="header-section-number">5.2</span> Les arrêts : deux lignes, quatre quartiers</a>
+  <ul class="collapse">
+  <li><a href="#là-où-une-seule-grandeur-sarrête" id="toc-là-où-une-seule-grandeur-sarrête" class="nav-link" data-scroll-target="#là-où-une-seule-grandeur-sarrête"><span class="header-section-number">5.2.1</span> Là où une seule grandeur s’arrête</a></li>
+  </ul></li>
+  <li><a href="#sec-pp-quatre" id="toc-sec-pp-quatre" class="nav-link" data-scroll-target="#sec-pp-quatre"><span class="header-section-number">5.3</span> Quatre dessins, deux nombres</a>
+  <ul class="collapse">
+  <li><a href="#quand-la-règle-est-droite" id="toc-quand-la-règle-est-droite" class="nav-link" data-scroll-target="#quand-la-règle-est-droite"><span class="header-section-number">5.3.1</span> Quand la règle est droite</a></li>
+  </ul></li>
+  <li><a href="#sec-pp-lapins" id="toc-sec-pp-lapins" class="nav-link" data-scroll-target="#sec-pp-lapins"><span class="header-section-number">5.4</span> La boucle, et le poison qui nourrit</a>
+  <ul class="collapse">
+  <li><a href="#revient-on-exactement" id="toc-revient-on-exactement" class="nav-link" data-scroll-target="#revient-on-exactement"><span class="header-section-number">5.4.1</span> Revient-on exactement ?</a></li>
+  </ul></li>
+  <li><a href="#sec-pp-emploi" id="toc-sec-pp-emploi" class="nav-link" data-scroll-target="#sec-pp-emploi"><span class="header-section-number">5.5</span> L’emploi : les salaires sont des renards</a>
+  <ul class="collapse">
+  <li><a href="#le-même-dessin-dans-une-usine" id="toc-le-même-dessin-dans-une-usine" class="nav-link" data-scroll-target="#le-même-dessin-dans-une-usine"><span class="header-section-number">5.5.1</span> Le même dessin, dans une usine</a></li>
+  </ul></li>
+  <li><a href="#sec-pp-algerie" id="toc-sec-pp-algerie" class="nav-link" data-scroll-target="#sec-pp-algerie"><span class="header-section-number">5.6</span> Application : le chômage et les prix</a>
+  <ul class="collapse">
+  <li><a href="#trente-cinq-points-sur-une-feuille" id="toc-trente-cinq-points-sur-une-feuille" class="nav-link" data-scroll-target="#trente-cinq-points-sur-une-feuille"><span class="header-section-number">5.6.1</span> Trente-cinq points sur une feuille</a></li>
+  <li><a href="#ce-que-disent-les-croisements" id="toc-ce-que-disent-les-croisements" class="nav-link" data-scroll-target="#ce-que-disent-les-croisements"><span class="header-section-number">5.6.2</span> Ce que disent les croisements</a></li>
+  </ul></li>
+  <li><a href="#sec-pp-code" id="toc-sec-pp-code" class="nav-link" data-scroll-target="#sec-pp-code"><span class="header-section-number">5.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">5.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">5.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-pp-synthese" id="toc-sec-pp-synthese" class="nav-link" data-scroll-target="#sec-pp-synthese"><span class="header-section-number">5.8</span> Synthèse</a></li>
+  <li><a href="#sec-pp-questions" id="toc-sec-pp-questions" class="nav-link" data-scroll-target="#sec-pp-questions"><span class="header-section-number">5.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-pp-exercices" id="toc-sec-pp-exercices" class="nav-link" data-scroll-target="#sec-pp-exercices"><span class="header-section-number">5.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">5.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">5.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">5.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +311,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Diagrammes de phase</span></h1>
+<h1 class="title"><span id="sec-pp" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Diagrammes de phase</span></span></h1>
 </div>
 
 
@@ -200,10 +328,785 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Peut-on savoir où l’on va sans calculer où l’on est ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Le bateau de papier ne connaît pas la rivière. Mais à chaque endroit, l’eau lui dit par où aller. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-pp" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-pp">Le problème : le bateau de Lila</h2>
+<p>Lila a plié un bateau dans une page de cahier. Elle le pose sur la rivière.</p>
+<p>« Où sera-t-il dans dix minutes ? » demande Karim.</p>
+<p>Nadia sort son carnet. Elle veut écrire l’équation de l’eau. Il y a des pierres, des tourbillons, une branche. Au bout d’une page, elle s’arrête.</p>
+<p>Lila n’a pas de carnet. Elle regarde l’eau. « Ici, elle va vers la gauche. Là-bas, elle tourne. Et près de la grosse pierre, elle ne bouge plus. Il va tourner, puis il ira se coller à la pierre. »</p>
+<blockquote class="blockquote">
+<p><strong>Peut-on savoir où l’on va, sans calculer où l’on est ?</strong></p>
+</blockquote>
+<p>La réponse courte : oui, avec un dessin. On ne calcule pas le chemin. On dessine une petite <strong>flèche</strong> à chaque endroit, et l’on suit les flèches. On perd la date exacte. On garde l’essentiel : où l’on finit, et si l’on tourne. Cette idée a un nom : le <strong>diagramme de phase</strong>.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Les lapins et les renards.</strong> Autour du village, des lapins mangent les oignons de Samia. Des renards mangent les lapins. On note <span class="math inline">\(L\)</span> les lapins (en centaines) et <span class="math inline">\(R\)</span> les renards (en dizaines). Par an : <span class="math display">\[\dot L = L\,(2 - R), \qquad \dot R = R\,(L - 3) .\]</span> Sans renard, les lapins se multiplient. Sans lapin, les renards meurent de faim.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-pp-algerie" class="quarto-xref"><span>section 5.6</span></a> emploie le chômage et les prix de l’Algérie, de 1991 à 2025.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> Au chapitre 4, une matrice donne une formule. Mais ici, les lapins sont <strong>multipliés</strong> par les renards : la règle est courbe. Il n’y a plus de matrice, et plus de formule simple.</p>
+<p><strong>Les moyens du chapitre.</strong> Un crayon, une feuille quadrillée, et le signe d’un nombre.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-pp-carte" class="quarto-xref">figure&nbsp;<span>5.1</span></a> donne le plan.</p>
+<div id="fig-pp-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pp-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/68fb4459d2.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pp-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Carte du chapitre. D’un bateau de papier à un pays.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1881</span> <span class="lieu">Paris</span>
+</div>
+<p>Henri Poincaré renonce à la formule. Il regarde la <strong>forme</strong> des chemins, et donne des noms aux dessins : des nœuds, des foyers, des centres, des cols <span class="citation" data-cites="Poincare1881">(<a href="../references.html#ref-Poincare1881" role="doc-biblioref">Poincaré, 1881</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1920</span> <span class="lieu">Baltimore</span>
+</div>
+<p>Alfred Lotka étudie des mangeurs et des mangés. Il trouve qu’ils peuvent monter et descendre <strong>toujours</strong> <span class="citation" data-cites="Bacaer2011">(<a href="../references.html#ref-Bacaer2011" role="doc-biblioref">Bacaër, 2011</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1926</span> <span class="lieu">Rome</span>
+</div>
+<p>Vito Volterra arrive aux mêmes équations. Il cherche à comprendre des <strong>poissons</strong> <span class="citation" data-cites="Volterra1926">(<a href="../references.html#ref-Volterra1926" role="doc-biblioref">Volterra, 1926</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1958</span> <span class="lieu">Londres</span>
+</div>
+<p>Bill Phillips met le chômage sur un axe, les salaires sur l’autre, et place un point par année <span class="citation" data-cites="Phillips1958">(<a href="../references.html#ref-Phillips1958" role="doc-biblioref">Phillips, 1958</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1967</span> <span class="lieu">Cambridge</span>
+</div>
+<p>Richard Goodwin lit Volterra, et remplace les lapins par l’<strong>emploi</strong>, les renards par les salaires <span class="citation" data-cites="Goodwin1967">(<a href="../references.html#ref-Goodwin1967" role="doc-biblioref">Goodwin, 1967</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-pp-fleches" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-pp-fleches"><span class="header-section-number">5.1</span> Les flèches : un champ, des chemins</h2>
+<section id="une-feuille-au-lieu-dune-horloge" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="une-feuille-au-lieu-dune-horloge"><span class="header-section-number">5.1.1</span> Une feuille au lieu d’une horloge</h3>
+<p>Jusqu’ici, on mettait le temps en bas, et la grandeur en haut. Changeons. On met les <strong>lapins</strong> en bas, et les <strong>renards</strong> en haut. Un point de la feuille, c’est tout l’état de la campagne à un instant. Le temps n’a plus d’axe. Il devient le <strong>mouvement</strong> du point.</p>
+<div id="def-pp-plan" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 5.1 (Plan de phase, champ, chemin)</strong></span> On suppose <span class="math inline">\(\dot x = f(x, y)\)</span> et <span class="math inline">\(\dot y = g(x, y)\)</span>. Le <strong>plan de phase</strong> est la feuille des points <span class="math inline">\((x\,;\,y)\)</span>. Le <strong>champ</strong> pose en chaque point une flèche <span class="math inline">\((f\,;\,g)\)</span> : la vitesse. Un <strong>chemin</strong> est une courbe qui suit les flèches. Un <strong>point fixe</strong> est un point où la flèche est nulle.</p>
+</div>
+<div id="exm-pp-fleches" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.1 (Quatre flèches à la main)</strong></span> (Le fil rouge.) Calculer la flèche en <span class="math inline">\((4\,;\,2)\)</span>, <span class="math inline">\((3\,;\,3)\)</span>, <span class="math inline">\((2\,;\,2)\)</span> et <span class="math inline">\((3\,;\,1)\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong></p>
+<div id="tbl-pp-fleches" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[16,30,30,24]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pp-fleches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.1: Quatre points autour de <span class="math inline">\((3\,;\,2)\)</span>
+</figcaption>
+<div aria-describedby="tbl-pp-fleches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Point</th>
+<th style="text-align: left;"><span class="math inline">\(\dot L = L\,(2 - R)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\dot R = R\,(L - 3)\)</span></th>
+<th style="text-align: left;">La flèche va…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((4\,;\,2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4 \times 0 = 0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2 \times 1 = 2\)</span></td>
+<td style="text-align: left;">vers le haut</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((3\,;\,3)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3 \times (-1) = -3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3 \times 0 = 0\)</span></td>
+<td style="text-align: left;">vers la gauche</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((2\,;\,2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2 \times 0 = 0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2 \times (-1) = -2\)</span></td>
+<td style="text-align: left;">vers le bas</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((3\,;\,1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3 \times 1 = 3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1 \times 0 = 0\)</span></td>
+<td style="text-align: left;">vers la droite</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> À droite, on monte. En haut, on va à gauche. À gauche, on descend. En bas, on va à droite. On <strong>tourne</strong> ! Quatre petites multiplications ont suffi. Et l’on n’a résolu aucune équation.</p>
+<div id="prp-pp-croiser" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.1 (Deux chemins ne se croisent jamais)</strong></span> On suppose <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> assez régulières : la flèche ne change pas plus vite que <span class="math inline">\(K\)</span> fois la distance. Alors par chaque point passe <strong>un seul</strong> chemin.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Soient deux chemins <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> qui passent par le même point. La règle ne dépend pas de l’heure : on peut régler les deux horloges pour qu’ils y soient ensemble, à l’instant <span class="math inline">\(0\)</span>. On suit le carré de leur distance, <span class="math inline">\(d = |u - v|^2\)</span>. Sa vitesse est <span class="math inline">\(2\,(u - v)\cdot(\dot u - \dot v)\)</span>, donc <span class="math inline">\(\dot d \leq 2 K\,d\)</span>. Alors <span class="math inline">\(d\,e^{-2 K t}\)</span> a une dérivée négative ou nulle : il ne monte pas. Il part de zéro, et n’est jamais négatif. Il reste donc nul : <span class="math inline">\(u = v\)</span> après l’instant <span class="math inline">\(0\)</span>. En faisant tourner le temps à l’envers, on a la même chose avant.</p>
+</div>
+<p>L’idée est celle du bateau. À un endroit, il n’y a qu’<strong>une</strong> flèche. Deux bateaux qui passent au même endroit suivent donc la même route. Retenez cette phrase : elle va nous apprendre quelque chose sur l’Algérie.</p>
+</section>
+</section>
+<section id="sec-pp-arret" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-pp-arret"><span class="header-section-number">5.2</span> Les arrêts : deux lignes, quatre quartiers</h2>
+<section id="là-où-une-seule-grandeur-sarrête" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="là-où-une-seule-grandeur-sarrête"><span class="header-section-number">5.2.1</span> Là où une seule grandeur s’arrête</h3>
+<p>Dessiner cent flèches est long. Il y a plus malin. On cherche les endroits où <strong>une</strong> des deux grandeurs ne bouge pas.</p>
+<div id="def-pp-arret" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 5.2 (Ligne d’arrêt)</strong></span> La <strong>ligne d’arrêt</strong> de <span class="math inline">\(x\)</span> est l’ensemble des points où <span class="math inline">\(\dot x = 0\)</span> : la flèche y est verticale. Celle de <span class="math inline">\(y\)</span> est l’ensemble des points où <span class="math inline">\(\dot y = 0\)</span> : la flèche y est horizontale. Là où les deux se coupent, tout s’arrête : c’est un point fixe.</p>
+</div>
+<p>Pour les lapins : <span class="math inline">\(L\,(2 - R) = 0\)</span> quand <span class="math inline">\(R = 2\)</span>. Pour les renards : <span class="math inline">\(R\,(L - 3) = 0\)</span> quand <span class="math inline">\(L = 3\)</span>. Deux lignes droites, qui se coupent en <span class="math inline">\((3\,;\,2)\)</span>. Trois cents lapins et vingt renards : là, plus rien ne change.</p>
+<div id="prp-pp-quartiers" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.2 (Une flèche par quartier)</strong></span> On suppose <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> continues. Dans un quartier de la feuille que les lignes d’arrêt ne coupent pas, le signe de <span class="math inline">\(\dot x\)</span> et celui de <span class="math inline">\(\dot y\)</span> ne changent pas. Il suffit donc de calculer <strong>une</strong> flèche par quartier.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On prend deux points du même quartier, et une route qui les relie sans en sortir. Le long de cette route, <span class="math inline">\(f\)</span> est continue. Si elle changeait de signe, elle passerait par zéro : on aurait croisé une ligne d’arrêt. De même pour <span class="math inline">\(g\)</span>.</p>
+</div>
+<div id="fig-pp-champ" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pp-champ-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/2509c6838b.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pp-champ-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: Le champ des lapins et des renards. Les deux lignes d’arrêt coupent la feuille en quatre quartiers. Dans chacun, toutes les flèches vont du même côté.
+</figcaption>
+</figure>
+</div>
+<p>On lit le dessin comme une histoire. En bas à droite : beaucoup de lapins, peu de renards. Les deux augmentent. En haut à droite : trop de renards, les lapins diminuent. En haut à gauche : plus rien à manger, les renards meurent. En bas à gauche : la paix revient, les lapins aussi. Puis on recommence.</p>
+<p>Mais le dessin laisse un doute. On tourne, c’est sûr. Revient-on <strong>exactement</strong> au même point ? Ou bien s’approche-t-on du centre, comme l’eau d’un évier ? Pour le savoir, il faut d’abord apprendre les dessins possibles.</p>
+</section>
+</section>
+<section id="sec-pp-quatre" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-pp-quatre"><span class="header-section-number">5.3</span> Quatre dessins, deux nombres</h2>
+<section id="quand-la-règle-est-droite" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="quand-la-règle-est-droite"><span class="header-section-number">5.3.1</span> Quand la règle est droite</h3>
+<p>Revenons un moment aux systèmes du chapitre 4, <span class="math inline">\(\dot x = A\,x\)</span>. Là, on sait tout. Et il n’y a presque que <strong>quatre</strong> dessins possibles. La trace <span class="math inline">\(T\)</span> et le déterminant <span class="math inline">\(D\)</span> suffisent pour choisir.</p>
+<div id="thm-pp-quatre" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.1 (Les quatre dessins)</strong></span> On suppose <span class="math inline">\(D \neq 0\)</span> et <span class="math inline">\(T^2 \neq 4 D\)</span>. Le dessin de <span class="math inline">\(\dot x = A\,x\)</span> autour de zéro est :</p>
+<ol type="1">
+<li>un <strong>col</strong> si <span class="math inline">\(D &lt; 0\)</span> : une seule route mène au centre, toutes les autres s’enfuient ;</li>
+<li>un <strong>nœud</strong> si <span class="math inline">\(D &gt; 0\)</span> et <span class="math inline">\(T^2 &gt; 4 D\)</span> : on arrive, ou l’on part, sans tourner ;</li>
+<li>un <strong>foyer</strong> si <span class="math inline">\(T^2 &lt; 4 D\)</span> et <span class="math inline">\(T \neq 0\)</span> : on tourne en s’approchant, ou en s’éloignant ;</li>
+<li>un <strong>centre</strong> si <span class="math inline">\(T = 0\)</span> et <span class="math inline">\(D &gt; 0\)</span> : on tourne, et l’on revient au point de départ.</li>
+</ol>
+<p>Pour le nœud et le foyer, on arrive si <span class="math inline">\(T &lt; 0\)</span>, et l’on part si <span class="math inline">\(T &gt; 0\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Les valeurs propres sont <span class="math inline">\(\frac12\bigl(T \pm \sqrt{T^2 - 4 D}\bigr)\)</span>, et leur produit est <span class="math inline">\(D\)</span>. On emploie la formule du chapitre 4 : <span class="math inline">\(x(t) = c_1\,e^{\lambda_1 t}\,v_1 + c_2\,e^{\lambda_2 t}\,v_2\)</span>.</p>
+<p><em>Col.</em> Si <span class="math inline">\(D &lt; 0\)</span>, elles sont réelles et de signes contraires, <span class="math inline">\(\lambda_2 &lt; 0 &lt; \lambda_1\)</span>. On va vers zéro si et seulement si <span class="math inline">\(c_1 = 0\)</span>, c’est-à-dire si l’on part de la droite de <span class="math inline">\(v_2\)</span>.</p>
+<p><em>Nœud.</em> Si <span class="math inline">\(D &gt; 0\)</span> et <span class="math inline">\(T^2 &gt; 4 D\)</span>, elles sont réelles, de même signe : celui de <span class="math inline">\(T\)</span>. Les deux exponentielles s’éteignent, ou grandissent, sans jamais osciller.</p>
+<p><em>Foyer et centre.</em> Si <span class="math inline">\(T^2 &lt; 4 D\)</span>, elles valent <span class="math inline">\(\frac{T}{2} \pm i\,\omega\)</span>, avec <span class="math inline">\(\omega = \frac12\sqrt{4 D - T^2} &gt; 0\)</span>. Alors <span class="math inline">\(x(t)\)</span> est le produit de <span class="math inline">\(e^{T t/2}\)</span> et d’une fonction qui se répète tous les <span class="math inline">\(2\pi/\omega\)</span>. Si <span class="math inline">\(T = 0\)</span>, il ne reste que la répétition : le chemin est une boucle. Sinon, la taille de chaque tour est multipliée par <span class="math inline">\(e^{\pi T/\omega}\)</span> : plus petite si <span class="math inline">\(T &lt; 0\)</span>, plus grande si <span class="math inline">\(T &gt; 0\)</span>.</p>
+</div>
+<div id="fig-pp-quatre" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pp-quatre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/05b164d6a9.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pp-quatre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: Les quatre dessins. On arrive au nœud et au foyer, on tourne autour du centre, on glisse à côté du col.
+</figcaption>
+</figure>
+</div>
+<div id="exm-pp-classer" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.2 (Reconnaître un dessin en dix secondes)</strong></span> Classer <span class="math inline">\(\begin{pmatrix} -2 &amp; 1 \\ 1 &amp; -2 \end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix} -1 &amp; -2 \\ 2 &amp; -1 \end{pmatrix}\)</span>, <span class="math inline">\(\begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\)</span> et <span class="math inline">\(\begin{pmatrix} -1 &amp; 2 \\ 2 &amp; -1 \end{pmatrix}\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong></p>
+<div id="tbl-pp-classer" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,14,14,20,28]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pp-classer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.2: Quatre matrices, quatre dessins
+</figcaption>
+<div aria-describedby="tbl-pp-classer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 20%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Matrice</th>
+<th style="text-align: right;"><span class="math inline">\(T\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T^2 - 4 D\)</span></th>
+<th style="text-align: left;">Dessin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">la première</td>
+<td style="text-align: right;"><span class="math inline">\(-4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;">nœud, on arrive</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">la deuxième</td>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-16\)</span></td>
+<td style="text-align: left;">foyer, on arrive</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">la troisième</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4\)</span></td>
+<td style="text-align: left;">centre</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">la quatrième</td>
+<td style="text-align: right;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: left;">col</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> La quatrième est celle des « deux boutiques qui se copient » du chapitre 4. Une seule route mène au calme : partir <strong>exactement</strong> opposés. Un millimètre à côté, et l’on s’enfuit.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Le col n’est pas une curiosité.</strong> Il est partout en économie. Dans <em>Macroéconomie 3</em>, le ménage qui épargne trop accumule pour rien, celui qui épargne trop peu se ruine. Entre les deux, il y a <strong>une</strong> route. Un col est une carte où l’on n’a pas le droit de se tromper.</p>
+<p><strong>Le centre est fragile.</strong> Il demande <span class="math inline">\(T = 0\)</span>, exactement. Au chapitre 2, une vague éternelle demandait <span class="math inline">\(b = -1\)</span>, exactement : c’est la même chose. Dans une vraie économie, un centre parfait serait un miracle.</p>
+</div>
+</section>
+</section>
+<section id="sec-pp-lapins" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-pp-lapins"><span class="header-section-number">5.4</span> La boucle, et le poison qui nourrit</h2>
+<section id="revient-on-exactement" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="revient-on-exactement"><span class="header-section-number">5.4.1</span> Revient-on exactement ?</h3>
+<p>Pour les lapins, la règle est courbe. Le théorème des quatre dessins ne s’applique pas. Il faut une autre idée : chercher une quantité qui ne change <strong>jamais</strong> le long du chemin.</p>
+<div id="thm-pp-boucle" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.2 (La boucle des lapins)</strong></span> On part de <span class="math inline">\(L &gt; 0\)</span> et <span class="math inline">\(R &gt; 0\)</span>, ailleurs qu’au point fixe.</p>
+<ol type="1">
+<li>La quantité <span class="math inline">\(H = L - 3\,\ln L + R - 2\,\ln R\)</span> ne change jamais.</li>
+<li>Le chemin est une boucle : on revient exactement au départ.</li>
+<li>Sur un tour, la <strong>moyenne</strong> des lapins est <span class="math inline">\(3\)</span>, et celle des renards est <span class="math inline">\(2\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Point 1.</em> On dérive : <span class="math inline">\(\dot H = \dot L\,\bigl(1 - \tfrac{3}{L}\bigr) + \dot R\,\bigl(1 - \tfrac{2}{R}\bigr) = (2 - R)(L - 3) + (L - 3)(R - 2) = 0\)</span>.</p>
+<p><em>Point 2.</em> La fonction <span class="math inline">\(L - 3\ln L\)</span> descend jusqu’à <span class="math inline">\(L = 3\)</span>, puis monte, et devient infinie des deux côtés. De même pour <span class="math inline">\(R - 2\ln R\)</span>, autour de <span class="math inline">\(2\)</span>. Pour chaque valeur de <span class="math inline">\(L\)</span> entre deux bornes, l’équation <span class="math inline">\(H = \text{constante}\)</span> a donc deux solutions <span class="math inline">\(R\)</span>, une au-dessus de <span class="math inline">\(2\)</span>, une au-dessous. Elles se rejoignent aux deux bornes : c’est une courbe fermée, qui entoure <span class="math inline">\((3\,;\,2)\)</span>. Sur cette courbe, il n’y a aucun point fixe, donc la vitesse reste plus grande qu’un nombre positif. On ne peut ni s’arrêter, ni faire demi-tour : on en fait le tour, et l’on revient.</p>
+<p><em>Point 3.</em> Soit <span class="math inline">\(P\)</span> la durée du tour. On a <span class="math inline">\(\dot R/R = L - 3\)</span>. On intègre sur un tour : <span class="math inline">\(\ln R(P) - \ln R(0) = \int_0^P L\,dt - 3 P\)</span>. Le membre de gauche est nul, puisque l’on est revenu. Donc <span class="math inline">\(\frac1P\int_0^P L\,dt = 3\)</span>. De même, avec <span class="math inline">\(\dot L/L = 2 - R\)</span>, la moyenne de <span class="math inline">\(R\)</span> est <span class="math inline">\(2\)</span>.</p>
+</div>
+<div id="fig-pp-boucles" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pp-boucles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/532e1c75ed.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pp-boucles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.4: Trois départs, trois boucles. Un tour dure entre deux ans et demi et trois ans. Les boucles ne se croisent pas : c’est la <a href="#prp-pp-croiser" class="quarto-xref">proposition&nbsp;<span>5.1</span></a>.
+</figcaption>
+</figure>
+</div>
+<div id="prp-pp-poison" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.3 (Le poison qui nourrit)</strong></span> La commune répand un poison. Il tue une même part <span class="math inline">\(h\)</span> des lapins <strong>et</strong> des renards, avec <span class="math inline">\(0 &lt; h &lt; 2\)</span>. Alors, sur un tour, la moyenne des lapins <strong>monte</strong> à <span class="math inline">\(3 + h\)</span>, et celle des renards descend à <span class="math inline">\(2 - h\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Les règles deviennent <span class="math inline">\(\dot L = L\,(2 - h - R)\)</span> et <span class="math inline">\(\dot R = R\,(L - 3 - h)\)</span>. Ce sont les mêmes équations, avec <span class="math inline">\(2 - h\)</span> à la place de <span class="math inline">\(2\)</span>, et <span class="math inline">\(3 + h\)</span> à la place de <span class="math inline">\(3\)</span>. Le théorème s’applique, et donne les moyennes.</p>
+</div>
+<p>Relisez. On empoisonne les lapins. Et il y a <strong>plus</strong> de lapins. Le poison tue aussi leur ennemi, et c’est lui qui les retenait.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+VV
+</div>
+<div class="p-nom">
+Vito Volterra
+</div>
+<div class="p-dates">
+1860–1940
+</div>
+<div class="p-lieux">
+Ancône, Pise, Rome
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Un enfant pauvre.</strong> Vito Volterra naît à Ancône. Son père meurt quand il a deux ans. Un oncle nourrit la famille. Un autre l’aide à étudier. À vingt-trois ans, il est professeur à Pise.</p>
+<p><strong>La guerre.</strong> En 1915, il a cinquante-cinq ans. Il s’engage. On lui demande comment tirer au canon depuis un ballon dirigeable, sans y mettre le feu.</p>
+<p><strong>Les poissons.</strong> Un jeune biologiste, Umberto D’Ancona, étudie les marchés de l’Adriatique. Pendant la guerre, on a peu pêché. Et la part des poissons <strong>mangeurs</strong> a augmenté. Pourquoi ? Volterra trouve la réponse de la <a href="#prp-pp-poison" class="quarto-xref">proposition&nbsp;<span>5.3</span></a>, à l’envers : la pêche aidait les petits. D’Ancona épouse sa fille Luisa.</p>
+<p><strong>Le refus.</strong> En 1931, on demande aux professeurs de jurer fidélité au régime fasciste. Il refuse, et quitte son université.</p>
+<p><strong>Lien avec le chapitre.</strong> Le <a href="#thm-pp-boucle" class="quarto-xref">théorème&nbsp;<span>5.2</span></a> et la <a href="#prp-pp-poison" class="quarto-xref">proposition&nbsp;<span>5.3</span></a> sont de lui.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Volterra1926">Volterra (<a href="../references.html#ref-Volterra1926" role="doc-biblioref">1926</a>)</span> et <span class="citation" data-cites="Bacaer2011">Bacaër (<a href="../references.html#ref-Bacaer2011" role="doc-biblioref">2011</a>)</span> ; sur sa vie, <span class="citation" data-cites="MacTutorVolterra">O’Connor et Robertson (<a href="../references.html#ref-MacTutorVolterra" role="doc-biblioref">2026</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-pp-emploi" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-pp-emploi"><span class="header-section-number">5.5</span> L’emploi : les salaires sont des renards</h2>
+<section id="le-même-dessin-dans-une-usine" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="le-même-dessin-dans-une-usine"><span class="header-section-number">5.5.1</span> Le même dessin, dans une usine</h3>
+<p>En 1967, Richard Goodwin remplace deux mots. Les lapins deviennent l’<strong>emploi</strong> <span class="math inline">\(e\)</span> : la part des gens qui ont un travail. Les renards deviennent la <strong>part des salaires</strong> <span class="math inline">\(w\)</span> : ce que les travailleurs reçoivent, sur cent dinars produits.</p>
+<ul>
+<li>Quand presque tout le monde travaille, on peut demander plus : <span class="math inline">\(w\)</span> monte.</li>
+<li>Quand <span class="math inline">\(w\)</span> monte, il reste moins de profit. On investit moins, on embauche moins : <span class="math inline">\(e\)</span> baisse.</li>
+<li>Quand <span class="math inline">\(e\)</span> baisse, on n’ose plus demander : <span class="math inline">\(w\)</span> baisse.</li>
+<li>Alors le profit revient, et l’on embauche.</li>
+</ul>
+<p><span class="math display">\[\dot e = e\,(\alpha - \beta\,w), \qquad \dot w = w\,(\delta\,e - \gamma) .\]</span></p>
+<div id="exm-pp-goodwin" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.3 (Un tour d’économie)</strong></span> On prend <span class="math inline">\(\alpha = 0{,}3\)</span>, <span class="math inline">\(\beta = 0{,}5\)</span>, <span class="math inline">\(\delta = 1\)</span> et <span class="math inline">\(\gamma = 0{,}9\)</span>. Où est le point fixe ? Que valent les moyennes sur un tour ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\dot e = 0\)</span> quand <span class="math inline">\(w = 0{,}3/0{,}5 = 0{,}6\)</span>. <span class="math inline">\(\dot w = 0\)</span> quand <span class="math inline">\(e = 0{,}9\)</span>. C’est le système des lapins, avec d’autres nombres : par la même preuve, les chemins sont des boucles, et les moyennes sont celles du point fixe.</p>
+<p><strong>Résultat.</strong> On tourne autour de <span class="math inline">\(90\,\%\)</span> d’emploi et de <span class="math inline">\(60\)</span> dinars de salaires sur cent. Personne n’a poussé cette économie : pas de guerre, pas de pétrole, pas de loterie. Elle tourne <strong>toute seule</strong>. C’est la réponse opposée à celle de Slutsky, au chapitre 2.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Une belle machine, trop belle
+</div>
+<p><strong>Rien n’empêche <span class="math inline">\(e\)</span> de dépasser <span class="math inline">\(100\,\%\)</span>.</strong> L’équation ne sait pas que l’on ne peut pas employer plus de gens qu’il n’y en a.</p>
+<p><strong>La boucle garde son départ pour toujours.</strong> Une petite secousse, et l’on change de boucle, sans jamais y revenir. C’est un centre : fragile.</p>
+<p><strong>Le salaire n’est pas qu’un coût.</strong> Il est aussi ce avec quoi on achète le pain. Goodwin laisse ce côté dans l’ombre.</p>
+<p><strong>Ce que l’on peut garder.</strong> L’idée qu’une bonne époque prépare la mauvaise, sans coup venu du dehors. Le chapitre 7 construira une machine plus solide.</p>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+A-t-on vu tourner cette roue ?
+</div>
+<p><strong>La question.</strong> Si Goodwin a raison, les points d’un pays doivent tourner dans le plan de l’emploi et de la part des salaires. Et toujours dans le même sens : l’emploi d’abord, les salaires ensuite.</p>
+<p><strong>L’enquête.</strong> En 2022, cinq économistes ont repris les études, et refait les mesures pour les États-Unis depuis la guerre.</p>
+<p><strong>Ce qu’ils trouvent.</strong> Oui, la roue tourne, et dans le bon sens. Ils la retrouvent même quand on ajoute la finance.</p>
+<p><strong>Ce qui se discute.</strong> D’autres disent que l’on peut voir une roue sans que le moteur soit celui de Goodwin. Et la roue semble plus faible depuis les années 1980.</p>
+<p><strong>Pour l’Algérie.</strong> Il nous manque une longue série de la part des salaires. Nous ne pouvons donc pas faire ce dessin. Nous en ferons un autre.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="BarralesEtAl2022">Barrales-Ruiz et al. (<a href="../references.html#ref-BarralesEtAl2022" role="doc-biblioref">2022</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-pp-algerie" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-pp-algerie"><span class="header-section-number">5.6</span> Application : le chômage et les prix</h2>
+<section id="trente-cinq-points-sur-une-feuille" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="trente-cinq-points-sur-une-feuille"><span class="header-section-number">5.6.1</span> Trente-cinq points sur une feuille</h3>
+<p>On met le chômage en bas, et la hausse des prix en haut. Un point par année, de 1991 à 2025 <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>. On les relie dans l’ordre. Voici le chemin de l’Algérie.</p>
+<div id="fig-pp-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pp-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/df19214342.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pp-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.5: Le chemin de l’Algérie, de 1991 à 2025. Dans le cadre, les années 2005 à 2025, vues de plus près. Source : Banque mondiale <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span> ; le chômage est une estimation du Bureau international du travail.
+</figcaption>
+</figure>
+</div>
+<div id="exm-pp-algerie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.4 (Lire un chemin)</strong></span> Décrire les étapes. Puis regarder si le chemin se <strong>croise</strong>.</p>
+</div>
+<p><strong>Résolution.</strong></p>
+<div id="tbl-pp-epoques" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,28,28,24]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pp-epoques-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.3: Quatre époques
+</figcaption>
+<div aria-describedby="tbl-pp-epoques-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Époque</th>
+<th style="text-align: left;">Le chômage</th>
+<th style="text-align: left;">Les prix</th>
+<th style="text-align: left;">Le mouvement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1991 à 1995</td>
+<td style="text-align: left;">de <span class="math inline">\(20{,}6\)</span> à <span class="math inline">\(31{,}8\)</span></td>
+<td style="text-align: left;">restent très hauts</td>
+<td style="text-align: left;">vers la droite</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1995 à 2000</td>
+<td style="text-align: left;">reste près de <span class="math inline">\(30\)</span></td>
+<td style="text-align: left;">de <span class="math inline">\(29{,}8\)</span> à <span class="math inline">\(0{,}3\)</span></td>
+<td style="text-align: left;">vers le bas</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2000 à 2010</td>
+<td style="text-align: left;">de <span class="math inline">\(29{,}8\)</span> à <span class="math inline">\(10{,}0\)</span></td>
+<td style="text-align: left;">restent bas</td>
+<td style="text-align: left;">vers la gauche</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2010 à 2025</td>
+<td style="text-align: left;">entre <span class="math inline">\(10\)</span> et <span class="math inline">\(14\)</span></td>
+<td style="text-align: left;">entre <span class="math inline">\(1\)</span> et <span class="math inline">\(9\)</span></td>
+<td style="text-align: left;">sur place</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Un grand tour jusqu’en 2005, puis un nœud de fils. Et ce nœud est plein de croisements : à partir de 2005, le chemin se coupe lui-même <strong>seize</strong> fois.</p>
+</section>
+<section id="ce-que-disent-les-croisements" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="ce-que-disent-les-croisements"><span class="header-section-number">5.6.2</span> Ce que disent les croisements</h3>
+<p>Souvenez-vous de la <a href="#prp-pp-croiser" class="quarto-xref">proposition&nbsp;<span>5.1</span></a>. Si le chômage et les prix étaient <strong>seuls</strong> à décider, deux chemins ne se croiseraient jamais. Or ils se croisent.</p>
+<p>En 2008–2009, l’Algérie passe près de <span class="math inline">\(11\,\%\)</span> de chômage et <span class="math inline">\(5\,\%\)</span> de hausse des prix. Elle repasse au même endroit en 2015–2016. La première fois, le chômage baisse et les prix montent. La seconde aussi, mais l’année d’après, tout diffère : en 2010, le chômage reste à <span class="math inline">\(10\)</span> ; en 2017, il remonte à <span class="math inline">\(12\)</span>. Le <strong>même endroit</strong>, et deux suites différentes. Il y a donc autre chose, qui n’est pas sur la feuille.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Quelle autre chose ?</strong> Le dessin ne le dit pas. Il dit seulement qu’elle <strong>existe</strong>. On pense au pétrole : en 2009, l’État dépensait beaucoup ; en 2016, le baril avait chuté. On pense aussi au hasard. Les deux sont possibles ensemble.</p>
+<p><strong>Et la courbe de Phillips ?</strong> Elle dit : quand le chômage baisse, les prix montent. Sur les trente-cinq années, la corrélation est de <span class="math inline">\(+0{,}46\)</span> : le <strong>contraire</strong>. Mais regardez le dessin. Ce <span class="math inline">\(0{,}46\)</span> ne vient que d’une chose : les années 1990 avaient les deux malheurs à la fois. Depuis 2000, elle est de <span class="math inline">\(-0{,}38\)</span>. Un seul nombre peut mentir ; un chemin montre l’ordre.</p>
+<p><strong>La prudence.</strong> Entre deux années, nous traçons une ligne droite. Le vrai chemin est courbe, et certains croisements sont peut-être des erreurs de mesure. Mais seize, c’est beaucoup.</p>
+</div>
+</section>
+</section>
+<section id="sec-pp-code" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-pp-code"><span class="header-section-number">5.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code suit les lapins, avec et sans poison, et mesure les moyennes. Le second classe les matrices, puis compte les croisements de l’Algérie.</p>
+<section id="en-r" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">5.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tour <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">L =</span> <span class="dv">4</span>, <span class="at">R =</span> <span class="dv">2</span>, <span class="at">dt =</span> <span class="fl">1e-4</span>) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  f <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">c</span>(z[<span class="dv">1</span>] <span class="sc">*</span> (<span class="dv">2</span> <span class="sc">-</span> h <span class="sc">-</span> z[<span class="dv">2</span>]), z[<span class="dv">2</span>] <span class="sc">*</span> (z[<span class="dv">1</span>] <span class="sc">-</span> <span class="dv">3</span> <span class="sc">-</span> h))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  z <span class="ot">&lt;-</span> <span class="fu">c</span>(L, R); somme <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>); n <span class="ot">&lt;-</span> <span class="dv">0</span>; bas <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">repeat</span> {                                       <span class="co"># un tour complet</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> z <span class="sc">+</span> dt <span class="sc">*</span> <span class="fu">f</span>(z <span class="sc">+</span> dt <span class="sc">/</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">f</span>(z))           <span class="co"># le pas du milieu</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    somme <span class="ot">&lt;-</span> somme <span class="sc">+</span> z; n <span class="ot">&lt;-</span> n <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (v[<span class="dv">2</span>] <span class="sc">&lt;</span> <span class="dv">2</span> <span class="sc">-</span> h) bas <span class="ot">&lt;-</span> <span class="cn">TRUE</span>                <span class="co"># on est passé dessous</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (bas <span class="sc">&amp;&amp;</span> z[<span class="dv">2</span>] <span class="sc">&lt;</span> <span class="dv">2</span> <span class="sc">-</span> h <span class="sc">&amp;&amp;</span> v[<span class="dv">2</span>] <span class="sc">&gt;=</span> <span class="dv">2</span> <span class="sc">-</span> h) <span class="cf">break</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    z <span class="ot">&lt;-</span> v</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">duree =</span> n <span class="sc">*</span> dt, <span class="at">lapins =</span> somme[<span class="dv">1</span>] <span class="sc">/</span> n, <span class="at">renards =</span> somme[<span class="dv">2</span>] <span class="sc">/</span> n)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">sans =</span> <span class="fu">tour</span>(), <span class="at">poison =</span> <span class="fu">tour</span>(<span class="at">h =</span> .<span class="dv">5</span>, <span class="at">L =</span> <span class="fl">4.5</span>, <span class="at">R =</span> <span class="fl">1.5</span>)), <span class="dv">2</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       duree lapins renards
+sans    2.59    3.0     2.0
+poison  2.77    3.5     1.5</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">5.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dessin(a, b, c, d):</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    T, D <span class="op">=</span> a <span class="op">+</span> d, a <span class="op">*</span> d <span class="op">-</span> b <span class="op">*</span> c</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> D <span class="op">&lt;</span> <span class="dv">0</span>: <span class="cf">return</span> <span class="st">"col"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> T <span class="op">==</span> <span class="dv">0</span>: <span class="cf">return</span> <span class="st">"centre"</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    nom <span class="op">=</span> <span class="st">"noeud"</span> <span class="cf">if</span> T<span class="op">*</span>T <span class="op">&gt;</span> <span class="dv">4</span><span class="op">*</span>D <span class="cf">else</span> <span class="st">"foyer"</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> nom <span class="op">+</span> (<span class="st">", on arrive"</span> <span class="cf">if</span> T <span class="op">&lt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">", on part"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> M <span class="kw">in</span> ((<span class="op">-</span><span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="op">-</span><span class="dv">2</span>), (<span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>), (<span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>), (<span class="op">-</span><span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>)):</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(M, dessin(<span class="op">*</span>M))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="st">"../code/algerie_chomage_prix_1991_2025.csv"</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.loadtxt(f, delimiter<span class="op">=</span><span class="st">","</span>, skiprows<span class="op">=</span><span class="dv">1</span>)[:, <span class="dv">1</span>:]</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>cote <span class="op">=</span> <span class="kw">lambda</span> a, b, p: np.sign(np.linalg.det(np.array([b <span class="op">-</span> a, p <span class="op">-</span> a])))</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(X) <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i <span class="op">+</span> <span class="dv">2</span>, <span class="bu">len</span>(X) <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        a, b, p, q <span class="op">=</span> X[i], X[i<span class="op">+</span><span class="dv">1</span>], X[j], X[j<span class="op">+</span><span class="dv">1</span>]</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        n <span class="op">+=</span> cote(a, b, p) <span class="op">!=</span> cote(a, b, q) <span class="kw">and</span> cote(p, q, a) <span class="op">!=</span> cote(p, q, b)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"croisements :"</span>, n)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"corrélations :"</span>, <span class="bu">round</span>(np.corrcoef(X.T)[<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">2</span>),</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>      <span class="bu">round</span>(np.corrcoef(X[<span class="dv">9</span>:].T)[<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">2</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(-2, 1, 1, -2) noeud, on arrive
+(-1, -2, 2, -1) foyer, on arrive
+(0, -1, 1, 0) centre
+(-1, 2, 2, -1) col
+croisements : 16
+corrélations : 0.46 -0.38</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-pp-synthese" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-pp-synthese"><span class="header-section-number">5.8</span> Synthèse</h2>
+<div id="tbl-pp-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[29,30,23,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pp-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.4: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-pp-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Deux chemins se croisent-ils ?</td>
+<td style="text-align: left;">jamais</td>
+<td style="text-align: left;">deux grandeurs, et rien d’autre</td>
+<td style="text-align: left;"><a href="#prp-pp-croiser" class="quarto-xref">proposition&nbsp;<span>5.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Combien de flèches faut-il ?</td>
+<td style="text-align: left;">une par quartier</td>
+<td style="text-align: left;">lignes d’arrêt tracées</td>
+<td style="text-align: left;"><a href="#prp-pp-quartiers" class="quarto-xref">proposition&nbsp;<span>5.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quels dessins ?</td>
+<td style="text-align: left;">col, nœud, foyer, centre</td>
+<td style="text-align: left;">règle droite ; signes de <span class="math inline">\(D\)</span>, <span class="math inline">\(T\)</span></td>
+<td style="text-align: left;"><a href="#thm-pp-quatre" class="quarto-xref">théorème&nbsp;<span>5.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lapins et renards ?</td>
+<td style="text-align: left;">une boucle ; moyennes fixes</td>
+<td style="text-align: left;">aucune limite aux lapins</td>
+<td style="text-align: left;"><a href="#thm-pp-boucle" class="quarto-xref">théorème&nbsp;<span>5.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Et si l’on tue les deux ?</td>
+<td style="text-align: left;">plus de lapins, moins de renards</td>
+<td style="text-align: left;"><span class="math inline">\(0 &lt; h &lt; 2\)</span></td>
+<td style="text-align: left;"><a href="#prp-pp-poison" class="quarto-xref">proposition&nbsp;<span>5.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>À chaque endroit, une flèche. On suit les flèches, sans formule.</li>
+<li>On trace d’abord les lignes d’arrêt. Une flèche par quartier suffit.</li>
+<li>Le signe de <span class="math inline">\(D\)</span> dit s’il y a un col.&nbsp;Le signe de <span class="math inline">\(T\)</span> dit si l’on arrive.</li>
+<li>Frapper deux ennemis à la fois peut aider celui que l’on voulait détruire.</li>
+<li>Si un chemin se croise, il manque quelque chose sur la feuille.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Le bateau a tourné deux fois. Puis il s’est collé à la grosse pierre.</p>
+<p>« Comment le savais-tu ? » demande Nadia.</p>
+<p>« Je ne savais pas <strong>quand</strong> », dit Lila. « Je savais <strong>où</strong>. »</p>
+<p>Samia, elle, pense à ses oignons. La commune a proposé du poison contre les lapins. « Non merci », dit-elle. « Donnez-moi plutôt un renard. »</p>
+<p><strong>Ce qui n’est pas établi.</strong> Pour les lapins, nous avons eu de la chance : la quantité <span class="math inline">\(H\)</span> existait. En général, il n’y en a pas. Et le théorème des quatre dessins ne vaut que pour des règles droites. Pourtant, une courbe vue de très près ressemble à une droite. Alors, près d’un point fixe, peut-on remplacer la courbe par une matrice ? C’est le chapitre 6. Il dira aussi quand cette idée <strong>trompe</strong>.</p>
+</section>
+<section id="sec-pp-questions" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="sec-pp-questions"><span class="header-section-number">5.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Sur un diagramme de phase, où est le temps ?</li>
+<li>Sur la ligne d’arrêt des lapins, la flèche est-elle verticale ou horizontale ?</li>
+<li>Le déterminant est <span class="math inline">\(-1\)</span>. Faut-il calculer la trace pour savoir si l’on arrive ?</li>
+<li>Deux boucles de lapins et de renards peuvent-elles se couper ?</li>
+<li>Un insecticide tue les pucerons et les coccinelles qui les mangent. Que craindre ?</li>
+<li>Un pays passe deux fois par le même point, et prend deux routes. Que conclure ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Il n’a pas d’axe. Il est dans le mouvement du point : c’est le sens des flèches.</li>
+<li>Verticale : les lapins ne bougent pas, seuls les renards changent.</li>
+<li>Non. C’est un col : on s’enfuit, sauf sur une route.</li>
+<li>Non : par chaque point passe un seul chemin.</li>
+<li>Plus de pucerons, en moyenne. C’est le poison qui nourrit.</li>
+<li>Qu’une troisième chose compte, ou que le hasard s’en mêle. Les deux grandeurs ne suffisent pas.</li>
+</ol>
+</section>
+<section id="sec-pp-exercices" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="sec-pp-exercices"><span class="header-section-number">5.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="5.10.1">
+<h3 data-number="5.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">5.10.1</span> Démontrer</h3>
+<div id="exr-pp-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.1 (On n’arrive jamais tout à fait)</strong></span> Montrer qu’un chemin qui ne part pas d’un point fixe ne peut pas l’atteindre en un temps fini.</p>
+</div>
+<p><strong>Solution.</strong> Rester au point fixe est un chemin. S’il était atteint, deux chemins différents passeraient par ce point. La <a href="#prp-pp-croiser" class="quarto-xref">proposition&nbsp;<span>5.1</span></a> l’interdit. On s’en approche seulement.</p>
+<div id="exr-pp-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.2 (Les lapins ne deviennent pas négatifs)</strong></span> Dans le fil rouge, montrer que si <span class="math inline">\(L_0 &gt; 0\)</span> et <span class="math inline">\(R_0 &gt; 0\)</span>, on garde toujours <span class="math inline">\(L &gt; 0\)</span> et <span class="math inline">\(R &gt; 0\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Si <span class="math inline">\(R = 0\)</span> au départ, <span class="math inline">\(\dot R = 0\)</span> : l’axe du bas est fait de chemins. De même pour l’axe de gauche. Un chemin parti de l’intérieur ne peut pas les couper.</p>
+<div id="exr-pp-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.3 (Le temps à l’envers)</strong></span> On remplace <span class="math inline">\(\dot x = A\,x\)</span> par <span class="math inline">\(\dot x = -A\,x\)</span>. Que deviennent les courbes, les flèches, et les quatre dessins ?</p>
+</div>
+<p><strong>Solution.</strong> Les courbes sont les mêmes, les flèches se retournent. <span class="math inline">\(T\)</span> change de signe, <span class="math inline">\(D\)</span> ne change pas. Le col reste un col, le centre un centre. Le nœud et le foyer où l’on arrivait deviennent ceux d’où l’on part.</p>
+<div id="exr-pp-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.4 (Deux lignes d’arrêt parallèles)</strong></span> Pour <span class="math inline">\(\dot x = a\,x + b\,y\)</span> et <span class="math inline">\(\dot y = c\,x + d\,y\)</span>, montrer que les lignes d’arrêt sont confondues ou se coupent seulement en zéro. Quand sont-elles confondues ?</p>
+</div>
+<p><strong>Solution.</strong> Ce sont deux droites qui passent par zéro : <span class="math inline">\(a\,x + b\,y = 0\)</span> et <span class="math inline">\(c\,x + d\,y = 0\)</span>. Elles sont confondues si et seulement si <span class="math inline">\(a\,d - b\,c = 0\)</span> : c’est <span class="math inline">\(D = 0\)</span>, la glacière du chapitre 4, où l’on s’arrête en route.</p>
+<div id="exr-pp-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.5 (Le pré n’est pas infini)</strong></span> L’herbe manque quand il y a trop de lapins : <span class="math inline">\(\dot L = L\,(2 - R - \varepsilon\,L)\)</span>, avec <span class="math inline">\(0 &lt; \varepsilon &lt; 2/3\)</span>, et <span class="math inline">\(\dot R = R\,(L - 3)\)</span>. Trouver le point fixe <span class="math inline">\((3\,;\,R^*)\)</span>. On pose <span class="math inline">\(V = L - 3\ln L + R - R^*\ln R\)</span>. Montrer que <span class="math inline">\(\dot V = -\varepsilon\,(L - 3)^2\)</span>. Que devient la boucle ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(R^* = 2 - 3\,\varepsilon\)</span>. <span class="math inline">\(\dot V = (L - 3)(2 - R - \varepsilon L) + (R - R^*)(L - 3) = (L - 3)(2 - R^* - \varepsilon L) = -\varepsilon\,(L - 3)^2\)</span>. <span class="math inline">\(V\)</span> ne peut que descendre : à chaque tour, la boucle est plus petite. On va vers le centre. Un pré limité, et la boucle parfaite disparaît.</p>
+<div id="exr-pp-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.6 (Le col le plus simple)</strong></span> Pour <span class="math inline">\(\dot x = x\)</span> et <span class="math inline">\(\dot y = -y\)</span>, montrer que <span class="math inline">\(x\,y\)</span> ne change pas. Dessiner les chemins.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{d}{dt}(x\,y) = x\,y - x\,y = 0\)</span>. Les chemins sont des hyperboles. Seul l’axe vertical mène à zéro.</p>
+<div id="exr-pp-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.7 (Goodwin est Volterra)</strong></span> Montrer que <span class="math inline">\(H = \delta\,e - \gamma\,\ln e + \beta\,w - \alpha\,\ln w\)</span> ne change jamais dans le modèle de Goodwin.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\dot H = \bigl(\delta - \tfrac{\gamma}{e}\bigr)\,\dot e + \bigl(\beta - \tfrac{\alpha}{w}\bigr)\,\dot w = (\delta e - \gamma)(\alpha - \beta w) + (\beta w - \alpha)(\delta e - \gamma) = 0\)</span>.</p>
+<div id="exr-pp-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.8 (Dans quel sens tourne-t-on ?)</strong></span> Pour un foyer ou un centre, montrer que l’on tourne dans le sens contraire des aiguilles d’une montre si et seulement si <span class="math inline">\(c &gt; 0\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> On ne change pas de sens en route : sinon, une flèche pointerait vers zéro ou le fuirait tout droit, et il y aurait une direction propre réelle. Il suffit donc d’un point : en <span class="math inline">\((1\,;\,0)\)</span>, la flèche est <span class="math inline">\((a\,;\,c)\)</span>. Elle monte si et seulement si <span class="math inline">\(c &gt; 0\)</span>.</p>
+<div id="exr-pp-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.9 (La taille d’un tour)</strong></span> Pour un foyer, montrer que chaque tour multiplie la distance par <span class="math inline">\(e^{\pi T/\omega}\)</span>, avec <span class="math inline">\(\omega = \frac12\sqrt{4 D - T^2}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(x(t) = e^{T t/2}\,p(t)\)</span>, où <span class="math inline">\(p\)</span> se répète tous les <span class="math inline">\(2\pi/\omega\)</span>. Après un tour, on a donc multiplié par <span class="math inline">\(e^{(T/2)(2\pi/\omega)}\)</span>.</p>
+</section>
+<section id="calculer" class="level3" data-number="5.10.2">
+<h3 data-number="5.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">5.10.2</span> Calculer</h3>
+<div id="exr-pp-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.10 (D’autres flèches)</strong></span> Dans le fil rouge, calculer les flèches en <span class="math inline">\((5\,;\,2)\)</span>, <span class="math inline">\((3\,;\,4)\)</span>, <span class="math inline">\((1\,;\,2)\)</span> et <span class="math inline">\((1\,;\,1)\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\((0\,;\,4)\)</span> ; <span class="math inline">\((-6\,;\,0)\)</span> ; <span class="math inline">\((0\,;\,-4)\)</span> ; <span class="math inline">\((1\,;\,-2)\)</span>.</p>
+<div id="exr-pp-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.11 (Classer)</strong></span> Classer les dessins : (a) <span class="math inline">\(T = 3\)</span>, <span class="math inline">\(D = 2\)</span> ; (b) <span class="math inline">\(T = 1\)</span>, <span class="math inline">\(D = 4\)</span> ; (c) <span class="math inline">\(T = -5\)</span>, <span class="math inline">\(D = -1\)</span> ; (d) <span class="math inline">\(T = 0\)</span>, <span class="math inline">\(D = 9\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> (a) <span class="math inline">\(9 &gt; 8\)</span> : nœud, on part. (b) <span class="math inline">\(1 &lt; 16\)</span> : foyer, on part. (c) Col. (d) Centre ; un tour dure <span class="math inline">\(2\pi/3 = 2{,}1\)</span>.</p>
+<div id="exr-pp-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.12 (Un petit marché)</strong></span> <span class="math inline">\(\dot x = 4 - x - y\)</span> et <span class="math inline">\(\dot y = x - y\)</span>. Trouver les lignes d’arrêt, le point fixe et le dessin.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(y = 4 - x\)</span> et <span class="math inline">\(y = x\)</span> : elles se coupent en <span class="math inline">\((2\,;\,2)\)</span>. <span class="math inline">\(T = -2\)</span> et <span class="math inline">\(D = 2\)</span> : <span class="math inline">\(4 &lt; 8\)</span>, foyer, on arrive.</p>
+<div id="exr-pp-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.13 (Plus de poison)</strong></span> Le poison tue une part <span class="math inline">\(h = 1\)</span>. Que deviennent les moyennes ? Et si <span class="math inline">\(h = 2{,}5\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(4\)</span> centaines de lapins et <span class="math inline">\(1\)</span> dizaine de renards. Si <span class="math inline">\(h &gt; 2\)</span>, la proposition ne vaut plus : <span class="math inline">\(\dot L &lt; 0\)</span> toujours, et tout meurt. Un peu de poison nourrit les lapins ; beaucoup les tue.</p>
+<div id="exr-pp-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.14 (Une autre usine)</strong></span> Dans le modèle de Goodwin, <span class="math inline">\(\alpha = 0{,}35\)</span>, <span class="math inline">\(\beta = 0{,}5\)</span>, <span class="math inline">\(\delta = 1\)</span> et <span class="math inline">\(\gamma = 0{,}88\)</span>. Trouver les moyennes.</p>
+</div>
+<p><strong>Solution.</strong> Salaires : <span class="math inline">\(0{,}35/0{,}5 = 70\,\%\)</span>. Emploi : <span class="math inline">\(88\,\%\)</span>.</p>
+<div id="exr-pp-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.15 (Même boucle ?)</strong></span> <span class="math inline">\((4\,;\,2)\)</span> et <span class="math inline">\((3\,;\,1)\)</span> sont-ils sur la même boucle ? Calculer <span class="math inline">\(H\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(H(4\,;\,2) = 4 - 4{,}159 + 2 - 1{,}386 = 0{,}455\)</span>. <span class="math inline">\(H(3\,;\,1) = 3 - 3{,}296 + 1 - 0 = 0{,}704\)</span>. Non : le second est sur une boucle plus grande.</p>
+<div id="exr-pp-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.16 (Un millimètre à côté du col)</strong></span> Pour <span class="math inline">\(\dot x = -x + 2 y\)</span> et <span class="math inline">\(\dot y = 2 x - y\)</span>, on part de <span class="math inline">\((1\,;\,-0{,}9)\)</span> au lieu de <span class="math inline">\((1\,;\,-1)\)</span>. Où est-on à <span class="math inline">\(t = 4\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\((1\,;\,-0{,}9) = 0{,}05\,(1\,;\,1) + 0{,}95\,(1\,;\,-1)\)</span>. Donc <span class="math inline">\(x(4) = 0{,}05\,e^4 + 0{,}95\,e^{-12} = 2{,}73\)</span>, et <span class="math inline">\(y(4) = 2{,}73\)</span>. On est loin, et l’on s’enfuit.</p>
+<div id="exr-pp-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.17 (L’Algérie est-elle un foyer ?)</strong></span> On cherche la règle droite qui décrit le mieux les pas annuels du chômage et des prix. On trouve <span class="math inline">\(T = -0{,}256\)</span> et <span class="math inline">\(D = 0{,}0198\)</span>. Quel dessin ? Faut-il y croire ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(T^2 = 0{,}0655\)</span> et <span class="math inline">\(4 D = 0{,}0792\)</span> : foyer, on arrive, vers <span class="math inline">\(11{,}7\,\%\)</span> de chômage et <span class="math inline">\(5{,}8\,\%\)</span> de hausse des prix. Mais les deux nombres sont presque égaux : une petite erreur donnerait un nœud. Et les seize croisements disent que deux grandeurs ne suffisent pas.</p>
+<div id="exr-pp-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.18 (Pré limité)</strong></span> Dans l’exercice du pré, <span class="math inline">\(\varepsilon = 0{,}1\)</span>. Trouver le point fixe. Combien de renards a-t-on perdus ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(L = 3\)</span> et <span class="math inline">\(R^* = 1{,}7\)</span> : trois renards de moins. Les lapins, eux, ne changent pas : c’est l’appétit des renards qui fixe leur nombre.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="5.10.3">
+<h3 data-number="5.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">5.10.3</span> Sujets d’examen</h3>
+<div id="exr-pp-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.19 (Sujet A : deux épiciers)</strong></span> Deux épiciers se partagent un quartier. Leurs ventes suivent <span class="math inline">\(\dot x = 6 - 2 x - y\)</span> et <span class="math inline">\(\dot y = 6 - x - 2 y\)</span>.</p>
+<ol type="1">
+<li>Trouver les lignes d’arrêt et le point fixe.</li>
+<li>Calculer les flèches en <span class="math inline">\((0\,;\,0)\)</span>, <span class="math inline">\((4\,;\,0)\)</span>, <span class="math inline">\((0\,;\,4)\)</span> et <span class="math inline">\((4\,;\,4)\)</span>.</li>
+<li>Écrire la matrice des écarts. Quel est le dessin ?</li>
+<li>Trouver les deux directions propres. Laquelle est la plus lente ?</li>
+<li>Démontrer le théorème des quatre dessins dans le cas du col.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(y = 6 - 2 x\)</span> et <span class="math inline">\(y = 3 - x/2\)</span> : elles se coupent en <span class="math inline">\((2\,;\,2)\)</span>.</li>
+<li><span class="math inline">\((6\,;\,6)\)</span> ; <span class="math inline">\((-2\,;\,2)\)</span> ; <span class="math inline">\((2\,;\,-2)\)</span> ; <span class="math inline">\((-6\,;\,-6)\)</span>. Tout pointe vers le milieu.</li>
+<li><span class="math inline">\(\begin{pmatrix} -2 &amp; -1 \\ -1 &amp; -2 \end{pmatrix}\)</span> : <span class="math inline">\(T = -4\)</span>, <span class="math inline">\(D = 3\)</span>, <span class="math inline">\(16 &gt; 12\)</span>. Nœud, on arrive.</li>
+<li><span class="math inline">\(-3\)</span> avec <span class="math inline">\((1\,;\,1)\)</span>, et <span class="math inline">\(-1\)</span> avec <span class="math inline">\((1\,;\,-1)\)</span>. La plus lente est la seconde : la rivalité s’éteint moins vite que la crise commune.</li>
+<li>C’est la preuve du <a href="#thm-pp-quatre" class="quarto-xref">théorème&nbsp;<span>5.1</span></a>.</li>
+</ol>
+<div id="exr-pp-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.20 (Sujet B : commenter trois phrases)</strong></span> &nbsp;</p>
+<ol type="a">
+<li>« En Algérie, le chômage et l’inflation montent ensemble : la corrélation est de <span class="math inline">\(0{,}46\)</span>. » (b) « Pour protéger les récoltes, tuons tout ce qui bouge. » (c) « Les points tournent : l’économie tourne donc toute seule. »</li>
+</ol>
+<ol type="1">
+<li>Discuter (a), avec le chemin et les deux périodes.</li>
+<li>Discuter (b), avec la proposition du poison. Quand devient-elle vraie ?</li>
+<li>Discuter (c), avec Goodwin, puis avec Slutsky.</li>
+<li>Que prouvent les seize croisements ? Que ne prouvent-ils pas ?</li>
+<li>Démontrer que <span class="math inline">\(H\)</span> ne change pas pour les lapins et les renards.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li>Le nombre vient des années 1990, où les deux étaient hauts. Depuis 2000, il est de <span class="math inline">\(-0{,}38\)</span>. Une corrélation oublie l’ordre des années.</li>
+<li>Un poison modéré augmente les lapins, car il tue les renards. Au-delà de <span class="math inline">\(h = 2\)</span>, il tue aussi les lapins : la phrase devient vraie, mais il n’y a plus rien.</li>
+<li>Le modèle de Goodwin tourne sans coup venu du dehors. Mais une règle amortie, frappée par le hasard, donne aussi des tours. Voir tourner ne dit pas quel moteur tourne.</li>
+<li>Que le chômage et les prix ne décident pas seuls. Ils ne disent pas quelle est la chose qui manque, et une partie peut venir des mesures.</li>
+<li>C’est le premier point du <a href="#thm-pp-boucle" class="quarto-xref">théorème&nbsp;<span>5.2</span></a>.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-Bacaer2011" class="csl-entry" role="listitem">
+Bacaër, N. (2011). <em><span>A Short History of Mathematical Population Dynamics</span></em>. Springer. <a href="https://doi.org/10.1007/978-0-85729-115-8_13">https://doi.org/10.1007/978-0-85729-115-8_13</a>
+</div>
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-BarralesEtAl2022" class="csl-entry" role="listitem">
+Barrales-Ruiz, J., Mendieta-Muñoz, I., Rada, C., Tavani, D., et Arnim, R. von. (2022). <span>The Distributive Cycle: Evidence and Current Debates</span>. <em>Journal of Economic Surveys</em>, <em>36</em>(2), 468‑503. <a href="https://doi.org/10.1111/joes.12432">https://doi.org/10.1111/joes.12432</a>
+</div>
+<div id="ref-Goodwin1967" class="csl-entry" role="listitem">
+Goodwin, R. M. (1967). <span>A Growth Cycle</span>. Dans <em><span>Socialism, Capitalism and Economic Growth</span></em>. Cambridge University Press.
+</div>
+<div id="ref-MacTutorVolterra" class="csl-entry" role="listitem">
+O’Connor, J. J., et Robertson, E. F. (2026). <em><span>Vito Volterra</span></em>. MacTutor, Université de St Andrews, page consultée en 2026. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Volterra/">https://mathshistory.st-andrews.ac.uk/Biographies/Volterra/</a>
+</div>
+<div id="ref-Phillips1958" class="csl-entry" role="listitem">
+Phillips, A. W. (1958). <span>The Relation Between Unemployment and the Rate of Change of Money Wage Rates in the United Kingdom, 1861–1957</span>. <em>Economica</em>, <em>25</em>(100), 283‑299. <a href="https://doi.org/10.1111/j.1468-0335.1958.tb00003.x">https://doi.org/10.1111/j.1468-0335.1958.tb00003.x</a>
+</div>
+<div id="ref-Poincare1881" class="csl-entry" role="listitem">
+Poincaré, H. (1881). <span>Mémoire sur les courbes définies par une équation différentielle</span>. <em>Journal de mathématiques pures et appliquées, série 3</em>, <em>7</em>, 375‑422. <a href="https://www.numdam.org/item/JMPA_1881_3_7__375_0/">https://www.numdam.org/item/JMPA_1881_3_7__375_0/</a>
+</div>
+<div id="ref-Volterra1926" class="csl-entry" role="listitem">
+Volterra, V. (1926). <span>Fluctuations in the Abundance of a Species Considered Mathematically</span>. <em>Nature</em>, <em>118</em>, 558‑560.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

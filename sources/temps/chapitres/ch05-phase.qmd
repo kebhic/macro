@@ -1,0 +1,962 @@
+# Diagrammes de phase {#sec-pp}
+
+::: {.epigraphe}
+« Le bateau de papier ne connaît pas la rivière. Mais à chaque endroit, l'eau lui dit par où aller. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le bateau de Lila {#ouverture-pp .unnumbered}
+
+Lila a plié un bateau dans une page de cahier. Elle le pose sur la rivière.
+
+« Où sera-t-il dans dix minutes ? » demande Karim.
+
+Nadia sort son carnet. Elle veut écrire l'équation de l'eau. Il y a des pierres, des tourbillons, une branche. Au bout d'une page, elle s'arrête.
+
+Lila n'a pas de carnet. Elle regarde l'eau. « Ici, elle va vers la gauche. Là-bas, elle tourne. Et près de la grosse pierre, elle ne bouge plus. Il va tourner, puis il ira se coller à la pierre. »
+
+> **Peut-on savoir où l'on va, sans calculer où l'on est ?**
+
+La réponse courte : oui, avec un dessin. On ne calcule pas le chemin. On dessine une petite **flèche** à chaque endroit, et l'on suit les flèches. On perd la date exacte. On garde l'essentiel : où l'on finit, et si l'on tourne. Cette idée a un nom : le **diagramme de phase**.
+
+::: {.enonce titre="Le fil rouge"}
+**Les lapins et les renards.** Autour du village, des lapins mangent les oignons de Samia. Des renards mangent les lapins. On note $L$ les lapins (en centaines) et $R$ les renards (en dizaines). Par an :
+$$\dot L = L\,(2 - R), \qquad \dot R = R\,(L - 3) .$$
+Sans renard, les lapins se multiplient. Sans lapin, les renards meurent de faim.
+
+Ces nombres sont **fictifs**. La @sec-pp-algerie emploie le chômage et les prix de l'Algérie, de 1991 à 2025.
+:::
+
+**Ce que l'on sait déjà.** Au chapitre 4, une matrice donne une formule. Mais ici, les lapins sont **multipliés** par les renards : la règle est courbe. Il n'y a plus de matrice, et plus de formule simple.
+
+**Les moyens du chapitre.** Un crayon, une feuille quadrillée, et le signe d'un nombre.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-pp-carte donne le plan.
+
+::: {#fig-pp-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faLocationArrow\\[2pt]
+        \textbf{\ref*{sec-pp-fleches} Les flèches}\\ un champ,\\ des chemins};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faPlus\\[2pt]
+        \textbf{\ref*{sec-pp-arret} Les arrêts}\\ deux lignes,\\ quatre quartiers};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faThLarge\\[2pt]
+        \textbf{\ref*{sec-pp-quatre} Quatre dessins}\\ nœud, foyer,\\ centre, col};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faPaw\\[2pt]
+        \textbf{\ref*{sec-pp-lapins} La boucle}\\ et le poison\\ qui nourrit};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faHardHat\\[2pt]
+        \textbf{\ref*{sec-pp-emploi} L'emploi}\\ les salaires\\ sont des renards};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faMapMarked*\\[2pt]
+        \textbf{\ref*{sec-pp-algerie} Algérie}\\ chômage\\ et prix};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-pp-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-pp-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'un bateau de papier à un pays.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1881" lieu="Paris"}
+Henri Poincaré renonce à la formule. Il regarde la **forme** des chemins, et donne des noms aux dessins : des nœuds, des foyers, des centres, des cols [@Poincare1881].
+:::
+
+::: {.jalon an="1920" lieu="Baltimore"}
+Alfred Lotka étudie des mangeurs et des mangés. Il trouve qu'ils peuvent monter et descendre **toujours** [@Bacaer2011].
+:::
+
+::: {.jalon an="1926" lieu="Rome"}
+Vito Volterra arrive aux mêmes équations. Il cherche à comprendre des **poissons** [@Volterra1926].
+:::
+
+::: {.jalon an="1958" lieu="Londres"}
+Bill Phillips met le chômage sur un axe, les salaires sur l'autre, et place un point par année [@Phillips1958].
+:::
+
+::: {.jalon an="1967" lieu="Cambridge"}
+Richard Goodwin lit Volterra, et remplace les lapins par l'**emploi**, les renards par les salaires [@Goodwin1967].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Les flèches : un champ, des chemins {#sec-pp-fleches}
+
+### Une feuille au lieu d'une horloge
+
+Jusqu'ici, on mettait le temps en bas, et la grandeur en haut. Changeons. On met les **lapins** en bas, et les **renards** en haut. Un point de la feuille, c'est tout l'état de la campagne à un instant. Le temps n'a plus d'axe. Il devient le **mouvement** du point.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#def-pp-plan}
+## Plan de phase, champ, chemin
+
+On suppose $\dot x = f(x, y)$ et $\dot y = g(x, y)$. Le **plan de phase** est la feuille des points $(x\,;\,y)$. Le **champ** pose en chaque point une flèche $(f\,;\,g)$ : la vitesse. Un **chemin** est une courbe qui suit les flèches. Un **point fixe** est un point où la flèche est nulle.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#exm-pp-fleches}
+## Quatre flèches à la main
+
+(Le fil rouge.) Calculer la flèche en $(4\,;\,2)$, $(3\,;\,3)$, $(2\,;\,2)$ et $(3\,;\,1)$.
+:::
+
+**Résolution.**
+
+| Point | $\dot L = L\,(2 - R)$ | $\dot R = R\,(L - 3)$ | La flèche va... |
+|:--|:--|:--|:--|
+| $(4\,;\,2)$ | $4 \times 0 = 0$ | $2 \times 1 = 2$ | vers le haut |
+| $(3\,;\,3)$ | $3 \times (-1) = -3$ | $3 \times 0 = 0$ | vers la gauche |
+| $(2\,;\,2)$ | $2 \times 0 = 0$ | $2 \times (-1) = -2$ | vers le bas |
+| $(3\,;\,1)$ | $3 \times 1 = 3$ | $1 \times 0 = 0$ | vers la droite |
+
+: Quatre points autour de $(3\,;\,2)$ {#tbl-pp-fleches tbl-colwidths="[16,30,30,24]"}
+
+**Résultat.** À droite, on monte. En haut, on va à gauche. À gauche, on descend. En bas, on va à droite. On **tourne** ! Quatre petites multiplications ont suffi. Et l'on n'a résolu aucune équation.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#prp-pp-croiser}
+## Deux chemins ne se croisent jamais
+
+On suppose $f$ et $g$ assez régulières : la flèche ne change pas plus vite que $K$ fois la distance. Alors par chaque point passe **un seul** chemin.
+:::
+
+::: {.proof}
+Soient deux chemins $u$ et $v$ qui passent par le même point. La règle ne dépend pas de l'heure : on peut régler les deux horloges pour qu'ils y soient ensemble, à l'instant $0$. On suit le carré de leur distance, $d = |u - v|^2$. Sa vitesse est $2\,(u - v)\cdot(\dot u - \dot v)$, donc $\dot d \leq 2 K\,d$. Alors $d\,e^{-2 K t}$ a une dérivée négative ou nulle : il ne monte pas. Il part de zéro, et n'est jamais négatif. Il reste donc nul : $u = v$ après l'instant $0$. En faisant tourner le temps à l'envers, on a la même chose avant.
+:::
+
+L'idée est celle du bateau. À un endroit, il n'y a qu'**une** flèche. Deux bateaux qui passent au même endroit suivent donc la même route. Retenez cette phrase : elle va nous apprendre quelque chose sur l'Algérie.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Les arrêts : deux lignes, quatre quartiers {#sec-pp-arret}
+
+### Là où une seule grandeur s'arrête
+
+Dessiner cent flèches est long. Il y a plus malin. On cherche les endroits où **une** des deux grandeurs ne bouge pas.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#def-pp-arret}
+## Ligne d'arrêt
+
+La **ligne d'arrêt** de $x$ est l'ensemble des points où $\dot x = 0$ : la flèche y est verticale. Celle de $y$ est l'ensemble des points où $\dot y = 0$ : la flèche y est horizontale. Là où les deux se coupent, tout s'arrête : c'est un point fixe.
+:::
+
+Pour les lapins : $L\,(2 - R) = 0$ quand $R = 2$. Pour les renards : $R\,(L - 3) = 0$ quand $L = 3$. Deux lignes droites, qui se coupent en $(3\,;\,2)$. Trois cents lapins et vingt renards : là, plus rien ne change.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#prp-pp-quartiers}
+## Une flèche par quartier
+
+On suppose $f$ et $g$ continues. Dans un quartier de la feuille que les lignes d'arrêt ne coupent pas, le signe de $\dot x$ et celui de $\dot y$ ne changent pas. Il suffit donc de calculer **une** flèche par quartier.
+:::
+
+::: {.proof}
+On prend deux points du même quartier, et une route qui les relie sans en sortir. Le long de cette route, $f$ est continue. Si elle changeait de signe, elle passerait par zéro : on aurait croisé une ligne d'arrêt. De même pour $g$.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#fig-pp-champ fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.55cm, y=1.25cm, font=\small]
+  \draw[axe] (0,0) -- (6.9,0) node[right] {lapins $L$}; \draw[axe] (0,0) -- (0,4.6) node[right, xshift=1mm] {les renards $R$};
+  \foreach \v in {1,2,3,4,5,6} \node[below] at (\v,0) {$\v$}; \foreach \v in {1,2,3,4} \node[left] at (0,\v) {$\v$};
+  \draw[orangeA, line width=1.2pt] (0,2) -- (6.5,2) node[right] {$\dot L = 0$}; \draw[tealA, line width=1.2pt] (3,0) -- (3,4.3) node[above] {$\dot R = 0$};
+  \draw[->, grisA!80!black, line width=0.6pt] (0.66,0.58) -- (0.84,0.42);
+  \draw[->, grisA!80!black, line width=0.6pt] (0.71,1.11) -- (0.79,0.89);
+  \draw[->, grisA!80!black, line width=0.6pt] (0.73,1.62) -- (0.77,1.38);
+  \draw[->, grisA!80!black, line width=0.6pt] (0.75,2.13) -- (0.75,1.87);
+  \draw[->, grisA!80!black, line width=0.6pt] (0.76,2.64) -- (0.74,2.36);
+  \draw[->, grisA!80!black, line width=0.6pt] (0.77,3.14) -- (0.73,2.86);
+  \draw[->, grisA!80!black, line width=0.6pt] (0.78,3.65) -- (0.72,3.35);
+  \draw[->, grisA!80!black, line width=0.6pt] (0.78,4.16) -- (0.72,3.84);
+  \draw[->, grisA!80!black, line width=0.6pt] (1.37,0.54) -- (1.63,0.46);
+  \draw[->, grisA!80!black, line width=0.6pt] (1.40,1.08) -- (1.60,0.92);
+  \draw[->, grisA!80!black, line width=0.6pt] (1.46,1.61) -- (1.54,1.39);
+  \draw[->, grisA!80!black, line width=0.6pt] (1.50,2.12) -- (1.50,1.88);
+  \draw[->, grisA!80!black, line width=0.6pt] (1.53,2.62) -- (1.47,2.38);
+  \draw[->, grisA!80!black, line width=0.6pt] (1.55,3.12) -- (1.45,2.88);
+  \draw[->, grisA!80!black, line width=0.6pt] (1.57,3.63) -- (1.43,3.37);
+  \draw[->, grisA!80!black, line width=0.6pt] (1.58,4.13) -- (1.42,3.87);
+  \draw[->, grisA!80!black, line width=0.6pt] (2.10,0.51) -- (2.40,0.49);
+  \draw[->, grisA!80!black, line width=0.6pt] (2.12,1.04) -- (2.38,0.96);
+  \draw[->, grisA!80!black, line width=0.6pt] (2.16,1.58) -- (2.34,1.42);
+  \draw[->, grisA!80!black, line width=0.6pt] (2.25,2.11) -- (2.25,1.89);
+  \draw[->, grisA!80!black, line width=0.6pt] (2.32,2.60) -- (2.18,2.40);
+  \draw[->, grisA!80!black, line width=0.6pt] (2.36,3.08) -- (2.14,2.92);
+  \draw[->, grisA!80!black, line width=0.6pt] (2.38,3.58) -- (2.12,3.42);
+  \draw[->, grisA!80!black, line width=0.6pt] (2.39,4.07) -- (2.11,3.93);
+  \draw[->, grisA!80!black, line width=0.6pt] (2.84,0.50) -- (3.16,0.50);
+  \draw[->, grisA!80!black, line width=0.6pt] (2.85,1.00) -- (3.15,1.00);
+  \draw[->, grisA!80!black, line width=0.6pt] (2.87,1.50) -- (3.13,1.50);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.13,2.50) -- (2.87,2.50);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.15,3.00) -- (2.85,3.00);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.16,3.50) -- (2.84,3.50);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.17,4.00) -- (2.83,4.00);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.58,0.49) -- (3.92,0.51);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.60,0.98) -- (3.90,1.02);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.63,1.44) -- (3.87,1.56);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.75,1.89) -- (3.75,2.11);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.85,2.42) -- (3.65,2.58);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.89,2.93) -- (3.61,3.07);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.91,3.44) -- (3.59,3.56);
+  \draw[->, grisA!80!black, line width=0.6pt] (3.93,3.94) -- (3.57,4.06);
+  \draw[->, grisA!80!black, line width=0.6pt] (4.32,0.48) -- (4.68,0.52);
+  \draw[->, grisA!80!black, line width=0.6pt] (4.35,0.96) -- (4.65,1.04);
+  \draw[->, grisA!80!black, line width=0.6pt] (4.39,1.42) -- (4.61,1.58);
+  \draw[->, grisA!80!black, line width=0.6pt] (4.50,1.88) -- (4.50,2.12);
+  \draw[->, grisA!80!black, line width=0.6pt] (4.58,2.39) -- (4.42,2.61);
+  \draw[->, grisA!80!black, line width=0.6pt] (4.63,2.90) -- (4.37,3.10);
+  \draw[->, grisA!80!black, line width=0.6pt] (4.66,3.40) -- (4.34,3.60);
+  \draw[->, grisA!80!black, line width=0.6pt] (4.67,3.91) -- (4.33,4.09);
+  \draw[->, grisA!80!black, line width=0.6pt] (5.06,0.48) -- (5.44,0.52);
+  \draw[->, grisA!80!black, line width=0.6pt] (5.09,0.95) -- (5.41,1.05);
+  \draw[->, grisA!80!black, line width=0.6pt] (5.15,1.40) -- (5.35,1.60);
+  \draw[->, grisA!80!black, line width=0.6pt] (5.25,1.87) -- (5.25,2.13);
+  \draw[->, grisA!80!black, line width=0.6pt] (5.32,2.37) -- (5.18,2.63);
+  \draw[->, grisA!80!black, line width=0.6pt] (5.37,2.88) -- (5.13,3.12);
+  \draw[->, grisA!80!black, line width=0.6pt] (5.39,3.39) -- (5.11,3.61);
+  \draw[->, grisA!80!black, line width=0.6pt] (5.40,3.90) -- (5.10,4.10);
+  \draw[->, grisA!80!black, line width=0.6pt] (5.80,0.47) -- (6.20,0.53);
+  \draw[->, grisA!80!black, line width=0.6pt] (5.84,0.94) -- (6.16,1.06);
+  \draw[->, grisA!80!black, line width=0.6pt] (5.91,1.39) -- (6.09,1.61);
+  \draw[->, grisA!80!black, line width=0.6pt] (6.00,1.86) -- (6.00,2.14);
+  \draw[->, grisA!80!black, line width=0.6pt] (6.07,2.36) -- (5.93,2.64);
+  \draw[->, grisA!80!black, line width=0.6pt] (6.11,2.87) -- (5.89,3.13);
+  \draw[->, grisA!80!black, line width=0.6pt] (6.13,3.38) -- (5.87,3.62);
+  \draw[->, grisA!80!black, line width=0.6pt] (6.14,3.89) -- (5.86,4.11);
+
+  \fill[rougeA] (3,2) circle (3pt);
+\end{tikzpicture}
+```
+
+Le champ des lapins et des renards. Les deux lignes d'arrêt coupent la feuille en quatre quartiers. Dans chacun, toutes les flèches vont du même côté.
+
+:::
+
+On lit le dessin comme une histoire. En bas à droite : beaucoup de lapins, peu de renards. Les deux augmentent. En haut à droite : trop de renards, les lapins diminuent. En haut à gauche : plus rien à manger, les renards meurent. En bas à gauche : la paix revient, les lapins aussi. Puis on recommence.
+
+Mais le dessin laisse un doute. On tourne, c'est sûr. Revient-on **exactement** au même point ? Ou bien s'approche-t-on du centre, comme l'eau d'un évier ? Pour le savoir, il faut d'abord apprendre les dessins possibles.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Quatre dessins, deux nombres {#sec-pp-quatre}
+
+### Quand la règle est droite
+
+Revenons un moment aux systèmes du chapitre 4, $\dot x = A\,x$. Là, on sait tout. Et il n'y a presque que **quatre** dessins possibles. La trace $T$ et le déterminant $D$ suffisent pour choisir.
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+::: {#thm-pp-quatre}
+## Les quatre dessins
+
+On suppose $D \neq 0$ et $T^2 \neq 4 D$. Le dessin de $\dot x = A\,x$ autour de zéro est :
+
+1. un **col** si $D < 0$ : une seule route mène au centre, toutes les autres s'enfuient ;
+2. un **nœud** si $D > 0$ et $T^2 > 4 D$ : on arrive, ou l'on part, sans tourner ;
+3. un **foyer** si $T^2 < 4 D$ et $T \neq 0$ : on tourne en s'approchant, ou en s'éloignant ;
+4. un **centre** si $T = 0$ et $D > 0$ : on tourne, et l'on revient au point de départ.
+
+Pour le nœud et le foyer, on arrive si $T < 0$, et l'on part si $T > 0$.
+:::
+
+::: {.proof}
+Les valeurs propres sont $\frac12\bigl(T \pm \sqrt{T^2 - 4 D}\bigr)$, et leur produit est $D$. On emploie la formule du chapitre 4 : $x(t) = c_1\,e^{\lambda_1 t}\,v_1 + c_2\,e^{\lambda_2 t}\,v_2$.
+
+*Col.* Si $D < 0$, elles sont réelles et de signes contraires, $\lambda_2 < 0 < \lambda_1$. On va vers zéro si et seulement si $c_1 = 0$, c'est-à-dire si l'on part de la droite de $v_2$.
+
+*Nœud.* Si $D > 0$ et $T^2 > 4 D$, elles sont réelles, de même signe : celui de $T$. Les deux exponentielles s'éteignent, ou grandissent, sans jamais osciller.
+
+*Foyer et centre.* Si $T^2 < 4 D$, elles valent $\frac{T}{2} \pm i\,\omega$, avec $\omega = \frac12\sqrt{4 D - T^2} > 0$. Alors $x(t)$ est le produit de $e^{T t/2}$ et d'une fonction qui se répète tous les $2\pi/\omega$. Si $T = 0$, il ne reste que la répétition : le chemin est une boucle. Sinon, la taille de chaque tour est multipliée par $e^{\pi T/\omega}$ : plus petite si $T < 0$, plus grande si $T > 0$.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#fig-pp-quatre fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.92cm, y=0.92cm, font=\small]
+  \begin{scope}[shift={(0.00,0)}]
+    \node at (0,2.05) {Le nœud}; \draw[axe] (-1.7,0) -- (1.7,0); \draw[axe] (0,-1.7) -- (0,1.7);
+    \draw[bleuA, line width=1pt] (1.60,0.40) -- (1.35,0.46) -- (1.15,0.49) -- (0.98,0.50) -- (0.85,0.49) -- (0.74,0.47) -- (0.65,0.45) -- (0.57,0.42) -- (0.50,0.39) -- (0.45,0.37) -- (0.40,0.34) -- (0.36,0.31) -- (0.32,0.28) -- (0.28,0.26) -- (0.26,0.24) -- (0.23,0.22) -- (0.21,0.20) -- (0.19,0.18) -- (0.17,0.16) -- (0.15,0.15) -- (0.14,0.13) -- (0.12,0.12) -- (0.11,0.11) -- (0.10,0.10) -- (0.09,0.09) -- (0.08,0.08) -- (0.07,0.07) -- (0.07,0.07) -- (0.06,0.06) -- (0.06,0.05) -- (0.05,0.05) -- (0.05,0.04) -- (0.04,0.04) -- (0.04,0.04) -- (0.03,0.03) -- (0.03,0.03) -- (0.03,0.03) -- (0.02,0.02) -- (0.02,0.02) -- (0.02,0.02) -- (0.02,0.02); \draw[->, bleuA, line width=1pt] (0.398,0.338) -- (0.371,0.322);
+    \draw[bleuA, line width=1pt] (0.30,1.60) -- (0.38,1.34) -- (0.42,1.13) -- (0.44,0.97) -- (0.44,0.83) -- (0.43,0.72) -- (0.41,0.63) -- (0.39,0.55) -- (0.37,0.49) -- (0.34,0.43) -- (0.32,0.38) -- (0.29,0.34) -- (0.27,0.30) -- (0.25,0.27) -- (0.22,0.24) -- (0.20,0.22) -- (0.19,0.20) -- (0.17,0.18) -- (0.15,0.16) -- (0.14,0.14) -- (0.13,0.13) -- (0.12,0.12) -- (0.10,0.11) -- (0.09,0.10) -- (0.09,0.09) -- (0.08,0.08) -- (0.07,0.07) -- (0.06,0.06) -- (0.06,0.06) -- (0.05,0.05) -- (0.05,0.05) -- (0.04,0.04) -- (0.04,0.04) -- (0.04,0.04) -- (0.03,0.03) -- (0.03,0.03) -- (0.03,0.03) -- (0.02,0.02) -- (0.02,0.02) -- (0.02,0.02) -- (0.02,0.02); \draw[->, bleuA, line width=1pt] (0.317,0.382) -- (0.302,0.356);
+    \draw[bleuA, line width=1pt] (-1.60,-0.40) -- (-1.35,-0.46) -- (-1.15,-0.49) -- (-0.98,-0.50) -- (-0.85,-0.49) -- (-0.74,-0.47) -- (-0.65,-0.45) -- (-0.57,-0.42) -- (-0.50,-0.39) -- (-0.45,-0.37) -- (-0.40,-0.34) -- (-0.36,-0.31) -- (-0.32,-0.28) -- (-0.28,-0.26) -- (-0.26,-0.24) -- (-0.23,-0.22) -- (-0.21,-0.20) -- (-0.19,-0.18) -- (-0.17,-0.16) -- (-0.15,-0.15) -- (-0.14,-0.13) -- (-0.12,-0.12) -- (-0.11,-0.11) -- (-0.10,-0.10) -- (-0.09,-0.09) -- (-0.08,-0.08) -- (-0.07,-0.07) -- (-0.07,-0.07) -- (-0.06,-0.06) -- (-0.06,-0.05) -- (-0.05,-0.05) -- (-0.05,-0.04) -- (-0.04,-0.04) -- (-0.04,-0.04) -- (-0.03,-0.03) -- (-0.03,-0.03) -- (-0.03,-0.03) -- (-0.02,-0.02) -- (-0.02,-0.02) -- (-0.02,-0.02) -- (-0.02,-0.02); \draw[->, bleuA, line width=1pt] (-0.398,-0.338) -- (-0.371,-0.322);
+    \draw[bleuA, line width=1pt] (-0.30,-1.60) -- (-0.38,-1.34) -- (-0.42,-1.13) -- (-0.44,-0.97) -- (-0.44,-0.83) -- (-0.43,-0.72) -- (-0.41,-0.63) -- (-0.39,-0.55) -- (-0.37,-0.49) -- (-0.34,-0.43) -- (-0.32,-0.38) -- (-0.29,-0.34) -- (-0.27,-0.30) -- (-0.25,-0.27) -- (-0.22,-0.24) -- (-0.20,-0.22) -- (-0.19,-0.20) -- (-0.17,-0.18) -- (-0.15,-0.16) -- (-0.14,-0.14) -- (-0.13,-0.13) -- (-0.12,-0.12) -- (-0.10,-0.11) -- (-0.09,-0.10) -- (-0.09,-0.09) -- (-0.08,-0.08) -- (-0.07,-0.07) -- (-0.06,-0.06) -- (-0.06,-0.06) -- (-0.05,-0.05) -- (-0.05,-0.05) -- (-0.04,-0.04) -- (-0.04,-0.04) -- (-0.04,-0.04) -- (-0.03,-0.03) -- (-0.03,-0.03) -- (-0.03,-0.03) -- (-0.02,-0.02) -- (-0.02,-0.02) -- (-0.02,-0.02) -- (-0.02,-0.02); \draw[->, bleuA, line width=1pt] (-0.317,-0.382) -- (-0.302,-0.356);
+    \draw[bleuA, line width=1pt] (1.50,-1.20) -- (1.14,-0.86) -- (0.86,-0.62) -- (0.66,-0.44) -- (0.51,-0.31) -- (0.39,-0.21) -- (0.31,-0.14) -- (0.24,-0.09) -- (0.19,-0.06) -- (0.15,-0.03) -- (0.12,-0.01) -- (0.10,0.00) -- (0.08,0.01) -- (0.07,0.01) -- (0.06,0.02) -- (0.05,0.02) -- (0.04,0.02) -- (0.04,0.02) -- (0.03,0.02) -- (0.03,0.02) -- (0.02,0.02) -- (0.02,0.02) -- (0.02,0.01) -- (0.02,0.01) -- (0.01,0.01) -- (0.01,0.01) -- (0.01,0.01) -- (0.01,0.01) -- (0.01,0.01) -- (0.01,0.01) -- (0.01,0.01) -- (0.01,0.01) -- (0.01,0.01) -- (0.01,0.01) -- (0.01,0.00) -- (0.00,0.00) -- (0.00,0.00) -- (0.00,0.00) -- (0.00,0.00) -- (0.00,0.00) -- (0.00,0.00); \draw[->, bleuA, line width=1pt] (0.122,-0.012) -- (0.108,-0.004);
+    \draw[bleuA, line width=1pt] (-1.50,1.20) -- (-1.14,0.86) -- (-0.86,0.62) -- (-0.66,0.44) -- (-0.51,0.31) -- (-0.39,0.21) -- (-0.31,0.14) -- (-0.24,0.09) -- (-0.19,0.06) -- (-0.15,0.03) -- (-0.12,0.01) -- (-0.10,-0.00) -- (-0.08,-0.01) -- (-0.07,-0.01) -- (-0.06,-0.02) -- (-0.05,-0.02) -- (-0.04,-0.02) -- (-0.04,-0.02) -- (-0.03,-0.02) -- (-0.03,-0.02) -- (-0.02,-0.02) -- (-0.02,-0.02) -- (-0.02,-0.01) -- (-0.02,-0.01) -- (-0.01,-0.01) -- (-0.01,-0.01) -- (-0.01,-0.01) -- (-0.01,-0.01) -- (-0.01,-0.01) -- (-0.01,-0.01) -- (-0.01,-0.01) -- (-0.01,-0.01) -- (-0.01,-0.01) -- (-0.01,-0.01) -- (-0.01,-0.00) -- (-0.00,-0.00) -- (-0.00,-0.00) -- (-0.00,-0.00) -- (-0.00,-0.00) -- (-0.00,-0.00) -- (-0.00,-0.00); \draw[->, bleuA, line width=1pt] (-0.122,0.012) -- (-0.108,0.004);
+    \fill (0,0) circle (1.6pt);
+  \end{scope}
+  \begin{scope}[shift={(3.80,0)}]
+    \node at (0,2.05) {Le foyer}; \draw[axe] (-1.7,0) -- (1.7,0); \draw[axe] (0,-1.7) -- (0,1.7);
+    \draw[bleuA, line width=1pt] (1.60,0.00) -- (1.50,0.30) -- (1.35,0.57) -- (1.15,0.79) -- (0.93,0.96) -- (0.69,1.08) -- (0.44,1.14) -- (0.20,1.15) -- (-0.03,1.12) -- (-0.24,1.04) -- (-0.42,0.93) -- (-0.57,0.79) -- (-0.69,0.63) -- (-0.76,0.46) -- (-0.80,0.29) -- (-0.81,0.11) -- (-0.78,-0.05) -- (-0.72,-0.19) -- (-0.64,-0.31) -- (-0.54,-0.42) -- (-0.43,-0.49) -- (-0.30,-0.54) -- (-0.18,-0.57) -- (-0.06,-0.56) -- (0.05,-0.54) -- (0.15,-0.50) -- (0.23,-0.44) -- (0.30,-0.37) -- (0.35,-0.29) -- (0.38,-0.20) -- (0.40,-0.12) -- (0.40,-0.03) -- (0.38,0.04) -- (0.34,0.11) -- (0.30,0.17) -- (0.25,0.22) -- (0.19,0.25) -- (0.13,0.27) -- (0.07,0.28) -- (0.01,0.28) -- (-0.04,0.26) -- (-0.09,0.24) -- (-0.13,0.21) -- (-0.16,0.17) -- (-0.18,0.13) -- (-0.19,0.09) -- (-0.20,0.05) -- (-0.19,0.00) -- (-0.18,-0.03) -- (-0.16,-0.06) -- (-0.14,-0.09) -- (-0.12,-0.11) -- (-0.09,-0.13) -- (-0.06,-0.14) -- (-0.03,-0.14) -- (0.00,-0.13) -- (0.03,-0.13) -- (0.05,-0.11) -- (0.07,-0.10) -- (0.08,-0.08) -- (0.09,-0.06) -- (0.10,-0.04) -- (0.10,-0.02) -- (0.09,0.00) -- (0.09,0.02) -- (0.08,0.04) -- (0.07,0.05) -- (0.05,0.06) -- (0.04,0.06) -- (0.02,0.07) -- (0.01,0.07); \draw[->, bleuA, line width=1pt] (0.836,1.012) -- (0.690,1.075);
+    \draw[bleuA, line width=1pt] (-1.60,0.00) -- (-1.50,-0.30) -- (-1.35,-0.57) -- (-1.15,-0.79) -- (-0.93,-0.96) -- (-0.69,-1.08) -- (-0.44,-1.14) -- (-0.20,-1.15) -- (0.03,-1.12) -- (0.24,-1.04) -- (0.42,-0.93) -- (0.57,-0.79) -- (0.69,-0.63) -- (0.76,-0.46) -- (0.80,-0.29) -- (0.81,-0.11) -- (0.78,0.05) -- (0.72,0.19) -- (0.64,0.31) -- (0.54,0.42) -- (0.43,0.49) -- (0.30,0.54) -- (0.18,0.57) -- (0.06,0.56) -- (-0.05,0.54) -- (-0.15,0.50) -- (-0.23,0.44) -- (-0.30,0.37) -- (-0.35,0.29) -- (-0.38,0.20) -- (-0.40,0.12) -- (-0.40,0.03) -- (-0.38,-0.04) -- (-0.34,-0.11) -- (-0.30,-0.17) -- (-0.25,-0.22) -- (-0.19,-0.25) -- (-0.13,-0.27) -- (-0.07,-0.28) -- (-0.01,-0.28) -- (0.04,-0.26) -- (0.09,-0.24) -- (0.13,-0.21) -- (0.16,-0.17) -- (0.18,-0.13) -- (0.19,-0.09) -- (0.20,-0.05) -- (0.19,-0.00) -- (0.18,0.03) -- (0.16,0.06) -- (0.14,0.09) -- (0.12,0.11) -- (0.09,0.13) -- (0.06,0.14) -- (0.03,0.14) -- (-0.00,0.13) -- (-0.03,0.13) -- (-0.05,0.11) -- (-0.07,0.10) -- (-0.08,0.08) -- (-0.09,0.06) -- (-0.10,0.04) -- (-0.10,0.02) -- (-0.09,-0.00) -- (-0.09,-0.02) -- (-0.08,-0.04) -- (-0.07,-0.05) -- (-0.05,-0.06) -- (-0.04,-0.06) -- (-0.02,-0.07) -- (-0.01,-0.07); \draw[->, bleuA, line width=1pt] (-0.836,-1.012) -- (-0.690,-1.075);
+    \fill (0,0) circle (1.6pt);
+  \end{scope}
+  \begin{scope}[shift={(7.60,0)}]
+    \node at (0,2.05) {Le centre}; \draw[axe] (-1.7,0) -- (1.7,0); \draw[axe] (0,-1.7) -- (0,1.7);
+    \draw[bleuA, line width=1pt] (0.60,0.00) -- (0.60,0.06) -- (0.59,0.12) -- (0.57,0.18) -- (0.55,0.23) -- (0.53,0.29) -- (0.50,0.34) -- (0.46,0.39) -- (0.42,0.43) -- (0.37,0.47) -- (0.32,0.50) -- (0.27,0.53) -- (0.22,0.56) -- (0.16,0.58) -- (0.10,0.59) -- (0.04,0.60) -- (-0.02,0.60) -- (-0.08,0.59) -- (-0.14,0.58) -- (-0.19,0.57) -- (-0.25,0.55) -- (-0.30,0.52) -- (-0.35,0.49) -- (-0.40,0.45) -- (-0.44,0.41) -- (-0.48,0.36) -- (-0.51,0.31) -- (-0.54,0.26) -- (-0.57,0.20) -- (-0.58,0.14) -- (-0.59,0.08) -- (-0.60,0.02) -- (-0.60,-0.04) -- (-0.59,-0.09) -- (-0.58,-0.15) -- (-0.56,-0.21) -- (-0.54,-0.27) -- (-0.51,-0.32) -- (-0.47,-0.37) -- (-0.44,-0.41) -- (-0.39,-0.45) -- (-0.34,-0.49) -- (-0.29,-0.52) -- (-0.24,-0.55) -- (-0.18,-0.57) -- (-0.13,-0.59) -- (-0.07,-0.60) -- (-0.01,-0.60) -- (0.05,-0.60) -- (0.11,-0.59) -- (0.17,-0.58) -- (0.23,-0.56) -- (0.28,-0.53) -- (0.33,-0.50) -- (0.38,-0.46) -- (0.43,-0.42) -- (0.47,-0.38) -- (0.50,-0.33) -- (0.53,-0.28) -- (0.56,-0.22) -- (0.58,-0.17) -- (0.59,-0.11) -- (0.60,-0.05) -- (0.60,0.01); \draw[->, bleuA, line width=1pt] (-0.006,0.600) -- (-0.041,0.599);
+    \draw[bleuA, line width=1pt] (1.10,0.00) -- (1.09,0.11) -- (1.08,0.22) -- (1.05,0.33) -- (1.01,0.43) -- (0.97,0.53) -- (0.91,0.62) -- (0.84,0.71) -- (0.77,0.79) -- (0.68,0.86) -- (0.59,0.93) -- (0.50,0.98) -- (0.40,1.03) -- (0.29,1.06) -- (0.19,1.08) -- (0.08,1.10) -- (-0.03,1.10) -- (-0.14,1.09) -- (-0.25,1.07) -- (-0.36,1.04) -- (-0.46,1.00) -- (-0.56,0.95) -- (-0.65,0.89) -- (-0.73,0.82) -- (-0.81,0.74) -- (-0.88,0.66) -- (-0.94,0.57) -- (-0.99,0.47) -- (-1.04,0.37) -- (-1.07,0.26) -- (-1.09,0.16) -- (-1.10,0.05) -- (-1.10,-0.06) -- (-1.09,-0.17) -- (-1.06,-0.28) -- (-1.03,-0.39) -- (-0.99,-0.49) -- (-0.93,-0.58) -- (-0.87,-0.67) -- (-0.80,-0.76) -- (-0.72,-0.83) -- (-0.63,-0.90) -- (-0.54,-0.96) -- (-0.44,-1.01) -- (-0.34,-1.05) -- (-0.23,-1.08) -- (-0.12,-1.09) -- (-0.01,-1.10) -- (0.10,-1.10) -- (0.21,-1.08) -- (0.31,-1.05) -- (0.42,-1.02) -- (0.52,-0.97) -- (0.61,-0.92) -- (0.70,-0.85) -- (0.78,-0.78) -- (0.85,-0.69) -- (0.92,-0.61) -- (0.97,-0.51) -- (1.02,-0.41) -- (1.06,-0.31) -- (1.08,-0.20) -- (1.10,-0.09) -- (1.10,0.02); \draw[->, bleuA, line width=1pt] (-0.010,1.100) -- (-0.076,1.097);
+    \draw[bleuA, line width=1pt] (1.60,0.00) -- (1.59,0.16) -- (1.57,0.32) -- (1.53,0.47) -- (1.47,0.62) -- (1.40,0.77) -- (1.32,0.90) -- (1.22,1.03) -- (1.11,1.15) -- (0.99,1.25) -- (0.86,1.35) -- (0.73,1.43) -- (0.58,1.49) -- (0.43,1.54) -- (0.27,1.58) -- (0.11,1.60) -- (-0.05,1.60) -- (-0.21,1.59) -- (-0.36,1.56) -- (-0.52,1.51) -- (-0.67,1.45) -- (-0.81,1.38) -- (-0.94,1.29) -- (-1.07,1.19) -- (-1.18,1.08) -- (-1.28,0.96) -- (-1.37,0.82) -- (-1.45,0.68) -- (-1.51,0.54) -- (-1.55,0.38) -- (-1.58,0.23) -- (-1.60,0.07) -- (-1.60,-0.09) -- (-1.58,-0.25) -- (-1.55,-0.41) -- (-1.50,-0.56) -- (-1.43,-0.71) -- (-1.36,-0.85) -- (-1.27,-0.98) -- (-1.16,-1.10) -- (-1.05,-1.21) -- (-0.92,-1.31) -- (-0.78,-1.39) -- (-0.64,-1.47) -- (-0.49,-1.52) -- (-0.34,-1.56) -- (-0.18,-1.59) -- (-0.02,-1.60) -- (0.14,-1.59) -- (0.30,-1.57) -- (0.45,-1.53) -- (0.60,-1.48) -- (0.75,-1.41) -- (0.89,-1.33) -- (1.02,-1.24) -- (1.13,-1.13) -- (1.24,-1.01) -- (1.34,-0.88) -- (1.42,-0.74) -- (1.48,-0.60) -- (1.54,-0.45) -- (1.57,-0.29) -- (1.59,-0.13) -- (1.60,0.03); \draw[->, bleuA, line width=1pt] (-0.015,1.600) -- (-0.111,1.596);
+    \fill (0,0) circle (1.6pt);
+  \end{scope}
+  \begin{scope}[shift={(11.40,0)}]
+    \node at (0,2.05) {Le col}; \draw[axe] (-1.7,0) -- (1.7,0); \draw[axe] (0,-1.7) -- (0,1.7);
+    \draw[rougeA, line width=1pt] (1.60,-1.45) -- (1.21,-1.05) -- (0.93,-0.75) -- (0.72,-0.52) -- (0.57,-0.35) -- (0.46,-0.22) -- (0.39,-0.12) -- (0.34,-0.04) -- (0.31,0.03) -- (0.29,0.08) -- (0.28,0.13) -- (0.28,0.17) -- (0.29,0.21) -- (0.31,0.24) -- (0.33,0.28) -- (0.35,0.32) -- (0.38,0.36) -- (0.42,0.40) -- (0.46,0.45) -- (0.51,0.50) -- (0.56,0.55) -- (0.62,0.61) -- (0.68,0.67); \draw[->, rougeA, line width=1pt] (0.323,-0.008) -- (0.305,0.029);
+    \draw[rougeA, line width=1pt] (1.45,-1.60) -- (1.05,-1.21) -- (0.75,-0.93) -- (0.52,-0.72) -- (0.35,-0.57) -- (0.22,-0.46) -- (0.12,-0.39) -- (0.04,-0.34) -- (-0.03,-0.31) -- (-0.08,-0.29) -- (-0.13,-0.28) -- (-0.17,-0.28) -- (-0.21,-0.29) -- (-0.24,-0.31) -- (-0.28,-0.33) -- (-0.32,-0.35) -- (-0.36,-0.38) -- (-0.40,-0.42) -- (-0.45,-0.46) -- (-0.50,-0.51) -- (-0.55,-0.56) -- (-0.61,-0.62) -- (-0.67,-0.68); \draw[->, rougeA, line width=1pt] (0.008,-0.323) -- (-0.029,-0.305);
+    \draw[rougeA, line width=1pt] (-1.60,1.45) -- (-1.21,1.05) -- (-0.93,0.75) -- (-0.72,0.52) -- (-0.57,0.35) -- (-0.46,0.22) -- (-0.39,0.12) -- (-0.34,0.04) -- (-0.31,-0.03) -- (-0.29,-0.08) -- (-0.28,-0.13) -- (-0.28,-0.17) -- (-0.29,-0.21) -- (-0.31,-0.24) -- (-0.33,-0.28) -- (-0.35,-0.32) -- (-0.38,-0.36) -- (-0.42,-0.40) -- (-0.46,-0.45) -- (-0.51,-0.50) -- (-0.56,-0.55) -- (-0.62,-0.61) -- (-0.68,-0.67); \draw[->, rougeA, line width=1pt] (-0.323,0.008) -- (-0.305,-0.029);
+    \draw[rougeA, line width=1pt] (-1.45,1.60) -- (-1.05,1.21) -- (-0.75,0.93) -- (-0.52,0.72) -- (-0.35,0.57) -- (-0.22,0.46) -- (-0.12,0.39) -- (-0.04,0.34) -- (0.03,0.31) -- (0.08,0.29) -- (0.13,0.28) -- (0.17,0.28) -- (0.21,0.29) -- (0.24,0.31) -- (0.28,0.33) -- (0.32,0.35) -- (0.36,0.38) -- (0.40,0.42) -- (0.45,0.46) -- (0.50,0.51) -- (0.55,0.56) -- (0.61,0.62) -- (0.67,0.68); \draw[->, rougeA, line width=1pt] (-0.008,0.323) -- (0.029,0.305);
+    \draw[rougeA, line width=1pt] (1.60,-1.60) -- (1.19,-1.19) -- (0.88,-0.88) -- (0.65,-0.65) -- (0.48,-0.48) -- (0.36,-0.36) -- (0.26,-0.26) -- (0.20,-0.20) -- (0.15,-0.15) -- (0.11,-0.11) -- (0.08,-0.08) -- (0.06,-0.06) -- (0.04,-0.04) -- (0.03,-0.03) -- (0.02,-0.02) -- (0.02,-0.02) -- (0.01,-0.01) -- (0.01,-0.01) -- (0.01,-0.01) -- (0.01,-0.01) -- (0.00,-0.00) -- (0.00,-0.00) -- (0.00,-0.00); \draw[->, rougeA, line width=1pt] (0.174,-0.174) -- (0.145,-0.145);
+    \draw[rougeA, line width=1pt] (-1.60,1.60) -- (-1.19,1.19) -- (-0.88,0.88) -- (-0.65,0.65) -- (-0.48,0.48) -- (-0.36,0.36) -- (-0.26,0.26) -- (-0.20,0.20) -- (-0.15,0.15) -- (-0.11,0.11) -- (-0.08,0.08) -- (-0.06,0.06) -- (-0.04,0.04) -- (-0.03,0.03) -- (-0.02,0.02) -- (-0.02,0.02) -- (-0.01,0.01) -- (-0.01,0.01) -- (-0.01,0.01) -- (-0.01,0.01) -- (-0.00,0.00) -- (-0.00,0.00) -- (-0.00,0.00); \draw[->, rougeA, line width=1pt] (-0.174,0.174) -- (-0.145,0.145);
+    \fill (0,0) circle (1.6pt);
+  \end{scope}
+\end{tikzpicture}
+```
+
+Les quatre dessins. On arrive au nœud et au foyer, on tourne autour du centre, on glisse à côté du col.
+
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-pp-classer}
+## Reconnaître un dessin en dix secondes
+
+Classer $\begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix}$, $\begin{pmatrix} -1 & -2 \\ 2 & -1 \end{pmatrix}$, $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ et $\begin{pmatrix} -1 & 2 \\ 2 & -1 \end{pmatrix}$.
+:::
+
+**Résolution.**
+
+| Matrice | $T$ | $D$ | $T^2 - 4 D$ | Dessin |
+|:--|--:|--:|--:|:--|
+| la première | $-4$ | $3$ | $4$ | nœud, on arrive |
+| la deuxième | $-2$ | $5$ | $-16$ | foyer, on arrive |
+| la troisième | $0$ | $1$ | $-4$ | centre |
+| la quatrième | $-2$ | $-3$ | $16$ | col |
+
+: Quatre matrices, quatre dessins {#tbl-pp-classer tbl-colwidths="[24,14,14,20,28]"}
+
+**Résultat.** La quatrième est celle des « deux boutiques qui se copient » du chapitre 4. Une seule route mène au calme : partir **exactement** opposés. Un millimètre à côté, et l'on s'enfuit.
+
+::: {.interpretation}
+**Le col n'est pas une curiosité.** Il est partout en économie. Dans *Macroéconomie 3*, le ménage qui épargne trop accumule pour rien, celui qui épargne trop peu se ruine. Entre les deux, il y a **une** route. Un col est une carte où l'on n'a pas le droit de se tromper.
+
+**Le centre est fragile.** Il demande $T = 0$, exactement. Au chapitre 2, une vague éternelle demandait $b = -1$, exactement : c'est la même chose. Dans une vraie économie, un centre parfait serait un miracle.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## La boucle, et le poison qui nourrit {#sec-pp-lapins}
+
+### Revient-on exactement ?
+
+Pour les lapins, la règle est courbe. Le théorème des quatre dessins ne s'applique pas. Il faut une autre idée : chercher une quantité qui ne change **jamais** le long du chemin.
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+::: {#thm-pp-boucle}
+## La boucle des lapins
+
+On part de $L > 0$ et $R > 0$, ailleurs qu'au point fixe.
+
+1. La quantité $H = L - 3\,\ln L + R - 2\,\ln R$ ne change jamais.
+2. Le chemin est une boucle : on revient exactement au départ.
+3. Sur un tour, la **moyenne** des lapins est $3$, et celle des renards est $2$.
+:::
+
+::: {.proof}
+*Point 1.* On dérive : $\dot H = \dot L\,\bigl(1 - \tfrac{3}{L}\bigr) + \dot R\,\bigl(1 - \tfrac{2}{R}\bigr) = (2 - R)(L - 3) + (L - 3)(R - 2) = 0$.
+
+*Point 2.* La fonction $L - 3\ln L$ descend jusqu'à $L = 3$, puis monte, et devient infinie des deux côtés. De même pour $R - 2\ln R$, autour de $2$. Pour chaque valeur de $L$ entre deux bornes, l'équation $H = \text{constante}$ a donc deux solutions $R$, une au-dessus de $2$, une au-dessous. Elles se rejoignent aux deux bornes : c'est une courbe fermée, qui entoure $(3\,;\,2)$. Sur cette courbe, il n'y a aucun point fixe, donc la vitesse reste plus grande qu'un nombre positif. On ne peut ni s'arrêter, ni faire demi-tour : on en fait le tour, et l'on revient.
+
+*Point 3.* Soit $P$ la durée du tour. On a $\dot R/R = L - 3$. On intègre sur un tour : $\ln R(P) - \ln R(0) = \int_0^P L\,dt - 3 P$. Le membre de gauche est nul, puisque l'on est revenu. Donc $\frac1P\int_0^P L\,dt = 3$. De même, avec $\dot L/L = 2 - R$, la moyenne de $R$ est $2$.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-pp-boucles fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.55cm, y=1.25cm, font=\small]
+  \draw[axe] (0,0) -- (6.4,0) node[right] {lapins $L$}; \draw[axe] (0,0) -- (0,4.5) node[right, xshift=1mm] {les renards $R$};
+  \foreach \v in {1,2,3,4,5} \node[below] at (\v,0) {$\v$}; \foreach \v in {1,2,3,4} \node[left] at (0,\v) {$\v$};
+  \draw[grisA!50, line width=0.5pt] (0,2) -- (6,2) (3,0) -- (3,4.2);
+  \draw[tealA, line width=1.3pt] plot[smooth cycle] coordinates {(3.50,2.00) (3.49,2.07) (3.47,2.14) (3.42,2.21) (3.37,2.27) (3.30,2.32) (3.22,2.37) (3.13,2.40) (3.04,2.41) (2.96,2.41) (2.88,2.40) (2.80,2.37) (2.73,2.33) (2.67,2.28) (2.63,2.23) (2.59,2.17) (2.56,2.10) (2.55,2.04) (2.55,1.98) (2.56,1.92) (2.58,1.86) (2.61,1.81) (2.65,1.76) (2.70,1.72) (2.76,1.69) (2.82,1.66) (2.89,1.65) (2.96,1.64) (3.04,1.64) (3.12,1.65) (3.19,1.66) (3.26,1.69) (3.33,1.73) (3.39,1.77) (3.44,1.82) (3.47,1.88) (3.50,1.95)};
+  \draw[->, tealA, line width=1.3pt] (3.366,2.271) -- (3.327,2.303);
+  \draw[bleuA, line width=1.3pt] plot[smooth cycle] coordinates {(4.20,2.00) (4.17,2.17) (4.10,2.35) (3.97,2.53) (3.81,2.70) (3.61,2.83) (3.39,2.93) (3.17,2.99) (2.95,3.00) (2.76,2.97) (2.58,2.90) (2.43,2.80) (2.31,2.68) (2.21,2.55) (2.14,2.40) (2.09,2.26) (2.06,2.12) (2.05,1.98) (2.07,1.85) (2.10,1.74) (2.14,1.63) (2.21,1.54) (2.28,1.46) (2.38,1.40) (2.48,1.34) (2.61,1.30) (2.74,1.27) (2.89,1.25) (3.04,1.25) (3.20,1.26) (3.37,1.29) (3.54,1.33) (3.70,1.39) (3.86,1.46) (3.99,1.56) (4.10,1.68) (4.17,1.82)};
+  \draw[->, bleuA, line width=1.3pt] (3.778,2.717) -- (3.666,2.797);
+  \draw[violetA, line width=1.3pt] plot[smooth cycle] coordinates {(5.20,2.00) (5.14,2.33) (4.96,2.69) (4.67,3.06) (4.28,3.39) (3.85,3.65) (3.40,3.82) (2.99,3.87) (2.63,3.82) (2.32,3.68) (2.08,3.48) (1.89,3.24) (1.75,2.98) (1.65,2.72) (1.58,2.47) (1.54,2.23) (1.53,2.01) (1.54,1.82) (1.57,1.64) (1.62,1.49) (1.68,1.35) (1.77,1.24) (1.87,1.14) (2.00,1.06) (2.14,0.99) (2.30,0.94) (2.48,0.90) (2.68,0.87) (2.90,0.86) (3.14,0.86) (3.40,0.88) (3.68,0.91) (3.96,0.96) (4.25,1.04) (4.53,1.15) (4.78,1.29) (4.99,1.47) (5.14,1.70)};
+  \draw[->, violetA, line width=1.3pt] (4.222,3.434) -- (3.974,3.589);
+  \fill[rougeA] (3,2) circle (3pt);
+\end{tikzpicture}
+```
+
+Trois départs, trois boucles. Un tour dure entre deux ans et demi et trois ans. Les boucles ne se croisent pas : c'est la @prp-pp-croiser.
+
+:::
+
+```{=latex}
+\needspace{27\baselineskip}
+```
+
+::: {#prp-pp-poison}
+## Le poison qui nourrit
+
+La commune répand un poison. Il tue une même part $h$ des lapins **et** des renards, avec $0 < h < 2$. Alors, sur un tour, la moyenne des lapins **monte** à $3 + h$, et celle des renards descend à $2 - h$.
+:::
+
+::: {.proof}
+Les règles deviennent $\dot L = L\,(2 - h - R)$ et $\dot R = R\,(L - 3 - h)$. Ce sont les mêmes équations, avec $2 - h$ à la place de $2$, et $3 + h$ à la place de $3$. Le théorème s'applique, et donne les moyennes.
+:::
+
+Relisez. On empoisonne les lapins. Et il y a **plus** de lapins. Le poison tue aussi leur ennemi, et c'est lui qui les retenait.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {.portrait nom="Vito Volterra" dates="1860–1940" lieux="Ancône, Pise, Rome" initiales="VV" image="images/portraits/volterra.jpg" index="Volterra, Vito"}
+**Un enfant pauvre.** Vito Volterra naît à Ancône. Son père meurt quand il a deux ans. Un oncle nourrit la famille. Un autre l'aide à étudier. À vingt-trois ans, il est professeur à Pise.
+
+**La guerre.** En 1915, il a cinquante-cinq ans. Il s'engage. On lui demande comment tirer au canon depuis un ballon dirigeable, sans y mettre le feu.
+
+**Les poissons.** Un jeune biologiste, Umberto D'Ancona, étudie les marchés de l'Adriatique. Pendant la guerre, on a peu pêché. Et la part des poissons **mangeurs** a augmenté. Pourquoi ? Volterra trouve la réponse de la @prp-pp-poison, à l'envers : la pêche aidait les petits. D'Ancona épouse sa fille Luisa.
+
+**Le refus.** En 1931, on demande aux professeurs de jurer fidélité au régime fasciste. Il refuse, et quitte son université.
+
+**Lien avec le chapitre.** Le @thm-pp-boucle et la @prp-pp-poison sont de lui.
+
+::: {.plusloin}
+Voir @Volterra1926 et @Bacaer2011 ; sur sa vie, @MacTutorVolterra.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## L'emploi : les salaires sont des renards {#sec-pp-emploi}
+
+### Le même dessin, dans une usine
+
+En 1967, Richard Goodwin remplace deux mots. Les lapins deviennent l'**emploi** $e$ : la part des gens qui ont un travail. Les renards deviennent la **part des salaires** $w$ : ce que les travailleurs reçoivent, sur cent dinars produits.
+
+- Quand presque tout le monde travaille, on peut demander plus : $w$ monte.
+- Quand $w$ monte, il reste moins de profit. On investit moins, on embauche moins : $e$ baisse.
+- Quand $e$ baisse, on n'ose plus demander : $w$ baisse.
+- Alors le profit revient, et l'on embauche.
+
+$$\dot e = e\,(\alpha - \beta\,w), \qquad \dot w = w\,(\delta\,e - \gamma) .$$
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-pp-goodwin}
+## Un tour d'économie
+
+On prend $\alpha = 0{,}3$, $\beta = 0{,}5$, $\delta = 1$ et $\gamma = 0{,}9$. Où est le point fixe ? Que valent les moyennes sur un tour ?
+:::
+
+**Résolution.** $\dot e = 0$ quand $w = 0{,}3/0{,}5 = 0{,}6$. $\dot w = 0$ quand $e = 0{,}9$. C'est le système des lapins, avec d'autres nombres : par la même preuve, les chemins sont des boucles, et les moyennes sont celles du point fixe.
+
+**Résultat.** On tourne autour de $90\,\%$ d'emploi et de $60$ dinars de salaires sur cent. Personne n'a poussé cette économie : pas de guerre, pas de pétrole, pas de loterie. Elle tourne **toute seule**. C'est la réponse opposée à celle de Slutsky, au chapitre 2.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.critique titre="Une belle machine, trop belle"}
+**Rien n'empêche $e$ de dépasser $100\,\%$.** L'équation ne sait pas que l'on ne peut pas employer plus de gens qu'il n'y en a.
+
+**La boucle garde son départ pour toujours.** Une petite secousse, et l'on change de boucle, sans jamais y revenir. C'est un centre : fragile.
+
+**Le salaire n'est pas qu'un coût.** Il est aussi ce avec quoi on achète le pain. Goodwin laisse ce côté dans l'ombre.
+
+**Ce que l'on peut garder.** L'idée qu'une bonne époque prépare la mauvaise, sans coup venu du dehors. Le chapitre 7 construira une machine plus solide.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="A-t-on vu tourner cette roue ?"}
+**La question.** Si Goodwin a raison, les points d'un pays doivent tourner dans le plan de l'emploi et de la part des salaires. Et toujours dans le même sens : l'emploi d'abord, les salaires ensuite.
+
+**L'enquête.** En 2022, cinq économistes ont repris les études, et refait les mesures pour les États-Unis depuis la guerre.
+
+**Ce qu'ils trouvent.** Oui, la roue tourne, et dans le bon sens. Ils la retrouvent même quand on ajoute la finance.
+
+**Ce qui se discute.** D'autres disent que l'on peut voir une roue sans que le moteur soit celui de Goodwin. Et la roue semble plus faible depuis les années 1980.
+
+**Pour l'Algérie.** Il nous manque une longue série de la part des salaires. Nous ne pouvons donc pas faire ce dessin. Nous en ferons un autre.
+
+::: {.plusloin}
+Voir @BarralesEtAl2022.
+:::
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : le chômage et les prix {#sec-pp-algerie}
+
+### Trente-cinq points sur une feuille
+
+On met le chômage en bas, et la hausse des prix en haut. Un point par année, de 1991 à 2025 [@WDI2026]. On les relie dans l'ordre. Voici le chemin de l'Algérie.
+
+::: {#fig-pp-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.40cm, y=0.185cm, font=\small]
+  \foreach \v in {0,10,20,30} {\draw[grisA!30, line width=0.3pt] (8,\v) -- (34,\v); \node[left] at (8,\v) {$\v$};}
+  \draw[axe] (8,0) -- (35,0); \draw[axe] (8,0) -- (8,35) node[right, xshift=1mm] {hausse des prix, en \%};
+  \foreach \x in {10,15,20,25,30} \node[below] at (\x,-1.2) {$\x$}; \node[right] at (35,0) {chômage, en \%};
+  \draw[bleuA, line width=1pt] (20.60,25.89) -- (24.38,31.67) -- (26.23,20.54) -- (27.74,29.05) -- (31.84,29.78) -- (28.27,18.68) -- (25.43,5.73) -- (26.85,4.95) -- (28.58,2.65) -- (29.77,0.34) -- (27.30,4.23) -- (25.90,1.42) -- (23.72,4.27) -- (17.65,3.96) -- (15.27,1.38) -- (12.27,2.31) -- (13.79,3.68) -- (11.33,4.86) -- (10.16,5.74) -- (9.96,3.91) -- (9.96,4.52) -- (10.97,8.89) -- (9.82,3.25) -- (10.21,2.92) -- (11.21,4.78) -- (10.20,6.40) -- (12.00,5.59) -- (12.11,4.27) -- (12.30,1.95) -- (14.08,2.42) -- (13.66,7.23) -- (12.38,9.27) -- (11.65,9.32) -- (11.66,4.05) -- (11.63,1.42);
+  \foreach \x/\y in {20.60/25.89,24.38/31.67,26.23/20.54,27.74/29.05,31.84/29.78,28.27/18.68,25.43/5.73,26.85/4.95,28.58/2.65,29.77/0.34,27.30/4.23,25.90/1.42,23.72/4.27,17.65/3.96,15.27/1.38,12.27/2.31,13.79/3.68,11.33/4.86,10.16/5.74,9.96/3.91,9.96/4.52,10.97/8.89,9.82/3.25,10.21/2.92,11.21/4.78,10.20/6.40,12.00/5.59,12.11/4.27,12.30/1.95,14.08/2.42,13.66/7.23,12.38/9.27,11.65/9.32,11.66/4.05,11.63/1.42} \fill[bleuA] (\x,\y) circle (1.3pt);
+  \fill[orangeA] (20.60,25.89) circle (2.2pt); \node[orangeA, below right] at (20.60,25.89) {1991};
+  \fill[orangeA] (31.84,29.78) circle (2.2pt); \node[orangeA, right] at (31.84,29.78) {1995};
+  \fill[orangeA] (28.27,18.68) circle (2.2pt); \node[orangeA, right] at (28.27,18.68) {1996};
+  \fill[orangeA] (29.77,0.34) circle (2.2pt); \node[orangeA, above right] at (29.77,0.34) {2000};
+  \fill[orangeA] (23.72,4.27) circle (2.2pt); \node[orangeA, above] at (23.72,4.27) {2003};
+  \draw[grisA, line width=0.6pt] (8.4,0.4) rectangle (16,10.8); \draw[grisA, line width=0.6pt] (8.4,10.8) -- (8.6,12.6) (16,10.8) -- (19.9,12.6);
+  \draw[grisA, line width=0.6pt, fill=white] (8.6,12.6) rectangle (19.9,33.6);
+  \draw[bleuA, line width=1pt] (18.81,14.58) -- (14.35,16.46) -- (16.61,19.22) -- (12.96,21.61) -- (11.22,23.38) -- (10.92,19.69) -- (10.92,20.92) -- (12.42,29.74) -- (10.71,18.35) -- (11.29,17.69) -- (12.78,21.44) -- (11.28,24.72) -- (13.95,23.08) -- (14.12,20.41) -- (14.40,15.73) -- (17.05,16.68) -- (16.42,26.39) -- (14.52,30.51) -- (13.43,30.61) -- (13.45,19.97) -- (13.40,14.66);
+  \foreach \x/\y in {18.81/14.58,14.35/16.46,16.61/19.22,12.96/21.61,11.22/23.38,10.92/19.69,10.92/20.92,12.42/29.74,10.71/18.35,11.29/17.69,12.78/21.44,11.28/24.72,13.95/23.08,14.12/20.41,14.40/15.73,17.05/16.68,16.42/26.39,14.52/30.51,13.43/30.61,13.45/19.97,13.40/14.66} \fill[bleuA] (\x,\y) circle (1.3pt);
+  \fill[orangeA] (18.81,14.58) circle (2.2pt); \node[orangeA, below] at (18.81,14.58) {2005};
+  \fill[orangeA] (11.22,23.38) circle (2.2pt); \node[orangeA, left] at (11.22,23.38) {2009};
+  \fill[orangeA] (12.78,21.44) circle (2.2pt); \node[orangeA, below right] at (12.78,21.44) {2015};
+  \fill[orangeA] (13.95,23.08) circle (2.2pt); \node[orangeA, right] at (13.95,23.08) {2017};
+  \fill[orangeA] (17.05,16.68) circle (2.2pt); \node[orangeA, right] at (17.05,16.68) {2020};
+  \fill[orangeA] (14.52,30.51) circle (2.2pt); \node[orangeA, above right] at (14.52,30.51) {2022};
+  \fill[orangeA] (13.40,14.66) circle (2.2pt); \node[orangeA, right] at (13.40,14.66) {2025};
+\end{tikzpicture}
+```
+
+Le chemin de l'Algérie, de 1991 à 2025. Dans le cadre, les années 2005 à 2025, vues de plus près. Source : Banque mondiale [@WDI2026] ; le chômage est une estimation du Bureau international du travail.
+
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#exm-pp-algerie}
+## Lire un chemin
+
+Décrire les étapes. Puis regarder si le chemin se **croise**.
+:::
+
+**Résolution.**
+
+| Époque | Le chômage | Les prix | Le mouvement |
+|:--|:--|:--|:--|
+| 1991 à 1995 | de $20{,}6$ à $31{,}8$ | restent très hauts | vers la droite |
+| 1995 à 2000 | reste près de $30$ | de $29{,}8$ à $0{,}3$ | vers le bas |
+| 2000 à 2010 | de $29{,}8$ à $10{,}0$ | restent bas | vers la gauche |
+| 2010 à 2025 | entre $10$ et $14$ | entre $1$ et $9$ | sur place |
+
+: Quatre époques {#tbl-pp-epoques tbl-colwidths="[20,28,28,24]"}
+
+**Résultat.** Un grand tour jusqu'en 2005, puis un nœud de fils. Et ce nœud est plein de croisements : à partir de 2005, le chemin se coupe lui-même **seize** fois.
+
+### Ce que disent les croisements
+
+Souvenez-vous de la @prp-pp-croiser. Si le chômage et les prix étaient **seuls** à décider, deux chemins ne se croiseraient jamais. Or ils se croisent.
+
+En 2008–2009, l'Algérie passe près de $11\,\%$ de chômage et $5\,\%$ de hausse des prix. Elle repasse au même endroit en 2015–2016. La première fois, le chômage baisse et les prix montent. La seconde aussi, mais l'année d'après, tout diffère : en 2010, le chômage reste à $10$ ; en 2017, il remonte à $12$. Le **même endroit**, et deux suites différentes. Il y a donc autre chose, qui n'est pas sur la feuille.
+
+::: {.interpretation}
+**Quelle autre chose ?** Le dessin ne le dit pas. Il dit seulement qu'elle **existe**. On pense au pétrole : en 2009, l'État dépensait beaucoup ; en 2016, le baril avait chuté. On pense aussi au hasard. Les deux sont possibles ensemble.
+
+**Et la courbe de Phillips ?** Elle dit : quand le chômage baisse, les prix montent. Sur les trente-cinq années, la corrélation est de $+0{,}46$ : le **contraire**. Mais regardez le dessin. Ce $0{,}46$ ne vient que d'une chose : les années 1990 avaient les deux malheurs à la fois. Depuis 2000, elle est de $-0{,}38$. Un seul nombre peut mentir ; un chemin montre l'ordre.
+
+**La prudence.** Entre deux années, nous traçons une ligne droite. Le vrai chemin est courbe, et certains croisements sont peut-être des erreurs de mesure. Mais seize, c'est beaucoup.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-pp-code}
+
+Le premier code suit les lapins, avec et sans poison, et mesure les moyennes. Le second classe les matrices, puis compte les croisements de l'Algérie.
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+### En R
+
+```{r}
+#| label: pp-lapins-r
+tour <- function(h = 0, L = 4, R = 2, dt = 1e-4) {
+  f <- function(z) c(z[1] * (2 - h - z[2]), z[2] * (z[1] - 3 - h))
+  z <- c(L, R); somme <- c(0, 0); n <- 0; bas <- FALSE
+  repeat {                                       # un tour complet
+    v <- z + dt * f(z + dt / 2 * f(z))           # le pas du milieu
+    somme <- somme + z; n <- n + 1
+    if (v[2] < 2 - h) bas <- TRUE                # on est passé dessous
+    if (bas && z[2] < 2 - h && v[2] >= 2 - h) break
+    z <- v
+  }
+  c(duree = n * dt, lapins = somme[1] / n, renards = somme[2] / n)
+}
+round(rbind(sans = tour(), poison = tour(h = .5, L = 4.5, R = 1.5)), 2)
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: pp-croise-python
+import numpy as np
+
+def dessin(a, b, c, d):
+    T, D = a + d, a * d - b * c
+    if D < 0: return "col"
+    if T == 0: return "centre"
+    nom = "noeud" if T*T > 4*D else "foyer"
+    return nom + (", on arrive" if T < 0 else ", on part")
+
+for M in ((-2, 1, 1, -2), (-1, -2, 2, -1), (0, -1, 1, 0), (-1, 2, 2, -1)):
+    print(M, dessin(*M))
+
+f = "../code/algerie_chomage_prix_1991_2025.csv"
+X = np.loadtxt(f, delimiter=",", skiprows=1)[:, 1:]
+cote = lambda a, b, p: np.sign(np.linalg.det(np.array([b - a, p - a])))
+n = 0
+for i in range(len(X) - 1):
+    for j in range(i + 2, len(X) - 1):
+        a, b, p, q = X[i], X[i+1], X[j], X[j+1]
+        n += cote(a, b, p) != cote(a, b, q) and cote(p, q, a) != cote(p, q, b)
+print("croisements :", n)
+print("corrélations :", round(np.corrcoef(X.T)[0, 1], 2),
+      round(np.corrcoef(X[9:].T)[0, 1], 2))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-pp-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Deux chemins se croisent-ils ? | jamais | deux grandeurs, et rien d'autre | @prp-pp-croiser |
+| Combien de flèches faut-il ? | une par quartier | lignes d'arrêt tracées | @prp-pp-quartiers |
+| Quels dessins ? | col, nœud, foyer, centre | règle droite ; signes de $D$, $T$ | @thm-pp-quatre |
+| Lapins et renards ? | une boucle ; moyennes fixes | aucune limite aux lapins | @thm-pp-boucle |
+| Et si l'on tue les deux ? | plus de lapins, moins de renards | $0 < h < 2$ | @prp-pp-poison |
+
+: Les résultats du chapitre et leurs conditions {#tbl-pp-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- À chaque endroit, une flèche. On suit les flèches, sans formule.
+- On trace d'abord les lignes d'arrêt. Une flèche par quartier suffit.
+- Le signe de $D$ dit s'il y a un col. Le signe de $T$ dit si l'on arrive.
+- Frapper deux ennemis à la fois peut aider celui que l'on voulait détruire.
+- Si un chemin se croise, il manque quelque chose sur la feuille.
+:::
+
+**Retour au problème.** Le bateau a tourné deux fois. Puis il s'est collé à la grosse pierre.
+
+« Comment le savais-tu ? » demande Nadia.
+
+« Je ne savais pas **quand** », dit Lila. « Je savais **où**. »
+
+Samia, elle, pense à ses oignons. La commune a proposé du poison contre les lapins. « Non merci », dit-elle. « Donnez-moi plutôt un renard. »
+
+**Ce qui n'est pas établi.** Pour les lapins, nous avons eu de la chance : la quantité $H$ existait. En général, il n'y en a pas. Et le théorème des quatre dessins ne vaut que pour des règles droites. Pourtant, une courbe vue de très près ressemble à une droite. Alors, près d'un point fixe, peut-on remplacer la courbe par une matrice ? C'est le chapitre 6. Il dira aussi quand cette idée **trompe**.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-pp-questions}
+
+1. Sur un diagramme de phase, où est le temps ?
+2. Sur la ligne d'arrêt des lapins, la flèche est-elle verticale ou horizontale ?
+3. Le déterminant est $-1$. Faut-il calculer la trace pour savoir si l'on arrive ?
+4. Deux boucles de lapins et de renards peuvent-elles se couper ?
+5. Un insecticide tue les pucerons et les coccinelles qui les mangent. Que craindre ?
+6. Un pays passe deux fois par le même point, et prend deux routes. Que conclure ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Il n'a pas d'axe. Il est dans le mouvement du point : c'est le sens des flèches.
+2. Verticale : les lapins ne bougent pas, seuls les renards changent.
+3. Non. C'est un col : on s'enfuit, sauf sur une route.
+4. Non : par chaque point passe un seul chemin.
+5. Plus de pucerons, en moyenne. C'est le poison qui nourrit.
+6. Qu'une troisième chose compte, ou que le hasard s'en mêle. Les deux grandeurs ne suffisent pas.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-pp-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-pp-t1}
+## On n'arrive jamais tout à fait
+
+Montrer qu'un chemin qui ne part pas d'un point fixe ne peut pas l'atteindre en un temps fini.
+:::
+
+**Solution.** Rester au point fixe est un chemin. S'il était atteint, deux chemins différents passeraient par ce point. La @prp-pp-croiser l'interdit. On s'en approche seulement.
+
+::: {#exr-pp-t2}
+## Les lapins ne deviennent pas négatifs
+
+Dans le fil rouge, montrer que si $L_0 > 0$ et $R_0 > 0$, on garde toujours $L > 0$ et $R > 0$.
+:::
+
+**Solution.** Si $R = 0$ au départ, $\dot R = 0$ : l'axe du bas est fait de chemins. De même pour l'axe de gauche. Un chemin parti de l'intérieur ne peut pas les couper.
+
+::: {#exr-pp-t3}
+## Le temps à l'envers
+
+On remplace $\dot x = A\,x$ par $\dot x = -A\,x$. Que deviennent les courbes, les flèches, et les quatre dessins ?
+:::
+
+**Solution.** Les courbes sont les mêmes, les flèches se retournent. $T$ change de signe, $D$ ne change pas. Le col reste un col, le centre un centre. Le nœud et le foyer où l'on arrivait deviennent ceux d'où l'on part.
+
+::: {#exr-pp-t4}
+## Deux lignes d'arrêt parallèles
+
+Pour $\dot x = a\,x + b\,y$ et $\dot y = c\,x + d\,y$, montrer que les lignes d'arrêt sont confondues ou se coupent seulement en zéro. Quand sont-elles confondues ?
+:::
+
+**Solution.** Ce sont deux droites qui passent par zéro : $a\,x + b\,y = 0$ et $c\,x + d\,y = 0$. Elles sont confondues si et seulement si $a\,d - b\,c = 0$ : c'est $D = 0$, la glacière du chapitre 4, où l'on s'arrête en route.
+
+::: {#exr-pp-t5}
+## Le pré n'est pas infini
+
+L'herbe manque quand il y a trop de lapins : $\dot L = L\,(2 - R - \varepsilon\,L)$, avec $0 < \varepsilon < 2/3$, et $\dot R = R\,(L - 3)$. Trouver le point fixe $(3\,;\,R^*)$. On pose $V = L - 3\ln L + R - R^*\ln R$. Montrer que $\dot V = -\varepsilon\,(L - 3)^2$. Que devient la boucle ?
+:::
+
+**Solution.** $R^* = 2 - 3\,\varepsilon$. $\dot V = (L - 3)(2 - R - \varepsilon L) + (R - R^*)(L - 3) = (L - 3)(2 - R^* - \varepsilon L) = -\varepsilon\,(L - 3)^2$. $V$ ne peut que descendre : à chaque tour, la boucle est plus petite. On va vers le centre. Un pré limité, et la boucle parfaite disparaît.
+
+::: {#exr-pp-t6}
+## Le col le plus simple
+
+Pour $\dot x = x$ et $\dot y = -y$, montrer que $x\,y$ ne change pas. Dessiner les chemins.
+:::
+
+**Solution.** $\frac{d}{dt}(x\,y) = x\,y - x\,y = 0$. Les chemins sont des hyperboles. Seul l'axe vertical mène à zéro.
+
+::: {#exr-pp-t7}
+## Goodwin est Volterra
+
+Montrer que $H = \delta\,e - \gamma\,\ln e + \beta\,w - \alpha\,\ln w$ ne change jamais dans le modèle de Goodwin.
+:::
+
+**Solution.** $\dot H = \bigl(\delta - \tfrac{\gamma}{e}\bigr)\,\dot e + \bigl(\beta - \tfrac{\alpha}{w}\bigr)\,\dot w = (\delta e - \gamma)(\alpha - \beta w) + (\beta w - \alpha)(\delta e - \gamma) = 0$.
+
+::: {#exr-pp-t8}
+## Dans quel sens tourne-t-on ?
+
+Pour un foyer ou un centre, montrer que l'on tourne dans le sens contraire des aiguilles d'une montre si et seulement si $c > 0$.
+:::
+
+**Solution.** On ne change pas de sens en route : sinon, une flèche pointerait vers zéro ou le fuirait tout droit, et il y aurait une direction propre réelle. Il suffit donc d'un point : en $(1\,;\,0)$, la flèche est $(a\,;\,c)$. Elle monte si et seulement si $c > 0$.
+
+::: {#exr-pp-t9}
+## La taille d'un tour
+
+Pour un foyer, montrer que chaque tour multiplie la distance par $e^{\pi T/\omega}$, avec $\omega = \frac12\sqrt{4 D - T^2}$.
+:::
+
+**Solution.** $x(t) = e^{T t/2}\,p(t)$, où $p$ se répète tous les $2\pi/\omega$. Après un tour, on a donc multiplié par $e^{(T/2)(2\pi/\omega)}$.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-pp-n1}
+## D'autres flèches
+
+Dans le fil rouge, calculer les flèches en $(5\,;\,2)$, $(3\,;\,4)$, $(1\,;\,2)$ et $(1\,;\,1)$.
+:::
+
+**Solution.** $(0\,;\,4)$ ; $(-6\,;\,0)$ ; $(0\,;\,-4)$ ; $(1\,;\,-2)$.
+
+::: {#exr-pp-n2}
+## Classer
+
+Classer les dessins : (a) $T = 3$, $D = 2$ ; (b) $T = 1$, $D = 4$ ; (c) $T = -5$, $D = -1$ ; (d) $T = 0$, $D = 9$.
+:::
+
+**Solution.** (a) $9 > 8$ : nœud, on part. (b) $1 < 16$ : foyer, on part. (c) Col. (d) Centre ; un tour dure $2\pi/3 = 2{,}1$.
+
+::: {#exr-pp-n3}
+## Un petit marché
+
+$\dot x = 4 - x - y$ et $\dot y = x - y$. Trouver les lignes d'arrêt, le point fixe et le dessin.
+:::
+
+**Solution.** $y = 4 - x$ et $y = x$ : elles se coupent en $(2\,;\,2)$. $T = -2$ et $D = 2$ : $4 < 8$, foyer, on arrive.
+
+::: {#exr-pp-n4}
+## Plus de poison
+
+Le poison tue une part $h = 1$. Que deviennent les moyennes ? Et si $h = 2{,}5$ ?
+:::
+
+**Solution.** $4$ centaines de lapins et $1$ dizaine de renards. Si $h > 2$, la proposition ne vaut plus : $\dot L < 0$ toujours, et tout meurt. Un peu de poison nourrit les lapins ; beaucoup les tue.
+
+::: {#exr-pp-n5}
+## Une autre usine
+
+Dans le modèle de Goodwin, $\alpha = 0{,}35$, $\beta = 0{,}5$, $\delta = 1$ et $\gamma = 0{,}88$. Trouver les moyennes.
+:::
+
+**Solution.** Salaires : $0{,}35/0{,}5 = 70\,\%$. Emploi : $88\,\%$.
+
+::: {#exr-pp-n6}
+## Même boucle ?
+
+$(4\,;\,2)$ et $(3\,;\,1)$ sont-ils sur la même boucle ? Calculer $H$.
+:::
+
+**Solution.** $H(4\,;\,2) = 4 - 4{,}159 + 2 - 1{,}386 = 0{,}455$. $H(3\,;\,1) = 3 - 3{,}296 + 1 - 0 = 0{,}704$. Non : le second est sur une boucle plus grande.
+
+::: {#exr-pp-n7}
+## Un millimètre à côté du col
+
+Pour $\dot x = -x + 2 y$ et $\dot y = 2 x - y$, on part de $(1\,;\,-0{,}9)$ au lieu de $(1\,;\,-1)$. Où est-on à $t = 4$ ?
+:::
+
+**Solution.** $(1\,;\,-0{,}9) = 0{,}05\,(1\,;\,1) + 0{,}95\,(1\,;\,-1)$. Donc $x(4) = 0{,}05\,e^4 + 0{,}95\,e^{-12} = 2{,}73$, et $y(4) = 2{,}73$. On est loin, et l'on s'enfuit.
+
+::: {#exr-pp-n8}
+## L'Algérie est-elle un foyer ?
+
+On cherche la règle droite qui décrit le mieux les pas annuels du chômage et des prix. On trouve $T = -0{,}256$ et $D = 0{,}0198$. Quel dessin ? Faut-il y croire ?
+:::
+
+**Solution.** $T^2 = 0{,}0655$ et $4 D = 0{,}0792$ : foyer, on arrive, vers $11{,}7\,\%$ de chômage et $5{,}8\,\%$ de hausse des prix. Mais les deux nombres sont presque égaux : une petite erreur donnerait un nœud. Et les seize croisements disent que deux grandeurs ne suffisent pas.
+
+::: {#exr-pp-n9}
+## Pré limité
+
+Dans l'exercice du pré, $\varepsilon = 0{,}1$. Trouver le point fixe. Combien de renards a-t-on perdus ?
+:::
+
+**Solution.** $L = 3$ et $R^* = 1{,}7$ : trois renards de moins. Les lapins, eux, ne changent pas : c'est l'appétit des renards qui fixe leur nombre.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-pp-s1}
+## Sujet A : deux épiciers
+
+Deux épiciers se partagent un quartier. Leurs ventes suivent $\dot x = 6 - 2 x - y$ et $\dot y = 6 - x - 2 y$.
+
+1. Trouver les lignes d'arrêt et le point fixe.
+2. Calculer les flèches en $(0\,;\,0)$, $(4\,;\,0)$, $(0\,;\,4)$ et $(4\,;\,4)$.
+3. Écrire la matrice des écarts. Quel est le dessin ?
+4. Trouver les deux directions propres. Laquelle est la plus lente ?
+5. Démontrer le théorème des quatre dessins dans le cas du col.
+:::
+
+**Solution.**
+
+1. $y = 6 - 2 x$ et $y = 3 - x/2$ : elles se coupent en $(2\,;\,2)$.
+2. $(6\,;\,6)$ ; $(-2\,;\,2)$ ; $(2\,;\,-2)$ ; $(-6\,;\,-6)$. Tout pointe vers le milieu.
+3. $\begin{pmatrix} -2 & -1 \\ -1 & -2 \end{pmatrix}$ : $T = -4$, $D = 3$, $16 > 12$. Nœud, on arrive.
+4. $-3$ avec $(1\,;\,1)$, et $-1$ avec $(1\,;\,-1)$. La plus lente est la seconde : la rivalité s'éteint moins vite que la crise commune.
+5. C'est la preuve du @thm-pp-quatre.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-pp-s2}
+## Sujet B : commenter trois phrases
+
+(a) « En Algérie, le chômage et l'inflation montent ensemble : la corrélation est de $0{,}46$. » (b) « Pour protéger les récoltes, tuons tout ce qui bouge. » (c) « Les points tournent : l'économie tourne donc toute seule. »
+
+1. Discuter (a), avec le chemin et les deux périodes.
+2. Discuter (b), avec la proposition du poison. Quand devient-elle vraie ?
+3. Discuter (c), avec Goodwin, puis avec Slutsky.
+4. Que prouvent les seize croisements ? Que ne prouvent-ils pas ?
+5. Démontrer que $H$ ne change pas pour les lapins et les renards.
+:::
+
+**Solution.**
+
+1. Le nombre vient des années 1990, où les deux étaient hauts. Depuis 2000, il est de $-0{,}38$. Une corrélation oublie l'ordre des années.
+2. Un poison modéré augmente les lapins, car il tue les renards. Au-delà de $h = 2$, il tue aussi les lapins : la phrase devient vraie, mais il n'y a plus rien.
+3. Le modèle de Goodwin tourne sans coup venu du dehors. Mais une règle amortie, frappée par le hasard, donne aussi des tours. Voir tourner ne dit pas quel moteur tourne.
+4. Que le chômage et les prix ne décident pas seuls. Ils ne disent pas quelle est la chose qui manque, et une partie peut venir des mesures.
+5. C'est le premier point du @thm-pp-boucle.
