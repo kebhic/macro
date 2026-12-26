@@ -1,0 +1,430 @@
+## {.plain}
+
+```{=latex}
+\couverture{.45}{Récurrences d'ordre un, exposé 2 sur 3}
+```
+
+## Automne chez Samia
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Samia cultive des oignons. En automne, elle décide combien elle plante.
+
+
+\onslide<2->
+
+Elle regarde le prix qu'elle a eu \cle{hier}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Hier, le prix était haut. Elle plante beaucoup.
+
+
+\onslide<4->
+
+Mais ses voisins ont vu le même prix. Ils font \cle{pareil}.
+
+
+\onslide<5->
+
+Au printemps, il y a trop d'oignons. Le prix tombe.
+
+
+```{=latex}
+\resultat{Et l'automne suivant, plus personne n'en \textbf{plante}.}
+```
+
+:::
+::::
+
+## Deux phrases, une récurrence
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Les fermiers regardent hier : $q_t = c\,p_{t-1}$.
+
+
+\onslide<2->
+
+Les familles acceptent un prix plus bas s'il y en a beaucoup : $p_t = A - m\,q_t$.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+On met la première dans la seconde :
+
+
+```{=latex}
+\formule{p_t = A - \dep{m\,c}\;p_{t-1}}
+```
+
+
+
+\onslide<4->
+
+C'est notre règle, avec $a = -m\,c$.
+
+
+```{=latex}
+\resultat{Le nombre $a$ est \textbf{négatif}. Cela change tout.}
+```
+
+:::
+::::
+
+## Le théorème de la toile
+
+:::: {.columns .onlytextwidth}
+::: {.column width="46%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} Le prix danse autour de \[\dep{p^* = \frac{A}{1 + m\,c}}.\] Il s'en rapproche si et seulement si $\dep{m\,c < 1}$.}
+```
+
+
+:::
+::: {.column width="50%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} Au point fixe, $p^* = A - m\,c\,p^*$. Cela donne la formule.
+
+
+\onslide<3->
+
+L'écart est multiplié par $-m\,c$. Le signe change : on passe de l'autre côté à chaque saison.
+
+
+\onslide<4->
+
+L'écart rétrécit si $m\,c < 1$. Sinon, il grandit. $\blacksquare$
+:::
+::::
+
+## Un marché calme
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La règle : $p_t = 120 - 0{,}5\,p_{t-1}$.
+
+
+```{=latex}
+\formule{p^* = \frac{120}{1{,}5} = \dep{80}}
+```
+
+
+
+\onslide<2->
+
+Hier, le prix était 110.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+$120 - 55 = 65$. Trop bas.
+
+
+\onslide<4->
+
+$120 - 32{,}5 = 87{,}5$. Trop haut.
+
+
+\onslide<5->
+
+$120 - 43{,}8 = 76{,}3$. Puis 81,9.
+
+
+```{=latex}
+\resultat{Chaque erreur est \textbf{deux fois} plus petite que la précédente.}
+```
+
+:::
+::::
+
+## Un marché fou
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La règle : $p_t = 176 - 1{,}2\,p_{t-1}$.
+
+
+```{=latex}
+\formule{p^* = \frac{176}{2{,}2} = \dep{80}}
+```
+
+
+
+\onslide<2->
+
+Le même équilibre ! Et l'on part de 90, tout près.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+$176 - 108 = 68$.
+
+
+\onslide<4->
+
+$176 - 81{,}6 = 94{,}4$.
+
+
+\onslide<5->
+
+Puis 62,7. Puis 100,7.
+
+
+```{=latex}
+\resultat{L'équilibre existe. Il est juste. Et l'on s'en \textbf{éloigne}.}
+```
+
+:::
+::::
+
+## Le dessin en quatre gestes
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+En bas, le prix d'hier. À gauche, celui d'aujourd'hui.
+
+
+\onslide<2->
+
+On trace la \cle{règle}. Puis on trace la \cle{diagonale}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+On part du prix d'hier. On monte jusqu'à la règle : voilà le prix d'aujourd'hui.
+
+
+\onslide<4->
+
+On va à l'horizontale jusqu'à la diagonale : aujourd'hui est devenu hier.
+
+
+\onslide<5->
+
+On recommence.
+
+
+```{=latex}
+\resultat{Aucun calcul. Un crayon \textbf{suffit}.}
+```
+
+:::
+::::
+
+## Deux toiles d’araignée
+
+```{=latex}
+\centering\vspace{-1mm}
+\begin{tikzpicture}
+  \begin{scope}[shift={(0.0,0)}]\draw[encre] (0,0)--(4,0) (0,0)--(0,4); \draw[encre,opacity=.4] (0,0)--(3.8,3.8); \draw[encre,line width=1.4pt] (0.000,2.970)--(3.795,1.073);\end{scope} \begin{scope}[shift={(5.3,0)}]\draw[encre] (0,0)--(4,0) (0,0)--(0,4); \draw[encre,opacity=.4] (0,0)--(3.8,3.8); \draw[encre,line width=1.4pt] (0.468,3.795)--(3.630,0.000);\end{scope}
+  \node[etg] at (1.9,4.4){réaction 0,5}; \node[etg] at (7.2,4.4){réaction 1,2};
+  \onslide<2->{\begin{scope}[shift={(0.0,0)}]\draw[eau,line width=1pt] (2.970,0.000)--(2.970,1.485)--(1.485,1.485)--(1.485,2.228)--(2.228,2.228)--(2.228,1.856)--(1.856,1.856)--(1.856,2.042)--(2.042,2.042)--(2.042,1.949)--(1.949,1.949)--(1.949,1.995)--(1.995,1.995); \fill[eau] (1.980,1.980) circle (2.4pt);\end{scope}}
+  \onslide<3->{\begin{scope}[shift={(5.3,0)}]\draw[eau,line width=1pt] (2.310,0.000)--(2.310,1.584)--(1.584,1.584)--(1.584,2.455)--(2.455,2.455)--(2.455,1.410)--(1.410,1.410)--(1.410,2.664)--(2.664,2.664)--(2.664,1.159)--(1.159,1.159)--(1.159,2.965)--(2.965,2.965); \fill[eau] (1.980,1.980) circle (2.4pt);\end{scope}}
+\end{tikzpicture}\\[1mm]
+\legende{Trait épais : la règle. Trait pâle : la diagonale. En couleur : le chemin des prix.}
+```
+
+\onslide<2->
+À gauche, la toile se \cle{referme}. À droite, elle s'\cle{ouvre}.
+
+## Qui calme le marché ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+$c$ : combien les \cle{fermiers} réagissent au prix.
+
+
+\onslide<2->
+
+$m$ : combien le \cle{prix} réagit quand il y en a trop.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+On peut stocker les oignons. Le prix tombe moins. $m$ baisse.
+
+
+\onslide<4->
+
+On peut publier les surfaces plantées. Les fermiers réagissent moins au prix d'hier. $c$ baisse.
+
+
+```{=latex}
+\resultat{Une chambre froide et une bonne \textbf{information} valent un théorème.}
+```
+
+:::
+::::
+
+## Un conseiller de Roosevelt
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Mordecai Ezekiel est statisticien au ministère de l'Agriculture, à Washington.
+
+
+\onslide<2->
+
+En 1930, il voit un bureau acheter du blé pour tenir les prix. Le bureau \cle{échoue}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+En 1938, il écrit « The Cobweb Theorem », le théorème de la toile d'araignée.
+
+
+\onslide<4->
+
+Sa conclusion dérange : même avec une concurrence parfaite, un marché peut ne pas trouver son \cle{calme}.
+
+
+```{=latex}
+\resultat{« Offre égale demande » dit où. Pas \textbf{si}.}
+```
+
+:::
+::::
+
+## Et en Algérie ?
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{17}\selectfont\begin{tabular}{@{}l@{\hskip 8mm}l@{\hskip 8mm}l@{}}\toprule
+Prix au kilo, en dinars & Une année & La suivante, ou presque\\ \midrule
+Oignon, au magasin & 2022 : 60 & printemps 2023 : plus de \dep{300}\\
+Oignon, au magasin & printemps 2023 : plus de 300 & octobre 2024 : \dep{50}\\
+Pomme de terre, chez le fermier & saison passée : 25 à 30 & novembre 2026 : \dep{60 à 85}\\ \bottomrule
+\end{tabular}\par}
+\legende{Presse (TSA), 2023, 2024 et 2026. Ce ne sont pas des statistiques officielles.}
+```
+
+
+\onslide<2->
+
+Un fermier d'Aflou raconte : ceux qui avaient planté \cle{quarante} hectares n'en ont planté que \cle{vingt}.
+
+## Est-ce une preuve ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Non. Les fermiers parlent aussi de la \cle{chaleur}.
+
+
+\onslide<2->
+
+Et du prix des engrais, qui a doublé.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Trois points ne font pas une récurrence.
+
+
+\onslide<4->
+
+Il faudrait vingt ans de surfaces plantées, et de prix.
+
+
+\onslide<5->
+
+Alors on pourrait mesurer $m\,c$, et dire si nos marchés sont calmes.
+
+
+```{=latex}
+\resultat{C'est un très beau sujet de \textbf{mémoire}.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+Les deux marchés, saison après saison.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+f <- function(A, k, p, n) {
+  for (t in 1:n)
+    p <- c(p, A - k * tail(p, 1))
+  round(p, 1)
+}
+f(120, .5, 110, 5)
+f(176, 1.2, 90, 5)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+def f(A, k, p, n):
+    L = [p]
+    for t in range(n):
+        L.append(A - k * L[-1])
+    return [round(x, 1) for x in L]
+print(f(120, .5, 110, 5))
+print(f(176, 1.2, 90, 5))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{Le premier finit à \textbf{79,1}, près de 80. Le second est déjà à \textbf{55,1}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Quand on regarde hier pour décider aujourd'hui, le prix danse.
+- La toile se referme si les réactions sont petites.
+- Un équilibre peut exister sans que personne n'y arrive.
+
+Et si l'on revient, combien de temps faut-il ? C'est le troisième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Un marché suit $p_t = 200 - 0{,}6\,p_{t-1}$. Hier, le prix était 150. Quel est l'équilibre ? Et les deux prix suivants ?
+\onslide<2->{\par\ruban{Réponse}
+$p^* = 200/1{,}6 = $ \textbf{125}. Puis \textbf{110} et \textbf{134}. Il se calme, car $0{,}6 < 1$.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Mathématiques du temps}, chapitre 1.}}
+```
+:::
+::::

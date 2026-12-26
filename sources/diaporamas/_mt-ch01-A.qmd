@@ -1,0 +1,444 @@
+## {.plain}
+
+```{=latex}
+\couverture{.6}{Récurrences d'ordre un, exposé 1 sur 3}
+```
+
+## Trente-six reçus
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Il y a trois ans, Karim emprunte \cle{100} à la banque, pour réparer son épicerie.
+
+
+\onslide<2->
+
+Chaque mois, il verse \cle{2}. Il n'a jamais sauté un mois.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Aujourd'hui, il pose ses trente-six reçus sur le comptoir. Il a versé 72.
+
+
+\onslide<4->
+
+Il demande : « Combien est-ce que je dois encore ? »
+
+
+\onslide<5->
+
+Nadia regarde l'écran. « \dep{100}. »
+
+
+```{=latex}
+\resultat{Sa dette fondra-t-elle \textbf{un jour} ?}
+```
+
+:::
+::::
+
+## Multiplier, puis ajouter
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Chaque mois, la banque ajoute 2 \%. Elle \cle{multiplie} la dette par 1,02.
+
+
+\onslide<2->
+
+Puis Karim \cle{enlève} 2.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+On note $u_t$ la dette au mois $t$ :
+
+
+```{=latex}
+\formule{u_{t+1} = 1{,}02\,u_t - 2}
+```
+
+
+
+\onslide<4->
+
+En général : $u_{t+1} = a\,u_t + b$.
+
+
+\onslide<5->
+
+$a$ : ce que l'on \cle{garde} d'hier. $b$ : ce que l'on \cle{ajoute}.
+
+
+```{=latex}
+\resultat{Une règle minuscule. On la trouve \textbf{partout}.}
+```
+
+:::
+::::
+
+## La valeur qui ne bouge pas
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Cherchons une dette qui reste la même. On l'appelle le \cle{point fixe} :
+
+
+```{=latex}
+\formule{u^* = 1{,}02\,u^* - 2}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+On passe $u^*$ du même côté :
+
+
+```{=latex}
+\formule{0{,}02\,u^* = 2 \quad\Rightarrow\quad u^* = \dep{100}}
+```
+
+
+
+\onslide<3->
+
+C'est exactement la dette de Karim.
+
+
+\onslide<4->
+
+La banque ajoute 2. Il verse 2.
+
+
+```{=latex}
+\resultat{Il paie, et rien ne \textbf{bouge}.}
+```
+
+:::
+::::
+
+## Regarder l’écart
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+Le secret : ne pas suivre la dette. Suivre son \cle{écart} au point fixe.
+
+
+```{=latex}
+\enonce{\cle{Théorème.} Si $a \neq 1$, alors \[\dep{u_t = u^* + a^t\,(u_0 - u^*)}.\]}
+```
+
+
+:::
+::: {.column width="48%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} On écrit $u_{t+1} = a\,u_t + b$, puis $u^* = a\,u^* + b$.
+
+
+\onslide<3->
+
+On soustrait. Le nombre $b$ s'en va :
+
+
+```{=latex}
+\formule{u_{t+1} - u^* = a\,(u_t - u^*)}
+```
+
+
+
+\onslide<4->
+
+L'écart est multiplié par $a$ à chaque pas. Après $t$ pas, par $a^t$. $\blacksquare$
+:::
+::::
+
+## Et s’il verse 3 ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le point fixe monte :
+
+
+```{=latex}
+\formule{u^* = \frac{3}{0{,}02} = \dep{150}}
+```
+
+
+
+\onslide<2->
+
+La dette de Karim est maintenant \cle{en dessous}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+La formule donne $u_t = 150 - 50 \times 1{,}02^t$.
+
+
+\onslide<4->
+
+La dette est nulle quand $1{,}02^t = 3$ :
+
+
+```{=latex}
+\formule{t = \frac{\ln 3}{\ln 1{,}02} = \dep{55{,}5\ \text{mois}}}
+```
+
+
+
+```{=latex}
+\resultat{Un billet de plus, et il est libre en moins de \textbf{cinq} ans.}
+```
+
+:::
+::::
+
+## Et s’il verse 1,9 ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le point fixe descend :
+
+
+```{=latex}
+\formule{u^* = \frac{1{,}9}{0{,}02} = \dep{95}}
+```
+
+
+
+\onslide<2->
+
+Sa dette est maintenant \cle{au-dessus}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+La formule donne $u_t = 95 + 5 \times 1{,}02^t$.
+
+
+\onslide<4->
+
+Au début, on ne voit presque rien. Après cinq ans, il doit \dep{111}.
+
+
+\onslide<5->
+
+Il a pourtant payé 60 fois.
+
+
+```{=latex}
+\resultat{Cent dinars de moins par mois, et la dette ne finit \textbf{jamais}.}
+```
+
+:::
+::::
+
+## Trois versements, trois vies
+
+:::: {.columns .onlytextwidth}
+::: {.column width="28%"}
+Verser 1,9 : la dette monte.
+
+\onslide<2->
+
+Verser 2 : elle dort.
+
+\onslide<3->
+
+Verser 3 : elle fond, et de plus en plus \cle{vite}.
+
+:::
+::: {.column width="68%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=1.15mm,y=.32mm]
+  \foreach \v in {20,40,60,80,100,120} {\draw[encre,opacity=.2] (0,\v)--(60,\v); \node[et,left] at (0,\v){\v};} \draw[encre] (0,0)--(60,0);
+  \foreach \x in {0,12,24,36,48,60} \node[et,below] at (\x,0){\x};
+  \draw[encre,line width=1.3pt] plot[smooth] coordinates {(0.00,100.00) (3.00,100.31) (6.00,100.63) (9.00,100.98) (12.00,101.34) (15.00,101.73) (18.00,102.14) (21.00,102.58) (24.00,103.04) (27.00,103.53) (30.00,104.06) (33.00,104.61) (36.00,105.20) (39.00,105.82) (42.00,106.49) (45.00,107.19) (48.00,107.94) (51.00,108.73) (54.00,109.57) (57.00,110.46) (60.00,111.41)}; \node[etg] at (52,119){1,9};
+  \onslide<2->{\draw[encre,opacity=.55,line width=1.3pt] plot coordinates {(0.00,100.00) (3.00,100.00) (6.00,100.00) (9.00,100.00) (12.00,100.00) (15.00,100.00) (18.00,100.00) (21.00,100.00) (24.00,100.00) (27.00,100.00) (30.00,100.00) (33.00,100.00) (36.00,100.00) (39.00,100.00) (42.00,100.00) (45.00,100.00) (48.00,100.00) (51.00,100.00) (54.00,100.00) (57.00,100.00) (60.00,100.00)}; \node[etg] at (52,92){2};}
+  \onslide<3->{\draw[eau,line width=1.8pt] plot[smooth] coordinates {(0.00,100.00) (3.00,96.94) (6.00,93.69) (9.00,90.25) (12.00,86.59) (15.00,82.71) (18.00,78.59) (21.00,74.22) (24.00,69.58) (27.00,64.66) (30.00,59.43) (33.00,53.89) (36.00,48.01) (39.00,41.76) (42.00,35.14) (45.00,28.11) (48.00,20.65) (51.00,12.73) (54.00,4.33) (55.48,0.00)}; \node[etg,text=eau] at (36,34){3};}
+\end{tikzpicture}\\[1mm]
+\legende{Dette de Karim, en milliers de dinars. En bas : les mois. Nombres fictifs.}
+```
+:::
+::::
+
+## Une frontière, pas un but
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+On croit souvent qu'un équilibre \cle{attire}.
+
+
+\onslide<2->
+
+Ici, c'est le contraire.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+En dessous de 100, la dette descend. Au-dessus, elle monte.
+
+
+\onslide<4->
+
+Le point fixe est une ligne de \cle{partage}, comme le sommet d'une colline.
+
+
+\onslide<5->
+
+Pourquoi ? Parce que $a = 1{,}02$. L'écart \cle{grandit} à chaque pas.
+
+
+```{=latex}
+\resultat{Tout le destin est dans un seul nombre : \textbf{a}.}
+```
+
+:::
+::::
+
+## Les clients de Yamina
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Chaque mois, Yamina perd 20 \% de ses clients. Elle en gagne 40.
+
+
+```{=latex}
+\formule{u_{t+1} = 0{,}8\,u_t + 40}
+```
+
+
+
+\onslide<2->
+
+Elle en a 100.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Point fixe : $40/0{,}2 = \dep{200}$.
+
+
+\onslide<4->
+
+À la main : 100, puis 120, puis 136, puis 148,8.
+
+
+\onslide<5->
+
+Elle avance vers 200, de plus en plus \cle{lentement}.
+
+
+```{=latex}
+\resultat{Ici, $a = 0{,}8$. L'écart \textbf{rétrécit}. On revient.}
+```
+
+:::
+::::
+
+## Quatre destins
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{17}\selectfont\begin{tabular}{@{}l@{\hskip 10mm}l@{\hskip 10mm}l@{}}\toprule
+Valeur de $a$ & Ce qui se passe & Exemple\\ \midrule
+entre 0 et 1 & on revient, tout droit & les clients de Yamina\\
+entre $-1$ et 0 & on revient, en dansant & un marché calme\\
+plus grand que 1 & on s'éloigne, tout droit & la dette de Karim\\
+plus petit que $-1$ & on s'éloigne, en dansant & un marché fou\\ \bottomrule
+\end{tabular}\par}
+```
+
+
+\onslide<2->
+
+Et le nombre $b$ ? Il dit \cle{où} est l'équilibre. Il ne dit pas si l'on y va.
+
+## Le calcul est fait : l'ordinateur vérifie
+
+Trois versements pendant trois ans, puis le temps qu'il faut.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+f <- function(m, u = 100) {
+  for (t in 1:36) u <- 1.02 * u - m
+  u
+}
+c(f(1.9), f(2), f(3))
+log(3) / log(1.02)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+from math import log
+def f(m, u=100):
+    for t in range(36):
+        u = 1.02 * u - m
+    return u
+print(f(1.9), f(2), f(3))
+print(log(3) / log(1.02))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{Après trois ans : \textbf{105,2}, \textbf{100} et \textbf{48}. À 3 par mois : \textbf{55,5} mois.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- On suit l'écart au point fixe, pas la grandeur.
+- Entre $-1$ et 1, $a$ ramène. Au-delà, il chasse.
+- Un petit versement de plus peut changer le destin.
+
+Et quand $a$ est négatif ? On danse. C'est le deuxième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Karim doit 100, à 2~\% par mois. Il verse 4. En combien de mois a-t-il fini ?
+\onslide<2->{\par\ruban{Réponse}
+$u^* = 200$, et $1{,}02^t = 2$. Donc $t = \ln 2/\ln 1{,}02 = $ \textbf{35} mois.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Mathématiques du temps}, chapitre 1.}}
+```
+:::
+::::
