@@ -1,0 +1,558 @@
+## {.plain}
+
+```{=latex}
+\couverture{.45}{Stabilité locale, exposé 2 sur 3}
+```
+
+## Le pré n’est pas infini
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Les lapins et les renards tournent en boucle, pour toujours. C'était le chapitre 5.
+
+
+\onslide<2->
+
+Mais un pré a une \cle{fin}. S'il y a trop de lapins, l'herbe manque.
+
+:::
+::: {.column width="46%"}
+
+
+```{=latex}
+\formule{\dot L = L\,(2 - R - \dep{0{,}1\,L})}
+```
+
+
+
+```{=latex}
+\formule{\dot R = R\,(L - 3)}
+```
+
+
+
+\onslide<3->
+
+Un tout petit morceau de plus. Un dixième.
+
+
+```{=latex}
+\resultat{La boucle va-t-elle \textbf{survivre} ?}
+```
+
+:::
+::::
+
+## Le point calme, à la main
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Les renards ne bougent plus : $L = \dep{3}$.
+
+
+\onslide<2->
+
+Les lapins ne bougent plus : $2 - R - 0{,}3 = 0$, donc $R = \dep{1{,}7}$.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Est-ce un bol, ou un toit ?
+
+
+\onslide<4->
+
+Avec une seule grandeur, on regardait \cle{la} pente.
+
+
+\onslide<5->
+
+Ici, il y a deux vitesses et deux grandeurs.
+
+
+```{=latex}
+\resultat{Il faut \textbf{quatre} pentes.}
+```
+
+:::
+::::
+
+## Quatre pentes dans un tableau
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+
+```{=latex}
+\enonce{\cle{Définition.} La \dep{matrice jacobienne} (le tableau des quatre pentes) : \[J = \begin{pmatrix} \partial \dot L/\partial L & \partial \dot L/\partial R \\ \partial \dot R/\partial L & \partial \dot R/\partial R \end{pmatrix}\]}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+Au point $(3\,;\,1{,}7)$ :
+
+
+```{=latex}
+\formule{J = \begin{pmatrix} -0{,}3 & -3 \\ 1{,}7 & 0 \end{pmatrix}}
+```
+
+
+
+\onslide<3->
+
+$2 - R - 0{,}2\,L = \dep{-0{,}3}$
+
+
+\onslide<4->
+
+$-L = \dep{-3}$, puis $R = \dep{1{,}7}$, puis $L - 3 = \dep{0}$
+:::
+::::
+
+## La loupe
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Regardons le pré avec une \cle{loupe}, tout près du point calme.
+
+
+\onslide<2->
+
+La règle courbe devient presque une règle droite :
+
+
+```{=latex}
+\formule{\dot z = J\,z + \text{un tout petit reste}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Pour une règle droite, nous savons déjà : on revient si $T < 0$ et $D > 0$.
+
+
+\onslide<4->
+
+\cle{$T$} est la trace. \cle{$D$} est le déterminant.
+
+
+\onslide<5->
+
+Peut-on \cle{jeter} le reste ?
+
+
+```{=latex}
+\resultat{C'est la question de Liapounov, en \textbf{1892}.}
+```
+
+:::
+::::
+
+## Le théorème de la loupe
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} \par Si $T < 0$ et $D > 0$, le point \dep{attire}. \par Si $D < 0$, ou si $T > 0$ et $D > 0$, il est \dep{instable}.}
+```
+
+
+:::
+::: {.column width="48%"}
+
+
+\onslide<2->
+
+Pour le pré : $T = -0{,}3$ et
+
+
+```{=latex}
+\formule{D = 0 - (-3) \times 1{,}7 = \dep{5{,}1}}
+```
+
+
+
+\onslide<3->
+
+On \cle{revient}.
+
+
+\onslide<4->
+
+Et $T^2 = 0{,}09$ est plus petit que $4D$ : on revient en \cle{tournant}.
+
+
+```{=latex}
+\resultat{La boucle éternelle est devenue une \textbf{spirale}.}
+```
+
+:::
+::::
+
+## La preuve, première idée
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+On cherche une \cle{hauteur} $V = z^{\mathsf T} P z$, qui descend.
+
+
+\onslide<2->
+
+On pose $B = T\,I - J$. On sait que $BJ = D\,I$.
+
+
+```{=latex}
+\formule{P = \frac{D\,I + B^{\mathsf T} B}{-2\,T\,D}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Le calcul donne une chose très simple :
+
+
+```{=latex}
+\formule{J^{\mathsf T} P + P J = \dep{-I}}
+```
+
+
+
+\onslide<4->
+
+Donc, sur la règle droite :
+
+
+```{=latex}
+\formule{\dot V = -|z|^2}
+```
+
+
+
+\onslide<5->
+
+La hauteur \cle{descend} toujours.
+:::
+::::
+
+## La preuve, seconde idée
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Sur la vraie règle, il y a le reste $r$ :
+
+
+```{=latex}
+\formule{\dot V = -|z|^2 + 2\,z^{\mathsf T} P\,r}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+Le reste est beaucoup plus petit que $|z|$. Tout près :
+
+
+```{=latex}
+\formule{\dot V \leq -\tfrac{1}{2}\,|z|^2}
+```
+
+
+
+\onslide<3->
+
+La hauteur descend encore. On revient. $\blacksquare$
+
+
+\onslide<4->
+
+Pour l'autre cas, avec $T > 0$, on passe le film à \cle{l'envers}. Le col, avec $D < 0$, est traité dans le livre.
+
+
+```{=latex}
+\resultat{De près, la partie droite \textbf{gagne}.}
+```
+
+:::
+::::
+
+## Le pré, et sa loupe
+
+:::: {.columns .onlytextwidth}
+::: {.column width="28%"}
+Le \cle{vrai} chemin tourne, et se resserre.
+
+\onslide<2->
+
+En pointillé, le chemin de la \cle{matrice}.
+
+\onslide<3->
+
+Loin du centre, elle se trompe. Près du centre, elle dit \cle{vrai}.
+
+:::
+::: {.column width="68%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{0mm}
+\begin{tikzpicture}[x=19mm,y=17mm]
+  \draw[encre] (1.4,.5)--(5,.5) node[et,right]{lapins}; \draw[encre] (1.4,.5)--(1.4,3) node[et,right]{renards}; \foreach \v in {2,3,4} \node[et,below] at (\v,.5){\v}; \foreach \v in {1,2} \node[et,left] at (1.4,\v){\v};
+  \draw[encre,line width=1.5pt] plot[smooth] coordinates {(4.60,1.70) (4.52,1.90) (4.38,2.10) (4.19,2.30) (3.96,2.48) (3.71,2.63) (3.45,2.74) (3.19,2.80) (2.95,2.81) (2.74,2.78) (2.55,2.71) (2.39,2.61) (2.26,2.49) (2.16,2.36) (2.09,2.22) (2.04,2.08) (2.01,1.94) (2.00,1.81) (2.00,1.69) (2.03,1.57) (2.07,1.47) (2.12,1.38) (2.19,1.30) (2.27,1.23) (2.36,1.18) (2.46,1.13) (2.57,1.09) (2.70,1.06) (2.83,1.04) (2.96,1.04) (3.10,1.04) (3.24,1.05) (3.38,1.08) (3.52,1.11) (3.65,1.16) (3.76,1.21) (3.86,1.29) (3.94,1.37) (3.99,1.47) (4.01,1.57) (4.00,1.69) (3.96,1.81) (3.89,1.93) (3.79,2.05) (3.67,2.15) (3.53,2.25) (3.37,2.32) (3.22,2.37) (3.07,2.39) (2.92,2.39) (2.79,2.37) (2.67,2.32) (2.57,2.26) (2.48,2.19) (2.42,2.10) (2.37,2.01) (2.33,1.93) (2.32,1.84) (2.31,1.75) (2.32,1.67) (2.34,1.59) (2.38,1.52) (2.42,1.46) (2.48,1.40) (2.54,1.36) (2.62,1.32) (2.70,1.29) (2.78,1.26) (2.88,1.25) (2.97,1.24) (3.07,1.24) (3.16,1.25) (3.26,1.27) (3.35,1.30) (3.43,1.33) (3.50,1.38) (3.56,1.43) (3.61,1.49) (3.63,1.56) (3.65,1.63) (3.64,1.70) (3.61,1.78) (3.57,1.85) (3.51,1.93) (3.43,1.99) (3.35,2.05) (3.25,2.09) (3.16,2.12) (3.06,2.14) (2.97,2.14) (2.88,2.13) (2.80,2.10) (2.73,2.07) (2.67,2.03) (2.62,1.98) (2.58,1.92) (2.56,1.87) (2.54,1.81) (2.53,1.75) (2.54,1.69) (2.55,1.64) (2.58,1.59) (2.61,1.55) (2.65,1.51) (2.69,1.47) (2.74,1.44) (2.80,1.42) (2.86,1.40) (2.92,1.39) (2.99,1.39) (3.05,1.39) (3.12,1.40) (3.18,1.41) (3.24,1.43) (3.29,1.46) (3.33,1.49) (3.37,1.53) (3.40,1.57) (3.41,1.62) (3.42,1.66) (3.41,1.71) (3.39,1.76) (3.36,1.81) (3.32,1.85) (3.28,1.89) (3.22,1.93) (3.16,1.95) (3.10,1.97) (3.04,1.98) (2.98,1.98) (2.93,1.98) (2.87,1.96) (2.83,1.94) (2.79,1.91) (2.75,1.88) (2.72,1.85) (2.70,1.81) (2.69,1.78) (2.69,1.74) (2.69,1.70) (2.70,1.66) (2.72,1.63) (2.74,1.60) (2.76,1.57) (2.80,1.55) (2.83,1.53) (2.87,1.51) (2.91,1.50) (2.96,1.49) (3.00,1.49) (3.04,1.49) (3.09,1.50) (3.13,1.51) (3.16,1.53) (3.20,1.55) (3.22,1.57) (3.24,1.59) (3.26,1.62)};
+  \onslide<2->{\draw[eau,line width=1.2pt,dashed] plot[smooth] coordinates {(4.60,1.70) (4.55,1.89) (4.46,2.07) (4.33,2.23) (4.18,2.38) (4.00,2.51) (3.80,2.62) (3.58,2.70) (3.35,2.76) (3.12,2.79) (2.89,2.79) (2.67,2.76) (2.46,2.71) (2.27,2.63) (2.10,2.54) (1.96,2.42) (1.85,2.29) (1.76,2.15) (1.71,2.00) (1.69,1.84) (1.70,1.69) (1.75,1.54) (1.83,1.39) (1.93,1.26) (2.06,1.14) (2.20,1.03) (2.37,0.95) (2.54,0.88) (2.73,0.84) (2.92,0.82) (3.10,0.82) (3.28,0.84) (3.45,0.89) (3.60,0.95) (3.74,1.03) (3.85,1.12) (3.94,1.23) (4.01,1.35) (4.05,1.47) (4.06,1.59) (4.05,1.72) (4.01,1.84) (3.95,1.96) (3.86,2.07) (3.76,2.16) (3.64,2.25) (3.50,2.32) (3.36,2.37) (3.21,2.40) (3.06,2.42) (2.91,2.41) (2.76,2.39) (2.63,2.36) (2.50,2.31) (2.39,2.24) (2.30,2.16) (2.23,2.07) (2.18,1.98) (2.15,1.88) (2.14,1.78) (2.15,1.67) (2.18,1.58) (2.24,1.48) (2.31,1.39) (2.39,1.32) (2.49,1.25) (2.60,1.20) (2.72,1.16) (2.84,1.13) (2.96,1.12) (3.09,1.12) (3.20,1.14) (3.31,1.17) (3.41,1.21) (3.50,1.27) (3.57,1.33) (3.63,1.40) (3.67,1.48) (3.69,1.56) (3.70,1.64) (3.69,1.73) (3.66,1.81) (3.61,1.88) (3.56,1.95) (3.49,2.02) (3.40,2.07) (3.31,2.11) (3.22,2.14) (3.12,2.16) (3.02,2.17) (2.92,2.17) (2.83,2.15) (2.74,2.13) (2.66,2.09) (2.59,2.05) (2.53,1.99) (2.49,1.94) (2.45,1.87) (2.44,1.81) (2.43,1.74) (2.44,1.67) (2.47,1.61) (2.50,1.55) (2.55,1.49) (2.61,1.44) (2.68,1.40) (2.75,1.36) (2.83,1.34) (2.91,1.32) (2.99,1.32) (3.07,1.32) (3.15,1.33) (3.22,1.36) (3.28,1.38) (3.34,1.42) (3.38,1.46) (3.42,1.51) (3.44,1.56) (3.46,1.62) (3.46,1.67) (3.45,1.73) (3.43,1.78) (3.40,1.83) (3.36,1.87) (3.31,1.91) (3.26,1.95) (3.20,1.97) (3.13,1.99) (3.07,2.01) (3.00,2.01) (2.94,2.01) (2.88,2.00) (2.82,1.98) (2.77,1.95) (2.72,1.92) (2.69,1.89) (2.66,1.85) (2.64,1.81) (2.63,1.76) (2.63,1.72) (2.64,1.67) (2.65,1.63) (2.68,1.59) (2.71,1.56) (2.75,1.52) (2.80,1.50) (2.84,1.48) (2.90,1.46) (2.95,1.45) (3.00,1.45) (3.05,1.45) (3.10,1.46) (3.15,1.48) (3.19,1.50) (3.23,1.52) (3.26,1.55) (3.28,1.58) (3.29,1.62)};}
+  \fill[eau] (3,1.7) circle (3pt);
+\end{tikzpicture}\\[1mm]
+\legende{Lapins en centaines, renards en dizaines. Nombres fictifs.}
+```
+:::
+::::
+
+## Et si T est nul ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le théorème a un trou. Il ne dit rien si $T = 0$ et $D > 0$.
+
+
+\onslide<2->
+
+C'est le \cle{centre} : la matrice dit « on tourne en rond ».
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+La partie droite ne tire plus vers le centre. Ni vers le dehors.
+
+
+\onslide<4->
+
+Alors le reste, même minuscule, décide \cle{seul}.
+
+
+\onslide<5->
+
+Et la loupe a justement jeté le reste.
+
+
+```{=latex}
+\resultat{La loupe est \textbf{aveugle}.}
+```
+
+:::
+::::
+
+## Une matrice, deux destins
+
+:::: {.columns .onlytextwidth}
+::: {.column width="42%"}
+
+```{=latex}
+\formule{\dot x = -y + s\,x\,(x^2 + y^2)}
+```
+
+
+
+```{=latex}
+\formule{\dot y = x + s\,y\,(x^2 + y^2)}
+```
+
+
+\onslide<2->
+
+Deux signes pour $s$. La \cle{même} matrice au centre.
+
+\onslide<3->
+
+À gauche, on arrive. À droite, on \cle{explose}.
+
+:::
+::: {.column width="54%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{2mm}
+\begin{tikzpicture}[x=9.4mm,y=9.4mm]
+  \onslide<1->{\begin{scope}[shift={(0.0,0)}] \node[etg,text=encre] at (0,2.15){$s = -1$}; \draw[encre,opacity=.3] (-1.8,0)--(1.8,0) (0,-1.8)--(0,1.8); \draw[encre,line width=1.5pt] plot[smooth] coordinates {(1.60,0.00) (1.44,0.17) (1.30,0.32) (1.17,0.44) (1.04,0.54) (0.92,0.63) (0.79,0.70) (0.67,0.75) (0.56,0.79) (0.44,0.82) (0.33,0.84) (0.22,0.84) (0.11,0.84) (0.01,0.82) (-0.09,0.79) (-0.18,0.76) (-0.26,0.71) (-0.34,0.66) (-0.40,0.60) (-0.46,0.54) (-0.51,0.47) (-0.55,0.40) (-0.59,0.32) (-0.61,0.24) (-0.62,0.17) (-0.63,0.09) (-0.62,0.01) (-0.61,-0.06) (-0.59,-0.13) (-0.56,-0.20) (-0.53,-0.26) (-0.48,-0.32) (-0.44,-0.37) (-0.38,-0.41) (-0.33,-0.45) (-0.27,-0.48) (-0.21,-0.50) (-0.14,-0.51) (-0.08,-0.52) (-0.02,-0.52) (0.05,-0.51) (0.11,-0.50) (0.16,-0.48) (0.22,-0.45) (0.27,-0.42) (0.31,-0.38) (0.35,-0.34) (0.38,-0.29) (0.41,-0.24) (0.43,-0.18) (0.45,-0.13) (0.46,-0.08) (0.46,-0.02) (0.45,0.03) (0.44,0.09) (0.42,0.14) (0.40,0.19) (0.37,0.23) (0.34,0.27) (0.30,0.31) (0.26,0.34) (0.22,0.37) (0.17,0.39) (0.12,0.40) (0.07,0.41) (0.02,0.41) (-0.03,0.41) (-0.08,0.40) (-0.12,0.39) (-0.17,0.37) (-0.21,0.34) (-0.25,0.31) (-0.28,0.28) (-0.31,0.24) (-0.33,0.20) (-0.35,0.16) (-0.37,0.12) (-0.38,0.07) (-0.38,0.02) (-0.38,-0.02) (-0.37,-0.07) (-0.36,-0.11) (-0.34,-0.15) (-0.32,-0.19) (-0.29,-0.22) (-0.26,-0.26) (-0.23,-0.28) (-0.19,-0.31) (-0.15,-0.32) (-0.11,-0.34) (-0.07,-0.35) (-0.03,-0.35) (0.02,-0.35) (0.06,-0.34) (0.10,-0.33) (0.14,-0.32) (0.17,-0.30) (0.21,-0.27) (0.24,-0.25) (0.26,-0.21) (0.28,-0.18) (0.30,-0.14) (0.32,-0.11) (0.33,-0.07) (0.33,-0.03) (0.33,0.01) (0.32,0.05) (0.31,0.09) (0.30,0.12) (0.28,0.16) (0.26,0.19) (0.23,0.22) (0.21,0.24) (0.17,0.27) (0.14,0.28) (0.10,0.30) (0.07,0.31) (0.03,0.31) (-0.01,0.31) (-0.04,0.31) (-0.08,0.30) (-0.11,0.29) (-0.15,0.27) (-0.18,0.25) (-0.21,0.22) (-0.23,0.20)}; \draw[->,encre,line width=1.5pt] (0.917,0.627)--(0.876,0.652); \end{scope}}
+  \onslide<2->{\begin{scope}[shift={(4.3,0)}] \node[etg,text=eau] at (0,2.15){$s = +1$}; \draw[encre,opacity=.3] (-1.8,0)--(1.8,0) (0,-1.8)--(0,1.8); \draw[eau,line width=1.5pt] plot[smooth] coordinates {(0.35,0.00) (0.35,0.04) (0.34,0.08) (0.33,0.13) (0.32,0.17) (0.30,0.20) (0.27,0.24) (0.24,0.27) (0.21,0.30) (0.17,0.32) (0.13,0.34) (0.09,0.36) (0.05,0.37) (0.00,0.38) (-0.04,0.38) (-0.09,0.37) (-0.13,0.36) (-0.17,0.34) (-0.22,0.32) (-0.25,0.30) (-0.29,0.27) (-0.32,0.23) (-0.35,0.19) (-0.37,0.15) (-0.39,0.10) (-0.40,0.06) (-0.41,0.01) (-0.41,-0.04) (-0.40,-0.09) (-0.39,-0.14) (-0.38,-0.19) (-0.36,-0.23) (-0.33,-0.27) (-0.29,-0.31) (-0.26,-0.35) (-0.21,-0.38) (-0.17,-0.41) (-0.12,-0.43) (-0.07,-0.44) (-0.01,-0.45) (0.04,-0.45) (0.09,-0.45) (0.15,-0.44) (0.20,-0.42) (0.25,-0.40) (0.30,-0.37) (0.35,-0.33) (0.39,-0.29) (0.43,-0.25) (0.46,-0.20) (0.48,-0.14) (0.50,-0.08) (0.51,-0.02) (0.52,0.04) (0.51,0.10) (0.50,0.17) (0.49,0.23) (0.46,0.29) (0.43,0.35) (0.39,0.40) (0.34,0.45) (0.29,0.49) (0.23,0.53) (0.17,0.56) (0.10,0.59) (0.03,0.61) (-0.04,0.62) (-0.12,0.62) (-0.19,0.61) (-0.27,0.59) (-0.34,0.57) (-0.42,0.53) (-0.49,0.49) (-0.55,0.43) (-0.61,0.37) (-0.67,0.30) (-0.72,0.22) (-0.75,0.14) (-0.79,0.05) (-0.81,-0.04) (-0.82,-0.15) (-0.82,-0.25) (-0.81,-0.36) (-0.79,-0.47) (-0.75,-0.58) (-0.71,-0.69) (-0.65,-0.81) (-0.57,-0.92) (-0.48,-1.03) (-0.37,-1.15) (-0.25,-1.26) (-0.10,-1.38) (0.07,-1.51) (0.28,-1.66)}; \draw[->,eau,line width=1.5pt] (0.166,-1.586)--(0.238,-1.637); \end{scope}}
+\end{tikzpicture}
+```
+:::
+::::
+
+## La preuve, sans matrice
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+On regarde $\rho = x^2 + y^2$, le carré de la distance.
+
+
+```{=latex}
+\formule{\dot\rho = 2x\,\dot x + 2y\,\dot y}
+```
+
+
+
+\onslide<2->
+
+Les termes $-xy$ et $+xy$ s'annulent :
+
+
+```{=latex}
+\formule{\dot\rho = 2\,s\,\rho^2}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+
+```{=latex}
+\formule{\rho(t) = \frac{\rho_0}{1 - 2\,s\,\rho_0\,t}}
+```
+
+
+
+\onslide<4->
+
+Si $s = -1$ : $\rho$ tend vers zéro.
+
+
+\onslide<5->
+
+Si $s = +1$ : $\rho$ devient \cle{infini}, à une date précise. $\blacksquare$
+
+
+```{=latex}
+\resultat{« Il y a un centre, donc l'économie oscille » : cela \textbf{ne prouve rien}.}
+```
+
+:::
+::::
+
+## Liapounov, 1857–1918
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+À vingt-cinq ans, il demande un sujet à son maître, Tchebychev.
+
+
+\onslide<2->
+
+La réponse : quand une masse d'eau \cle{tourne} un peu plus vite, change-t-elle de forme ?
+
+
+\onslide<3->
+
+C'est trop difficile. Mais il garde la question.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<4->
+
+En 1892, à Kharkov, il soutient sa thèse sur la stabilité.
+
+
+\onslide<5->
+
+\cle{Son idée :} si une hauteur descend tout le long du chemin, on arrive. Pas besoin de matrice.
+
+```{=latex}
+\onslide<5->{\legende{D'après MacTutor, Université de St Andrews.}}
+```
+
+
+```{=latex}
+\resultat{Regarder la \textbf{bille}, pas la pente.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+Les deux systèmes de même matrice. On part à 0,5 du centre, et l'on attend $t = 1$.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+suit <- function(s) {
+  z <- c(.5, 0); d <- 1e-4
+  for (i in 1:1e4) {
+    q <- s * sum(z^2)
+    z <- z + d * (c(-z[2], z[1])
+                  + q * z) }
+  round(sqrt(sum(z^2)), 2) }
+c(suit(-1), suit(1))
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+def suit(s):
+    x, y, d = .5, 0, 1e-4
+    for i in range(10000):
+        q = s * (x*x + y*y)
+        u, v = q*x - y, q*y + x
+        x, y = x + d*u, y + d*v
+    return round((x*x + y*y)**.5, 2)
+print(suit(-1), suit(1))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{L'un s'approche : \textbf{0,41}. L'autre s'éloigne : \textbf{0,71}. La matrice n'avait rien vu.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Quatre pentes, une matrice. Puis deux nombres : $T$ et $D$.
+- Si $T$ est nul, la matrice ne dit rien.
+- Une hauteur qui descend suffit.
+
+Peut-on poser cette loupe sur un vrai pays ? C'est le troisième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Pour $\dot x = -x^3$, la pente en zéro est nulle. Revient-on ? Essayez la hauteur $V = x^2$.
+\onslide<2->{\par\ruban{Réponse}
+$\dot V = -2x^4$ : elle descend. On \textbf{revient}, mais très lentement.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Mathématiques du temps}, chapitre 6.}}
+```
+:::
+::::
