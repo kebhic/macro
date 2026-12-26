@@ -1,0 +1,934 @@
+# Récurrences d'ordre un {#sec-ro}
+
+::: {.epigraphe}
+« Demain ressemble à aujourd'hui. Toute la question est : de combien ? »
+
+Formulation de l'auteur
+:::
+
+## Le problème : la dette de Karim {#ouverture-ro .unnumbered}
+
+Il y a trois ans, Karim a emprunté $100$ à la banque pour réparer son épicerie. Chaque mois, il verse $2$. Il n'a jamais sauté un mois.
+
+Ce matin, il demande à Nadia ce qu'il doit encore. Elle regarde son écran.
+
+« $100$. »
+
+Karim sort ses reçus. Trente-six. Il les pose un par un sur le comptoir.
+
+« J'ai versé $72$. Et je dois toujours $100$ ? »
+
+« La banque ajoute $2\,\%$ par mois », dit Nadia. « Deux pour cent de $100$, cela fait $2$. Tu verses $2$. »
+
+> **La dette de Karim fondra-t-elle un jour ?**
+
+La réponse courte : non, jamais. Mais s'il versait $3$ au lieu de $2$, tout serait fini en moins de cinq ans. Et s'il versait $1{,}9$, la dette grandirait pour toujours. Un dinar de plus ou de moins change le **destin**, pas seulement la durée. Ce chapitre explique pourquoi. L'outil est minuscule : multiplier, puis ajouter. Il décrit pourtant une dette, un marché d'oignons, et une bonne part de la macroéconomie.
+
+::: {.enonce titre="Le fil rouge"}
+**Karim.** Il doit $100$ milliers de dinars. La banque ajoute $2\,\%$ par mois. Il verse $2$ ; il hésite à verser $3$.
+
+**Yamina.** La boulangerie a $100$ clients fidèles. Chaque mois, elle en perd $20\,\%$ et en gagne $40$.
+
+**Samia.** Elle plante des oignons. Si le prix d'hier était $p$, les fermiers du pays plantent, et le prix d'aujourd'hui sera $120 - 0{,}5\,p$. Hier, il était de $110$.
+
+Ces nombres sont **fictifs**. La @sec-ro-algerie emploie des chiffres publiés.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 1* a additionné des tours de dépense. *Macroéconomie 3* a fait courir une dette publique contre la croissance. À chaque fois, la même petite équation se cachait dessous. Ici, on l'étudie pour elle-même, une fois pour toutes.
+
+**Les moyens du chapitre.** Les puissances, le logarithme, une moyenne.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-ro-carte donne le plan.
+
+::: {#fig-ro-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faCalculator\\[2pt]
+        \textbf{\ref*{sec-ro-dette} La formule}\\ multiplier,\\ puis ajouter};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faRoute\\[2pt]
+        \textbf{\ref*{sec-ro-destin} Le destin}\\ revenir,\\ ou partir};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faPencil*\\[2pt]
+        \textbf{\ref*{sec-ro-toile} Le dessin}\\ l'escalier\\ et la toile};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faBolt\\[2pt]
+        \textbf{\ref*{sec-ro-chocs} Les chocs}\\ quand la vie\\ bouscule};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faRuler\\[2pt]
+        \textbf{\ref*{sec-ro-mesure} Mesurer}\\ retrouver $a$\\ dans des données};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-ro-algerie} Algérie}\\ des oignons,\\ une dette};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-ro-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-ro-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Une équation, un dessin, puis le doute.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1930" lieu="Trois pays"}
+Jan Tinbergen, Henry Schultz et Umberto Ricci publient, chacun de son côté, la même idée : le prix d'hier décide de la récolte d'aujourd'hui [@Tinbergen1930; @Lendjel2000].
+:::
+
+::: {.jalon an="1934" lieu="Londres"}
+Nicholas Kaldor regarde le dessin et lui donne un nom : la **toile d'araignée** [@Kaldor1934].
+:::
+
+::: {.jalon an="1938" lieu="Washington"}
+Mordecai Ezekiel, qui conseille le ministre de l'Agriculture, en fait un théorème, et le compare à de vrais marchés [@Ezekiel1938].
+:::
+
+::: {.jalon an="1954" lieu="Londres"}
+Maurice Kendall montre en deux pages que, sur peu de données, on croit toujours revenir **trop vite** [@Kendall1954].
+:::
+
+::: {.jalon an="1996" lieu="Princeton"}
+Kenneth Rogoff mesure le retour des taux de change en **demi-vies** : trois à cinq ans. Il trouve cela bien lent, et le dit [@Rogoff1996].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## La formule : multiplier, puis ajouter {#sec-ro-dette}
+
+### Un pas de temps
+
+Chaque mois, la banque multiplie la dette par $1{,}02$. Puis Karim enlève son versement. On note $u_t$ la dette au mois $t$ :
+$$u_{t+1} = 1{,}02\,u_t - 2 .$$
+
+::: {#def-ro-recurrence}
+## Récurrence d'ordre un
+
+C'est une règle de la forme $u_{t+1} = a\,u_t + b$. Le nombre $a$ dit ce que l'on **garde** d'hier. Le nombre $b$ dit ce que l'on **ajoute** à chaque pas. Il faut aussi un départ, $u_0$.
+:::
+
+::: {#def-ro-fixe}
+## Point fixe
+
+C'est une valeur $u^*$ qui ne bouge pas : si l'on y est, on y reste. Elle vérifie $u^* = a\,u^* + b$.
+:::
+
+Pour Karim, $u^* = 1{,}02\,u^* - 2$ donne $u^* = 100$. Voilà son malheur. Sa dette de départ est **exactement** le point fixe. Il paie, et rien ne bouge.
+
+```{=latex}
+\needspace{21\baselineskip}
+```
+
+### Où sera-t-on dans cent mois ?
+
+On pourrait faire cent multiplications. Il y a mieux.
+
+::: {#thm-ro-solution}
+## La formule complète
+
+Si $a \neq 1$, il y a un seul point fixe, $u^* = \dfrac{b}{1 - a}$, et pour tout $t$ :
+$$u_t = u^* + a^t\,(u_0 - u^*) .$$
+Si $a = 1$, alors $u_t = u_0 + b\,t$.
+:::
+
+::: {.proof}
+On résout $u^* = a\,u^* + b$ : cela donne $u^*\,(1 - a) = b$, donc une seule valeur si $a \neq 1$. On soustrait les deux lignes
+$$u_{t+1} = a\,u_t + b, \qquad u^* = a\,u^* + b .$$
+Le nombre $b$ disparaît : $u_{t+1} - u^* = a\,(u_t - u^*)$. L'écart au point fixe est donc multiplié par $a$ à chaque pas. Après $t$ pas, il est multiplié par $a^t$. Si $a = 1$, on ajoute $b$ à chaque pas, $t$ fois.
+:::
+
+Retenons le geste, plus que la formule. On ne regarde pas la dette. On regarde l'**écart** au point fixe. Lui ne fait qu'une chose : il est multiplié.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-ro-karim}
+## Trois versements, trois vies
+
+(Le fil rouge.) Karim doit $100$. Que devient sa dette s'il verse $3$, $2$ ou $1{,}9$ par mois ?
+:::
+
+**Résolution.** Le point fixe est $m/0{,}02$, où $m$ est le versement.
+
+- $m = 3$ : $u^* = 150$, donc $u_t = 150 - 50 \times 1{,}02^t$. La dette est nulle quand $1{,}02^t = 3$, c'est-à-dire $t = \ln 3/\ln 1{,}02 = 55{,}5$ mois.
+- $m = 2$ : $u^* = 100$, donc $u_t = 100$ pour toujours.
+- $m = 1{,}9$ : $u^* = 95$, donc $u_t = 95 + 5 \times 1{,}02^t$. Après $60$ mois, $111{,}4$.
+
+**Résultat.** Le même homme, la même banque. À $3$, il est libre au bout de quatre ans et huit mois. À $1{,}9$, il s'enfonce. Le point fixe est une **frontière** : en dessous on descend, au-dessus on monte.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-ro-karim fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.165cm, y=0.042cm, font=\small]
+  \foreach \v in {20,40,60,80,100,120} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (60,\v); \node[left] at (0,\v) {$\v$};}
+  \draw[axe] (0,0) -- (64,0) node[below, xshift=-6mm, yshift=-4mm] {mois}; \draw[axe] (0,0) -- (0,130);
+  \foreach \x in {0,12,24,36,48,60} \node[below] at (\x,0) {$\x$};
+  \draw[rougeA, line width=1.5pt] plot[smooth] coordinates {(0.00,100.00) (3.00,100.31) (6.00,100.63) (9.00,100.98) (12.00,101.34) (15.00,101.73) (18.00,102.14) (21.00,102.58) (24.00,103.04) (27.00,103.53) (30.00,104.06) (33.00,104.61) (36.00,105.20) (39.00,105.82) (42.00,106.49) (45.00,107.19) (48.00,107.94) (51.00,108.73) (54.00,109.57) (57.00,110.46) (60.00,111.41) (60.00,111.41)};
+  \draw[grisA, line width=1.5pt] plot[smooth] coordinates {(0.00,100.00) (3.00,100.00) (6.00,100.00) (9.00,100.00) (12.00,100.00) (15.00,100.00) (18.00,100.00) (21.00,100.00) (24.00,100.00) (27.00,100.00) (30.00,100.00) (33.00,100.00) (36.00,100.00) (39.00,100.00) (42.00,100.00) (45.00,100.00) (48.00,100.00) (51.00,100.00) (54.00,100.00) (57.00,100.00) (60.00,100.00) (60.00,100.00)};
+  \draw[bleuA, line width=1.5pt] plot[smooth] coordinates {(0.00,100.00) (3.00,96.94) (6.00,93.69) (9.00,90.25) (12.00,86.59) (15.00,82.71) (18.00,78.59) (21.00,74.22) (24.00,69.58) (27.00,64.66) (30.00,59.43) (33.00,53.89) (36.00,48.01) (39.00,41.76) (42.00,35.14) (45.00,28.11) (48.00,20.65) (51.00,12.73) (54.00,4.33) (55.48,0.00)};
+  \node[right, rougeA] at (60.5,112) {verser $1{,}9$}; \node[right, grisA] at (60.5,99) {verser $2$}; \node[right, bleuA] at (42,55) {verser $3$};
+\end{tikzpicture}
+```
+
+La dette de Karim, en milliers de dinars, selon ce qu'il verse chaque mois. Les trois courbes partent du même point.
+
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Le destin : revenir, ou partir {#sec-ro-destin}
+
+### Un seul nombre décide
+
+Dans la formule, une seule chose dépend du temps : $a^t$. Tout le destin est là.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-ro-destin}
+## Le destin d'une récurrence
+
+On suppose $a \neq 1$, et l'on ne part pas du point fixe.
+
+1. Si $|a| < 1$, la suite tend vers $u^*$, **d'où qu'elle parte**. On dit que le point fixe est **stable**.
+2. Si $|a| > 1$, l'écart au point fixe grandit sans limite. Le point fixe est **instable**.
+3. Si $a = -1$, la suite saute sans fin entre deux valeurs, de part et d'autre de $u^*$.
+
+De plus, si $a > 0$, on reste toujours du même côté du point fixe. Si $a < 0$, on change de côté à chaque pas.
+:::
+
+::: {.proof}
+D'après le @thm-ro-solution, $|u_t - u^*| = |a|^t\,|u_0 - u^*|$, et le dernier facteur n'est pas nul. Si $|a| < 1$, $|a|^t$ tend vers $0$. Si $|a| > 1$, il tend vers l'infini. Si $a = -1$, l'écart est $(-1)^t\,(u_0 - u^*)$ : deux valeurs opposées, à tour de rôle. Enfin, le signe de $a^t$ est constant si $a > 0$, et alterne si $a < 0$.
+:::
+
+Remarquons ce qui **manque** dans ce théorème : le nombre $b$. Il dit **où** est l'équilibre. Il ne dit rien sur la chance d'y arriver.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-ro-destins fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[shift={(0.0,0.0)}]
+    \draw[axe] (0,-1.35) -- (0,1.6); \draw[orA, line width=1.2pt] (0,0) -- (6.2,0); \node[orA, above left] at (6.3,0) {$u^*$}; \node at (3.1,1.95) {$a = 0{,}7$ : on revient};
+    \draw[bleuA!60, line width=0.8pt] (0.000,1.250) -- (0.700,0.875) -- (1.400,0.612) -- (2.100,0.429) -- (2.800,0.300) -- (3.500,0.210) -- (4.200,0.147) -- (4.900,0.103) -- (5.600,0.072);
+    \foreach \x/\y in {0.000/1.250,0.700/0.875,1.400/0.612,2.100/0.429,2.800/0.300,3.500/0.210,4.200/0.147,4.900/0.103,5.600/0.072} \fill[bleuA] (\x,\y) circle (1.9pt);
+  \end{scope}
+  \begin{scope}[shift={(7.4,0.0)}]
+    \draw[axe] (0,-1.35) -- (0,1.6); \draw[orA, line width=1.2pt] (0,0) -- (6.2,0); \node[orA, above left] at (6.3,0) {$u^*$}; \node at (3.1,1.95) {$a = -0{,}7$ : on revient en dansant};
+    \draw[bleuA!60, line width=0.8pt] (0.000,1.250) -- (0.700,-0.875) -- (1.400,0.612) -- (2.100,-0.429) -- (2.800,0.300) -- (3.500,-0.210) -- (4.200,0.147) -- (4.900,-0.103) -- (5.600,0.072);
+    \foreach \x/\y in {0.000/1.250,0.700/-0.875,1.400/0.612,2.100/-0.429,2.800/0.300,3.500/-0.210,4.200/0.147,4.900/-0.103,5.600/0.072} \fill[bleuA] (\x,\y) circle (1.9pt);
+  \end{scope}
+  \begin{scope}[shift={(0.0,-4.0)}]
+    \draw[axe] (0,-1.35) -- (0,1.6); \draw[orA, line width=1.2pt] (0,0) -- (6.2,0); \node[orA, above left] at (6.3,0) {$u^*$}; \node at (3.1,1.95) {$a = 1{,}2$ : on s'éloigne};
+    \draw[bleuA!60, line width=0.8pt] (0.000,0.250) -- (0.700,0.300) -- (1.400,0.360) -- (2.100,0.432) -- (2.800,0.518) -- (3.500,0.622) -- (4.200,0.746) -- (4.900,0.896) -- (5.600,1.075);
+    \foreach \x/\y in {0.000/0.250,0.700/0.300,1.400/0.360,2.100/0.432,2.800/0.518,3.500/0.622,4.200/0.746,4.900/0.896,5.600/1.075} \fill[bleuA] (\x,\y) circle (1.9pt);
+  \end{scope}
+  \begin{scope}[shift={(7.4,-4.0)}]
+    \draw[axe] (0,-1.35) -- (0,1.6); \draw[orA, line width=1.2pt] (0,0) -- (6.2,0); \node[orA, above left] at (6.3,0) {$u^*$}; \node at (3.1,1.95) {$a = -1{,}2$ : on s'éloigne en dansant};
+    \draw[bleuA!60, line width=0.8pt] (0.000,0.250) -- (0.700,-0.300) -- (1.400,0.360) -- (2.100,-0.432) -- (2.800,0.518) -- (3.500,-0.622) -- (4.200,0.746) -- (4.900,-0.896) -- (5.600,1.075);
+    \foreach \x/\y in {0.000/0.250,0.700/-0.300,1.400/0.360,2.100/-0.432,2.800/0.518,3.500/-0.622,4.200/0.746,4.900/-0.896,5.600/1.075} \fill[bleuA] (\x,\y) circle (1.9pt);
+  \end{scope}
+\end{tikzpicture}
+```
+
+Quatre valeurs de $a$, quatre destins. Le trait doré est le point fixe.
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### En combien de temps ?
+
+« On revient » ne suffit pas. Si le retour prend deux siècles, personne ne le verra. On mesure la vitesse comme les physiciens.
+
+::: {#prp-ro-demi}
+## La demi-vie
+
+Si $0 < |a| < 1$, l'écart au point fixe est divisé par deux tous les
+$$T = \frac{\ln 2}{-\ln |a|}$$
+pas. Ce temps ne dépend ni du départ, ni de $b$.
+:::
+
+::: {.proof}
+On cherche $|a|^T = \tfrac12$. On prend le logarithme : $T\,\ln |a| = -\ln 2$. Le départ $u_0$ se simplifie, car c'est l'**écart entier** qui est multiplié.
+:::
+
+::: {#exm-ro-yamina}
+## Les clients de Yamina
+
+(Le fil rouge.) Chaque mois, Yamina perd $20\,\%$ de ses clients et en gagne $40$. Elle en a $100$. Où va-t-elle, et quand sera-t-elle à mi-chemin ?
+:::
+
+**Résolution.** On garde $80\,\%$ : $u_{t+1} = 0{,}8\,u_t + 40$. Point fixe : $40/0{,}2 = 200$. Demi-vie : $\ln 2/0{,}2231 = 3{,}1$ mois. À la main : $100$, $120$, $136$, $148{,}8$.
+
+**Résultat.** Elle va vers $200$ clients. En trois mois, elle a fait la moitié du chemin. Il lui faut encore trois mois pour la moitié **du reste**. On s'approche toujours, et l'on n'arrive jamais tout à fait. En économie, « le long terme » veut souvent dire : cinq demi-vies. Il reste alors $3\,\%$ de l'écart.
+
+::: {.interpretation}
+**Ce que cela apprend.** Yamina peut agir de deux façons. Gagner plus de clients (monter $b$) déplace le point fixe, mais ne change pas la vitesse. En perdre moins (monter $a$) déplace aussi le point fixe, et **ralentit** le chemin. Une boulangerie que l'on ne quitte jamais grandit longtemps.
+
+**Ce que cela ne dit pas.** Le modèle suppose que $20\,\%$ et $40$ ne changent jamais. Si un concurrent ouvre, la règle change, et le point fixe aussi. On court alors après une cible qui bouge.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Le dessin : l'escalier et la toile {#sec-ro-toile}
+
+### Savoir sans calculer
+
+On peut lire le destin sur une feuille. Il faut deux droites.
+
+::: {.methode titre="Le dessin en quatre gestes"}
+1. En bas, la valeur d'hier. À gauche, celle d'aujourd'hui. Tracer la règle : $y = a\,x + b$.
+2. Tracer la diagonale $y = x$. Les deux droites se croisent au point fixe.
+3. Partir de $u_0$, en bas. Monter jusqu'à la **règle** : c'est la valeur suivante.
+4. Aller à l'horizontale jusqu'à la **diagonale** : aujourd'hui est devenu hier. Recommencer.
+:::
+
+Si $a$ est positif, on dessine un **escalier**. Si $a$ est négatif, on tourne autour du point fixe, et l'on dessine une **toile d'araignée**. Si la règle est moins raide que la diagonale, on se rapproche. Si elle est plus raide, on s'éloigne.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Les oignons de Samia
+
+Samia décide en automne combien elle plante. Elle regarde le prix qu'elle a eu **hier**. S'il était haut, elle plante beaucoup. Tous ses voisins font pareil. Au printemps, il y a trop d'oignons, et le prix tombe. Alors, à l'automne, personne n'en plante.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#prp-ro-toile}
+## Le théorème de la toile
+
+Les fermiers récoltent $q_t = c\,p_{t-1}$. Les familles acceptent le prix $p_t = A - m\,q_t$, avec $m, c > 0$. Alors :
+
+1. le prix suit $p_t = A - m\,c\,p_{t-1}$, et son point fixe est $p^* = \dfrac{A}{1 + m\,c}$ ;
+2. il danse autour de $p^*$ ; il s'en rapproche si et seulement si $m\,c < 1$.
+:::
+
+::: {.proof}
+On remplace $q_t$ dans la seconde équation. C'est une récurrence avec $a = -m\,c$ et $b = A$. Le @thm-ro-solution donne $p^*$. Comme $a < 0$, on change de côté à chaque pas. Le @thm-ro-destin donne la condition $|a| = m\,c < 1$.
+:::
+
+Le nombre $c$ dit combien les **fermiers** réagissent au prix. Le nombre $m$ dit combien le prix réagit quand il y a trop, c'est-à-dire combien les **familles** refusent d'en manger plus. Le marché se calme si le produit est petit.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-ro-samia}
+## La danse des prix
+
+(Le fil rouge.) $p_t = 120 - 0{,}5\,p_{t-1}$, et le prix d'hier est $110$. Suivre quatre saisons. Refaire avec $p_t = 176 - 1{,}2\,p_{t-1}$, en partant de $90$.
+:::
+
+**Résolution.** *Premier marché :* $p^* = 120/1{,}5 = 80$. On trouve $65$, $87{,}5$, $76{,}3$, $81{,}9$. *Second marché :* $p^* = 176/2{,}2 = 80$. On trouve $68$, $94{,}4$, $62{,}7$, $100{,}7$.
+
+**Résultat.** Les deux marchés ont le **même** équilibre. Le premier y va. Le second l'a presque touché, et s'en écarte de plus en plus. « Offre égale demande » ne dit donc pas tout. Un équilibre peut exister, être juste, et n'être jamais atteint.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-ro-toile fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[shift={(0.0,0)}]
+    \draw[axe] (0,0) -- (4.6,0) node[below, xshift=-9mm, yshift=-4mm] {prix d'hier}; \draw[axe] (0,0) -- (0,4.7) node[above, xshift=8mm] {prix d'aujourd'hui};
+    \draw[grisA, line width=0.9pt] (0,0) -- (4.32,4.32); \draw[bleuA, line width=1.4pt] (0.000,3.240) -- (4.320,1.080);
+    \draw[orangeA, line width=0.9pt] (3.240,0.000) -- (3.240,1.620) -- (1.620,1.620) -- (1.620,2.430) -- (2.430,2.430) -- (2.430,2.025) -- (2.025,2.025) -- (2.025,2.228) -- (2.228,2.228) -- (2.228,2.126) -- (2.126,2.126) -- (2.126,2.177) -- (2.177,2.177);
+    \fill[orA] (2.160,2.160) circle (2.6pt); \fill[orangeA] (3.240,0) circle (1.8pt); \node[below] at (3.240,0) {$110$}; \node at (2.2,5.6) {réaction $0{,}5$ : la toile se referme};
+  \end{scope}
+  \begin{scope}[shift={(7.4,0)}]
+    \draw[axe] (0,0) -- (4.6,0) node[below, xshift=-9mm, yshift=-4mm] {prix d'hier}; \draw[axe] (0,0) -- (0,4.7) node[above, xshift=8mm] {prix d'aujourd'hui};
+    \draw[grisA, line width=0.9pt] (0,0) -- (4.32,4.32); \draw[bleuA, line width=1.4pt] (0.360,4.320) -- (3.960,0.000);
+    \draw[orangeA, line width=0.9pt] (2.520,0.000) -- (2.520,1.728) -- (1.728,1.728) -- (1.728,2.678) -- (2.678,2.678) -- (2.678,1.538) -- (1.538,1.538) -- (1.538,2.906) -- (2.906,2.906) -- (2.906,1.264) -- (1.264,1.264) -- (1.264,3.235) -- (3.235,3.235);
+    \fill[orA] (2.160,2.160) circle (2.6pt); \fill[orangeA] (2.520,0) circle (1.8pt); \node[below] at (2.520,0) {$90$}; \node at (2.2,5.6) {réaction $1{,}2$ : la toile s'ouvre};
+  \end{scope}
+\end{tikzpicture}
+```
+
+Le même équilibre, à $80$. À gauche, on y tombe. À droite, on en sort. En bleu, la règle ; en gris, la diagonale ; en orange, le chemin des prix.
+
+:::
+
+Le second marché ne peut pas durer : un prix ne devient pas négatif. Quelque chose cède avant. Des fermiers partent, ou l'État achète. La droite n'est vraie que **près** du point fixe. Le chapitre 6 en fera une méthode.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.portrait nom="Mordecai Ezekiel" dates="1899–1974" lieux="Richmond, Washington, Rome" initiales="ME" image="images/portraits/ezekiel.jpg" index="Ezekiel, Mordecai"}
+**Compter des porcs.** Mordecai Ezekiel naît à Richmond, en Virginie. Il étudie l'agriculture. Très jeune, il devient statisticien au ministère. Son premier livre, en 1930, explique comment mesurer une relation entre deux grandeurs.
+
+**L'échec.** En 1930, il rejoint un bureau qui doit empêcher le prix du blé et du coton de tomber. Le bureau achète, achète encore, et échoue. Ezekiel en tire une leçon : stabiliser un prix sans toucher à la récolte ne marche pas.
+
+**Conseiller.** De 1933 à 1944, il conseille le ministre de l'Agriculture. Il participe aux grandes lois agricoles de Roosevelt.
+
+**Le théorème.** En 1938, il écrit « The Cobweb Theorem ». Il y rassemble les trois dessins : la toile qui se referme, celle qui s'ouvre, celle qui tourne en rond. Sa conclusion dérange : même avec une concurrence parfaite, un marché peut ne pas trouver son calme.
+
+**La faim du monde.** Après la guerre, il travaille à l'Organisation des Nations unies pour l'alimentation et l'agriculture, jusqu'au début des années 1960.
+
+**Lien avec le chapitre.** La @prp-ro-toile est la sienne, et celle de quelques autres.
+
+::: {.plusloin}
+Voir @Ezekiel1938 et @Poitras2023 ; sur sa vie, @EncEzekiel et @FDREzekiel.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Les chocs : quand la vie bouscule {#sec-ro-chocs}
+
+### Un accident, et après ?
+
+Un jour, un car de touristes s'arrête chez Yamina. Dix clients de plus. Que reste-t-il de ce jour-là, six mois plus tard ?
+
+On ajoute un accident $e_t$ à la règle : $u_{t+1} = a\,u_t + b + e_{t+1}$.
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {#prp-ro-chocs}
+## La mémoire d'un choc
+
+On suppose $|a| < 1$.
+
+1. Un accident de taille $1$ laisse une trace $a^k$ après $k$ pas. La somme de toutes ses traces est $\dfrac{1}{1 - a}$.
+2. Si les accidents sont indépendants, de moyenne nulle et de variance $s^2$, la variance de $u_t$ tend vers
+$$\frac{s^2}{1 - a^2} .$$
+:::
+
+::: {.proof}
+*Point 1.* On note $x_t = u_t - u^*$. Alors $x_{t+1} = a\,x_t + e_{t+1}$. En remplaçant de proche en proche,
+$$x_t = a^t\,x_0 + e_t + a\,e_{t-1} + a^2\,e_{t-2} + \dots + a^{t-1}\,e_1 .$$
+L'accident d'il y a $k$ pas est multiplié par $a^k$. La somme $1 + a + a^2 + \dots$ vaut $1/(1 - a)$.
+
+*Point 2.* Les accidents sont indépendants : les variances s'ajoutent. On trouve $s^2\,(1 + a^2 + a^4 + \dots + a^{2(t-1)})$, qui tend vers $s^2/(1 - a^2)$.
+:::
+
+::: {#exm-ro-chocs}
+## Le car de touristes
+
+Yamina gagne $10$ clients d'un coup, avec $a = 0{,}8$. Combien en reste-t-il après six mois ? Et si, chaque mois, un hasard d'écart type $10$ frappe la boulangerie, de combien le nombre de clients varie-t-il à long terme ?
+:::
+
+**Résolution.** $10 \times 0{,}8^6 = 2{,}6$ clients. Écart type à long terme : $10/\sqrt{1 - 0{,}64} = 16{,}7$. Avec $a = 0{,}95$, ce serait $32$.
+
+**Résultat.** Plus on garde le passé, plus on garde ses **accidents**. Avec $a$ proche de $1$, de petits hasards s'empilent et dessinent de grandes vagues. On croit voir une crise, ou un miracle. Ce n'est parfois qu'une suite de petits hasards que rien n'efface. Avec $a = 1$, rien ne s'efface **jamais**.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="Des étudiants enfermés avec des oignons"}
+**La question.** Les fermiers sont-ils vraiment si naïfs ? Après trois toiles d'araignée, n'apprennent-ils pas ?
+
+**L'idée.** À Amsterdam, Cars Hommes et ses collègues mettent des étudiants devant un écran. Chacun doit deviner le prix de demain, sans connaître la règle. Leurs réponses **font** le prix.
+
+**Ce qu'ils trouvent (2007).** Si le marché est stable, tout le monde s'approche vite de l'équilibre. S'il est instable, les prix dansent bien plus qu'ils ne devraient. En moyenne, ils tournent pourtant autour du bon prix. Et la danse n'a pas de forme que l'on pourrait prévoir.
+
+**Ce que cela change.** Les gens apprennent : la belle toile régulière disparaît. Mais ils n'apprennent pas assez pour que le calme revienne.
+
+::: {.plusloin}
+Voir @HommesEtAl2007.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Mesurer : retrouver $a$ dans des données {#sec-ro-mesure}
+
+### Une droite dans un nuage
+
+Jusqu'ici, on connaissait $a$. Dans la vie, on ne voit que la suite. Comment remonter ?
+
+On place chaque couple (hier, aujourd'hui) sur une feuille. Si la règle est vraie, les points sont près d'une droite. Sa pente est $a$. On prend la droite des moindres carrés :
+$$\hat a = \frac{\sum (x_t - \bar x)(y_t - \bar y)}{\sum (x_t - \bar x)^2}, \qquad \hat b = \bar y - \hat a\,\bar x, \qquad x_t = u_t,\ y_t = u_{t+1} .$$
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-ro-mesure}
+## Cinq nombres
+
+On observe $10$, $6$, $5$, $2$, $3$. Estimer $a$, $b$ et le point fixe.
+:::
+
+**Résolution.** Les couples sont $(10, 6)$, $(6, 5)$, $(5, 2)$, $(2, 3)$. Moyennes : $\bar x = 5{,}75$ et $\bar y = 4$. En haut : $4{,}25 \times 2 + 0{,}25 \times 1 + (-0{,}75)(-2) + (-3{,}75)(-1) = 14$. En bas : $18{,}06 + 0{,}06 + 0{,}56 + 14{,}06 = 32{,}75$. Donc $\hat a = 0{,}43$, $\hat b = 1{,}54$, et $\hat u^* = 2{,}7$.
+
+**Résultat.** On a trouvé un équilibre, une vitesse, une demi-vie de $0{,}8$ pas. Avec cinq nombres ! C'est trop beau. Il faut se méfier.
+
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+::: {.critique titre="On croit toujours revenir trop vite"}
+**L'expérience.** On fabrique des séries avec un vrai $a$ de $0{,}9$. Chacune a onze valeurs, donc dix couples. On mesure $a$ sur chacune. On recommence vingt mille fois.
+
+**Le résultat.** En moyenne, on trouve $0{,}53$. La demi-vie vraie est de $6{,}6$ pas. Avec $0{,}53$, on annonce $1{,}1$. On promet un retour rapide qui n'existe pas.
+
+**Pourquoi ?** On ne connaît pas le vrai équilibre. On le remplace par la moyenne de la petite série. Or une courte série tourne toujours autour de **sa** moyenne. Elle a l'air d'y revenir.
+
+**La correction.** Kendall donne la taille de l'erreur, avec $n$ couples : environ $-\dfrac{1 + 3a}{n}$. Pour $a = 0{,}9$ et $n = 10$, cela fait $-0{,}37$ : on attend $0{,}53$.
+
+**Ce que l'on peut garder.** Les économistes connaissent bien ce piège des vitesses. Rogoff trouvait trois à cinq ans pour les taux de change. Neuf ans plus tard, Jean Imbs et ses collègues mélangent moins les produits, et trouvent bien moins [@ImbsEtAl2005]. Une demi-vie n'est jamais un fait. C'est une estimation, avec une marge.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : des oignons et une dette {#sec-ro-algerie}
+
+### Les oignons et les pommes de terre
+
+L'histoire de Samia est fictive. Celle-ci ne l'est pas.
+
+::: {.donnees titre="Ce que disent les marchés algériens"}
+
+| Produit | Une année | La suivante, ou presque |
+|:--|:----------------------|:------------------------------|
+| Oignon | 2022 : $10$ DA chez le fermier, $60$ au magasin | printemps 2023 : plus de $300$ au magasin |
+| Oignon | printemps 2023 : plus de $300$ | octobre 2024 : $50$, des récoltes sans acheteur |
+| Pomme de terre | saison passée : $25$ à $30$ DA chez le fermier | novembre 2026 : $60$ à $85$ chez le fermier, plus de $150$ au magasin |
+
+: Prix au kilo, en dinars {#tbl-ro-prix tbl-colwidths="[20,38,42]"}
+
+Sources : presse, d'après des fermiers et des associations [@TSAoignon2023; @TSAoignon2024; @TSApatate2026]. Ce ne sont pas des statistiques officielles.
+:::
+
+Un fermier d'Aflou raconte l'automne 2026 : ceux qui avaient planté quarante hectares l'an dernier n'en ont planté que vingt. L'an dernier, ils avaient perdu de l'argent. C'est presque mot pour mot la @prp-ro-toile.
+
+Est-ce une preuve ? Non. Les mêmes fermiers parlent aussi de la chaleur, et du prix des engrais, qui a doublé. Trois points ne font pas une récurrence. Pour mesurer $m\,c$, il faudrait vingt ans de surfaces plantées et de prix. C'est un très beau sujet de mémoire.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### La dette publique : un nombre, deux époques
+
+Voici la dette publique de l'Algérie, en parts du PIB. *Macroéconomie 3* a expliqué **pourquoi** elle bouge. Ici, on pose une autre question : suit-elle une récurrence, et vers où va-t-elle ?
+
+::: {#exm-ro-dette}
+## Trois droites
+
+On estime $d_{t+1} = a\,d_t + b$ par les moindres carrés, sur trois périodes. Calculer chaque point fixe et chaque demi-vie.
+:::
+
+**Résolution.**
+
+| Période | Couples | $\hat a$ | $\hat b$ | Point fixe | Demi-vie |
+|:--|--:|--:|--:|--:|--:|
+| 1999–2025, tout ensemble | $26$ | $0{,}885$ | $2{,}77$ | $24{,}1$ | $5{,}7$ ans |
+| 1999–2014 | $15$ | $0{,}829$ | $0{,}39$ | $2{,}3$ | $3{,}7$ ans |
+| 2015–2025 | $10$ | $0{,}747$ | $13{,}80$ | $54{,}6$ | $2{,}4$ ans |
+
+: La même méthode, trois réponses {#tbl-ro-dette tbl-colwidths="[31,12,13,13,16,15]"}
+
+**Résultat.** Regardons la première ligne. Elle annonce un équilibre à $24\,\%$. Or la dette n'a **jamais** séjourné là. Elle y est passée deux fois, vers 2005 et en 2017, une fois en descendant, une fois en montant (@fig-ro-dette). La droite a fait la moyenne de deux époques. Elle a inventé un équilibre où personne n'a vécu.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-ro-dette fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.42cm, y=0.062cm, font=\small]
+  \foreach \v in {0,20,40,60} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (26,\v); \node[left] at (-0.2,\v) {$\v$};}
+  \draw[axe] (0,0) -- (27.4,0); \draw[axe] (0,0) -- (0,78) node[above, xshift=14mm] {dette, en \% du PIB};
+  \foreach \x/\t in {1/2000,6/2005,11/2010,16/2015,21/2020,26/2025} \node[below] at (\x,0) {\t};
+  \draw[orA, dashed, line width=1.1pt] (0,24.1) -- (26,24.1); \node[orA, above] at (12,24.1) {« tout ensemble » : $24$};
+  \draw[vertA, line width=1.3pt] (0,2.3) -- (15,2.3); \draw[vertA, line width=1.3pt] (16,54.6) -- (26,54.6);
+  \node[vertA, below] at (18,53.5) {$55$}; \node[vertA, right] at (15.2,3.6) {$2$};
+  \draw[bleuA, line width=1.5pt] (0.000,69.700) -- (1.000,53.400) -- (2.000,50.000) -- (3.000,47.300) -- (4.000,38.200) -- (5.000,32.700) -- (6.000,25.400) -- (7.000,22.500) -- (8.000,12.800) -- (9.000,7.600) -- (10.000,8.900) -- (11.000,9.500) -- (12.000,8.500) -- (13.000,8.600) -- (14.000,6.500) -- (15.000,6.900) -- (16.000,7.700) -- (17.000,18.100) -- (18.000,24.000) -- (19.000,34.500) -- (20.000,40.900) -- (21.000,46.000) -- (22.000,55.100) -- (23.000,48.100) -- (24.000,47.700) -- (25.000,48.100) -- (26.000,52.100);
+  \foreach \x/\y in {0/69.7,1/53.4,2/50.0,3/47.3,4/38.2,5/32.7,6/25.4,7/22.5,8/12.8,9/7.6,10/8.9,11/9.5,12/8.5,13/8.6,14/6.5,15/6.9,16/7.7,17/18.1,18/24.0,19/34.5,20/40.9,21/46.0,22/55.1,23/48.1,24/47.7,25/48.1,26/52.1} \fill[bleuA] (\x,\y) circle (1.5pt);
+\end{tikzpicture}
+```
+
+La dette publique de l'Algérie, et les points fixes estimés. En vert, un par époque ; en doré, celui de toute la période. Source : FMI [@FMI2026WEO] ; calculs de l'auteur.
+
+:::
+
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.attention titre="Avant d'annoncer « 55 % »"}
+- **L'époque est choisie après coup.** Nous avons coupé en 2015 parce que nous avions vu la courbe. C'est commode, et c'est dangereux.
+- **Dix couples, c'est très peu.** D'après Kendall, un vrai $a$ proche de $1$ donnerait une mesure autour de $0{,}6$. Nous trouvons $0{,}75$. On ne peut donc pas exclure que la dette ne revienne **nulle part**.
+- **Un point fixe n'est pas une promesse.** Il dit où l'on va si la règle ne change pas. Or la règle a déjà changé une fois.
+:::
+
+::: {.interpretation}
+**Ce que cela apprend.** De 1999 à 2014, le pétrole paie, et la dette fond de moitié tous les quatre ans environ. Après 2015, la règle est autre : la dette remonte, puis ralentit autour de la moitié du PIB. Le nombre $b$ est passé de presque $0$ à $14$. C'est **lui** qui raconte l'histoire, plus que $a$.
+
+**La main de Karim.** Pour Karim, $a = 1{,}02$ : sa dette ne revient jamais d'elle-même. Il lui faut **décider** de verser $3$. Une dette publique n'a pas non plus de ressort caché. Si l'on mesure un retour, c'est que quelqu'un, quelque part, l'a payé.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-ro-code}
+
+Le premier code suit la dette de Karim, puis mesure celle de l'Algérie. Le second refait la danse des prix, puis l'expérience des vingt mille séries.
+
+
+```{=latex}
+\needspace{40\baselineskip}
+```
+
+### En R
+
+```{r}
+#| label: ro-dette-r
+suivre <- function(a, b, u, n) {
+  for (t in seq_len(n)) u <- c(u, a * tail(u, 1) + b)
+  u
+}
+round(sapply(c(1.9, 2, 3), function(m) suivre(1.02, -m, 100, 36)[37]), 1)
+log(3) / log(1.02)                       # verser 3 : combien de mois ?
+
+nom <- "../code/algerie_dette_1999_2025.csv"
+d <- read.csv(nom, fileEncoding = "UTF-8")
+droite <- function(debut, fin) {
+  x <- d$dette[d$annee >= debut & d$annee <= fin]
+  k <- coef(lm(x[-1] ~ x[-length(x)]))
+  c(a = k[[2]], b = k[[1]], fixe = k[[1]] / (1 - k[[2]]),
+    demi_vie = log(2) / -log(k[[2]]))
+}
+round(rbind(tout = droite(1999, 2025), avant = droite(1999, 2014),
+            apres = droite(2015, 2025)), 3)
+```
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: ro-toile-python
+import numpy as np
+
+def suivre(a, b, u, n):
+    L = [u]
+    for _ in range(n):
+        L.append(a * L[-1] + b)
+    return np.round(L, 1)
+
+print(suivre(-.5, 120, 110, 5))             # la toile se referme
+print(suivre(-1.2, 176, 90, 5))             # la toile s'ouvre
+
+rng, a, n, N = np.random.default_rng(1), .9, 10, 20000
+u = np.zeros((N, n + 1))
+u[:, 0] = rng.normal(size=N) / np.sqrt(1 - a**2)
+for t in range(n):
+    u[:, t + 1] = a * u[:, t] + rng.normal(size=N)
+x, y = u[:, :-1], u[:, 1:]
+e = x - x.mean(1, keepdims=True)
+mesures = (e * y).sum(1) / (e**2).sum(1)
+print(round(mesures.mean(), 2))              # vrai a : 0.9
+print(round(a - (1 + 3 * a) / n, 2))        # la formule de Kendall
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-ro-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Où est-on après $t$ pas ? | $u^* + a^t\,(u_0 - u^*)$ | $a \neq 1$ | @thm-ro-solution |
+| Revient-on ? | si et seulement si $\lvert a\rvert < 1$ | départ hors du point fixe | @thm-ro-destin |
+| En combien de temps ? | $\ln 2/(-\ln\lvert a\rvert)$ pour la moitié | $0 < \lvert a\rvert < 1$ | @prp-ro-demi |
+| Un marché se calme-t-il ? | si $m\,c < 1$ | on regarde le prix d'hier | @prp-ro-toile |
+| Que laisse un choc ? | $a^k$ après $k$ pas | $\lvert a\rvert < 1$ | @prp-ro-chocs |
+
+: Les résultats du chapitre et leurs conditions {#tbl-ro-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- On ne suit pas la grandeur. On suit son **écart** au point fixe : il est multiplié par $a$ à chaque pas.
+- $a$ dit si l'on revient, et à quelle vitesse. $b$ dit seulement où.
+- Un signe négatif fait danser.
+- Un équilibre peut exister sans que personne n'y arrive.
+- Sur peu de données, on croit toujours revenir trop vite.
+:::
+
+**Retour au problème.** Karim range ses trente-six reçus. « Et si je verse $3$ ? » Nadia calcule : quatre ans et huit mois. « Et si j'avais versé $3$ dès le début ? » Nadia hésite, puis tourne l'écran vers lui : il lui resterait $48$.
+
+Karim regarde le nombre un long moment. Puis il sort trois billets au lieu de deux.
+
+**Ce qui n'est pas établi.** Nos suites se souviennent d'**hier**, et de rien d'autre. Elles reviennent tout droit, ou sautent d'un côté à l'autre à chaque pas. Or une économie monte pendant des années, puis descend pendant des années. Aucun nombre $a$ ne dessine une telle vague. Que faut-il ajouter ? Une mémoire un peu plus longue : hier, **et** avant-hier. C'est le chapitre 2.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-ro-questions}
+
+1. Karim verse $2$ et doit $100$. Un cousin lui prête $1$ pour baisser sa dette à $99$, une seule fois. Est-ce que cela change son destin ?
+2. Deux pays ont le même point fixe. L'un a $a = 0{,}5$, l'autre $a = 0{,}95$. Lequel surprendra le plus ses habitants ?
+3. Yamina fait une grande publicité, une seule fois. Une ristourne, tous les mois. Laquelle change son nombre de clients à long terme ?
+4. Pourquoi le prix du pain danse-t-il moins que celui des oignons ?
+5. Une étude dit : « Après une crise, l'économie revient en deux ans. » Elle emploie douze années de données. Que faut-il lui demander ?
+6. On trouve $\hat a = 1{,}04$ sur la dette d'un pays. Faut-il parler d'explosion ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Oui, complètement. À $99$, il est **sous** le point fixe : sa dette va fondre. Très lentement : il lui faudra près de vingt ans. Mais elle fondra.
+2. Le second. Ses accidents s'effacent mal et s'empilent.
+3. La ristourne : elle change $b$, à chaque pas. La publicité est un choc : sa trace s'efface.
+4. Yamina corrige sa fournée chaque matin. Entre un oignon planté et un oignon vendu, il y a une saison entière.
+5. Si elle a corrigé le biais des petites séries, et quelle est sa marge.
+6. Pas encore. Il faut la marge : la mesure peut venir d'un vrai $a$ de $0{,}95$ ou de $1{,}1$. Et la règle peut changer.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-ro-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-ro-t1}
+## Trois valeurs suffisent
+
+On connaît $u_0$, $u_1$, $u_2$, avec $u_1 \neq u_0$. Montrer que $a = \dfrac{u_2 - u_1}{u_1 - u_0}$. Comment trouver ensuite $b$ ?
+:::
+
+**Solution.** $u_2 - u_1 = (a\,u_1 + b) - (a\,u_0 + b) = a\,(u_1 - u_0)$. Puis $b = u_1 - a\,u_0$. Les **variations** sont, elles aussi, multipliées par $a$.
+
+::: {#exr-ro-t2}
+## La mensualité exacte
+
+On emprunte $D$ au taux $r$ par mois. On veut avoir fini en $n$ mois. Montrer qu'il faut verser $m = \dfrac{r\,D}{1 - (1 + r)^{-n}}$.
+:::
+
+**Solution.** Le point fixe est $m/r$, et $u_n = m/r + (1 + r)^n\,(D - m/r) = 0$. On isole : $m/r\,\bigl((1 + r)^n - 1\bigr) = (1 + r)^n\,D$. On divise par $(1 + r)^n$.
+
+::: {#exr-ro-t3}
+## Deux demi-vies
+
+Montrer qu'après $k$ demi-vies, il reste $2^{-k}$ de l'écart. Combien en faut-il pour qu'il reste moins de $1\,\%$ ?
+:::
+
+**Solution.** $|a|^{kT} = (|a|^T)^k = 2^{-k}$. On veut $2^{-k} < 0{,}01$ : $k > \ln 100/\ln 2 = 6{,}6$. Il en faut sept.
+
+::: {#exr-ro-t4}
+## Du mois à l'année
+
+Une grandeur suit $u_{t+1} = a\,u_t + b$ chaque mois. Montrer que, d'une année à l'autre, elle suit aussi une récurrence d'ordre un. Donner sa pente. Le point fixe change-t-il ?
+:::
+
+**Solution.** $u_{t+12} - u^* = a^{12}\,(u_t - u^*)$. La pente est $a^{12}$, et le point fixe est le même. Avec $a = 0{,}8$, elle vaut $0{,}07$ : à l'année, tout semble revenir d'un coup.
+
+::: {#exr-ro-t5}
+## Un ajout qui change
+
+On remplace $b$ par $b_t$, différent à chaque pas. Montrer que $u_t = a^t\,u_0 + \displaystyle\sum_{k=0}^{t-1} a^{t-1-k}\,b_k$.
+:::
+
+**Solution.** Par récurrence. C'est vrai pour $t = 0$ (somme vide). Si c'est vrai en $t$, alors $u_{t+1} = a\,u_t + b_t = a^{t+1} u_0 + \sum_{k=0}^{t-1} a^{t-k} b_k + b_t$, et $b_t$ est le terme $k = t$. Ce qui est ancien est multiplié plus de fois.
+
+::: {#exr-ro-t6}
+## Le multiplicateur, vu d'ici
+
+La dépense suit $Y_{t+1} = c\,Y_t + A$ : on dépense une part $c$ du revenu d'hier. Montrer que le revenu tend vers $A/(1 - c)$ si et seulement si $0 \leq c < 1$ (avec $c \geq 0$). Quel nom porte $1/(1 - c)$ ?
+:::
+
+**Solution.** C'est le @thm-ro-destin avec $a = c$. Le nombre $1/(1 - c)$ est le **multiplicateur** de *Macroéconomie 1*. C'est aussi la somme des traces de la @prp-ro-chocs : les tours de dépense sont la mémoire d'un choc.
+
+::: {#exr-ro-t7}
+## Des fermiers plus sages
+
+Les fermiers n'attendent pas le prix d'hier. Ils corrigent leur idée d'une part $\theta$ de leur erreur : $x_{t+1} = x_t + \theta\,(p_t - x_t)$, avec $0 < \theta \leq 1$. Le prix est $p_t = A - m\,c\,x_t$. Montrer que l'idée $x_t$ suit une récurrence d'ordre un, et que le marché se calme si $\theta < \dfrac{2}{1 + m\,c}$.
+:::
+
+**Solution.** $x_{t+1} = (1 - \theta)\,x_t + \theta\,(A - m\,c\,x_t) = \bigl(1 - \theta\,(1 + m\,c)\bigr)\,x_t + \theta\,A$. La pente est plus petite que $1$. Elle est plus grande que $-1$ si et seulement si $\theta\,(1 + m\,c) < 2$. Avec $m\,c = 1{,}2$, il suffit de $\theta < 0{,}91$. Un peu de patience suffit à calmer le marché.
+
+::: {#exr-ro-t8}
+## Tourner en rond
+
+On suppose $a = -1$. Montrer que $u_{t+2} = u_t$, et que la moyenne de deux valeurs voisines est le point fixe.
+:::
+
+**Solution.** $u_{t+2} = -(-u_t + b) + b = u_t$. Et $\tfrac12\,(u_t + u_{t+1}) = \tfrac12\,b = b/(1 - a) = u^*$.
+
+::: {#exr-ro-t9}
+## Quand $a = 1$
+
+On suppose $u_{t+1} = u_t + e_{t+1}$, avec des accidents indépendants de variance $s^2$. Montrer que la variance de $u_t$ est $t\,s^2$. Pourquoi ne parle-t-on plus de « retour » ?
+:::
+
+**Solution.** $u_t = u_0 + e_1 + \dots + e_t$ : les variances s'ajoutent. L'incertitude grandit sans limite, et aucun accident ne s'efface. On appelle cela une **marche au hasard**. Il n'y a plus de point fixe où revenir.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-ro-n1}
+## Un dinar de plus
+
+Karim doit $100$, au taux de $2\,\%$ par mois. Il verse $4$. En combien de mois a-t-il fini ? Comparer avec $3$.
+:::
+
+**Solution.** $u^* = 200$ et $1{,}02^t = 2$ : $t = \ln 2/\ln 1{,}02 = 35{,}0$ mois. Au lieu de $55{,}5$ : vingt mois de moins.
+
+::: {#exr-ro-n2}
+## Une autre boulangerie
+
+Elle perd $10\,\%$ de ses clients par mois et en gagne $30$. Point fixe et demi-vie ?
+:::
+
+**Solution.** $30/0{,}1 = 300$ clients ; $\ln 2/0{,}1054 = 6{,}6$ mois. Plus haut, mais deux fois plus lent.
+
+::: {#exr-ro-n3}
+## Le café
+
+Un café est à $90$ degrés, la pièce à $20$. Chaque minute, l'écart avec la pièce baisse de $10\,\%$. Écrire la récurrence. Température après dix minutes ?
+:::
+
+**Solution.** $u_{t+1} = 0{,}9\,u_t + 2$. $20 + 70 \times 0{,}9^{10} = 44{,}4$ degrés.
+
+::: {#exr-ro-n4}
+## Trois nombres
+
+On lit $50$, $40$, $34$. Trouver $a$, $b$, le point fixe et la valeur suivante.
+:::
+
+**Solution.** $a = (-6)/(-10) = 0{,}6$ ; $b = 40 - 30 = 10$ ; $u^* = 25$ ; ensuite $30{,}4$.
+
+::: {#exr-ro-n5}
+## Un marché de tomates
+
+$p_t = 200 - 0{,}6\,p_{t-1}$ et $p_0 = 150$. Trouver l'équilibre et les trois prix suivants. Le marché se calme-t-il ?
+:::
+
+**Solution.** $p^* = 200/1{,}6 = 125$. Puis $110$, $134$, $119{,}6$. Oui : $0{,}6 < 1$.
+
+::: {#exr-ro-n6}
+## La trace d'un choc
+
+Avec $a = 0{,}7$, que reste-t-il d'un choc de $10$ après trois ans ? Quelle est la somme de ses effets ?
+:::
+
+**Solution.** $10 \times 0{,}343 = 3{,}4$. Somme : $10/0{,}3 = 33{,}3$.
+
+::: {#exr-ro-n7}
+## La maison de Sofiane
+
+Il emprunte $1\,000$ sur dix ans, à $0{,}5\,\%$ par mois. Combien verse-t-il chaque mois ? Au total ?
+:::
+
+**Solution.** $m = 5/(1 - 1{,}005^{-120}) = 11{,}10$. Total : $1\,332$. Un tiers de plus que le prêt.
+
+::: {#exr-ro-n8}
+## Corriger une mesure
+
+Avec $15$ couples, on trouve $\hat a = 0{,}83$. On cherche le vrai $a$ tel que $a - (1 + 3a)/15 = 0{,}83$. Et la demi-vie ?
+:::
+
+**Solution.** $a\,(1 - 0{,}2) = 0{,}83 + 0{,}0667$, donc $a = 1{,}12$. La correction nous sort de la zone stable ! Il n'y a plus de demi-vie. Conclusion prudente : ces données ne prouvent pas un retour.
+
+::: {#exr-ro-n9}
+## L'an prochain
+
+La dette de l'Algérie est de $52{,}1\,\%$ du PIB en 2025. Avec la droite 2015–2025, que prévoit-on pour 2026 ? Et avec la droite « tout ensemble » ?
+:::
+
+**Solution.** $0{,}747 \times 52{,}1 + 13{,}80 = 52{,}7$. Puis $0{,}885 \times 52{,}1 + 2{,}77 = 48{,}9$. L'une dit « cela monte un peu », l'autre « cela baisse ». Mêmes données, même méthode.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-ro-s1}
+## Sujet A : un crédit et un marché
+
+1. Une dette de $200$ porte $1\,\%$ par mois. On verse $m$. Pour quel $m$ ne bouge-t-elle pas ?
+2. On verse $4$. Donner $u_t$, et le nombre de mois pour finir.
+3. Un marché suit $p_t = 90 - 0{,}8\,p_{t-1}$. Trouver son équilibre et sa demi-vie. Partir de $60$ et calculer trois prix.
+4. Faire le dessin de la question 3.
+5. Démontrer la formule $u_t = u^* + a^t\,(u_0 - u^*)$.
+:::
+
+**Solution.**
+
+1. $m = 0{,}01 \times 200 = 2$.
+2. $u^* = 400$, donc $u_t = 400 - 200 \times 1{,}01^t$. Zéro quand $1{,}01^t = 2$ : $69{,}7$ mois.
+3. $p^* = 90/1{,}8 = 50$. Demi-vie : $\ln 2/0{,}2231 = 3{,}1$ saisons. Prix : $42$, $56{,}4$, $44{,}9$.
+4. Une toile qui se referme lentement : la règle est presque aussi raide que la diagonale.
+5. C'est la preuve du @thm-ro-solution.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#exr-ro-s2}
+## Sujet B : commenter trois phrases
+
+(a) « Il existe un équilibre, donc l'économie finira par y aller. » (b) « Le chômage revient vers $11\,\%$ avec une demi-vie d'un an : nous l'avons mesuré sur huit années. » (c) « Le prix des oignons s'effondre : c'est la preuve que les fermiers doivent en planter moins l'an prochain. »
+
+1. Discuter (a), avec un exemple chiffré.
+2. Une demi-vie d'un an correspond à quel $a$ ? Discuter (b) avec la formule de Kendall ($7$ couples).
+3. Discuter (c), avec la @prp-ro-toile.
+4. Quelle politique calmerait un marché où $m\,c > 1$ ? En donner deux.
+5. Démontrer la @prp-ro-demi.
+:::
+
+**Solution.**
+
+1. Avec $p_t = 176 - 1{,}2\,p_{t-1}$, l'équilibre est $80$, et l'on s'en éloigne à chaque pas. Exister n'est pas attirer.
+2. $a = 0{,}5$. On résout $a\,(1 - 3/7) - 1/7 = 0{,}5$ : $a = 1{,}13$. Sur sept couples, on ne peut même pas dire que le chômage **revient**.
+3. Si tous suivent ce conseil, le prix de l'an prochain sera très haut. C'est exactement ce qui fabrique la toile.
+4. Stocker, pour que le prix réagisse moins à la récolte ($m$ plus petit). Publier les surfaces plantées en cours de saison, ou signer des contrats d'avance, pour que les fermiers réagissent moins au prix d'hier ($c$ plus petit).
+5. C'est la preuve de la @prp-ro-demi.

@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Récurrences d’ordre un – Mathématiques du temps</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapitres/ch02-ordre-deux.html" rel="next">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3b5999a100355d029dfc252f7ba52d29.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<link rel="stylesheet" href="../../../assets/livre.css">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<script src="../../../assets/livre.js" defer=""></script>
+
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapitres/ch01-ordre-un.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Récurrences d’ordre un</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Mathématiques du temps</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Avant-propos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch01-ordre-un.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Récurrences d’ordre un</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch02-ordre-deux.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Récurrences d’ordre deux</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch03-continu.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Équations différentielles</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch04-systemes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Systèmes linéaires et valeurs propres</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch05-phase.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Diagrammes de phase</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch06-stabilite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Stabilité locale</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch07-bifurcations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Bifurcations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Références</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-ro" id="toc-ouverture-ro" class="nav-link active" data-scroll-target="#ouverture-ro">Le problème : la dette de Karim</a></li>
+  <li><a href="#sec-ro-dette" id="toc-sec-ro-dette" class="nav-link" data-scroll-target="#sec-ro-dette"><span class="header-section-number">1.1</span> La formule : multiplier, puis ajouter</a>
+  <ul class="collapse">
+  <li><a href="#un-pas-de-temps" id="toc-un-pas-de-temps" class="nav-link" data-scroll-target="#un-pas-de-temps"><span class="header-section-number">1.1.1</span> Un pas de temps</a></li>
+  <li><a href="#où-sera-t-on-dans-cent-mois" id="toc-où-sera-t-on-dans-cent-mois" class="nav-link" data-scroll-target="#où-sera-t-on-dans-cent-mois"><span class="header-section-number">1.1.2</span> Où sera-t-on dans cent mois ?</a></li>
+  </ul></li>
+  <li><a href="#sec-ro-destin" id="toc-sec-ro-destin" class="nav-link" data-scroll-target="#sec-ro-destin"><span class="header-section-number">1.2</span> Le destin : revenir, ou partir</a>
+  <ul class="collapse">
+  <li><a href="#un-seul-nombre-décide" id="toc-un-seul-nombre-décide" class="nav-link" data-scroll-target="#un-seul-nombre-décide"><span class="header-section-number">1.2.1</span> Un seul nombre décide</a></li>
+  <li><a href="#en-combien-de-temps" id="toc-en-combien-de-temps" class="nav-link" data-scroll-target="#en-combien-de-temps"><span class="header-section-number">1.2.2</span> En combien de temps ?</a></li>
+  </ul></li>
+  <li><a href="#sec-ro-toile" id="toc-sec-ro-toile" class="nav-link" data-scroll-target="#sec-ro-toile"><span class="header-section-number">1.3</span> Le dessin : l’escalier et la toile</a>
+  <ul class="collapse">
+  <li><a href="#savoir-sans-calculer" id="toc-savoir-sans-calculer" class="nav-link" data-scroll-target="#savoir-sans-calculer"><span class="header-section-number">1.3.1</span> Savoir sans calculer</a></li>
+  <li><a href="#les-oignons-de-samia" id="toc-les-oignons-de-samia" class="nav-link" data-scroll-target="#les-oignons-de-samia"><span class="header-section-number">1.3.2</span> Les oignons de Samia</a></li>
+  </ul></li>
+  <li><a href="#sec-ro-chocs" id="toc-sec-ro-chocs" class="nav-link" data-scroll-target="#sec-ro-chocs"><span class="header-section-number">1.4</span> Les chocs : quand la vie bouscule</a>
+  <ul class="collapse">
+  <li><a href="#un-accident-et-après" id="toc-un-accident-et-après" class="nav-link" data-scroll-target="#un-accident-et-après"><span class="header-section-number">1.4.1</span> Un accident, et après ?</a></li>
+  </ul></li>
+  <li><a href="#sec-ro-mesure" id="toc-sec-ro-mesure" class="nav-link" data-scroll-target="#sec-ro-mesure"><span class="header-section-number">1.5</span> Mesurer : retrouver <span class="math inline">\(a\)</span> dans des données</a>
+  <ul class="collapse">
+  <li><a href="#une-droite-dans-un-nuage" id="toc-une-droite-dans-un-nuage" class="nav-link" data-scroll-target="#une-droite-dans-un-nuage"><span class="header-section-number">1.5.1</span> Une droite dans un nuage</a></li>
+  </ul></li>
+  <li><a href="#sec-ro-algerie" id="toc-sec-ro-algerie" class="nav-link" data-scroll-target="#sec-ro-algerie"><span class="header-section-number">1.6</span> Application : des oignons et une dette</a>
+  <ul class="collapse">
+  <li><a href="#les-oignons-et-les-pommes-de-terre" id="toc-les-oignons-et-les-pommes-de-terre" class="nav-link" data-scroll-target="#les-oignons-et-les-pommes-de-terre"><span class="header-section-number">1.6.1</span> Les oignons et les pommes de terre</a></li>
+  <li><a href="#la-dette-publique-un-nombre-deux-époques" id="toc-la-dette-publique-un-nombre-deux-époques" class="nav-link" data-scroll-target="#la-dette-publique-un-nombre-deux-époques"><span class="header-section-number">1.6.2</span> La dette publique : un nombre, deux époques</a></li>
+  </ul></li>
+  <li><a href="#sec-ro-code" id="toc-sec-ro-code" class="nav-link" data-scroll-target="#sec-ro-code"><span class="header-section-number">1.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">1.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">1.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-ro-synthese" id="toc-sec-ro-synthese" class="nav-link" data-scroll-target="#sec-ro-synthese"><span class="header-section-number">1.8</span> Synthèse</a></li>
+  <li><a href="#sec-ro-questions" id="toc-sec-ro-questions" class="nav-link" data-scroll-target="#sec-ro-questions"><span class="header-section-number">1.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-ro-exercices" id="toc-sec-ro-exercices" class="nav-link" data-scroll-target="#sec-ro-exercices"><span class="header-section-number">1.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">1.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">1.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">1.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<div class="bandeau">
+  <a class="retour" href="../../../index.html">Bibliothèque de macroéconomie</a>
+  <a href="../../../volumes/q1.html">Fiche du volume et PDF</a>
+  <a href="../../../modeles.html">Manipuler les modèles</a>
+</div>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ro" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Récurrences d’ordre un</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="epigraphe">
+<p>« Demain ressemble à aujourd’hui. Toute la question est : de combien ? »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-ro" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-ro">Le problème : la dette de Karim</h2>
+<p>Il y a trois ans, Karim a emprunté <span class="math inline">\(100\)</span> à la banque pour réparer son épicerie. Chaque mois, il verse <span class="math inline">\(2\)</span>. Il n’a jamais sauté un mois.</p>
+<p>Ce matin, il demande à Nadia ce qu’il doit encore. Elle regarde son écran.</p>
+<p>« <span class="math inline">\(100\)</span>. »</p>
+<p>Karim sort ses reçus. Trente-six. Il les pose un par un sur le comptoir.</p>
+<p>« J’ai versé <span class="math inline">\(72\)</span>. Et je dois toujours <span class="math inline">\(100\)</span> ? »</p>
+<p>« La banque ajoute <span class="math inline">\(2\,\%\)</span> par mois », dit Nadia. « Deux pour cent de <span class="math inline">\(100\)</span>, cela fait <span class="math inline">\(2\)</span>. Tu verses <span class="math inline">\(2\)</span>. »</p>
+<blockquote class="blockquote">
+<p><strong>La dette de Karim fondra-t-elle un jour ?</strong></p>
+</blockquote>
+<p>La réponse courte : non, jamais. Mais s’il versait <span class="math inline">\(3\)</span> au lieu de <span class="math inline">\(2\)</span>, tout serait fini en moins de cinq ans. Et s’il versait <span class="math inline">\(1{,}9\)</span>, la dette grandirait pour toujours. Un dinar de plus ou de moins change le <strong>destin</strong>, pas seulement la durée. Ce chapitre explique pourquoi. L’outil est minuscule : multiplier, puis ajouter. Il décrit pourtant une dette, un marché d’oignons, et une bonne part de la macroéconomie.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Karim.</strong> Il doit <span class="math inline">\(100\)</span> milliers de dinars. La banque ajoute <span class="math inline">\(2\,\%\)</span> par mois. Il verse <span class="math inline">\(2\)</span> ; il hésite à verser <span class="math inline">\(3\)</span>.</p>
+<p><strong>Yamina.</strong> La boulangerie a <span class="math inline">\(100\)</span> clients fidèles. Chaque mois, elle en perd <span class="math inline">\(20\,\%\)</span> et en gagne <span class="math inline">\(40\)</span>.</p>
+<p><strong>Samia.</strong> Elle plante des oignons. Si le prix d’hier était <span class="math inline">\(p\)</span>, les fermiers du pays plantent, et le prix d’aujourd’hui sera <span class="math inline">\(120 - 0{,}5\,p\)</span>. Hier, il était de <span class="math inline">\(110\)</span>.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-ro-algerie" class="quarto-xref"><span>section 1.6</span></a> emploie des chiffres publiés.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> <em>Macroéconomie 1</em> a additionné des tours de dépense. <em>Macroéconomie 3</em> a fait courir une dette publique contre la croissance. À chaque fois, la même petite équation se cachait dessous. Ici, on l’étudie pour elle-même, une fois pour toutes.</p>
+<p><strong>Les moyens du chapitre.</strong> Les puissances, le logarithme, une moyenne.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-ro-carte" class="quarto-xref">figure&nbsp;<span>1.1</span></a> donne le plan.</p>
+<div id="fig-ro-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ro-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/1624125de3.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ro-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: Carte du chapitre. Une équation, un dessin, puis le doute.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1930</span> <span class="lieu">Trois pays</span>
+</div>
+<p>Jan Tinbergen, Henry Schultz et Umberto Ricci publient, chacun de son côté, la même idée : le prix d’hier décide de la récolte d’aujourd’hui <span class="citation" data-cites="Tinbergen1930 Lendjel2000">(<a href="../references.html#ref-Lendjel2000" role="doc-biblioref">Lendjel, 2000</a>; <a href="../references.html#ref-Tinbergen1930" role="doc-biblioref">Tinbergen, 1930</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1934</span> <span class="lieu">Londres</span>
+</div>
+<p>Nicholas Kaldor regarde le dessin et lui donne un nom : la <strong>toile d’araignée</strong> <span class="citation" data-cites="Kaldor1934">(<a href="../references.html#ref-Kaldor1934" role="doc-biblioref">Kaldor, 1934</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1938</span> <span class="lieu">Washington</span>
+</div>
+<p>Mordecai Ezekiel, qui conseille le ministre de l’Agriculture, en fait un théorème, et le compare à de vrais marchés <span class="citation" data-cites="Ezekiel1938">(<a href="../references.html#ref-Ezekiel1938" role="doc-biblioref">Ezekiel, 1938</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1954</span> <span class="lieu">Londres</span>
+</div>
+<p>Maurice Kendall montre en deux pages que, sur peu de données, on croit toujours revenir <strong>trop vite</strong> <span class="citation" data-cites="Kendall1954">(<a href="../references.html#ref-Kendall1954" role="doc-biblioref">Kendall, 1954</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1996</span> <span class="lieu">Princeton</span>
+</div>
+<p>Kenneth Rogoff mesure le retour des taux de change en <strong>demi-vies</strong> : trois à cinq ans. Il trouve cela bien lent, et le dit <span class="citation" data-cites="Rogoff1996">(<a href="../references.html#ref-Rogoff1996" role="doc-biblioref">Rogoff, 1996</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-ro-dette" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-ro-dette"><span class="header-section-number">1.1</span> La formule : multiplier, puis ajouter</h2>
+<section id="un-pas-de-temps" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="un-pas-de-temps"><span class="header-section-number">1.1.1</span> Un pas de temps</h3>
+<p>Chaque mois, la banque multiplie la dette par <span class="math inline">\(1{,}02\)</span>. Puis Karim enlève son versement. On note <span class="math inline">\(u_t\)</span> la dette au mois <span class="math inline">\(t\)</span> : <span class="math display">\[u_{t+1} = 1{,}02\,u_t - 2 .\]</span></p>
+<div id="def-ro-recurrence" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 1.1 (Récurrence d’ordre un)</strong></span> C’est une règle de la forme <span class="math inline">\(u_{t+1} = a\,u_t + b\)</span>. Le nombre <span class="math inline">\(a\)</span> dit ce que l’on <strong>garde</strong> d’hier. Le nombre <span class="math inline">\(b\)</span> dit ce que l’on <strong>ajoute</strong> à chaque pas. Il faut aussi un départ, <span class="math inline">\(u_0\)</span>.</p>
+</div>
+<div id="def-ro-fixe" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 1.2 (Point fixe)</strong></span> C’est une valeur <span class="math inline">\(u^*\)</span> qui ne bouge pas : si l’on y est, on y reste. Elle vérifie <span class="math inline">\(u^* = a\,u^* + b\)</span>.</p>
+</div>
+<p>Pour Karim, <span class="math inline">\(u^* = 1{,}02\,u^* - 2\)</span> donne <span class="math inline">\(u^* = 100\)</span>. Voilà son malheur. Sa dette de départ est <strong>exactement</strong> le point fixe. Il paie, et rien ne bouge.</p>
+</section>
+<section id="où-sera-t-on-dans-cent-mois" class="level3" data-number="1.1.2">
+<h3 data-number="1.1.2" class="anchored" data-anchor-id="où-sera-t-on-dans-cent-mois"><span class="header-section-number">1.1.2</span> Où sera-t-on dans cent mois ?</h3>
+<p>On pourrait faire cent multiplications. Il y a mieux.</p>
+<div id="thm-ro-solution" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 1.1 (La formule complète)</strong></span> Si <span class="math inline">\(a \neq 1\)</span>, il y a un seul point fixe, <span class="math inline">\(u^* = \dfrac{b}{1 - a}\)</span>, et pour tout <span class="math inline">\(t\)</span> : <span class="math display">\[u_t = u^* + a^t\,(u_0 - u^*) .\]</span> Si <span class="math inline">\(a = 1\)</span>, alors <span class="math inline">\(u_t = u_0 + b\,t\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On résout <span class="math inline">\(u^* = a\,u^* + b\)</span> : cela donne <span class="math inline">\(u^*\,(1 - a) = b\)</span>, donc une seule valeur si <span class="math inline">\(a \neq 1\)</span>. On soustrait les deux lignes <span class="math display">\[u_{t+1} = a\,u_t + b, \qquad u^* = a\,u^* + b .\]</span> Le nombre <span class="math inline">\(b\)</span> disparaît : <span class="math inline">\(u_{t+1} - u^* = a\,(u_t - u^*)\)</span>. L’écart au point fixe est donc multiplié par <span class="math inline">\(a\)</span> à chaque pas. Après <span class="math inline">\(t\)</span> pas, il est multiplié par <span class="math inline">\(a^t\)</span>. Si <span class="math inline">\(a = 1\)</span>, on ajoute <span class="math inline">\(b\)</span> à chaque pas, <span class="math inline">\(t\)</span> fois.</p>
+</div>
+<p>Retenons le geste, plus que la formule. On ne regarde pas la dette. On regarde l’<strong>écart</strong> au point fixe. Lui ne fait qu’une chose : il est multiplié.</p>
+<div id="exm-ro-karim" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.1 (Trois versements, trois vies)</strong></span> (Le fil rouge.) Karim doit <span class="math inline">\(100\)</span>. Que devient sa dette s’il verse <span class="math inline">\(3\)</span>, <span class="math inline">\(2\)</span> ou <span class="math inline">\(1{,}9\)</span> par mois ?</p>
+</div>
+<p><strong>Résolution.</strong> Le point fixe est <span class="math inline">\(m/0{,}02\)</span>, où <span class="math inline">\(m\)</span> est le versement.</p>
+<ul>
+<li><span class="math inline">\(m = 3\)</span> : <span class="math inline">\(u^* = 150\)</span>, donc <span class="math inline">\(u_t = 150 - 50 \times 1{,}02^t\)</span>. La dette est nulle quand <span class="math inline">\(1{,}02^t = 3\)</span>, c’est-à-dire <span class="math inline">\(t = \ln 3/\ln 1{,}02 = 55{,}5\)</span> mois.</li>
+<li><span class="math inline">\(m = 2\)</span> : <span class="math inline">\(u^* = 100\)</span>, donc <span class="math inline">\(u_t = 100\)</span> pour toujours.</li>
+<li><span class="math inline">\(m = 1{,}9\)</span> : <span class="math inline">\(u^* = 95\)</span>, donc <span class="math inline">\(u_t = 95 + 5 \times 1{,}02^t\)</span>. Après <span class="math inline">\(60\)</span> mois, <span class="math inline">\(111{,}4\)</span>.</li>
+</ul>
+<p><strong>Résultat.</strong> Le même homme, la même banque. À <span class="math inline">\(3\)</span>, il est libre au bout de quatre ans et huit mois. À <span class="math inline">\(1{,}9\)</span>, il s’enfonce. Le point fixe est une <strong>frontière</strong> : en dessous on descend, au-dessus on monte.</p>
+<div id="fig-ro-karim" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ro-karim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/347dcc3789.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ro-karim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: La dette de Karim, en milliers de dinars, selon ce qu’il verse chaque mois. Les trois courbes partent du même point.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-ro-destin" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-ro-destin"><span class="header-section-number">1.2</span> Le destin : revenir, ou partir</h2>
+<section id="un-seul-nombre-décide" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="un-seul-nombre-décide"><span class="header-section-number">1.2.1</span> Un seul nombre décide</h3>
+<p>Dans la formule, une seule chose dépend du temps : <span class="math inline">\(a^t\)</span>. Tout le destin est là.</p>
+<div id="thm-ro-destin" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 1.2 (Le destin d’une récurrence)</strong></span> On suppose <span class="math inline">\(a \neq 1\)</span>, et l’on ne part pas du point fixe.</p>
+<ol type="1">
+<li>Si <span class="math inline">\(|a| &lt; 1\)</span>, la suite tend vers <span class="math inline">\(u^*\)</span>, <strong>d’où qu’elle parte</strong>. On dit que le point fixe est <strong>stable</strong>.</li>
+<li>Si <span class="math inline">\(|a| &gt; 1\)</span>, l’écart au point fixe grandit sans limite. Le point fixe est <strong>instable</strong>.</li>
+<li>Si <span class="math inline">\(a = -1\)</span>, la suite saute sans fin entre deux valeurs, de part et d’autre de <span class="math inline">\(u^*\)</span>.</li>
+</ol>
+<p>De plus, si <span class="math inline">\(a &gt; 0\)</span>, on reste toujours du même côté du point fixe. Si <span class="math inline">\(a &lt; 0\)</span>, on change de côté à chaque pas.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>D’après le <a href="#thm-ro-solution" class="quarto-xref">théorème&nbsp;<span>1.1</span></a>, <span class="math inline">\(|u_t - u^*| = |a|^t\,|u_0 - u^*|\)</span>, et le dernier facteur n’est pas nul. Si <span class="math inline">\(|a| &lt; 1\)</span>, <span class="math inline">\(|a|^t\)</span> tend vers <span class="math inline">\(0\)</span>. Si <span class="math inline">\(|a| &gt; 1\)</span>, il tend vers l’infini. Si <span class="math inline">\(a = -1\)</span>, l’écart est <span class="math inline">\((-1)^t\,(u_0 - u^*)\)</span> : deux valeurs opposées, à tour de rôle. Enfin, le signe de <span class="math inline">\(a^t\)</span> est constant si <span class="math inline">\(a &gt; 0\)</span>, et alterne si <span class="math inline">\(a &lt; 0\)</span>.</p>
+</div>
+<p>Remarquons ce qui <strong>manque</strong> dans ce théorème : le nombre <span class="math inline">\(b\)</span>. Il dit <strong>où</strong> est l’équilibre. Il ne dit rien sur la chance d’y arriver.</p>
+<div id="fig-ro-destins" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ro-destins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/f88e61e106.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ro-destins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: Quatre valeurs de <span class="math inline">\(a\)</span>, quatre destins. Le trait doré est le point fixe.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="en-combien-de-temps" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="en-combien-de-temps"><span class="header-section-number">1.2.2</span> En combien de temps ?</h3>
+<p>« On revient » ne suffit pas. Si le retour prend deux siècles, personne ne le verra. On mesure la vitesse comme les physiciens.</p>
+<div id="prp-ro-demi" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.1 (La demi-vie)</strong></span> Si <span class="math inline">\(0 &lt; |a| &lt; 1\)</span>, l’écart au point fixe est divisé par deux tous les <span class="math display">\[T = \frac{\ln 2}{-\ln |a|}\]</span> pas. Ce temps ne dépend ni du départ, ni de <span class="math inline">\(b\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On cherche <span class="math inline">\(|a|^T = \tfrac12\)</span>. On prend le logarithme : <span class="math inline">\(T\,\ln |a| = -\ln 2\)</span>. Le départ <span class="math inline">\(u_0\)</span> se simplifie, car c’est l’<strong>écart entier</strong> qui est multiplié.</p>
+</div>
+<div id="exm-ro-yamina" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.2 (Les clients de Yamina)</strong></span> (Le fil rouge.) Chaque mois, Yamina perd <span class="math inline">\(20\,\%\)</span> de ses clients et en gagne <span class="math inline">\(40\)</span>. Elle en a <span class="math inline">\(100\)</span>. Où va-t-elle, et quand sera-t-elle à mi-chemin ?</p>
+</div>
+<p><strong>Résolution.</strong> On garde <span class="math inline">\(80\,\%\)</span> : <span class="math inline">\(u_{t+1} = 0{,}8\,u_t + 40\)</span>. Point fixe : <span class="math inline">\(40/0{,}2 = 200\)</span>. Demi-vie : <span class="math inline">\(\ln 2/0{,}2231 = 3{,}1\)</span> mois. À la main : <span class="math inline">\(100\)</span>, <span class="math inline">\(120\)</span>, <span class="math inline">\(136\)</span>, <span class="math inline">\(148{,}8\)</span>.</p>
+<p><strong>Résultat.</strong> Elle va vers <span class="math inline">\(200\)</span> clients. En trois mois, elle a fait la moitié du chemin. Il lui faut encore trois mois pour la moitié <strong>du reste</strong>. On s’approche toujours, et l’on n’arrive jamais tout à fait. En économie, « le long terme » veut souvent dire : cinq demi-vies. Il reste alors <span class="math inline">\(3\,\%\)</span> de l’écart.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que cela apprend.</strong> Yamina peut agir de deux façons. Gagner plus de clients (monter <span class="math inline">\(b\)</span>) déplace le point fixe, mais ne change pas la vitesse. En perdre moins (monter <span class="math inline">\(a\)</span>) déplace aussi le point fixe, et <strong>ralentit</strong> le chemin. Une boulangerie que l’on ne quitte jamais grandit longtemps.</p>
+<p><strong>Ce que cela ne dit pas.</strong> Le modèle suppose que <span class="math inline">\(20\,\%\)</span> et <span class="math inline">\(40\)</span> ne changent jamais. Si un concurrent ouvre, la règle change, et le point fixe aussi. On court alors après une cible qui bouge.</p>
+</div>
+</section>
+</section>
+<section id="sec-ro-toile" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-ro-toile"><span class="header-section-number">1.3</span> Le dessin : l’escalier et la toile</h2>
+<section id="savoir-sans-calculer" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="savoir-sans-calculer"><span class="header-section-number">1.3.1</span> Savoir sans calculer</h3>
+<p>On peut lire le destin sur une feuille. Il faut deux droites.</p>
+<div class="enc enc-methode">
+<div class="enc-titre">
+Le dessin en quatre gestes
+</div>
+<ol type="1">
+<li>En bas, la valeur d’hier. À gauche, celle d’aujourd’hui. Tracer la règle : <span class="math inline">\(y = a\,x + b\)</span>.</li>
+<li>Tracer la diagonale <span class="math inline">\(y = x\)</span>. Les deux droites se croisent au point fixe.</li>
+<li>Partir de <span class="math inline">\(u_0\)</span>, en bas. Monter jusqu’à la <strong>règle</strong> : c’est la valeur suivante.</li>
+<li>Aller à l’horizontale jusqu’à la <strong>diagonale</strong> : aujourd’hui est devenu hier. Recommencer.</li>
+</ol>
+</div>
+<p>Si <span class="math inline">\(a\)</span> est positif, on dessine un <strong>escalier</strong>. Si <span class="math inline">\(a\)</span> est négatif, on tourne autour du point fixe, et l’on dessine une <strong>toile d’araignée</strong>. Si la règle est moins raide que la diagonale, on se rapproche. Si elle est plus raide, on s’éloigne.</p>
+</section>
+<section id="les-oignons-de-samia" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="les-oignons-de-samia"><span class="header-section-number">1.3.2</span> Les oignons de Samia</h3>
+<p>Samia décide en automne combien elle plante. Elle regarde le prix qu’elle a eu <strong>hier</strong>. S’il était haut, elle plante beaucoup. Tous ses voisins font pareil. Au printemps, il y a trop d’oignons, et le prix tombe. Alors, à l’automne, personne n’en plante.</p>
+<div id="prp-ro-toile" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.2 (Le théorème de la toile)</strong></span> Les fermiers récoltent <span class="math inline">\(q_t = c\,p_{t-1}\)</span>. Les familles acceptent le prix <span class="math inline">\(p_t = A - m\,q_t\)</span>, avec <span class="math inline">\(m, c &gt; 0\)</span>. Alors :</p>
+<ol type="1">
+<li>le prix suit <span class="math inline">\(p_t = A - m\,c\,p_{t-1}\)</span>, et son point fixe est <span class="math inline">\(p^* = \dfrac{A}{1 + m\,c}\)</span> ;</li>
+<li>il danse autour de <span class="math inline">\(p^*\)</span> ; il s’en rapproche si et seulement si <span class="math inline">\(m\,c &lt; 1\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On remplace <span class="math inline">\(q_t\)</span> dans la seconde équation. C’est une récurrence avec <span class="math inline">\(a = -m\,c\)</span> et <span class="math inline">\(b = A\)</span>. Le <a href="#thm-ro-solution" class="quarto-xref">théorème&nbsp;<span>1.1</span></a> donne <span class="math inline">\(p^*\)</span>. Comme <span class="math inline">\(a &lt; 0\)</span>, on change de côté à chaque pas. Le <a href="#thm-ro-destin" class="quarto-xref">théorème&nbsp;<span>1.2</span></a> donne la condition <span class="math inline">\(|a| = m\,c &lt; 1\)</span>.</p>
+</div>
+<p>Le nombre <span class="math inline">\(c\)</span> dit combien les <strong>fermiers</strong> réagissent au prix. Le nombre <span class="math inline">\(m\)</span> dit combien le prix réagit quand il y a trop, c’est-à-dire combien les <strong>familles</strong> refusent d’en manger plus. Le marché se calme si le produit est petit.</p>
+<div id="exm-ro-samia" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.3 (La danse des prix)</strong></span> (Le fil rouge.) <span class="math inline">\(p_t = 120 - 0{,}5\,p_{t-1}\)</span>, et le prix d’hier est <span class="math inline">\(110\)</span>. Suivre quatre saisons. Refaire avec <span class="math inline">\(p_t = 176 - 1{,}2\,p_{t-1}\)</span>, en partant de <span class="math inline">\(90\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> <em>Premier marché :</em> <span class="math inline">\(p^* = 120/1{,}5 = 80\)</span>. On trouve <span class="math inline">\(65\)</span>, <span class="math inline">\(87{,}5\)</span>, <span class="math inline">\(76{,}3\)</span>, <span class="math inline">\(81{,}9\)</span>. <em>Second marché :</em> <span class="math inline">\(p^* = 176/2{,}2 = 80\)</span>. On trouve <span class="math inline">\(68\)</span>, <span class="math inline">\(94{,}4\)</span>, <span class="math inline">\(62{,}7\)</span>, <span class="math inline">\(100{,}7\)</span>.</p>
+<p><strong>Résultat.</strong> Les deux marchés ont le <strong>même</strong> équilibre. Le premier y va. Le second l’a presque touché, et s’en écarte de plus en plus. « Offre égale demande » ne dit donc pas tout. Un équilibre peut exister, être juste, et n’être jamais atteint.</p>
+<div id="fig-ro-toile" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ro-toile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/4b5364c4e3.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ro-toile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.4: Le même équilibre, à <span class="math inline">\(80\)</span>. À gauche, on y tombe. À droite, on en sort. En bleu, la règle ; en gris, la diagonale ; en orange, le chemin des prix.
+</figcaption>
+</figure>
+</div>
+<p>Le second marché ne peut pas durer : un prix ne devient pas négatif. Quelque chose cède avant. Des fermiers partent, ou l’État achète. La droite n’est vraie que <strong>près</strong> du point fixe. Le chapitre 6 en fera une méthode.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+ME
+</div>
+<div class="p-nom">
+Mordecai Ezekiel
+</div>
+<div class="p-dates">
+1899–1974
+</div>
+<div class="p-lieux">
+Richmond, Washington, Rome
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Compter des porcs.</strong> Mordecai Ezekiel naît à Richmond, en Virginie. Il étudie l’agriculture. Très jeune, il devient statisticien au ministère. Son premier livre, en 1930, explique comment mesurer une relation entre deux grandeurs.</p>
+<p><strong>L’échec.</strong> En 1930, il rejoint un bureau qui doit empêcher le prix du blé et du coton de tomber. Le bureau achète, achète encore, et échoue. Ezekiel en tire une leçon : stabiliser un prix sans toucher à la récolte ne marche pas.</p>
+<p><strong>Conseiller.</strong> De 1933 à 1944, il conseille le ministre de l’Agriculture. Il participe aux grandes lois agricoles de Roosevelt.</p>
+<p><strong>Le théorème.</strong> En 1938, il écrit « The Cobweb Theorem ». Il y rassemble les trois dessins : la toile qui se referme, celle qui s’ouvre, celle qui tourne en rond. Sa conclusion dérange : même avec une concurrence parfaite, un marché peut ne pas trouver son calme.</p>
+<p><strong>La faim du monde.</strong> Après la guerre, il travaille à l’Organisation des Nations unies pour l’alimentation et l’agriculture, jusqu’au début des années 1960.</p>
+<p><strong>Lien avec le chapitre.</strong> La <a href="#prp-ro-toile" class="quarto-xref">proposition&nbsp;<span>1.2</span></a> est la sienne, et celle de quelques autres.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Ezekiel1938">Ezekiel (<a href="../references.html#ref-Ezekiel1938" role="doc-biblioref">1938</a>)</span> et <span class="citation" data-cites="Poitras2023">Poitras (<a href="../references.html#ref-Poitras2023" role="doc-biblioref">2023</a>)</span> ; sur sa vie, <span class="citation" data-cites="EncEzekiel">Encyclopedia.com (<a href="../references.html#ref-EncEzekiel" role="doc-biblioref">2004</a>)</span> et <span class="citation" data-cites="FDREzekiel">Franklin D. Roosevelt Library (<a href="../references.html#ref-FDREzekiel" role="doc-biblioref">s. d.</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ro-chocs" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-ro-chocs"><span class="header-section-number">1.4</span> Les chocs : quand la vie bouscule</h2>
+<section id="un-accident-et-après" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="un-accident-et-après"><span class="header-section-number">1.4.1</span> Un accident, et après ?</h3>
+<p>Un jour, un car de touristes s’arrête chez Yamina. Dix clients de plus. Que reste-t-il de ce jour-là, six mois plus tard ?</p>
+<p>On ajoute un accident <span class="math inline">\(e_t\)</span> à la règle : <span class="math inline">\(u_{t+1} = a\,u_t + b + e_{t+1}\)</span>.</p>
+<div id="prp-ro-chocs" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.3 (La mémoire d’un choc)</strong></span> On suppose <span class="math inline">\(|a| &lt; 1\)</span>.</p>
+<ol type="1">
+<li>Un accident de taille <span class="math inline">\(1\)</span> laisse une trace <span class="math inline">\(a^k\)</span> après <span class="math inline">\(k\)</span> pas. La somme de toutes ses traces est <span class="math inline">\(\dfrac{1}{1 - a}\)</span>.</li>
+<li>Si les accidents sont indépendants, de moyenne nulle et de variance <span class="math inline">\(s^2\)</span>, la variance de <span class="math inline">\(u_t\)</span> tend vers <span class="math display">\[\frac{s^2}{1 - a^2} .\]</span></li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Point 1.</em> On note <span class="math inline">\(x_t = u_t - u^*\)</span>. Alors <span class="math inline">\(x_{t+1} = a\,x_t + e_{t+1}\)</span>. En remplaçant de proche en proche, <span class="math display">\[x_t = a^t\,x_0 + e_t + a\,e_{t-1} + a^2\,e_{t-2} + \dots + a^{t-1}\,e_1 .\]</span> L’accident d’il y a <span class="math inline">\(k\)</span> pas est multiplié par <span class="math inline">\(a^k\)</span>. La somme <span class="math inline">\(1 + a + a^2 + \dots\)</span> vaut <span class="math inline">\(1/(1 - a)\)</span>.</p>
+<p><em>Point 2.</em> Les accidents sont indépendants : les variances s’ajoutent. On trouve <span class="math inline">\(s^2\,(1 + a^2 + a^4 + \dots + a^{2(t-1)})\)</span>, qui tend vers <span class="math inline">\(s^2/(1 - a^2)\)</span>.</p>
+</div>
+<div id="exm-ro-chocs" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.4 (Le car de touristes)</strong></span> Yamina gagne <span class="math inline">\(10\)</span> clients d’un coup, avec <span class="math inline">\(a = 0{,}8\)</span>. Combien en reste-t-il après six mois ? Et si, chaque mois, un hasard d’écart type <span class="math inline">\(10\)</span> frappe la boulangerie, de combien le nombre de clients varie-t-il à long terme ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(10 \times 0{,}8^6 = 2{,}6\)</span> clients. Écart type à long terme : <span class="math inline">\(10/\sqrt{1 - 0{,}64} = 16{,}7\)</span>. Avec <span class="math inline">\(a = 0{,}95\)</span>, ce serait <span class="math inline">\(32\)</span>.</p>
+<p><strong>Résultat.</strong> Plus on garde le passé, plus on garde ses <strong>accidents</strong>. Avec <span class="math inline">\(a\)</span> proche de <span class="math inline">\(1\)</span>, de petits hasards s’empilent et dessinent de grandes vagues. On croit voir une crise, ou un miracle. Ce n’est parfois qu’une suite de petits hasards que rien n’efface. Avec <span class="math inline">\(a = 1\)</span>, rien ne s’efface <strong>jamais</strong>.</p>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Des étudiants enfermés avec des oignons
+</div>
+<p><strong>La question.</strong> Les fermiers sont-ils vraiment si naïfs ? Après trois toiles d’araignée, n’apprennent-ils pas ?</p>
+<p><strong>L’idée.</strong> À Amsterdam, Cars Hommes et ses collègues mettent des étudiants devant un écran. Chacun doit deviner le prix de demain, sans connaître la règle. Leurs réponses <strong>font</strong> le prix.</p>
+<p><strong>Ce qu’ils trouvent (2007).</strong> Si le marché est stable, tout le monde s’approche vite de l’équilibre. S’il est instable, les prix dansent bien plus qu’ils ne devraient. En moyenne, ils tournent pourtant autour du bon prix. Et la danse n’a pas de forme que l’on pourrait prévoir.</p>
+<p><strong>Ce que cela change.</strong> Les gens apprennent : la belle toile régulière disparaît. Mais ils n’apprennent pas assez pour que le calme revienne.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="HommesEtAl2007">Hommes et al. (<a href="../references.html#ref-HommesEtAl2007" role="doc-biblioref">2007</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ro-mesure" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-ro-mesure"><span class="header-section-number">1.5</span> Mesurer : retrouver <span class="math inline">\(a\)</span> dans des données</h2>
+<section id="une-droite-dans-un-nuage" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="une-droite-dans-un-nuage"><span class="header-section-number">1.5.1</span> Une droite dans un nuage</h3>
+<p>Jusqu’ici, on connaissait <span class="math inline">\(a\)</span>. Dans la vie, on ne voit que la suite. Comment remonter ?</p>
+<p>On place chaque couple (hier, aujourd’hui) sur une feuille. Si la règle est vraie, les points sont près d’une droite. Sa pente est <span class="math inline">\(a\)</span>. On prend la droite des moindres carrés : <span class="math display">\[\hat a = \frac{\sum (x_t - \bar x)(y_t - \bar y)}{\sum (x_t - \bar x)^2}, \qquad \hat b = \bar y - \hat a\,\bar x, \qquad x_t = u_t,\ y_t = u_{t+1} .\]</span></p>
+<div id="exm-ro-mesure" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.5 (Cinq nombres)</strong></span> On observe <span class="math inline">\(10\)</span>, <span class="math inline">\(6\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>. Estimer <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> et le point fixe.</p>
+</div>
+<p><strong>Résolution.</strong> Les couples sont <span class="math inline">\((10, 6)\)</span>, <span class="math inline">\((6, 5)\)</span>, <span class="math inline">\((5, 2)\)</span>, <span class="math inline">\((2, 3)\)</span>. Moyennes : <span class="math inline">\(\bar x = 5{,}75\)</span> et <span class="math inline">\(\bar y = 4\)</span>. En haut : <span class="math inline">\(4{,}25 \times 2 + 0{,}25 \times 1 + (-0{,}75)(-2) + (-3{,}75)(-1) = 14\)</span>. En bas : <span class="math inline">\(18{,}06 + 0{,}06 + 0{,}56 + 14{,}06 = 32{,}75\)</span>. Donc <span class="math inline">\(\hat a = 0{,}43\)</span>, <span class="math inline">\(\hat b = 1{,}54\)</span>, et <span class="math inline">\(\hat u^* = 2{,}7\)</span>.</p>
+<p><strong>Résultat.</strong> On a trouvé un équilibre, une vitesse, une demi-vie de <span class="math inline">\(0{,}8\)</span> pas. Avec cinq nombres ! C’est trop beau. Il faut se méfier.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+On croit toujours revenir trop vite
+</div>
+<p><strong>L’expérience.</strong> On fabrique des séries avec un vrai <span class="math inline">\(a\)</span> de <span class="math inline">\(0{,}9\)</span>. Chacune a onze valeurs, donc dix couples. On mesure <span class="math inline">\(a\)</span> sur chacune. On recommence vingt mille fois.</p>
+<p><strong>Le résultat.</strong> En moyenne, on trouve <span class="math inline">\(0{,}53\)</span>. La demi-vie vraie est de <span class="math inline">\(6{,}6\)</span> pas. Avec <span class="math inline">\(0{,}53\)</span>, on annonce <span class="math inline">\(1{,}1\)</span>. On promet un retour rapide qui n’existe pas.</p>
+<p><strong>Pourquoi ?</strong> On ne connaît pas le vrai équilibre. On le remplace par la moyenne de la petite série. Or une courte série tourne toujours autour de <strong>sa</strong> moyenne. Elle a l’air d’y revenir.</p>
+<p><strong>La correction.</strong> Kendall donne la taille de l’erreur, avec <span class="math inline">\(n\)</span> couples : environ <span class="math inline">\(-\dfrac{1 + 3a}{n}\)</span>. Pour <span class="math inline">\(a = 0{,}9\)</span> et <span class="math inline">\(n = 10\)</span>, cela fait <span class="math inline">\(-0{,}37\)</span> : on attend <span class="math inline">\(0{,}53\)</span>.</p>
+<p><strong>Ce que l’on peut garder.</strong> Les économistes connaissent bien ce piège des vitesses. Rogoff trouvait trois à cinq ans pour les taux de change. Neuf ans plus tard, Jean Imbs et ses collègues mélangent moins les produits, et trouvent bien moins <span class="citation" data-cites="ImbsEtAl2005">(<a href="../references.html#ref-ImbsEtAl2005" role="doc-biblioref">Imbs et al., 2005</a>)</span>. Une demi-vie n’est jamais un fait. C’est une estimation, avec une marge.</p>
+</div>
+</section>
+</section>
+<section id="sec-ro-algerie" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="sec-ro-algerie"><span class="header-section-number">1.6</span> Application : des oignons et une dette</h2>
+<section id="les-oignons-et-les-pommes-de-terre" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="les-oignons-et-les-pommes-de-terre"><span class="header-section-number">1.6.1</span> Les oignons et les pommes de terre</h3>
+<p>L’histoire de Samia est fictive. Celle-ci ne l’est pas.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Ce que disent les marchés algériens
+</div>
+<div id="tbl-ro-prix" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,38,42]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ro-prix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.1: Prix au kilo, en dinars
+</figcaption>
+<div aria-describedby="tbl-ro-prix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 38%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Produit</th>
+<th style="text-align: left;">Une année</th>
+<th style="text-align: left;">La suivante, ou presque</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Oignon</td>
+<td style="text-align: left;">2022 : <span class="math inline">\(10\)</span> DA chez le fermier, <span class="math inline">\(60\)</span> au magasin</td>
+<td style="text-align: left;">printemps 2023 : plus de <span class="math inline">\(300\)</span> au magasin</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oignon</td>
+<td style="text-align: left;">printemps 2023 : plus de <span class="math inline">\(300\)</span></td>
+<td style="text-align: left;">octobre 2024 : <span class="math inline">\(50\)</span>, des récoltes sans acheteur</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pomme de terre</td>
+<td style="text-align: left;">saison passée : <span class="math inline">\(25\)</span> à <span class="math inline">\(30\)</span> DA chez le fermier</td>
+<td style="text-align: left;">novembre 2026 : <span class="math inline">\(60\)</span> à <span class="math inline">\(85\)</span> chez le fermier, plus de <span class="math inline">\(150\)</span> au magasin</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Sources : presse, d’après des fermiers et des associations <span class="citation" data-cites="TSAoignon2023 TSAoignon2024 TSApatate2026">(<a href="../references.html#ref-TSApatate2026" role="doc-biblioref">Djouadi, 2026</a>; <a href="../references.html#ref-TSAoignon2023" role="doc-biblioref">Lardjane, 2023</a>, <a href="../references.html#ref-TSAoignon2024" role="doc-biblioref">2024</a>)</span>. Ce ne sont pas des statistiques officielles.</p>
+</div>
+<p>Un fermier d’Aflou raconte l’automne 2026 : ceux qui avaient planté quarante hectares l’an dernier n’en ont planté que vingt. L’an dernier, ils avaient perdu de l’argent. C’est presque mot pour mot la <a href="#prp-ro-toile" class="quarto-xref">proposition&nbsp;<span>1.2</span></a>.</p>
+<p>Est-ce une preuve ? Non. Les mêmes fermiers parlent aussi de la chaleur, et du prix des engrais, qui a doublé. Trois points ne font pas une récurrence. Pour mesurer <span class="math inline">\(m\,c\)</span>, il faudrait vingt ans de surfaces plantées et de prix. C’est un très beau sujet de mémoire.</p>
+</section>
+<section id="la-dette-publique-un-nombre-deux-époques" class="level3" data-number="1.6.2">
+<h3 data-number="1.6.2" class="anchored" data-anchor-id="la-dette-publique-un-nombre-deux-époques"><span class="header-section-number">1.6.2</span> La dette publique : un nombre, deux époques</h3>
+<p>Voici la dette publique de l’Algérie, en parts du PIB. <em>Macroéconomie 3</em> a expliqué <strong>pourquoi</strong> elle bouge. Ici, on pose une autre question : suit-elle une récurrence, et vers où va-t-elle ?</p>
+<div id="exm-ro-dette" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.6 (Trois droites)</strong></span> On estime <span class="math inline">\(d_{t+1} = a\,d_t + b\)</span> par les moindres carrés, sur trois périodes. Calculer chaque point fixe et chaque demi-vie.</p>
+</div>
+<p><strong>Résolution.</strong></p>
+<div id="tbl-ro-dette" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[31,12,13,13,16,15]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ro-dette-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.2: La même méthode, trois réponses
+</figcaption>
+<div aria-describedby="tbl-ro-dette-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 12%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Période</th>
+<th style="text-align: right;">Couples</th>
+<th style="text-align: right;"><span class="math inline">\(\hat a\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\hat b\)</span></th>
+<th style="text-align: right;">Point fixe</th>
+<th style="text-align: right;">Demi-vie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1999–2025, tout ensemble</td>
+<td style="text-align: right;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}885\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}77\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(24{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5{,}7\)</span> ans</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1999–2014</td>
+<td style="text-align: right;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}829\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}39\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}7\)</span> ans</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2015–2025</td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}747\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13{,}80\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(54{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}4\)</span> ans</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Regardons la première ligne. Elle annonce un équilibre à <span class="math inline">\(24\,\%\)</span>. Or la dette n’a <strong>jamais</strong> séjourné là. Elle y est passée deux fois, vers 2005 et en 2017, une fois en descendant, une fois en montant (<a href="#fig-ro-dette" class="quarto-xref">figure&nbsp;<span>1.5</span></a>). La droite a fait la moyenne de deux époques. Elle a inventé un équilibre où personne n’a vécu.</p>
+<div id="fig-ro-dette" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ro-dette-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/9116f781ee.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ro-dette-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.5: La dette publique de l’Algérie, et les points fixes estimés. En vert, un par époque ; en doré, celui de toute la période. Source : FMI <span class="citation" data-cites="FMI2026WEO">(<a href="../references.html#ref-FMI2026WEO" role="doc-biblioref">Fonds monétaire international, 2026</a>)</span> ; calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Avant d’annoncer « 55 % »
+</div>
+<ul>
+<li><strong>L’époque est choisie après coup.</strong> Nous avons coupé en 2015 parce que nous avions vu la courbe. C’est commode, et c’est dangereux.</li>
+<li><strong>Dix couples, c’est très peu.</strong> D’après Kendall, un vrai <span class="math inline">\(a\)</span> proche de <span class="math inline">\(1\)</span> donnerait une mesure autour de <span class="math inline">\(0{,}6\)</span>. Nous trouvons <span class="math inline">\(0{,}75\)</span>. On ne peut donc pas exclure que la dette ne revienne <strong>nulle part</strong>.</li>
+<li><strong>Un point fixe n’est pas une promesse.</strong> Il dit où l’on va si la règle ne change pas. Or la règle a déjà changé une fois.</li>
+</ul>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que cela apprend.</strong> De 1999 à 2014, le pétrole paie, et la dette fond de moitié tous les quatre ans environ. Après 2015, la règle est autre : la dette remonte, puis ralentit autour de la moitié du PIB. Le nombre <span class="math inline">\(b\)</span> est passé de presque <span class="math inline">\(0\)</span> à <span class="math inline">\(14\)</span>. C’est <strong>lui</strong> qui raconte l’histoire, plus que <span class="math inline">\(a\)</span>.</p>
+<p><strong>La main de Karim.</strong> Pour Karim, <span class="math inline">\(a = 1{,}02\)</span> : sa dette ne revient jamais d’elle-même. Il lui faut <strong>décider</strong> de verser <span class="math inline">\(3\)</span>. Une dette publique n’a pas non plus de ressort caché. Si l’on mesure un retour, c’est que quelqu’un, quelque part, l’a payé.</p>
+</div>
+</section>
+</section>
+<section id="sec-ro-code" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="sec-ro-code"><span class="header-section-number">1.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code suit la dette de Karim, puis mesure celle de l’Algérie. Le second refait la danse des prix, puis l’expérience des vingt mille séries.</p>
+<section id="en-r" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">1.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>suivre <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b, u, n) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="fu">seq_len</span>(n)) u <span class="ot">&lt;-</span> <span class="fu">c</span>(u, a <span class="sc">*</span> <span class="fu">tail</span>(u, <span class="dv">1</span>) <span class="sc">+</span> b)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  u</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sapply</span>(<span class="fu">c</span>(<span class="fl">1.9</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="cf">function</span>(m) <span class="fu">suivre</span>(<span class="fl">1.02</span>, <span class="sc">-</span>m, <span class="dv">100</span>, <span class="dv">36</span>)[<span class="dv">37</span>]), <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">log</span>(<span class="dv">3</span>) <span class="sc">/</span> <span class="fu">log</span>(<span class="fl">1.02</span>)                       <span class="co"># verser 3 : combien de mois ?</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>nom <span class="ot">&lt;-</span> <span class="st">"../code/algerie_dette_1999_2025.csv"</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(nom, <span class="at">fileEncoding =</span> <span class="st">"UTF-8"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>droite <span class="ot">&lt;-</span> <span class="cf">function</span>(debut, fin) {</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> d<span class="sc">$</span>dette[d<span class="sc">$</span>annee <span class="sc">&gt;=</span> debut <span class="sc">&amp;</span> d<span class="sc">$</span>annee <span class="sc">&lt;=</span> fin]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(x[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">~</span> x[<span class="sc">-</span><span class="fu">length</span>(x)]))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">a =</span> k[[<span class="dv">2</span>]], <span class="at">b =</span> k[[<span class="dv">1</span>]], <span class="at">fixe =</span> k[[<span class="dv">1</span>]] <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> k[[<span class="dv">2</span>]]),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">demi_vie =</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="sc">-</span><span class="fu">log</span>(k[[<span class="dv">2</span>]]))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">tout =</span> <span class="fu">droite</span>(<span class="dv">1999</span>, <span class="dv">2025</span>), <span class="at">avant =</span> <span class="fu">droite</span>(<span class="dv">1999</span>, <span class="dv">2014</span>),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>            <span class="at">apres =</span> <span class="fu">droite</span>(<span class="dv">2015</span>, <span class="dv">2025</span>)), <span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 105.2 100.0  48.0
+[1] 55.47811
+          a      b   fixe demi_vie
+tout  0.885  2.775 24.076    5.661
+avant 0.829  0.390  2.283    3.697
+apres 0.747 13.803 54.574    2.377</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">1.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> suivre(a, b, u, n):</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    L <span class="op">=</span> [u]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        L.append(a <span class="op">*</span> L[<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> b)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">round</span>(L, <span class="dv">1</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(suivre(<span class="op">-</span><span class="fl">.5</span>, <span class="dv">120</span>, <span class="dv">110</span>, <span class="dv">5</span>))             <span class="co"># la toile se referme</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(suivre(<span class="op">-</span><span class="fl">1.2</span>, <span class="dv">176</span>, <span class="dv">90</span>, <span class="dv">5</span>))             <span class="co"># la toile s'ouvre</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>rng, a, n, N <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>), <span class="fl">.9</span>, <span class="dv">10</span>, <span class="dv">20000</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> np.zeros((N, n <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>u[:, <span class="dv">0</span>] <span class="op">=</span> rng.normal(size<span class="op">=</span>N) <span class="op">/</span> np.sqrt(<span class="dv">1</span> <span class="op">-</span> a<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    u[:, t <span class="op">+</span> <span class="dv">1</span>] <span class="op">=</span> a <span class="op">*</span> u[:, t] <span class="op">+</span> rng.normal(size<span class="op">=</span>N)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> u[:, :<span class="op">-</span><span class="dv">1</span>], u[:, <span class="dv">1</span>:]</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> x <span class="op">-</span> x.mean(<span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>mesures <span class="op">=</span> (e <span class="op">*</span> y).<span class="bu">sum</span>(<span class="dv">1</span>) <span class="op">/</span> (e<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(<span class="dv">1</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(mesures.mean(), <span class="dv">2</span>))              <span class="co"># vrai a : 0.9</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(a <span class="op">-</span> (<span class="dv">1</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> a) <span class="op">/</span> n, <span class="dv">2</span>))        <span class="co"># la formule de Kendall</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[110.   65.   87.5  76.2  81.9  79.1]
+[ 90.   68.   94.4  62.7 100.7  55.1]
+0.53
+0.53</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ro-synthese" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="sec-ro-synthese"><span class="header-section-number">1.8</span> Synthèse</h2>
+<div id="tbl-ro-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[29,30,23,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ro-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.3: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-ro-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Où est-on après <span class="math inline">\(t\)</span> pas ?</td>
+<td style="text-align: left;"><span class="math inline">\(u^* + a^t\,(u_0 - u^*)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a \neq 1\)</span></td>
+<td style="text-align: left;"><a href="#thm-ro-solution" class="quarto-xref">théorème&nbsp;<span>1.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Revient-on ?</td>
+<td style="text-align: left;">si et seulement si <span class="math inline">\(\lvert a\rvert &lt; 1\)</span></td>
+<td style="text-align: left;">départ hors du point fixe</td>
+<td style="text-align: left;"><a href="#thm-ro-destin" class="quarto-xref">théorème&nbsp;<span>1.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">En combien de temps ?</td>
+<td style="text-align: left;"><span class="math inline">\(\ln 2/(-\ln\lvert a\rvert)\)</span> pour la moitié</td>
+<td style="text-align: left;"><span class="math inline">\(0 &lt; \lvert a\rvert &lt; 1\)</span></td>
+<td style="text-align: left;"><a href="#prp-ro-demi" class="quarto-xref">proposition&nbsp;<span>1.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Un marché se calme-t-il ?</td>
+<td style="text-align: left;">si <span class="math inline">\(m\,c &lt; 1\)</span></td>
+<td style="text-align: left;">on regarde le prix d’hier</td>
+<td style="text-align: left;"><a href="#prp-ro-toile" class="quarto-xref">proposition&nbsp;<span>1.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Que laisse un choc ?</td>
+<td style="text-align: left;"><span class="math inline">\(a^k\)</span> après <span class="math inline">\(k\)</span> pas</td>
+<td style="text-align: left;"><span class="math inline">\(\lvert a\rvert &lt; 1\)</span></td>
+<td style="text-align: left;"><a href="#prp-ro-chocs" class="quarto-xref">proposition&nbsp;<span>1.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>On ne suit pas la grandeur. On suit son <strong>écart</strong> au point fixe : il est multiplié par <span class="math inline">\(a\)</span> à chaque pas.</li>
+<li><span class="math inline">\(a\)</span> dit si l’on revient, et à quelle vitesse. <span class="math inline">\(b\)</span> dit seulement où.</li>
+<li>Un signe négatif fait danser.</li>
+<li>Un équilibre peut exister sans que personne n’y arrive.</li>
+<li>Sur peu de données, on croit toujours revenir trop vite.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Karim range ses trente-six reçus. « Et si je verse <span class="math inline">\(3\)</span> ? » Nadia calcule : quatre ans et huit mois. « Et si j’avais versé <span class="math inline">\(3\)</span> dès le début ? » Nadia hésite, puis tourne l’écran vers lui : il lui resterait <span class="math inline">\(48\)</span>.</p>
+<p>Karim regarde le nombre un long moment. Puis il sort trois billets au lieu de deux.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Nos suites se souviennent d’<strong>hier</strong>, et de rien d’autre. Elles reviennent tout droit, ou sautent d’un côté à l’autre à chaque pas. Or une économie monte pendant des années, puis descend pendant des années. Aucun nombre <span class="math inline">\(a\)</span> ne dessine une telle vague. Que faut-il ajouter ? Une mémoire un peu plus longue : hier, <strong>et</strong> avant-hier. C’est le chapitre 2.</p>
+</section>
+<section id="sec-ro-questions" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="sec-ro-questions"><span class="header-section-number">1.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Karim verse <span class="math inline">\(2\)</span> et doit <span class="math inline">\(100\)</span>. Un cousin lui prête <span class="math inline">\(1\)</span> pour baisser sa dette à <span class="math inline">\(99\)</span>, une seule fois. Est-ce que cela change son destin ?</li>
+<li>Deux pays ont le même point fixe. L’un a <span class="math inline">\(a = 0{,}5\)</span>, l’autre <span class="math inline">\(a = 0{,}95\)</span>. Lequel surprendra le plus ses habitants ?</li>
+<li>Yamina fait une grande publicité, une seule fois. Une ristourne, tous les mois. Laquelle change son nombre de clients à long terme ?</li>
+<li>Pourquoi le prix du pain danse-t-il moins que celui des oignons ?</li>
+<li>Une étude dit : « Après une crise, l’économie revient en deux ans. » Elle emploie douze années de données. Que faut-il lui demander ?</li>
+<li>On trouve <span class="math inline">\(\hat a = 1{,}04\)</span> sur la dette d’un pays. Faut-il parler d’explosion ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Oui, complètement. À <span class="math inline">\(99\)</span>, il est <strong>sous</strong> le point fixe : sa dette va fondre. Très lentement : il lui faudra près de vingt ans. Mais elle fondra.</li>
+<li>Le second. Ses accidents s’effacent mal et s’empilent.</li>
+<li>La ristourne : elle change <span class="math inline">\(b\)</span>, à chaque pas. La publicité est un choc : sa trace s’efface.</li>
+<li>Yamina corrige sa fournée chaque matin. Entre un oignon planté et un oignon vendu, il y a une saison entière.</li>
+<li>Si elle a corrigé le biais des petites séries, et quelle est sa marge.</li>
+<li>Pas encore. Il faut la marge : la mesure peut venir d’un vrai <span class="math inline">\(a\)</span> de <span class="math inline">\(0{,}95\)</span> ou de <span class="math inline">\(1{,}1\)</span>. Et la règle peut changer.</li>
+</ol>
+</section>
+<section id="sec-ro-exercices" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="sec-ro-exercices"><span class="header-section-number">1.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="1.10.1">
+<h3 data-number="1.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">1.10.1</span> Démontrer</h3>
+<div id="exr-ro-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.1 (Trois valeurs suffisent)</strong></span> On connaît <span class="math inline">\(u_0\)</span>, <span class="math inline">\(u_1\)</span>, <span class="math inline">\(u_2\)</span>, avec <span class="math inline">\(u_1 \neq u_0\)</span>. Montrer que <span class="math inline">\(a = \dfrac{u_2 - u_1}{u_1 - u_0}\)</span>. Comment trouver ensuite <span class="math inline">\(b\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(u_2 - u_1 = (a\,u_1 + b) - (a\,u_0 + b) = a\,(u_1 - u_0)\)</span>. Puis <span class="math inline">\(b = u_1 - a\,u_0\)</span>. Les <strong>variations</strong> sont, elles aussi, multipliées par <span class="math inline">\(a\)</span>.</p>
+<div id="exr-ro-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.2 (La mensualité exacte)</strong></span> On emprunte <span class="math inline">\(D\)</span> au taux <span class="math inline">\(r\)</span> par mois. On veut avoir fini en <span class="math inline">\(n\)</span> mois. Montrer qu’il faut verser <span class="math inline">\(m = \dfrac{r\,D}{1 - (1 + r)^{-n}}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Le point fixe est <span class="math inline">\(m/r\)</span>, et <span class="math inline">\(u_n = m/r + (1 + r)^n\,(D - m/r) = 0\)</span>. On isole : <span class="math inline">\(m/r\,\bigl((1 + r)^n - 1\bigr) = (1 + r)^n\,D\)</span>. On divise par <span class="math inline">\((1 + r)^n\)</span>.</p>
+<div id="exr-ro-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.3 (Deux demi-vies)</strong></span> Montrer qu’après <span class="math inline">\(k\)</span> demi-vies, il reste <span class="math inline">\(2^{-k}\)</span> de l’écart. Combien en faut-il pour qu’il reste moins de <span class="math inline">\(1\,\%\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(|a|^{kT} = (|a|^T)^k = 2^{-k}\)</span>. On veut <span class="math inline">\(2^{-k} &lt; 0{,}01\)</span> : <span class="math inline">\(k &gt; \ln 100/\ln 2 = 6{,}6\)</span>. Il en faut sept.</p>
+<div id="exr-ro-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.4 (Du mois à l’année)</strong></span> Une grandeur suit <span class="math inline">\(u_{t+1} = a\,u_t + b\)</span> chaque mois. Montrer que, d’une année à l’autre, elle suit aussi une récurrence d’ordre un. Donner sa pente. Le point fixe change-t-il ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(u_{t+12} - u^* = a^{12}\,(u_t - u^*)\)</span>. La pente est <span class="math inline">\(a^{12}\)</span>, et le point fixe est le même. Avec <span class="math inline">\(a = 0{,}8\)</span>, elle vaut <span class="math inline">\(0{,}07\)</span> : à l’année, tout semble revenir d’un coup.</p>
+<div id="exr-ro-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.5 (Un ajout qui change)</strong></span> On remplace <span class="math inline">\(b\)</span> par <span class="math inline">\(b_t\)</span>, différent à chaque pas. Montrer que <span class="math inline">\(u_t = a^t\,u_0 + \displaystyle\sum_{k=0}^{t-1} a^{t-1-k}\,b_k\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Par récurrence. C’est vrai pour <span class="math inline">\(t = 0\)</span> (somme vide). Si c’est vrai en <span class="math inline">\(t\)</span>, alors <span class="math inline">\(u_{t+1} = a\,u_t + b_t = a^{t+1} u_0 + \sum_{k=0}^{t-1} a^{t-k} b_k + b_t\)</span>, et <span class="math inline">\(b_t\)</span> est le terme <span class="math inline">\(k = t\)</span>. Ce qui est ancien est multiplié plus de fois.</p>
+<div id="exr-ro-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.6 (Le multiplicateur, vu d’ici)</strong></span> La dépense suit <span class="math inline">\(Y_{t+1} = c\,Y_t + A\)</span> : on dépense une part <span class="math inline">\(c\)</span> du revenu d’hier. Montrer que le revenu tend vers <span class="math inline">\(A/(1 - c)\)</span> si et seulement si <span class="math inline">\(0 \leq c &lt; 1\)</span> (avec <span class="math inline">\(c \geq 0\)</span>). Quel nom porte <span class="math inline">\(1/(1 - c)\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> C’est le <a href="#thm-ro-destin" class="quarto-xref">théorème&nbsp;<span>1.2</span></a> avec <span class="math inline">\(a = c\)</span>. Le nombre <span class="math inline">\(1/(1 - c)\)</span> est le <strong>multiplicateur</strong> de <em>Macroéconomie 1</em>. C’est aussi la somme des traces de la <a href="#prp-ro-chocs" class="quarto-xref">proposition&nbsp;<span>1.3</span></a> : les tours de dépense sont la mémoire d’un choc.</p>
+<div id="exr-ro-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.7 (Des fermiers plus sages)</strong></span> Les fermiers n’attendent pas le prix d’hier. Ils corrigent leur idée d’une part <span class="math inline">\(\theta\)</span> de leur erreur : <span class="math inline">\(x_{t+1} = x_t + \theta\,(p_t - x_t)\)</span>, avec <span class="math inline">\(0 &lt; \theta \leq 1\)</span>. Le prix est <span class="math inline">\(p_t = A - m\,c\,x_t\)</span>. Montrer que l’idée <span class="math inline">\(x_t\)</span> suit une récurrence d’ordre un, et que le marché se calme si <span class="math inline">\(\theta &lt; \dfrac{2}{1 + m\,c}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(x_{t+1} = (1 - \theta)\,x_t + \theta\,(A - m\,c\,x_t) = \bigl(1 - \theta\,(1 + m\,c)\bigr)\,x_t + \theta\,A\)</span>. La pente est plus petite que <span class="math inline">\(1\)</span>. Elle est plus grande que <span class="math inline">\(-1\)</span> si et seulement si <span class="math inline">\(\theta\,(1 + m\,c) &lt; 2\)</span>. Avec <span class="math inline">\(m\,c = 1{,}2\)</span>, il suffit de <span class="math inline">\(\theta &lt; 0{,}91\)</span>. Un peu de patience suffit à calmer le marché.</p>
+<div id="exr-ro-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.8 (Tourner en rond)</strong></span> On suppose <span class="math inline">\(a = -1\)</span>. Montrer que <span class="math inline">\(u_{t+2} = u_t\)</span>, et que la moyenne de deux valeurs voisines est le point fixe.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(u_{t+2} = -(-u_t + b) + b = u_t\)</span>. Et <span class="math inline">\(\tfrac12\,(u_t + u_{t+1}) = \tfrac12\,b = b/(1 - a) = u^*\)</span>.</p>
+<div id="exr-ro-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.9 (Quand <span class="math inline">\(a = 1\)</span>)</strong></span> On suppose <span class="math inline">\(u_{t+1} = u_t + e_{t+1}\)</span>, avec des accidents indépendants de variance <span class="math inline">\(s^2\)</span>. Montrer que la variance de <span class="math inline">\(u_t\)</span> est <span class="math inline">\(t\,s^2\)</span>. Pourquoi ne parle-t-on plus de « retour » ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(u_t = u_0 + e_1 + \dots + e_t\)</span> : les variances s’ajoutent. L’incertitude grandit sans limite, et aucun accident ne s’efface. On appelle cela une <strong>marche au hasard</strong>. Il n’y a plus de point fixe où revenir.</p>
+</section>
+<section id="calculer" class="level3" data-number="1.10.2">
+<h3 data-number="1.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">1.10.2</span> Calculer</h3>
+<div id="exr-ro-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.10 (Un dinar de plus)</strong></span> Karim doit <span class="math inline">\(100\)</span>, au taux de <span class="math inline">\(2\,\%\)</span> par mois. Il verse <span class="math inline">\(4\)</span>. En combien de mois a-t-il fini ? Comparer avec <span class="math inline">\(3\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(u^* = 200\)</span> et <span class="math inline">\(1{,}02^t = 2\)</span> : <span class="math inline">\(t = \ln 2/\ln 1{,}02 = 35{,}0\)</span> mois. Au lieu de <span class="math inline">\(55{,}5\)</span> : vingt mois de moins.</p>
+<div id="exr-ro-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.11 (Une autre boulangerie)</strong></span> Elle perd <span class="math inline">\(10\,\%\)</span> de ses clients par mois et en gagne <span class="math inline">\(30\)</span>. Point fixe et demi-vie ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(30/0{,}1 = 300\)</span> clients ; <span class="math inline">\(\ln 2/0{,}1054 = 6{,}6\)</span> mois. Plus haut, mais deux fois plus lent.</p>
+<div id="exr-ro-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.12 (Le café)</strong></span> Un café est à <span class="math inline">\(90\)</span> degrés, la pièce à <span class="math inline">\(20\)</span>. Chaque minute, l’écart avec la pièce baisse de <span class="math inline">\(10\,\%\)</span>. Écrire la récurrence. Température après dix minutes ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(u_{t+1} = 0{,}9\,u_t + 2\)</span>. <span class="math inline">\(20 + 70 \times 0{,}9^{10} = 44{,}4\)</span> degrés.</p>
+<div id="exr-ro-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.13 (Trois nombres)</strong></span> On lit <span class="math inline">\(50\)</span>, <span class="math inline">\(40\)</span>, <span class="math inline">\(34\)</span>. Trouver <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, le point fixe et la valeur suivante.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(a = (-6)/(-10) = 0{,}6\)</span> ; <span class="math inline">\(b = 40 - 30 = 10\)</span> ; <span class="math inline">\(u^* = 25\)</span> ; ensuite <span class="math inline">\(30{,}4\)</span>.</p>
+<div id="exr-ro-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.14 (Un marché de tomates)</strong></span> <span class="math inline">\(p_t = 200 - 0{,}6\,p_{t-1}\)</span> et <span class="math inline">\(p_0 = 150\)</span>. Trouver l’équilibre et les trois prix suivants. Le marché se calme-t-il ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(p^* = 200/1{,}6 = 125\)</span>. Puis <span class="math inline">\(110\)</span>, <span class="math inline">\(134\)</span>, <span class="math inline">\(119{,}6\)</span>. Oui : <span class="math inline">\(0{,}6 &lt; 1\)</span>.</p>
+<div id="exr-ro-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.15 (La trace d’un choc)</strong></span> Avec <span class="math inline">\(a = 0{,}7\)</span>, que reste-t-il d’un choc de <span class="math inline">\(10\)</span> après trois ans ? Quelle est la somme de ses effets ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(10 \times 0{,}343 = 3{,}4\)</span>. Somme : <span class="math inline">\(10/0{,}3 = 33{,}3\)</span>.</p>
+<div id="exr-ro-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.16 (La maison de Sofiane)</strong></span> Il emprunte <span class="math inline">\(1\,000\)</span> sur dix ans, à <span class="math inline">\(0{,}5\,\%\)</span> par mois. Combien verse-t-il chaque mois ? Au total ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(m = 5/(1 - 1{,}005^{-120}) = 11{,}10\)</span>. Total : <span class="math inline">\(1\,332\)</span>. Un tiers de plus que le prêt.</p>
+<div id="exr-ro-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.17 (Corriger une mesure)</strong></span> Avec <span class="math inline">\(15\)</span> couples, on trouve <span class="math inline">\(\hat a = 0{,}83\)</span>. On cherche le vrai <span class="math inline">\(a\)</span> tel que <span class="math inline">\(a - (1 + 3a)/15 = 0{,}83\)</span>. Et la demi-vie ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(a\,(1 - 0{,}2) = 0{,}83 + 0{,}0667\)</span>, donc <span class="math inline">\(a = 1{,}12\)</span>. La correction nous sort de la zone stable ! Il n’y a plus de demi-vie. Conclusion prudente : ces données ne prouvent pas un retour.</p>
+<div id="exr-ro-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.18 (L’an prochain)</strong></span> La dette de l’Algérie est de <span class="math inline">\(52{,}1\,\%\)</span> du PIB en 2025. Avec la droite 2015–2025, que prévoit-on pour 2026 ? Et avec la droite « tout ensemble » ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(0{,}747 \times 52{,}1 + 13{,}80 = 52{,}7\)</span>. Puis <span class="math inline">\(0{,}885 \times 52{,}1 + 2{,}77 = 48{,}9\)</span>. L’une dit « cela monte un peu », l’autre « cela baisse ». Mêmes données, même méthode.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="1.10.3">
+<h3 data-number="1.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">1.10.3</span> Sujets d’examen</h3>
+<div id="exr-ro-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.19 (Sujet A : un crédit et un marché)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>Une dette de <span class="math inline">\(200\)</span> porte <span class="math inline">\(1\,\%\)</span> par mois. On verse <span class="math inline">\(m\)</span>. Pour quel <span class="math inline">\(m\)</span> ne bouge-t-elle pas ?</li>
+<li>On verse <span class="math inline">\(4\)</span>. Donner <span class="math inline">\(u_t\)</span>, et le nombre de mois pour finir.</li>
+<li>Un marché suit <span class="math inline">\(p_t = 90 - 0{,}8\,p_{t-1}\)</span>. Trouver son équilibre et sa demi-vie. Partir de <span class="math inline">\(60\)</span> et calculer trois prix.</li>
+<li>Faire le dessin de la question 3.</li>
+<li>Démontrer la formule <span class="math inline">\(u_t = u^* + a^t\,(u_0 - u^*)\)</span>.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(m = 0{,}01 \times 200 = 2\)</span>.</li>
+<li><span class="math inline">\(u^* = 400\)</span>, donc <span class="math inline">\(u_t = 400 - 200 \times 1{,}01^t\)</span>. Zéro quand <span class="math inline">\(1{,}01^t = 2\)</span> : <span class="math inline">\(69{,}7\)</span> mois.</li>
+<li><span class="math inline">\(p^* = 90/1{,}8 = 50\)</span>. Demi-vie : <span class="math inline">\(\ln 2/0{,}2231 = 3{,}1\)</span> saisons. Prix : <span class="math inline">\(42\)</span>, <span class="math inline">\(56{,}4\)</span>, <span class="math inline">\(44{,}9\)</span>.</li>
+<li>Une toile qui se referme lentement : la règle est presque aussi raide que la diagonale.</li>
+<li>C’est la preuve du <a href="#thm-ro-solution" class="quarto-xref">théorème&nbsp;<span>1.1</span></a>.</li>
+</ol>
+<div id="exr-ro-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.20 (Sujet B : commenter trois phrases)</strong></span> &nbsp;</p>
+<ol type="a">
+<li>« Il existe un équilibre, donc l’économie finira par y aller. » (b) « Le chômage revient vers <span class="math inline">\(11\,\%\)</span> avec une demi-vie d’un an : nous l’avons mesuré sur huit années. » (c) « Le prix des oignons s’effondre : c’est la preuve que les fermiers doivent en planter moins l’an prochain. »</li>
+</ol>
+<ol type="1">
+<li>Discuter (a), avec un exemple chiffré.</li>
+<li>Une demi-vie d’un an correspond à quel <span class="math inline">\(a\)</span> ? Discuter (b) avec la formule de Kendall (<span class="math inline">\(7\)</span> couples).</li>
+<li>Discuter (c), avec la <a href="#prp-ro-toile" class="quarto-xref">proposition&nbsp;<span>1.2</span></a>.</li>
+<li>Quelle politique calmerait un marché où <span class="math inline">\(m\,c &gt; 1\)</span> ? En donner deux.</li>
+<li>Démontrer la <a href="#prp-ro-demi" class="quarto-xref">proposition&nbsp;<span>1.1</span></a>.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li>Avec <span class="math inline">\(p_t = 176 - 1{,}2\,p_{t-1}\)</span>, l’équilibre est <span class="math inline">\(80\)</span>, et l’on s’en éloigne à chaque pas. Exister n’est pas attirer.</li>
+<li><span class="math inline">\(a = 0{,}5\)</span>. On résout <span class="math inline">\(a\,(1 - 3/7) - 1/7 = 0{,}5\)</span> : <span class="math inline">\(a = 1{,}13\)</span>. Sur sept couples, on ne peut même pas dire que le chômage <strong>revient</strong>.</li>
+<li>Si tous suivent ce conseil, le prix de l’an prochain sera très haut. C’est exactement ce qui fabrique la toile.</li>
+<li>Stocker, pour que le prix réagisse moins à la récolte (<span class="math inline">\(m\)</span> plus petit). Publier les surfaces plantées en cours de saison, ou signer des contrats d’avance, pour que les fermiers réagissent moins au prix d’hier (<span class="math inline">\(c\)</span> plus petit).</li>
+<li>C’est la preuve de la <a href="#prp-ro-demi" class="quarto-xref">proposition&nbsp;<span>1.1</span></a>.</li>
+</ol>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-TSApatate2026" class="csl-entry" role="listitem">
+Djouadi, F. (2026). <em><span>Pomme de terre : les raisons de la crise, selon des producteurs</span></em>. TSA, 9 novembre. <a href="https://www.tsa-algerie.com/pomme-de-terre-les-raisons-de-la-crise-selon-des-producteurs/">https://www.tsa-algerie.com/pomme-de-terre-les-raisons-de-la-crise-selon-des-producteurs/</a>
+</div>
+<div id="ref-EncEzekiel" class="csl-entry" role="listitem">
+Encyclopedia.com. (2004). <em><span>Ezekiel, Mordecai</span></em>. Notice en ligne. <a href="https://encyclopedia.com/economics/encyclopedias-almanacs-transcripts-and-maps/ezekiel-mordecai">https://encyclopedia.com/economics/encyclopedias-almanacs-transcripts-and-maps/ezekiel-mordecai</a>
+</div>
+<div id="ref-Ezekiel1938" class="csl-entry" role="listitem">
+Ezekiel, M. (1938). <span>The Cobweb Theorem</span>. <em>The Quarterly Journal of Economics</em>, <em>52</em>(2), 255‑280.
+</div>
+<div id="ref-FMI2026WEO" class="csl-entry" role="listitem">
+Fonds monétaire international. (2026). <em><span>Perspectives de l’économie mondiale : solde public, solde courant et dette publique brute, Algérie</span></em>. Base DataMapper, consultée en décembre 2026. <a href="https://www.imf.org/external/datamapper/profile/DZA">https://www.imf.org/external/datamapper/profile/DZA</a>
+</div>
+<div id="ref-FDREzekiel" class="csl-entry" role="listitem">
+Franklin D. Roosevelt Library. (s. d.). <em><span>Papers of Mordecai J. B. Ezekiel, 1918–1975</span></em>. Inventaire d’archives. Consulté le <a href="https://www.fdrlibrary.org/documents/356632/390886/findingaid_ezekiel.pdf/0c418b81-6c2b-4552-8f44-53738b29d1de">https://www.fdrlibrary.org/documents/356632/390886/findingaid_ezekiel.pdf/0c418b81-6c2b-4552-8f44-53738b29d1de</a>
+</div>
+<div id="ref-HommesEtAl2007" class="csl-entry" role="listitem">
+Hommes, C., Sonnemans, J., Tuinstra, J., et Velden, H. van de. (2007). <span>Learning in Cobweb Experiments</span>. <em>Macroeconomic Dynamics</em>, <em>11</em>(S1), 8‑33. <a href="https://doi.org/10.1017/S1365100507060208">https://doi.org/10.1017/S1365100507060208</a>
+</div>
+<div id="ref-ImbsEtAl2005" class="csl-entry" role="listitem">
+Imbs, J., Mumtaz, H., Ravn, M. O., et Rey, H. (2005). <span>PPP Strikes Back: Aggregation and the Real Exchange Rate</span>. <em>The Quarterly Journal of Economics</em>, <em>120</em>(1), 1‑43. <a href="https://discovery-pp.ucl.ac.uk/id/eprint/18615/1/16815.pdf">https://discovery-pp.ucl.ac.uk/id/eprint/18615/1/16815.pdf</a>
+</div>
+<div id="ref-Kaldor1934" class="csl-entry" role="listitem">
+Kaldor, N. (1934). <span>A Classificatory Note on the Determinateness of Equilibrium</span>. <em>The Review of Economic Studies</em>, <em>1</em>(2), 122‑136.
+</div>
+<div id="ref-Kendall1954" class="csl-entry" role="listitem">
+Kendall, M. G. (1954). <span>Note on Bias in the Estimation of Autocorrelation</span>. <em>Biometrika</em>, <em>41</em>(3/4), 403‑404. <a href="https://doi.org/10.1093/biomet/41.3-4.403">https://doi.org/10.1093/biomet/41.3-4.403</a>
+</div>
+<div id="ref-TSAoignon2023" class="csl-entry" role="listitem">
+Lardjane, T. (2023). <em><span>Ce que révèle la flambée des prix des produits agricoles en Algérie</span></em>. TSA, 5 avril. <a href="https://www.tsa-algerie.com/ce-que-revele-la-flambee-des-prix-des-produits-agricoles-en-algerie/">https://www.tsa-algerie.com/ce-que-revele-la-flambee-des-prix-des-produits-agricoles-en-algerie/</a>
+</div>
+<div id="ref-TSAoignon2024" class="csl-entry" role="listitem">
+Lardjane, T. (2024). <em><span>L’oignon fait parler de lui à nouveau en Algérie</span></em>. TSA, 13 octobre. <a href="https://www.tsa-algerie.com/loignon-fait-parler-de-lui-a-nouveau-en-algerie/">https://www.tsa-algerie.com/loignon-fait-parler-de-lui-a-nouveau-en-algerie/</a>
+</div>
+<div id="ref-Lendjel2000" class="csl-entry" role="listitem">
+Lendjel, E. (2000). <em><span>The Statistical Origin of the Cobweb Diagram</span></em>. Communication, Rotterdam. <a href="https://halshs.archives-ouvertes.fr/halshs-03243880v1/file/lendjel.pdf">https://halshs.archives-ouvertes.fr/halshs-03243880v1/file/lendjel.pdf</a>
+</div>
+<div id="ref-Poitras2023" class="csl-entry" role="listitem">
+Poitras, G. (2023). <span>Cobweb Theory, Market Stability, and Price Expectations</span>. <em>Journal of the History of Economic Thought</em>, <em>45</em>(1), 137‑161. <a href="https://www.cambridge.org/core/product/EF014F2F0378CB5CE259E12E5CDD5C2D/core-reader">https://www.cambridge.org/core/product/EF014F2F0378CB5CE259E12E5CDD5C2D/core-reader</a>
+</div>
+<div id="ref-Rogoff1996" class="csl-entry" role="listitem">
+Rogoff, K. (1996). <span>The Purchasing Power Parity Puzzle</span>. <em>Journal of Economic Literature</em>, <em>34</em>(2), 647‑668. <a href="https://web.williams.edu/Economics/macro/rogoff.pdf">https://web.williams.edu/Economics/macro/rogoff.pdf</a>
+</div>
+<div id="ref-Tinbergen1930" class="csl-entry" role="listitem">
+Tinbergen, J. (1930). <span>Bestimmung und Deutung von Angebotskurven: Ein Beispiel</span>. <em>Zeitschrift für Nationalökonomie</em>, <em>1</em>(5), 669‑679.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Avant-propos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Avant-propos</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapitres/ch02-ordre-deux.html" class="pagination-link" aria-label="Récurrences d'ordre deux">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Récurrences d’ordre deux</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
