@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -164,8 +248,53 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-mu" id="toc-ouverture-mu" class="nav-link active" data-scroll-target="#ouverture-mu">Le problème : un seul réservoir sur le toit</a></li>
+  <li><a href="#sec-mu-jumeaux" id="toc-sec-mu-jumeaux" class="nav-link" data-scroll-target="#sec-mu-jumeaux"><span class="header-section-number">3.1</span> Deux pays jumeaux</a>
+  <ul class="collapse">
+  <li><a href="#mon-robinet-ton-robinet" id="toc-mon-robinet-ton-robinet" class="nav-link" data-scroll-target="#mon-robinet-ton-robinet"><span class="header-section-number">3.1.1</span> Mon robinet, ton robinet</a></li>
+  </ul></li>
+  <li><a href="#sec-mu-ancre" id="toc-sec-mu-ancre" class="nav-link" data-scroll-target="#sec-mu-ancre"><span class="header-section-number">3.2</span> Attaché à un géant</a>
+  <ul class="collapse">
+  <li><a href="#lancre-et-le-suiveur" id="toc-lancre-et-le-suiveur" class="nav-link" data-scroll-target="#lancre-et-le-suiveur"><span class="header-section-number">3.2.1</span> L’ancre et le suiveur</a></li>
+  </ul></li>
+  <li><a href="#sec-mu-dette" id="toc-sec-mu-dette" class="nav-link" data-scroll-target="#sec-mu-dette"><span class="header-section-number">3.3</span> Devoir des dollars</a>
+  <ul class="collapse">
+  <li><a href="#le-remède-qui-fait-mal" id="toc-le-remède-qui-fait-mal" class="nav-link" data-scroll-target="#le-remède-qui-fait-mal"><span class="header-section-number">3.3.1</span> Le remède qui fait mal</a></li>
+  </ul></li>
+  <li><a href="#sec-mu-roles" id="toc-sec-mu-roles" class="nav-link" data-scroll-target="#sec-mu-roles"><span class="header-section-number">3.4</span> À chacun son travail</a>
+  <ul class="collapse">
+  <li><a href="#deux-ministres-dans-le-noir" id="toc-deux-ministres-dans-le-noir" class="nav-link" data-scroll-target="#deux-ministres-dans-le-noir"><span class="header-section-number">3.4.1</span> Deux ministres dans le noir</a></li>
+  </ul></li>
+  <li><a href="#sec-mu-porte" id="toc-sec-mu-porte" class="nav-link" data-scroll-target="#sec-mu-porte"><span class="header-section-number">3.5</span> Entrouvrir la porte</a>
+  <ul class="collapse">
+  <li><a href="#combien-dhabitants-avec-une-valise" id="toc-combien-dhabitants-avec-une-valise" class="nav-link" data-scroll-target="#combien-dhabitants-avec-une-valise"><span class="header-section-number">3.5.1</span> Combien d’habitants avec une valise ?</a></li>
+  </ul></li>
+  <li><a href="#sec-mu-algerie" id="toc-sec-mu-algerie" class="nav-link" data-scroll-target="#sec-mu-algerie"><span class="header-section-number">3.6</span> Application : dix fois la dette</a>
+  <ul class="collapse">
+  <li><a href="#le-même-emprunt-dix-fois-plus-lourd" id="toc-le-même-emprunt-dix-fois-plus-lourd" class="nav-link" data-scroll-target="#le-même-emprunt-dix-fois-plus-lourd"><span class="header-section-number">3.6.1</span> 1988–1995 : le même emprunt, dix fois plus lourd</a></li>
+  <li><a href="#aujourdhui-le-seuil-est-loin" id="toc-aujourdhui-le-seuil-est-loin" class="nav-link" data-scroll-target="#aujourdhui-le-seuil-est-loin"><span class="header-section-number">3.6.2</span> Aujourd’hui : le seuil est loin</a></li>
+  <li><a href="#et-si-la-porte-souvrait" id="toc-et-si-la-porte-souvrait" class="nav-link" data-scroll-target="#et-si-la-porte-souvrait"><span class="header-section-number">3.6.3</span> Et si la porte s’ouvrait ?</a></li>
+  </ul></li>
+  <li><a href="#sec-mu-code" id="toc-sec-mu-code" class="nav-link" data-scroll-target="#sec-mu-code"><span class="header-section-number">3.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">3.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">3.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-mu-synthese" id="toc-sec-mu-synthese" class="nav-link" data-scroll-target="#sec-mu-synthese"><span class="header-section-number">3.8</span> Synthèse</a></li>
+  <li><a href="#sec-mu-questions" id="toc-sec-mu-questions" class="nav-link" data-scroll-target="#sec-mu-questions"><span class="header-section-number">3.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-mu-exercices" id="toc-sec-mu-exercices" class="nav-link" data-scroll-target="#sec-mu-exercices"><span class="header-section-number">3.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">3.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">3.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">3.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -177,7 +306,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mundell et Fleming</span></h1>
+<h1 class="title"><span id="sec-mu" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Mundell et Fleming</span></span></h1>
 </div>
 
 
@@ -194,10 +323,703 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Que peut encore un pays, quand l’argent circule ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Un petit pays regarde le monde par la fenêtre. Mais le monde est fait de voisins, et chacun a la même fenêtre. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-mu" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-mu">Le problème : un seul réservoir sur le toit</h2>
+<p>Dans l’immeuble de Lila, il y a un réservoir d’eau sur le toit. Un seul, pour tout le monde.</p>
+<p>Ce matin, Nadia lave ses tapis. Au quatrième étage, Ouardia ouvre son robinet. Il ne coule qu’un petit fil.</p>
+<p>« Qui a pris mon eau ? » crie-t-elle dans l’escalier.</p>
+<p>« Personne ! répond Nadia. J’ai seulement ouvert <strong>mon</strong> robinet. »</p>
+<p>Hocine descend avec son journal. « C’est comme l’argent du monde, dit-il. L’Allemagne construit, et c’est la France qui a soif. »</p>
+<p>Lila réfléchit. « Alors, si l’on veut savoir ce qui m’arrive, il faut regarder chez les autres aussi. »</p>
+<blockquote class="blockquote">
+<p><strong>Quand mon voisin agit, que m’arrive-t-il ? Et que puis-je encore ?</strong></p>
+</blockquote>
+<p>La réponse courte : cela dépend de la corde entre les deux monnaies. Si elles flottent, la route du voisin m’<strong>aide</strong>, et sa monnaie me <strong>nuit</strong>. Si je suis attaché à lui, sa route peut m’<strong>appauvrir</strong>. Et si je dois des dollars, mon propre remède peut devenir un poison. Ce chapitre le démontre. Puis il retourne en Algérie, entre 1988 et 1995, quand la dette du pays a été multipliée par dix en dinars, pour un quart d’emprunt en plus.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Deux pays jumeaux.</strong> Dans chacun, sur un dinar gagné, on épargne <span class="math inline">\(s = 0{,}4\)</span>, et l’on dépense <span class="math inline">\(m = 0{,}1\)</span> chez l’autre. Quand le taux monte d’un point, on investit <span class="math inline">\(5\)</span> de moins : <span class="math inline">\(d = 500\)</span>. Les gens gardent <span class="math inline">\(0{,}5\,Y - 1\,000\,r\)</span> de monnaie : <span class="math inline">\(a = 0{,}5\)</span> et <span class="math inline">\(h = 1\,000\)</span>. Un point de change ajoute <span class="math inline">\(b = 1\)</span> au commerce.</p>
+<p><strong>Le départ.</strong> <span class="math inline">\(Y = 400\)</span> et <span class="math inline">\(r = 6\,\%\)</span> dans les deux pays. L’argent passe librement de l’un à l’autre.</p>
+<p><strong>Ce qui arrive.</strong> L’un des deux construit une route de <span class="math inline">\(20\)</span>. Ou bien il crée <span class="math inline">\(10\)</span> de monnaie.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-mu-algerie" class="quarto-xref"><span>section 3.6</span></a> emploie ceux de l’Algérie, de 1980 à 2025.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> <em>Macroéconomie 2</em>, chapitre 7, a étudié un <strong>petit</strong> pays. Son voisin, c’est le monde entier, et le taux du monde ne bouge jamais. Elle a démontré trois choses. En change fixe, la route marche et la monnaie ne sert à rien. En flottant, c’est l’inverse. Et l’on ne peut pas avoir à la fois un change fixe, un argent libre et un taux à soi. On <strong>ne refait pas</strong> ces preuves ici. On enlève ce qui les rendait simples : le monde immobile, l’absence de dette, et le ministre qui voit tout.</p>
+<p><strong>Les moyens du chapitre.</strong> Quatre équations que l’on additionne et que l’on soustrait, une suite géométrique, et une division.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés. Les prix ne bougent pas, et il reste des bras sans travail.</p>
+<p>La <a href="#fig-mu-carte" class="quarto-xref">figure&nbsp;<span>3.1</span></a> donne le plan.</p>
+<div id="fig-mu-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mu-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/a28e913f08.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mu-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: Carte du chapitre. D’abord les autres, puis soi.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1962</span> <span class="lieu">Washington</span>
+</div>
+<p>Au Fonds monétaire, Marcus Fleming et Robert Mundell travaillent dans le même service. Chacun écrit de son côté le modèle qui portera leurs deux noms <span class="citation" data-cites="Fleming1962 Boughton2003">(<a href="../references.html#ref-Boughton2003" role="doc-biblioref">Boughton, 2003</a>; <a href="../references.html#ref-Fleming1962" role="doc-biblioref">Fleming, 1962</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1962</span> <span class="lieu">Washington</span>
+</div>
+<p>La même année, Mundell se demande <strong>qui</strong> doit s’occuper de quoi : le budget, ou la monnaie <span class="citation" data-cites="Mundell1962">(<a href="../references.html#ref-Mundell1962" role="doc-biblioref">Mundell, 1962</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1990–1992</span> <span class="lieu">Berlin, Francfort</span>
+</div>
+<p>L’Allemagne se réunit et dépense beaucoup. Ses taux montent. Ses voisins, attachés au mark, doivent suivre <span class="citation" data-cites="EichengreenNaef2022">(<a href="../references.html#ref-EichengreenNaef2022" role="doc-biblioref">Eichengreen et Naef, 2022</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1999</span> <span class="lieu">Cambridge, États-Unis</span>
+</div>
+<p>Après la crise d’Asie, Paul Krugman explique comment une monnaie qui baisse peut <strong>ruiner</strong> les entreprises qui doivent des dollars <span class="citation" data-cites="Krugman1999">(<a href="../references.html#ref-Krugman1999" role="doc-biblioref">Krugman, 1999</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2016</span> <span class="lieu">Washington</span>
+</div>
+<p>Olivier Blanchard et trois collègues corrigent le modèle : l’argent qui entre ne freine pas toujours. Souvent, il emballe <span class="citation" data-cites="BlanchardOstryGhoshChamon2016">(<a href="../references.html#ref-BlanchardOstryGhoshChamon2016" role="doc-biblioref">Blanchard et al., 2016</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-mu-jumeaux" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sec-mu-jumeaux"><span class="header-section-number">3.1</span> Deux pays jumeaux</h2>
+<section id="mon-robinet-ton-robinet" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="mon-robinet-ton-robinet"><span class="header-section-number">3.1.1</span> Mon robinet, ton robinet</h3>
+<p>Quand un petit pays construit une route, il emprunte au monde, et le monde ne le remarque pas. Mais deux pays de même taille partagent la <strong>même</strong> épargne. Si l’un ouvre son robinet, le taux d’intérêt monte pour les deux.</p>
+<p>On note les écarts au départ par <span class="math inline">\(y\)</span> et <span class="math inline">\(y^{*}\)</span> pour les deux revenus, et par <span class="math inline">\(\hat r\)</span> pour le taux commun.</p>
+<div id="thm-mu-jumeaux" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 3.1 (La route se partage, la monnaie se vole)</strong></span> Deux pays identiques, dont les monnaies flottent. L’argent circule librement entre eux.</p>
+<ol type="1">
+<li>Le premier dépense <span class="math inline">\(\Delta G\)</span>. Les deux revenus montent <strong>autant</strong> : <span class="math display">\[y = y^{*} = \frac{h\,\Delta G}{2\,(s h + a d)} .\]</span></li>
+<li>Le premier crée <span class="math inline">\(\Delta M\)</span>. Son revenu monte, et celui du voisin <strong>baisse</strong> : <span class="math display">\[y = \frac{(s h + 2 a d)\,\Delta M}{2 a\,(s h + a d)} , \qquad y^{*} = -\,\frac{s h\,\Delta M}{2 a\,(s h + a d)} .\]</span></li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Le solde <span class="math inline">\(B\)</span> du premier est l’opposé de celui du second. Les biens donnent <span class="math inline">\(s y + d \hat r = \Delta G + B\)</span> et <span class="math inline">\(s y^{*} + d \hat r = -B\)</span>. On <strong>additionne</strong> : <span class="math inline">\(s (y + y^{*}) + 2 d \hat r = \Delta G\)</span>. La monnaie donne <span class="math inline">\(a y - h \hat r = \Delta M\)</span> et <span class="math inline">\(a y^{*} - h \hat r = 0\)</span>. On <strong>soustrait</strong> : <span class="math inline">\(a (y - y^{*}) = \Delta M\)</span>.</p>
+<p><em>La route.</em> <span class="math inline">\(\Delta M = 0\)</span>, donc <span class="math inline">\(y = y^{*}\)</span> et <span class="math inline">\(\hat r = a y/h\)</span>. L’addition devient <span class="math inline">\(2 (s + a d/h) y = \Delta G\)</span>.</p>
+<p><em>La monnaie.</em> <span class="math inline">\(\Delta G = 0\)</span>, donc <span class="math inline">\(\hat r = -s (y + y^{*})/(2d)\)</span>. On additionne les deux équations de la monnaie : <span class="math inline">\(a (y + y^{*}) - 2 h \hat r = \Delta M\)</span>, d’où <span class="math inline">\(y + y^{*} = \dfrac{d\,\Delta M}{a d + s h}\)</span>. Avec <span class="math inline">\(y - y^{*} = \Delta M/a\)</span>, on obtient les deux formules.</p>
+</div>
+<div id="exm-mu-jumeaux" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.1 (Une route, puis des billets)</strong></span> (Le fil rouge.) Le premier pays construit une route de <span class="math inline">\(20\)</span>. Calculer <span class="math inline">\(y\)</span>, <span class="math inline">\(y^{*}\)</span>, la hausse du taux, et le change. Puis, sans route, il crée <span class="math inline">\(10\)</span> de monnaie.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(s h + a d = 400 + 250 = 650\)</span>. <em>Route</em> : <span class="math inline">\(y = y^{*} = 20\,000/1\,300 = 15{,}4\)</span>. Taux : <span class="math inline">\(0{,}5 \times 15{,}4/1\,000 = 0{,}77\)</span> point. Solde : <span class="math inline">\(B = -10\)</span>, donc le change baisse de <span class="math inline">\(10\)</span> points. <em>Monnaie</em> : <span class="math inline">\(y = 900 \times 10/650 = 13{,}8\)</span> et <span class="math inline">\(y^{*} = -400 \times 10/650 = -6{,}2\)</span>.</p>
+<p><strong>Résultat.</strong> Le petit pays perdait <strong>tout</strong> l’effet de sa route : elle ne donnait rien en flottant. Ici, elle marche à moitié. Et l’autre moitié est chez le voisin, qui n’a rien payé. Avec les billets, c’est le contraire : pour <span class="math inline">\(13{,}8\)</span> gagnés ici, <span class="math inline">\(6{,}2\)</span> sont perdus là-bas (<a href="#fig-mu-jumeaux" class="quarto-xref">figure&nbsp;<span>3.2</span></a>). La monnaie qui baisse prend les clients du voisin.</p>
+<div id="fig-mu-jumeaux" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mu-jumeaux-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/7ef13168ad.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mu-jumeaux-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: Le revenu de chaque pays, après l’action du seul pays A. La route se partage. Les billets prennent au voisin.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Une politique n’est pas seulement une affaire intérieure.</strong> Quand A construit, B devrait remercier. Quand A crée de la monnaie, B a le droit de se plaindre.</p>
+<p><strong>Et si les deux le font ?</strong> Si les deux créent <span class="math inline">\(10\)</span> de monnaie, chacun gagne <span class="math inline">\(13{,}8 - 6{,}2 = 7{,}7\)</span>. Le change ne bouge pas : personne ne vole plus personne. Mais le taux baisse pour tous, et l’on investit davantage.</p>
+<p><strong>Le piège des routes.</strong> Chacun préfère que <strong>l’autre</strong> construise. Si chacun attend, personne ne construit. C’est une bonne raison de se parler avant.</p>
+</div>
+</section>
+</section>
+<section id="sec-mu-ancre" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-mu-ancre"><span class="header-section-number">3.2</span> Attaché à un géant</h2>
+<section id="lancre-et-le-suiveur" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="lancre-et-le-suiveur"><span class="header-section-number">3.2.1</span> L’ancre et le suiveur</h3>
+<p>Maintenant, l’un des deux tient son change : c’est le <strong>suiveur</strong>. L’autre ne s’occupe de rien, et choisit sa monnaie comme il veut : c’est l’<strong>ancre</strong>. Le Bénin suit l’euro. Avant l’euro, la France suivait souvent le mark.</p>
+<div id="prp-mu-ancre" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.1 (Quand la route de l’ancre appauvrit)</strong></span> Mêmes pays, mais le premier fixe son change sur le second. L’ancre garde sa monnaie constante. Si l’ancre dépense, et que son revenu monte de <span class="math inline">\(y^{*}\)</span>, alors celui du suiveur varie de <span class="math display">\[y = \frac{m - \dfrac{a d}{h}}{s + m}\; y^{*} .\]</span> Le suiveur <strong>perd</strong> si et seulement si <span class="math inline">\(\dfrac{a d}{h} &gt; m\)</span> : le taux lui coûte plus que les ventes ne lui rapportent.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Le change ne bouge pas, donc <span class="math inline">\(B = m (y^{*} - y)\)</span>. Les biens du suiveur donnent <span class="math inline">\(s y + d \hat r = m (y^{*} - y)\)</span>. La monnaie de l’ancre donne <span class="math inline">\(a y^{*} = h \hat r\)</span>, donc <span class="math inline">\(d \hat r = (a d/h)\,y^{*}\)</span>. On remplace : <span class="math inline">\((s + m) y = (m - a d/h)\,y^{*}\)</span>.</p>
+</div>
+<div id="exm-mu-ancre" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.2 (Le géant construit)</strong></span> (Le fil rouge.) L’ancre construit une route de <span class="math inline">\(20\)</span>. Trouver <span class="math inline">\(y^{*}\)</span> et <span class="math inline">\(y\)</span>. Comparer avec une route de <span class="math inline">\(20\)</span> chez le suiveur.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(a d/h = 0{,}25\)</span>, plus grand que <span class="math inline">\(m = 0{,}1\)</span>. Donc <span class="math inline">\(y = -\dfrac{0{,}15}{0{,}5}\,y^{*} = -0{,}3\,y^{*}\)</span>. Les biens de l’ancre : <span class="math inline">\(0{,}4\,y^{*} + 0{,}25\,y^{*} = 20 - 0{,}1\,(y^{*} - y)\)</span>, soit <span class="math inline">\(0{,}78\,y^{*} = 20\)</span>. <span class="math inline">\(y^{*} = 25{,}6\)</span> et <span class="math inline">\(y = -7{,}7\)</span>. Une route chez le suiveur : <span class="math inline">\(y = 38{,}5\)</span> et <span class="math inline">\(y^{*} = 5{,}1\)</span>.</p>
+<p><strong>Résultat.</strong> Le géant s’enrichit, et le suiveur s’appauvrit. Il n’a rien fait. Mais pour garder son change, il a dû copier un taux qui n’était pas fait pour lui.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Berlin, 1990
+</div>
+<p><strong>La route.</strong> Le mur tombe en 1989. L’Allemagne se réunit en 1990, et dépense énormément à l’Est.</p>
+<p><strong>Le taux.</strong> La banque centrale allemande craint les prix. Elle monte ses taux.</p>
+<p><strong>Les suiveurs.</strong> La France, l’Italie, l’Espagne et le Royaume-Uni ont attaché leur monnaie au mark. L’argent part vers l’Allemagne. Pour le retenir, ils montent aussi leurs taux, au moment où ils auraient eu besoin du contraire.</p>
+<p><strong>La fin.</strong> En septembre 1992, la livre et la lire lâchent. Barry Eichengreen et Alain Naef rappellent que l’Allemagne n’explique pas tout : la baisse du dollar, la même année, a aussi tiré sur la corde <span class="citation" data-cites="EichengreenNaef2022">(<a href="../references.html#ref-EichengreenNaef2022" role="doc-biblioref">Eichengreen et Naef, 2022</a>)</span>. Le chapitre 5 racontera cette crise.</p>
+</div>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+MF
+</div>
+<div class="p-nom">
+Marcus Fleming
+</div>
+<div class="p-dates">
+1911–1976
+</div>
+<div class="p-lieux">
+Écosse, Washington
+</div>
+</div>
+<div class="p-texte">
+<p><strong>L’autre nom.</strong> On connaît Mundell, qui a eu le prix Nobel en 1999. Fleming était mort depuis vingt-trois ans, et ce prix n’est pas donné aux morts.</p>
+<p><strong>Un fonctionnaire.</strong> Il naît à Bathgate, en Écosse. Il étudie l’histoire, puis l’économie, à Édimbourg. Il travaille à Genève, à la Société des Nations. Pendant la guerre, il sert le gouvernement britannique.</p>
+<p><strong>Le Fonds.</strong> Il passe ensuite de longues années au Fonds monétaire international, où il dirige en second le service des études. En 1962, il y publie un article court : que peuvent le budget et la monnaie, selon que le change est fixe ou flottant ?</p>
+<p><strong>Deux hommes, un modèle.</strong> Mundell suppose que l’argent circule parfaitement. Fleming, non : chez lui, la porte n’est qu’entrouverte. Ses résultats sont moins spectaculaires. Ils ressemblent davantage à beaucoup de pays.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Fleming1962">Fleming (<a href="../references.html#ref-Fleming1962" role="doc-biblioref">1962</a>)</span> et <span class="citation" data-cites="Boughton2003">Boughton (<a href="../references.html#ref-Boughton2003" role="doc-biblioref">2003</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-mu-dette" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-mu-dette"><span class="header-section-number">3.3</span> Devoir des dollars</h2>
+<section id="le-remède-qui-fait-mal" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="le-remède-qui-fait-mal"><span class="header-section-number">3.3.1</span> Le remède qui fait mal</h3>
+<p>Un dollar plus cher aide à vendre. C’est le <span class="math inline">\(b\)</span> de nos équations. Mais il fait autre chose. Yamina a acheté ses fours à crédit, en dollars. Elle doit <span class="math inline">\(1\,000\)</span> dollars. À <span class="math inline">\(100\)</span> dinars, elle doit <span class="math inline">\(100\,000\)</span> dinars. À <span class="math inline">\(130\)</span>, elle en doit <span class="math inline">\(130\,000\)</span>. Elle n’a pourtant rien acheté de plus. Alors elle repousse l’achat du quatrième four, et n’embauche pas.</p>
+<p>On appelle <span class="math inline">\(F\)</span> la dette du pays en dollars, comptée en dinars au départ, quand <span class="math inline">\(e = 100\)</span>. Un point de change de plus alourdit cette dette de <span class="math inline">\(F/100\)</span>.</p>
+<div id="prp-mu-dette" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.2 (Le seuil de la dette)</strong></span> Le change est fixé, et l’on décide de monter le dollar de <span class="math inline">\(\Delta e\)</span> points. Le taux d’intérêt ne change pas. Quand leur dette grossit de <span class="math inline">\(1\)</span>, les entreprises et les familles dépensent <span class="math inline">\(\varphi\)</span> de moins. Alors <span class="math display">\[\Delta Y = \frac{b - \varphi\,\dfrac{F}{100}}{s + m}\;\Delta e .\]</span> Dévaluer relance le pays si et seulement si <span class="math inline">\(F &lt; \dfrac{100\,b}{\varphi}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>La dépense gagne <span class="math inline">\(b\,\Delta e\)</span> par le commerce. Elle perd <span class="math inline">\(\varphi\)</span> fois la hausse de la dette, qui vaut <span class="math inline">\(F\,\Delta e/100\)</span>. L’équilibre des biens donne <span class="math inline">\((s + m)\,\Delta Y = \bigl(b - \varphi F/100\bigr)\Delta e\)</span>. Le signe est celui de la parenthèse.</p>
+</div>
+<div id="exm-mu-dette" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.3 (La même dévaluation, deux pays)</strong></span> <span class="math inline">\(b = 1\)</span>, <span class="math inline">\(\varphi = 0{,}5\)</span> et <span class="math inline">\(s + m = 0{,}5\)</span>. On monte le dollar de <span class="math inline">\(10\)</span> points. Que devient le revenu si le pays doit <span class="math inline">\(100\)</span> ? s’il doit <span class="math inline">\(300\)</span> ? Quel est le seuil ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(F = 100\)</span> : <span class="math inline">\((1 - 0{,}5) \times 10/0{,}5 = +10\)</span>. <span class="math inline">\(F = 300\)</span> : <span class="math inline">\((1 - 1{,}5) \times 10/0{,}5 = -10\)</span>. Seuil : <span class="math inline">\(100/0{,}5 = 200\)</span>.</p>
+<p><strong>Résultat.</strong> Le même remède guérit l’un et rend l’autre malade. C’est ce que Krugman a compris en regardant l’Asie de 1997 : là où les entreprises devaient beaucoup de dollars, la chute de la monnaie n’a pas relancé. Elle a <strong>vidé</strong> les bilans <span class="citation" data-cites="Krugman1999">(<a href="../references.html#ref-Krugman1999" role="doc-biblioref">Krugman, 1999</a>)</span>. Avant de dire « il faut dévaluer », demandez donc : qui doit des dollars ? Et combien ?</p>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Et si tout le monde écrit ses prix en dollars ?
+</div>
+<p><strong>L’idée du modèle.</strong> Quand le dinar baisse, les dattes algériennes deviennent moins chères pour un Tunisien. C’est le <span class="math inline">\(b\)</span>.</p>
+<p><strong>Le fait.</strong> Dans le commerce mondial, le prix est très souvent écrit en <strong>dollars</strong>, même quand aucun des deux pays n’est les États-Unis. Le Tunisien paie alors le même nombre de dollars qu’avant.</p>
+<p><strong>L’enquête.</strong> Gita Gopinath et cinq collègues ont suivi plus de <span class="math inline">\(2\,500\)</span> couples de pays, soit <span class="math inline">\(91\,\%\)</span> du commerce mondial. Ce n’est pas le change entre les deux pays qui compte le plus. C’est le change avec le dollar.</p>
+<p><strong>Une conséquence.</strong> Quand le dollar monte de <span class="math inline">\(1\,\%\)</span> face à toutes les autres monnaies, le commerce <strong>entre</strong> les autres pays baisse d’environ <span class="math inline">\(0{,}6\,\%\)</span> dans l’année.</p>
+<p><strong>Le lien avec le chapitre.</strong> Le <span class="math inline">\(b\)</span> de nos équations est donc plus petit qu’on ne le croit, surtout au début. Et si <span class="math inline">\(b\)</span> est petit, le seuil de la dette est bas.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="GopinathEtAl2020">Gopinath et al. (<a href="../references.html#ref-GopinathEtAl2020" role="doc-biblioref">2020</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-mu-roles" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec-mu-roles"><span class="header-section-number">3.4</span> À chacun son travail</h2>
+<section id="deux-ministres-dans-le-noir" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="deux-ministres-dans-le-noir"><span class="header-section-number">3.4.1</span> Deux ministres dans le noir</h3>
+<p>Un pays tient son change, et sa porte est entrouverte : quand son taux monte de <span class="math inline">\(\hat r\)</span>, il entre <span class="math inline">\(\kappa\,\hat r\)</span> d’argent. Il veut deux choses : un revenu plus haut, et un coffre qui ne se vide pas. <em>Macroéconomie 2</em> a trouvé la réponse d’un seul coup, en résolvant deux équations. Mais dans la vie, personne ne connaît les équations. Le ministre voit un but, la banque centrale en voit un autre, et chacun corrige <strong>à son tour</strong>.</p>
+<p>Qui doit regarder quoi ?</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Deux partages possibles
+</div>
+<p><strong>Le bon.</strong> Le budget s’occupe du revenu. Le taux s’occupe du coffre.</p>
+<p><strong>Le mauvais.</strong> Le budget s’occupe du coffre. Le taux s’occupe du revenu.</p>
+</div>
+<div id="thm-mu-roles" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 3.2 (Le théorème des rôles)</strong></span> Le change est fixe. Les biens donnent <span class="math inline">\((s + m)\,y = g - d\,\hat r\)</span>. Le coffre est stable si <span class="math inline">\(m\,y = \kappa\,\hat r\)</span>. Chacun, à son tour, règle son outil pour atteindre exactement son but, l’autre ne bougeant pas. On pose <span class="math display">\[\rho = \frac{m d}{(s + m)\,\kappa + m d} , \qquad 0 &lt; \rho &lt; 1 .\]</span></p>
+<ol type="1">
+<li>Avec le <strong>bon</strong> partage, l’erreur est multipliée par <span class="math inline">\(\rho\)</span> à chaque tour : on arrive au but.</li>
+<li>Avec le <strong>mauvais</strong> partage, elle est multipliée par <span class="math inline">\(1/\rho\)</span> : on s’en éloigne toujours.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On compte <span class="math inline">\(g\)</span> et <span class="math inline">\(\hat r\)</span> en écarts à la solution. Atteindre le but du revenu, c’est <span class="math inline">\(y = 0\)</span>, soit <span class="math inline">\(g = d\,\hat r\)</span> : la <strong>droite du dedans</strong>. Atteindre celui du coffre, c’est <span class="math inline">\(m (g - d \hat r) = (s + m)\,\kappa\,\hat r\)</span>, soit <span class="math inline">\(g = \dfrac{(s + m)\kappa + m d}{m}\,\hat r = \dfrac{d}{\rho}\,\hat r\)</span> : la <strong>droite du dehors</strong>.</p>
+<p><em>Bon partage.</em> Le budget va sur la première droite : <span class="math inline">\(g = d\,\hat r\)</span>. Le taux va sur la seconde : <span class="math inline">\(\hat r' = \rho g/d = \rho\,\hat r\)</span>.</p>
+<p><em>Mauvais partage.</em> Le budget va sur la seconde : <span class="math inline">\(g = d \hat r/\rho\)</span>. Le taux va sur la première : <span class="math inline">\(\hat r' = g/d = \hat r/\rho\)</span>.</p>
+</div>
+<div id="exm-mu-roles" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.4 (Quarante de plus)</strong></span> (Le fil rouge, avec <span class="math inline">\(\kappa = 200\)</span>.) On part de <span class="math inline">\(Y = 400\)</span> et <span class="math inline">\(r = 6\,\%\)</span>. On veut <span class="math inline">\(Y = 440\)</span>, avec un coffre stable. Calculer la solution, puis <span class="math inline">\(\rho\)</span>. Suivre trois tours dans chaque partage.</p>
+</div>
+<p><strong>Résolution.</strong> Coffre stable : <span class="math inline">\(\hat r = 0{,}1 \times 40/200 = 2\)</span> points. Biens : <span class="math inline">\(g = 0{,}5 \times 40 + 500 \times 0{,}02 = 30\)</span>. <span class="math inline">\(\rho = 50/(100 + 50) = 1/3\)</span>. L’erreur de départ sur le taux est de <span class="math inline">\(-2\)</span> points. Bon partage : <span class="math inline">\(-0{,}67\)</span>, puis <span class="math inline">\(-0{,}22\)</span>, puis <span class="math inline">\(-0{,}07\)</span>. Mauvais partage : <span class="math inline">\(-6\)</span>, puis <span class="math inline">\(-18\)</span>, puis <span class="math inline">\(-54\)</span> points.</p>
+<p><strong>Résultat.</strong> Avec le bon partage, trois tours suffisent (<a href="#fig-mu-roles" class="quarto-xref">figure&nbsp;<span>3.3</span></a>). Avec le mauvais, dès le premier tour, le taux devrait tomber à <span class="math inline">\(2\,\%\)</span>, et au deuxième, sous zéro. Les deux ministres sont pourtant honnêtes, et chacun atteint <strong>son</strong> but à chaque fois. C’est le partage qui est mauvais.</p>
+<div id="fig-mu-roles" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mu-roles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/c84e641db1.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mu-roles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.3: Le bon partage. Le budget monte jusqu’à la droite bleue, le taux avance jusqu’à la verte. L’escalier mène au but.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Pourquoi cela marche.</strong> Le taux agit sur le coffre de deux façons : il attire l’argent, et il freine les achats. Il est donc plus <strong>fort</strong> au-dehors. Chacun doit faire ce qu’il fait le mieux.</p>
+<p><strong>Une règle qui dépasse l’économie.</strong> Deux personnes qui se partagent une tâche n’ont pas besoin de tout savoir. Il suffit que chacune surveille ce sur quoi elle a le plus de prise.</p>
+<p><strong>La limite.</strong> Si la porte est fermée, <span class="math inline">\(\kappa = 0\)</span> et <span class="math inline">\(\rho = 1\)</span> : le taux n’a plus d’avantage. L’escalier ne monte plus. Il faut alors un troisième outil : le change, ou le contrôle des importations.</p>
+</div>
+<div class="enc enc-critique">
+<div class="enc-titre">
+L’argent qui entre : un frein, ou un accélérateur ?
+</div>
+<p><strong>Ce que dit le modèle.</strong> L’argent entre, la monnaie monte, on vend moins : cela <strong>freine</strong>.</p>
+<p><strong>Ce que disent les ministres.</strong> Dans beaucoup de pays émergents, on raconte l’inverse : l’argent entre, le crédit s’emballe, les prix des maisons montent.</p>
+<p><strong>Qui a raison ?</strong> Olivier Blanchard, Jonathan Ostry, Atish Ghosh et Marcos Chamon ont regardé le modèle de plus près. Il ne connaît qu’un seul taux. Or l’étranger n’achète pas seulement des bons de l’État. Il achète aussi des actions, des immeubles, des banques. Cela rend le crédit <strong>moins cher</strong>, même si la banque centrale ne bouge pas.</p>
+<p><strong>Ce que l’on garde.</strong> Le modèle a raison sur le change, et il oublie le crédit. Pour savoir ce que fera l’argent qui entre, il faut demander <strong>ce qu’il achète</strong> <span class="citation" data-cites="BlanchardOstryGhoshChamon2016">(<a href="../references.html#ref-BlanchardOstryGhoshChamon2016" role="doc-biblioref">Blanchard et al., 2016</a>)</span>.</p>
+</div>
+</section>
+</section>
+<section id="sec-mu-porte" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sec-mu-porte"><span class="header-section-number">3.5</span> Entrouvrir la porte</h2>
+<section id="combien-dhabitants-avec-une-valise" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="combien-dhabitants-avec-une-valise"><span class="header-section-number">3.5.1</span> Combien d’habitants avec une valise ?</h3>
+<p>Un pays a longtemps gardé sa porte fermée. On lui dit de l’ouvrir. Le danger n’est pas seulement les étrangers. Ce sont ses <strong>propres</strong> habitants : ils ont des dinars à la banque, et ils aimeraient des dollars.</p>
+<div id="prp-mu-valise" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.3 (La part qui vide le coffre)</strong></span> La monnaie du pays est <span class="math inline">\(M\)</span> dinars, son coffre contient <span class="math inline">\(R\)</span> dollars, et le dollar vaut <span class="math inline">\(E\)</span> dinars. La part <span class="math inline">\(\phi\)</span> de la monnaie veut sortir.</p>
+<ol type="1">
+<li>Le coffre suffit si et seulement si <span class="math inline">\(\phi \leq \phi^{\star} = \dfrac{R\,E}{M}\)</span>.</li>
+<li>Si le prix du dollar est d’abord relevé de la part <span class="math inline">\(x\)</span>, le seuil devient <span class="math inline">\((1 + x)\,\phi^{\star}\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Les habitants apportent <span class="math inline">\(\phi M\)</span> dinars, et demandent <span class="math inline">\(\phi M/E\)</span> dollars. Le coffre les a si <span class="math inline">\(\phi M/E \leq R\)</span>. Avec le prix <span class="math inline">\(E (1 + x)\)</span>, les mêmes dinars demandent <span class="math inline">\(1 + x\)</span> fois moins de dollars.</p>
+</div>
+<div id="exm-mu-valise" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.5 (Trente pour cent)</strong></span> <span class="math inline">\(M = 30\,000\)</span> milliards de dinars, <span class="math inline">\(R = 60\)</span> milliards de dollars, <span class="math inline">\(E = 150\)</span>. Quelle part de la monnaie vide le coffre ? Et si le dollar est relevé à <span class="math inline">\(210\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\phi^{\star} = 60 \times 150/30\,000 = 30\,\%\)</span>. À <span class="math inline">\(210\)</span>, <span class="math inline">\(x = 0{,}4\)</span> : <span class="math inline">\(42\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Une porte ouverte est tranquille si le coffre peut répondre à presque tout le monde. Sinon, chacun a intérêt à sortir <strong>avant</strong> les autres. Maurice Obstfeld, Jay Shambaugh et Alan Taylor ont montré que la taille des coffres dans le monde s’explique en bonne partie par celle de la monnaie, mieux que par les anciennes règles <span class="citation" data-cites="ObstfeldShambaughTaylor2010">(<a href="../references.html#ref-ObstfeldShambaughTaylor2010" role="doc-biblioref">Obstfeld et al., 2010</a>)</span>. Les pays se protègent de leurs propres valises.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Trois erreurs à éviter
+</div>
+<p><strong>« Ce que fait un pays ne regarde que lui. »</strong> Le taux et le change passent les frontières, même quand les camions s’arrêtent.</p>
+<p><strong>« Dévaluer relance toujours. »</strong> Seulement si l’on doit peu de dollars, et si l’on a quelque chose à vendre.</p>
+<p><strong>« Le théorème des rôles dit que la banque centrale commande. »</strong> Non. Il dit qui surveille quoi, dans un pays à change fixe et à porte entrouverte.</p>
+</div>
+</section>
+</section>
+<section id="sec-mu-algerie" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="sec-mu-algerie"><span class="header-section-number">3.6</span> Application : dix fois la dette</h2>
+<section id="le-même-emprunt-dix-fois-plus-lourd" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="le-même-emprunt-dix-fois-plus-lourd"><span class="header-section-number">3.6.1</span> 1988–1995 : le même emprunt, dix fois plus lourd</h3>
+<p>En 1986, le prix du pétrole s’effondre. L’Algérie a emprunté dehors, et presque tout est en monnaies étrangères. En 1988, elle doit <span class="math inline">\(26{,}1\)</span> milliards de dollars. Cette année-là, le service de cette dette prend <span class="math inline">\(80\,\%\)</span> de tout ce que le pays gagne à l’étranger <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>. Il faut vendre plus et acheter moins. On dévalue.</p>
+<div id="exm-mu-dix" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.6 (De 1988 à 1995)</strong></span> La dette passe de <span class="math inline">\(26{,}1\)</span> à <span class="math inline">\(33{,}0\)</span> milliards de dollars. Le dollar passe de <span class="math inline">\(5{,}91\)</span> à <span class="math inline">\(47{,}66\)</span> dinars. Les prix algériens sont multipliés par <span class="math inline">\(4{,}27\)</span>. Par combien la dette est-elle multipliée en dollars ? en dinars ? en dinars, une fois les prix enlevés ?</p>
+</div>
+<p><strong>Résolution.</strong> En dollars : <span class="math inline">\(33{,}0/26{,}1 = 1{,}27\)</span>. En dinars : <span class="math inline">\(26{,}1 \times 5{,}91 = 154\)</span> milliards, puis <span class="math inline">\(33{,}0 \times 47{,}66 = 1\,575\)</span>. Rapport : <span class="math inline">\(10{,}2\)</span>. En pouvoir d’achat : <span class="math inline">\(10{,}2/4{,}27 = 2{,}4\)</span>.</p>
+<p><strong>Résultat.</strong> Le pays a emprunté un quart de plus. Mais sa dette pèse <strong>dix fois</strong> plus en dinars, et plus de deux fois plus en vrai. Mesurée en part de ce que le pays produit, elle passe de <span class="math inline">\(44\,\%\)</span> à <span class="math inline">\(79\,\%\)</span> (<a href="#fig-mu-dette" class="quarto-xref">figure&nbsp;<span>3.4</span></a>). C’est la <a href="#prp-mu-dette" class="quarto-xref">proposition&nbsp;<span>3.2</span></a> à l’échelle d’un pays. La dévaluation était sans doute nécessaire. Elle a aussi rendu la dette impossible à payer aux dates prévues, et, en 1994 et 1995, l’Algérie a dû demander à ses prêteurs d’attendre <span class="citation" data-cites="ClubParis2006">(<a href="../references.html#ref-ClubParis2006" role="doc-biblioref">Club de Paris, 2006</a>)</span>.</p>
+<div id="fig-mu-dette" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mu-dette-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/1b4a38c3f1.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mu-dette-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.4: La dette extérieure de l’Algérie, en pour cent du produit intérieur brut, 1980–2024. Elle monte surtout quand le dinar baisse. Source : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span> ; calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="aujourdhui-le-seuil-est-loin" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="aujourdhui-le-seuil-est-loin"><span class="header-section-number">3.6.2</span> Aujourd’hui : le seuil est loin</h3>
+<p>En 2006, avec l’argent du pétrole, l’Algérie rembourse d’avance une grande partie de ce qu’elle doit <span class="citation" data-cites="ClubParis2006">(<a href="../references.html#ref-ClubParis2006" role="doc-biblioref">Club de Paris, 2006</a>)</span>. En 2024, la Banque mondiale compte encore <span class="math inline">\(6{,}9\)</span> milliards de dollars, soit <span class="math inline">\(2{,}6\,\%\)</span> du produit <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>. La Banque d’Algérie, qui ne compte pas les mêmes choses, en trouve moins de la moitié <span class="citation" data-cites="BA2024">(<a href="../references.html#ref-BA2024" role="doc-biblioref">Banque d’Algérie, 2025</a>)</span>.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Une vieille peur, moins fondée.</strong> Beaucoup d’Algériens se souviennent des années 1990. Dévaluer rappelle la dette. Mais le poids <span class="math inline">\(F\)</span> de la <a href="#prp-mu-dette" class="quarto-xref">proposition&nbsp;<span>3.2</span></a> est aujourd’hui presque nul. Une hausse du dollar ne ruinerait pas le pays <strong>par sa dette</strong>.</p>
+<p><strong>Ce qui reste.</strong> L’autre moitié de la proposition est faible aussi. Le <span class="math inline">\(b\)</span> est petit : à part les hydrocarbures, vendus en dollars, le pays exporte peu. Dévaluer ferait donc surtout <strong>acheter moins</strong>. Et ce sont les familles qui paieraient, par le prix du blé et du lait.</p>
+<p><strong>La dette est ailleurs.</strong> L’État doit beaucoup, mais à ses propres banques et à la Banque d’Algérie, en dinars. C’est le sujet d’un autre livre, <em>Monnaie, banque et inflation</em>.</p>
+</div>
+</section>
+<section id="et-si-la-porte-souvrait" class="level3" data-number="3.6.3">
+<h3 data-number="3.6.3" class="anchored" data-anchor-id="et-si-la-porte-souvrait"><span class="header-section-number">3.6.3</span> Et si la porte s’ouvrait ?</h3>
+<p>L’Algérie garde sa porte presque fermée. Si elle l’ouvrait demain, quelle part des dinars le coffre pourrait-il échanger ?</p>
+<div id="exm-mu-porte-algerie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.7 (Vingt-quatre pour cent)</strong></span> En 2025, la monnaie du pays, au sens large, est de <span class="math inline">\(28\,387\)</span> milliards de dinars. Le coffre, hors or, contient <span class="math inline">\(52{,}5\)</span> milliards de dollars, et le dollar vaut <span class="math inline">\(131{,}6\)</span> dinars en moyenne. Calculer <span class="math inline">\(\phi^{\star}\)</span>. Refaire le calcul pour 2013 : <span class="math inline">\(11\,942\)</span> milliards, <span class="math inline">\(194{,}7\)</span> milliards et <span class="math inline">\(79{,}37\)</span> dinars.</p>
+</div>
+<p><strong>Résolution.</strong> 2025 : <span class="math inline">\(52{,}5 \times 131{,}6/28\,387 = 24\,\%\)</span>. 2013 : <span class="math inline">\(194{,}7 \times 79{,}37/11\,942 = 129\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> En 2013, le coffre aurait pu racheter <strong>tous</strong> les dinars du pays, et il en serait resté (<a href="#fig-mu-valise" class="quarto-xref">figure&nbsp;<span>3.5</span></a>). En 2025, il suffit qu’un dinar sur quatre veuille sortir pour qu’il soit vide. Le moment d’ouvrir la porte était celui où l’on n’en sentait pas le besoin.</p>
+<div id="fig-mu-valise" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mu-valise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/55ae3d545a.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mu-valise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.5: Le coffre hors or, au prix officiel, en pour cent de la monnaie au sens large. Source : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span> ; calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Ce que ces nombres ne disent pas
+</div>
+<p><strong>Personne ne sortirait tout.</strong> On garde des dinars pour vivre. La part <span class="math inline">\(\phi\)</span> qui voudrait partir n’est pas connue. La prime de la rue dit seulement qu’elle n’est pas nulle.</p>
+<p><strong>Une ouverture se fait par étapes.</strong> On peut commencer par les entreprises, puis les études, puis l’épargne, avec des limites. La proposition donne un ordre de grandeur, pas un programme.</p>
+<p><strong>Un prix moyen, un coffre de fin d’année.</strong> Les deux ne sont pas de la même date. Avec le dollar de décembre 2025, à <span class="math inline">\(129{,}55\)</span>, on trouve encore <span class="math inline">\(24\,\%\)</span>.</p>
+<p><strong>La dette privée.</strong> Les chiffres de la dette extérieure comptent mal les petites dettes des entreprises envers leurs fournisseurs.</p>
+<p><strong>Deux rappels d’histoire.</strong> Dire que l’Algérie a demandé un délai en 1994 et 1995 ne dit pas pourquoi. Le prix du pétrole, la violence de ces années et les choix d’avant 1986 comptent aussi.</p>
+</div>
+</section>
+</section>
+<section id="sec-mu-code" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="sec-mu-code"><span class="header-section-number">3.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code résout les deux pays jumeaux et leur ancre. Le second suit les deux ministres, puis l’Algérie.</p>
+<section id="en-r" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">3.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fl">0.4</span>; m <span class="ot">&lt;-</span> <span class="fl">0.1</span>; d <span class="ot">&lt;-</span> <span class="dv">500</span>; a <span class="ot">&lt;-</span> <span class="fl">0.5</span>; h <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># inconnues : revenu A, revenu B, taux, solde de A</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>jumeaux <span class="ot">&lt;-</span> <span class="cf">function</span>(G, M) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  K <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">c</span>(s, <span class="dv">0</span>, d, <span class="sc">-</span><span class="dv">1</span>), <span class="fu">c</span>(<span class="dv">0</span>, s, d, <span class="dv">1</span>), <span class="fu">c</span>(a, <span class="dv">0</span>, <span class="sc">-</span>h, <span class="dv">0</span>), <span class="fu">c</span>(<span class="dv">0</span>, a, <span class="sc">-</span>h, <span class="dv">0</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="fu">solve</span>(K, <span class="fu">c</span>(G, <span class="dv">0</span>, M, <span class="dv">0</span>)) <span class="sc">*</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">100</span>, <span class="dv">1</span>), <span class="dv">2</span>) }</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">route =</span> <span class="fu">jumeaux</span>(<span class="dv">20</span>, <span class="dv">0</span>), <span class="at">billets =</span> <span class="fu">jumeaux</span>(<span class="dv">0</span>, <span class="dv">10</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># A suit B : le change est fixe</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>ancre <span class="ot">&lt;-</span> <span class="cf">function</span>(Ga, Gb) {</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  K <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">c</span>(s <span class="sc">+</span> m, <span class="sc">-</span>m, d), <span class="fu">c</span>(<span class="sc">-</span>m, s <span class="sc">+</span> m, d), <span class="fu">c</span>(<span class="dv">0</span>, a, <span class="sc">-</span>h))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="fu">solve</span>(K, <span class="fu">c</span>(Ga, Gb, <span class="dv">0</span>)) <span class="sc">*</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">100</span>), <span class="dv">2</span>) }</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">route_suiveur =</span> <span class="fu">ancre</span>(<span class="dv">20</span>, <span class="dv">0</span>), <span class="at">route_ancre =</span> <span class="fu">ancre</span>(<span class="dv">0</span>, <span class="dv">20</span>))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>dette <span class="ot">&lt;-</span> <span class="cf">function</span>(F) (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> F <span class="sc">/</span> <span class="dv">100</span>) <span class="sc">*</span> <span class="dv">10</span> <span class="sc">/</span> <span class="fl">0.5</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">F100 =</span> <span class="fu">dette</span>(<span class="dv">100</span>), <span class="at">F200 =</span> <span class="fu">dette</span>(<span class="dv">200</span>), <span class="at">F300 =</span> <span class="fu">dette</span>(<span class="dv">300</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         [,1]  [,2]  [,3] [,4]
+route   15.38 15.38  0.77  -10
+billets 13.85 -6.15 -0.31    4
+               [,1]  [,2] [,3]
+route_suiveur 38.46  5.13 0.26
+route_ancre   -7.69 25.64 1.28
+F100 F200 F300 
+  10    0  -10 </code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">3.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>s, m, d, k, but <span class="op">=</span> <span class="fl">0.4</span>, <span class="fl">0.1</span>, <span class="dv">500</span>, <span class="dv">200</span>, <span class="dv">40</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tours(bon, n<span class="op">=</span><span class="dv">4</span>):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    r, suite <span class="op">=</span> <span class="fl">0.0</span>, []</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> bon:                      <span class="co"># budget : revenu ; taux : coffre</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>            g <span class="op">=</span> (s <span class="op">+</span> m) <span class="op">*</span> but <span class="op">+</span> d <span class="op">*</span> r</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            r <span class="op">=</span> m <span class="op">*</span> g <span class="op">/</span> ((s <span class="op">+</span> m) <span class="op">*</span> k <span class="op">+</span> m <span class="op">*</span> d)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:                        <span class="co"># budget : coffre ; taux : revenu</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>            g <span class="op">=</span> ((s <span class="op">+</span> m) <span class="op">*</span> k <span class="op">+</span> m <span class="op">*</span> d) <span class="op">*</span> r <span class="op">/</span> m</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>            r <span class="op">=</span> (g <span class="op">-</span> (s <span class="op">+</span> m) <span class="op">*</span> but) <span class="op">/</span> d</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        suite.append(<span class="bu">round</span>(<span class="dv">6</span> <span class="op">+</span> <span class="dv">100</span> <span class="op">*</span> r, <span class="dv">2</span>))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> suite</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"bon partage :"</span>, tours(<span class="va">True</span>))</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"mauvais     :"</span>, tours(<span class="va">False</span>))</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>lire <span class="op">=</span> <span class="kw">lambda</span> f: {<span class="bu">int</span>(l[<span class="st">"annee"</span>]): {c: <span class="bu">float</span>(x) <span class="cf">for</span> c, x <span class="kw">in</span> l.items()}</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>                  <span class="cf">for</span> l <span class="kw">in</span> csv.DictReader(<span class="bu">open</span>(<span class="st">"../code/"</span> <span class="op">+</span> f))}</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> lire(<span class="st">"algerie_dette_exterieure_1980_2024.csv"</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> (<span class="dv">1988</span>, <span class="dv">1991</span>, <span class="dv">1995</span>, <span class="dv">2006</span>, <span class="dv">2024</span>):</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(t, <span class="ss">f"</span><span class="sc">{</span>D[t][<span class="st">'dette'</span>] <span class="op">*</span> D[t][<span class="st">'dollar'</span>]<span class="sc">:6.0f}</span><span class="ss"> milliards de dinars"</span>,</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> D[t][<span class="st">'dette'</span>] <span class="op">/</span> D[t][<span class="st">'pib'</span>]<span class="sc">:5.1f}</span><span class="ss"> % du PIB"</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> lire(<span class="st">"algerie_monnaie_coffre_2002_2025.csv"</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>({t: <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> V[t][<span class="st">"reserves"</span>] <span class="op">*</span> V[t][<span class="st">"dollar"</span>] <span class="op">/</span> V[t][<span class="st">"monnaie"</span>])</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>       <span class="cf">for</span> t <span class="kw">in</span> (<span class="dv">2002</span>, <span class="dv">2009</span>, <span class="dv">2013</span>, <span class="dv">2021</span>, <span class="dv">2025</span>)})</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>bon partage : [7.33, 7.78, 7.93, 7.98]
+mauvais     : [2.0, -10.0, -46.0, -154.0]
+1988    154 milliards de dinars  44.2 % du PIB
+1991    526 milliards de dinars  62.3 % du PIB
+1995   1575 milliards de dinars  79.1 % du PIB
+2006    429 milliards de dinars   4.8 % du PIB
+2024    925 milliards de dinars   2.6 % du PIB
+{2002: 65, 2009: 148, 2013: 129, 2021: 31, 2025: 24}</code></pre>
+</div>
+</div>
+<p><strong>Lecture.</strong> R retrouve les jumeaux et l’ancre sans les formules, en résolvant les équations. Python montre l’escalier qui monte vers <span class="math inline">\(8\,\%\)</span>, et celui qui s’écroule.</p>
+</section>
+</section>
+<section id="sec-mu-synthese" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="sec-mu-synthese"><span class="header-section-number">3.8</span> Synthèse</h2>
+<div id="tbl-mu-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[29,29,24,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mu-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.1: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-mu-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 24%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ma route aide-t-elle le voisin ?</td>
+<td style="text-align: left;">oui, autant que moi</td>
+<td style="text-align: left;">jumeaux, flottant</td>
+<td style="text-align: left;"><a href="#thm-mu-jumeaux" class="quarto-xref">théorème&nbsp;<span>3.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Et mes billets ?</td>
+<td style="text-align: left;">ils lui prennent</td>
+<td style="text-align: left;">jumeaux, flottant</td>
+<td style="text-align: left;"><a href="#thm-mu-jumeaux" class="quarto-xref">théorème&nbsp;<span>3.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Suivre un géant ?</td>
+<td style="text-align: left;">perte si <span class="math inline">\(ad/h &gt; m\)</span></td>
+<td style="text-align: left;">change fixé sur lui</td>
+<td style="text-align: left;"><a href="#prp-mu-ancre" class="quarto-xref">proposition&nbsp;<span>3.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dévaluer relance ?</td>
+<td style="text-align: left;">oui, si <span class="math inline">\(F &lt; 100\,b/\varphi\)</span></td>
+<td style="text-align: left;">taux inchangé</td>
+<td style="text-align: left;"><a href="#prp-mu-dette" class="quarto-xref">proposition&nbsp;<span>3.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Qui fait quoi ?</td>
+<td style="text-align: left;">budget : dedans ; taux : dehors</td>
+<td style="text-align: left;">porte entrouverte</td>
+<td style="text-align: left;"><a href="#thm-mu-roles" class="quarto-xref">théorème&nbsp;<span>3.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ouvrir la porte ?</td>
+<td style="text-align: left;">sûr si <span class="math inline">\(\phi \leq RE/M\)</span></td>
+<td style="text-align: left;">prix du dollar tenu</td>
+<td style="text-align: left;"><a href="#prp-mu-valise" class="quarto-xref">proposition&nbsp;<span>3.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Entre deux grands pays, la route se partage et la monnaie se vole.</li>
+<li>Un pays attaché à un géant importe son taux, même s’il ne lui convient pas.</li>
+<li>Dévaluer peut appauvrir, quand on doit beaucoup de dollars.</li>
+<li>Chacun doit surveiller le but sur lequel il a le plus de prise.</li>
+<li>Avant d’ouvrir la porte, il faut compter les valises.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Le soir, les voisins se réunissent dans l’escalier.</p>
+<p>« On ne peut pas interdire à Nadia de laver ses tapis », dit Ouardia.</p>
+<p>« Non, dit Lila. Mais elle peut le dire la veille. »</p>
+<p>Nadia sourit. « Je lave le jeudi. Et toi ? »</p>
+<p>« Moi, le lundi. »</p>
+<p>Hocine plie son journal. « Voilà. Les grands pays appellent cela un sommet, et ils y vont en avion. »</p>
+<p>Yamina, elle, regarde le réservoir. « Et si, un jour, tout le monde ouvre en même temps ? »</p>
+<p>Personne ne répond.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Dans tout ce chapitre, le change va tout de suite à sa bonne place, et il y reste. Ce n’est pas ce que l’on voit. Quand une banque centrale crée de la monnaie, le change saute <strong>trop loin</strong>, puis il revient lentement. Pourquoi le prix le plus rapide du monde se trompe-t-il d’abord ? C’est la question de Rudiger Dornbusch, et le chapitre 4.</p>
+</section>
+<section id="sec-mu-questions" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="sec-mu-questions"><span class="header-section-number">3.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Un pays de même taille que le vôtre baisse son taux. Vos usines doivent-elles s’en réjouir ?</li>
+<li>Pourquoi une route ne donnait-elle rien dans le petit pays à change flottant, et la moitié ici ?</li>
+<li>Le Bénin a une monnaie attachée à l’euro. Que lui arrive-t-il si l’Allemagne dépense beaucoup ?</li>
+<li>Un pays doit beaucoup de dollars, et vend beaucoup en dollars. Doit-il avoir peur de dévaluer ?</li>
+<li>Deux ministres atteignent chacun leur but à chaque tour. Comment peuvent-ils s’éloigner de la solution ?</li>
+<li>Pourquoi est-il plus facile d’ouvrir la porte quand le coffre est plein ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Non, si les monnaies flottent : la sienne baisse, et ses produits prennent la place des vôtres.</li>
+<li>Ici, le taux monte dans les deux pays. On garde moins de monnaie dans sa poche, et la même monnaie permet un revenu plus grand.</li>
+<li>Il vend un peu plus, mais il doit suivre un taux plus haut. Si le taux compte plus que les ventes, il perd.</li>
+<li>Moins. Ses ventes en dollars montent avec sa dette. C’est la dette <strong>nette</strong> qui compte.</li>
+<li>En atteignant son but, chacun dérègle celui de l’autre plus qu’il ne corrige le sien.</li>
+<li>Le coffre peut répondre à tous. Alors personne n’a besoin de courir.</li>
+</ol>
+</section>
+<section id="sec-mu-exercices" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="sec-mu-exercices"><span class="header-section-number">3.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="3.10.1">
+<h3 data-number="3.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">3.10.1</span> Démontrer</h3>
+<div id="exr-mu-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.1 (Les deux construisent)</strong></span> Les jumeaux du <a href="#thm-mu-jumeaux" class="quarto-xref">théorème&nbsp;<span>3.1</span></a> construisent chacun une route <span class="math inline">\(\Delta G\)</span>. Calculer <span class="math inline">\(y\)</span>, et montrer que le change ne bouge pas.</p>
+</div>
+<p><strong>Solution.</strong> On additionne les deux effets : <span class="math inline">\(y = y^{*} = \dfrac{h\,\Delta G}{s h + a d}\)</span>. C’est l’effet d’un pays fermé. Les deux soldes sont nuls par symétrie, donc <span class="math inline">\(b\,\Delta e = 0\)</span>.</p>
+<div id="exr-mu-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.2 (La guerre des monnaies)</strong></span> Chacun des jumeaux crée <span class="math inline">\(\Delta M\)</span>. Montrer que chacun gagne <span class="math inline">\(\dfrac{d\,\Delta M}{s h + a d}\)</span>, et que c’est moins que s’il était seul à le faire.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(y + y^{*}\)</span> pour une seule création vaut <span class="math inline">\(\dfrac{d\,\Delta M}{s h + a d}\)</span>. Par symétrie, chacun reçoit son effet propre et celui de l’autre, soit cette somme. L’effet de l’autre est négatif, donc la somme est plus petite que l’effet propre.</p>
+<div id="exr-mu-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.3 (Des gens qui gardent tout)</strong></span> Que devient l’effet de la route des jumeaux si <span class="math inline">\(h\)</span> est immense ? Interpréter.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(y = \dfrac{\Delta G}{2 (s + a d/h)}\)</span> tend vers <span class="math inline">\(\dfrac{\Delta G}{2 s}\)</span>. Le taux ne bouge plus. Rien ne freine la route, et elle se partage toujours en deux.</p>
+<div id="exr-mu-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.4 (Le change des jumeaux)</strong></span> Montrer qu’après une route <span class="math inline">\(\Delta G\)</span> chez A, le solde de A baisse de <span class="math inline">\(\Delta G/2\)</span>. En déduire le change.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(B = s y + d \hat r - \Delta G = (s + a d/h)\,y - \Delta G = \Delta G/2 - \Delta G\)</span>. Donc <span class="math inline">\(B = -\Delta G/2\)</span>. Les revenus montent autant, donc seul le change agit : <span class="math inline">\(\Delta e = -\Delta G/(2 b)\)</span>.</p>
+<div id="exr-mu-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.5 (Vendre en dollars, devoir en dollars)</strong></span> Les entreprises doivent <span class="math inline">\(F\)</span> en dollars, et possèdent des créances <span class="math inline">\(V\)</span> en dollars. Comment change le seuil de la <a href="#prp-mu-dette" class="quarto-xref">proposition&nbsp;<span>3.2</span></a> ?</p>
+</div>
+<p><strong>Solution.</strong> La hausse du dollar alourdit la dette de <span class="math inline">\(F/100\)</span> et les créances de <span class="math inline">\(V/100\)</span> par point. Il faut <span class="math inline">\(F - V &lt; 100\,b/\varphi\)</span> : seule la dette nette compte.</p>
+<div id="exr-mu-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.6 (Une porte de plus en plus ouverte)</strong></span> Étudier <span class="math inline">\(\rho\)</span> quand <span class="math inline">\(\kappa\)</span> va de <span class="math inline">\(0\)</span> à l’infini. Dans quel cas le partage des rôles compte-t-il le plus ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\rho\)</span> descend de <span class="math inline">\(1\)</span> à <span class="math inline">\(0\)</span>. Porte grande ouverte, le bon partage réussit presque en un tour, et le mauvais explose. Porte fermée, les deux ne mènent nulle part.</p>
+<div id="exr-mu-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.7 (Combien de tours ?)</strong></span> Combien de tours faut-il, avec le bon partage, pour diviser l’erreur par <span class="math inline">\(100\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\rho^{n} = 1/100\)</span>, donc <span class="math inline">\(n = \dfrac{\ln 100}{-\ln \rho}\)</span>. Avec <span class="math inline">\(\rho = 1/3\)</span> : <span class="math inline">\(4{,}2\)</span>, soit cinq tours.</p>
+<div id="exr-mu-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.8 (Retenir les valises)</strong></span> La part qui veut sortir est <span class="math inline">\(\phi_0 - \gamma\,\hat r\)</span> : un taux plus haut retient les gens. Quelle hausse du taux protège le coffre ?</p>
+</div>
+<p><strong>Solution.</strong> Il faut <span class="math inline">\(\phi_0 - \gamma\,\hat r \leq \phi^{\star}\)</span>, soit <span class="math inline">\(\hat r \geq \dfrac{\phi_0 - \phi^{\star}}{\gamma}\)</span> si <span class="math inline">\(\phi_0 &gt; \phi^{\star}\)</span>.</p>
+<div id="exr-mu-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.9 (Le monde entier y gagne-t-il ?)</strong></span> L’ancre construit une route. Montrer que la somme <span class="math inline">\(y + y^{*}\)</span> a le signe de <span class="math inline">\(s + 2m - \dfrac{a d}{h}\)</span>, si <span class="math inline">\(y^{*} &gt; 0\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(y + y^{*} = \Bigl(\dfrac{m - a d/h}{s + m} + 1\Bigr) y^{*} = \dfrac{s + 2m - a d/h}{s + m}\,y^{*}\)</span>.</p>
+</section>
+<section id="calculer" class="level3" data-number="3.10.2">
+<h3 data-number="3.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">3.10.2</span> Calculer</h3>
+<div id="exr-mu-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.10 (Une route plus grande)</strong></span> (Le fil rouge.) Le pays A construit une route de <span class="math inline">\(30\)</span>. Calculer <span class="math inline">\(y\)</span>, <span class="math inline">\(y^{*}\)</span>, la hausse du taux et le change.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(y = y^{*} = 30\,000/1\,300 = 23{,}1\)</span>. Taux : <span class="math inline">\(1{,}15\)</span> point. Change : <span class="math inline">\(-15\)</span> points.</p>
+<div id="exr-mu-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.11 (Deux fois plus de billets)</strong></span> Le pays A crée <span class="math inline">\(20\)</span> de monnaie. Que gagne-t-il ? Que perd B ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(+27{,}7\)</span> et <span class="math inline">\(-12{,}3\)</span>.</p>
+<div id="exr-mu-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.12 (Une ancre qui dépense beaucoup)</strong></span> L’ancre construit une route de <span class="math inline">\(39\)</span>. Calculer <span class="math inline">\(y^{*}\)</span> et <span class="math inline">\(y\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(y^{*} = 39/0{,}78 = 50\)</span> et <span class="math inline">\(y = -15\)</span>.</p>
+<div id="exr-mu-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.13 (Une ancre plus douce)</strong></span> Même question si les gens réagissent moins au taux : <span class="math inline">\(d = 100\)</span> au lieu de <span class="math inline">\(500\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(a d/h = 0{,}05 &lt; 0{,}1\)</span>. <span class="math inline">\(y = 0{,}1\,y^{*}\)</span>, et <span class="math inline">\(0{,}4\,y^{*} + 0{,}05\,y^{*} + 0{,}1\,(y^{*} - 0{,}1\,y^{*}) = 39\)</span>, soit <span class="math inline">\(0{,}54\,y^{*} = 39\)</span>. <span class="math inline">\(y^{*} = 72{,}2\)</span> et <span class="math inline">\(y = +7{,}2\)</span>. Le suiveur gagne.</p>
+<div id="exr-mu-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.14 (Un pays qui exporte bien)</strong></span> <span class="math inline">\(b = 2\)</span>, <span class="math inline">\(\varphi = 0{,}4\)</span>, <span class="math inline">\(s + m = 0{,}5\)</span> et <span class="math inline">\(F = 300\)</span>. On monte le dollar de <span class="math inline">\(10\)</span> points. Calculer <span class="math inline">\(\Delta Y\)</span> et le seuil.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\((2 - 1{,}2) \times 10/0{,}5 = +16\)</span>. Seuil : <span class="math inline">\(200/0{,}4 = 500\)</span>.</p>
+<div id="exr-mu-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.15 (Une porte deux fois plus ouverte)</strong></span> (Le fil rouge, avec <span class="math inline">\(\kappa = 400\)</span>.) Calculer <span class="math inline">\(\rho\)</span>. Quelle part de l’erreur reste-t-il après trois tours ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(50/(200 + 50) = 0{,}2\)</span>. Il reste <span class="math inline">\(0{,}2^3 = 0{,}8\,\%\)</span>.</p>
+<div id="exr-mu-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.16 (Trente de plus)</strong></span> (Avec <span class="math inline">\(\kappa = 200\)</span>.) On veut <span class="math inline">\(Y = 430\)</span> et un coffre stable. Trouver le taux et la dépense.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\hat r = 0{,}1 \times 30/200 = 1{,}5\)</span> point : <span class="math inline">\(r = 7{,}5\,\%\)</span>. <span class="math inline">\(g = 15 + 7{,}5 = 22{,}5\)</span>.</p>
+<div id="exr-mu-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.17 (De 1994 à 1995)</strong></span> La dette passe de <span class="math inline">\(30{,}24\)</span> à <span class="math inline">\(33{,}05\)</span> milliards de dollars, et le dollar de <span class="math inline">\(35{,}06\)</span> à <span class="math inline">\(47{,}66\)</span> dinars. Les prix montent de <span class="math inline">\(30\,\%\)</span>. De combien la dette augmente-t-elle en dinars ? en pouvoir d’achat ?</p>
+</div>
+<p><strong>Solution.</strong> De <span class="math inline">\(1\,060\)</span> à <span class="math inline">\(1\,575\)</span> milliards : <span class="math inline">\(+49\,\%\)</span>. <span class="math inline">\(1{,}486/1{,}298 = 1{,}14\)</span> : <span class="math inline">\(+14\,\%\)</span>.</p>
+<div id="exr-mu-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.18 (Une porte en 2021)</strong></span> La monnaie est de <span class="math inline">\(20\,000\)</span> milliards de dinars, le coffre de <span class="math inline">\(46{,}1\)</span> milliards de dollars, et le dollar vaut <span class="math inline">\(135\)</span> dinars. Quelle part de la monnaie vide le coffre ? Et avec un dollar relevé de <span class="math inline">\(50\,\%\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(46{,}1 \times 135/20\,000 = 31\,\%\)</span>. Puis <span class="math inline">\(47\,\%\)</span>.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="3.10.3">
+<h3 data-number="3.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">3.10.3</span> Sujets d’examen</h3>
+<div id="exr-mu-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.19 (Sujet A : deux îles)</strong></span> (Nombres fictifs.) Deux îles identiques : <span class="math inline">\(s = 0{,}25\)</span>, <span class="math inline">\(m = 0{,}1\)</span>, <span class="math inline">\(d = 400\)</span>, <span class="math inline">\(a = 0{,}5\)</span>, <span class="math inline">\(h = 800\)</span>, <span class="math inline">\(b = 1\)</span>. L’argent circule librement.</p>
+<ol type="1">
+<li>Les monnaies flottent. L’île A construit un port de <span class="math inline">\(40\)</span>. Calculer les deux revenus, le taux et le change.</li>
+<li>Sans port, l’île A crée <span class="math inline">\(10\)</span> de monnaie. Calculer les deux revenus.</li>
+<li>L’île A attache sa monnaie à celle de B. B construit. A gagne-t-elle ou perd-elle ? Calculer <span class="math inline">\(y/y^{*}\)</span>.</li>
+<li>Que conseiller aux deux îles avant de construire ?</li>
+<li>Démontrer la première partie du <a href="#thm-mu-jumeaux" class="quarto-xref">théorème&nbsp;<span>3.1</span></a>.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(s h + a d = 400\)</span>. <span class="math inline">\(y = y^{*} = 32\,000/800 = 40\)</span>. Taux : <span class="math inline">\(+2{,}5\)</span> points. Change : <span class="math inline">\(-20\)</span>.</li>
+<li><span class="math inline">\(y = 600 \times 10/400 = 15\)</span> et <span class="math inline">\(y^{*} = -200 \times 10/400 = -5\)</span>.</li>
+<li><span class="math inline">\(a d/h = 0{,}25 &gt; 0{,}1\)</span>. Elle perd : <span class="math inline">\(y/y^{*} = -0{,}15/0{,}35 = -0{,}43\)</span>.</li>
+<li>De s’entendre. Chacune profite du port de l’autre, et chacune attend que l’autre paie.</li>
+<li>C’est la preuve du <a href="#thm-mu-jumeaux" class="quarto-xref">théorème&nbsp;<span>3.1</span></a>.</li>
+</ol>
+<div id="exr-mu-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.20 (Sujet B : commenter quatre phrases)</strong></span> Quatre phrases, notées de a à d.&nbsp;Phrase a : « En baissant son taux, un grand pays aide ses voisins, car il achète plus. » Phrase b : « L’Algérie ne peut pas dévaluer : sa dette extérieure exploserait. » Phrase c : « Quand le coffre baisse, l’État doit d’abord réduire ses dépenses. » Phrase d : « Il faut ouvrir la porte tout de suite : tous les pays riches l’ont fait. »</p>
+<ol type="1">
+<li>Discuter la phrase a avec le <a href="#thm-mu-jumeaux" class="quarto-xref">théorème&nbsp;<span>3.1</span></a>.</li>
+<li>La phrase b était-elle vraie en 1990 ? L’est-elle en 2024 ? Que faut-il craindre aujourd’hui ?</li>
+<li>Discuter la phrase c avec le <a href="#thm-mu-roles" class="quarto-xref">théorème&nbsp;<span>3.2</span></a>. Que change une porte fermée ?</li>
+<li>Répondre à la phrase d avec la <a href="#prp-mu-valise" class="quarto-xref">proposition&nbsp;<span>3.3</span></a> et les nombres de 2025.</li>
+<li>Démontrer le théorème des rôles.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li>En flottant, sa monnaie baisse, et il prend des clients à ses voisins. L’effet total sur eux est négatif dans ce modèle.</li>
+<li>En 1988–1995, la dette a été multipliée par dix en dinars. En 2024, elle ne vaut que <span class="math inline">\(2{,}6\,\%\)</span> du produit. Il faut craindre le prix des biens importés, et un gain faible sur les ventes.</li>
+<li>Avec une porte entrouverte, le taux a plus de prise sur le coffre : c’est à lui d’agir. Porte fermée, le taux perd cet avantage, et il faut un autre outil.</li>
+<li>Un dinar sur quatre suffirait à vider le coffre. Il faut ouvrir par étapes, ou d’abord remplir le coffre.</li>
+<li>C’est la preuve du <a href="#thm-mu-roles" class="quarto-xref">théorème&nbsp;<span>3.2</span></a>.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-BA2024" class="csl-entry" role="listitem">
+Banque d’Algérie. (2025). <em><span>Rapport annuel 2024 : évolution économique et monétaire</span></em>. Banque d’Algérie, Alger. <a href="https://www.bank-of-algeria.dz/stoodroa/2025/09/Rapport-2024-fr.pdf">https://www.bank-of-algeria.dz/stoodroa/2025/09/Rapport-2024-fr.pdf</a>
+</div>
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-BlanchardOstryGhoshChamon2016" class="csl-entry" role="listitem">
+Blanchard, O., Ostry, J. D., Ghosh, A. R., et Chamon, M. (2016). <span>Capital Flows: Expansionary or Contractionary?</span> <em>American Economic Review</em>, <em>106</em>(5), 565‑569. <a href="https://doi.org/10.1257/aer.p20161012">https://doi.org/10.1257/aer.p20161012</a>
+</div>
+<div id="ref-Boughton2003" class="csl-entry" role="listitem">
+Boughton, J. M. (2003). <span>On the Origins of the Fleming-Mundell Model</span>. <em>IMF Staff Papers</em>, <em>50</em>(1), 1‑9. <a href="https://doi.org/10.2307/4149945">https://doi.org/10.2307/4149945</a>
+</div>
+<div id="ref-ClubParis2006" class="csl-entry" role="listitem">
+Club de Paris. (2006). <em><span>Early repayment of the debt of Algeria</span></em>. Communiqué, 11 mai. <a href="https://clubdeparis.org/en/node/12">https://clubdeparis.org/en/node/12</a>
+</div>
+<div id="ref-EichengreenNaef2022" class="csl-entry" role="listitem">
+Eichengreen, B., et Naef, A. (2022). <span>Imported or Home Grown? The 1992–3 EMS Crisis</span>. <em>Journal of International Economics</em>, <em>138</em>, 103654. <a href="https://doi.org/10.1016/j.jinteco.2022.103654">https://doi.org/10.1016/j.jinteco.2022.103654</a>
+</div>
+<div id="ref-Fleming1962" class="csl-entry" role="listitem">
+Fleming, J. M. (1962). <span>Domestic Financial Policies under Fixed and under Floating Exchange Rates</span>. <em>IMF Staff Papers</em>, <em>9</em>(3), 369‑380.
+</div>
+<div id="ref-GopinathEtAl2020" class="csl-entry" role="listitem">
+Gopinath, G., Boz, E., Casas, C., Díez, F. J., Gourinchas, P.-O., et Plagborg-Møller, M. (2020). <span>Dominant Currency Paradigm</span>. <em>American Economic Review</em>, <em>110</em>(3), 677‑719. <a href="https://doi.org/10.1257/aer.20171201">https://doi.org/10.1257/aer.20171201</a>
+</div>
+<div id="ref-Krugman1999" class="csl-entry" role="listitem">
+Krugman, P. (1999). <span>Balance Sheets, the Transfer Problem, and Financial Crises</span>. <em>International Tax and Public Finance</em>, <em>6</em>(4), 459‑472. <a href="https://doi.org/10.1023/a:1008741113074">https://doi.org/10.1023/a:1008741113074</a>
+</div>
+<div id="ref-Mundell1962" class="csl-entry" role="listitem">
+Mundell, R. A. (1962). <span>The Appropriate Use of Monetary and Fiscal Policy for Internal and External Stability</span>. <em>IMF Staff Papers</em>, <em>9</em>(1), 70‑79. <a href="https://doi.org/10.2307/3866082">https://doi.org/10.2307/3866082</a>
+</div>
+<div id="ref-ObstfeldShambaughTaylor2010" class="csl-entry" role="listitem">
+Obstfeld, M., Shambaugh, J. C., et Taylor, A. M. (2010). <span>Financial Stability, the Trilemma, and International Reserves</span>. <em>American Economic Journal: Macroeconomics</em>, <em>2</em>(2), 57‑94. <a href="https://doi.org/10.1257/mac.2.2.57">https://doi.org/10.1257/mac.2.2.57</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -6,4 +6,7 @@
 - `algerie_reserves_dollar_2002_2025.csv` : réserves de change hors or, en milliards de dollars (FI.RES.XGLD.CD), prix officiel du dollar (PA.NUS.FCRF), prix de l'euro en dollars (inverse de PA.NUS.FCRF pour la zone euro), Banque mondiale ; base monétaire de fin d'année en milliards de dinars, Banque d'Algérie.
 - `algerie_base_credit_etat.csv` : base monétaire et crédits nets de la Banque d'Algérie à l'État, fin d'année, en milliards de dinars (bulletin hors série de 2022 ; rapport annuel 2024 à partir de 2021).
 
-`python3 verif_ch01.py` refait les nombres du chapitre 1, `python3 verif_ch02.py` ceux du chapitre 2.
+`python3 verif_ch01.py` refait les nombres du chapitre 1, `python3 verif_ch02.py` ceux du chapitre 2, `python3 verif_ch03.py` ceux du chapitre 3.
+
+- `algerie_dette_exterieure_1980_2024.csv` : dette extérieure totale (DT.DOD.DECT.CD) et PIB (NY.GDP.MKTP.CD) en milliards de dollars, prix officiel du dollar, indice des prix (2010 = 100). Banque mondiale.
+- `algerie_monnaie_coffre_2002_2025.csv` : monnaie au sens large en milliards de dinars (FM.LBL.BMNY.CN), réserves hors or en milliards de dollars, prix officiel du dollar. Banque mondiale.
