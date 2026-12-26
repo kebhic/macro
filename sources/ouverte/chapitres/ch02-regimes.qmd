@@ -1,0 +1,912 @@
+# Changes fixes, changes flottants {#sec-rg}
+
+::: {.epigraphe}
+« Une corde trop courte casse. Une corde absente laisse partir le bateau. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : trois barques après la tempête {#ouverture-rg .unnumbered}
+
+La mer a crié toute la nuit. Au matin, Lila et Walid descendent au port de Béjaïa.
+
+La première barque était attachée très court. Elle n'a pas bougé d'un doigt. Puis l'anneau a cédé, et elle s'est ouverte contre le quai.
+
+La deuxième n'était pas attachée du tout. Elle n'a rien cassé. Elle est là-bas, toute petite, au milieu du golfe.
+
+La troisième avait une corde longue. Elle a monté et descendu toute la nuit. Elle est mouillée, mais elle est là.
+
+Hocine regarde les trois. « Avec le dinar, c'est pareil. On peut l'attacher au dollar. On peut le laisser aller. »
+
+« Ou lui donner de la corde », dit Lila.
+
+> **Faut-il tenir le prix de la monnaie, ou le laisser aller ?**
+
+La réponse courte : cela dépend de la **tempête**. Si elle vient de l'étranger, il vaut mieux laisser aller. Si elle vient de la monnaie elle-même, il vaut mieux tenir. Et comme on ne sait jamais d'où elle viendra, le mieux est presque toujours **entre les deux**. Ce chapitre le démontre. Puis il regarde ce que l'Algérie a fait quand le prix du pétrole est tombé, en 2014.
+
+::: {.enonce titre="Le fil rouge"}
+**Le pays.** Sur un dinar gagné, il en épargne $s = 0{,}4$, et il en dépense $m = 0{,}1$ à l'étranger. Sa dépense de base est $A = 160$. Il vend $X = 40$ à l'étranger. Le prix du dollar est un indice, $e = 100$ au départ. Un point de plus améliore le commerce de $b = 1$.
+
+**La tempête.** Un matin, l'étranger achète $20$ de moins.
+
+**Le coffre.** La banque centrale a $50$ en dollars.
+
+Ces nombres sont **fictifs**. La @sec-rg-algerie emploie ceux de l'Algérie, de 2002 à 2026.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 2* a défini les régimes, au chapitre 6 : en change **fixe**, la banque centrale achète et vend à un prix promis ; en change **flottant**, elle laisse le prix bouger. Elle a montré qu'un coffre qui se vide chaque année du **même** montant finit par une course. Au chapitre 7, elle a comparé une route et de la monnaie dans les deux régimes. Mais une question est restée ouverte : si l'on ne sait pas ce qui va arriver, **quel régime choisir avant ?**
+
+**Les moyens du chapitre.** Un bilan, deux équations, une somme géométrique, et une variance.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés. Les prix du pays ne bougent pas, et il reste des bras sans travail.
+
+La @fig-rg-carte donne le plan.
+
+::: {#fig-rg-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faLock\\[2pt]
+        \textbf{\ref*{sec-rg-tenir} Tenir}\\ acheter, vendre,\\ éponger};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-rg-coffre} Le coffre}\\ assez grand,\\ ou pas};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faWater\\[2pt]
+        \textbf{\ref*{sec-rg-aller} Laisser aller}\\ le prix prend\\ le coup};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-rg-choisir} Choisir}\\ la bonne\\ longueur de corde};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faShoppingBasket\\[2pt]
+        \textbf{\ref*{sec-rg-panier} Le panier}\\ s'attacher\\ à deux quais};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-rg-algerie} L'Algérie}\\ qui a pris\\ le coup de 2014 ?};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-rg-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-rg-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. De la corde courte à la bonne longueur.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1944" lieu="Bretton Woods"}
+Quarante-quatre pays décident d'attacher leur monnaie au dollar, et le dollar à l'or. On peut changer le prix, mais rarement.
+:::
+
+::: {.jalon an="1953" lieu="Chicago"}
+Milton Friedman plaide pour laisser flotter. L'idée paraît alors étrange [@Friedman1953change].
+:::
+
+::: {.jalon an="1973" lieu="Washington"}
+Les grandes monnaies se détachent du dollar. Le système de Bretton Woods est fini.
+:::
+
+::: {.jalon an="1978" lieu="Ontario"}
+Russell Boyer démontre qu'en général, ni la corde courte ni l'absence de corde n'est la meilleure solution [@Boyer1978].
+:::
+
+::: {.jalon an="Vers 1990" lieu="Alger"}
+La Banque d'Algérie choisit le « flottement dirigé » : entre les deux [@BAregime2020].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Tenir un prix {#sec-rg-tenir}
+
+### Le bilan qui bouge
+
+Tenir un prix, ce n'est pas l'écrire sur une affiche. C'est acheter et vendre, chaque jour, à ce prix. Si trop de gens apportent des dollars, la banque centrale les **achète**. Avec quoi ? Avec des dinars tout neufs. Si trop de gens demandent des dollars, elle les **vend**. Et les dinars qu'elle reçoit disparaissent.
+
+Son bilan a deux côtés. À gauche, le coffre $R$ et ce qu'elle a prêté au pays, $D$. À droite, la monnaie qu'elle a créée, $M$. Donc $M = R + D$.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#prp-rg-eponge}
+## L'éponge et son prix
+
+La banque centrale tient le change, et son coffre varie de $\Delta R$ (compté en dinars).
+
+1. Si elle ne fait rien d'autre, la monnaie du pays varie d'autant : $\Delta M = \Delta R$.
+2. Pour que la monnaie ne bouge pas, elle doit faire $\Delta D = -\Delta R$. On dit qu'elle **stérilise**.
+3. Si elle a acheté $\Delta R$ de dollars, stériliser lui coûte chaque année $\Delta R\,(i - i^{*})$, où $i$ et $i^{*}$ sont les taux d'ici et d'ailleurs.
+:::
+
+::: {.proof}
+$M = R + D$, donc $\Delta M = \Delta R + \Delta D$. On pose $\Delta D = 0$, puis $\Delta M = 0$ : ce sont les deux premiers points. Pour le troisième, elle reprend $\Delta R$ dinars aux banques, et leur verse $i$. Elle place ses dollars à l'étranger, et reçoit $i^{*}$. Le change ne bouge pas : la différence est $\Delta R\,(i - i^{*})$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rg-eponge}
+## Une bonne année
+
+Le pétrole se vend bien. La banque centrale achète pour $20$ de dollars. Elle ne veut pas que la monnaie augmente. Les taux sont $i = 8\,\%$ et $i^{*} = 3\,\%$. Que fait-elle, et que paie-t-elle ?
+:::
+
+**Résolution.** Elle reprend $20$ de dinars aux banques : $\Delta D = -20$. Coût : $20 \times 0{,}05 = 1$ par an.
+
+**Résultat.** Garder un coffre plein n'est pas gratuit. Mais regardons l'autre sens. Si le pays va mal, le coffre se vide, et la monnaie **devrait** diminuer. Les gens achèteraient moins, et la fuite s'arrêterait d'elle-même. Si la banque centrale stérilise, elle remet les dinars dans les poches. Alors la fuite continue. **Stériliser, c'est débrancher l'alarme.**
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un coffre assez grand ? {#sec-rg-coffre}
+
+### La tempête passe, ou reste
+
+L'étranger achète $20$ de moins. Le pays perd des dollars chaque année. La banque centrale peut-elle attendre ? Tout dépend d'une chose qu'elle ne connaît pas : la **durée** de la tempête.
+
+On suppose que la perte de la première année est $D_0$, et que chaque année il en reste la part $\lambda$. Avec $\lambda = 0{,}5$, la tempête passe vite. Avec $\lambda = 1$, elle ne passe jamais.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#thm-rg-coffre}
+## Le coffre qui suffit
+
+La perte de l'année $t$ est $D_0 \lambda^{t}$, avec $0 < \lambda < 1$, et le coffre contient $R_0$.
+
+1. Si $R_0 \geq \dfrac{D_0}{1 - \lambda}$, le pays tient son prix pour **toujours**.
+2. Sinon, le coffre est vide après
+$$n = \frac{\ln\!\Bigl(1 - \dfrac{R_0\,(1 - \lambda)}{D_0}\Bigr)}{\ln \lambda} \ \text{années.}$$
+:::
+
+::: {.proof}
+Après $n$ années, le pays a perdu $D_0 (1 + \lambda + \dots + \lambda^{n-1}) = D_0\,\dfrac{1 - \lambda^{n}}{1 - \lambda}$. Cette somme monte, sans jamais atteindre $\dfrac{D_0}{1 - \lambda}$ : c'est le premier point. Pour le second, on cherche $n$ tel que la perte soit égale à $R_0$. On obtient $\lambda^{n} = 1 - \dfrac{R_0 (1 - \lambda)}{D_0}$. Ce nombre est entre $0$ et $1$, et l'on prend le logarithme.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rg-coffre}
+## Cinquante dans le coffre
+
+(Le fil rouge.) On verra que la perte de la première année est $16$. Le coffre contient $50$. Combien de temps tient-il si $\lambda = 0{,}75$ ? si $\lambda = 0{,}5$ ? si la tempête ne passe pas ?
+:::
+
+**Résolution.** $\lambda = 0{,}75$ : il faudrait $16/0{,}25 = 64$. On n'a que $50$. $n = \ln(1 - 12{,}5/16)/\ln 0{,}75 = 5{,}3$ ans. $\lambda = 0{,}5$ : il faut $32$, et l'on en a $50$. $\lambda = 1$ : $50/16 = 3{,}1$ ans.
+
+**Résultat.** Avec le **même** coffre, le pays tient trois ans, cinq ans ou toujours. La première année, les trois tempêtes se ressemblent : on perd $16$. Personne ne peut les distinguer. C'est pourquoi tant de pays attendent trop.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {.interpretation}
+**Une règle simple.** Une tempête courte se paie avec le coffre. Une tempête longue demande de changer le prix. Une tempête que l'on ne comprend pas demande un peu des deux.
+
+**Le piège.** Attendre paraît gratuit. Chaque mois, on se dit que le pétrole va remonter. Mais chaque mois, le coffre baisse, et le jour où il faut bouger, on n'a plus de quoi bouger **doucement**.
+
+**Combien garder ?** Il n'y a pas un bon nombre pour tous. Plus les tempêtes sont fortes et longues, plus il faut garder. Un pays qui ne vend qu'un seul produit a besoin d'un grand coffre.
+:::
+
+::: {.portrait nom="Robert Triffin" dates="1911–1993" lieux="Belgique, États-Unis" initiales="RT" image="images/portraits/triffin.jpg" index="Triffin, Robert"}
+**Un village belge.** Il naît à Flobecq. Il étudie à Louvain, puis à Harvard. En 1951, il devient professeur à Yale.
+
+**Faire payer ses voisins.** Après la guerre, les pays d'Europe n'ont plus de dollars pour commercer entre eux. Il aide à construire l'Union européenne des paiements, en 1950.
+
+**Le dilemme.** Dans le système de Bretton Woods, tous les coffres du monde sont remplis de dollars. En 1960, il explique le piège au Congrès des États-Unis. Si l'Amérique ne donne pas assez de dollars, le commerce manque d'air. Si elle en donne trop, plus personne ne croit qu'ils valent de l'or.
+
+**Onze ans plus tard.** En août 1971, le président Nixon arrête l'échange du dollar contre de l'or. Triffin avait raison.
+
+**Le retour.** Il rentre en Belgique et travaille pour une monnaie européenne. Il meurt à Ostende, six ans avant l'euro.
+
+::: {.plusloin}
+Voir @Triffin1960.
+:::
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Laisser aller {#sec-rg-aller}
+
+### Une horloge, ou mille habitudes
+
+Quand l'étranger achète moins, le pays doit devenir moins cher. Il y a deux chemins. On peut baisser tous les salaires et tous les prix, un par un. C'est lent, et personne ne veut commencer. Ou l'on change **un** seul prix : celui de la monnaie.
+
+Friedman comparait cela à l'heure d'été. On pourrait demander à chacun de se lever une heure plus tôt. Il est plus simple d'avancer l'horloge.
+
+On suppose ici que l'argent ne passe pas la frontière : seuls les biens la passent. C'est à peu près le cas de l'Algérie. Le chapitre 3 ouvrira la porte.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-rg-amortir}
+## Le prix prend le coup
+
+L'équilibre des biens s'écrit $s\,Y = A + B$, avec un solde extérieur $B = X - m\,Y + b\,(e - 100)$. Les ventes à l'étranger baissent de $\Delta X$. L'argent ne traverse pas la frontière.
+
+- En change **fixe**, le revenu baisse de $\dfrac{\Delta X}{s + m}$, et le coffre perd chaque année $\dfrac{s}{s + m}\,\Delta X$.
+- En change **flottant**, le revenu ne bouge pas, et le dollar monte de $\dfrac{\Delta X}{b}$ points.
+:::
+
+::: {.proof}
+*Fixe.* $e = 100$, donc $(s + m) Y = A + X$. Si $X$ baisse de $\Delta X$, alors $Y$ baisse de $\Delta X/(s + m)$. Et $B = s Y - A$ baisse de $s\,\Delta X/(s + m)$ : c'est ce que le coffre paie.
+
+*Flottant.* La banque centrale n'achète rien et ne vend rien. Donc $B = 0$, et $Y = A/s$ : le revenu ne dépend plus de $X$. Pour garder $B = 0$ avec le même $Y$, il faut $b\,\Delta e = \Delta X$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rg-amortir}
+## La même tempête, deux pays
+
+(Le fil rouge.) Calculer $Y$ et $B$ avant la tempête. Puis, dans chaque régime, après.
+:::
+
+**Résolution.** Avant : $0{,}5\,Y = 160 + 40$, donc $Y = 400$ et $B = 40 - 40 = 0$. *Fixe* : $0{,}5\,Y = 180$, $Y = 360$, $B = 20 - 36 = -16$. *Flottant* : $Y = 400$, et $20 - 40 + (e - 100) = 0$ donne $e = 120$.
+
+**Résultat.** Dans le premier pays, on perd $40$ de revenu, donc des emplois, et $16$ de coffre par an. Dans le second, personne ne perd son travail. Mais le dollar coûte $20\,\%$ de plus, et **tout le monde** paie la farine plus cher (@fig-rg-deux). Flotter ne fait pas disparaître la tempête. Cela la partage.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-rg-deux fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1cm, y=0.072cm, font=\small]
+  \foreach \x/\t in {0/Change fixe,7/Change flottant} {\draw[axe] (\x,0) -- (\x+5.4,0); \node[font=\small\bfseries] at (\x+2.7,37) {\t}; \foreach \k/\l in {0.9/revenu,2.7/coffre,4.5/dollar} \node[below] at (\x+\k,-22) {\l};}
+  \fill[rougeA!75] (0.45,0) rectangle (1.35,-20) (2.25,0) rectangle (3.15,-8); \node[above] at (0.9,0) {$-40$}; \node[above] at (2.7,0) {$-16$ par an}; \node[above] at (4.5,0) {$0$};
+  \fill[orangeA!80] (11.05,0) rectangle (11.95,20); \node[above] at (7.9,0) {$0$}; \node[above] at (9.7,0) {$0$}; \node[above] at (11.5,20) {$+20\,\%$};
+\end{tikzpicture}
+```
+
+La même tempête : l'étranger achète $20$ de moins. À gauche, les travailleurs et le coffre paient. À droite, c'est le prix du dollar.
+
+:::
+
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+::: {.critique titre="On a coupé la corde, et le pays n'a presque rien senti"}
+**L'occasion.** En 1973, les grands pays passent du fixe au flottant. C'est une expérience rare : on peut comparer avant et après.
+
+**Le premier fait.** Michael Mussa remarque que le change réel se met à bouger **beaucoup** plus. Cela, tout le monde le voit [@Mussa1986].
+
+**Le second fait.** Marianne Baxter et Alan Stockman regardent le reste : la production, la consommation, le commerce. Presque rien n'a changé [@BaxterStockman1989]. Si le change amortissait vraiment les chocs, le reste aurait dû devenir plus calme.
+
+**Une explication récente.** Pour Oleg Itskhoki et Dmitry Mukhin, le change flottant bouge surtout à cause de la **finance**, et non du commerce. Et ce risque reste surtout chez des banques et des fonds : il passe peu dans la vie de tous les jours [@ItskhokiMukhin2025].
+
+**Ce que l'on garde.** La proposition dit ce que le change **peut** faire face à un choc de commerce. Elle ne dit pas que tous ses mouvements viennent de là. Et pour un petit pays qui vend un seul produit, le choc de commerce est énorme.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## La bonne longueur de corde {#sec-rg-choisir}
+
+### Deux sortes de tempêtes
+
+Jusqu'ici, la tempête venait des **biens**. Mais il en existe une autre. Un jour, les gens veulent garder plus de monnaie : ils ont peur, ou une banque ferme. Cette tempête vient de la **monnaie**.
+
+On ouvre maintenant la porte à l'argent. *Macroéconomie 2* a montré ce qui se passe alors : en change fixe, ce sont les biens qui décident du revenu ; en flottant, c'est la monnaie. Chaque régime laisse donc entrer **une** tempête, et arrête l'autre.
+
+La banque centrale peut aussi faire un peu des deux. Quand le dollar monte de $\varepsilon$ points, elle vend du coffre, et retire $\kappa\,\varepsilon$ de monnaie. Si $\kappa = 0$, elle laisse flotter. Si $\kappa$ est très grand, elle tient le prix.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-rg-corde}
+## Ni trop court, ni sans corde
+
+On note $y$ l'écart du revenu à sa valeur normale, et $\varepsilon$ celui du dollar. L'argent circule librement et le taux étranger ne bouge pas. Un choc $u$ frappe les biens, un choc $v$ frappe la demande de monnaie :
+$$(s + m)\,y = u + b\,\varepsilon , \qquad a\,y + v = -\kappa\,\varepsilon .$$
+
+1. Le revenu est un **mélange** des deux régimes : avec $\omega = \dfrac{\kappa (s + m)}{\kappa (s + m) + a b}$,
+$$y = \omega\,\frac{u}{s + m} \;-\; (1 - \omega)\,\frac{v}{a} .$$
+2. Si $u$ et $v$ sont indépendants, on note $V_b$ la variance du revenu en change fixe, et $V_m$ sa variance en flottant. La meilleure corde est
+$$\omega^{\star} = \frac{V_m}{V_b + V_m} ,$$
+et la variance vaut alors $\dfrac{V_b V_m}{V_b + V_m}$, plus petite que $V_b$ **et** que $V_m$.
+:::
+
+::: {.proof}
+La seconde équation donne $\varepsilon = -(a y + v)/\kappa$. On remplace dans la première, et l'on multiplie par $\kappa$ : $\bigl(\kappa (s + m) + a b\bigr) y = \kappa u - b v$. On divise : le coefficient de $u$ est $\omega/(s + m)$, et celui de $v$ est $-(1 - \omega)/a$. Pour $\omega = 1$, il reste $y = u/(s + m)$ : c'est le fixe. Pour $\omega = 0$, $y = -v/a$ : c'est le flottant.
+
+Les chocs sont indépendants, donc $\operatorname{Var}(y) = \omega^2 V_b + (1 - \omega)^2 V_m$. La dérivée, $2 \omega V_b - 2 (1 - \omega) V_m$, est nulle en $\omega^{\star}$. On remplace : $\dfrac{V_m^2 V_b + V_b^2 V_m}{(V_b + V_m)^2} = \dfrac{V_b V_m}{V_b + V_m}$. Et $\dfrac{V_m}{V_b + V_m} < 1$, donc c'est moins que $V_b$ ; de même pour $V_m$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rg-corde}
+## Un pays qui vend du pétrole
+
+$s + m = 0{,}5$, $a = 0{,}5$, $b = 1$. Les chocs sur les biens sont grands : écart-type $10$. Ceux sur la monnaie sont petits : écart-type $5$. Quel est l'écart-type du revenu en fixe ? en flottant ? Quelle est la meilleure corde, et que vaut $\kappa$ ?
+:::
+
+**Résolution.** Fixe : $10/0{,}5 = 20$. Flottant : $5/0{,}5 = 10$. Variances : $400$ et $100$. $\omega^{\star} = 100/500 = 0{,}2$. Variance : $400 \times 100/500 = 80$, écart-type $8{,}9$. Enfin $0{,}2 = \dfrac{0{,}5\,\kappa}{0{,}5\,\kappa + 0{,}5}$ donne $\kappa = 0{,}25$.
+
+**Résultat.** Ce pays doit laisser flotter, mais **pas tout à fait** : chaque fois que le dollar monte d'un point, il retient un peu (@fig-rg-corde). Le gain est modeste, de $10$ à $8{,}9$. L'erreur, elle, coûte cher : tenir un prix fixe **double** les secousses.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-rg-corde fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=9cm, y=0.0115cm, font=\small]
+  \draw[axe] (0,0) -- (1.08,0) node[right] {$\omega$}; \draw[axe] (0,0) -- (0,440) node[right, xshift=1mm] {variance du revenu};
+  \foreach \x/\t in {0/{$0$ : flottant},0.2/{$0{,}2$},0.5/{$0{,}5$},1/{$1$ : fixe}} \node[below] at (\x,0) {\t}; \foreach \y in {100,200,300,400} {\node[left] at (0,\y) {$\y$}; \draw[grisA!25] (0,\y) -- (1,\y);}
+  \draw[bleuA, line width=1.7pt, domain=0:1, samples=60] plot (\x,{400*\x*\x+100*(1-\x)*(1-\x)});
+  \draw[dashed, orangeA] (0.2,0) -- (0.2,80); \fill[orangeA] (0.2,80) circle (3pt); \node[orangeA!85!black, above] at (0.26,105) {la meilleure corde : $80$};
+  \fill[tealA] (0,100) circle (2.4pt); \fill[rougeA] (1,400) circle (2.4pt);
+\end{tikzpicture}
+```
+
+La courbe descend d'abord, puis remonte. Le point le plus bas n'est à aucun des deux bouts.
+
+:::
+
+::: {.vivante titre="La majorité du monde n'a pas choisi les bouts"}
+**L'idée reçue.** Depuis 1973, dit-on, le monde est passé du fixe au flottant.
+
+**L'enquête.** Ethan Ilzetzki, Carmen Reinhart et Kenneth Rogoff ont reconstruit l'histoire de $194$ pays et territoires, de 1946 à 2016. Ils ne lisent pas les discours. Ils regardent ce que fait le prix.
+
+**Le résultat.** Ce passage est très exagéré. La plupart des pays gardent une corde, plus ou moins longue. Et cette corde est le plus souvent attachée au **dollar**, plus encore, à certains égards, qu'il y a soixante-dix ans. L'euro, lui, n'a guère avancé.
+
+**Le lien avec le chapitre.** Le théorème disait que les bouts sont rarement les meilleurs. Les pays semblent l'avoir compris sans lui.
+
+::: {.plusloin}
+Voir @IlzetzkiReinhartRogoff2019.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## S'attacher à deux quais {#sec-rg-panier}
+
+### Quand le quai lui-même bouge
+
+S'attacher au dollar, c'est bien. Mais le dollar bouge face à l'euro. Un pays qui vend en dollars et achète en euros peut tenir parfaitement son prix en dollars, et voir pourtant sa farine monter de $10\,\%$. La solution : s'attacher à un **panier**, un peu de dollar et un peu d'euro.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-rg-panier}
+## Le panier
+
+L'euro pèse $w$ dans le panier, et le dollar $1 - w$. On note $E_d$ et $E_e$ les prix du dollar et de l'euro. La banque centrale tient constant $E_d^{\,1-w}\, E_e^{\,w}$. Si l'euro monte de la part $x$ face au dollar, alors le prix du dollar est multiplié par $(1 + x)^{-w}$, et celui de l'euro par $(1 + x)^{1-w}$.
+:::
+
+::: {.proof}
+On note $k$ le prix de l'euro en dollars : $E_e = k E_d$. Le panier vaut $E_d^{\,1-w} (k E_d)^{w} = k^{w} E_d$. S'il est constant, $E_d$ varie comme $k^{-w}$. Et $E_e = k E_d$ varie comme $k^{1-w}$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rg-panier}
+## L'euro monte de dix pour cent
+
+Le panier contient $60\,\%$ d'euro. L'euro monte de $10\,\%$ face au dollar. Que deviennent les deux prix ? Et si le pays était attaché au dollar seul ?
+:::
+
+**Résolution.** Dollar : $1{,}1^{-0{,}6} = 0{,}944$, soit $-5{,}6\,\%$. Euro : $1{,}1^{0{,}4} = 1{,}039$, soit $+3{,}9\,\%$. Attaché au dollar : $0$ et $+10\,\%$.
+
+**Résultat.** Le choc est coupé en deux. Cela donne aussi une **clé de lecture**. Dans un pays qui suit un panier, le dollar baisse quand l'euro monte. Si vous voyez cela dans les journaux, la banque centrale n'a peut-être rien décidé ce jour-là. Elle suit sa règle.
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Un change fixe est un change stable. »** Il est stable jusqu'au jour où il saute. La première barque n'avait pas bougé d'un doigt.
+
+**« Flotter, c'est se laisser couler. »** Une monnaie flottante peut aussi monter. Et elle peut être calme, si la politique du pays l'est.
+
+**« Il suffit d'annoncer un régime. »** Beaucoup de pays disent une chose et en font une autre. Il faut regarder le prix **et** le coffre.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : qui a pris le coup de 2014 ? {#sec-rg-algerie}
+
+### Ce que dit la banque, ce que fait le prix
+
+La Banque d'Algérie appelle son régime un **flottement dirigé**. Elle ne promet pas un prix du dollar. Elle vise autre chose : que le change **réel**, face à l'ensemble des partenaires, reste proche d'un niveau qu'elle juge normal. Chaque année, elle calcule ce niveau. Puis elle intervient pour ne pas s'en éloigner [@BAregime2020]. Les services du Fonds monétaire notent que, dans les faits, le prix se comporte plutôt comme un prix qui **glisse** à petits pas [@AMPM2026].
+
+En juin 2014, le prix du pétrole commence à tomber. C'est une tempête sur les biens, et elle vient de l'étranger. D'après la @prp-rg-amortir, il y a deux façons de payer : le coffre, ou le prix du dollar. Qu'a fait l'Algérie ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-rg-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.46cm, y=0.0235cm, font=\small]
+  \draw[axe] (-0.6,0) -- (24.4,0) node[right] {année}; \draw[axe] (-0.6,0) -- (-0.6,225); \foreach \v in {50,100,150,200} {\node[left] at (-0.6,\v) {$\v$}; \draw[grisA!25] (-0.6,\v) -- (23.6,\v);} \foreach \x in {2002,2006,2010,2014,2018,2022} \node[below] at (\x-2002,0) {$\x$};
+  \foreach \i/\v in {0/23.2,1/33.1,2/43.2,3/56.3,4/77.9,5/110.3,6/143.2,7/149.0,8/162.6,9/182.8,10/191.3,11/194.7,12/179.6,13/144.7,14/114.4,15/97.6,16/80.2,17/63.3,18/48.9,19/46.1,20/61.7,21/69.7,22/68.4,23/52.5} \fill[tealA!55] (\i-0.36,0) rectangle (\i+0.36,\v);
+  \draw[orangeA, line width=1.8pt] plot coordinates {(0,79.7) (1,77.4) (2,72.1) (3,73.3) (4,72.6) (5,69.3) (6,64.6) (7,72.6) (8,74.4) (9,72.9) (10,77.5) (11,79.4) (12,80.6) (13,100.7) (14,109.4) (15,111.0) (16,116.6) (17,119.4) (18,126.8) (19,135.1) (20,142.0) (21,135.8) (22,134.1) (23,131.6)};
+  \node[tealA!75!black, above] at (9.5,196) {le coffre}; \node[orangeA!85!black, above, font=\small] at (20.3,146) {le dollar};
+\end{tikzpicture}
+```
+
+Le coffre, hors or, en milliards de dollars (barres), et le prix officiel du dollar, en dinars (courbe). Les deux se lisent sur la même échelle. Source : @WDI2026.
+
+:::
+
+De la fin de 2013 à la fin de 2021, le coffre passe de $194{,}7$ à $46{,}1$ milliards de dollars : il perd $149$ milliards. Dans le même temps, le dollar passe de $79$ à $135$ dinars : il monte de $70\,\%$. L'Algérie a donc fait **les deux**. Mais dans quelles proportions ?
+
+### Mesurer la pression
+
+Lance Girton et Don Roper ont proposé une mesure simple [@GirtonRoper1977]. La **pression** d'une année est la somme de deux nombres : la hausse du dollar en pour cent, et ce que le coffre a perdu, en pour cent de la monnaie de la banque centrale.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rg-pression}
+## L'année 2015
+
+En 2015, le dollar passe de $80{,}58$ à $100{,}69$ dinars. Le coffre perd $34{,}9$ milliards de dollars. À la fin de 2014, la monnaie de la banque centrale est de $4\,673$ milliards de dinars [@BARetro2022]. Calculer la pression, et la part payée par le coffre.
+:::
+
+**Résolution.** Dollar : $+25{,}0\,\%$. Coffre : $34{,}9 \times 100{,}69 = 3\,518$ milliards de dinars, soit $75{,}3\,\%$ de $4\,673$. Pression : $100{,}2$, si l'on additionne avant d'arrondir. Part du coffre : $75\,\%$.
+
+**Résultat.** En une seule année, la banque a vendu pour les trois quarts de toute la monnaie qu'elle avait créée. Le @tbl-rg-pression donne les huit années.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+| Année | Dollar, en % | Coffre perdu, en % | Pression | Part du coffre |
+|:-----|------:|------:|------:|------:|
+| 2014 | $1{,}5$ | $29{,}4$ | $30{,}9$ | $95\,\%$ |
+| 2015 | $25{,}0$ | $75{,}3$ | $100{,}2$ | $75\,\%$ |
+| 2016 | $8{,}7$ | $63{,}5$ | $72{,}2$ | $88\,\%$ |
+| 2017 | $1{,}4$ | $34{,}5$ | $35{,}9$ | $96\,\%$ |
+| 2018 | $5{,}1$ | $32{,}8$ | $37{,}9$ | $87\,\%$ |
+| 2019 | $2{,}4$ | $32{,}6$ | $34{,}9$ | $93\,\%$ |
+| 2020 | $6{,}2$ | $27{,}6$ | $33{,}8$ | $82\,\%$ |
+| 2021 | $6{,}5$ | $5{,}6$ | $12{,}1$ | $46\,\%$ |
+
+: Qui a payé ? Coffre perdu en % de la base monétaire de l'année d'avant. Les sommes sont faites avant d'arrondir. Sources : @WDI2026 ; @BARetro2022 ; @BA2024 ; calculs de l'auteur {#tbl-rg-pression tbl-colwidths="[16,20,24,20,20]"}
+
+Sur les huit années, le coffre a payé $84\,\%$, et le prix $16\,\%$. L'Algérie a une corde. Mais elle est **courte**.
+
+::: {.interpretation}
+**Ce que dit le théorème.** Le @thm-rg-corde donne la meilleure corde quand on connaît les tempêtes. Pour un pays qui vend surtout du pétrole et du gaz, les chocs sur les biens sont grands. La corde devrait donc être plutôt longue. C'est ce que dit aussi le Fonds monétaire, en septembre 2026 : plus de souplesse aiderait à absorber les chocs venus du dehors [@FMI2026].
+
+**Ce que dit la vie.** Le théorème compte les secousses du **revenu**. Il ne compte pas le prix de la farine, du blé et des médicaments, que le pays achète en grande partie dehors. Un dollar plus cher se paie d'abord dans les petites cuisines. C'est une raison sérieuse de tenir.
+
+**Ce qui reste vrai.** On ne tient qu'avec un coffre. En 2013, il payait $36$ mois d'achats à l'étranger. En 2025, il n'en paie plus que $8$ ou $9$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Où est passée l'alarme ?
+
+Quand le coffre se vide, la monnaie devrait diminuer. De 2013 à 2021, la banque a vendu pour environ $16\,200$ milliards de dinars de dollars. Pourtant, la monnaie qu'elle a créée n'a pas fondu : elle est passée de $4\,138$ à $8\,143$ milliards. L'une des raisons : dans les mêmes années, ses crédits nets à l'État ont augmenté de $11\,800$ milliards [@BARetro2022 ; @BA2024]. D'une main, elle retirait des dinars. De l'autre, elle en remettait. C'est la @prp-rg-eponge, dans le mauvais sens : on a **débranché l'alarme**.
+
+Dans les bonnes années, l'éponge avait servi à l'endroit. De 2005 à 2013, le coffre gagne $138$ milliards de dollars, soit environ $9\,800$ milliards de dinars. La monnaie de la banque centrale n'augmente que de $3\,000$. Une grande part de la différence est l'argent que l'État a laissé en **dépôt** : ses crédits nets passent de $-1\,987$ à $-5\,647$.
+
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Lire le journal avec un panier
+
+::: {#exm-rg-decembre}
+## Un an de dinar
+
+À la fin de 2025, l'euro vaut $152{,}09$ dinars et le dollar $129{,}55$ [@TSA2025]. Le 23 décembre 2026, ils valent $149{,}96$ et $139{,}90$ [@BAchange2026]. Le dinar a-t-il baissé ? Quel poids de l'euro expliquerait ces deux nombres ?
+:::
+
+**Résolution.** Le dollar monte de $8{,}0\,\%$, l'euro baisse de $1{,}4\,\%$. L'euro valait $152{,}09/129{,}55 = 1{,}174$ dollar, et n'en vaut plus que $1{,}072$. D'après la @prp-rg-panier, $1{,}080 = (1{,}072/1{,}174)^{-w}$, donc $w = \ln 1{,}080/\ln(1{,}174/1{,}072) = 0{,}84$.
+
+**Résultat.** « Le dinar s'effondre face au dollar », dit un journal. « Le dinar monte face à l'euro », dit un autre. Les deux ont raison. C'est surtout le **dollar** qui est monté dans le monde. Cette année-là, le dinar a presque suivi l'euro.
+
+Une seule année ne prouve rien. Sur les $23$ années de 2003 à 2025, quand l'euro monte de $1\,\%$ face au dollar, le prix du dollar en dinars baisse en moyenne de $0{,}66\,\%$ (@fig-rg-panier). Tout se passe comme si le panier contenait **deux tiers** d'euro. À cela s'ajoute une pente : le dollar monte de $2{,}7\,\%$ par an, même quand l'euro ne bouge pas.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-rg-panier fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.27cm, y=0.125cm, font=\small]
+  \draw[axe] (-20,0) -- (20.5,0) node[right, align=left] {l'euro\\face au dollar}; \draw[axe] (0,-10.5) -- (0,25) node[right] {le dollar en dinars}; \foreach \x in {-15,-10,-5,5,10,15} {\draw (\x,0.4) -- (\x,-0.4); \node[below, font=\footnotesize] at (\x,-0.4) {$\x$};} \foreach \y in {-5,5,10,15,20} {\draw (0.2,\y) -- (-0.2,\y); \node[left, font=\footnotesize] at (-0.2,\y) {$\y$};}
+  \draw[bleuA, line width=1.5pt, domain=-19:19] plot (\x,{2.6916-0.65835*\x});
+  \foreach \p in {{(17.9,-2.9)},{(9.5,-7.1)},{(0.0,1.7)},{(0.9,-0.9)},{(8.8,-4.7)},{(7.1,-7.0)},{(-5.3,11.8)},{(-5.1,2.4)},{(4.9,-2.0)},{(-8.0,6.1)},{(3.3,2.3)},{(0.0,1.5)},{(-18.0,22.3)},{(-0.2,8.3)},{(2.0,1.4)},{(4.4,4.9)},{(-5.3,2.3)},{(2.0,6.0)},{(3.5,6.3)},{(-11.6,5.0)},{(2.7,-4.4)},{(0.1,-1.3)},{(4.3,-1.8)}} \fill[grisA!85] \p circle (1.7pt);
+  \fill[orangeA] (-18.0,22.3) circle (2.6pt) node[right, orangeA!85!black] {2015};
+\end{tikzpicture}
+```
+
+Un point par année, de 2003 à 2025. Variations en % (logarithmes). Plus l'euro monte, plus le dollar baisse à Alger. Source : @WDI2026 ; calculs de l'auteur.
+
+:::
+
+::: {.donnees titre="Ce que ces nombres ne disent pas"}
+**La pression mélange deux unités.** Un pour cent de prix n'est pas la même chose qu'un pour cent de monnaie. La « part du coffre » dépend du dénominateur choisi. Avec une autre mesure de la monnaie, plus large, elle serait plus faible.
+
+**Un coffre qui change de valeur.** Il est compté en dollars, mais il contient aussi des euros. Quand l'euro baisse, comme en 2015, le coffre « perd » sans que rien ne soit vendu.
+
+**Un panier deviné.** La Banque d'Algérie ne publie pas les poids de son panier. Les deux tiers viennent d'une droite tracée sur $23$ points, qui explique $57\,\%$ des mouvements. L'année 2015 pèse lourd : sans elle, la pente tombe à $0{,}48$.
+
+**Un prix officiel.** Tout ce calcul porte sur le dollar de la banque. Celui de la rue suit une autre histoire, celle du chapitre 1.
+:::
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-rg-code}
+
+Le premier code refait les deux régimes, le coffre et la corde. Le second lit les données de l'Algérie.
+
+### En R
+
+```{r}
+#| label: rg-regimes-r
+s <- 0.4; m <- 0.1; A <- 160; X <- 20; b <- 1; a <- 0.5
+fixe <- (A + X) / (s + m)
+c(revenu = fixe, solde = s * fixe - A)
+c(revenu = A / s, dollar = 100 + (m * A / s - X) / b)
+
+duree <- function(R, D, l) if (R >= D / (1 - l)) Inf else
+  log(1 - R * (1 - l) / D) / log(l)
+round(sapply(c(0.75, 0.5), function(l) duree(50, 16, l)), 1)
+
+Vb <- (10 / (s + m))^2; Vm <- (5 / a)^2
+V <- function(w) w^2 * Vb + (1 - w)^2 * Vm
+o <- optimize(V, c(0, 1))
+c(corde = round(o$minimum, 3), variance = round(o$objective, 1))
+set.seed(1)                                       # un million de tempêtes
+u <- rnorm(1e6, 0, 10); v <- rnorm(1e6, 0, 5); k <- 0.25
+y <- (k * u - b * v) / (k * (s + m) + a * b)
+round(sd(y), 1)
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: rg-algerie-python
+import csv
+from math import log
+from statistics import correlation, linear_regression
+
+f = "../code/algerie_reserves_dollar_2002_2025.csv"
+d = {int(r["annee"]): r for r in csv.DictReader(open(f))}
+v = lambda t, k: float(d[t][k])
+
+prix = coffre = 0
+for t in range(2014, 2022):
+    p = 100 * (v(t, "dollar") / v(t - 1, "dollar") - 1)
+    c = (v(t - 1, "reserves") - v(t, "reserves")) * v(t, "dollar")
+    c = 100 * c / v(t - 1, "base")
+    prix += p; coffre += c
+    print(t, round(p, 1), round(c, 1), f"{100 * c / (p + c):.0f} %")
+print("sur huit ans :", f"{100 * coffre / (prix + coffre):.0f} %")
+
+ans = range(2003, 2026)
+var = lambda k: [100 * log(v(t, k) / v(t - 1, k)) for t in ans]
+x, z = var("euro_en_dollars"), var("dollar")
+g = linear_regression(x, z)
+print("pente", round(g.slope, 2), "  départ", round(g.intercept, 1),
+      "  part expliquée", round(correlation(x, z) ** 2, 2))
+print("décembre 2026 :", round(log(139.90 / 129.55)
+      / log((152.09 / 129.55) / (149.96 / 139.90)), 2))
+```
+
+**Lecture.** R retrouve la meilleure corde de deux façons : par le calcul, puis avec un million de tempêtes tirées au hasard. Python redonne les huit années du tableau, et les deux tiers d'euro.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-rg-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:------------------------|:----------------------------|:---------------------|:---------------|
+| Que coûte l'éponge ? | $\Delta R\,(i - i^{*})$ par an | un change tenu | @prp-rg-eponge |
+| Le coffre suffit-il ? | oui, si $R_0 \geq D_0/(1 - \lambda)$ | la tempête passe | @thm-rg-coffre |
+| Qui prend le coup ? | fixe : le revenu ; flottant : le dollar | porte fermée à l'argent | @prp-rg-amortir |
+| Quelle corde ? | $\omega^{\star} = V_m/(V_b + V_m)$ | chocs indépendants | @thm-rg-corde |
+| Que fait un panier ? | $(1 + x)^{-w}$ et $(1 + x)^{1-w}$ | un poids constant | @prp-rg-panier |
+
+: Les résultats du chapitre et leurs conditions {#tbl-rg-synthese tbl-colwidths="[24,33,25,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Tenir un prix, c'est vendre et acheter chaque jour. Il faut un coffre.
+- Une tempête courte se paie avec le coffre. Une tempête longue demande de changer le prix.
+- En fixe, les travailleurs paient. En flottant, les acheteurs paient.
+- La meilleure corde n'est presque jamais à l'un des deux bouts.
+- Après 2014, l'Algérie a payé surtout avec son coffre.
+:::
+
+**Retour au problème.** Le soir, Sofiane et Walid réparent l'anneau. Lila tient la corde.
+
+« Quelle longueur ? » demande-t-elle.
+
+Un vieux pêcheur rit. « Ça dépend de la mer. Ici, elle monte peu. Mets trois mètres. »
+
+« Et si elle monte plus ? »
+
+« Alors tu te lèves la nuit, et tu en donnes un peu. »
+
+Hocine note la phrase. « C'est exactement cela, un flottement dirigé. »
+
+« Oui, dit Samia. À condition que quelqu'un se lève. »
+
+**Ce qui n'est pas établi.** Presque tout le chapitre a supposé une porte fermée à l'argent, ou une porte grande ouverte, sans dire ce que l'on perd à l'ouvrir. Or, dès que l'argent circule, un pays qui tient son change ne choisit plus son taux d'intérêt. Que peut-il encore ? Avec quoi soigne-t-il une crise ? C'est le chapitre 3.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-rg-questions}
+
+1. Pourquoi une banque centrale peut-elle toujours empêcher sa monnaie de **monter**, mais pas toujours de baisser ?
+2. Un ministre dit : « Notre coffre baisse, mais la monnaie du pays est stable. Tout va bien. » Que lui répondre ?
+3. Pourquoi la première année d'une crise est-elle la plus difficile à juger ?
+4. Une panique pousse tout le monde à retirer des billets. Vaut-il mieux un change fixe ou flottant ?
+5. Le journal écrit : « Le dollar bat un record à Alger. » Que faut-il regarder avant de s'inquiéter ?
+6. En change flottant, le revenu ne baisse pas. Tout le monde est-il donc content ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Pour l'empêcher de monter, elle vend des dinars, et elle peut en créer. Pour l'empêcher de baisser, elle vend des dollars, et elle ne peut pas en créer.
+2. Quelqu'un remet dans les poches les dinars que le coffre retire. L'alarme est débranchée.
+3. Une tempête courte et une tempête longue commencent de la même façon.
+4. Fixe : le choc vient de la monnaie. La banque centrale fournit les billets demandés, et le revenu ne bouge pas.
+5. Le prix de l'euro. Si le dollar monte partout, le dinar n'y est pour rien.
+6. Non. Les prix des biens importés montent. Tous ceux qui les achètent paient.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-rg-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-rg-t1}
+## Une route, porte fermée
+
+L'argent ne traverse pas la frontière. L'État dépense $\Delta A$ de plus. Calculer l'effet sur le revenu dans chaque régime.
+:::
+
+**Solution.** *Fixe* : $\Delta A/(s + m)$. *Flottant* : $B = 0$, donc $\Delta A/s$, qui est plus grand. Le dollar monte de $m\,\Delta A/(s b)$ : il freine les achats à l'étranger que la route aurait causés.
+
+::: {#exr-rg-t2}
+## Quand le prix n'aide pas
+
+Que devient la hausse du dollar en flottant quand $b$ est très petit ? Interpréter.
+:::
+
+**Solution.** $\Delta X/b$ devient immense. Si le pays n'a presque rien d'autre à vendre, le prix doit bouger énormément pour un petit résultat. Le change amortit bien seulement là où l'on peut vendre autre chose.
+
+::: {#exr-rg-t3}
+## La tempête qui ne passe pas
+
+Montrer que si $\lambda$ tend vers $1$, la durée du @thm-rg-coffre tend vers $R_0/D_0$.
+:::
+
+**Solution.** On pose $h = 1 - \lambda$, petit. $\ln(1 - R_0 h/D_0) \approx -R_0 h/D_0$, et $\ln(1 - h) \approx -h$. Le rapport tend vers $R_0/D_0$.
+
+::: {#exr-rg-t4}
+## Avec une demi-vie
+
+Une tempête perd la moitié de sa force en $n$ années, et $n$ est assez grand. Montrer que le coffre qui suffit est d'environ $1{,}44\,n$ fois la perte de la première année.
+:::
+
+**Solution.** $\lambda = 2^{-1/n}$, donc $1 - \lambda \approx \ln 2/n$. Et $D_0/(1 - \lambda) \approx n D_0/0{,}693 = 1{,}44\,n D_0$.
+
+::: {#exr-rg-t5}
+## Éponger dix ans
+
+Chaque année, la banque centrale achète $\Delta R$ de dollars et stérilise. Que lui coûte l'éponge, au total, après $T$ années ?
+:::
+
+**Solution.** L'année $t$, elle porte $t\,\Delta R$. Total : $\Delta R\,(i - i^{*})(1 + 2 + \dots + T) = \Delta R\,(i - i^{*})\,\dfrac{T(T + 1)}{2}$. Le coût grandit comme le **carré** du temps.
+
+::: {#exr-rg-t6}
+## Quand choisir un bout ?
+
+Dans le @thm-rg-corde, pour quels chocs la meilleure corde est-elle le change fixe pur ? le flottant pur ?
+:::
+
+**Solution.** $\omega^{\star} = 1$ si $V_b = 0$ : aucun choc sur les biens. $\omega^{\star} = 0$ si $V_m = 0$ : aucun choc sur la monnaie. Entre les deux, jamais un bout.
+
+::: {#exr-rg-t7}
+## Fixe ou flottant, s'il faut un bout
+
+On doit choisir l'un des deux bouts. Montrer que le fixe est meilleur si et seulement si $\dfrac{\sigma_u}{s + m} < \dfrac{\sigma_v}{a}$, où $\sigma_u$ et $\sigma_v$ sont les écarts-types des chocs.
+:::
+
+**Solution.** $V_b = \sigma_u^2/(s + m)^2$ et $V_m = \sigma_v^2/a^2$. On compare les racines.
+
+::: {#exr-rg-t8}
+## Des tempêtes qui arrivent ensemble
+
+On note $C$ la covariance entre $u/(s + m)$ et $v/a$. Montrer que $\omega^{\star} = \dfrac{V_m + C}{V_b + V_m + 2C}$.
+:::
+
+**Solution.** $\operatorname{Var}(y) = \omega^2 V_b + (1 - \omega)^2 V_m - 2\omega(1 - \omega) C$. La dérivée est nulle si $\omega V_b - (1 - \omega) V_m - (1 - 2\omega) C = 0$, soit $\omega (V_b + V_m + 2C) = V_m + C$.
+
+::: {#exr-rg-t9}
+## Un panier de trois monnaies
+
+Un panier contient l'euro, le yuan et le dollar, avec les poids $w_1$, $w_2$ et $1 - w_1 - w_2$. L'euro et le yuan montent tous deux de $x$ face au dollar. Par combien le prix du dollar est-il multiplié ?
+:::
+
+**Solution.** Par $(1 + x)^{-(w_1 + w_2)}$ : les deux monnaies se comportent comme une seule.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-rg-n1}
+## Une tempête plus forte
+
+(Le pays du fil rouge.) L'étranger achète $30$ de moins. Calculer $Y$ et $B$ en fixe, et $e$ en flottant.
+:::
+
+**Solution.** Fixe : $Y = 170/0{,}5 = 340$ et $B = 10 - 34 = -24$. Flottant : $Y = 400$ et $e = 130$.
+
+::: {#exr-rg-n2}
+## Quatre-vingt-dix dans le coffre
+
+La perte de la première année est $20$, et il en reste $80\,\%$ chaque année. Le coffre contient $90$. Suffit-il ? Sinon, combien d'années tient-il ?
+:::
+
+**Solution.** Il faut $20/0{,}2 = 100$. Non. $n = \ln(1 - 0{,}9)/\ln 0{,}8 = 10{,}3$ ans.
+
+::: {#exr-rg-n3}
+## Une tempête un peu plus courte
+
+Même question s'il en reste $70\,\%$ chaque année.
+:::
+
+**Solution.** Il faut $20/0{,}3 = 66{,}7$. Le coffre suffit, pour toujours.
+
+::: {#exr-rg-n4}
+## Le prix de l'éponge
+
+Une banque centrale a stérilisé $50$. Les taux sont $6\,\%$ et $4\,\%$. Que paie-t-elle par an ? Et si le taux du pays descend à $3\,\%$ ?
+:::
+
+**Solution.** $50 \times 0{,}02 = 1$. Puis $50 \times (-0{,}01) = -0{,}5$ : elle **gagne** $0{,}5$.
+
+::: {#exr-rg-n5}
+## Deux tempêtes presque égales
+
+$s + m = 0{,}4$ et $a = 0{,}5$. Écarts-types : $6$ sur les biens, $8$ sur la monnaie. Quel est le meilleur bout ? Quelle est la meilleure corde ? Quel est alors l'écart-type du revenu ?
+:::
+
+**Solution.** Fixe : $15$. Flottant : $16$. Le fixe, de peu. $\omega^{\star} = 256/481 = 0{,}53$. Variance : $225 \times 256/481 = 119{,}8$, écart-type $10{,}9$. Ici, le mélange aide beaucoup.
+
+::: {#exr-rg-n6}
+## Combien vendre ?
+
+(Suite.) Avec $b = 1$, quel $\kappa$ faut-il ?
+:::
+
+**Solution.** $\kappa = \dfrac{\omega^{\star}\, a b}{(1 - \omega^{\star})(s + m)} = \dfrac{0{,}532 \times 0{,}5}{0{,}468 \times 0{,}4} = 1{,}42$.
+
+::: {#exr-rg-n7}
+## Moitié, moitié
+
+Un panier contient autant d'euro que de dollar. L'euro monte de $20\,\%$ face au dollar. Que deviennent les deux prix ?
+:::
+
+**Solution.** Dollar : $1{,}2^{-0{,}5} = 0{,}913$, soit $-8{,}7\,\%$. Euro : $1{,}2^{0{,}5} = 1{,}095$, soit $+9{,}5\,\%$.
+
+::: {#exr-rg-n8}
+## L'année 2016
+
+Le dollar passe de $100{,}69$ à $109{,}44$ dinars. Le coffre perd $30{,}3$ milliards. La base de la fin de 2015 est de $5\,220$ milliards de dinars. Calculer la pression et la part du coffre.
+:::
+
+**Solution.** $8{,}7$ et $30{,}3 \times 109{,}44/5\,220 = 63{,}5\,\%$. Pression : $72{,}2$. Part : $88\,\%$.
+
+::: {#exr-rg-n9}
+## Combien de mois ?
+
+Les achats de biens et services à l'étranger sont de $65{,}7$ milliards de dollars en 2013, et de $74{,}3$ en 2025. Le coffre vaut $194{,}7$, puis $52{,}5$. Combien de mois d'achats paie-t-il ?
+:::
+
+**Solution.** $194{,}7/65{,}7 \times 12 = 35{,}6$ mois, puis $52{,}5/74{,}3 \times 12 = 8{,}5$ mois.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-rg-s1}
+## Sujet A : un archipel
+
+(Nombres fictifs.) $s = 0{,}3$, $m = 0{,}2$, $A = 120$, $X = 80$, $b = 2$, $e = 100$. L'argent ne traverse pas la frontière.
+
+1. Calculer $Y$ et $B$.
+2. Les touristes dépensent $30$ de moins. Calculer $Y$, $B$ et $e$ dans chaque régime.
+3. En fixe, il reste chaque année la moitié de la perte. Quel coffre suffit pour toujours ? Combien d'années tient un coffre de $30$ ?
+4. Qui préfère le fixe, dans l'archipel ? Qui préfère le flottant ?
+5. Démontrer le théorème « Le coffre qui suffit ».
+:::
+
+**Solution.**
+
+1. $Y = 200/0{,}5 = 400$, $B = 80 - 80 = 0$.
+2. Fixe : $Y = 340$, $B = 50 - 68 = -18$, $e = 100$. Flottant : $Y = 400$, $B = 0$, $e = 115$.
+3. $18/0{,}5 = 36$. Avec $30$ : $\ln(1 - 15/18)/\ln 0{,}5 = 2{,}6$ ans.
+4. Le fixe : ceux qui achètent des biens importés et gardent leur emploi. Le flottant : ceux qui travaillent dans les hôtels.
+5. C'est la preuve du @thm-rg-coffre.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#exr-rg-s2}
+## Sujet B : commenter quatre phrases
+
+Quatre phrases, notées de a à d. Phrase a : « De 2014 à 2021, l'Algérie a tenu un change fixe. » Phrase b : « Avec un coffre de $195$ milliards, on ne craint rien. » Phrase c : « En 2026, le dollar a monté de $8\,\%$ : la Banque d'Algérie a dévalué. » Phrase d : « Le meilleur régime est toujours le flottant. »
+
+1. Corriger la phrase a avec le @tbl-rg-pression.
+2. Que manque-t-il à la phrase b, d'après le @thm-rg-coffre ?
+3. Discuter la phrase c avec la @prp-rg-panier.
+4. Répondre à la phrase d avec le @thm-rg-corde.
+5. Démontrer que la variance de la meilleure corde est plus petite que celle des deux bouts.
+:::
+
+**Solution.**
+
+1. Non : le dollar a monté de $70\,\%$. Mais le coffre a payé $84\,\%$ de la pression. La corde existe, et elle est courte.
+2. La perte annuelle et sa durée. Une perte de $30$ milliards par an, qui ne diminue pas, vide ce coffre en six ans et demi.
+3. L'euro a baissé de $1{,}4\,\%$ dans le même temps. Le dollar est monté dans le monde entier. Une règle de panier suffit à expliquer l'essentiel, sans décision particulière.
+4. Non. Cela dépend de l'origine des chocs. Si les deux sortes de chocs existent, aucun bout n'est le meilleur.
+5. C'est la seconde partie de la preuve du @thm-rg-corde.
