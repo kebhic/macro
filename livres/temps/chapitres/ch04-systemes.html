@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,52 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-sv" id="toc-ouverture-sv" class="nav-link active" data-scroll-target="#ouverture-sv">Le problème : le pain et la paie</a></li>
+  <li><a href="#sec-sv-matrice" id="toc-sec-sv-matrice" class="nav-link" data-scroll-target="#sec-sv-matrice"><span class="header-section-number">4.1</span> La matrice : deux règles en une seule</a>
+  <ul class="collapse">
+  <li><a href="#ranger-quatre-nombres" id="toc-ranger-quatre-nombres" class="nav-link" data-scroll-target="#ranger-quatre-nombres"><span class="header-section-number">4.1.1</span> Ranger quatre nombres</a></li>
+  </ul></li>
+  <li><a href="#sec-sv-propres" id="toc-sec-sv-propres" class="nav-link" data-scroll-target="#sec-sv-propres"><span class="header-section-number">4.2</span> Tout droit : les directions faciles</a>
+  <ul class="collapse">
+  <li><a href="#le-cas-où-rien-ne-tourne" id="toc-le-cas-où-rien-ne-tourne" class="nav-link" data-scroll-target="#le-cas-où-rien-ne-tourne"><span class="header-section-number">4.2.1</span> Le cas où rien ne tourne</a></li>
+  </ul></li>
+  <li><a href="#sec-sv-decide" id="toc-sec-sv-decide" class="nav-link" data-scroll-target="#sec-sv-decide"><span class="header-section-number">4.3</span> Qui décide ? Le plus lent, et des poids</a>
+  <ul class="collapse">
+  <li><a href="#on-oublie-qui-a-commencé" id="toc-on-oublie-qui-a-commencé" class="nav-link" data-scroll-target="#on-oublie-qui-a-commencé"><span class="header-section-number">4.3.1</span> On oublie qui a commencé</a></li>
+  </ul></li>
+  <li><a href="#sec-sv-tourner" id="toc-sec-sv-tourner" class="nav-link" data-scroll-target="#sec-sv-tourner"><span class="header-section-number">4.4</span> Tourner : le village, vu de haut</a>
+  <ul class="collapse">
+  <li><a href="#lordre-deux-était-un-système" id="toc-lordre-deux-était-un-système" class="nav-link" data-scroll-target="#lordre-deux-était-un-système"><span class="header-section-number">4.4.1</span> L’ordre deux était un système</a></li>
+  </ul></li>
+  <li><a href="#sec-sv-continu" id="toc-sec-sv-continu" class="nav-link" data-scroll-target="#sec-sv-continu"><span class="header-section-number">4.5</span> Sans arrêt : le café et sa glacière</a>
+  <ul class="collapse">
+  <li><a href="#deux-vitesses" id="toc-deux-vitesses" class="nav-link" data-scroll-target="#deux-vitesses"><span class="header-section-number">4.5.1</span> Deux vitesses</a></li>
+  </ul></li>
+  <li><a href="#sec-sv-algerie" id="toc-sec-sv-algerie" class="nav-link" data-scroll-target="#sec-sv-algerie"><span class="header-section-number">4.6</span> Application : la monnaie et les prix</a>
+  <ul class="collapse">
+  <li><a href="#avant-de-calculer-un-coq-et-le-soleil" id="toc-avant-de-calculer-un-coq-et-le-soleil" class="nav-link" data-scroll-target="#avant-de-calculer-un-coq-et-le-soleil"><span class="header-section-number">4.6.1</span> Avant de calculer : un coq et le soleil</a></li>
+  <li><a href="#lire-la-matrice-de-lalgérie" id="toc-lire-la-matrice-de-lalgérie" class="nav-link" data-scroll-target="#lire-la-matrice-de-lalgérie"><span class="header-section-number">4.6.2</span> Lire la matrice de l’Algérie</a></li>
+  </ul></li>
+  <li><a href="#sec-sv-code" id="toc-sec-sv-code" class="nav-link" data-scroll-target="#sec-sv-code"><span class="header-section-number">4.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">4.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">4.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-sv-synthese" id="toc-sec-sv-synthese" class="nav-link" data-scroll-target="#sec-sv-synthese"><span class="header-section-number">4.8</span> Synthèse</a></li>
+  <li><a href="#sec-sv-questions" id="toc-sec-sv-questions" class="nav-link" data-scroll-target="#sec-sv-questions"><span class="header-section-number">4.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-sv-exercices" id="toc-sec-sv-exercices" class="nav-link" data-scroll-target="#sec-sv-exercices"><span class="header-section-number">4.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">4.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">4.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">4.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +311,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Systèmes linéaires et valeurs propres</span></h1>
+<h1 class="title"><span id="sec-sv" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Systèmes linéaires et valeurs propres</span></span></h1>
 </div>
 
 
@@ -200,10 +328,737 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Deux grandeurs se poussent l’une l’autre. Laquelle décide ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Quand deux personnes se poussent assez longtemps, on ne sait plus qui a commencé. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-sv" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-sv">Le problème : le pain et la paie</h2>
+<p>La farine a augmenté. Yamina a donc monté le prix du pain de <span class="math inline">\(7\,\%\)</span>.</p>
+<p>Son frère Mourad travaille maintenant au four. Trois mois plus tard, il vient la voir. « Le pain est cher. Tout est cher. Il faut augmenter ma paie. »</p>
+<p>Elle l’augmente. Mais la paie, c’est la moitié du coût d’un pain. Alors elle augmente encore le pain. Alors Mourad revient.</p>
+<p>Karim les écoute se disputer. « C’est la faute de ta paie », dit Yamina. « C’est la faute de ton pain », dit Mourad.</p>
+<blockquote class="blockquote">
+<p><strong>Les prix poussent les salaires, et les salaires poussent les prix. Lequel des deux décide ?</strong></p>
+</blockquote>
+<p>La réponse courte : ni l’un, ni l’autre. Après quelques mois, les deux avancent <strong>ensemble</strong>, au même pas, dans une direction qu’aucun n’a choisie. Cette direction et ce pas sont cachés dans quatre nombres, rangés dans un petit carré : une <strong>matrice</strong>. Ce chapitre apprend à les lire.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le pain et la paie.</strong> On note <span class="math inline">\(p\)</span> l’écart du prix du pain, et <span class="math inline">\(w\)</span> l’écart de la paie, en pour cent, avec ce qu’ils auraient été sans la farine. À chaque trimestre :</p>
+<ul>
+<li>le prix garde <span class="math inline">\(60\,\%\)</span> de son écart, et prend <span class="math inline">\(30\,\%\)</span> de celui de la paie ;</li>
+<li>la paie garde <span class="math inline">\(50\,\%\)</span> de son écart, et prend <span class="math inline">\(40\,\%\)</span> de celui du prix.</li>
+</ul>
+<p>Au départ, <span class="math inline">\(p_0 = 7\)</span> et <span class="math inline">\(w_0 = 0\)</span>.</p>
+<p><strong>Le café dans la glacière.</strong> Un café à <span class="math inline">\(90\)</span> degrés, dans une petite boîte fermée à <span class="math inline">\(10\)</span> degrés. Il refroidit. Mais la boîte, elle, se réchauffe.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-sv-algerie" class="quarto-xref"><span>section 4.6</span></a> emploie la monnaie et les prix de l’Algérie, de 1970 à 2025.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> Une grandeur seule revient si <span class="math inline">\(a\)</span> est entre <span class="math inline">\(-1\)</span> et <span class="math inline">\(1\)</span> (chapitre 1), ou si <span class="math inline">\(a\)</span> est négatif en temps continu (chapitre 3). Seule et sans retard, elle ne danse pas. Avec deux années de mémoire, elle peut danser (chapitre 2).</p>
+<p><strong>Les moyens du chapitre.</strong> Des tableaux de deux lignes et deux colonnes, et une équation du second degré.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-sv-carte" class="quarto-xref">figure&nbsp;<span>4.1</span></a> donne le plan.</p>
+<div id="fig-sv-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sv-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/72fab44708.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sv-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: Carte du chapitre. D’une dispute à une matrice.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1829</span> <span class="lieu">Paris</span>
+</div>
+<p>Augustin-Louis Cauchy étudie les planètes. Elles se tirent toutes les unes les autres. Pour savoir où elles vont, il cherche des <strong>nombres cachés</strong> dans un tableau <span class="citation" data-cites="Cauchy1829">(<a href="../references.html#ref-Cauchy1829" role="doc-biblioref">Cauchy, 1829</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1858</span> <span class="lieu">Londres</span>
+</div>
+<p>Arthur Cayley, avocat puis mathématicien, traite le tableau comme un seul objet. On peut l’additionner, le <strong>multiplier</strong> <span class="citation" data-cites="Cayley1858">(<a href="../references.html#ref-Cayley1858" role="doc-biblioref">Cayley, 1858</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1904</span> <span class="lieu">Göttingen</span>
+</div>
+<p>David Hilbert donne aux nombres cachés un nom allemand, <em>Eigenwerte</em> : les valeurs <strong>propres</strong> <span class="citation" data-cites="MAAeigen">(<a href="../references.html#ref-MAAeigen" role="doc-biblioref">Mathematical Association of America, 2026</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1969</span> <span class="lieu">Nottingham</span>
+</div>
+<p>Clive Granger propose un test pour deux séries : le passé de l’une aide-t-il à <strong>prévoir</strong> l’autre <span class="citation" data-cites="Granger1969">(<a href="../references.html#ref-Granger1969" role="doc-biblioref">Granger, 1969</a>)</span> ?</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1980</span> <span class="lieu">Minneapolis</span>
+</div>
+<p>Christopher Sims propose de laisser toutes les grandeurs se pousser, et de lire la <strong>matrice</strong> dans les données <span class="citation" data-cites="Sims1980">(<a href="../references.html#ref-Sims1980" role="doc-biblioref">Sims, 1980</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-sv-matrice" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-sv-matrice"><span class="header-section-number">4.1</span> La matrice : deux règles en une seule</h2>
+<section id="ranger-quatre-nombres" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="ranger-quatre-nombres"><span class="header-section-number">4.1.1</span> Ranger quatre nombres</h3>
+<p>Voici les deux règles du fil rouge : <span class="math display">\[p_{t+1} = 0{,}6\,p_t + 0{,}3\,w_t, \qquad w_{t+1} = 0{,}4\,p_t + 0{,}5\,w_t .\]</span> On range les écarts dans une colonne, et les quatre nombres dans un carré : <span class="math display">\[\underbrace{\begin{pmatrix} p_{t+1} \\ w_{t+1} \end{pmatrix}}_{x_{t+1}} = \underbrace{\begin{pmatrix} 0{,}6 &amp; 0{,}3 \\ 0{,}4 &amp; 0{,}5 \end{pmatrix}}_{A}\; \underbrace{\begin{pmatrix} p_t \\ w_t \end{pmatrix}}_{x_t} .\]</span> Pour multiplier, on pose la <strong>ligne</strong> sur la <strong>colonne</strong> : première ligne, <span class="math inline">\(0{,}6 \times p_t + 0{,}3 \times w_t\)</span>. Deuxième ligne, <span class="math inline">\(0{,}4 \times p_t + 0{,}5 \times w_t\)</span>. C’est tout.</p>
+<p>Chaque case a un sens. Sur la <strong>diagonale</strong>, ce que chacun garde de lui-même. <strong>Hors</strong> de la diagonale, ce qu’il reçoit de l’autre.</p>
+<div id="def-sv-systeme" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 4.1 (Système linéaire)</strong></span> Un <strong>système linéaire</strong> est une règle de la forme <span class="math inline">\(x_{t+1} = A\,x_t\)</span>, où <span class="math inline">\(x_t\)</span> est une colonne de deux nombres et <span class="math inline">\(A\)</span> une matrice de deux lignes et deux colonnes. En partant de <span class="math inline">\(x_0\)</span>, on trouve <span class="math inline">\(x_t = A^t\,x_0\)</span>.</p>
+</div>
+<p>S’il y a en plus une colonne fixe <span class="math inline">\(b\)</span>, on fait comme au chapitre 1 : on cherche le point fixe, et l’on suit l’<strong>écart</strong>. L’exercice sur le point fixe le montre.</p>
+<div id="exm-sv-main" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.1 (La dispute, trimestre par trimestre)</strong></span> (Le fil rouge.) Partir de <span class="math inline">\((7\,;\,0)\)</span>. Calculer quatre trimestres.</p>
+</div>
+<p><strong>Résolution.</strong> Premier trimestre : <span class="math inline">\(0{,}6 \times 7 + 0{,}3 \times 0 = 4{,}2\)</span>, et <span class="math inline">\(0{,}4 \times 7 + 0{,}5 \times 0 = 2{,}8\)</span>. Deuxième : <span class="math inline">\(0{,}6 \times 4{,}2 + 0{,}3 \times 2{,}8 = 3{,}36\)</span>, et <span class="math inline">\(0{,}4 \times 4{,}2 + 0{,}5 \times 2{,}8 = 3{,}08\)</span>. On continue.</p>
+<div id="tbl-sv-main" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,15,15,15,15,15]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sv-main-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.1: Le pain et la paie
+</figcaption>
+<div aria-describedby="tbl-sv-main-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Trimestre</th>
+<th style="text-align: right;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Le pain, <span class="math inline">\(p\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}94\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}63\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">La paie, <span class="math inline">\(w\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}80\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}08\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}88\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}62\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> La paie part de zéro, et rattrape le pain. Après un an, les deux écarts sont presque <strong>égaux</strong>. Ensuite, ils baissent ensemble, d’environ <span class="math inline">\(10\,\%\)</span> par trimestre (<a href="#fig-sv-temps" class="quarto-xref">figure&nbsp;<span>4.2</span></a>). Personne n’a demandé cela. D’où viennent cette égalité et ces <span class="math inline">\(10\,\%\)</span> ?</p>
+<div id="fig-sv-temps" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sv-temps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/ad8d5abdd7.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sv-temps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: Le pain et la paie. Après un an, on ne les distingue plus.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-sv-propres" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-sv-propres"><span class="header-section-number">4.2</span> Tout droit : les directions faciles</h2>
+<section id="le-cas-où-rien-ne-tourne" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="le-cas-où-rien-ne-tourne"><span class="header-section-number">4.2.1</span> Le cas où rien ne tourne</h3>
+<p>En général, une matrice fait deux choses à la fois : elle change la <strong>longueur</strong> d’une colonne, et elle la fait <strong>tourner</strong>. C’est ce qui rend <span class="math inline">\(A^t\)</span> pénible à calculer. Mais il existe parfois des directions qu’elle ne tourne pas. Essayons <span class="math inline">\((1\,;\,1)\)</span> : <span class="math display">\[\begin{pmatrix} 0{,}6 &amp; 0{,}3 \\ 0{,}4 &amp; 0{,}5 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 0{,}9 \\ 0{,}9 \end{pmatrix} = 0{,}9 \times \begin{pmatrix} 1 \\ 1 \end{pmatrix} .\]</span> La colonne n’a pas tourné. Elle a seulement perdu <span class="math inline">\(10\,\%\)</span>. Voilà nos <span class="math inline">\(10\,\%\)</span> !</p>
+<div id="def-sv-propre" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 4.2 (Valeur propre, vecteur propre)</strong></span> Si <span class="math inline">\(A\,v = \lambda\,v\)</span>, avec <span class="math inline">\(v\)</span> non nul, le nombre <span class="math inline">\(\lambda\)</span> est une <strong>valeur propre</strong> de <span class="math inline">\(A\)</span>, et <span class="math inline">\(v\)</span> est un <strong>vecteur propre</strong>. Dans la direction <span class="math inline">\(v\)</span>, la matrice se conduit comme un simple nombre.</p>
+</div>
+<p>Dans cette direction, on est revenu au chapitre 1 : <span class="math inline">\(A^t\,v = \lambda^t\,v\)</span>. Reste à trouver ces directions.</p>
+<div id="prp-sv-equation" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.1 (L’équation qui les trouve)</strong></span> Soit <span class="math inline">\(A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\)</span>. On appelle <strong>trace</strong> la somme <span class="math inline">\(T = a + d\)</span>, et <strong>déterminant</strong> le nombre <span class="math inline">\(D = a\,d - b\,c\)</span>. Les valeurs propres de <span class="math inline">\(A\)</span> sont les solutions de <span class="math display">\[\lambda^2 - T\,\lambda + D = 0 .\]</span> Leur somme est <span class="math inline">\(T\)</span>, et leur produit est <span class="math inline">\(D\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On cherche <span class="math inline">\(v = (x\,;\,y)\)</span> non nul avec <span class="math inline">\((a - \lambda)\,x + b\,y = 0\)</span> et <span class="math inline">\(c\,x + (d - \lambda)\,y = 0\)</span>. On multiplie la première ligne par <span class="math inline">\(d - \lambda\)</span>, la seconde par <span class="math inline">\(b\)</span>, et l’on soustrait : <span class="math inline">\(\bigl[(a - \lambda)(d - \lambda) - b\,c\bigr]\,x = 0\)</span>. On fait de même pour <span class="math inline">\(y\)</span>. Comme <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> ne sont pas tous deux nuls, le crochet est <strong>nul</strong>. En développant, on lit <span class="math inline">\(\lambda^2 - (a + d)\,\lambda + a\,d - b\,c = 0\)</span>.</p>
+<p>Dans l’autre sens, si le crochet est nul, les deux lignes sont proportionnelles : on n’a plus qu’une équation pour deux inconnues, et il y a donc une solution non nulle. Somme et produit : ce sont ceux des racines d’une équation du second degré.</p>
+</div>
+<div id="exm-sv-propres" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.2 (Les deux directions de la dispute)</strong></span> (Le fil rouge.) Trouver les valeurs propres et les vecteurs propres.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(T = 0{,}6 + 0{,}5 = 1{,}1\)</span> et <span class="math inline">\(D = 0{,}6 \times 0{,}5 - 0{,}3 \times 0{,}4 = 0{,}18\)</span>. Le discriminant est <span class="math inline">\(1{,}21 - 0{,}72 = 0{,}49\)</span>, dont la racine est <span class="math inline">\(0{,}7\)</span>. Donc <span class="math display">\[\lambda_1 = \frac{1{,}1 + 0{,}7}{2} = 0{,}9, \qquad \lambda_2 = \frac{1{,}1 - 0{,}7}{2} = 0{,}2 .\]</span> Pour <span class="math inline">\(0{,}9\)</span> : <span class="math inline">\(-0{,}3\,x + 0{,}3\,y = 0\)</span>, donc <span class="math inline">\(v_1 = (1\,;\,1)\)</span>. Pour <span class="math inline">\(0{,}2\)</span> : <span class="math inline">\(0{,}4\,x + 0{,}3\,y = 0\)</span>, donc <span class="math inline">\(v_2 = (3\,;\,-4)\)</span>.</p>
+<p><strong>Résultat.</strong> Il y a deux directions. Dans la première, le pain et la paie montent <strong>ensemble</strong> : cet écart s’use lentement. Dans la seconde, ils sont <strong>opposés</strong> : cet écart fond en un instant, de <span class="math inline">\(80\,\%\)</span> par trimestre.</p>
+<div id="thm-sv-solution" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.1 (La formule complète)</strong></span> Si <span class="math inline">\(A\)</span> a deux valeurs propres différentes, <span class="math inline">\(\lambda_1\)</span> et <span class="math inline">\(\lambda_2\)</span>, de vecteurs propres <span class="math inline">\(v_1\)</span> et <span class="math inline">\(v_2\)</span>, alors tout départ s’écrit <span class="math inline">\(x_0 = c_1\,v_1 + c_2\,v_2\)</span>, d’une seule façon, et <span class="math display">\[x_t = c_1\,\lambda_1^{\,t}\,v_1 + c_2\,\lambda_2^{\,t}\,v_2 .\]</span> On revient à zéro, d’où que l’on parte, si et seulement si <span class="math inline">\(|\lambda_1| &lt; 1\)</span> <strong>et</strong> <span class="math inline">\(|\lambda_2| &lt; 1\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Découper le départ.</em> Les deux vecteurs ne sont pas sur la même droite : si <span class="math inline">\(v_2 = k\,v_1\)</span>, alors <span class="math inline">\(A\,v_2 = \lambda_1\,v_2\)</span>, et l’on aurait <span class="math inline">\(\lambda_1 = \lambda_2\)</span>. Deux vecteurs qui ne sont pas alignés suffisent pour écrire toute colonne, d’une seule façon.</p>
+<p><em>Avancer.</em> On applique <span class="math inline">\(A\)</span> : <span class="math inline">\(A\,x_0 = c_1\,\lambda_1\,v_1 + c_2\,\lambda_2\,v_2\)</span>. Chaque morceau reste sur sa droite. On recommence <span class="math inline">\(t\)</span> fois.</p>
+<p><em>Revenir.</em> Si les deux modules sont sous <span class="math inline">\(1\)</span>, les deux morceaux fondent. Si <span class="math inline">\(|\lambda_1| \geq 1\)</span>, on part de <span class="math inline">\(v_1\)</span> : alors <span class="math inline">\(x_t = \lambda_1^{\,t}\,v_1\)</span> ne s’éteint pas. La preuve vaut aussi pour des nombres complexes.</p>
+</div>
+<div id="exm-sv-formule" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.3 (Le départ, coupé en deux)</strong></span> (Le fil rouge.) Écrire <span class="math inline">\((7\,;\,0)\)</span> avec les deux directions, puis donner <span class="math inline">\(p_t\)</span> et <span class="math inline">\(w_t\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> On veut <span class="math inline">\(c_1 + 3\,c_2 = 7\)</span> et <span class="math inline">\(c_1 - 4\,c_2 = 0\)</span>. On trouve <span class="math inline">\(c_2 = 1\)</span> et <span class="math inline">\(c_1 = 4\)</span>. Donc <span class="math display">\[p_t = 4 \times 0{,}9^t + 3 \times 0{,}2^t, \qquad w_t = 4 \times 0{,}9^t - 4 \times 0{,}2^t .\]</span></p>
+<p><strong>Résultat.</strong> Au trimestre <span class="math inline">\(4\)</span> : <span class="math inline">\(4 \times 0{,}6561 + 3 \times 0{,}0016 = 2{,}63\)</span>. C’est le tableau. Le second morceau a presque disparu : il ne reste que <span class="math inline">\(4 \times 0{,}9^t\)</span>, pour le pain <strong>comme</strong> pour la paie.</p>
+</section>
+</section>
+<section id="sec-sv-decide" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-sv-decide"><span class="header-section-number">4.3</span> Qui décide ? Le plus lent, et des poids</h2>
+<section id="on-oublie-qui-a-commencé" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="on-oublie-qui-a-commencé"><span class="header-section-number">4.3.1</span> On oublie qui a commencé</h3>
+<p>Et si la paie avait commencé ? On part de <span class="math inline">\((0\,;\,7)\)</span>. On trouve <span class="math inline">\(c_1 = 3\)</span> et <span class="math inline">\(c_2 = -1\)</span> : <span class="math inline">\(p_t = 3 \times 0{,}9^t - 3 \times 0{,}2^t\)</span>, et <span class="math inline">\(w_t = 3 \times 0{,}9^t + 4 \times 0{,}2^t\)</span>. Après un an, le pain et la paie sont de nouveau <strong>égaux</strong>, et baissent de nouveau de <span class="math inline">\(10\,\%\)</span>. La seule trace du départ est un nombre : <span class="math inline">\(4\)</span> si le pain a commencé, <span class="math inline">\(3\)</span> si c’est la paie.</p>
+<div id="prp-sv-decide" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.2 (Le plus lent commande)</strong></span> On suppose <span class="math inline">\(|\lambda_1| &gt; |\lambda_2|\)</span> et <span class="math inline">\(c_1 \neq 0\)</span>.</p>
+<ol type="1">
+<li>Quand <span class="math inline">\(t\)</span> grandit, <span class="math inline">\(x_t / \lambda_1^{\,t}\)</span> tend vers <span class="math inline">\(c_1\,v_1\)</span> : la direction finale est <span class="math inline">\(v_1\)</span>, d’où que l’on parte.</li>
+<li>Il existe une ligne <span class="math inline">\(\ell = (\ell_1\,;\,\ell_2)\)</span> avec <span class="math inline">\(\ell A = \lambda_1\,\ell\)</span>. La grandeur <span class="math inline">\(\ell_1\,x + \ell_2\,y\)</span> est multipliée par <span class="math inline">\(\lambda_1\)</span> <strong>exactement</strong>, à chaque pas, et <span class="math inline">\(c_1 = \dfrac{\ell\,x_0}{\ell\,v_1}\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Point 1.</em> On divise la formule par <span class="math inline">\(\lambda_1^{\,t}\)</span> : il reste <span class="math inline">\(c_1\,v_1 + c_2\,(\lambda_2/\lambda_1)^t\,v_2\)</span>, et le second terme tend vers zéro.</p>
+<p><em>Point 2.</em> La matrice où l’on échange lignes et colonnes a la même trace et le même déterminant, donc les mêmes valeurs propres : <span class="math inline">\(\ell\)</span> existe. Alors <span class="math inline">\(\ell\,x_{t+1} = \ell A\,x_t = \lambda_1\,\ell\,x_t\)</span>. Enfin, <span class="math inline">\(\ell A\,v_2\)</span> vaut à la fois <span class="math inline">\(\lambda_1\,\ell\,v_2\)</span> et <span class="math inline">\(\lambda_2\,\ell\,v_2\)</span> : donc <span class="math inline">\(\ell\,v_2 = 0\)</span>. On applique <span class="math inline">\(\ell\)</span> à <span class="math inline">\(x_0 = c_1\,v_1 + c_2\,v_2\)</span>, et il reste <span class="math inline">\(\ell\,x_0 = c_1\,\ell\,v_1\)</span>. Ce dernier nombre n’est pas nul : sinon, <span class="math inline">\(\ell\)</span> donnerait zéro sur <span class="math inline">\(v_1\)</span> et sur <span class="math inline">\(v_2\)</span>, donc partout.</p>
+</div>
+<div id="exm-sv-poids" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.4 (Quatre contre trois)</strong></span> (Le fil rouge.) Trouver <span class="math inline">\(\ell\)</span>. Qui pèse le plus, du pain ou de la paie ?</p>
+</div>
+<p><strong>Résolution.</strong> On essaie <span class="math inline">\(\ell = (4\,;\,3)\)</span> : <span class="math inline">\(4 \times 0{,}6 + 3 \times 0{,}4 = 3{,}6\)</span> et <span class="math inline">\(4 \times 0{,}3 + 3 \times 0{,}5 = 2{,}7\)</span>. C’est bien <span class="math inline">\(0{,}9 \times (4\,;\,3)\)</span>. Et <span class="math inline">\(\ell\,v_1 = 7\)</span>, donc <span class="math inline">\(c_1 = \dfrac{4\,p_0 + 3\,w_0}{7}\)</span>.</p>
+<p><strong>Résultat.</strong> À long terme, un point de hausse du pain compte pour <span class="math inline">\(4/7\)</span>, et un point de hausse de la paie pour <span class="math inline">\(3/7\)</span>. Le pain pèse un peu plus, mais <strong>aucun</strong> ne décide seul. La vraie réponse à la dispute est une moyenne.</p>
+<div id="fig-sv-plan" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sv-plan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/e1cc685e78.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sv-plan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.3: Deux départs, une seule route. Chaque point est un trimestre. Le système court d’abord vers la droite bleue, puis la suit lentement.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Pour Yamina et Mourad.</strong> Ils ont tous les deux raison sur le premier trimestre. Ensuite, la question « qui a commencé ? » n’a plus de réponse dans les chiffres. On ne la verra plus jamais.</p>
+<p><strong>Pour celui qui veut agir.</strong> On n’arrête pas cette histoire en trouvant un coupable. On l’arrête en changeant une <strong>case</strong> de la matrice. Si la paie ne prenait que <span class="math inline">\(20\,\%\)</span> de la hausse du pain au lieu de <span class="math inline">\(40\,\%\)</span>, la valeur <span class="math inline">\(0{,}9\)</span> tomberait à <span class="math inline">\(0{,}8\)</span>.</p>
+<p><strong>La limite.</strong> Si les cases hors diagonale grandissent, <span class="math inline">\(\lambda_1\)</span> peut atteindre <span class="math inline">\(1\)</span>. Alors la hausse ne meurt plus : c’est la <strong>spirale</strong>. Un exercice en construit une.</p>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+A-t-on vraiment vu des spirales ?
+</div>
+<p><strong>La peur.</strong> Quand les prix ont monté dans le monde, après 2020, beaucoup ont craint la spirale : les prix, puis les salaires, puis les prix, sans fin.</p>
+<p><strong>L’enquête.</strong> Six économistes du FMI ont cherché, dans beaucoup de pays riches et depuis les années 1960, les moments où les prix et les salaires avaient accéléré ensemble pendant au moins un an.</p>
+<p><strong>Ce qu’ils trouvent.</strong> En général, cela n’a pas continué à accélérer. L’inflation a fini par baisser, et les salaires ont rattrapé leur retard doucement. Dans nos mots : la plus grande valeur propre était <strong>plus petite que un</strong>.</p>
+<p><strong>Aux États-Unis.</strong> Ben Bernanke et Olivier Blanchard ont écrit un petit système de prix, de salaires et d’attentes. La poussée de 2021 est venue surtout des prix eux-mêmes, et non des salaires. Mais une hausse née dans les salaires dure plus longtemps.</p>
+<p><strong>Ce qui se discute.</strong> Ces études parlent de pays riches. Elles ne disent rien de l’Algérie.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="AlvarezEtAl2024">Alvarez et al. (<a href="../references.html#ref-AlvarezEtAl2024" role="doc-biblioref">2024</a>)</span> et <span class="citation" data-cites="BernankeBlanchard2025">Bernanke et Blanchard (<a href="../references.html#ref-BernankeBlanchard2025" role="doc-biblioref">2025</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-sv-tourner" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-sv-tourner"><span class="header-section-number">4.4</span> Tourner : le village, vu de haut</h2>
+<section id="lordre-deux-était-un-système" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="lordre-deux-était-un-système"><span class="header-section-number">4.4.1</span> L’ordre deux était un système</h3>
+<p>Au chapitre 2, les ventes du village suivaient <span class="math inline">\(x_{t+2} = 1{,}3\,x_{t+1} - 0{,}8\,x_t\)</span>. Une seule grandeur, mais deux mémoires. Mettons les deux mémoires dans une colonne.</p>
+<div id="prp-sv-compagne" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.3 (Une règle d’ordre deux est un système d’ordre un)</strong></span> La règle <span class="math inline">\(x_{t+2} = a\,x_{t+1} + b\,x_t\)</span> s’écrit <span class="math display">\[\begin{pmatrix} x_{t+2} \\ x_{t+1} \end{pmatrix} = \begin{pmatrix} a &amp; b \\ 1 &amp; 0 \end{pmatrix} \begin{pmatrix} x_{t+1} \\ x_t \end{pmatrix} .\]</span> Les valeurs propres de cette matrice sont les racines <span class="math inline">\(r_1\)</span> et <span class="math inline">\(r_2\)</span> du chapitre 2.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>La première ligne est la règle. La seconde dit que <span class="math inline">\(x_{t+1} = x_{t+1}\)</span>. La trace est <span class="math inline">\(a\)</span>, et le déterminant est <span class="math inline">\(a \times 0 - b \times 1 = -b\)</span>. L’équation de la <a href="#prp-sv-equation" class="quarto-xref">proposition&nbsp;<span>4.1</span></a> devient <span class="math inline">\(\lambda^2 - a\,\lambda - b = 0\)</span>, c’est-à-dire <span class="math inline">\(\lambda^2 = a\,\lambda + b\)</span> : exactement celle du chapitre 2.</p>
+</div>
+<p>Tout le chapitre 2 tient donc dans une matrice. Pour le village, <span class="math inline">\(T = 1{,}3\)</span> et <span class="math inline">\(D = 0{,}8\)</span>. Le discriminant est négatif : les deux valeurs propres sont <strong>complexes</strong>, de module <span class="math inline">\(\sqrt{D} = 0{,}894\)</span>. Il n’y a pas de direction qui ne tourne pas. Tout tourne.</p>
+<div id="fig-sv-spirale" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sv-spirale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/d86c86875f.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sv-spirale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.4: Le village du chapitre 2, vu de haut. Chaque point est une année. Un tour dure huit ans, et chaque tour est plus petit que le précédent.
+</figcaption>
+</figure>
+</div>
+<p>Le triangle du chapitre 2 vaut donc pour <strong>toutes</strong> les matrices de deux lignes, si l’on remplace <span class="math inline">\(a\)</span> par <span class="math inline">\(T\)</span> et <span class="math inline">\(b\)</span> par <span class="math inline">\(-D\)</span> : on revient si et seulement si <span class="math inline">\(|T| &lt; 1 + D\)</span> et <span class="math inline">\(D &lt; 1\)</span>.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+AC
+</div>
+<div class="p-nom">
+Augustin-Louis Cauchy
+</div>
+<div class="p-dates">
+1789–1857
+</div>
+<div class="p-lieux">
+Paris, Turin, Prague
+</div>
+</div>
+<div class="p-texte">
+<p><strong>L’enfant de la Révolution.</strong> Il naît à Paris un mois après la prise de la Bastille. Son père a peur, et cache la famille dans un village, Arcueil. Plus tard, Laplace et Lagrange viennent à la maison. Lagrange conseille à l’enfant d’apprendre d’abord les <strong>langues</strong>.</p>
+<p><strong>L’ingénieur.</strong> À vingt et un ans, il construit un port à Cherbourg, pour la flotte de Napoléon.</p>
+<p><strong>L’exil.</strong> En 1830, le roi change. On demande à Cauchy de jurer fidélité au nouveau. Il refuse, perd ses postes, et part. Il enseigne à Turin. À Prague, il donne des leçons au petit-fils du roi chassé. L’élève s’ennuie.</p>
+<p><strong>L’œuvre.</strong> Il écrit <span class="math inline">\(789\)</span> articles. Ses collègues le trouvent difficile. Le jeune Abel le dit fou, puis ajoute que lui seul sait comment on doit faire des mathématiques.</p>
+<p><strong>Lien avec le chapitre.</strong> En 1829, il cherche où vont les planètes, qui se tirent les unes les autres. L’équation de la <a href="#prp-sv-equation" class="quarto-xref">proposition&nbsp;<span>4.1</span></a> porte encore le nom qu’il lui a donné : l’équation <strong>caractéristique</strong>.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Cauchy1829">Cauchy (<a href="../references.html#ref-Cauchy1829" role="doc-biblioref">1829</a>)</span> ; sur sa vie, <span class="citation" data-cites="MacTutorCauchy">O’Connor et Robertson (<a href="../references.html#ref-MacTutorCauchy" role="doc-biblioref">2026</a>)</span> ; sur les mots, <span class="citation" data-cites="MAAeigen">Mathematical Association of America (<a href="../references.html#ref-MAAeigen" role="doc-biblioref">2026</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-sv-continu" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-sv-continu"><span class="header-section-number">4.5</span> Sans arrêt : le café et sa glacière</h2>
+<section id="deux-vitesses" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="deux-vitesses"><span class="header-section-number">4.5.1</span> Deux vitesses</h3>
+<p>Au chapitre 3, la pièce restait à <span class="math inline">\(20\)</span> degrés. Une pièce est grande. Mais mettons le café dans une petite glacière fermée. Le café la réchauffe. Les deux grandeurs se répondent. On écrit donc deux <strong>vitesses</strong>, et une matrice : <span class="math display">\[\dot x = A\,x .\]</span> Dans une direction propre, <span class="math inline">\(\dot x = \lambda\,x\)</span>, et le chapitre 3 donne <span class="math inline">\(e^{\lambda t}\)</span>. Avec deux valeurs propres différentes, <span class="math inline">\(x(t) = c_1\,e^{\lambda_1 t}\,v_1 + c_2\,e^{\lambda_2 t}\,v_2\)</span> : la même formule, avec <span class="math inline">\(e^{\lambda t}\)</span> à la place de <span class="math inline">\(\lambda^t\)</span>.</p>
+<div id="thm-sv-continu" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.2 (Trace négative, déterminant positif)</strong></span> On suppose les deux valeurs propres différentes. Les solutions de <span class="math inline">\(\dot x = A\,x\)</span> reviennent toutes à zéro si et seulement si <span class="math display">\[T &lt; 0 \quad \text{et} \quad D &gt; 0 .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On revient si et seulement si les deux exponentielles s’éteignent, c’est-à-dire si la partie réelle de chaque valeur propre est négative.</p>
+<p><em>Racines réelles.</em> Si les deux sont négatives, leur somme <span class="math inline">\(T\)</span> est négative et leur produit <span class="math inline">\(D\)</span> est positif. Dans l’autre sens, si <span class="math inline">\(D &gt; 0\)</span>, elles ont le même signe, et si <span class="math inline">\(T &lt; 0\)</span>, ce signe est moins.</p>
+<p><em>Racines complexes.</em> Elles s’écrivent <span class="math inline">\(\alpha \pm i\,\beta\)</span>, avec <span class="math inline">\(\beta \neq 0\)</span>. Leur somme est <span class="math inline">\(T = 2\,\alpha\)</span> : on revient si et seulement si <span class="math inline">\(T &lt; 0\)</span>. Leur produit est <span class="math inline">\(D = \alpha^2 + \beta^2\)</span>, qui est toujours positif : la seconde condition est vraie d’elle-même.</p>
+</div>
+<p>Deux nombres, deux signes. On n’a même pas besoin de calculer les valeurs propres.</p>
+<div id="exm-sv-glaciere" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.5 (Où finit le café ?)</strong></span> (Le fil rouge.) On note <span class="math inline">\(c\)</span> le café et <span class="math inline">\(g\)</span> la glacière. On mesure <span class="math inline">\(\dot c = -0{,}3\,(c - g)\)</span> et <span class="math inline">\(\dot g = 0{,}1\,(c - g)\)</span>, par minute. Départ : <span class="math inline">\((90\,;\,10)\)</span>. Où vont-ils ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(A = \begin{pmatrix} -0{,}3 &amp; 0{,}3 \\ 0{,}1 &amp; -0{,}1 \end{pmatrix}\)</span>. <span class="math inline">\(T = -0{,}4\)</span> et <span class="math inline">\(D = 0{,}03 - 0{,}03 = 0\)</span>. Les valeurs propres sont <span class="math inline">\(0\)</span> et <span class="math inline">\(-0{,}4\)</span>, de vecteurs <span class="math inline">\((1\,;\,1)\)</span> et <span class="math inline">\((3\,;\,-1)\)</span>. On coupe le départ : <span class="math inline">\((90\,;\,10) = 30\,(1\,;\,1) + 20\,(3\,;\,-1)\)</span>. Donc <span class="math display">\[c(t) = 30 + 60\,e^{-0{,}4 t}, \qquad g(t) = 30 - 20\,e^{-0{,}4 t} .\]</span></p>
+<p><strong>Résultat.</strong> Ils finissent tous les deux à <span class="math inline">\(30\)</span> degrés. Le déterminant est <strong>nul</strong> : on ne revient pas à zéro, on s’arrête en route. La ligne <span class="math inline">\(\ell = (1\,;\,3)\)</span> dit où : la grandeur <span class="math inline">\(c + 3\,g\)</span> ne bouge <strong>jamais</strong>. Elle vaut <span class="math inline">\(90 + 30 = 120\)</span> au début, et <span class="math inline">\(4 \times 30 = 120\)</span> à la fin. C’est la chaleur. Elle change de place, mais ne se perd pas.</p>
+</section>
+</section>
+<section id="sec-sv-algerie" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-sv-algerie"><span class="header-section-number">4.6</span> Application : la monnaie et les prix</h2>
+<section id="avant-de-calculer-un-coq-et-le-soleil" class="level3" data-number="4.6.1">
+<h3 data-number="4.6.1" class="anchored" data-anchor-id="avant-de-calculer-un-coq-et-le-soleil"><span class="header-section-number">4.6.1</span> Avant de calculer : un coq et le soleil</h3>
+<div class="enc enc-critique">
+<div class="enc-titre">
+« Avant » ne veut pas dire « à cause de »
+</div>
+<p><strong>Le coq.</strong> Chaque matin, le coq chante. Puis le soleil se lève. Si l’on met les deux séries dans une matrice, le coq <strong>aide à prévoir</strong> le soleil. Pourtant, on peut manger le coq : le soleil se lèvera.</p>
+<p><strong>Ce que dit Granger.</strong> Son test demande une chose précise : le passé de l’une aide-t-il à prévoir l’autre ? Il a appelé cela « cause ». Le mot est plus grand que le test.</p>
+<p><strong>Ce que dit Sims.</strong> Il propose d’écrire toutes les grandeurs ensemble, sans choisir d’avance laquelle pousse. C’est honnête. Mais la matrice que l’on trouve décrit des <strong>habitudes</strong>, pas des mains qui poussent.</p>
+<p><strong>La règle.</strong> Une case hors diagonale qui n’est pas nulle : « le passé de l’un aide à prévoir l’autre ». Rien de plus.</p>
+</div>
+</section>
+<section id="lire-la-matrice-de-lalgérie" class="level3" data-number="4.6.2">
+<h3 data-number="4.6.2" class="anchored" data-anchor-id="lire-la-matrice-de-lalgérie"><span class="header-section-number">4.6.2</span> Lire la matrice de l’Algérie</h3>
+<p>On prend deux séries, de 1970 à 2025 <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span> : la croissance de la monnaie <span class="math inline">\(m\)</span> (les billets et les dépôts), et la hausse des prix <span class="math inline">\(\pi\)</span>, en pour cent par an.</p>
+<div id="fig-sv-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sv-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/68d92bed17.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sv-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.5: La monnaie et les prix en Algérie, en % par an. Source : Banque mondiale <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p><strong>Un point à retirer.</strong> En 2001, la série de la Banque mondiale bondit de <span class="math inline">\(54\,\%\)</span>. Or le FMI donne <span class="math inline">\(22\,\%\)</span> pour la même année <span class="citation" data-cites="FMI2007Algerie">(<a href="../references.html#ref-FMI2007Algerie" role="doc-biblioref">Fonds monétaire international, 2007</a>)</span>. Les deux nombres ne mesurent pas la même chose : c’est sans doute ce que l’on <strong>compte</strong> qui a changé. On retire donc 2001.</p>
+<div id="exm-sv-algerie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.6 (Quatre nombres, tirés de cinquante-trois années)</strong></span> On cherche la matrice qui prévoit le mieux l’année suivante, par les moindres carrés. La lire. Trouver ses valeurs propres.</p>
+</div>
+<p><strong>Résolution.</strong> On trouve <span class="math display">\[\begin{pmatrix} m_{t+1} \\ \pi_{t+1} \end{pmatrix} = \begin{pmatrix} 8{,}80 \\ 1{,}09 \end{pmatrix} + \begin{pmatrix} 0{,}361 &amp; 0{,}052 \\ 0{,}029 &amp; 0{,}813 \end{pmatrix} \begin{pmatrix} m_t \\ \pi_t \end{pmatrix} .\]</span> <span class="math inline">\(T = 1{,}174\)</span> et <span class="math inline">\(D = 0{,}361 \times 0{,}813 - 0{,}052 \times 0{,}029 = 0{,}292\)</span>. Les valeurs propres sont <span class="math inline">\(0{,}82\)</span> et <span class="math inline">\(0{,}36\)</span>. Les deux sont sous <span class="math inline">\(1\)</span> : on revient.</p>
+<p><strong>Résultat.</strong> Regardez les cases hors diagonale : <span class="math inline">\(0{,}052\)</span> et <span class="math inline">\(0{,}029\)</span>. Elles sont presque <strong>nulles</strong>. D’une année sur l’autre, la monnaie et les prix de l’Algérie se parlent à peine. Dix points de monnaie en plus annoncent <span class="math inline">\(0{,}3\)</span> point de prix l’année suivante, avec une marge de <span class="math inline">\(1{,}6\)</span> point, en plus ou en moins. Autant dire que l’on ne voit rien.</p>
+<p>Ce que l’on voit bien, c’est la case <span class="math inline">\(0{,}813\)</span>. Une hausse des prix se <strong>prolonge</strong> d’elle-même : la moitié reste encore après trois ans et demi.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+La même matrice, sur trois époques
+</div>
+<div id="tbl-sv-epoques" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[34,22,20,24]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sv-epoques-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.2: Trois lectures
+</figcaption>
+<div aria-describedby="tbl-sv-epoques-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 22%">
+<col style="width: 20%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Époque</th>
+<th style="text-align: right;">Monnaie <span class="math inline">\(\to\)</span> prix</th>
+<th style="text-align: right;">Prix <span class="math inline">\(\to\)</span> prix</th>
+<th style="text-align: right;">Plus grand module</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1970 à 2025, sans 2001</td>
+<td style="text-align: right;"><span class="math inline">\(0{,}03\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}81\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}82\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1970 à 2000</td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}06\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}79\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}80\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2002 à 2025</td>
+<td style="text-align: right;"><span class="math inline">\(0{,}10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}44\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Source : Banque mondiale <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span> ; moindres carrés, calculs de l’auteur. Aucune des trois valeurs « monnaie <span class="math inline">\(\to\)</span> prix » ne dépasse deux fois sa marge d’erreur (écart type).</p>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Alors, la monnaie ne fait pas les prix ?</strong> Ce n’est pas ce que dit le calcul. Il dit : <strong>un an</strong> d’avance, avec <strong>une</strong> droite, on ne voit rien. L’effet peut être plus lent. Il peut passer par le dinar, ou par les importations. Et jusqu’au début des années 1990, beaucoup de prix étaient fixés par l’État : ils ne pouvaient pas répondre.</p>
+<p><strong>Ce qui a changé.</strong> Depuis 2002, une hausse des prix s’use plus vite : on garde <span class="math inline">\(41\,\%\)</span> de l’écart d’une année sur l’autre, et non plus <span class="math inline">\(80\)</span>. C’est une bonne nouvelle, si elle dure. Mais vingt-trois années, c’est peu.</p>
+<p><strong>Un piège du chapitre 2.</strong> Sur 2002–2025, les valeurs propres sont complexes. On pourrait annoncer « un cycle de dix ans ». Vous savez maintenant ce qu’il faut en penser : avec des cases aussi mal mesurées, un discriminant peut changer de signe pour un rien.</p>
+</div>
+</section>
+</section>
+<section id="sec-sv-code" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="sec-sv-code"><span class="header-section-number">4.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code refait la dispute, puis lit la matrice de l’Algérie. Le second trouve les poids, le café et le village.</p>
+<section id="en-r" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">4.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">6</span>, .<span class="dv">4</span>, .<span class="dv">3</span>, .<span class="dv">5</span>), <span class="dv">2</span>)            <span class="co"># colonne par colonne</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">0</span>), <span class="dv">2</span>, <span class="dv">5</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) x[, t <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> A <span class="sc">%*%</span> x[, t]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(x, <span class="dv">2</span>)                                  <span class="co"># le pain, puis la paie</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">eigen</span>(A)<span class="sc">$</span>values</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../code/algerie_monnaie_prix_1970_2025.csv"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(d)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">which</span>(d<span class="sc">$</span>annee[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">!=</span> <span class="dv">2001</span> <span class="sc">&amp;</span> d<span class="sc">$</span>annee[<span class="sc">-</span>n] <span class="sc">!=</span> <span class="dv">2001</span>)   <span class="co"># sans 2001</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, d<span class="sc">$</span>monnaie, d<span class="sc">$</span>prix)[<span class="sc">-</span>n, ][k, ]</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(d[<span class="sc">-</span><span class="dv">1</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>])[k, ]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">solve</span>(<span class="fu">crossprod</span>(X), <span class="fu">crossprod</span>(X, Y)))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(B, <span class="dv">3</span>)                                  <span class="co"># constante, monnaie, prix</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">eigen</span>(B[, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>])<span class="sc">$</span>values, <span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     [,1] [,2] [,3] [,4] [,5]
+[1,]    7  4.2 3.36 2.94 2.63
+[2,]    0  2.8 3.08 2.88 2.62
+[1] 0.9 0.2
+         [,1]  [,2]  [,3]
+monnaie 8.801 0.361 0.052
+prix    1.089 0.029 0.813
+[1] 0.816 0.357</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">4.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="fl">.6</span>, <span class="fl">.3</span>], [<span class="fl">.4</span>, <span class="fl">.5</span>]])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>val, L <span class="op">=</span> np.linalg.eig(A.T)                 <span class="co"># les lignes propres</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>l <span class="op">=</span> L[:, val.argmax()].real</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"poids du pain et de la paie :"</span>, np.<span class="bu">round</span>(l <span class="op">/</span> l.<span class="bu">sum</span>(), <span class="dv">3</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"4/7 et 3/7 :"</span>, <span class="bu">round</span>(<span class="dv">4</span><span class="op">/</span><span class="dv">7</span>, <span class="dv">3</span>), <span class="bu">round</span>(<span class="dv">3</span><span class="op">/</span><span class="dv">7</span>, <span class="dv">3</span>))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>c, g, h <span class="op">=</span> <span class="fl">90.</span>, <span class="fl">10.</span>, <span class="fl">.001</span>                    <span class="co"># le café et sa glacière</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10000</span>):                      <span class="co"># dix minutes</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    c, g <span class="op">=</span> c <span class="op">-</span> <span class="fl">.3</span> <span class="op">*</span> h <span class="op">*</span> (c <span class="op">-</span> g), g <span class="op">+</span> <span class="fl">.1</span> <span class="op">*</span> h <span class="op">*</span> (c <span class="op">-</span> g)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"dix minutes :"</span>, <span class="bu">round</span>(c, <span class="dv">2</span>), <span class="bu">round</span>(g, <span class="dv">2</span>))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"chaleur :"</span>, <span class="bu">round</span>(c <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> g, <span class="dv">6</span>))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> np.exp(<span class="op">-</span><span class="fl">.4</span> <span class="op">*</span> <span class="dv">10</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"formule :"</span>, <span class="bu">round</span>(<span class="dv">30</span> <span class="op">+</span> <span class="dv">60</span> <span class="op">*</span> e, <span class="dv">2</span>), <span class="bu">round</span>(<span class="dv">30</span> <span class="op">-</span> <span class="dv">20</span> <span class="op">*</span> e, <span class="dv">2</span>))</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.linalg.eigvals([[<span class="fl">1.3</span>, <span class="op">-</span><span class="fl">.8</span>], [<span class="dv">1</span>, <span class="dv">0</span>]])[<span class="dv">0</span>]    <span class="co"># le village</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>r, tour <span class="op">=</span> <span class="bu">abs</span>(v), <span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">/</span> <span class="bu">abs</span>(np.angle(v))</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"module"</span>, <span class="bu">round</span>(r, <span class="dv">3</span>), <span class="st">"; un tour :"</span>, <span class="bu">round</span>(tour, <span class="dv">1</span>), <span class="st">"ans"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>poids du pain et de la paie : [0.571 0.429]
+4/7 et 3/7 : 0.571 0.429
+dix minutes : 31.1 29.63
+chaleur : 120.0
+formule : 31.1 29.63
+module 0.894 ; un tour : 8.3 ans</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-sv-synthese" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="sec-sv-synthese"><span class="header-section-number">4.8</span> Synthèse</h2>
+<div id="tbl-sv-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[29,30,23,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sv-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.3: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-sv-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Où sont les directions faciles ?</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda^2 - T\,\lambda + D = 0\)</span></td>
+<td style="text-align: left;">deux lignes, deux colonnes</td>
+<td style="text-align: left;"><a href="#prp-sv-equation" class="quarto-xref">proposition&nbsp;<span>4.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Où est-on à la date <span class="math inline">\(t\)</span> ?</td>
+<td style="text-align: left;"><span class="math inline">\(c_1\,\lambda_1^{\,t}\,v_1 + c_2\,\lambda_2^{\,t}\,v_2\)</span></td>
+<td style="text-align: left;">deux valeurs différentes</td>
+<td style="text-align: left;"><a href="#thm-sv-solution" class="quarto-xref">théorème&nbsp;<span>4.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Qui décide ?</td>
+<td style="text-align: left;">la plus grande valeur propre, et les poids <span class="math inline">\(\ell\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(|\lambda_1| &gt; |\lambda_2|\)</span></td>
+<td style="text-align: left;"><a href="#prp-sv-decide" class="quarto-xref">proposition&nbsp;<span>4.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Et l’ordre deux ?</td>
+<td style="text-align: left;">c’est un système d’ordre un</td>
+<td style="text-align: left;">toujours</td>
+<td style="text-align: left;"><a href="#prp-sv-compagne" class="quarto-xref">proposition&nbsp;<span>4.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Et en temps continu ?</td>
+<td style="text-align: left;">on revient si <span class="math inline">\(T &lt; 0\)</span> et <span class="math inline">\(D &gt; 0\)</span></td>
+<td style="text-align: left;">deux valeurs différentes</td>
+<td style="text-align: left;"><a href="#thm-sv-continu" class="quarto-xref">théorème&nbsp;<span>4.2</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Une matrice range qui garde quoi, et qui reçoit de qui.</li>
+<li>Dans une direction propre, la matrice n’est qu’un nombre.</li>
+<li>À long terme, la plus grande valeur propre commande. On oublie qui a commencé.</li>
+<li>En temps continu, deux signes suffisent : trace négative, déterminant positif.</li>
+<li>Une matrice lue dans des données montre des habitudes, pas des causes.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> « Alors, c’est la faute de qui ? » demande Karim.</p>
+<p>Nadia a rempli une page de petits carrés. « Quatre septièmes au pain. Trois septièmes à la paie. »</p>
+<p>Yamina et Mourad se regardent.</p>
+<p>« Et la farine ? » demande Lila.</p>
+<p>Personne n’avait pensé à la farine.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Nous avons supposé des règles <strong>droites</strong> : deux fois plus de hausse, deux fois plus de réponse. La vie est souvent courbe. Un patron accepte une petite demande, et refuse une grande. Quand la règle est courbe, on ne sait plus toujours écrire la formule. Peut-on alors savoir où l’on va, <strong>sans</strong> calculer où l’on est ? Oui, avec un dessin. C’est le chapitre 5.</p>
+</section>
+<section id="sec-sv-questions" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="sec-sv-questions"><span class="header-section-number">4.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Dans une matrice, que veut dire un zéro hors de la diagonale ?</li>
+<li>Le pain monte de <span class="math inline">\(7\,\%\)</span>. Après deux ans, pourquoi ne peut-on plus dire si c’est le pain ou la paie qui a commencé ?</li>
+<li>Une matrice a pour valeurs propres <span class="math inline">\(0{,}5\)</span> et <span class="math inline">\(1{,}1\)</span>. Revient-on ?</li>
+<li>En temps continu, la trace est <span class="math inline">\(-3\)</span> et le déterminant est <span class="math inline">\(-2\)</span>. Revient-on ?</li>
+<li>Le café et la glacière finissent à <span class="math inline">\(30\)</span> degrés, et non à <span class="math inline">\(50\)</span>. Pourquoi ?</li>
+<li>Dans la matrice de l’Algérie, la case « monnaie vers prix » vaut <span class="math inline">\(0{,}03\)</span>. Que peut-on dire ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Que l’un ne reçoit rien de l’autre. S’il y en a un seul, l’influence est à sens unique.</li>
+<li>Parce que les deux départs mènent à la même direction. Seule la taille diffère, et l’on ne connaît pas la taille du choc de départ.</li>
+<li>Non. La direction <span class="math inline">\(1{,}1\)</span> grandit, et il suffit d’en avoir un petit morceau.</li>
+<li>Non : un déterminant négatif veut dire une valeur propre positive.</li>
+<li>La glacière est plus lourde à chauffer : elle compte trois fois. <span class="math inline">\((90 + 3 \times 10)/4 = 30\)</span>.</li>
+<li>Que le passé de la monnaie n’aide presque pas à prévoir les prix de l’année suivante. Pas que la monnaie est sans effet.</li>
+</ol>
+</section>
+<section id="sec-sv-exercices" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="sec-sv-exercices"><span class="header-section-number">4.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="4.10.1">
+<h3 data-number="4.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">4.10.1</span> Démontrer</h3>
+<div id="exr-sv-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.1 (Une influence à sens unique)</strong></span> Montrer que les valeurs propres de <span class="math inline">\(\begin{pmatrix} a &amp; b \\ 0 &amp; d \end{pmatrix}\)</span> sont <span class="math inline">\(a\)</span> et <span class="math inline">\(d\)</span>. Que veut dire le zéro ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(T = a + d\)</span> et <span class="math inline">\(D = a\,d\)</span> : les racines sont <span class="math inline">\(a\)</span> et <span class="math inline">\(d\)</span>. La seconde grandeur n’écoute pas la première. Le long terme se lit alors sur la diagonale.</p>
+<div id="exr-sv-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.2 (Le point fixe)</strong></span> On suppose <span class="math inline">\(x_{t+1} = A\,x_t + b\)</span>, et que <span class="math inline">\(1\)</span> n’est pas une valeur propre de <span class="math inline">\(A\)</span>. Montrer qu’il existe un seul point fixe <span class="math inline">\(x^*\)</span>, et que l’écart suit <span class="math inline">\(z_{t+1} = A\,z_t\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\((I - A)\,x^* = b\)</span>. Le déterminant de <span class="math inline">\(I - A\)</span> est <span class="math inline">\(1 - T + D\)</span> : c’est l’équation caractéristique en <span class="math inline">\(\lambda = 1\)</span>, qui n’est pas nulle. Il y a donc une solution et une seule. On soustrait : <span class="math inline">\(x_{t+1} - x^* = A\,(x_t - x^*)\)</span>.</p>
+<div id="exr-sv-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.3 (Quand on se pousse vers le haut)</strong></span> On suppose <span class="math inline">\(b &gt; 0\)</span> et <span class="math inline">\(c &gt; 0\)</span>. Montrer que les valeurs propres sont réelles et différentes, et que la plus grande a un vecteur propre dont les deux nombres sont positifs.</p>
+</div>
+<p><strong>Solution.</strong> Le discriminant est <span class="math inline">\(T^2 - 4 D = (a - d)^2 + 4\,b\,c &gt; 0\)</span>. On a <span class="math inline">\(\lambda_1 &gt; \dfrac{a + d + |a - d|}{2} \geq a\)</span>. Un vecteur propre est <span class="math inline">\((b\,;\,\lambda_1 - a)\)</span> : deux nombres positifs. Deux grandeurs qui s’entraînent ne dansent pas, et montent ensemble.</p>
+<div id="exr-sv-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.4 (Des lignes de même somme)</strong></span> La somme de chaque ligne de <span class="math inline">\(A\)</span> vaut <span class="math inline">\(s\)</span>. Montrer que <span class="math inline">\(s\)</span> est une valeur propre. Quel est le vecteur ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(A\,(1\,;\,1)\)</span> donne la somme de chaque ligne : <span class="math inline">\((s\,;\,s) = s\,(1\,;\,1)\)</span>. C’est ainsi que l’on voit <span class="math inline">\(0{,}9\)</span> dans la matrice du pain, sans calcul.</p>
+<div id="exr-sv-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.5 (La règle de Cayley)</strong></span> Montrer que <span class="math inline">\(A^2 = T\,A - D\,I\)</span>. En déduire que chaque case de <span class="math inline">\(A^t\)</span> suit une récurrence d’ordre deux.</p>
+</div>
+<p><strong>Solution.</strong> On calcule <span class="math inline">\(A^2 = \begin{pmatrix} a^2 + b c &amp; b\,(a + d) \\ c\,(a + d) &amp; d^2 + b c \end{pmatrix}\)</span>, et <span class="math inline">\(T A - D I\)</span> donne la même chose. On multiplie par <span class="math inline">\(A^t\)</span> : <span class="math inline">\(A^{t+2} = T\,A^{t+1} - D\,A^t\)</span>. C’est la règle du chapitre 2, avec <span class="math inline">\(a = T\)</span> et <span class="math inline">\(b = -D\)</span>.</p>
+<div id="exr-sv-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.6 (Une direction manque)</strong></span> Soit <span class="math inline">\(A = \begin{pmatrix} \lambda &amp; 1 \\ 0 &amp; \lambda \end{pmatrix}\)</span>. Montrer qu’il n’y a qu’une direction propre, et que <span class="math inline">\(A^t = \begin{pmatrix} \lambda^t &amp; t\,\lambda^{t-1} \\ 0 &amp; \lambda^t \end{pmatrix}\)</span> pour <span class="math inline">\(t \geq 1\)</span>. Revient-on si <span class="math inline">\(|\lambda| &lt; 1\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(A\,(x\,;\,y) = \lambda\,(x\,;\,y)\)</span> impose <span class="math inline">\(y = 0\)</span>. Par récurrence, <span class="math inline">\(A^{t+1} = A^t A\)</span> a pour case en haut à droite <span class="math inline">\(\lambda^t + t\,\lambda^{t-1}\,\lambda = (t + 1)\,\lambda^t\)</span>. On revient : <span class="math inline">\(t\,\lambda^{t-1}\)</span> tend vers zéro. Mais l’écart peut d’abord <strong>grandir</strong>.</p>
+<div id="exr-sv-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.7 (Remonter le temps)</strong></span> On suppose <span class="math inline">\(D \neq 0\)</span>. Montrer que les valeurs propres de <span class="math inline">\(A^{-1}\)</span> sont <span class="math inline">\(1/\lambda_1\)</span> et <span class="math inline">\(1/\lambda_2\)</span>. Pourquoi est-il difficile de retrouver le départ ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(A\,v = \lambda\,v\)</span> donne <span class="math inline">\(v = \lambda\,A^{-1} v\)</span>, donc <span class="math inline">\(A^{-1} v = v/\lambda\)</span>. Pour le pain, <span class="math inline">\(1/0{,}2 = 5\)</span> : en remontant d’un trimestre, une erreur de mesure sur l’écart entre le pain et la paie est multipliée par cinq.</p>
+<div id="exr-sv-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.8 (Du continu au pas à pas)</strong></span> On suppose <span class="math inline">\(\dot x = M\,x\)</span>, avec deux valeurs propres <span class="math inline">\(\mu_1 \neq \mu_2\)</span>. Montrer que <span class="math inline">\(x(t + 1) = A\,x(t)\)</span>, où <span class="math inline">\(A\)</span> a les mêmes vecteurs propres, et les valeurs propres <span class="math inline">\(e^{\mu_1}\)</span> et <span class="math inline">\(e^{\mu_2}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(x(t + 1) = c_1\,e^{\mu_1 t}\,e^{\mu_1}\,v_1 + c_2\,e^{\mu_2 t}\,e^{\mu_2}\,v_2\)</span>. La matrice qui multiplie <span class="math inline">\(v_1\)</span> par <span class="math inline">\(e^{\mu_1}\)</span> et <span class="math inline">\(v_2\)</span> par <span class="math inline">\(e^{\mu_2}\)</span> convient. C’est le dictionnaire du chapitre 3, direction par direction.</p>
+<div id="exr-sv-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.9 (Rien ne se perd)</strong></span> Les deux colonnes de <span class="math inline">\(A\)</span> ont pour somme <span class="math inline">\(1\)</span>. Montrer que <span class="math inline">\(x_t + y_t\)</span> ne change jamais, et que <span class="math inline">\(1\)</span> est une valeur propre.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\((1\,;\,1)\,A = (1\,;\,1)\)</span> : la ligne <span class="math inline">\(\ell = (1\,;\,1)\)</span> est propre, avec la valeur <span class="math inline">\(1\)</span>. Donc <span class="math inline">\(\ell\,x_{t+1} = \ell\,x_t\)</span>. C’est le cas de personnes qui changent de ville, mais que l’on ne perd pas.</p>
+</section>
+<section id="calculer" class="level3" data-number="4.10.2">
+<h3 data-number="4.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">4.10.2</span> Calculer</h3>
+<div id="exr-sv-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.10 (Partir du bon pied)</strong></span> Dans le fil rouge, on part de <span class="math inline">\((10\,;\,10)\)</span>. Calculer deux trimestres. Que remarque-t-on ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\((9\,;\,9)\)</span>, puis <span class="math inline">\((8{,}1\,;\,8{,}1)\)</span>. On est sur la direction propre : on ne tourne pas.</p>
+<div id="exr-sv-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.11 (Deux directions)</strong></span> Trouver les valeurs propres et les vecteurs propres de <span class="math inline">\(\begin{pmatrix} 0{,}5 &amp; 0{,}2 \\ 0{,}3 &amp; 0{,}4 \end{pmatrix}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(T = 0{,}9\)</span>, <span class="math inline">\(D = 0{,}14\)</span>, discriminant <span class="math inline">\(0{,}25\)</span>. <span class="math inline">\(\lambda_1 = 0{,}7\)</span>, avec <span class="math inline">\((1\,;\,1)\)</span>. <span class="math inline">\(\lambda_2 = 0{,}2\)</span>, avec <span class="math inline">\((2\,;\,-3)\)</span>.</p>
+<div id="exr-sv-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.12 (La spirale)</strong></span> Le prix prend maintenant <span class="math inline">\(50\,\%\)</span> de l’écart de la paie, au lieu de <span class="math inline">\(30\)</span>. Trouver les valeurs propres. Où finit-on en partant de <span class="math inline">\((9\,;\,0)\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(T = 1{,}1\)</span> et <span class="math inline">\(D = 0{,}1\)</span> : <span class="math inline">\(1\)</span> et <span class="math inline">\(0{,}1\)</span>. Vecteurs <span class="math inline">\((5\,;\,4)\)</span> et <span class="math inline">\((1\,;\,-1)\)</span>. On coupe : <span class="math inline">\((9\,;\,0) = 1 \times (5\,;\,4) + 4 \times (1\,;\,-1)\)</span>. On finit à <span class="math inline">\((5\,;\,4)\)</span> : la hausse ne disparaît <strong>jamais</strong>.</p>
+<div id="exr-sv-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.13 (La farine augmente toujours)</strong></span> À chaque trimestre, la farine ajoute <span class="math inline">\(0{,}8\)</span> au prix du pain. Trouver le point fixe du fil rouge.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(0{,}4\,p - 0{,}3\,w = 0{,}8\)</span> et <span class="math inline">\(-0{,}4\,p + 0{,}5\,w = 0\)</span>. On trouve <span class="math inline">\(p^* = 5\)</span> et <span class="math inline">\(w^* = 4\)</span>. Une petite poussée répétée finit par faire six fois plus sur le prix.</p>
+<div id="exr-sv-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.14 (Le village)</strong></span> Pour <span class="math inline">\(\begin{pmatrix} 1{,}3 &amp; -0{,}8 \\ 1 &amp; 0 \end{pmatrix}\)</span>, vérifier que l’on revient, avec le triangle. Trouver la durée d’un tour.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(|1{,}3| &lt; 1{,}8\)</span> et <span class="math inline">\(0{,}8 &lt; 1\)</span> : oui. <span class="math inline">\(\cos\theta = 1{,}3/(2 \times 0{,}894) = 0{,}727\)</span>, <span class="math inline">\(\theta = 43{,}4\)</span> degrés : <span class="math inline">\(8{,}3\)</span> ans.</p>
+<div id="exr-sv-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.15 (Une glacière moins froide)</strong></span> Le café est à <span class="math inline">\(60\)</span> degrés, la glacière à <span class="math inline">\(20\)</span>. Où finissent-ils ? Température du café après cinq minutes ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\((60 + 3 \times 20)/4 = 30\)</span>. <span class="math inline">\(c = 30 + 30\,e^{-0{,}4 t}\)</span>, et <span class="math inline">\(c(5) = 34{,}1\)</span> degrés.</p>
+<div id="exr-sv-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.16 (Deux boutiques qui se copient)</strong></span> Deux boutiques s’imitent : <span class="math inline">\(\dot x = -x + 2\,y\)</span> et <span class="math inline">\(\dot y = 2\,x - y\)</span>. Reviennent-elles au calme ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(T = -2\)</span>, mais <span class="math inline">\(D = 1 - 4 = -3 &lt; 0\)</span>. Non. Les valeurs propres sont <span class="math inline">\(1\)</span> et <span class="math inline">\(-3\)</span> : ensemble, elles montent sans fin.</p>
+<div id="exr-sv-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.17 (La matrice de l’Algérie)</strong></span> Avec <span class="math inline">\(T = 1{,}174\)</span> et <span class="math inline">\(D = 0{,}292\)</span>, retrouver les valeurs propres. Quelle est la demi-vie de la plus lente ?</p>
+</div>
+<p><strong>Solution.</strong> Discriminant <span class="math inline">\(1{,}378 - 1{,}168 = 0{,}210\)</span>, de racine <span class="math inline">\(0{,}458\)</span>. <span class="math inline">\(0{,}816\)</span> et <span class="math inline">\(0{,}358\)</span>. <span class="math inline">\(\ln 2/(-\ln 0{,}816) = 3{,}4\)</span> ans.</p>
+<div id="exr-sv-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.18 (Les lapins)</strong></span> Écrire la règle de Fibonacci, <span class="math inline">\(x_{t+2} = x_{t+1} + x_t\)</span>, avec une matrice. Trouver ses valeurs propres.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\)</span> : <span class="math inline">\(T = 1\)</span>, <span class="math inline">\(D = -1\)</span>. <span class="math inline">\(\dfrac{1 \pm \sqrt{5}}{2}\)</span>, soit <span class="math inline">\(1{,}618\)</span> et <span class="math inline">\(-0{,}618\)</span>. Le nombre d’or est une valeur propre.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="4.10.3">
+<h3 data-number="4.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">4.10.3</span> Sujets d’examen</h3>
+<div id="exr-sv-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.19 (Sujet A : la ville et le village)</strong></span> Chaque année, <span class="math inline">\(10\,\%\)</span> des gens de la ville partent au village, et <span class="math inline">\(20\,\%\)</span> des gens du village partent en ville. Au départ, il y a <span class="math inline">\(300\)</span> familles de chaque côté.</p>
+<ol type="1">
+<li>Écrire la matrice. Vérifier la somme de chaque colonne.</li>
+<li>Trouver les valeurs propres et les vecteurs propres.</li>
+<li>Donner la formule du nombre de familles en ville.</li>
+<li>Combien après trois ans ? À la fin ?</li>
+<li>Démontrer que le total ne change jamais.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(\begin{pmatrix} 0{,}9 &amp; 0{,}2 \\ 0{,}1 &amp; 0{,}8 \end{pmatrix}\)</span>. Chaque colonne fait <span class="math inline">\(1\)</span> : on ne perd personne.</li>
+<li><span class="math inline">\(T = 1{,}7\)</span>, <span class="math inline">\(D = 0{,}70\)</span> : <span class="math inline">\(1\)</span>, avec <span class="math inline">\((2\,;\,1)\)</span>, et <span class="math inline">\(0{,}7\)</span>, avec <span class="math inline">\((1\,;\,-1)\)</span>.</li>
+<li><span class="math inline">\((300\,;\,300) = 200\,(2\,;\,1) - 100\,(1\,;\,-1)\)</span>. En ville : <span class="math inline">\(400 - 100 \times 0{,}7^t\)</span>.</li>
+<li><span class="math inline">\(400 - 34{,}3 = 365{,}7\)</span>, soit environ <span class="math inline">\(366\)</span>. À la fin, <span class="math inline">\(400\)</span> en ville et <span class="math inline">\(200\)</span> au village.</li>
+<li><span class="math inline">\((1\,;\,1)\,A = (1\,;\,1)\)</span>, donc <span class="math inline">\(x_{t+1} + y_{t+1} = x_t + y_t\)</span>.</li>
+</ol>
+<div id="exr-sv-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.20 (Sujet B : commenter trois phrases)</strong></span> &nbsp;</p>
+<ol type="a">
+<li>« Les prix montent avant les salaires : les prix sont donc la cause. » (b) « Sur 2002–2025, les valeurs propres de l’Algérie sont complexes : il y a un cycle de dix ans. » (c) « Les deux valeurs propres sont sous <span class="math inline">\(1\)</span> : l’inflation va donc disparaître. »</li>
+</ol>
+<ol type="1">
+<li>Discuter (a), avec le coq, puis avec le pain et la paie.</li>
+<li>Discuter (b), avec le nombre d’années.</li>
+<li>Discuter (c). Vers quoi revient-on, et en combien de temps ?</li>
+<li>Que faudrait-il pour prouver que la monnaie fait monter les prix ?</li>
+<li>Démontrer le théorème de la trace et du déterminant.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li>« Avant » n’est pas « à cause de » : le coq chante avant le soleil. Et dans le fil rouge, après un an, le pain et la paie avancent au même pas : l’ordre ne se voit plus.</li>
+<li>Vingt-trois années, et des cases mal mesurées. Le signe du discriminant peut changer pour un rien. Et dix ans, c’est presque la moitié de la période : le chapitre 2 a dit de se méfier.</li>
+<li>On revient vers le <strong>point fixe</strong>, pas vers zéro. Pour l’Algérie, la règle mesurée donne environ <span class="math inline">\(8\,\%\)</span> par an sur toute la période. Et la moitié de l’écart reste encore après trois ans et demi.</li>
+<li>Une situation où la monnaie change pour une raison <strong>étrangère</strong> aux prix, et assez d’années pour voir un effet lent. La matrice seule ne suffit pas.</li>
+<li>C’est la preuve du <a href="#thm-sv-continu" class="quarto-xref">théorème&nbsp;<span>4.2</span></a>.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-AlvarezEtAl2024" class="csl-entry" role="listitem">
+Alvarez, J., Bluedorn, J., Hansen, N.-J., Huang, Y., Pugacheva, E., et Sollaci, A. (2024). <span>Wage–price Spirals: What is the Historical Evidence?</span> <em>Economica</em>, <em>91</em>(364), 1291‑1319.
+</div>
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-BernankeBlanchard2025" class="csl-entry" role="listitem">
+Bernanke, B., et Blanchard, O. (2025). <span>What Caused the US Pandemic-Era Inflation?</span> <em>American Economic Journal: Macroeconomics</em>, <em>17</em>(3), 1‑35. <a href="https://doi.org/10.1257/mac.20230195">https://doi.org/10.1257/mac.20230195</a>
+</div>
+<div id="ref-Cauchy1829" class="csl-entry" role="listitem">
+Cauchy, A.-L. (1829). <span>Sur l’équation à l’aide de laquelle on détermine les inégalités séculaires des mouvements des planètes</span>. <em>Exercices de mathématiques</em>, <em>4</em>, 140‑160.
+</div>
+<div id="ref-Cayley1858" class="csl-entry" role="listitem">
+Cayley, A. (1858). <span>A Memoir on the Theory of Matrices</span>. <em>Philosophical Transactions of the Royal Society of London</em>, <em>148</em>, 17‑37.
+</div>
+<div id="ref-FMI2007Algerie" class="csl-entry" role="listitem">
+Fonds monétaire international. (2007). <em><span>Algérie, rapport n° 07/95 : tableaux statistiques</span></em> (N° 07/95). FMI. <a href="https://www.imf.org/external/pubs/ft/scr/2007/cr0795.pdf">https://www.imf.org/external/pubs/ft/scr/2007/cr0795.pdf</a>
+</div>
+<div id="ref-Granger1969" class="csl-entry" role="listitem">
+Granger, C. W. J. (1969). <span>Investigating Causal Relations by Econometric Models and Cross-spectral Methods</span>. <em>Econometrica</em>, <em>37</em>(3), 424‑438.
+</div>
+<div id="ref-MAAeigen" class="csl-entry" role="listitem">
+Mathematical Association of America. (2026). <em><span>Math Origins : Eigenvectors and Eigenvalues</span></em>. Convergence, page consultée en 2026. <a href="https://old.maa.org/node/1307271">https://old.maa.org/node/1307271</a>
+</div>
+<div id="ref-MacTutorCauchy" class="csl-entry" role="listitem">
+O’Connor, J. J., et Robertson, E. F. (2026). <em><span>Augustin Louis Cauchy</span></em>. MacTutor, Université de St Andrews, page consultée en 2026. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/">https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/</a>
+</div>
+<div id="ref-Sims1980" class="csl-entry" role="listitem">
+Sims, C. A. (1980). <span>Macroeconomics and Reality</span>. <em>Econometrica</em>, <em>48</em>(1), 1‑48.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

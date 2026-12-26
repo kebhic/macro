@@ -1,0 +1,901 @@
+# Systèmes linéaires et valeurs propres {#sec-sv}
+
+::: {.epigraphe}
+« Quand deux personnes se poussent assez longtemps, on ne sait plus qui a commencé. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le pain et la paie {#ouverture-sv .unnumbered}
+
+La farine a augmenté. Yamina a donc monté le prix du pain de $7\,\%$.
+
+Son frère Mourad travaille maintenant au four. Trois mois plus tard, il vient la voir. « Le pain est cher. Tout est cher. Il faut augmenter ma paie. »
+
+Elle l'augmente. Mais la paie, c'est la moitié du coût d'un pain. Alors elle augmente encore le pain. Alors Mourad revient.
+
+Karim les écoute se disputer. « C'est la faute de ta paie », dit Yamina. « C'est la faute de ton pain », dit Mourad.
+
+> **Les prix poussent les salaires, et les salaires poussent les prix. Lequel des deux décide ?**
+
+La réponse courte : ni l'un, ni l'autre. Après quelques mois, les deux avancent **ensemble**, au même pas, dans une direction qu'aucun n'a choisie. Cette direction et ce pas sont cachés dans quatre nombres, rangés dans un petit carré : une **matrice**. Ce chapitre apprend à les lire.
+
+::: {.enonce titre="Le fil rouge"}
+**Le pain et la paie.** On note $p$ l'écart du prix du pain, et $w$ l'écart de la paie, en pour cent, avec ce qu'ils auraient été sans la farine. À chaque trimestre :
+
+- le prix garde $60\,\%$ de son écart, et prend $30\,\%$ de celui de la paie ;
+- la paie garde $50\,\%$ de son écart, et prend $40\,\%$ de celui du prix.
+
+Au départ, $p_0 = 7$ et $w_0 = 0$.
+
+**Le café dans la glacière.** Un café à $90$ degrés, dans une petite boîte fermée à $10$ degrés. Il refroidit. Mais la boîte, elle, se réchauffe.
+
+Ces nombres sont **fictifs**. La @sec-sv-algerie emploie la monnaie et les prix de l'Algérie, de 1970 à 2025.
+:::
+
+**Ce que l'on sait déjà.** Une grandeur seule revient si $a$ est entre $-1$ et $1$ (chapitre 1), ou si $a$ est négatif en temps continu (chapitre 3). Seule et sans retard, elle ne danse pas. Avec deux années de mémoire, elle peut danser (chapitre 2).
+
+**Les moyens du chapitre.** Des tableaux de deux lignes et deux colonnes, et une équation du second degré.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-sv-carte donne le plan.
+
+::: {#fig-sv-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faTh\\[2pt]
+        \textbf{\ref*{sec-sv-matrice} La matrice}\\ deux règles\\ en une seule};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faLocationArrow\\[2pt]
+        \textbf{\ref*{sec-sv-propres} Tout droit}\\ les directions\\ faciles};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-sv-decide} Qui décide ?}\\ le plus lent,\\ et des poids};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faSyncAlt\\[2pt]
+        \textbf{\ref*{sec-sv-tourner} Tourner}\\ le village,\\ vu de haut};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faMugHot\\[2pt]
+        \textbf{\ref*{sec-sv-continu} Sans arrêt}\\ le café et\\ sa glacière};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faCoins\\[2pt]
+        \textbf{\ref*{sec-sv-algerie} Algérie}\\ la monnaie\\ et les prix};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-sv-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-sv-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'une dispute à une matrice.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1829" lieu="Paris"}
+Augustin-Louis Cauchy étudie les planètes. Elles se tirent toutes les unes les autres. Pour savoir où elles vont, il cherche des **nombres cachés** dans un tableau [@Cauchy1829].
+:::
+
+::: {.jalon an="1858" lieu="Londres"}
+Arthur Cayley, avocat puis mathématicien, traite le tableau comme un seul objet. On peut l'additionner, le **multiplier** [@Cayley1858].
+:::
+
+::: {.jalon an="1904" lieu="Göttingen"}
+David Hilbert donne aux nombres cachés un nom allemand, *Eigenwerte* : les valeurs **propres** [@MAAeigen].
+:::
+
+::: {.jalon an="1969" lieu="Nottingham"}
+Clive Granger propose un test pour deux séries : le passé de l'une aide-t-il à **prévoir** l'autre [@Granger1969] ?
+:::
+
+::: {.jalon an="1980" lieu="Minneapolis"}
+Christopher Sims propose de laisser toutes les grandeurs se pousser, et de lire la **matrice** dans les données [@Sims1980].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## La matrice : deux règles en une seule {#sec-sv-matrice}
+
+### Ranger quatre nombres
+
+Voici les deux règles du fil rouge :
+$$p_{t+1} = 0{,}6\,p_t + 0{,}3\,w_t, \qquad w_{t+1} = 0{,}4\,p_t + 0{,}5\,w_t .$$
+On range les écarts dans une colonne, et les quatre nombres dans un carré :
+$$\underbrace{\begin{pmatrix} p_{t+1} \\ w_{t+1} \end{pmatrix}}_{x_{t+1}} = \underbrace{\begin{pmatrix} 0{,}6 & 0{,}3 \\ 0{,}4 & 0{,}5 \end{pmatrix}}_{A}\; \underbrace{\begin{pmatrix} p_t \\ w_t \end{pmatrix}}_{x_t} .$$
+Pour multiplier, on pose la **ligne** sur la **colonne** : première ligne, $0{,}6 \times p_t + 0{,}3 \times w_t$. Deuxième ligne, $0{,}4 \times p_t + 0{,}5 \times w_t$. C'est tout.
+
+Chaque case a un sens. Sur la **diagonale**, ce que chacun garde de lui-même. **Hors** de la diagonale, ce qu'il reçoit de l'autre.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#def-sv-systeme}
+## Système linéaire
+
+Un **système linéaire** est une règle de la forme $x_{t+1} = A\,x_t$, où $x_t$ est une colonne de deux nombres et $A$ une matrice de deux lignes et deux colonnes. En partant de $x_0$, on trouve $x_t = A^t\,x_0$.
+:::
+
+S'il y a en plus une colonne fixe $b$, on fait comme au chapitre 1 : on cherche le point fixe, et l'on suit l'**écart**. L'exercice sur le point fixe le montre.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-sv-main}
+## La dispute, trimestre par trimestre
+
+(Le fil rouge.) Partir de $(7\,;\,0)$. Calculer quatre trimestres.
+:::
+
+**Résolution.** Premier trimestre : $0{,}6 \times 7 + 0{,}3 \times 0 = 4{,}2$, et $0{,}4 \times 7 + 0{,}5 \times 0 = 2{,}8$. Deuxième : $0{,}6 \times 4{,}2 + 0{,}3 \times 2{,}8 = 3{,}36$, et $0{,}4 \times 4{,}2 + 0{,}5 \times 2{,}8 = 3{,}08$. On continue.
+
+| Trimestre | $0$ | $1$ | $2$ | $3$ | $4$ |
+|:--|--:|--:|--:|--:|--:|
+| Le pain, $p$ | $7$ | $4{,}20$ | $3{,}36$ | $2{,}94$ | $2{,}63$ |
+| La paie, $w$ | $0$ | $2{,}80$ | $3{,}08$ | $2{,}88$ | $2{,}62$ |
+
+: Le pain et la paie {#tbl-sv-main tbl-colwidths="[25,15,15,15,15,15]"}
+
+**Résultat.** La paie part de zéro, et rattrape le pain. Après un an, les deux écarts sont presque **égaux**. Ensuite, ils baissent ensemble, d'environ $10\,\%$ par trimestre (@fig-sv-temps). Personne n'a demandé cela. D'où viennent cette égalité et ces $10\,\%$ ?
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-sv-temps fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.15cm, y=0.6cm, font=\small]
+  \foreach \v in {2,4,6} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (8,\v); \node[left] at (0,\v) {$\v$};}
+  \draw[axe] (0,0) -- (8.5,0) node[right] {trimestres}; \draw[axe] (0,0) -- (0,7.6) node[right, xshift=1mm] {écart, en \%};
+  \foreach \x in {0,...,8} \node[below] at (\x,0) {$\x$};
+  \draw[bleuA, line width=1.3pt] (0.000,7.000) -- (1.000,4.200) -- (2.000,3.360) -- (3.000,2.940) -- (4.000,2.629) -- (5.000,2.363) -- (6.000,2.126) -- (7.000,1.913) -- (8.000,1.722); \foreach \x/\y in {0.000/7.000,1.000/4.200,2.000/3.360,3.000/2.940,4.000/2.629,5.000/2.363,6.000/2.126,7.000/1.913,8.000/1.722} \fill[bleuA] (\x,\y) circle (2pt);
+  \draw[orangeA, line width=1.3pt] (0.000,0.000) -- (1.000,2.800) -- (2.000,3.080) -- (3.000,2.884) -- (4.000,2.618) -- (5.000,2.361) -- (6.000,2.126) -- (7.000,1.913) -- (8.000,1.722); \foreach \x/\y in {0.000/0.000,1.000/2.800,2.000/3.080,3.000/2.884,4.000/2.618,5.000/2.361,6.000/2.126,7.000/1.913,8.000/1.722} \fill[orangeA] (\x,\y) circle (2pt);
+  \node[bleuA, right] at (0.55,5.5) {le pain}; \node[orangeA, right] at (0.75,1.6) {la paie};
+\end{tikzpicture}
+```
+
+Le pain et la paie. Après un an, on ne les distingue plus.
+
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Tout droit : les directions faciles {#sec-sv-propres}
+
+### Le cas où rien ne tourne
+
+En général, une matrice fait deux choses à la fois : elle change la **longueur** d'une colonne, et elle la fait **tourner**. C'est ce qui rend $A^t$ pénible à calculer. Mais il existe parfois des directions qu'elle ne tourne pas. Essayons $(1\,;\,1)$ :
+$$\begin{pmatrix} 0{,}6 & 0{,}3 \\ 0{,}4 & 0{,}5 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 0{,}9 \\ 0{,}9 \end{pmatrix} = 0{,}9 \times \begin{pmatrix} 1 \\ 1 \end{pmatrix} .$$
+La colonne n'a pas tourné. Elle a seulement perdu $10\,\%$. Voilà nos $10\,\%$ !
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#def-sv-propre}
+## Valeur propre, vecteur propre
+
+Si $A\,v = \lambda\,v$, avec $v$ non nul, le nombre $\lambda$ est une **valeur propre** de $A$, et $v$ est un **vecteur propre**. Dans la direction $v$, la matrice se conduit comme un simple nombre.
+:::
+
+Dans cette direction, on est revenu au chapitre 1 : $A^t\,v = \lambda^t\,v$. Reste à trouver ces directions.
+
+```{=latex}
+\needspace{27\baselineskip}
+```
+
+::: {#prp-sv-equation}
+## L'équation qui les trouve
+
+Soit $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$. On appelle **trace** la somme $T = a + d$, et **déterminant** le nombre $D = a\,d - b\,c$. Les valeurs propres de $A$ sont les solutions de
+$$\lambda^2 - T\,\lambda + D = 0 .$$
+Leur somme est $T$, et leur produit est $D$.
+:::
+
+::: {.proof}
+On cherche $v = (x\,;\,y)$ non nul avec $(a - \lambda)\,x + b\,y = 0$ et $c\,x + (d - \lambda)\,y = 0$. On multiplie la première ligne par $d - \lambda$, la seconde par $b$, et l'on soustrait : $\bigl[(a - \lambda)(d - \lambda) - b\,c\bigr]\,x = 0$. On fait de même pour $y$. Comme $x$ et $y$ ne sont pas tous deux nuls, le crochet est **nul**. En développant, on lit $\lambda^2 - (a + d)\,\lambda + a\,d - b\,c = 0$.
+
+Dans l'autre sens, si le crochet est nul, les deux lignes sont proportionnelles : on n'a plus qu'une équation pour deux inconnues, et il y a donc une solution non nulle. Somme et produit : ce sont ceux des racines d'une équation du second degré.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#exm-sv-propres}
+## Les deux directions de la dispute
+
+(Le fil rouge.) Trouver les valeurs propres et les vecteurs propres.
+:::
+
+**Résolution.** $T = 0{,}6 + 0{,}5 = 1{,}1$ et $D = 0{,}6 \times 0{,}5 - 0{,}3 \times 0{,}4 = 0{,}18$. Le discriminant est $1{,}21 - 0{,}72 = 0{,}49$, dont la racine est $0{,}7$. Donc
+$$\lambda_1 = \frac{1{,}1 + 0{,}7}{2} = 0{,}9, \qquad \lambda_2 = \frac{1{,}1 - 0{,}7}{2} = 0{,}2 .$$
+Pour $0{,}9$ : $-0{,}3\,x + 0{,}3\,y = 0$, donc $v_1 = (1\,;\,1)$. Pour $0{,}2$ : $0{,}4\,x + 0{,}3\,y = 0$, donc $v_2 = (3\,;\,-4)$.
+
+**Résultat.** Il y a deux directions. Dans la première, le pain et la paie montent **ensemble** : cet écart s'use lentement. Dans la seconde, ils sont **opposés** : cet écart fond en un instant, de $80\,\%$ par trimestre.
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {#thm-sv-solution}
+## La formule complète
+
+Si $A$ a deux valeurs propres différentes, $\lambda_1$ et $\lambda_2$, de vecteurs propres $v_1$ et $v_2$, alors tout départ s'écrit $x_0 = c_1\,v_1 + c_2\,v_2$, d'une seule façon, et
+$$x_t = c_1\,\lambda_1^{\,t}\,v_1 + c_2\,\lambda_2^{\,t}\,v_2 .$$
+On revient à zéro, d'où que l'on parte, si et seulement si $|\lambda_1| < 1$ **et** $|\lambda_2| < 1$.
+:::
+
+::: {.proof}
+*Découper le départ.* Les deux vecteurs ne sont pas sur la même droite : si $v_2 = k\,v_1$, alors $A\,v_2 = \lambda_1\,v_2$, et l'on aurait $\lambda_1 = \lambda_2$. Deux vecteurs qui ne sont pas alignés suffisent pour écrire toute colonne, d'une seule façon.
+
+*Avancer.* On applique $A$ : $A\,x_0 = c_1\,\lambda_1\,v_1 + c_2\,\lambda_2\,v_2$. Chaque morceau reste sur sa droite. On recommence $t$ fois.
+
+*Revenir.* Si les deux modules sont sous $1$, les deux morceaux fondent. Si $|\lambda_1| \geq 1$, on part de $v_1$ : alors $x_t = \lambda_1^{\,t}\,v_1$ ne s'éteint pas. La preuve vaut aussi pour des nombres complexes.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#exm-sv-formule}
+## Le départ, coupé en deux
+
+(Le fil rouge.) Écrire $(7\,;\,0)$ avec les deux directions, puis donner $p_t$ et $w_t$.
+:::
+
+**Résolution.** On veut $c_1 + 3\,c_2 = 7$ et $c_1 - 4\,c_2 = 0$. On trouve $c_2 = 1$ et $c_1 = 4$. Donc
+$$p_t = 4 \times 0{,}9^t + 3 \times 0{,}2^t, \qquad w_t = 4 \times 0{,}9^t - 4 \times 0{,}2^t .$$
+
+**Résultat.** Au trimestre $4$ : $4 \times 0{,}6561 + 3 \times 0{,}0016 = 2{,}63$. C'est le tableau. Le second morceau a presque disparu : il ne reste que $4 \times 0{,}9^t$, pour le pain **comme** pour la paie.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Qui décide ? Le plus lent, et des poids {#sec-sv-decide}
+
+### On oublie qui a commencé
+
+Et si la paie avait commencé ? On part de $(0\,;\,7)$. On trouve $c_1 = 3$ et $c_2 = -1$ : $p_t = 3 \times 0{,}9^t - 3 \times 0{,}2^t$, et $w_t = 3 \times 0{,}9^t + 4 \times 0{,}2^t$. Après un an, le pain et la paie sont de nouveau **égaux**, et baissent de nouveau de $10\,\%$. La seule trace du départ est un nombre : $4$ si le pain a commencé, $3$ si c'est la paie.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#prp-sv-decide}
+## Le plus lent commande
+
+On suppose $|\lambda_1| > |\lambda_2|$ et $c_1 \neq 0$.
+
+1. Quand $t$ grandit, $x_t / \lambda_1^{\,t}$ tend vers $c_1\,v_1$ : la direction finale est $v_1$, d'où que l'on parte.
+2. Il existe une ligne $\ell = (\ell_1\,;\,\ell_2)$ avec $\ell A = \lambda_1\,\ell$. La grandeur $\ell_1\,x + \ell_2\,y$ est multipliée par $\lambda_1$ **exactement**, à chaque pas, et $c_1 = \dfrac{\ell\,x_0}{\ell\,v_1}$.
+:::
+
+::: {.proof}
+*Point 1.* On divise la formule par $\lambda_1^{\,t}$ : il reste $c_1\,v_1 + c_2\,(\lambda_2/\lambda_1)^t\,v_2$, et le second terme tend vers zéro.
+
+*Point 2.* La matrice où l'on échange lignes et colonnes a la même trace et le même déterminant, donc les mêmes valeurs propres : $\ell$ existe. Alors $\ell\,x_{t+1} = \ell A\,x_t = \lambda_1\,\ell\,x_t$. Enfin, $\ell A\,v_2$ vaut à la fois $\lambda_1\,\ell\,v_2$ et $\lambda_2\,\ell\,v_2$ : donc $\ell\,v_2 = 0$. On applique $\ell$ à $x_0 = c_1\,v_1 + c_2\,v_2$, et il reste $\ell\,x_0 = c_1\,\ell\,v_1$. Ce dernier nombre n'est pas nul : sinon, $\ell$ donnerait zéro sur $v_1$ et sur $v_2$, donc partout.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-sv-poids}
+## Quatre contre trois
+
+(Le fil rouge.) Trouver $\ell$. Qui pèse le plus, du pain ou de la paie ?
+:::
+
+**Résolution.** On essaie $\ell = (4\,;\,3)$ : $4 \times 0{,}6 + 3 \times 0{,}4 = 3{,}6$ et $4 \times 0{,}3 + 3 \times 0{,}5 = 2{,}7$. C'est bien $0{,}9 \times (4\,;\,3)$. Et $\ell\,v_1 = 7$, donc $c_1 = \dfrac{4\,p_0 + 3\,w_0}{7}$.
+
+**Résultat.** À long terme, un point de hausse du pain compte pour $4/7$, et un point de hausse de la paie pour $3/7$. Le pain pèse un peu plus, mais **aucun** ne décide seul. La vraie réponse à la dispute est une moyenne.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-sv-plan fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.82cm, y=0.62cm, font=\small]
+  \draw[axe] (-0.4,0) -- (8.2,0) node[right] {le pain}; \draw[axe] (0,-0.4) -- (0,7.8) node[right, xshift=1mm] {la paie};
+  \foreach \v in {2,4,6} {\node[below] at (\v,0) {$\v$}; \node[left] at (0,\v) {$\v$};}
+  \draw[bleuA, line width=1pt, dashed] (0,0) -- (6.4,6.4) node[right] {direction $v_1$, valeur $0{,}9$};
+  \draw[orangeA, line width=1.2pt] (7.000,0.000) -- (4.200,2.800) -- (3.360,3.080) -- (2.940,2.884) -- (2.629,2.618) -- (2.363,2.361) -- (2.126,2.126) -- (1.913,1.913) -- (1.722,1.722); \foreach \x/\y in {7.000/0.000,4.200/2.800,3.360/3.080,2.940/2.884,2.629/2.618,2.363/2.361,2.126/2.126,1.913/1.913,1.722/1.722} \fill[orangeA] (\x,\y) circle (2pt);
+  \draw[tealA, line width=1.2pt] (0.000,7.000) -- (2.100,3.500) -- (2.310,2.590) -- (2.163,2.219) -- (1.963,1.975) -- (1.771,1.773) -- (1.594,1.595) -- (1.435,1.435) -- (1.291,1.291); \foreach \x/\y in {0.000/7.000,2.100/3.500,2.310/2.590,2.163/2.219,1.963/1.975,1.771/1.773,1.594/1.595,1.435/1.435,1.291/1.291} \fill[tealA] (\x,\y) circle (2pt);
+  \node[orangeA, right] at (5.3,2.1) {le pain a commencé}; \node[tealA, right] at (0.35,6.9) {la paie a commencé};
+\end{tikzpicture}
+```
+
+Deux départs, une seule route. Chaque point est un trimestre. Le système court d'abord vers la droite bleue, puis la suit lentement.
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {.interpretation}
+**Pour Yamina et Mourad.** Ils ont tous les deux raison sur le premier trimestre. Ensuite, la question « qui a commencé ? » n'a plus de réponse dans les chiffres. On ne la verra plus jamais.
+
+**Pour celui qui veut agir.** On n'arrête pas cette histoire en trouvant un coupable. On l'arrête en changeant une **case** de la matrice. Si la paie ne prenait que $20\,\%$ de la hausse du pain au lieu de $40\,\%$, la valeur $0{,}9$ tomberait à $0{,}8$.
+
+**La limite.** Si les cases hors diagonale grandissent, $\lambda_1$ peut atteindre $1$. Alors la hausse ne meurt plus : c'est la **spirale**. Un exercice en construit une.
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {.vivante titre="A-t-on vraiment vu des spirales ?"}
+**La peur.** Quand les prix ont monté dans le monde, après 2020, beaucoup ont craint la spirale : les prix, puis les salaires, puis les prix, sans fin.
+
+**L'enquête.** Six économistes du FMI ont cherché, dans beaucoup de pays riches et depuis les années 1960, les moments où les prix et les salaires avaient accéléré ensemble pendant au moins un an.
+
+**Ce qu'ils trouvent.** En général, cela n'a pas continué à accélérer. L'inflation a fini par baisser, et les salaires ont rattrapé leur retard doucement. Dans nos mots : la plus grande valeur propre était **plus petite que un**.
+
+**Aux États-Unis.** Ben Bernanke et Olivier Blanchard ont écrit un petit système de prix, de salaires et d'attentes. La poussée de 2021 est venue surtout des prix eux-mêmes, et non des salaires. Mais une hausse née dans les salaires dure plus longtemps.
+
+**Ce qui se discute.** Ces études parlent de pays riches. Elles ne disent rien de l'Algérie.
+
+::: {.plusloin}
+Voir @AlvarezEtAl2024 et @BernankeBlanchard2025.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Tourner : le village, vu de haut {#sec-sv-tourner}
+
+### L'ordre deux était un système
+
+Au chapitre 2, les ventes du village suivaient $x_{t+2} = 1{,}3\,x_{t+1} - 0{,}8\,x_t$. Une seule grandeur, mais deux mémoires. Mettons les deux mémoires dans une colonne.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#prp-sv-compagne}
+## Une règle d'ordre deux est un système d'ordre un
+
+La règle $x_{t+2} = a\,x_{t+1} + b\,x_t$ s'écrit
+$$\begin{pmatrix} x_{t+2} \\ x_{t+1} \end{pmatrix} = \begin{pmatrix} a & b \\ 1 & 0 \end{pmatrix} \begin{pmatrix} x_{t+1} \\ x_t \end{pmatrix} .$$
+Les valeurs propres de cette matrice sont les racines $r_1$ et $r_2$ du chapitre 2.
+:::
+
+::: {.proof}
+La première ligne est la règle. La seconde dit que $x_{t+1} = x_{t+1}$. La trace est $a$, et le déterminant est $a \times 0 - b \times 1 = -b$. L'équation de la @prp-sv-equation devient $\lambda^2 - a\,\lambda - b = 0$, c'est-à-dire $\lambda^2 = a\,\lambda + b$ : exactement celle du chapitre 2.
+:::
+
+Tout le chapitre 2 tient donc dans une matrice. Pour le village, $T = 1{,}3$ et $D = 0{,}8$. Le discriminant est négatif : les deux valeurs propres sont **complexes**, de module $\sqrt{D} = 0{,}894$. Il n'y a pas de direction qui ne tourne pas. Tout tourne.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-sv-spirale fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.030cm, y=0.022cm, font=\small]
+  \draw[axe] (-105,0) -- (155,0) node[right] {cette année}; \draw[axe] (0,-105) -- (0,160) node[right, xshift=1mm] {l'an prochain};
+  \draw[violetA, line width=1.2pt] (100.000,130.000) -- (130.000,89.000) -- (89.000,11.700) -- (11.700,-55.990) -- (-55.990,-82.147) -- (-82.147,-61.999) -- (-61.999,-14.881) -- (-14.881,30.254) -- (30.254,51.235) -- (51.235,42.402) -- (42.402,14.135) -- (14.135,-15.546) -- (-15.546,-31.518) -- (-31.518,-28.537) -- (-28.537,-11.883) -- (-11.883,7.381) -- (7.381,19.102) -- (19.102,18.928) -- (18.928,9.324) -- (9.324,-3.021) -- (-3.021,-11.386) -- (-11.386,-12.386) -- (-12.386,-6.992); \foreach \x/\y in {100.000/130.000,130.000/89.000,89.000/11.700,11.700/-55.990,-55.990/-82.147,-82.147/-61.999,-61.999/-14.881,-14.881/30.254,30.254/51.235,51.235/42.402,42.402/14.135,14.135/-15.546,-15.546/-31.518,-31.518/-28.537,-28.537/-11.883,-11.883/7.381,7.381/19.102,19.102/18.928,18.928/9.324,9.324/-3.021,-3.021/-11.386,-11.386/-12.386,-12.386/-6.992} \fill[violetA] (\x,\y) circle (1.8pt);
+  \node[violetA, above right] at (100,130) {la route};
+\end{tikzpicture}
+```
+
+Le village du chapitre 2, vu de haut. Chaque point est une année. Un tour dure huit ans, et chaque tour est plus petit que le précédent.
+
+:::
+
+Le triangle du chapitre 2 vaut donc pour **toutes** les matrices de deux lignes, si l'on remplace $a$ par $T$ et $b$ par $-D$ : on revient si et seulement si $|T| < 1 + D$ et $D < 1$.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {.portrait nom="Augustin-Louis Cauchy" dates="1789–1857" lieux="Paris, Turin, Prague" initiales="AC" image="images/portraits/cauchy.jpg" index="Cauchy, Augustin-Louis"}
+**L'enfant de la Révolution.** Il naît à Paris un mois après la prise de la Bastille. Son père a peur, et cache la famille dans un village, Arcueil. Plus tard, Laplace et Lagrange viennent à la maison. Lagrange conseille à l'enfant d'apprendre d'abord les **langues**.
+
+**L'ingénieur.** À vingt et un ans, il construit un port à Cherbourg, pour la flotte de Napoléon.
+
+**L'exil.** En 1830, le roi change. On demande à Cauchy de jurer fidélité au nouveau. Il refuse, perd ses postes, et part. Il enseigne à Turin. À Prague, il donne des leçons au petit-fils du roi chassé. L'élève s'ennuie.
+
+**L'œuvre.** Il écrit $789$ articles. Ses collègues le trouvent difficile. Le jeune Abel le dit fou, puis ajoute que lui seul sait comment on doit faire des mathématiques.
+
+**Lien avec le chapitre.** En 1829, il cherche où vont les planètes, qui se tirent les unes les autres. L'équation de la @prp-sv-equation porte encore le nom qu'il lui a donné : l'équation **caractéristique**.
+
+::: {.plusloin}
+Voir @Cauchy1829 ; sur sa vie, @MacTutorCauchy ; sur les mots, @MAAeigen.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Sans arrêt : le café et sa glacière {#sec-sv-continu}
+
+### Deux vitesses
+
+Au chapitre 3, la pièce restait à $20$ degrés. Une pièce est grande. Mais mettons le café dans une petite glacière fermée. Le café la réchauffe. Les deux grandeurs se répondent. On écrit donc deux **vitesses**, et une matrice :
+$$\dot x = A\,x .$$
+Dans une direction propre, $\dot x = \lambda\,x$, et le chapitre 3 donne $e^{\lambda t}$. Avec deux valeurs propres différentes, $x(t) = c_1\,e^{\lambda_1 t}\,v_1 + c_2\,e^{\lambda_2 t}\,v_2$ : la même formule, avec $e^{\lambda t}$ à la place de $\lambda^t$.
+
+```{=latex}
+\needspace{27\baselineskip}
+```
+
+::: {#thm-sv-continu}
+## Trace négative, déterminant positif
+
+On suppose les deux valeurs propres différentes. Les solutions de $\dot x = A\,x$ reviennent toutes à zéro si et seulement si
+$$T < 0 \quad \text{et} \quad D > 0 .$$
+:::
+
+::: {.proof}
+On revient si et seulement si les deux exponentielles s'éteignent, c'est-à-dire si la partie réelle de chaque valeur propre est négative.
+
+*Racines réelles.* Si les deux sont négatives, leur somme $T$ est négative et leur produit $D$ est positif. Dans l'autre sens, si $D > 0$, elles ont le même signe, et si $T < 0$, ce signe est moins.
+
+*Racines complexes.* Elles s'écrivent $\alpha \pm i\,\beta$, avec $\beta \neq 0$. Leur somme est $T = 2\,\alpha$ : on revient si et seulement si $T < 0$. Leur produit est $D = \alpha^2 + \beta^2$, qui est toujours positif : la seconde condition est vraie d'elle-même.
+:::
+
+Deux nombres, deux signes. On n'a même pas besoin de calculer les valeurs propres.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#exm-sv-glaciere}
+## Où finit le café ?
+
+(Le fil rouge.) On note $c$ le café et $g$ la glacière. On mesure $\dot c = -0{,}3\,(c - g)$ et $\dot g = 0{,}1\,(c - g)$, par minute. Départ : $(90\,;\,10)$. Où vont-ils ?
+:::
+
+**Résolution.** $A = \begin{pmatrix} -0{,}3 & 0{,}3 \\ 0{,}1 & -0{,}1 \end{pmatrix}$. $T = -0{,}4$ et $D = 0{,}03 - 0{,}03 = 0$. Les valeurs propres sont $0$ et $-0{,}4$, de vecteurs $(1\,;\,1)$ et $(3\,;\,-1)$. On coupe le départ : $(90\,;\,10) = 30\,(1\,;\,1) + 20\,(3\,;\,-1)$. Donc
+$$c(t) = 30 + 60\,e^{-0{,}4 t}, \qquad g(t) = 30 - 20\,e^{-0{,}4 t} .$$
+
+**Résultat.** Ils finissent tous les deux à $30$ degrés. Le déterminant est **nul** : on ne revient pas à zéro, on s'arrête en route. La ligne $\ell = (1\,;\,3)$ dit où : la grandeur $c + 3\,g$ ne bouge **jamais**. Elle vaut $90 + 30 = 120$ au début, et $4 \times 30 = 120$ à la fin. C'est la chaleur. Elle change de place, mais ne se perd pas.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+## Application : la monnaie et les prix {#sec-sv-algerie}
+
+### Avant de calculer : un coq et le soleil
+
+::: {.critique titre="« Avant » ne veut pas dire « à cause de »"}
+**Le coq.** Chaque matin, le coq chante. Puis le soleil se lève. Si l'on met les deux séries dans une matrice, le coq **aide à prévoir** le soleil. Pourtant, on peut manger le coq : le soleil se lèvera.
+
+**Ce que dit Granger.** Son test demande une chose précise : le passé de l'une aide-t-il à prévoir l'autre ? Il a appelé cela « cause ». Le mot est plus grand que le test.
+
+**Ce que dit Sims.** Il propose d'écrire toutes les grandeurs ensemble, sans choisir d'avance laquelle pousse. C'est honnête. Mais la matrice que l'on trouve décrit des **habitudes**, pas des mains qui poussent.
+
+**La règle.** Une case hors diagonale qui n'est pas nulle : « le passé de l'un aide à prévoir l'autre ». Rien de plus.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Lire la matrice de l'Algérie
+
+On prend deux séries, de 1970 à 2025 [@WDI2026] : la croissance de la monnaie $m$ (les billets et les dépôts), et la hausse des prix $\pi$, en pour cent par an.
+
+::: {#fig-sv-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.20cm, y=0.085cm, font=\small]
+  \foreach \v in {0,10,20,30,40,50} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (55,\v); \node[left] at (0,\v) {$\v$};}
+  \foreach \x/\t in {0/1970,10/1980,20/1990,30/2000,40/2010,50/2020} \node[below] at (\x,-2) {\t};
+  \draw[orA, line width=1.2pt] (0.000,12.510) -- (1.000,6.500) -- (2.000,30.260) -- (3.000,12.260) -- (4.000,26.560) -- (5.000,30.960) -- (6.000,29.200) -- (7.000,19.140) -- (8.000,29.850) -- (9.000,18.130) -- (10.000,17.380) -- (11.000,16.690) -- (12.000,26.330) -- (13.000,20.330) -- (14.000,17.350) -- (15.000,14.970) -- (16.000,1.410) -- (17.000,13.600) -- (18.000,13.600) -- (19.000,5.180) -- (20.000,11.420) -- (21.000,20.800) -- (22.000,31.270) -- (23.000,7.300) -- (24.000,15.700) -- (25.000,9.460) -- (26.000,14.640) -- (27.000,18.260) -- (28.000,19.570) -- (29.000,13.950) -- (30.000,14.130) -- (31.000,54.050) -- (32.000,18.050) -- (33.000,16.310) -- (34.000,10.450) -- (35.000,11.690) -- (36.000,19.640) -- (37.000,23.090) -- (38.000,16.040) -- (39.000,4.840) -- (40.000,13.550) -- (41.000,19.910) -- (42.000,10.940) -- (43.000,8.410) -- (44.000,14.420) -- (45.000,0.300) -- (46.000,0.820) -- (47.000,8.380) -- (48.000,11.100) -- (49.000,-0.760) -- (50.000,7.450) -- (51.000,13.180) -- (52.000,14.330) -- (53.000,5.990) -- (54.000,9.030) -- (55.000,7.000);
+  \draw[rougeA, line width=1.5pt] (0.000,6.600) -- (1.000,2.630) -- (2.000,3.660) -- (3.000,6.170) -- (4.000,4.700) -- (5.000,8.230) -- (6.000,9.430) -- (7.000,11.990) -- (8.000,17.520) -- (9.000,11.350) -- (10.000,9.520) -- (11.000,14.650) -- (12.000,6.540) -- (13.000,5.970) -- (14.000,8.120) -- (15.000,10.480) -- (16.000,12.370) -- (17.000,7.440) -- (18.000,5.910) -- (19.000,9.300) -- (20.000,16.650) -- (21.000,25.890) -- (22.000,31.670) -- (23.000,20.540) -- (24.000,29.050) -- (25.000,29.780) -- (26.000,18.680) -- (27.000,5.730) -- (28.000,4.950) -- (29.000,2.650) -- (30.000,0.340) -- (31.000,4.230) -- (32.000,1.420) -- (33.000,4.270) -- (34.000,3.960) -- (35.000,1.380) -- (36.000,2.310) -- (37.000,3.680) -- (38.000,4.860) -- (39.000,5.740) -- (40.000,3.910) -- (41.000,4.520) -- (42.000,8.890) -- (43.000,3.250) -- (44.000,2.920) -- (45.000,4.780) -- (46.000,6.400) -- (47.000,5.590) -- (48.000,4.270) -- (49.000,1.950) -- (50.000,2.420) -- (51.000,7.230) -- (52.000,9.270) -- (53.000,9.320) -- (54.000,4.050) -- (55.000,1.420);
+  \node[orA, right] at (31.6,51) {2001 : la mesure a changé}; \node[rougeA, left] at (20.6,27) {les prix}; \node[orA, left] at (12.4,33) {la monnaie};
+\end{tikzpicture}
+```
+
+La monnaie et les prix en Algérie, en \% par an. Source : Banque mondiale [@WDI2026].
+
+:::
+
+**Un point à retirer.** En 2001, la série de la Banque mondiale bondit de $54\,\%$. Or le FMI donne $22\,\%$ pour la même année [@FMI2007Algerie]. Les deux nombres ne mesurent pas la même chose : c'est sans doute ce que l'on **compte** qui a changé. On retire donc 2001.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#exm-sv-algerie}
+## Quatre nombres, tirés de cinquante-trois années
+
+On cherche la matrice qui prévoit le mieux l'année suivante, par les moindres carrés. La lire. Trouver ses valeurs propres.
+:::
+
+**Résolution.** On trouve
+$$\begin{pmatrix} m_{t+1} \\ \pi_{t+1} \end{pmatrix} = \begin{pmatrix} 8{,}80 \\ 1{,}09 \end{pmatrix} + \begin{pmatrix} 0{,}361 & 0{,}052 \\ 0{,}029 & 0{,}813 \end{pmatrix} \begin{pmatrix} m_t \\ \pi_t \end{pmatrix} .$$
+$T = 1{,}174$ et $D = 0{,}361 \times 0{,}813 - 0{,}052 \times 0{,}029 = 0{,}292$. Les valeurs propres sont $0{,}82$ et $0{,}36$. Les deux sont sous $1$ : on revient.
+
+**Résultat.** Regardez les cases hors diagonale : $0{,}052$ et $0{,}029$. Elles sont presque **nulles**. D'une année sur l'autre, la monnaie et les prix de l'Algérie se parlent à peine. Dix points de monnaie en plus annoncent $0{,}3$ point de prix l'année suivante, avec une marge de $1{,}6$ point, en plus ou en moins. Autant dire que l'on ne voit rien.
+
+Ce que l'on voit bien, c'est la case $0{,}813$. Une hausse des prix se **prolonge** d'elle-même : la moitié reste encore après trois ans et demi.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.donnees titre="La même matrice, sur trois époques"}
+
+| Époque | Monnaie $\to$ prix | Prix $\to$ prix | Plus grand module |
+|:--|--:|--:|--:|
+| 1970 à 2025, sans 2001 | $0{,}03$ | $0{,}81$ | $0{,}82$ |
+| 1970 à 2000 | $-0{,}06$ | $0{,}79$ | $0{,}80$ |
+| 2002 à 2025 | $0{,}10$ | $0{,}41$ | $0{,}44$ |
+
+: Trois lectures {#tbl-sv-epoques tbl-colwidths="[34,22,20,24]"}
+
+Source : Banque mondiale [@WDI2026] ; moindres carrés, calculs de l'auteur. Aucune des trois valeurs « monnaie $\to$ prix » ne dépasse deux fois sa marge d'erreur (écart type).
+:::
+
+::: {.interpretation}
+**Alors, la monnaie ne fait pas les prix ?** Ce n'est pas ce que dit le calcul. Il dit : **un an** d'avance, avec **une** droite, on ne voit rien. L'effet peut être plus lent. Il peut passer par le dinar, ou par les importations. Et jusqu'au début des années 1990, beaucoup de prix étaient fixés par l'État : ils ne pouvaient pas répondre.
+
+**Ce qui a changé.** Depuis 2002, une hausse des prix s'use plus vite : on garde $41\,\%$ de l'écart d'une année sur l'autre, et non plus $80$. C'est une bonne nouvelle, si elle dure. Mais vingt-trois années, c'est peu.
+
+**Un piège du chapitre 2.** Sur 2002–2025, les valeurs propres sont complexes. On pourrait annoncer « un cycle de dix ans ». Vous savez maintenant ce qu'il faut en penser : avec des cases aussi mal mesurées, un discriminant peut changer de signe pour un rien.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-sv-code}
+
+Le premier code refait la dispute, puis lit la matrice de l'Algérie. Le second trouve les poids, le café et le village.
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+### En R
+
+```{r}
+#| label: sv-pain-r
+A <- matrix(c(.6, .4, .3, .5), 2)            # colonne par colonne
+x <- matrix(c(7, 0), 2, 5)
+for (t in 1:4) x[, t + 1] <- A %*% x[, t]
+round(x, 2)                                  # le pain, puis la paie
+eigen(A)$values
+
+d <- read.csv("../code/algerie_monnaie_prix_1970_2025.csv")
+n <- nrow(d)
+k <- which(d$annee[-1] != 2001 & d$annee[-n] != 2001)   # sans 2001
+X <- cbind(1, d$monnaie, d$prix)[-n, ][k, ]
+Y <- as.matrix(d[-1, 2:3])[k, ]
+B <- t(solve(crossprod(X), crossprod(X, Y)))
+round(B, 3)                                  # constante, monnaie, prix
+round(eigen(B[, 2:3])$values, 3)
+```
+
+```{=latex}
+\needspace{28\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: sv-poids-python
+import numpy as np
+
+A = np.array([[.6, .3], [.4, .5]])
+val, L = np.linalg.eig(A.T)                 # les lignes propres
+l = L[:, val.argmax()].real
+print("poids du pain et de la paie :", np.round(l / l.sum(), 3))
+print("4/7 et 3/7 :", round(4/7, 3), round(3/7, 3))
+
+c, g, h = 90., 10., .001                    # le café et sa glacière
+for _ in range(10000):                      # dix minutes
+    c, g = c - .3 * h * (c - g), g + .1 * h * (c - g)
+print("dix minutes :", round(c, 2), round(g, 2))
+print("chaleur :", round(c + 3 * g, 6))
+e = np.exp(-.4 * 10)
+print("formule :", round(30 + 60 * e, 2), round(30 - 20 * e, 2))
+
+v = np.linalg.eigvals([[1.3, -.8], [1, 0]])[0]    # le village
+r, tour = abs(v), 2 * np.pi / abs(np.angle(v))
+print("module", round(r, 3), "; un tour :", round(tour, 1), "ans")
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-sv-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Où sont les directions faciles ? | $\lambda^2 - T\,\lambda + D = 0$ | deux lignes, deux colonnes | @prp-sv-equation |
+| Où est-on à la date $t$ ? | $c_1\,\lambda_1^{\,t}\,v_1 + c_2\,\lambda_2^{\,t}\,v_2$ | deux valeurs différentes | @thm-sv-solution |
+| Qui décide ? | la plus grande valeur propre, et les poids $\ell$ | $|\lambda_1| > |\lambda_2|$ | @prp-sv-decide |
+| Et l'ordre deux ? | c'est un système d'ordre un | toujours | @prp-sv-compagne |
+| Et en temps continu ? | on revient si $T < 0$ et $D > 0$ | deux valeurs différentes | @thm-sv-continu |
+
+: Les résultats du chapitre et leurs conditions {#tbl-sv-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Une matrice range qui garde quoi, et qui reçoit de qui.
+- Dans une direction propre, la matrice n'est qu'un nombre.
+- À long terme, la plus grande valeur propre commande. On oublie qui a commencé.
+- En temps continu, deux signes suffisent : trace négative, déterminant positif.
+- Une matrice lue dans des données montre des habitudes, pas des causes.
+:::
+
+**Retour au problème.** « Alors, c'est la faute de qui ? » demande Karim.
+
+Nadia a rempli une page de petits carrés. « Quatre septièmes au pain. Trois septièmes à la paie. »
+
+Yamina et Mourad se regardent.
+
+« Et la farine ? » demande Lila.
+
+Personne n'avait pensé à la farine.
+
+**Ce qui n'est pas établi.** Nous avons supposé des règles **droites** : deux fois plus de hausse, deux fois plus de réponse. La vie est souvent courbe. Un patron accepte une petite demande, et refuse une grande. Quand la règle est courbe, on ne sait plus toujours écrire la formule. Peut-on alors savoir où l'on va, **sans** calculer où l'on est ? Oui, avec un dessin. C'est le chapitre 5.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-sv-questions}
+
+1. Dans une matrice, que veut dire un zéro hors de la diagonale ?
+2. Le pain monte de $7\,\%$. Après deux ans, pourquoi ne peut-on plus dire si c'est le pain ou la paie qui a commencé ?
+3. Une matrice a pour valeurs propres $0{,}5$ et $1{,}1$. Revient-on ?
+4. En temps continu, la trace est $-3$ et le déterminant est $-2$. Revient-on ?
+5. Le café et la glacière finissent à $30$ degrés, et non à $50$. Pourquoi ?
+6. Dans la matrice de l'Algérie, la case « monnaie vers prix » vaut $0{,}03$. Que peut-on dire ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Que l'un ne reçoit rien de l'autre. S'il y en a un seul, l'influence est à sens unique.
+2. Parce que les deux départs mènent à la même direction. Seule la taille diffère, et l'on ne connaît pas la taille du choc de départ.
+3. Non. La direction $1{,}1$ grandit, et il suffit d'en avoir un petit morceau.
+4. Non : un déterminant négatif veut dire une valeur propre positive.
+5. La glacière est plus lourde à chauffer : elle compte trois fois. $(90 + 3 \times 10)/4 = 30$.
+6. Que le passé de la monnaie n'aide presque pas à prévoir les prix de l'année suivante. Pas que la monnaie est sans effet.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-sv-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-sv-t1}
+## Une influence à sens unique
+
+Montrer que les valeurs propres de $\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}$ sont $a$ et $d$. Que veut dire le zéro ?
+:::
+
+**Solution.** $T = a + d$ et $D = a\,d$ : les racines sont $a$ et $d$. La seconde grandeur n'écoute pas la première. Le long terme se lit alors sur la diagonale.
+
+::: {#exr-sv-t2}
+## Le point fixe
+
+On suppose $x_{t+1} = A\,x_t + b$, et que $1$ n'est pas une valeur propre de $A$. Montrer qu'il existe un seul point fixe $x^*$, et que l'écart suit $z_{t+1} = A\,z_t$.
+:::
+
+**Solution.** $(I - A)\,x^* = b$. Le déterminant de $I - A$ est $1 - T + D$ : c'est l'équation caractéristique en $\lambda = 1$, qui n'est pas nulle. Il y a donc une solution et une seule. On soustrait : $x_{t+1} - x^* = A\,(x_t - x^*)$.
+
+
+```{=latex}
+\needspace{9\baselineskip}
+```
+
+::: {#exr-sv-t3}
+## Quand on se pousse vers le haut
+
+On suppose $b > 0$ et $c > 0$. Montrer que les valeurs propres sont réelles et différentes, et que la plus grande a un vecteur propre dont les deux nombres sont positifs.
+:::
+
+**Solution.** Le discriminant est $T^2 - 4 D = (a - d)^2 + 4\,b\,c > 0$. On a $\lambda_1 > \dfrac{a + d + |a - d|}{2} \geq a$. Un vecteur propre est $(b\,;\,\lambda_1 - a)$ : deux nombres positifs. Deux grandeurs qui s'entraînent ne dansent pas, et montent ensemble.
+
+::: {#exr-sv-t4}
+## Des lignes de même somme
+
+La somme de chaque ligne de $A$ vaut $s$. Montrer que $s$ est une valeur propre. Quel est le vecteur ?
+:::
+
+**Solution.** $A\,(1\,;\,1)$ donne la somme de chaque ligne : $(s\,;\,s) = s\,(1\,;\,1)$. C'est ainsi que l'on voit $0{,}9$ dans la matrice du pain, sans calcul.
+
+::: {#exr-sv-t5}
+## La règle de Cayley
+
+Montrer que $A^2 = T\,A - D\,I$. En déduire que chaque case de $A^t$ suit une récurrence d'ordre deux.
+:::
+
+**Solution.** On calcule $A^2 = \begin{pmatrix} a^2 + b c & b\,(a + d) \\ c\,(a + d) & d^2 + b c \end{pmatrix}$, et $T A - D I$ donne la même chose. On multiplie par $A^t$ : $A^{t+2} = T\,A^{t+1} - D\,A^t$. C'est la règle du chapitre 2, avec $a = T$ et $b = -D$.
+
+::: {#exr-sv-t6}
+## Une direction manque
+
+Soit $A = \begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix}$. Montrer qu'il n'y a qu'une direction propre, et que $A^t = \begin{pmatrix} \lambda^t & t\,\lambda^{t-1} \\ 0 & \lambda^t \end{pmatrix}$ pour $t \geq 1$. Revient-on si $|\lambda| < 1$ ?
+:::
+
+**Solution.** $A\,(x\,;\,y) = \lambda\,(x\,;\,y)$ impose $y = 0$. Par récurrence, $A^{t+1} = A^t A$ a pour case en haut à droite $\lambda^t + t\,\lambda^{t-1}\,\lambda = (t + 1)\,\lambda^t$. On revient : $t\,\lambda^{t-1}$ tend vers zéro. Mais l'écart peut d'abord **grandir**.
+
+::: {#exr-sv-t7}
+## Remonter le temps
+
+On suppose $D \neq 0$. Montrer que les valeurs propres de $A^{-1}$ sont $1/\lambda_1$ et $1/\lambda_2$. Pourquoi est-il difficile de retrouver le départ ?
+:::
+
+**Solution.** $A\,v = \lambda\,v$ donne $v = \lambda\,A^{-1} v$, donc $A^{-1} v = v/\lambda$. Pour le pain, $1/0{,}2 = 5$ : en remontant d'un trimestre, une erreur de mesure sur l'écart entre le pain et la paie est multipliée par cinq.
+
+::: {#exr-sv-t8}
+## Du continu au pas à pas
+
+On suppose $\dot x = M\,x$, avec deux valeurs propres $\mu_1 \neq \mu_2$. Montrer que $x(t + 1) = A\,x(t)$, où $A$ a les mêmes vecteurs propres, et les valeurs propres $e^{\mu_1}$ et $e^{\mu_2}$.
+:::
+
+**Solution.** $x(t + 1) = c_1\,e^{\mu_1 t}\,e^{\mu_1}\,v_1 + c_2\,e^{\mu_2 t}\,e^{\mu_2}\,v_2$. La matrice qui multiplie $v_1$ par $e^{\mu_1}$ et $v_2$ par $e^{\mu_2}$ convient. C'est le dictionnaire du chapitre 3, direction par direction.
+
+::: {#exr-sv-t9}
+## Rien ne se perd
+
+Les deux colonnes de $A$ ont pour somme $1$. Montrer que $x_t + y_t$ ne change jamais, et que $1$ est une valeur propre.
+:::
+
+**Solution.** $(1\,;\,1)\,A = (1\,;\,1)$ : la ligne $\ell = (1\,;\,1)$ est propre, avec la valeur $1$. Donc $\ell\,x_{t+1} = \ell\,x_t$. C'est le cas de personnes qui changent de ville, mais que l'on ne perd pas.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-sv-n1}
+## Partir du bon pied
+
+Dans le fil rouge, on part de $(10\,;\,10)$. Calculer deux trimestres. Que remarque-t-on ?
+:::
+
+**Solution.** $(9\,;\,9)$, puis $(8{,}1\,;\,8{,}1)$. On est sur la direction propre : on ne tourne pas.
+
+::: {#exr-sv-n2}
+## Deux directions
+
+Trouver les valeurs propres et les vecteurs propres de $\begin{pmatrix} 0{,}5 & 0{,}2 \\ 0{,}3 & 0{,}4 \end{pmatrix}$.
+:::
+
+**Solution.** $T = 0{,}9$, $D = 0{,}14$, discriminant $0{,}25$. $\lambda_1 = 0{,}7$, avec $(1\,;\,1)$. $\lambda_2 = 0{,}2$, avec $(2\,;\,-3)$.
+
+::: {#exr-sv-n3}
+## La spirale
+
+Le prix prend maintenant $50\,\%$ de l'écart de la paie, au lieu de $30$. Trouver les valeurs propres. Où finit-on en partant de $(9\,;\,0)$ ?
+:::
+
+**Solution.** $T = 1{,}1$ et $D = 0{,}1$ : $1$ et $0{,}1$. Vecteurs $(5\,;\,4)$ et $(1\,;\,-1)$. On coupe : $(9\,;\,0) = 1 \times (5\,;\,4) + 4 \times (1\,;\,-1)$. On finit à $(5\,;\,4)$ : la hausse ne disparaît **jamais**.
+
+::: {#exr-sv-n4}
+## La farine augmente toujours
+
+À chaque trimestre, la farine ajoute $0{,}8$ au prix du pain. Trouver le point fixe du fil rouge.
+:::
+
+**Solution.** $0{,}4\,p - 0{,}3\,w = 0{,}8$ et $-0{,}4\,p + 0{,}5\,w = 0$. On trouve $p^* = 5$ et $w^* = 4$. Une petite poussée répétée finit par faire six fois plus sur le prix.
+
+::: {#exr-sv-n5}
+## Le village
+
+Pour $\begin{pmatrix} 1{,}3 & -0{,}8 \\ 1 & 0 \end{pmatrix}$, vérifier que l'on revient, avec le triangle. Trouver la durée d'un tour.
+:::
+
+**Solution.** $|1{,}3| < 1{,}8$ et $0{,}8 < 1$ : oui. $\cos\theta = 1{,}3/(2 \times 0{,}894) = 0{,}727$, $\theta = 43{,}4$ degrés : $8{,}3$ ans.
+
+::: {#exr-sv-n6}
+## Une glacière moins froide
+
+Le café est à $60$ degrés, la glacière à $20$. Où finissent-ils ? Température du café après cinq minutes ?
+:::
+
+**Solution.** $(60 + 3 \times 20)/4 = 30$. $c = 30 + 30\,e^{-0{,}4 t}$, et $c(5) = 34{,}1$ degrés.
+
+::: {#exr-sv-n7}
+## Deux boutiques qui se copient
+
+Deux boutiques s'imitent : $\dot x = -x + 2\,y$ et $\dot y = 2\,x - y$. Reviennent-elles au calme ?
+:::
+
+**Solution.** $T = -2$, mais $D = 1 - 4 = -3 < 0$. Non. Les valeurs propres sont $1$ et $-3$ : ensemble, elles montent sans fin.
+
+::: {#exr-sv-n8}
+## La matrice de l'Algérie
+
+Avec $T = 1{,}174$ et $D = 0{,}292$, retrouver les valeurs propres. Quelle est la demi-vie de la plus lente ?
+:::
+
+**Solution.** Discriminant $1{,}378 - 1{,}168 = 0{,}210$, de racine $0{,}458$. $0{,}816$ et $0{,}358$. $\ln 2/(-\ln 0{,}816) = 3{,}4$ ans.
+
+::: {#exr-sv-n9}
+## Les lapins
+
+Écrire la règle de Fibonacci, $x_{t+2} = x_{t+1} + x_t$, avec une matrice. Trouver ses valeurs propres.
+:::
+
+**Solution.** $\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ : $T = 1$, $D = -1$. $\dfrac{1 \pm \sqrt{5}}{2}$, soit $1{,}618$ et $-0{,}618$. Le nombre d'or est une valeur propre.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-sv-s1}
+## Sujet A : la ville et le village
+
+Chaque année, $10\,\%$ des gens de la ville partent au village, et $20\,\%$ des gens du village partent en ville. Au départ, il y a $300$ familles de chaque côté.
+
+1. Écrire la matrice. Vérifier la somme de chaque colonne.
+2. Trouver les valeurs propres et les vecteurs propres.
+3. Donner la formule du nombre de familles en ville.
+4. Combien après trois ans ? À la fin ?
+5. Démontrer que le total ne change jamais.
+:::
+
+**Solution.**
+
+1. $\begin{pmatrix} 0{,}9 & 0{,}2 \\ 0{,}1 & 0{,}8 \end{pmatrix}$. Chaque colonne fait $1$ : on ne perd personne.
+2. $T = 1{,}7$, $D = 0{,}70$ : $1$, avec $(2\,;\,1)$, et $0{,}7$, avec $(1\,;\,-1)$.
+3. $(300\,;\,300) = 200\,(2\,;\,1) - 100\,(1\,;\,-1)$. En ville : $400 - 100 \times 0{,}7^t$.
+4. $400 - 34{,}3 = 365{,}7$, soit environ $366$. À la fin, $400$ en ville et $200$ au village.
+5. $(1\,;\,1)\,A = (1\,;\,1)$, donc $x_{t+1} + y_{t+1} = x_t + y_t$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-sv-s2}
+## Sujet B : commenter trois phrases
+
+(a) « Les prix montent avant les salaires : les prix sont donc la cause. » (b) « Sur 2002–2025, les valeurs propres de l'Algérie sont complexes : il y a un cycle de dix ans. » (c) « Les deux valeurs propres sont sous $1$ : l'inflation va donc disparaître. »
+
+1. Discuter (a), avec le coq, puis avec le pain et la paie.
+2. Discuter (b), avec le nombre d'années.
+3. Discuter (c). Vers quoi revient-on, et en combien de temps ?
+4. Que faudrait-il pour prouver que la monnaie fait monter les prix ?
+5. Démontrer le théorème de la trace et du déterminant.
+:::
+
+**Solution.**
+
+1. « Avant » n'est pas « à cause de » : le coq chante avant le soleil. Et dans le fil rouge, après un an, le pain et la paie avancent au même pas : l'ordre ne se voit plus.
+2. Vingt-trois années, et des cases mal mesurées. Le signe du discriminant peut changer pour un rien. Et dix ans, c'est presque la moitié de la période : le chapitre 2 a dit de se méfier.
+3. On revient vers le **point fixe**, pas vers zéro. Pour l'Algérie, la règle mesurée donne environ $8\,\%$ par an sur toute la période. Et la moitié de l'écart reste encore après trois ans et demi.
+4. Une situation où la monnaie change pour une raison **étrangère** aux prix, et assez d'années pour voir un effet lent. La matrice seule ne suffit pas.
+5. C'est la preuve du @thm-sv-continu.
