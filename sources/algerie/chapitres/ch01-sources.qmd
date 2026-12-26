@@ -1,0 +1,845 @@
+# Les sources et leur qualité {#sec-sq}
+
+::: {.epigraphe}
+« Un chiffre sans date est une rumeur bien habillée. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : trois sites, trois réponses {#ouverture-sq .unnumbered}
+
+Lila a un devoir. « De combien l'économie de l'Algérie a-t-elle grandi en 2024 ? » Une seule ligne à remplir.
+
+Elle ouvre un site. Le Fonds monétaire international : $3{,}6\,\%$.
+
+Elle en ouvre un autre, pour être sûre. La Banque mondiale : $3{,}7\,\%$.
+
+Un troisième, pour les départager. La Banque africaine de développement : $3{,}9\,\%$.
+
+« J'étais plus tranquille avec un seul », dit Lila.
+
+Karim regarde par-dessus son épaule. « Fais la moyenne. »
+
+« Non, dit Nadia. Demande-leur d'abord où ils l'ont **pris**. »
+
+> **Trois sites donnent trois croissances pour la même année. Lequel croire, et pourquoi ?**
+
+La réponse courte : aucun des trois n'a compté l'économie algérienne. Un seul endroit la compte, l'Office national des statistiques (ONS), à Alger. Les autres recopient, arrondissent, traduisent en dollars, complètent quand il manque quelque chose. Leurs chiffres diffèrent presque toujours pour des raisons **simples** : la date, l'unité, le champ, l'année de base. Ce chapitre apprend à les retrouver. À la fin, vous ne demanderez plus « lequel est vrai ? », mais « de quand date-t-il, et que compte-t-il ? ».
+
+::: {.enonce titre="Le fil rouge"}
+**La croissance de 2024.** FMI : $3{,}6\,\%$ [@FMI2025]. Banque mondiale : $3{,}7\,\%$ [@BMperspectives2025]. Banque africaine de développement : $3{,}9\,\%$ [@BAD2026].
+
+**Le PIB de 2022.** En septembre 2023, la presse annonce qu'il est passé de $187$ à $233$ milliards de dollars [@TSA2023].
+
+**Le cahier du village.** Karim compte $200$ de production en 2024 et $210$ en 2025. Il a oublié le marché du jeudi : $20$, puis $30$. (Ce cahier est **fictif**.)
+:::
+
+**Ce que l'on sait déjà.** Le PIB se compte de trois façons (*Comptes nationaux*, chapitre 1). On sépare le volume du prix (chapitre 2). Deux mesures imparfaites et **indépendantes** valent mieux qu'une.
+
+**Les moyens du chapitre.** Une moyenne, une variance, un logarithme.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés. Les nombres sur l'Algérie sont tirés des documents cités. Trois viennent de la presse, et non du document d'origine : le texte le dit à chaque fois.
+
+La @fig-sq-carte donne le plan.
+
+::: {#fig-sq-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faCopy\\[2pt]
+        \textbf{\ref*{sec-sq-temoins} Les témoins}\\ combien sont-ils\\ vraiment ?};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faDollarSign\\[2pt]
+        \textbf{\ref*{sec-sq-ecart} L'écart}\\ le couper\\ en morceaux};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faLayerGroup\\[2pt]
+        \textbf{\ref*{sec-sq-base} La base}\\ plus grand, sans\\ avoir grandi};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faHistory\\[2pt]
+        \textbf{\ref*{sec-sq-revision} Les révisions}\\ nouvelle,\\ ou bruit ?};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faClipboardCheck\\[2pt]
+        \textbf{\ref*{sec-sq-fiche} La fiche}\\ cinq questions\\ à poser};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faFlag\\[2pt]
+        \textbf{\ref*{sec-sq-algerie} Algérie}\\ un PIB,\\ quatre éditions};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-sq-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-sq-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. De trois témoins à une fiche.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1941" lieu="Londres"}
+Phyllis Deane, vingt-trois ans, doit calculer le revenu de pays qu'elle n'a jamais vus, avec les livres d'une **bibliothèque** [@DeaneEntretien].
+:::
+
+::: {.jalon an="1966" lieu="Alger"}
+L'Algérie indépendante fait son premier **recensement**. Un commissariat a été créé pour cela. L'ONS en naîtra, en 1982 [@ONUalgerie].
+:::
+
+::: {.jalon an="1986" lieu="Cambridge, Massachusetts"}
+Gregory Mankiw et Matthew Shapiro demandent ce qu'est une révision : une **nouvelle**, ou une faute que l'on corrige [@MankiwShapiro1986].
+:::
+
+::: {.jalon an="2012" lieu="Providence"}
+Trois économistes mesurent la croissance depuis l'**espace**, avec les lumières de la nuit [@HendersonEtAl2012].
+:::
+
+::: {.jalon an="2023" lieu="Alger"}
+L'ONS change d'année de **base**. En un jour, le PIB de 2022 gagne $12{,}8\,\%$ [@ElWatan2023].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Combien de témoins ? {#sec-sq-temoins}
+
+### Le chemin d'un nombre
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#def-sq-source}
+## Producteur, diffuseur, édition
+
+Le **producteur** d'un chiffre est celui qui l'a calculé à partir de réponses, de factures, de registres. Un **diffuseur** le reprend, avec ou sans changement. L'**édition** d'un chiffre est la date à laquelle il a été publié : le PIB de 2022 a plusieurs éditions.
+:::
+
+Pour le PIB de l'Algérie, il n'y a qu'un producteur : l'ONS. La Banque d'Algérie, le ministère des Finances, le FMI et la Banque mondiale diffusent. Quand l'ONS n'a pas encore publié, ils **estiment**, chacun à sa façon. Puis ils remplacent leur estimation par le chiffre de l'ONS, chacun à sa date.
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+::: {#fig-sq-chemin fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[font=\small, node distance=9mm and 13mm]
+  \node[boite=bleuA, text width=27mm] (e) {Enquêtes, douanes,\\ impôts, entreprises};
+  \node[boite=vertA, text width=20mm, right=of e] (o) {\textbf{ONS}\\ le producteur};
+  \node[boite=orangeA, text width=31mm, right=of o, yshift=13mm] (b) {Banque d'Algérie,\\ ministère des Finances};
+  \node[boite=violetA, text width=31mm, right=of o, yshift=-13mm] (f) {FMI, Banque mondiale,\\ Banque africaine};
+  \node[boite=grisA, text width=19mm, right=of b, yshift=-13mm] (l) {Presse,\\ sites, Lila};
+  \draw[fleche] (e) -- (o); \draw[fleche] (o) -- (b.west); \draw[fleche] (o) -- (f.west); \draw[fleche] (b.east) -- (l); \draw[fleche] (f.east) -- (l); \draw[fleche] (b) -- (f);
+\end{tikzpicture}
+```
+
+Le chemin d'un nombre. Beaucoup de portes, une seule cuisine.
+
+:::
+
+### Trois copies ne font pas trois témoins
+
+« Trois sites disent presque la même chose, donc c'est sûr. » C'est l'erreur la plus fréquente. Si trois personnes répètent ce qu'une quatrième leur a dit, on a **un** témoin.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#thm-sq-copies}
+## Les témoins qui se copient
+
+Soient $n$ mesures d'une même grandeur, d'erreurs de moyenne nulle, de même variance $\sigma^2$, et de même corrélation deux à deux $\rho \geq 0$. L'erreur de leur moyenne a pour variance
+$$V_n = \sigma^2\,\Bigl(\rho + \frac{1 - \rho}{n}\Bigr) .$$
+
+1. Même avec une infinité de mesures, $V_n$ ne descend jamais sous $\rho\,\sigma^2$.
+2. Les $n$ mesures valent autant que $n^* = \dfrac{n}{1 + (n - 1)\,\rho}$ mesures indépendantes.
+:::
+
+::: {.proof}
+La variance de $\frac1n\sum e_i$ est $\frac{1}{n^2}$ fois la somme de toutes les variances et covariances : $n$ termes $\sigma^2$, et $n(n-1)$ termes $\rho\,\sigma^2$. Donc
+$$V_n = \frac{\sigma^2}{n^2}\,\bigl(n + n(n-1)\,\rho\bigr) = \frac{\sigma^2}{n}\,\bigl(1 + (n - 1)\,\rho\bigr) .$$
+C'est la formule annoncée, en séparant $\rho$. *Point 1.* $(1 - \rho)/n$ est positif, et tend vers zéro. *Point 2.* $n^*$ mesures indépendantes donnent $\sigma^2/n^*$. On égale les deux.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-sq-copies}
+## Les trois sites de Lila
+
+(Hypothèse d'école.) Chaque site a une erreur d'écart type $1$ point. Que vaut l'erreur de leur moyenne si les erreurs sont indépendantes ? si leur corrélation est $0{,}9$ ? Combien de témoins a-t-on ?
+:::
+
+**Résolution.** Indépendantes : $1/\sqrt3 = 0{,}58$. Avec $\rho = 0{,}9$ : $V = 0{,}9 + 0{,}1/3 = 0{,}933$, donc $0{,}97$. Et $n^* = 3/(1 + 2 \times 0{,}9) = 1{,}07$.
+
+**Résultat.** Trois sites, un témoin. La moyenne de Karim ne corrige presque rien. Elle a même un défaut : elle fabrique un quatrième chiffre, que personne n'a publié et que personne ne pourra vérifier.
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+### Un dixième, ce n'est rien
+
+::: {#prp-sq-arrondi}
+## Le bruit de l'arrondi
+
+Deux nombres sont publiés avec une décimale, et diffèrent de $d$ dixièmes. Alors les deux nombres d'origine diffèrent d'au moins $d - 1$ dixièmes, et d'au plus $d + 1$. En particulier, un écart publié d'**un** dixième peut cacher un écart presque nul.
+:::
+
+::: {.proof}
+Arrondir déplace un nombre d'un demi-dixième au plus. L'écart publié s'éloigne donc de l'écart vrai d'un dixième au plus. Pour la seconde phrase : $3{,}649$ et $3{,}651$ donnent $3{,}6$ et $3{,}7$.
+:::
+
+Refaisons la croissance de 2024 avec le document de l'ONS, le n° 1067. Aux prix de 2023, le PIB de 2024 est de $34\,908{,}1$ milliards. Celui de 2023 était de $33\,678{,}7$ [@ONS1067]. Le rapport donne $3{,}65\,\%$. Juste au milieu. Le $3{,}6$ du FMI et le $3{,}7$ de la Banque mondiale sont donc compatibles avec **le même** nombre. Ils n'avaient peut-être pas tout à fait la même édition, et cela suffit.
+
+Le $3{,}9$ de la Banque africaine, lui, demande une autre explication : trois dixièmes, ce n'est plus un arrondi. Une estimation plus ancienne, jamais remplacée ? C'est possible. La page ne le dit pas, et c'est cela, le vrai défaut.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Couper un écart en morceaux {#sec-sq-ecart}
+
+### Quatre raisons honnêtes
+
+Quand deux chiffres sérieux diffèrent, il est rare que l'un des deux mente. On cherche dans cet ordre.
+
+| Raison | La question à poser | Un exemple algérien |
+|:-----------|:-----------------------------|:-----------------------------------|
+| La **date** | De quelle édition ? | Le PIB de 2022 a eu quatre valeurs |
+| L'**unité** | Dinars ou dollars ? À quel taux ? | $142$ dinars le dollar, ou $137$ ? |
+| Le **champ** | Que compte-t-on ? | Le solde du budget, ou celui du Trésor |
+| La **méthode** | Quelle base, quelle norme ? | Base 1989, ou base 2001 |
+
+: Quatre raisons, avant d'accuser {#tbl-sq-raisons tbl-colwidths="[17,38,45]"}
+
+```{=latex}
+\needspace{28\baselineskip}
+```
+
+::: {#prp-sq-morceaux}
+## Les morceaux s'additionnent
+
+Soit $D = Y/E$ un montant en dollars, où $Y$ est en dinars et $E$ le prix du dollar. Si l'on passe de $D_0$ à $D_1$ par des étapes qui multiplient chacune le résultat, $D_1/D_0 = m_1\,m_2 \cdots m_k$, alors
+$$\ln\frac{D_1}{D_0} = \ln m_1 + \ln m_2 + \dots + \ln m_k .$$
+La part de l'étape $i$ est $\ln m_i / \ln (D_1/D_0)$. Ces parts font $100\,\%$, et ne dépendent pas de l'ordre des étapes.
+:::
+
+::: {.proof}
+Le logarithme change un produit en somme. L'addition ne dépend pas de l'ordre. Avec les pourcentages ordinaires, en revanche, $+7\,\%$ puis $+13\,\%$ ne font pas $+20\,\%$ : il reste un morceau que l'on ne sait pas à qui donner.
+:::
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+::: {#exm-sq-dollars}
+## De 187 à 233 milliards
+
+(Le fil rouge.) En 2023, le PIB de 2022 « gagne $46$ milliards de dollars ». D'où viennent-ils ? On sait que l'ONS donnait $28\,386{,}5$ milliards de dinars en base 1989, et $32\,028{,}4$ en base 2001 [@ElWatan2023], que ce dernier nombre a été annoncé comme $233{,}4$ milliards de dollars [@Almanach2024], et que le dollar valait en moyenne $142{,}0$ dinars en 2022.
+:::
+
+**Résolution.** *L'estimation du FMI.* Si l'on suppose qu'il emploie le taux moyen, $187 \times 142{,}0 = 26\,554$ milliards de dinars. L'ONS, dans l'**ancienne** base, trouve $28\,386{,}5$ : $m_1 = 1{,}069$.
+
+*Le changement de base.* $m_2 = 32\,028{,}4/28\,386{,}5 = 1{,}128$.
+
+*Le taux de change.* Au taux moyen, $32\,028{,}4/142{,}0 = 225{,}6$ milliards. Or on annonce $233{,}4$. Le taux employé est donc $32\,028{,}4/233{,}4 = 137{,}2$ dinars : $m_3 = 142{,}0/137{,}2 = 1{,}035$.
+
+Vérifions : $1{,}069 \times 1{,}128 \times 1{,}035 = 1{,}248$, et $233{,}4/187 = 1{,}248$.
+
+| Étape | Facteur | Part de l'écart |
+|:--|--:|--:|
+| Une estimation remplacée par un compte | $1{,}069$ | $30\,\%$ |
+| Une nouvelle base | $1{,}128$ | $54\,\%$ |
+| Un autre taux de change | $1{,}035$ | $15\,\%$ |
+
+: D'où viennent les 46 milliards {#tbl-sq-morceaux tbl-colwidths="[50,22,28]"}
+
+**Résultat.** Un peu plus de la moitié vient de la nouvelle base. Le reste n'a rien à voir avec elle. Et huit milliards viennent seulement du **taux** choisi pour traduire. Personne n'a produit un dinar de plus pendant ces annonces.
+
+::: {.attention titre="Un taux de change ne se devine pas"}
+Pourquoi $137{,}2$ ? C'est peut-être un taux de fin d'année. Le document ne le dit pas. Quand un montant est donné en dollars, trois mots devraient suivre : « au taux de… ». Pour un flux d'une année, comme le PIB, l'usage est le taux **moyen** de l'année.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Plus grand, sans avoir grandi {#sec-sq-base}
+
+### Pourquoi changer de base
+
+Un compte national repose sur une année où l'on a tout regardé de près : l'année de **base**. On suit ensuite ce que l'on connaissait cette année-là. Les métiers nés après sont mal vus. Jusqu'en 2023, la base de l'Algérie était 1989 : avant l'ouverture du commerce, avant le téléphone mobile, avant internet.
+
+En décembre 2023, l'ONS publie une nouvelle série, de 2001 à 2022, en base 2001, avec la norme internationale de 2008. Le FMI écrit que le PIB courant monte d'environ $10\,\%$ en moyenne, et la croissance réelle de $0{,}1$ point seulement [@FMI2024]. Comment un si grand changement de taille peut-il changer si peu la croissance ?
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-sq-base}
+## Le niveau et la croissance
+
+Soit $Y_t$ l'ancienne mesure et $Y'_t = (1 + c_t)\,Y_t$ la nouvelle, où $c_t$ est la part que l'on ne voyait pas. Soient $g_t$ et $g'_t$ les deux croissances.
+
+1. $1 + g'_t = (1 + g_t)\,\dfrac{1 + c_t}{1 + c_{t-1}}$.
+2. Si la part oubliée est **constante**, la croissance ne change pas, si grande que soit cette part.
+3. Un rapport au PIB, comme une dette $d = B/Y$, devient $d' = \dfrac{d}{1 + c}$.
+:::
+
+::: {.proof}
+*Point 1.* $\dfrac{Y'_t}{Y'_{t-1}} = \dfrac{(1 + c_t)\,Y_t}{(1 + c_{t-1})\,Y_{t-1}}$. *Point 2.* Si $c_t = c_{t-1}$, le dernier facteur vaut $1$. *Point 3.* $B/\bigl((1 + c)\,Y\bigr) = d/(1 + c)$ : la dette $B$, elle, n'a pas bougé.
+:::
+
+Autrement dit : le niveau dépend de ce que l'on oublie. La croissance ne dépend que du **changement** de ce que l'on oublie.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-sq-jeudi}
+## Le marché du jeudi
+
+(Le fil rouge.) Karim comptait $200$, puis $210$. Il ajoute le marché : $20$, puis $30$. Que deviennent la taille et la croissance du village ? Et une dette de $84$, en 2025 ?
+:::
+
+**Résolution.** Ancienne croissance : $5\,\%$. Nouvelle : de $220$ à $240$, soit $9{,}1\,\%$. Les parts oubliées sont $c = 10\,\%$, puis $14{,}3\,\%$, et $1{,}05 \times 1{,}143/1{,}10 = 1{,}091$. La dette passe de $84/210 = 40\,\%$ à $84/240 = 35\,\%$.
+
+**Résultat.** Ici, la croissance change beaucoup, car le marché oublié grandit **plus vite** que le reste. Si le marché avait suivi le village ($20$, puis $21$), la croissance serait restée à $5\,\%$. En Algérie, d'après le FMI, on est près de ce second cas : ce qui manquait grandissait à peu près comme le reste.
+
+::: {.critique titre="Le déficit qui fond en une nuit"}
+**La phrase.** On a pu lire que, grâce au nouveau PIB, le déficit budgétaire de 2022 était passé de $11{,}1\,\%$ à $1{,}28\,\%$ du PIB [@Almanach2024].
+
+**Le contrôle.** Le théorème dit ce que la base peut faire. Le déficit cité était de $3\,087$ milliards de dinars. Sur l'ancien PIB retenu par l'article, $27\,688{,}9$, il fait bien $11{,}1\,\%$. Sur le nouveau, il fait $3\,087/32\,028{,}4 = 9{,}6\,\%$. Pas $1{,}28$.
+
+**D'où vient le reste ?** $1{,}28\,\%$ de $32\,028{,}4$ font $410$ milliards. Ce n'est plus le même déficit au numérateur. L'un vient probablement d'une loi de finances ou d'un solde large, l'autre des comptes publiés par la Banque d'Algérie. Le **champ** a changé, pas seulement la base.
+
+**La leçon.** Un changement de base divise tous les rapports par le **même** nombre. S'il semble en diviser un par huit, quelque chose d'autre a bougé.
+:::
+
+::: {.portrait nom="Phyllis Deane" dates="1918–2012" lieux="Hong Kong, Glasgow, Londres, Cambridge" initiales="PD" image="images/portraits/deane.jpg" index="Deane, Phyllis"}
+**Une enfance loin.** Phyllis Deane naît à Hong Kong, fille d'un ingénieur de la marine. Elle étudie l'économie à Glasgow, jusqu'en 1940.
+
+**Un pays dans une bibliothèque.** En 1941, un institut de Londres lui confie une étrange mission : appliquer à des colonies d'Afrique et des Caraïbes les comptes que l'on vient d'inventer pour le Royaume-Uni. Elle passe une bonne partie de la guerre à Londres, dans la bibliothèque du ministère des Colonies.
+
+**Aller voir.** Le modèle anglais n'entre pas dans ces pays. Où est la frontière entre la production et la vie de famille, quand on cultive ce que l'on mange ? Elle part voir sur place, puis écrit deux livres sur ce que l'on peut compter, et sur ce que l'on ne peut pas.
+
+**L'histoire.** À Cambridge, elle devient une grande historienne de la révolution industrielle.
+
+**Lien avec le chapitre.** Elle a posé très tôt la question de ce livre : que vaut un compte construit loin de ceux qu'il décrit ?
+
+::: {.plusloin}
+Voir @Deane1948 et @Deane1953 ; son récit, @DeaneEntretien.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Réviser : une nouvelle, ou du bruit ? {#sec-sq-revision}
+
+### Un chiffre qui change est-il un mauvais chiffre ?
+
+Un premier chiffre sort vite, avec des morceaux manquants. Le suivant arrive un an plus tard, plus complet. « Ils changent toujours d'avis », dit Karim. Est-ce un défaut ? Cela dépend de **comment** ils changent.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#prp-sq-nouvelle}
+## Nouvelle ou bruit
+
+Soit $p$ la première publication, $v$ la valeur finale, et $r = v - p$ la révision.
+
+1. **Nouvelle.** Si $p$ est la meilleure prévision de $v$ avec ce que l'on savait, alors $r$ n'est pas corrélée avec $p$. On ne pouvait pas deviner la révision.
+2. **Bruit.** Si $p = v + e$, où $e$ est une erreur indépendante de $v$, alors $\operatorname{cov}(r, p) = -\operatorname{var}(e) < 0$. Un premier chiffre très haut sera, en moyenne, **baissé**.
+:::
+
+::: {.proof}
+*Point 1.* Si $r$ était corrélée avec $p$, on pourrait prévoir une partie de $r$ avec $p$, et donc faire mieux que $p$ : contradiction avec « meilleure ». (Plus précisément, $p = \operatorname{E}(v \mid \text{ce que l'on sait})$, donc $\operatorname{E}(r \mid p) = 0$.)
+
+*Point 2.* $r = v - (v + e) = -e$. Donc $\operatorname{cov}(r, p) = \operatorname{cov}(-e, v + e) = -\operatorname{var}(e)$.
+:::
+
+Le premier cas est celui d'un bon statisticien : il dit tout ce qu'il sait, et la suite le surprend autant que nous. Mankiw et Shapiro trouvent que les premiers chiffres américains de leur époque ressemblent à cela [@MankiwShapiro1986]. Le second cas est celui d'une balance qui tremble.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-sq-bruit}
+## Quatre années au village
+
+(Nombres fictifs.) Premières publications : $2$, $4$, $6$, $4$. Valeurs finales : $3$, $4$, $5$, $4$. Nouvelle, ou bruit ? Cette année, on annonce $7$. Que faut-il attendre ?
+:::
+
+**Résolution.** Révisions : $1$, $0$, $-1$, $0$, de moyenne nulle. La moyenne de $p$ est $4$ ; ses écarts sont $-2, 0, 2, 0$. La pente de $r$ sur $p$ est $\dfrac{-2 + 0 - 2 + 0}{4 + 0 + 4 + 0} = -0{,}5$.
+
+**Résultat.** La pente est négative : c'est du bruit. Les années hautes sont baissées, les années basses remontées. Pour $7$, on attend $7 - 0{,}5 \times (7 - 4) = 5{,}5$.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## La fiche d'un chiffre {#sec-sq-fiche}
+
+### Cinq questions
+
+::: {.methode titre="Avant d'écrire un nombre"}
+1. **Qui l'a produit ?** Remonter la flèche jusqu'à la cuisine.
+2. **Quelle édition ?** La date du document, pas celle du site.
+3. **Quelle unité ?** Dinars courants, dinars de l'année d'avant, dollars à tel taux.
+4. **Quel champ ?** Ce qui est compté, et surtout ce qui ne l'est pas.
+5. **Quelle base ?** L'année où l'on a tout regardé pour la dernière fois.
+
+Si une réponse manque, on l'**écrit** : « date inconnue ». Un trou avoué est une information.
+:::
+
+### L'âge des chiffres algériens
+
+Un chiffre peut être récent et reposer sur des fondations anciennes. Voici ce que relève le FMI dans son rapport de septembre 2025 [@FMI2025].
+
+| Statistique | Ce qui date | Conséquence |
+|:----------------|:-------------------------------|:-------------------------------|
+| Prix à la consommation | Poids d'une enquête de **2000** | Le panier est celui d'une autre génération |
+| Prix à la production | Poids de **1989** | Des industries d'avant l'ouverture |
+| Chômage | Rien de publié depuis **2019** | On lit des estimations de l'étranger |
+| Comptes nationaux | Base **2001**, en 2023 | Mieux ; un passage à 2011 est annoncé |
+| Budget de l'État | Publié **tard** | On commente des prévisions |
+
+: Des chiffres neufs sur des fondations anciennes {#tbl-sq-ages tbl-colwidths="[25,33,42]"}
+
+Le FMI classe l'ensemble des données de l'Algérie en catégorie C : des défauts, qui gênent un peu l'analyse. Il note aussi des progrès : la nouvelle base, des comptes trimestriels, une balance des paiements de bonne qualité. Le passage à la base 2011 a été annoncé à la fin de 2023 [@RadioAlgerie2023].
+
+::: {.interpretation}
+**Une mauvaise note n'est pas une excuse.** Elle ne permet pas de dire « les chiffres sont faux, donc je dis ce que je veux ». Elle dit où il faut être prudent. Un chiffre de prix à la consommation avec un vieux panier renseigne encore très bien sur les **changements** d'un mois à l'autre. Il renseigne mal sur le coût de la vie d'une famille de 2025.
+:::
+
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="Compter les lampes"}
+**Le trou.** Au printemps 2024, la Banque mondiale veut décrire l'économie algérienne. Les chiffres du trimestre ne sont pas encore là. Que faire ?
+
+**La ruse.** Regarder la nuit. Des satellites mesurent la lumière des villes. On y ajoute les bateaux qui entrent dans les ports. Quand l'activité monte, en général, les lampes et les bateaux aussi [@BMnote2024].
+
+**L'épreuve.** Pour les neuf premiers mois de 2023, la Banque avait estimé la croissance à $3{,}6\,\%$. Puis l'ONS a publié : $4{,}2\,\%$. Six dixièmes d'écart. Ni ridicule, ni parfait.
+
+**La théorie.** En 2012, Vernon Henderson, Adam Storeygard et David Weil demandent combien il faut croire les lampes. Là où les comptes sont bons, presque pas du tout. Là où ils sont mauvais, autant que les comptes : moitié, moitié. Les lampes sont un **vrai** second témoin, car leurs erreurs n'ont rien à voir avec celles du bureau de statistique. C'est le @thm-sq-copies, avec $\rho$ proche de zéro.
+
+**Ce qui se discute.** Un pays peut éclairer davantage sans produire davantage. Et le gaz que l'on brûle en torche se voit très bien, la nuit.
+
+::: {.plusloin}
+Voir @HendersonEtAl2012 et @BMnote2024.
+:::
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : un PIB, quatre éditions {#sec-sq-algerie}
+
+### Rassembler les éditions
+
+Nous avons cherché le PIB courant de l'Algérie dans plusieurs documents, publiés à des dates différentes. On ne trouve jamais ce tableau tout fait : il faut le construire.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+| Année | Base 1989 | Base 2001, déc. 2023 | Comptes 2001–2023 | FMI, sept. 2025 | ONS n° 1067, 2025 |
+|:--|--:|--:|--:|--:|--:|
+| 2022 | $28\,386{,}5$ | $32\,028{,}4$ | $32\,039{,}5$ | $32\,040$ | $32\,031{,}5$ |
+| 2023 | | | $33\,638{,}3$ | $33\,638$ | $33\,678{,}7$ |
+| 2024 | | | | $35\,788$ | $36\,103{,}5$ |
+
+: Le PIB de l'Algérie, en milliards de dinars courants {#tbl-sq-editions tbl-colwidths="[10,16,20,18,17,19]"}
+
+Sources : @ElWatan2023 pour les deux premières colonnes, d'après l'ONS ; @ONSBase2001 ; @FMI2025 ; @ONS1067.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-sq-editions}
+## Lire le tableau
+
+Que recopie le FMI ? De combien l'ONS a-t-il révisé chaque année entre ses deux derniers documents ? Quelle année est la plus fragile ?
+:::
+
+**Résolution.** Les chiffres du FMI pour 2022 et 2023 sont ceux des *Comptes 2001–2023*, arrondis. C'est bien le même témoin.
+
+Les révisions, entre les deux derniers documents : 2022, $32\,031{,}5/32\,039{,}5 - 1 = -0{,}02\,\%$ ; 2023, $+0{,}12\,\%$ ; 2024, $36\,103{,}5/35\,788 - 1 = +0{,}88\,\%$.
+
+**Résultat.** Plus une année est récente, plus elle bouge. Entre deux éditions d'une même base, le PIB change de moins d'un pour cent. Un changement de base, lui, le change de treize (@fig-sq-editions). Les deux portent le même nom, « révision », et n'ont rien à voir.
+
+```{=latex}
+\needspace{21\baselineskip}
+```
+
+::: {#fig-sq-editions fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.5cm, y=0.42cm, font=\small]
+  \draw[axe] (0,0) -- (8.1,0); \draw[axe] (0,0) -- (0,11.2) node[right, xshift=1mm] {milliers de milliards de dinars}; \foreach \v/\t in {0/26,2/28,4/30,6/32,8/34,10/36} \node[left] at (0,\v) {$\t$};
+  \foreach \x/\y/\c in {0.55/2.39/rougeA,1.15/6.03/bleuA,1.75/6.04/bleuA,2.35/6.03/bleuA,4.05/7.64/bleuA,4.65/7.68/bleuA,6.35/9.79/bleuA,6.95/10.10/bleuA} \fill[\c!75] (\x-0.22,0) rectangle (\x+0.22,\y);
+  \node[below] at (1.45,0) {2022}; \node[below] at (4.35,0) {2023}; \node[below] at (6.65,0) {2024};
+  \node[rougeA, align=center] at (0.62,3.7) {base\\1989}; \node[bleuA] at (1.75,6.9) {trois éditions, base 2001};
+\end{tikzpicture}
+```
+
+Un changement de base se voit. Une révision ordinaire, à peine. L'axe ne part pas de zéro. Sources : voir le tableau.
+
+:::
+
+### Retour sur la croissance
+
+La croissance de 2022 a, elle aussi, plusieurs éditions. Avec le n° 1067, le PIB de 2022 aux prix de 2021 est de $26\,064{,}4$ milliards, et celui de 2021 de $25\,153{,}2$ : $+3{,}6\,\%$. Dans l'ancienne base, elle était de $3{,}1\,\%$, d'après un économiste qui a comparé les deux séries [@Bessaha2026].
+
+::: {.interpretation}
+**Même les corrections ne s'accordent pas.** Pour le FMI, la nouvelle base ajoute $0{,}1$ point de croissance par an, en moyenne. Pour l'article que nous venons de citer, la moyenne de 2001 à 2022 passe de $2{,}9$ à $2{,}7\,\%$ : elle en **retire** $0{,}2$. L'un des deux se trompe, ou bien ils ne comparent pas les mêmes années, ou pas la même ancienne série. Nous n'avons pas pu trancher, car l'ancienne série complète n'est plus facile à trouver.
+
+**Ce que l'on peut dire.** Dans les deux cas, l'effet sur la croissance est **petit** devant l'effet sur la taille. Le théorème dit pourquoi. Le signe, lui, reste ouvert.
+:::
+
+::: {.donnees titre="Ce que nous n'avons pas vu"}
+Les chiffres en base 1989, et la première publication en base 2001, sont lus dans la presse, qui cite l'ONS. Un autre article donne $27\,688{,}9$ milliards pour le même PIB de 2022 en base 1989 [@Almanach2024], et un troisième $28\,394$ [@Bessaha2026]. Entre le plus petit et le plus grand, $2{,}5\,\%$ d'écart. Il s'agit sans doute d'éditions différentes de l'ancienne série. Aucun des trois ne donne la date de la sienne.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-sq-code}
+
+Le premier code refait les morceaux des $46$ milliards et les révisions. Le second vérifie le théorème des témoins, avec des sites qui se copient.
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En R
+
+```{r}
+#| label: sq-morceaux-r
+fmi <- 187; annonce <- 233.4; taux <- 142.0     # dollars, dinars par dollar
+base89 <- 28386.5; base01 <- 32028.4            # milliards de dinars
+m <- c(compte = base89 / (fmi * taux),
+       base   = base01 / base89,
+       change = annonce / (base01 / taux))
+round(rbind(facteur = m, part = 100 * log(m) / log(annonce / fmi)), 3)
+
+p <- read.csv("../code/algerie_pib_editions.csv")
+avant <- c(32039.5, 33638.3, 35788)
+apres <- p$pib[grepl("1067", p$edition)]
+round(100 * (apres / avant - 1), 2)             # 2022, 2023, 2024
+
+c(ancien = 3087 / 27688.9, nouveau = 3087 / 32028.4) * 100
+```
+
+```{=latex}
+\needspace{28\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: sq-temoins-python
+import numpy as np
+
+hasard = np.random.default_rng(1)
+n, essais = 3, 200000
+
+for rho in (0, .5, .9):
+    commun = np.sqrt(rho) * hasard.standard_normal((essais, 1))
+    propre = np.sqrt(1 - rho) * hasard.standard_normal((essais, n))
+    moyenne = (commun + propre).mean(1)        # l'erreur des trois sites
+    theorie = np.sqrt(rho + (1 - rho) / n)
+    print(rho, "simulé", round(moyenne.std(), 2),
+          "; formule", round(theorie, 2),
+          "; vrais témoins", round(n / (1 + (n - 1) * rho), 2))
+
+p = np.array([2, 4, 6, 4]); v = np.array([3, 4, 5, 4])
+pente = np.polyfit(p, v - p, 1)[0]             # révision selon le premier
+print("pente", round(pente, 2), "; pour 7, on attend",
+      round(7 + pente * (7 - p.mean()), 2))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-sq-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Combien de témoins ? | $n/(1 + (n-1)\rho)$ | erreurs liées de la même façon | @thm-sq-copies |
+| Un dixième d'écart ? | peut-être rien | nombres arrondis | @prp-sq-arrondi |
+| D'où vient un écart ? | les logarithmes s'additionnent | étapes qui multiplient | @prp-sq-morceaux |
+| Une nouvelle base change-t-elle la croissance ? | seulement si l'oubli **grandit** | même période comparée | @thm-sq-base |
+| Une révision est-elle un défaut ? | pas si elle est imprévisible | première publication honnête | @prp-sq-nouvelle |
+
+: Les résultats du chapitre et leurs conditions {#tbl-sq-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Un seul producteur, beaucoup de diffuseurs. Trois copies font un témoin.
+- Date, unité, champ, base : on cherche là avant d'accuser.
+- Une nouvelle base change la taille, et tous les rapports, par le même nombre.
+- Une révision imprévisible est le signe d'un travail honnête.
+- Ce que l'on ne sait pas, on l'écrit.
+:::
+
+**Retour au problème.** Lila n'a qu'une ligne. Elle écrit petit :
+
+« $3{,}65\,\%$, calculé avec le document n° 1067 de l'ONS, août 2025. Le FMI dit $3{,}6$ et la Banque mondiale $3{,}7$ : c'est sûrement le même. La Banque africaine dit $3{,}9$, je ne sais pas pourquoi. »
+
+« La maîtresse voulait un chiffre », dit Karim.
+
+« Je lui ai donné un chiffre, dit Lila. Avec son **adresse**. »
+
+**Ce qui n'est pas établi.** Nous savons maintenant d'où vient le PIB de l'Algérie, et de combien il peut bouger. Nous ne savons pas encore ce qu'il y a **dedans**. « L'Algérie, c'est le pétrole », dit-on. Est-ce vrai ? En 2024, plus des quatre cinquièmes du PIB viennent d'ailleurs. Alors de quoi vit l'Algérie ? C'est le chapitre 2.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-sq-questions}
+
+1. Dix journaux donnent le même chiffre. Est-il dix fois plus sûr ?
+2. Une source dit $4{,}1\,\%$, une autre $4{,}2\,\%$. Faut-il en faire un titre ?
+3. Le PIB d'un pays gagne $60\,\%$ en un jour, après un changement de base. Les habitants sont-ils plus riches ?
+4. Après ce changement, sa dette passe de $50$ à $31\,\%$ du PIB. L'État a-t-il remboursé ?
+5. Un institut révise ses chiffres chaque année, tantôt en hausse, tantôt en baisse, sans règle visible. Est-ce mauvais signe ?
+6. Pourquoi les lampes, vues de l'espace, sont-elles un meilleur second témoin qu'un deuxième site internet ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Non. S'ils ont la même source, il y a un seul témoin.
+2. Non. L'écart vrai peut être presque nul.
+3. Non. On compte ce que l'on ne comptait pas.
+4. Non. Elle a été divisée par un nombre plus grand.
+5. C'est plutôt bon signe : si on pouvait deviner les révisions, il aurait dû les faire plus tôt.
+6. Leurs erreurs sont **différentes** de celles du bureau de statistique.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-sq-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-sq-t1}
+## Une foule de copies
+
+Montrer que $n^*$ ne dépasse jamais $1/\rho$. Que vaut une foule si $\rho = 0{,}5$ ?
+:::
+
+**Solution.** $n^* = \dfrac{1}{1/n + (1 - 1/n)\,\rho}$ tend vers $1/\rho$ en augmentant. Avec $0{,}5$ : jamais plus de **deux** témoins.
+
+::: {#exr-sq-t2}
+## Le témoin caché
+
+Chaque site publie $x_i = v + s + b_i$, où $s$ est l'erreur commune de la source, et $b_i$ l'erreur propre, toutes indépendantes. Trouver $\rho$. Que reste-t-il de la moyenne de très nombreux sites ?
+:::
+
+**Solution.** $\rho = \dfrac{\operatorname{var}(s)}{\operatorname{var}(s) + \operatorname{var}(b)}$. La moyenne tend vers $v + s$ : l'erreur de la source reste entière.
+
+::: {#exr-sq-t3}
+## Pourcentage et logarithme
+
+Montrer que $\ln(1 + x) \leq x$ pour $x > -1$. Pour quelle taille de $x$ l'écart dépasse-t-il à peu près un demi-point ?
+:::
+
+**Solution.** $h(x) = x - \ln(1 + x)$ a pour dérivée $x/(1 + x)$, du signe de $x$ : le minimum est $h(0) = 0$. Et $h(x) \approx x^2/2$ : un demi-point pour $x \approx 10\,\%$.
+
+::: {#exr-sq-t4}
+## La croissance en dollars
+
+Le PIB réel croît de $g$, les prix de $\pi$, et le dollar monte de $e$. Montrer que le PIB en dollars croît d'environ $g + \pi - e$.
+:::
+
+**Solution.** $D = P\,Y/E$, donc $\Delta \ln D = \Delta \ln Y + \Delta \ln P - \Delta \ln E$. Une hausse en dollars peut donc ne venir que du change.
+
+::: {#exr-sq-t5}
+## La vitesse de l'oubli
+
+L'activité oubliée croît de $z$, l'activité comptée de $g$. Montrer que la nouvelle croissance est $g' = \dfrac{g + c\,z}{1 + c}$, où $c$ est la part oubliée au départ. Quand $g' > g$ ?
+:::
+
+**Solution.** $Y'_1 = Y(1 + g) + cY(1 + z)$, divisé par $Y(1 + c)$. $g' > g$ si et seulement si $z > g$. C'est une moyenne, pondérée par $1$ et $c$.
+
+::: {#exr-sq-t6}
+## Les parts des autres
+
+Une nouvelle base augmente un seul secteur, de part $s$, d'un pourcentage $u$. Montrer que la part de tout autre secteur est divisée par $1 + u\,s$.
+:::
+
+**Solution.** Le PIB est multiplié par $1 + u\,s$. L'autre secteur n'a pas bougé. Sa part baisse, sans qu'il ait produit moins.
+
+::: {#exr-sq-t7}
+## La pente du bruit
+
+Dans le cas du bruit, montrer que la pente de $r$ sur $p$ est $-\dfrac{\operatorname{var}(e)}{\operatorname{var}(v) + \operatorname{var}(e)}$.
+:::
+
+**Solution.** Pente $= \operatorname{cov}(r, p)/\operatorname{var}(p)$, avec $\operatorname{var}(p) = \operatorname{var}(v) + \operatorname{var}(e)$. Une pente de $-0{,}5$ veut dire : autant de bruit que de vrai.
+
+::: {#exr-sq-t8}
+## Le final est plus agité
+
+Dans le cas de la nouvelle, montrer que $\operatorname{var}(v) > \operatorname{var}(p)$. Et dans le cas du bruit ?
+:::
+
+**Solution.** $v = p + r$, sans corrélation : $\operatorname{var}(v) = \operatorname{var}(p) + \operatorname{var}(r)$. Dans le cas du bruit, c'est l'inverse : $\operatorname{var}(p) = \operatorname{var}(v) + \operatorname{var}(e)$. Un bon premier chiffre est **prudent**.
+
+::: {#exr-sq-t9}
+## Des arrondis qui ne tombent pas juste
+
+Trois contributions à la croissance, arrondies au dixième, sont additionnées. De combien, au plus, leur somme peut-elle s'éloigner de la croissance arrondie ?
+:::
+
+**Solution.** Chaque arrondi déplace d'un demi-dixième au plus : $3 \times 0{,}05 + 0{,}05 = 0{,}2$. Un tableau dont la somme ne tombe pas juste n'est pas forcément faux.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-sq-n1}
+## Le PIB de 2024 en dollars
+
+$36\,103{,}5$ milliards de dinars. Le dollar valait en moyenne $134{,}1$ dinars. Combien de milliards de dollars ? Et avec un taux de $130$ ?
+:::
+
+**Solution.** $269{,}2$, et $277{,}7$. Quatre dinars de différence, huit milliards de dollars.
+
+::: {#exr-sq-n2}
+## Cinq sites
+
+Cinq sites, avec $\rho = 0{,}8$. Combien de témoins ?
+:::
+
+**Solution.** $5/(1 + 4 \times 0{,}8) = 1{,}19$.
+
+::: {#exr-sq-n3}
+## Une dette et une base
+
+Une dette est de $52\,\%$ du PIB. Une nouvelle base ajoute $10\,\%$ au PIB. Nouvelle dette ?
+:::
+
+**Solution.** $52/1{,}10 = 47{,}3\,\%$. Pas $42$.
+
+::: {#exr-sq-n4}
+## Deux articles, un ancien PIB
+
+L'ancien PIB de 2022 est de $27\,688{,}9$ dans un article, et de $28\,386{,}5$ dans un autre. Quelle hausse chacun donne-t-il à la nouvelle base ?
+:::
+
+**Solution.** $15{,}7\,\%$ et $12{,}8\,\%$. Trois points d'écart, selon l'édition que l'on prend pour « avant ».
+
+::: {#exr-sq-n5}
+## Le téléphone
+
+Un pays compte $1\,000$ : $300$ de pétrole, $700$ du reste. Une nouvelle base ajoute $200$ de services. Part du pétrole avant et après ?
+:::
+
+**Solution.** $30\,\%$, puis $25\,\%$. Le pays n'est pas devenu moins pétrolier. On voit mieux le reste.
+
+::: {#exr-sq-n6}
+## Par habitant
+
+En septembre 2023, on annonce $5\,187$ dollars par habitant pour $233$ milliards. Combien d'habitants ? Que donnait l'estimation de $187$ ?
+:::
+
+**Solution.** $44{,}9$ millions, et $4\,163$ dollars. Mille dollars de plus par personne, sur le papier.
+
+::: {#exr-sq-n7}
+## Lampes et comptes
+
+Un pays aux comptes fragiles annonce $5\,\%$. Les lampes disent $2\,\%$. Avec des poids égaux ? Et si les comptes sont bons, avec un poids de $0{,}95$ ?
+:::
+
+**Solution.** $3{,}5\,\%$, puis $4{,}85\,\%$.
+
+::: {#exr-sq-n8}
+## La croissance de 2023
+
+Aux prix de 2022, le PIB de 2023 est de $33\,354{,}6$ ; le PIB de 2022 est de $32\,031{,}5$ (ONS n° 1067). Croissance ? Comparer avec le FMI d'avril 2024, $4{,}2\,\%$, et la Banque mondiale, $4{,}1\,\%$.
+:::
+
+**Solution.** $4{,}13\,\%$. Les deux étaient tout près, avant même la publication définitive.
+
+::: {#exr-sq-n9}
+## Prévoir une révision
+
+La pente de la révision sur le premier chiffre est $-0{,}2$. La moyenne est $3\,\%$. On annonce $6\,\%$. Qu'attendre ?
+:::
+
+**Solution.** $6 - 0{,}2 \times 3 = 5{,}4\,\%$.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-sq-s1}
+## Sujet A : une nouvelle base
+
+(Nombres fictifs.) Un pays compte un PIB de $500$ en 2024 et de $520$ en 2025, sans inflation. Une enquête découvre une activité oubliée : $50$ en 2024, $57$ en 2025. Sa dette publique est de $260$ en 2025.
+
+1. Croissance avant et après l'enquête.
+2. Vérifier avec la formule $g' = (g + c\,z)/(1 + c)$.
+3. Dette en pourcentage du PIB, avant et après.
+4. Un journal titre : « Le pays s'est enrichi de $11\,\%$. » Répondre.
+5. Démontrer le théorème du niveau et de la croissance.
+:::
+
+**Solution.**
+
+1. $4\,\%$ ; puis de $550$ à $577$ : $4{,}9\,\%$.
+2. $c = 10\,\%$, $z = 14\,\%$ : $(4 + 1{,}4)/1{,}1 = 4{,}9$.
+3. $50\,\%$ ; $260/577 = 45{,}1\,\%$.
+4. $57/520 = 11\,\%$ : c'est l'oubli, pas le gain. Le pays a grandi de $4{,}9\,\%$.
+5. C'est la preuve du @thm-sq-base.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#exr-sq-s2}
+## Sujet B : commenter trois phrases
+
+(a) « Le FMI, la Banque mondiale et la presse sont d'accord : c'est donc prouvé. » (b) « Grâce au nouveau PIB, le déficit est tombé de $11{,}1$ à $1{,}28\,\%$. » (c) « Ils ont encore changé leurs chiffres : on ne peut pas leur faire confiance. »
+
+1. Discuter (a), avec le théorème des témoins.
+2. Refaire le calcul de (b). Qu'est-ce qui a changé, en plus de la base ?
+3. Discuter (c), avec la nouvelle et le bruit.
+4. Écrire la fiche en cinq questions du PIB de l'Algérie en 2024.
+5. Démontrer la formule de $V_n$.
+:::
+
+**Solution.**
+
+1. Ils ont la même source. On a un témoin, bien relayé.
+2. $3\,087/32\,028{,}4 = 9{,}6\,\%$. Le montant aussi a changé ($410$ au lieu de $3\,087$) : c'est le champ.
+3. Réviser est normal. Il faut regarder si l'on pouvait **prévoir** les révisions.
+4. Producteur : ONS. Édition : n° 1067, août 2025. Unité : $36\,103{,}5$ milliards de dinars courants. Champ : l'activité observée sur le territoire. Base : 2001.
+5. C'est la preuve du @thm-sq-copies.
