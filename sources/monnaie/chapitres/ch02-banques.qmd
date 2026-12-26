@@ -1,0 +1,884 @@
+# Le bilan des banques {#sec-bq}
+
+::: {.epigraphe}
+« Une banque ne garde pas votre argent. Elle garde votre confiance. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : l'argent de Da Arezki {#ouverture-bq .unnumbered}
+
+Karim veut une chambre froide. Il est assis devant Samia, à la banque. Elle lit le dossier. Elle tape sur son clavier. Sur le compte de Karim, on lit maintenant $+10$.
+
+Derrière lui, Da Arezki attend son tour. Il a tout vu.
+
+« Samia ! C'est **mon** argent que tu lui donnes ? »
+
+« Non, Da Arezki. Regardez votre compte. Il n'a pas bougé. »
+
+Il regarde. C'est vrai. « Alors, c'est l'argent de qui ? »
+
+« De personne. »
+
+Da Arezki pose sa canne. « Tu prêtes un argent que tu n'as pas. Dans mon village, cela porte un nom. »
+
+> **La banque de Samia prête un argent qu'elle n'a pas. Est-ce un mensonge ?**
+
+La réponse courte : non, c'est une **promesse**. La banque écrit une promesse sur le compte de Karim. En échange, Karim lui en signe une autre. Les deux sont vraies en même temps. Mais la banque promet de payer **tout de suite**, et Karim promet de payer **plus tard**. Tout le chapitre tient dans cet écart. Il fait vivre la banque. Il peut aussi la tuer en un matin.
+
+::: {.enonce titre="Le fil rouge"}
+**La banque de Samia.** Elle a $10$ de réserves et $100$ de crédits. Elle doit $100$ à ses clients. Il lui reste $10$ à elle : ce sont ses **fonds propres**.
+
+**Le pays.** Un dinar payé quelque part dans le pays arrive une fois sur cinq chez un client de Samia. Les autres fois, il arrive dans une autre banque.
+
+**Le mauvais matin.** Si la banque doit vendre ses crédits en urgence, on ne lui en donne que $60\,\%$ de leur valeur.
+
+Ces nombres sont **fictifs**. La @sec-bq-algerie emploie ceux de la Banque d'Algérie.
+:::
+
+**Ce que l'on sait déjà.** Un prêt crée un dépôt, et un prêt remboursé le détruit. Quand le client paie quelqu'un d'une autre banque, sa banque perd des réserves : *Macroéconomie 1*, chapitre 9. On ne refait pas ce chemin. On pose la question d'après : si le prêt crée l'argent, qu'est-ce qui **arrête** Samia ?
+
+**Les moyens du chapitre.** Une soustraction, des parts de marché, une inégalité.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-bq-carte donne le plan.
+
+::: {#fig-bq-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-bq-bilan} Le bilan}\\ ce qu'elle a,\\ ce qu'elle doit};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faExchange*\\[2pt]
+        \textbf{\ref*{sec-bq-pas} Au même pas}\\ seule,\\ ou ensemble};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faHandPaper\\[2pt]
+        \textbf{\ref*{sec-bq-limites} Les limites}\\ réserves,\\ fonds propres};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faRunning\\[2pt]
+        \textbf{\ref*{sec-bq-panique} La panique}\\ tous\\ le même matin};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faUmbrella\\[2pt]
+        \textbf{\ref*{sec-bq-garantie} La garantie}\\ un parapluie\\ jamais ouvert};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faLightbulb\\[2pt]
+        \textbf{\ref*{sec-bq-algerie} L'Algérie}\\ vingt banques,\\ un propriétaire};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-bq-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-bq-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'un clavier à une file d'attente.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1494" lieu="Venise"}
+Un moine imprime la méthode des marchands : écrire chaque opération **deux fois** [@Pacioli1494].
+:::
+
+::: {.jalon an="1661" lieu="Stockholm"}
+Une banque suédoise donne des billets à la place des pièces. Elle en écrit trop. Trois ans plus tard, on commence à la fermer [@RiksbankBanco].
+:::
+
+::: {.jalon an="1983" lieu="Chicago et Yale"}
+Diamond et Dybvig montrent qu'une banque **saine** peut tomber, seulement parce que chacun a peur des autres [@DiamondDybvig1983].
+:::
+
+::: {.jalon an="2003" lieu="Alger"}
+El Khalifa Bank perd son agrément [@AfrikKhalifa]. L'année suivante, l'Algérie refait les règles de sa garantie des dépôts.
+:::
+
+::: {.jalon an="2023" lieu="Santa Clara, Californie"}
+En un seul jour, une banque perd plus de $40$ milliards de dollars de dépôts [@FedSVB2023]. Personne n'a fait la queue : les clients avaient un téléphone.
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Lire un bilan {#sec-bq-bilan}
+
+### Deux colonnes
+
+À gauche, ce que la banque **possède** : son compte à la banque centrale, et les promesses de ses clients. À droite, ce qu'elle **doit** : les comptes de ses clients. Les deux colonnes ne sont pas égales par miracle. On a mis à droite la différence, et on l'appelle les fonds propres.
+
+::: {#def-bq-fp}
+## Fonds propres, levier
+
+Une banque a un actif $A$ et des dettes $D$. Ses **fonds propres** sont $E = A - D$. La part $k = E/A$ mesure sa solidité. Son inverse $A/E$ est le **levier**. Si $E \geq 0$, la banque est **solvable** : en attendant assez longtemps, elle peut rembourser tout le monde.
+:::
+
+Les fonds propres ne sont pas un coffre. On ne peut pas les ouvrir. C'est une **différence**. C'est ce que les propriétaires perdront avant que les clients perdent quoi que ce soit.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#prp-bq-levier}
+## Le levier grossit tout
+
+Une perte égale à la part $p$ de l'actif détruit la part $p/k$ des fonds propres. Un bénéfice égal à la part $r$ de l'actif rapporte la part $r/k$ aux propriétaires. La banque reste solvable si et seulement si $p \leq k$.
+:::
+
+::: {.proof}
+La perte vaut $p\,A$. Les dettes ne changent pas. Les fonds propres baissent donc de $p\,A$, soit la part $p\,A/E = p/k$. De même pour le bénéfice. Enfin, $E - p\,A \geq 0$ si et seulement si $p \leq E/A = k$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bq-levier}
+## La banque de Samia
+
+(Le fil rouge.) Calculer $k$ et le levier. Quatre crédits sur cent ne seront jamais remboursés : que deviennent les fonds propres ? Et avec un bénéfice de $1{,}1$, combien gagnent les propriétaires ?
+:::
+
+**Résolution.** $A = 10 + 100 = 110$. $k = 10/110 = 9{,}1\,\%$ ; levier : $11$. La perte vaut $4$ : les fonds propres passent de $10$ à $6$, soit $-40\,\%$. Bénéfice : $1{,}1/110 = 1\,\%$ de l'actif, et $1{,}1/10 = 11\,\%$ des fonds propres.
+
+**Résultat.** Quatre crédits sur cent, et presque la moitié du coussin est partie. Voilà pourquoi une banque est à la fois rentable et fragile. C'est le **même** nombre qui fait les deux.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-bq-bilan fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1cm, y=0.032cm, font=\small]
+  \foreach \x/\r/\k/\d/\f/\n in {0/10/100/100/10/{avant}, 4.6/10/110/110/10/{Samia a prêté}, 9.2/2/110/102/10/{Karim a payé}} {
+    \fill[bleuA!30] (\x,0) rectangle ++(1.9,\k); \fill[tealA!45] (\x,\k) rectangle ++(1.9,\r);
+    \fill[orangeA!30] (\x+2,0) rectangle ++(1.9,\d); \fill[vertA!45] (\x+2,\d) rectangle ++(1.9,\f);
+    \node[align=center] at (\x+0.95,\k/2) {crédits\\ $\k$}; \node[align=center] at (\x+2.95,\d/2) {dépôts\\ $\d$}; \node[above, align=center] at (\x+0.95,\k+\r) {réserves\\ $\r$}; \node[above, align=center] at (\x+2.95,\d+\f) {fonds propres\\ $\f$}; \node[below] at (\x+1.95,0) {\n};}
+\end{tikzpicture}
+```
+
+Le même bilan, trois fois. À gauche, ce que la banque possède. À droite, ce qu'elle doit, et ce qui lui reste.
+
+:::
+
+::: {.portrait nom="Luca Pacioli" dates="vers 1447–1517" lieux="Sansepolcro, Venise, Milan" initiales="LP" image="images/portraits/pacioli.jpg" index="Pacioli, Luca"}
+**Le professeur des marchands.** Il grandit dans une petite ville de Toscane. À Venise, il enseigne le calcul aux fils d'un marchand. Puis il devient moine franciscain, et professeur dans plusieurs villes.
+
+**1494.** Il imprime un gros livre de mathématiques, en italien et non en latin. Quelques dizaines de pages expliquent comment tenir les comptes. Chaque opération s'écrit deux fois, une fois à gauche, une fois à droite.
+
+**Il n'a rien inventé, et il le dit.** Les marchands faisaient ainsi depuis longtemps. Lui a **écrit** la méthode, et l'imprimerie l'a envoyée partout.
+
+**L'ami.** À Milan, il travaille avec Léonard de Vinci, qui dessine les figures d'un de ses livres.
+
+**Lien avec le chapitre.** Sans les deux colonnes, on verrait l'argent de Karim apparaître. Avec elles, on voit aussi sa **dette**.
+
+::: {.plusloin}
+Voir @Sangster2021.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Au même pas {#sec-bq-pas}
+
+### Seule, on se fatigue
+
+Karim paie sa chambre froide. Le vendeur a son compte ailleurs. La banque de Samia doit envoyer des réserves. *Macroéconomie 1* s'arrêtait là. Mais au même moment, dans la ville voisine, une autre banque prête à Yamina. Et Yamina achète chez un client de Samia. Que se passe-t-il quand **toutes** les banques prêtent ?
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#thm-bq-pas}
+## Au même pas
+
+Il y a plusieurs banques. Un dinar payé arrive chez un client de la banque $i$ avec la part $s_i$, et $\sum s_i = 1$. La banque $i$ prête $L_i$, le total est $L$, et tout est dépensé dans le pays, par chèque ou par carte. Les réserves de la banque $i$ changent de
+$$\Delta R_i = s_i\,L - L_i .$$
+
+- Si elle prête **seule**, elle perd $(1 - s_i)\,L_i$.
+- Aucune banque ne perd de réserves si et seulement si chacune prête sa part : $L_i = s_i\,L$.
+:::
+
+::: {.proof}
+Ses emprunteurs dépensent $L_i$, dont la part $1 - s_i$ part ailleurs. Les emprunteurs des autres dépensent $L - L_i$, dont la part $s_i$ arrive chez elle. Donc $\Delta R_i = s_i\,(L - L_i) - (1 - s_i)\,L_i = s_i\,L - L_i$. Seule, $L = L_i$. Enfin, $\sum \Delta R_i = L - L = 0$ : si aucune ne perd, aucune ne gagne, et $L_i = s_i\,L$ pour toutes. La réciproque est immédiate.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bq-pas}
+## Le prêt de Karim, et celui des autres
+
+(Le fil rouge.) $s = 20\,\%$. Samia prête $10$. (a) Elle est la seule. (b) Les autres banques prêtent $40$ le même jour. Que deviennent ses réserves ?
+:::
+
+**Résolution.** (a) $0{,}2 \times 10 - 10 = -8$ : il lui reste $2$. (b) $L = 50$ : $0{,}2 \times 50 - 10 = 0$ : il lui reste $10$.
+
+**Résultat.** Le même prêt vide presque le coffre, ou ne coûte rien. Tout dépend des **autres**. Une banque prudente au milieu de banques qui courent voit même arriver des réserves. Et une banque qui court seule s'arrête vite. Les banques avancent comme des soldats : ensemble.
+
+::: {.interpretation}
+**Une limite pour chacune n'est pas une limite pour toutes.** Les réserves retiennent la banque qui va plus vite que les autres. Elles ne retiennent pas les banques qui accélèrent ensemble. C'est ainsi que naissent les grands emballements du crédit. Personne n'a l'impression d'aller vite.
+:::
+
+::: {.vivante titre="L'homme qui a regardé par-dessus l'épaule du banquier"}
+**L'expérience.** En 2014, Richard Werner publie un test très simple. Il emprunte de l'argent à une petite banque allemande. La banque accepte de lui ouvrir ses livres. Il regarde, compte par compte, ce qui bouge au moment du prêt.
+
+**Ce qu'il voit.** Aucun autre compte n'a baissé. Un crédit est apparu d'un côté, un dépôt de l'autre.
+
+**La réponse.** Deux économistes lui répondent que la banque ne crée pas son argent « de rien » : elle le crée **contre** quelque chose, la promesse de l'emprunteur [@RendahlFreund2019]. Si la promesse est mauvaise, l'argent a été bien créé, mais la banque est en danger.
+
+**Les deux ont raison.** Le premier regarde la colonne de droite. Les seconds, celle de gauche.
+
+::: {.plusloin}
+Voir @Werner2014 ; pour un modèle où les banques créent les dépôts, @JakabKumhof2015.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Ce qui arrête Samia {#sec-bq-limites}
+
+### Deux portes, et la plus basse compte
+
+La loi demande deux choses. Garder un peu de réserves, au moins la part $\theta$ des dépôts. Et garder assez de fonds propres, au moins la part $\kappa$ des crédits. La première règle regarde **demain matin** : aurons-nous de quoi payer ? La seconde regarde **l'année prochaine** : pourrons-nous supporter une perte ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-bq-limites}
+## La plus basse des deux portes
+
+Une banque a des réserves $R$, des crédits $K$, des dépôts $D$ et des fonds propres $E$. Elle prête **seule**, et la part $s$ de ce qu'elle prête reste chez elle. Le prêt le plus grand qu'elle peut faire est
+$$\Delta K = \min\left( \frac{R - \theta D}{1 - s + \theta s}\ ,\ \frac{E}{\kappa} - K \right).$$
+Si toutes les banques prêtent au même pas, la première porte monte à $\dfrac{R - \theta D}{\theta}$. La seconde ne bouge pas.
+:::
+
+::: {.proof}
+Seule, elle finit avec $R - (1 - s)\,\Delta K$ de réserves et $D + s\,\Delta K$ de dépôts. La règle $R - (1 - s)\,\Delta K \geq \theta\,(D + s\,\Delta K)$ donne la première borne. La règle $E \geq \kappa\,(K + \Delta K)$ donne la seconde. Au même pas, ses réserves restent $R$, et ses dépôts montent de $\Delta K$ : $R \geq \theta\,(D + \Delta K)$. Les fonds propres ne voyagent pas d'une banque à l'autre.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bq-limites}
+## Jusqu'où Samia peut-elle aller ?
+
+(Le fil rouge.) $\theta = 3\,\%$ et $\kappa = 9{,}5\,\%$. Calculer les deux portes, seule. Puis au même pas.
+:::
+
+**Résolution.** Réserves : $\dfrac{10 - 3}{0{,}8 + 0{,}006} = 8{,}7$. Fonds propres : $\dfrac{10}{0{,}095} - 100 = 5{,}3$. Au même pas, la première porte passe à $7/0{,}03 = 233$. La seconde reste à $5{,}3$.
+
+**Résultat.** Samia peut prêter $5{,}3$. Les $10$ de Karim ne passent pas ! Il lui faudrait $0{,}45$ de fonds propres en plus. Et remarquez l'écart : $233$ contre $5{,}3$. Pour l'ensemble des banques, ce ne sont pas les réserves qui arrêtent le crédit. Ce sont les **fonds propres**.
+
+::: {.attention titre="Trois erreurs sur les réserves"}
+**« La banque prête ses réserves. »** Non. Karim n'a jamais reçu de réserves. Il a reçu un dépôt.
+
+**« Trois pour cent de réserves, donc trente-trois fois plus de crédits. »** Ce serait vrai s'il n'y avait que cette porte, et si personne ne retirait de billets.
+
+**« Les fonds propres sont de l'argent mis de côté. »** Non. L'argent est prêté, comme le reste. Les fonds propres disent **qui perd d'abord**.
+:::
+
+Il existe une troisième porte. Elle n'est pas dans la loi. Il faut un Karim, avec un bon projet, qui accepte de payer le taux. Quand personne ne veut emprunter, aucune règle n'est atteinte, et aucun crédit n'est fait.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le matin où tout le monde vient {#sec-bq-panique}
+
+### Une promesse que l'on ne peut pas tenir pour tous
+
+La banque doit $100$. Elle a $10$ sous la main. Un jour ordinaire, quelques clients viennent, et quelques autres déposent. Tout va bien. Un matin, un bruit court. Da Arezki prend sa canne. Doit-il aller à la banque ?
+
+Il pense : « La banque est bonne. Elle a plus que ce qu'elle doit. » Puis il pense : « Mais si les autres y vont ? » Et il met ses chaussures.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-bq-panique}
+## Le seuil de la panique
+
+Une banque solvable a des réserves $R$, des crédits $K$, des dépôts $D$ et des fonds propres $E \geq 0$. Vendus en urgence, ses crédits ne valent que la part $\ell < 1$. Une part $w$ des déposants vient aujourd'hui, avec $w \geq R/D$. Ceux qui attendent seront payés en entier si et seulement si
+$$w \leq w^{*} = \frac{R}{D} + \frac{\ell}{1 - \ell} \cdot \frac{E}{D} .$$
+Si $w^{*} < 1$, deux matins sont possibles avec la **même** banque : celui où presque personne ne vient, et celui où tout le monde vient.
+:::
+
+::: {.proof}
+Pour payer $w D$, la banque donne $R$, puis vend des crédits. Il lui manque $w D - R$, et elle doit en vendre $(w D - R)/\ell$. Il lui reste $K - (w D - R)/\ell$ de crédits, qui seront remboursés plus tard. Elle doit encore $(1 - w)\,D$. Les patients sont payés si le premier nombre est au moins égal au second. On remplace $K$ par $D + E - R$, on multiplie par $\ell$, et l'on isole $w$ : on trouve $w^{*}$.
+
+Pour la seconde partie. Si je pense que $w$ restera sous $w^{*}$, attendre ne me coûte rien, et mon dépôt continue de rapporter : j'attends. Si je pense que tout le monde vient, la banque ne peut donner que $R + \ell K$. Or $w^{*} < 1$ équivaut à $R + \ell K < D$ (exercice 8). Il n'y en aura pas pour tous, et rien pour ceux qui attendent : je cours. Dans les deux cas, chacun a raison de faire comme les autres.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bq-panique}
+## Vingt-cinq clients, puis quarante
+
+(Le fil rouge.) $R = 10$, $K = 100$, $D = 100$, $E = 10$, $\ell = 0{,}6$. Calculer le seuil. Puis suivre deux matins : $25$ dinars retirés, et $40$.
+:::
+
+**Résolution.** $w^{*} = 0{,}10 + \dfrac{0{,}6}{0{,}4} \times 0{,}10 = 0{,}10 + 0{,}15 = 25\,\%$.
+
+*Vingt-cinq.* Elle donne $10$ de réserves. Il manque $15$ : elle vend $15/0{,}6 = 25$ de crédits. Il lui reste $75$ de crédits, et $75$ de dépôts. Juste assez.
+
+*Quarante.* Il manque $30$ : elle vend $50$ de crédits. Il lui reste $50$, et elle doit $60$. Les patients ne reçoivent que $83$ centimes par dinar.
+
+**Résultat.** À vingt-cinq, être patient est sage. À quarante, être patient est cher (@fig-bq-panique). Da Arezki ne sait pas combien viendront. Il sait seulement que les autres se posent la même question.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-bq-panique fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=10cm, y=3.7cm, font=\small]
+  \fill[vertA!12] (0,0) rectangle (0.25,1.12); \fill[rougeA!10] (0.25,0) rectangle (1,1.12);
+  \draw[axe] (0,0) -- (1.08,0) node[right] {$w$}; \draw[axe] (0,0) -- (0,1.25) node[right, xshift=1mm] {ce que reçoit celui qui attend, pour un dinar}; \foreach \v/\t in {0.5/{0{,}5},1/1} \node[left] at (0,\v) {$\t$}; \foreach \x/\t in {0/0,0.25/{25\,\%},0.4/{40\,\%},0.7/{70\,\%},1/{100\,\%}} \node[below] at (\x,0) {$\t$};
+  \draw[bleuA, line width=1.7pt] (0,1) -- plot coordinates {(0.25,1.000) (0.30,0.952) (0.35,0.897) (0.40,0.833) (0.45,0.758) (0.50,0.667) (0.55,0.556) (0.60,0.417) (0.65,0.238) (0.70,0.000)} -- (1,0); \fill[bleuA] (0.4,0.833) circle (2.4pt); \node[above right] at (0.4,0.833) {$0{,}83$}; \draw[orangeA, dashed] (0.25,0) -- (0.25,1.12); \node[orangeA!85!black, right] at (0.26,1.05) {le seuil};
+  \node[vertA!70!black, align=center] at (0.125,0.4) {on peut\\ attendre}; \node[rougeA!85!black, align=center] at (0.82,0.55) {il fallait\\ courir};
+\end{tikzpicture}
+```
+
+La même banque, selon la part de ceux qui viennent. Après $70\,\%$, il ne reste rien.
+
+:::
+
+::: {.interpretation}
+**Personne n'est fou.** On dit « la foule panique ». Le théorème dit autre chose. Celui qui court fait un calcul juste. C'est la **somme** des calculs justes qui détruit la banque. C'est le billet du chapitre 1, vu dans un miroir : j'accepte parce que tu acceptes, je cours parce que tu cours.
+
+**Deux coussins.** Le premier terme de $w^{*}$ est fait de réserves. Le second, de fonds propres. Un dinar de fonds propres protège ici une fois et demie plus qu'un dinar de réserves.
+
+**Le mot qui tue.** Une fausse nouvelle suffit. Si assez de gens la croient, elle devient **vraie**.
+:::
+
+::: {.vivante titre="Quarante milliards en un jour"}
+**La banque.** Silicon Valley Bank prête aux jeunes entreprises de Californie. Elle a acheté beaucoup de titres à long terme. En 2022, les taux d'intérêt montent, et ces titres valent moins.
+
+**Le 8 mars 2023.** Elle vend pour $21$ milliards de titres, et perd $1{,}8$ milliard. Elle annonce qu'elle cherche des fonds propres. C'est le coussin de droite.
+
+**Le 9 mars.** Ses clients se connaissent, et se parlent sur leurs téléphones. En un jour, plus de $40$ milliards de dollars partent. La direction en attend plus de $100$ le lendemain.
+
+**Le 10 mars.** Elle est fermée. Presque tous ses dépôts dépassaient la garantie [@FedSVB2023].
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un parapluie que l'on n'ouvre pas {#sec-bq-garantie}
+
+### Payer les patients
+
+Si la peur vient de ce que les patients perdent, il suffit de leur promettre qu'ils ne perdront pas. Un **fonds de garantie** dit : « Si votre banque ne vous paie pas, je vous paie. » Cela semble très cher. Regardons.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#prp-bq-garantie}
+## La garantie qui ne coûte rien
+
+Un fonds, que tous croient, paie en entier ceux qui attendent. Alors attendre n'est jamais moins bon que courir, quel que soit $w$. Seuls viennent ceux qui ont besoin de leur argent, une part $b$. Si $b \leq w^{*}$, le fonds ne paie **rien**.
+:::
+
+::: {.proof}
+Celui qui attend reçoit son dépôt en entier, de la banque ou du fonds, avec ce qu'il a rapporté. Celui qui court reçoit au mieux son dépôt. Donc personne ne court sans besoin, et $w = b$. Par le @thm-bq-panique, si $b \leq w^{*}$, la banque paie elle-même tous les patients.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bq-garantie}
+## Avec plafond
+
+(Le fil rouge.) Le fonds ne garantit que les petits dépôts. Ils font $80$ des $100$ dinars. Chaque jour, $5\,\%$ des dépôts sortent par besoin. Les gros déposants prennent peur et viennent tous. La banque tient-elle ? Et si les petits dépôts ne faisaient que $60$ ?
+:::
+
+**Résolution.** *Quatre-vingts.* Viennent les $20$ gros, et $5\,\%$ de $80$, soit $4$. Total : $24\,\%$, sous $25\,\%$. Elle tient. *Soixante.* $40 + 3 = 43\,\%$. Elle tombe.
+
+**Résultat.** La garantie marche si elle couvre **assez** de dépôts. Elle marche surtout si l'on y croit. Le plus beau parapluie est celui que l'on n'a pas eu besoin d'ouvrir.
+
+::: {.critique titre="Le parapluie qui fait sortir sous l'orage"}
+**L'objection.** Si je suis garanti, je ne regarde plus ce que fait ma banque. La banque le sait. Elle prend plus de risques. On appelle cela l'**aléa moral**.
+
+**Ce que disent les données.** Deux économistes ont comparé $61$ pays, de 1980 à 1997. Les crises bancaires étaient plus probables dans les pays qui avaient une garantie écrite, surtout quand les banques étaient peu surveillées [@DemirgucKunt2002].
+
+**Ce qui reste.** La @prp-bq-garantie est vraie pour une banque dont l'actif est **donné**. Elle ne dit rien de la banque qui change d'actif parce qu'elle est garantie. Une garantie sans contrôle échange des paniques contre des pertes.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : vingt banques, un propriétaire {#sec-bq-algerie}
+
+### Le bilan du pays
+
+L'Algérie compte vingt banques. Fin 2024, les banques publiques tiennent $85{,}5\,\%$ des dépôts, et $84{,}6\,\%$ des crédits à l'économie [@BA2024].
+
+| Fin d'année, milliards de dinars | 2022 | 2023 | 2024 |
+|:-----------------------------|----------:|----------:|----------:|
+| Dépôts à vue | $6\,216{,}7$ | $6\,134{,}5$ | $6\,602{,}6$ |
+| Dépôts à terme | $7\,584{,}9$ | $8\,012{,}0$ | $8\,787{,}3$ |
+| Dépôts en garantie | $728{,}8$ | $770{,}5$ | $856{,}5$ |
+| **Tous les dépôts** | $14\,530{,}4$ | $14\,917{,}0$ | $16\,246{,}4$ |
+| Crédits à l'économie | $10\,112{,}1$ | $10\,694{,}9$ | $11\,256{,}5$ |
+
+: Ce que les banques doivent, et ce qu'elles ont prêté. Source : @BA2024 {#tbl-bq-algerie tbl-colwidths="[43,19,19,19]"}
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bq-cent}
+## Cent dinars déposés
+
+En 2024, les banques prêtent aussi à l'État : $7\,306{,}6$ milliards, en net. Pour $100$ dinars de dépôts, combien vont à l'économie ? à l'État ? D'où vient ce qui dépasse ? Quelle part des dépôts peut partir du jour au lendemain ?
+:::
+
+**Résolution.** $11\,256{,}5/16\,246{,}4 = 69\,\%$ et $7\,306{,}6/16\,246{,}4 = 45\,\%$. Total : $114$. À vue : $6\,602{,}6/16\,246{,}4 = 41\,\%$.
+
+**Résultat.** Soixante-neuf dinars vont aux entreprises et aux familles, quarante-cinq à l'État. Cela fait plus de cent. Le reste vient des fonds propres et d'autres ressources. Et l'écart de Da Arezki est là, en vrai : $41\,\%$ des dépôts peuvent partir demain matin, alors que $60\,\%$ des crédits à l'économie durent plus d'un an.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Les crédits qui ne reviennent pas
+
+Le rapport ne donne pas le montant des fonds propres. Il donne des **parts**. Une banque se lit comme une énigme.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#exm-bq-cache}
+## Retrouver un nombre caché
+
+Fin 2024 [@BA2024] : $20{,}68\,\%$ des créances sont « classées », c'est-à-dire douteuses. Les banques ont déjà compté comme perdus $47{,}83\,\%$ de leur montant. Ce qui reste fait $58{,}65\,\%$ des fonds propres réglementaires. Le ratio de solvabilité est de $22{,}82\,\%$, et le minimum de $9{,}5\,\%$ [@Reglement1401]. Trouver les fonds propres. Que devient le ratio si rien de ce qui reste n'est jamais remboursé ?
+:::
+
+**Résolution.** On applique le premier taux aux crédits à l'économie.
+
+- Douteux : $0{,}2068 \times 11\,256{,}5 = 2\,328$ milliards.
+- Pas encore comptés comme perdus : $2\,328 \times (1 - 0{,}4783) = 1\,214$.
+- Fonds propres : $1\,214/0{,}5865 = 2\,071$.
+- Risques pondérés : $2\,071/0{,}2282 = 9\,074$, sans arrondir avant.
+- Si tout est perdu : il reste $2\,071 - 1\,214 = 857$, soit $857/9\,074 = 9{,}4\,\%$.
+
+**Résultat.** Un crédit sur cinq est douteux. C'est beaucoup. Mais le coussin est épais (@fig-bq-coussin). Dans le pire des cas, les banques se retrouvent juste autour du minimum légal. Elles ne tombent pas. Elles ne peuvent plus **prêter**. C'est la seconde porte de la @prp-bq-limites, fermée.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-bq-coussin fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.0042cm, y=0.95cm, font=\small]
+  \fill[grisA!35] (0,2) rectangle (1113.5,2.7); \node at (557,2.35) {déjà perdus : $1\,113$}; \fill[rougeA!35] (1113.5,2) rectangle (2328,2.7); \node at (1720,2.35) {en danger : $1\,214$}; \node[right] at (2340,2.35) {crédits douteux : $2\,328$};
+  \fill[rougeA!35] (0,0.7) rectangle (1214,1.4); \fill[vertA!40] (1214,0.7) rectangle (2071,1.4); \node at (607,1.05) {seraient mangés : $1\,214$}; \node at (1642,1.05) {resteraient : $857$}; \node[right] at (2083,1.05) {fonds propres : $2\,071$};
+  \draw[rougeA, dashed] (0,2) -- (0,1.4); \draw[rougeA, dashed] (1113.5,2) -- (0,1.4); \draw[rougeA, dashed] (2328,2) -- (1214,1.4);
+\end{tikzpicture}
+```
+
+Les banques d'Algérie fin 2024, en milliards de dinars. Montants reconstitués par l'auteur avec les parts de @BA2024.
+
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Et la panique ?
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bq-seuil}
+## Le seuil d'un pays
+
+En 2024, la liquidité des banques est de $1\,295{,}3$ milliards [@BA2024]. Avec $E = 2\,071$ et, faute de mieux, $\ell = 0{,}6$, calculer $w^{*}$ pour toutes les banques ensemble.
+:::
+
+**Résolution.** $\dfrac{1\,295{,}3}{16\,246{,}4} + 1{,}5 \times \dfrac{2\,071}{16\,246{,}4} = 0{,}080 + 0{,}191 = 27\,\%$.
+
+**Résultat.** Le seuil ressemble à celui de Samia. Il est sous $41\,\%$, la part des dépôts à vue. Alors, pourquoi personne ne court ? Parce que huit dinars sur dix sont dans des banques de l'**État**, et que l'on croit que l'État paiera. C'est une garantie sans plafond, et sans papier. La garantie écrite, elle, s'arrête à deux millions de dinars par déposant et par banque [@AlgerieEcoFGDB].
+
+::: {.donnees titre="Ce que ces nombres ne disent pas"}
+**Des fonds propres reconstitués.** Nous avons appliqué le taux de créances classées aux seuls crédits à l'économie. La Banque d'Algérie peut employer une base plus large. $2\,071$ est un **ordre de grandeur**.
+
+**Deux ratios dans un même rapport.** Pour 2024, le chapitre sur les banques écrit $22{,}82\,\%$. Un autre chapitre écrit $23{,}96\,\%$. Nous gardons le premier, qui est aussi dans l'annexe.
+
+**La valeur en urgence.** $\ell = 0{,}6$ est inventé. En Algérie, il existe peu de marchés pour revendre un crédit. Le vrai nombre peut être plus bas.
+
+**Des règles qui changent.** Le minimum de $9{,}5\,\%$ date de 2014. En novembre 2026, le Conseil monétaire et bancaire a validé un projet de nouveau texte [@CMB2026]. Le plafond de deux millions date de 2018. La garantie a été refaite en 2020, par un texte que nous n'avons pas pu lire.
+:::
+
+::: {.interpretation}
+**Le même propriétaire des deux côtés.** L'État possède les banques. Il leur emprunte. Et une grande part des crédits va à des entreprises qui lui appartiennent aussi : $41\,\%$ fin 2024. Quand l'une de ses poches ne rembourse pas, c'est une autre de ses poches qui perd. Le Fonds monétaire international demande de surveiller ces liens [@IMF2026].
+
+**Ce que l'on peut répondre à Da Arezki.** « Votre argent n'est pas dans le coffre. Il est dans la chambre froide de Karim, dans une usine, dans une route. Il reviendra, mais pas tout le même jour. »
+:::
+
+
+```{=latex}
+\needspace{42\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-bq-code}
+
+Le premier code refait les calculs à la main. Le second fait **voyager** des milliers de paiements entre cinq banques, puis regarde ce qui reste aux patients.
+
+### En R
+
+```{r}
+#| label: bq-calculs-r
+R <- 10; K <- 100; D <- 100; E <- 10; part <- 0.2   # Samia
+c(k = 100 * E / (R + K), levier = (R + K) / E)
+round(c(reserves = (R - .03 * D) / (1 - part + .03 * part),
+        propres = E / .095 - K), 1)
+seuil <- function(R, D, E, l) R / D + l / (1 - l) * E / D
+seuil(R, D, E, .6)
+
+depots <- 16246.4; credits <- 11256.5               # Algérie, 2024
+douteux <- .2068 * credits
+danger <- douteux * (1 - .4783)
+propres <- danger / .5865
+risques <- propres / .2282
+round(c(douteux, danger, propres, risques))
+round(100 * (propres - danger) / risques, 1)
+round(100 * seuil(1295.3, depots, propres, .6))
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: bq-paiements-python
+import random
+random.seed(2)
+
+def voyage(prets, parts):
+    """chaque dinar prêté est payé à quelqu'un, au hasard"""
+    reserves = [0] * len(parts)
+    for i, pret in enumerate(prets):
+        for _ in range(pret):
+            j = random.choices(range(len(parts)), parts)[0]
+            reserves[i] -= 1
+            reserves[j] += 1
+    return [round(r / 1000, 1) for r in reserves]
+
+parts = [.2, .3, .25, .15, .1]                      # Samia d'abord
+print("seule   ", voyage([10000, 0, 0, 0, 0], parts))
+print("ensemble", voyage([10000, 15000, 12500, 7500, 5000], parts))
+
+def patient(w, R=10, K=100, D=100, l=.6):
+    """ce que reçoit celui qui attend, pour un dinar"""
+    vendus = max(w * D - R, 0) / l
+    return max(min((K - vendus) / ((1 - w) * D), 1), 0)
+
+for w in (.1, .25, .4, .5, .7):
+    print(f"{100 * w:.0f} % viennent : {patient(w):.2f}")
+```
+
+**Lecture.** Seule, la banque de Samia perd huit. Ensemble, presque rien ne bouge. Et l'on voit le précipice : jusqu'à vingt-cinq pour cent, tout va bien ; à soixante-dix, il ne reste rien.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-bq-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Que fait une perte $p$ ? | elle prend $p/k$ des fonds propres | dettes inchangées | @prp-bq-levier |
+| Prêter vide-t-il le coffre ? | $\Delta R_i = s_i L - L_i$ | pas de billets retirés | @thm-bq-pas |
+| Jusqu'où prêter ? | la plus basse des deux portes | une règle pour chaque risque | @prp-bq-limites |
+| Quand court-on ? | $w > \frac{R}{D} + \frac{\ell}{1-\ell}\frac{E}{D}$ | vente en urgence | @thm-bq-panique |
+| Que coûte une garantie ? | rien, si on y croit | actif donné | @prp-bq-garantie |
+
+: Les résultats du chapitre et leurs conditions {#tbl-bq-synthese tbl-colwidths="[27,33,23,17]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Une banque promet de payer tout de suite, et on lui promet de payer plus tard.
+- Les réserves arrêtent la banque qui court seule. Les fonds propres les arrêtent toutes.
+- Une banque saine peut tomber si chacun craint les autres.
+- Une bonne garantie ne sert presque jamais.
+- En Algérie, un crédit sur cinq est douteux, et l'État est le propriétaire, l'emprunteur et le garant.
+:::
+
+**Retour au problème.** Da Arezki a écouté. Il compte sur ses doigts.
+
+« Donc tu as promis cent, et tu as dix dans le tiroir. »
+
+« Oui. »
+
+« Et si je dis au café que ta banque va fermer ? »
+
+Samia pâlit. « Vous n'allez pas faire cela. »
+
+« Non. Mais je **pourrais**. » Il sourit. « Moi aussi, j'ai un pouvoir, alors. »
+
+Il range son livret. Il ne retire rien. À la porte, il se retourne. « Ce n'est pas un mensonge, ma fille. C'est comme un mariage. Tant que l'on y croit, cela tient. »
+
+**Ce qui n'est pas établi.** Nous savons qu'une banque saine peut tomber si elle doit vendre vite. Mais pourquoi vendre ? Elle pourrait **emprunter**, le temps que les crédits reviennent. À qui ? Les autres banques ont peur aussi. Il faut quelqu'un qui n'ait jamais peur de manquer de monnaie. Quelqu'un qui la fabrique. C'est le chapitre 3.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-bq-questions}
+
+1. Da Arezki dépose un billet. Qui possède ce billet maintenant ? Que possède Da Arezki ?
+2. Une banque fait un bénéfice et le garde. Quelle ligne du bilan monte ? Que peut-elle faire de plus ?
+3. Toutes les banques prêtent beaucoup et aucune ne manque de réserves. Est-ce rassurant ?
+4. Une banque est solvable et ne peut pas payer ce soir. Est-ce possible ?
+5. Pourquoi une fausse nouvelle peut-elle devenir vraie pour une banque, et non pour une boulangerie ?
+6. Une garantie n'a rien payé depuis vingt ans. Faut-il la supprimer ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. La banque possède le billet. Da Arezki possède une promesse de la banque.
+2. Les fonds propres. La seconde porte s'ouvre : elle peut prêter plus.
+3. Non. Au même pas, les réserves ne préviennent pas. Il faut regarder les fonds propres et la qualité des crédits.
+4. Oui. Elle possède plus qu'elle ne doit, mais trop tard. C'est une question de temps, non de richesse.
+5. La boulangerie ne doit rien à ses clients. La banque leur doit tout, tout de suite.
+6. Non. Elle n'a rien payé **parce qu'**elle existe, peut-être. Il faut surveiller les banques qu'elle protège.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-bq-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-bq-t1}
+## Prêter ne rend pas riche
+
+Montrer qu'un prêt, au moment où il est fait, ne change pas les fonds propres.
+:::
+
+**Solution.** L'actif monte de $L$, les dépôts aussi. $E = (A + L) - (D + L) = A - D$.
+
+::: {#exr-bq-t2}
+## Rembourser avec un intérêt
+
+Un client rembourse $L$ et un intérêt $i\,L$ avec son dépôt. Que deviennent les dépôts, les crédits, les fonds propres ?
+:::
+
+**Solution.** Dépôts : $-(1 + i)\,L$. Crédits : $-L$. Donc fonds propres : $-L + (1 + i)\,L = +i\,L$. Le bénéfice d'une banque est de l'argent détruit.
+
+::: {#exr-bq-t3}
+## Deux rentabilités
+
+Le bénéfice vaut $B$. On note $B/A$ la rentabilité de l'actif, et $B/E$ celle des fonds propres. Montrer que leur rapport donne $k$.
+:::
+
+**Solution.** $\frac{B/A}{B/E} = \frac{E}{A} = k$. Deux nombres publiés en donnent un troisième, qui ne l'est pas.
+
+::: {#exr-bq-t4}
+## Un seul gagne, les autres perdent
+
+Montrer que la somme des changements de réserves est nulle. Une banque peut-elle gagner des réserves sans prêter ?
+:::
+
+**Solution.** $\sum (s_i L - L_i) = L - L = 0$. Oui : avec $L_i = 0$, elle gagne $s_i L$.
+
+::: {#exr-bq-t5}
+## Une seule banque dans le pays
+
+$s = 1$. Montrer que ses prêts ne lui coûtent jamais de réserves. Qu'est-ce qui peut encore l'arrêter ?
+:::
+
+**Solution.** $\Delta R = L - L = 0$. Restent les billets que les clients retirent, les paiements à l'étranger, et les fonds propres.
+
+::: {#exr-bq-t6}
+## Les billets font une fuite
+
+Une part $c$ de ce qui est prêté est retirée en billets. Montrer qu'au même pas, chaque banque perd $c\,L_i$.
+:::
+
+**Solution.** Il ne voyage que $(1 - c)\,L$ entre les comptes : $\Delta R_i = s_i\,(1 - c)\,L - L_i$. Avec $L_i = s_i L$, il reste $-c\,L_i$. Dans un pays où l'on aime les billets, les banques ne sont pas libres, même ensemble.
+
+::: {#exr-bq-t7}
+## Ce qui protège de la panique
+
+Montrer que $w^{*}$ augmente avec $R$, avec $E$ et avec $\ell$, les dépôts étant fixes. Que se passe-t-il quand $\ell$ s'approche de $1$, si $E > 0$ ?
+:::
+
+**Solution.** Les deux premiers sont visibles. $\ell/(1 - \ell)$ augmente avec $\ell$, et tend vers l'infini : $w^{*}$ dépasse $1$, et plus aucune panique n'est possible.
+
+::: {#exr-bq-t8}
+## Quand tout le monde peut être payé
+
+Montrer que $w^{*} < 1$ équivaut à $R + \ell K < D$.
+:::
+
+**Solution.** $w^{*} < 1$ s'écrit $(1 - \ell)\,R + \ell E < (1 - \ell)\,D$, soit $R + \ell\,(D + E - R) < D$. Or $D + E - R = K$.
+
+::: {#exr-bq-t9}
+## Un ami qui prête
+
+Au lieu de vendre, la banque emprunte ce qui lui manque, sans intérêt, et rend l'argent quand les crédits reviennent. Montrer que les patients sont toujours payés si $E \geq 0$.
+:::
+
+**Solution.** Elle garde $K$, et doit $(1 - w)\,D$ aux patients et $w D - R$ à l'ami. Total : $D - R = K - E \leq K$. Le chapitre 3 dira qui est cet ami.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-bq-n1}
+## Lire un bilan
+
+Une banque possède $500$ et doit $460$. Calculer $E$, $k$ et le levier.
+:::
+
+**Solution.** $40$, $8\,\%$ et $12{,}5$.
+
+::: {#exr-bq-n2}
+## Une mauvaise année
+
+Elle perd $3\,\%$ de son actif. Que reste-t-il des fonds propres ?
+:::
+
+**Solution.** La perte vaut $15$ : il reste $25$, soit $-37{,}5\,\%$. C'est $3/8$.
+
+::: {#exr-bq-n3}
+## Une bonne année
+
+Elle gagne $5$ au lieu de perdre. Calculer les deux rentabilités.
+:::
+
+**Solution.** $1\,\%$ de l'actif, $12{,}5\,\%$ des fonds propres.
+
+::: {#exr-bq-n4}
+## Prêter seule
+
+Une banque a $30\,\%$ du marché. Elle prête $20$, seule. Combien de réserves perd-elle ?
+:::
+
+**Solution.** $0{,}7 \times 20 = 14$.
+
+::: {#exr-bq-n5}
+## Trois banques
+
+Elles ont $50$, $30$ et $20\,\%$ du marché. Elles prêtent $10$, $10$ et $0$. Que deviennent leurs réserves ?
+:::
+
+**Solution.** $L = 20$. $0{,}5 \times 20 - 10 = 0$ ; $6 - 10 = -4$ ; $4 - 0 = +4$. La troisième dort, et s'enrichit en réserves.
+
+::: {#exr-bq-n6}
+## Les deux portes
+
+$R = 15$, $K = 185$, $D = 180$, $E = 20$ ; $s = 25\,\%$, $\theta = 3\,\%$, $\kappa = 10\,\%$. Quel est le prêt le plus grand ?
+:::
+
+**Solution.** Réserves : $9{,}6/0{,}7575 = 12{,}7$. Fonds propres : $200 - 185 = 15$. Réponse : $12{,}7$. Cette fois, ce sont les réserves qui arrêtent.
+
+::: {#exr-bq-n7}
+## Un seuil
+
+$R = 20$, $K = 190$, $D = 200$, $E = 10$, $\ell = 0{,}5$. Calculer $w^{*}$.
+:::
+
+**Solution.** $0{,}10 + 1 \times 0{,}05 = 15\,\%$.
+
+::: {#exr-bq-n8}
+## Au-delà du seuil
+
+Même banque. $30\,\%$ des déposants viennent. Que reçoivent les patients ?
+:::
+
+**Solution.** Elle paie $60$ : $20$ de réserves, et $40$ en vendant $80$ de crédits. Il reste $110$ pour $140$ : $79$ centimes par dinar.
+
+::: {#exr-bq-n9}
+## Deux vitesses
+
+Avec le @tbl-bq-algerie, calculer la hausse des dépôts et celle des crédits en 2024, et le rapport crédits sur dépôts en 2023 et 2024.
+:::
+
+**Solution.** Dépôts : $+8{,}9\,\%$. Crédits : $+5{,}3\,\%$. Rapport : $72\,\%$, puis $69\,\%$. Les dépôts vont plus vite que les prêts.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-bq-s1}
+## Sujet A : la banque d'une petite ville
+
+(Nombres fictifs.) Une banque a $8$ de réserves, $92$ de crédits, $90$ de dépôts et $10$ de fonds propres. Elle a $40\,\%$ du marché.
+
+1. Calculer le levier. Quelle part de crédits perdus la rend insolvable ?
+2. Elle prête $5$, seule, et l'emprunteur dépense tout. Écrire le nouveau bilan.
+3. Au départ, $\theta = 3\,\%$ et $\kappa = 10\,\%$. Quel est le prêt le plus grand ?
+4. Au départ, $\ell = 0{,}5$. Calculer le seuil de la panique.
+5. Démontrer le théorème du seuil.
+:::
+
+**Solution.**
+
+1. $100/10 = 10$. Au-delà de $10/92 = 10{,}9\,\%$ des crédits.
+2. Réserves $8 - 3 = 5$, crédits $97$ ; dépôts $90 + 2 = 92$, fonds propres $10$. Total : $102$ des deux côtés.
+3. Réserves : $5{,}3/0{,}612 = 8{,}7$. Fonds propres : $100 - 92 = 8$. Réponse : $8$.
+4. $8/90 + 10/90 = 20\,\%$.
+5. C'est la preuve du @thm-bq-panique.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-bq-s2}
+## Sujet B : commenter quatre phrases
+
+Quatre phrases, notées de a à d. Phrase a : « La banque prête l'argent de ses clients. » Phrase b : « Une banque qui a beaucoup de réserves peut prêter sans limite. » Phrase c : « Une panique prouve que la banque était mauvaise. » Phrase d : « En Algérie, un crédit sur cinq est douteux, donc les banques vont tomber. »
+
+1. Corriger la phrase a avec les deux colonnes.
+2. Quelle porte la phrase b oublie-t-elle ?
+3. Réfuter la phrase c avec un théorème.
+4. Compléter la phrase d avec trois nombres.
+5. Démontrer le théorème « au même pas ».
+:::
+
+**Solution.**
+
+1. Au moment du prêt, aucun compte ne baisse. Un crédit et un dépôt apparaissent ensemble.
+2. Celle des fonds propres.
+3. Une banque avec $E > 0$ peut avoir $w^{*} < 1$. La même banque peut vivre ou tomber.
+4. Près de la moitié est déjà comptée comme perdue ; le ratio de solvabilité est de $22{,}8\,\%$ ; le minimum est de $9{,}5\,\%$. Le danger est moins la chute que l'arrêt du crédit.
+5. C'est la preuve du @thm-bq-pas.
