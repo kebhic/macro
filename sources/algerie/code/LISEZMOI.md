@@ -4,5 +4,8 @@
 - `algerie_volumes_2021_2024.csv` : comptes de l'ONS n° 1067, en millions de dinars, aux prix de l'année précédente et aux prix courants.
 - `algerie_public_prive_1999_2021.csv` : valeur ajoutée hors hydrocarbures, publique et privée, en milliards de dinars courants. ONS, série reconstituée à partir des bulletins de la PME (1999-2003 : données de 2004 ; 2004 : 2005 ; 2005-2009 : 2010 ; 2010 : 2011 ; 2011-2012 : 2013 ; 2013-2018 : 2019 ; 2019-2020 : 2021 ; 2021 : n° 42).
 - `algerie_pme_2004_2022.csv` : nombre de PME en fin d'année, bulletins de la PME. Pour 2009, la valeur révisée (587 494) ; la première publiée était 625 069. Les professions libérales entrent en 2008.
+- `algerie_prix_groupes_oct2026.csv` : hausse des prix sur un an, tout le pays, octobre 2026 (ONS n° 371), et parts du budget en 2011 et 2022. Les parts de 2011 des meubles et de l'éducation sont calculées par différence avec 2022.
+- `algerie_ipc_alger_national_2025_2026.csv` : indices mensuels, base 2001 = 100 (ONS n° 371).
+- `algerie_prix_1999_2025.csv` : hausse annuelle moyenne des prix à la consommation, en % (Banque mondiale).
 
-`python3 verif_ch01.py` refait tous les nombres du chapitre 1, `verif_ch02.py` ceux du chapitre 2.
+`python3 verif_ch01.py` refait tous les nombres du chapitre 1, `verif_ch02.py` et `verif_ch03.py` ceux des chapitres 2 et 3.
