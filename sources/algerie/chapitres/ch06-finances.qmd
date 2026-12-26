@@ -1,0 +1,955 @@
+# Finances publiques {#sec-fp}
+
+::: {.epigraphe}
+« Il y a le budget que l'on annonce, et il y a celui que l'on vit. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le toit de l'école {#ouverture-fp .unnumbered}
+
+Il pleuvait dans la classe de Lila. Depuis lundi, il ne pleut plus. Le toit est neuf.
+
+« Qui a payé ? » demande Lila.
+
+« L'État », dit Nadia.
+
+« Et l'État, il prend l'argent où ? »
+
+« Dans le pétrole », dit Karim.
+
+« Dans mes impôts », dit Yamina.
+
+Hocine lève les yeux de son journal. « Il ne l'a pas, l'argent. Regardez : *Déficit de huit mille milliards.* »
+
+Lila compte les zéros. « Alors, le toit, on va nous le reprendre ? »
+
+> **D'où vient l'argent de l'État, et combien en manque-t-il vraiment ?**
+
+La réponse courte : en 2024, un peu moins de la moitié vient du pétrole et du gaz. Le reste vient surtout des impôts. Et le nombre du journal n'est pas le déficit de l'année. C'est une **annonce**. En 2023, on annonçait qu'il manquerait $5\,885$ milliards de dinars. La loi qui ferme les comptes en trouve $1\,573$. Le vrai problème est ailleurs : depuis la fin de 2024, la réserve qui bouchait les trous est vide.
+
+::: {.enonce titre="Le fil rouge"}
+**L'annonce.** Pour 2023, la loi de finances prévoit $7\,901{,}9$ milliards de dinars de recettes, et $13\,786{,}8$ de dépenses [@GrantThornton2023].
+
+**Le compte.** La loi de règlement de 2023, publiée en mai 2026, arrête les recettes à $9\,021{,}1$ [@CapAlgerie2026]. La Cour des comptes trouve $10\,593{,}8$ de dépenses [@TSACour2026].
+
+**2024.** L'État reçoit $8\,302{,}4$ milliards, dont $3\,840{,}8$ des hydrocarbures. Il dépense $13\,232{,}7$ [@BA2024].
+
+Ces nombres sont **réels**. Le toit de Lila est inventé.
+:::
+
+**Ce que l'on sait déjà.** Lire un budget, la dette et sa course contre la croissance : *Macroéconomie 1*, chapitre 8. L'histoire de la dette algérienne depuis 2000 : *Macroéconomie 3*, chapitre 6. Pourquoi un État pétrolier a besoin d'un livret : *Macroéconomie 3*, chapitre 5. Nous n'y revenons pas.
+
+**Les moyens du chapitre.** Des soustractions, une probabilité, un prix divisé par un prix.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-fp-carte donne le plan.
+
+::: {#fig-fp-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faFaucet\\[2pt]
+        \textbf{\ref*{sec-fp-robinets} Les robinets}\\ d'où vient\\ l'argent ?};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faBullhorn\\[2pt]
+        \textbf{\ref*{sec-fp-annonce} L'annonce}\\ prévu,\\ puis compté};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faUmbrella\\[2pt]
+        \textbf{\ref*{sec-fp-prudence} La prudence}\\ pourquoi\\ soixante dollars ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faOilCan\\[2pt]
+        \textbf{\ref*{sec-fp-baril} Le baril}\\ celui que voudrait\\ le budget};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faPiggyBank\\[2pt]
+        \textbf{\ref*{sec-fp-payer} La facture}\\ qui a payé\\ le trou ?};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faLightbulb\\[2pt]
+        \textbf{\ref*{sec-fp-combien} Combien ?}\\ une année,\\ cinq déficits};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-fp-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-fp-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Du toit de l'école aux comptes de l'État.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1377" lieu="Près de Frenda"}
+Ibn Khaldoun écrit la *Muqaddima*. Il y explique pourquoi un pouvoir qui augmente trop les impôts finit par en recevoir **moins** [@Khaldoun1377].
+:::
+
+::: {.jalon an="1888" lieu="Londres"}
+Edgeworth se demande combien d'argent une banque doit garder dans sa caisse. Trop, c'est perdu. Pas assez, c'est la ruine [@Edgeworth1888].
+:::
+
+::: {.jalon an="2000" lieu="Alger"}
+L'Algérie crée le Fonds de régulation des recettes. L'argent du pétrole cher y attend les mauvais jours.
+:::
+
+::: {.jalon an="2017" lieu="Alger"}
+La règle qui interdisait de descendre sous $740$ milliards dans le fonds est **supprimée** [@BM2026].
+:::
+
+::: {.jalon an="2026" lieu="Alger"}
+La loi de règlement de 2023 paraît au Journal officiel. On connaît enfin les comptes, trois ans après [@CapAlgerie2026].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Deux robinets {#sec-fp-robinets}
+
+### Karim et Yamina ont raison tous les deux
+
+L'État a deux robinets. Le premier est dans le sous-sol : le pétrole et le gaz. Le second vient des gens : les impôts sur les salaires, sur les achats, à la douane. Il y a aussi un filet, celui des entreprises et des biens qui appartiennent à l'État.
+
+| Milliards de dinars | 2022 | 2023 | 2024 |
+|:--------------------------------------|---------:|---------:|---------:|
+| Hydrocarbures | $5\,507{,}7$ | $5\,577{,}0$ | $3\,840{,}8$ |
+| dont mis dans le fonds | $2\,295{,}8$ | $1\,720{,}7$ | $328{,}5$ |
+| Impôts sur le revenu | $1\,249{,}9$ | $1\,562{,}4$ | $1\,632{,}6$ |
+| Impôts sur la consommation | $1\,255{,}3$ | $1\,399{,}1$ | $1\,224{,}8$ |
+| Douanes et autres impôts | $482{,}8$ | $534{,}6$ | $518{,}4$ |
+| Participations, biens, divers | $1\,028{,}5$ | $1\,662{,}4$ | $1\,085{,}9$ |
+| **Recettes** | $\mathbf{9\,524{,}1}$ | $\mathbf{10\,735{,}5}$ | $\mathbf{8\,302{,}4}$ |
+| **Dépenses** | $\mathbf{9\,935{,}7}$ | $\mathbf{12\,142{,}0}$ | $\mathbf{13\,232{,}7}$ |
+
+: D'où vient l'argent de l'État {#tbl-fp-robinets tbl-colwidths="[46,18,18,18]"}
+
+Source : @BA2024 ; regroupements de l'auteur.
+
+En 2022, le premier robinet donne $58\,\%$ de l'argent. En 2024, $46\,\%$. Le second a-t-il grandi ? Un peu. Surtout, le premier a baissé.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-fp-lila}
+## Un jour de 2024, pour Lila
+
+(Le fil rouge.) Le pays compte $46{,}8$ millions d'habitants [@WDI2026]. Combien l'État reçoit-il par habitant et par jour ? Combien dépense-t-il ? Quelle est la part du pétrole ?
+:::
+
+**Résolution.** Recettes : $8\,302{,}4/46{,}8 = 177{,}4$ milliers de dinars par an, soit $486$ dinars par jour. Dépenses : $13\,232{,}7/46{,}8 = 282{,}7$, soit $775$. Il manque $289$ dinars. Pétrole et gaz : $3\,840{,}8/46{,}8 = 82{,}1$, soit $225$ dinars par jour.
+
+**Résultat.** Pour chaque Algérien, chaque jour, l'État reçoit $486$ dinars et en dépense $775$. Le mot « milliard » devient un nombre que l'on peut poser sur une table.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-fp-trois}
+## Trois documents, un même nombre
+
+Pour 2023, la Banque d'Algérie écrit $10\,735{,}5$ milliards de recettes. Le ministre des Finances dit $9\,017$, dont $3\,856$ de fiscalité pétrolière [@Transaction2026]. Qui se trompe ?
+:::
+
+**Résolution.** La Banque compte aussi l'argent mis dans le fonds. On l'enlève : $10\,735{,}5 - 1\,720{,}7 = 9\,014{,}8$. Même chose pour le pétrole : $5\,577{,}0 - 1\,720{,}7 = 3\,856{,}3$.
+
+**Résultat.** Personne. Les deux nombres du pétrole sont égaux, et les deux totaux diffèrent de $2$ milliards sur neuf mille. L'un compte ce que l'État **reçoit**. L'autre, ce qu'il met dans son **budget**. C'est la leçon du chapitre 1 : avant d'accuser, on cherche le champ.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## L'annonce et le compte {#sec-fp-annonce}
+
+### Deux lois pour une année
+
+Chaque hiver, une loi **de finances** dit ce que l'État compte recevoir et dépenser. C'est une promesse, et une permission. Longtemps après, une loi **de règlement** dit ce qui s'est passé. Les journaux parlent beaucoup de la première. Presque jamais de la seconde.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-fp-ecart}
+## Deux raisons de se tromper
+
+La loi annonce des recettes $T_0$ et des dépenses $G_0$. L'année donne $T_1$ et $G_1$. Le déficit annoncé dépasse le déficit réalisé de
+$$(G_0 - T_0) - (G_1 - T_1) = \underbrace{(T_1 - T_0)}_{\text{recettes en plus}} + \underbrace{(G_0 - G_1)}_{\text{dépenses non faites}} .$$
+Un déficit plus petit que prévu n'est donc une bonne nouvelle que dans le **premier** cas.
+:::
+
+::: {.proof}
+On ouvre les parenthèses, et l'on range autrement les quatre termes. Pour la seconde phrase : si $T_1 = T_0$, tout l'écart vient de $G_0 - G_1$, c'est-à-dire de routes et d'écoles votées et non construites, ou de réserves que l'on n'a pas eu à employer.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-fp-2023}
+## 2023
+
+(Le fil rouge.) Calculer le déficit annoncé, le déficit réglé, et partager l'écart.
+:::
+
+**Résolution.** Annoncé : $13\,786{,}8 - 7\,901{,}9 = 5\,884{,}9$. Réglé : $10\,593{,}8 - 9\,021{,}1 = 1\,572{,}7$. Écart : $4\,312{,}2$. Recettes en plus : $9\,021{,}1 - 7\,901{,}9 = 1\,119{,}2$, soit $26\,\%$. Dépenses non faites : $13\,786{,}8 - 10\,593{,}8 = 3\,193{,}0$, soit $74\,\%$.
+
+**Résultat.** Le déficit réglé est presque quatre fois plus petit que le déficit annoncé. Mais les trois quarts de cette « bonne nouvelle » sont de l'argent voté et **non dépensé**.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+### Est-ce toujours ainsi ?
+
+Le règlement de 2024 n'est pas encore publié. On peut quand même regarder quatre années, avec les comptes de la Banque d'Algérie. Pour comparer le même champ, on enlève des recettes ce qui va dans le fonds.
+
+| Milliards de dinars | 2022 | 2023 | 2024 | 2025 |
+|:-----------------------------|--------:|--------:|--------:|--------:|
+| Déficit annoncé par la loi | $4\,175$ | $5\,885$ | $6\,187$ | $8\,272$ |
+| Déficit constaté | $2\,707$ | $3\,127$ | $5\,259$ | $3\,985$ |
+| Constaté, pour $100$ annoncés | $65$ | $53$ | $85$ | $48$ |
+| Dépenses faites, pour $100$ votées | $101$ | $88$ | $87$ | $81$ |
+
+: L'annonce et le constat {#tbl-fp-annonce tbl-colwidths="[40,15,15,15,15]"}
+
+Sources : lois de finances initiales [@AlgerieEco2022LF; @GrantThornton2023; @Echo2025LF; @DGB2025] ; @BA2024 pour 2022 à 2024 ; @BM2026 pour 2025 ; calculs de l'auteur.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-fp-annonce fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.05cm, y=0.00053cm, font=\small]
+  \draw[axe] (0,0) -- (11.6,0); \draw[axe] (0,0) -- (0,9600) node[right, xshift=1mm] {milliards de dinars}; \foreach \v/\t in {2000/{2\,000},4000/{4\,000},6000/{6\,000},8000/{8\,000}} {\node[left] at (0,\v) {$\t$}; \draw[grisA!22] (0,\v) -- (11.2,\v);}
+  \foreach \x/\a/\b/\n/\ta/\tb in {0.5/4175/2707/2022/{4\,175}/{2\,707},3.3/5885/3127/2023/{5\,885}/{3\,127},6.1/6187/5259/2024/{6\,187}/{5\,259},8.9/8272/3985/2025/{8\,272}/{3\,985}} {
+    \fill[orangeA!55] (\x,0) rectangle ++(0.95,\a); \fill[bleuA!75] (\x+1.05,0) rectangle ++(0.95,\b); \node[below] at (\x+1,0) {$\n$}; \node[above, font=\footnotesize] at (\x+0.47,\a) {$\ta$}; \node[above, font=\footnotesize] at (\x+1.55,\b) {$\tb$};}
+  \fill[orangeA!55] (1.6,-1750) rectangle ++(0.35,500); \node[right] at (2,-1500) {déficit annoncé}; \fill[bleuA!75] (6,-1750) rectangle ++(0.35,500); \node[right] at (6.4,-1500) {déficit constaté};
+\end{tikzpicture}
+```
+
+Quatre années, huit déficits. Sources : celles du @tbl-fp-annonce.
+
+:::
+
+::: {.attention titre="Deux comptes pour 2023"}
+Pour 2023, nous avons trouvé $1\,573$, puis $3\,127$. Les recettes sont les mêmes. Les **dépenses** ne le sont pas : $10\,594$ milliards pour la Cour des comptes, $12\,142$ pour la Banque d'Algérie. Un écart de $1\,548$ milliards. Une dépense peut être ordonnée une année et payée l'autre, ou passer par un compte à part. Nous n'avons pas trouvé de document qui explique cet écart. Et pour 2022, la loi initiale a été complétée en cours d'année : nous comparons avec la première.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Pourquoi soixante dollars ? {#sec-fp-prudence}
+
+### Un baril choisi pour être faux
+
+La loi de finances est écrite avec un baril à $60$ dollars. En 2022, il en valait $104$. En 2023, $84$. En 2024, $82$. En 2025, $69$. Le ministre ne sait-il pas prévoir ? Il fait autre chose. Il choisit un prix **bas**, et il le sait.
+
+Karim le fait aussi. Quand il commande du lait, il n'achète pas ce qu'il vendra « en moyenne ». Un litre qui manque, c'est un client déçu. Un litre de trop, c'est un litre jeté. Il compare les deux.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-fp-prudence}
+## La prévision prudente
+
+On ne connaît pas la recette $X$ de l'année prochaine. On doit écrire un nombre $x$. Chaque dinar qui manque coûte $a$, et chaque dinar que l'on n'avait pas prévu coûte $b$. La prévision qui coûte le moins, en moyenne, est celle pour laquelle
+$$\Pr(X < x) = \frac{b}{a + b} .$$
+Si manquer coûte plus que recevoir trop ($a > b$), il faut donc prévoir **moins** que la valeur du milieu.
+:::
+
+::: {.proof}
+On augmente $x$ d'un dinar. Si $X$ est plus petit que $x$, on manque d'un dinar de plus : coût $a$. Si $X$ est plus grand, on a un dinar de surprise en moins : gain $b$. En moyenne, le coût change de $a\,\Pr(X < x) - b\,\Pr(X > x)$. Tant que ce nombre est négatif, on augmente. On s'arrête quand il est nul : $a\,F = b\,(1 - F)$, donc $F = b/(a + b)$. Si $a > b$, alors $F < \frac12$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-fp-prudence}
+## Cinq barils possibles
+
+(Nombres fictifs.) L'an prochain, le baril vaudra $45$, $55$, $65$, $75$ ou $85$ dollars, avec la même chance. Un dollar qui manque coûte $3$. Un dollar de surprise coûte $1$. Comparer les prévisions $45$, $55$ et $65$.
+:::
+
+**Résolution.** Avec $45$ : jamais de manque, des surprises de $10$, $20$, $30$ et $40$. Coût moyen : $100/5 = 20$. Avec $55$ : un manque de $10$, qui coûte $30$, et des surprises de $10$, $20$, $30$. Coût : $(30 + 60)/5 = 18$. Avec $65$ : des manques de $20$ et $10$, qui coûtent $90$, et des surprises de $10$ et $20$. Coût : $(90 + 30)/5 = 24$.
+
+**Résultat.** Le meilleur choix est $55$, et non le milieu, $65$. Le théorème le disait : il faut $\Pr = 1/4$.
+
+::: {.interpretation}
+**Lire la prudence d'Alger.** De 2003 à 2022, le Brent est resté sous $60$ dollars sept années sur vingt : $35\,\%$. Écrire $60$, c'est donc agir **comme si** un dinar qui manque coûtait presque deux fois plus cher qu'un dinar de surprise : $0{,}65/0{,}35 = 1{,}9$.
+
+**Ce n'est qu'une lecture.** Nous n'avons pas trouvé de document qui explique ce choix de cette façon.
+:::
+
+### Le prix de référence change-t-il quelque chose ?
+
+Quand le baril dépasse $60$ dollars, le surplus va dans le Fonds de régulation des recettes. Et si le ministre écrivait $70$ ?
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#prp-fp-reference}
+## Une étiquette
+
+Chaque dollar du baril rapporte $k$ à l'État. Le baril vaut $p$, la loi écrit $r < p$. Le budget reçoit $k\,r$, le fonds reçoit $k\,(p - r)$. Alors le déficit du budget, **moins** ce que reçoit le fonds, ne dépend pas de $r$.
+:::
+
+::: {.proof}
+Soit $T$ les autres recettes et $G$ les dépenses. Le déficit du budget est $G - T - k\,r$. On enlève $k\,(p - r)$. Il reste $G - T - k\,p$. Le prix $r$ a disparu.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-fp-2027}
+## Le projet de budget de 2027
+
+Le projet annonce $17\,882{,}6$ milliards de dépenses et $9\,251{,}1$ de recettes. Le pétrole y compte pour $2\,652{,}3$. Mais l'État pense en **recevoir** $3\,558{,}2$ [@Echo2026PLF]. Calculer le déficit annoncé, ce qui va dans le fonds, et ce qui manque après.
+:::
+
+**Résolution.** Annoncé : $17\,882{,}6 - 9\,251{,}1 = 8\,631{,}5$. Au fonds : $3\,558{,}2 - 2\,652{,}3 = 905{,}9$. Après : $7\,725{,}6$.
+
+**Résultat.** Neuf cents milliards du « déficit » ne manquent pas. Ils passent d'une poche à l'autre. Avec un prix de référence de $70$ dollars, le journal de Hocine aurait annoncé un trou plus petit. Pas un dinar n'aurait bougé.
+
+::: {.vivante titre="Ailleurs, on se trompe dans l'autre sens"}
+**Trente-trois pays.** Un économiste de Harvard compare les prévisions officielles de budget et la réalité. En moyenne, les gouvernements sont trop **optimistes**, et plus encore quand ils regardent à trois ans.
+
+**Pourquoi ?** Un beau chiffre se vend mieux. Et l'on repousse à plus tard les choix difficiles.
+
+**Et en Algérie ?** Pour le prix du baril, c'est l'inverse. Pour les dépenses, on promet beaucoup, et l'on fait moins. Les deux erreurs vont dans le même sens : le déficit annoncé est **trop grand**.
+
+**Le danger.** Un pays habitué à des annonces trop noires n'écoute plus. Le jour où le trou est vrai, personne ne lève les yeux du journal.
+
+::: {.plusloin}
+Voir @Frankel2011.
+:::
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Le baril que voudrait le budget {#sec-fp-baril}
+
+### Le même calcul, un autre seuil
+
+Au chapitre 5, nous avons cherché le baril qui équilibre le **pays**. Cherchons celui qui équilibre l'**État**.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-fp-baril}
+## Le baril du budget
+
+Les recettes d'hydrocarbures $H$ de l'État sont proportionnelles au baril $p$, et le reste du budget n'en dépend pas. Si le déficit est $D$, le budget serait équilibré avec un baril à
+$$p_b = p\,\Bigl(1 + \frac{D}{H}\Bigr) .$$
+Il dépasse le baril du pays dès que le trou de l'État, compté en parts de **ses** recettes de pétrole, est plus grand que celui du pays, compté en parts des siennes.
+:::
+
+::: {.proof}
+Il faut des recettes de pétrole égales à $H + D$. Elles valent $H\,p_b/p$. Donc $p_b = p\,(H + D)/H$. Au chapitre 5, le même calcul donnait $p^{*} = p\,(1 - S/H_{\text{pays}})$. On compare $D/H$ et $-S/H_{\text{pays}}$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-fp-baril}
+## 2024
+
+(Le fil rouge.) $D = 13\,232{,}7 - 8\,302{,}4 = 4\,930{,}3$ et $H = 3\,840{,}8$, avec un baril à $82{,}0$ dollars. Calculer $p_b$.
+:::
+
+**Résolution.** $D/H = 1{,}28$. $p_b = 82{,}0 \times 2{,}28 = 187$ dollars.
+
+**Résultat.** Le pays aurait eu besoin de $87$ dollars. L'État, de $187$.
+
+| Dollars par baril | 2022 | 2023 | 2024 | 2025 |
+|:-------------------------------|:------:|:------:|:------:|:------:|
+| Prix reçu | $104$ | $84$ | $82$ | $69$ |
+| Baril du pays (chapitre 5) | $70$ | $73$ | $87$ | $112$ |
+| Baril du budget | $111$ | $105$ | $187$ | $140$ |
+
+: Trois barils {#tbl-fp-baril tbl-colwidths="[40,15,15,15,15]"}
+
+Sources : @BA2024 ; pour 2025, parts du PIB de @BM2026 ; calculs de l'auteur.
+
+::: {.interpretation}
+**Pourquoi l'État a-t-il besoin de plus que le pays ?** Quand un instituteur reçoit son salaire, il en dépense une partie chez Karim. Pour le pays, cet argent reste **dedans**. Pour l'État, il est sorti. Le pays n'a besoin de dollars que pour ce qu'il achète dehors.
+
+**Le chemin entre les deux.** En 2024, le pays vend pour $45{,}2$ milliards de dollars d'hydrocarbures. L'État en reçoit $3\,840{,}8/134{,}1 = 28{,}6$ : soixante-trois cents par dollar vendu. Le reste paie les puits, les ouvriers, les associés, et reste dans l'entreprise nationale.
+:::
+
+::: {.critique titre="187 dollars, est-ce sérieux ?"}
+**Le calcul est juste.** L'hypothèse l'est moins. En 2024, le baril ne perd que $2\,\%$, et la recette de l'État perd $31\,\%$. Elle n'est donc pas proportionnelle, d'une année à l'autre. Il y a des retards, le gaz, et les dates où l'entreprise nationale verse ses bénéfices.
+
+**D'autres trouvent autre chose.** Pour 2026, un assureur donne $142$ dollars [@Coface2026]. Il n'explique pas sa méthode sur la page que nous avons lue.
+
+**Ce que l'on garde.** Le nombre exact ne vaut pas grand-chose. L'**ordre** des trois barils, lui, tient chaque année : le budget demande plus que le pays, et, depuis 2024, les deux demandent plus que le marché ne donne.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Qui a payé le trou ? {#sec-fp-payer}
+
+### Un seau qui se vide
+
+En 2024, il manque presque cinq mille milliards. Pourtant, les salaires sont payés, et le toit est réparé. Quelqu'un a payé. Au début, c'est le fonds.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-fp-fonds}
+## Quatre ans de fonds
+
+Le Fonds de régulation des recettes contient $682$ milliards au début de 2022, puis $1\,966$ à la fin [@BM2026]. Il a reçu $2\,295{,}8$ milliards. Combien a-t-il donné ? En 2023, il reçoit $1\,721$ et donne $1\,027$. En 2024, il reçoit $328$ et donne $2\,988$. Suivre le niveau. Combien de mois du déficit de 2024 le fonds de fin 2023 pouvait-il payer ?
+:::
+
+**Résolution.** 2022 : $682 + 2\,296 - 1\,966 = 1\,012$ milliards donnés. Fin 2023 : $1\,966 + 1\,721 - 1\,027 = 2\,660$. Fin 2024 : $2\,660 + 328 - 2\,988 = 0$. Et $2\,660/4\,978{,}7 \times 12 = 6{,}4$ mois.
+
+**Résultat.** Deux années de pétrole cher ont rempli le seau. Une seule l'a vidé. En 2025, il est entré $96$ milliards, et ils sont ressortis aussitôt.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-fp-fonds fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.55cm, y=0.00165cm, font=\small]
+  \draw[axe] (0,0) -- (6.5,0); \draw[axe] (0,0) -- (0,3050) node[right, xshift=1mm] {milliards de dinars, en fin d'année}; \foreach \v/\t in {1000/{1\,000},2000/{2\,000}} {\node[left] at (0,\v) {$\t$}; \draw[grisA!25] (0,\v) -- (6.2,\v);}
+  \foreach \x/\v/\n/\t in {0.4/682/2021/682,1.6/1966/2022/{1\,966},2.8/2660/2023/{2\,660},4/0/2024/0,5.2/0/2025/0} {\fill[tealA!75] (\x,0) rectangle ++(0.8,\v); \node[below] at (\x+0.4,0) {$\n$}; \node[above] at (\x+0.4,\v) {$\t$};}
+  \draw[rougeA, dashed, line width=1.1pt] (0,740) -- (6.2,740); \node[rougeA!85!black, above, font=\footnotesize] at (5.05,740) {ancien minimum : 740};
+\end{tikzpicture}
+```
+
+Le Fonds de régulation des recettes. Source : @BM2026.
+
+:::
+
+### Et le reste ?
+
+Quand le fonds ne suffit pas, l'État emprunte. Chez qui ? Presque seulement **dans** le pays : les banques, la banque centrale, les entreprises, les épargnants. En 2024, l'étranger n'a rien apporté : la ligne est de $-9$ milliards.
+
+Il existe un autre payeur. Il n'a rien signé. Il ne sait pas toujours qu'il a payé.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-fp-inflation}
+## L'impôt que personne n'a voté
+
+L'État doit $B$, à un taux d'intérêt $i$. Pendant l'année, les prix montent de $\pi$. Ce qu'il doit à la fin, compté en dinars du début de l'année, a changé. Ceux qui lui ont prêté ont perdu
+$$B \times \frac{\pi - i}{1 + \pi} .$$
+Si $\pi > i$, c'est un cadeau à l'État. Si $\pi < i$, c'est l'État qui paie.
+:::
+
+::: {.proof}
+À la fin de l'année, l'État doit $B\,(1 + i)$. Un dinar de la fin n'achète que ce qu'achetait $1/(1 + \pi)$ dinar au début. La dette vaut donc $B\,\frac{1 + i}{1 + \pi}$. La perte du prêteur est $B - B\,\frac{1 + i}{1 + \pi} = B\,\frac{\pi - i}{1 + \pi}$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-fp-inflation}
+## 2023, puis 2025
+
+Fin 2022, l'État doit $15\,259{,}7$ milliards à l'intérieur du pays. En 2023, il paie $395{,}6$ d'intérêts, et les prix montent de $9{,}3\,\%$. Calculer la perte des prêteurs. Refaire le calcul pour 2025 : $B = 17\,243{,}4$, $i = 2{,}5\,\%$, $\pi = 1{,}4\,\%$.
+:::
+
+**Résolution.** 2023 : $i = 395{,}6/15\,259{,}7 = 2{,}6\,\%$. Perte : $15\,259{,}7 \times (0{,}0932 - 0{,}0259)/1{,}0932 = 939$ milliards. 2025 : $17\,243{,}4 \times (0{,}0142 - 0{,}025)/1{,}0142 = -184$.
+
+**Résultat.** En 2023, l'inflation a pris $939$ milliards à ceux qui prêtent à l'État. Tous les impôts sur le revenu, la même année, en rapportent $1\,562$. Aucune loi ne l'a voté. En 2025, les prix montent peu, et c'est l'État qui paie.
+
+::: {.interpretation}
+**Qui sont ces prêteurs ?** Une banque prête à l'État avec l'argent de ses clients. Si Ouardia a mis ses économies à la banque à un taux plus petit que la hausse des prix, elle fait partie des payeurs. Mais une partie de la dette est due à la Banque d'Algérie, qui appartient à l'État. Là, une poche perd ce que l'autre gagne. Nous n'avons pas la part exacte de chacun.
+
+**D'autres l'ont fait.** Après 1945, plusieurs grands pays ont réduit ainsi leur dette de guerre, sans bruit, pendant trente ans [@ReinhartSbrancia2015].
+:::
+
+::: {.portrait nom="Ibn Khaldoun" dates="1332–1406" lieux="Tunis, Béjaïa, près de Frenda, Le Caire" initiales="IK" image="images/portraits/khaldoun.jpg" index="Ibn Khaldoun"}
+**Un ministre à Béjaïa.** Il naît à Tunis. La peste lui prend ses parents. Il sert des princes, il les quitte, il connaît la prison. En 1365, il devient chambellan à Béjaïa : le premier après l'émir. Il lève l'impôt dans les montagnes. Cela dure un an.
+
+**Le fort et le livre.** Fatigué des cours, il se retire vers 1375 dans un petit fort près de Frenda. Il écrit la *Muqaddima*.
+
+**Son idée sur l'impôt.** Au début, un pouvoir demande peu, et les gens travaillent beaucoup. Il reçoit beaucoup. Puis il dépense plus, et il demande plus. Les gens se découragent. À la fin, il demande beaucoup et reçoit **peu**.
+
+**Lien avec le chapitre.** Il a levé l'impôt avant d'écrire sur l'impôt. Et il a commencé par se méfier des nombres : une bonne partie de son livre explique comment des historiens ont répété des chiffres impossibles.
+
+::: {.plusloin}
+Voir @Khaldoun1377 ; sur sa vie, @Cheddadi2006 et @Irwin2018.
+:::
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : combien en manque-t-il vraiment ? {#sec-fp-combien}
+
+### Une année, cinq déficits
+
+Prenons 2024. À la question « combien manque-t-il ? », on peut répondre cinq fois. Aucune réponse n'est fausse. Chacune répond à une **autre** question.
+
+| La question | Le calcul | Il manque |
+|:---------------------------------------|:----------------------------------|--------:|
+| Que disait l'annonce ? | loi de finances de 2024 | $6\,187$ |
+| Le budget seul, sans ce qui va au fonds ? | $13\,232{,}7 - 7\,973{,}9$ | $5\,259$ |
+| Tout ce que l'État a reçu ? | $13\,232{,}7 - 8\,302{,}4$ | $4\,930$ |
+| Et les prêts et avances du Trésor ? | solde global | $4\,979$ |
+| Et si le pétrole ne payait plus rien ? | $13\,232{,}7 - 4\,461{,}6$ | $8\,771$ |
+
+: Cinq déficits pour 2024, en milliards de dinars {#tbl-fp-cinq tbl-colwidths="[42,38,20]"}
+
+Sources : @Echo2025LF et @BA2024 ; calculs de l'auteur.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-fp-choisir}
+## Choisir son déficit
+
+Quel déficit faut-il employer (a) pour savoir combien l'État doit emprunter ou prendre dans son fonds ? (b) pour savoir si ses décisions sont tenables sans le sous-sol ? (c) pour comparer deux gouvernements, si le baril a changé ? (d) Sans le pétrole, quelle part des dépenses manquait en 2022, puis en 2024 ?
+:::
+
+**Résolution.** (a) Le quatrième, $4\,979$. (b) Le cinquième, $8\,771$. (c) Le cinquième aussi, car le baril n'y entre pas. (d) 2022 : $(9\,935{,}7 - 4\,016{,}5)/9\,935{,}7 = 60\,\%$. 2024 : $8\,771{,}1/13\,232{,}7 = 66\,\%$.
+
+**Résultat.** Sur $100$ dinars que l'État dépense, le second robinet, celui des gens et des entreprises, n'en paie que $40$ en 2022 et $34$ en 2024. Voilà le nombre qu'il faut surveiller. Il ne dépend ni du baril, ni de l'annonce, ni du fonds.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### Et 2027 ?
+
+Le journal de Hocine parle de $8\,631$ milliards. Que peut-on dire aujourd'hui ? Pas un nombre. Une **fourchette**, avec une hypothèse écrite.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-fp-fourchette}
+## Lire une annonce
+
+Le projet de 2027 : $17\,882{,}6$ de dépenses, $9\,251{,}1$ de recettes. De 2023 à 2025, l'État a fait entre $81$ et $88\,\%$ des dépenses votées, et reçu, sans le fonds, entre $88$ et $114\,\%$ des recettes annoncées. Quel déficit, si 2027 leur ressemble ?
+:::
+
+**Résolution.** Dépenses : de $0{,}81 \times 17\,882{,}6 = 14\,485$ à $0{,}88 \times 17\,882{,}6 = 15\,737$. Recettes : de $0{,}88 \times 9\,251{,}1 = 8\,141$ à $1{,}14 \times 9\,251{,}1 = 10\,546$. Déficit : de $14\,485 - 10\,546 = 3\,939$ à $15\,737 - 8\,141 = 7\,596$.
+
+**Résultat.** Entre quatre et sept mille six cents milliards. C'est large, et c'est honnête. Même le bas de la fourchette est plus grand que tout ce que le fonds a jamais contenu dans la @fig-fp-fonds.
+
+::: {.donnees titre="Ce que ces comptes ne montrent pas"}
+**Les dépenses « imprévues ».** Le projet de 2027 garde $2\,060$ milliards pour des dépenses imprévues, plus que pour beaucoup de ministères. Cela aide à comprendre pourquoi l'on dépense moins que prévu : une partie du vote est une **réserve**.
+
+**Les entreprises publiques.** Quand une entreprise de l'État perd de l'argent, une banque de l'État lui prête. La perte n'est pas dans le budget. Elle peut y entrer des années plus tard.
+
+**Les prix tenus.** L'essence, l'électricité, le lait coûtent moins que leur prix de marché. Une partie de cette aide n'est écrite nulle part comme une dépense.
+
+**Le temps.** La loi de règlement de 2023 est parue en 2026. Celui qui vote le budget de 2027 ne connaît donc pas encore le compte définitif de 2024.
+:::
+
+::: {.interpretation}
+**Ce que l'on peut répondre à Lila.** L'argent vient de deux robinets. Celui du sous-sol donne un peu moins de la moitié. Pour cent dinars dépensés, il en manque trente-sept. Ce n'est pas huit mille milliards, et ce n'est pas rien. Jusqu'en 2024, une réserve payait. Elle est vide. Maintenant, chaque trou est un emprunt, ou un choix.
+
+**Et le toit ?** Personne ne le reprendra. Un toit dure trente ans. La vraie question est de savoir ce que l'on a acheté avec l'argent qui manquait : des toits, ou des jours ordinaires.
+:::
+
+```{=latex}
+\needspace{42\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-fp-code}
+
+Le premier code refait l'écart de 2023, les quatre années, le baril du budget et l'impôt que personne n'a voté. Le second cherche la meilleure prévision en essayant tous les prix, puis suit le fonds.
+
+### En R
+
+```{r}
+#| label: fp-annonce-r
+b <- read.csv("../code/algerie_budget_2022_2025.csv")   # milliards de dinars
+prevu <- b$dep_loi - b$rec_loi
+constate <- b$dep - (b$rec - b$fonds)            # sans le fonds
+data.frame(annee = b$annee, prevu = round(prevu),
+           constate = round(constate),
+           pour_cent = round(100 * constate / prevu),
+           faites = round(100 * b$dep / b$dep_loi))
+
+ecart <- c(recettes = 9021.1 - 7901.9, depenses = 13786.8 - 10593.8)
+round(100 * ecart / sum(ecart))                  # le partage de 2023
+
+p <- c(103.7, 83.7, 82.0, 68.6)
+round(p * (1 + (b$dep - b$rec) / b$hydro))       # le baril du budget
+
+B <- c(13703.6, 15259.7, 15920.4)                # dette, fin d'avant
+i <- c(365.4, 395.6, 405.7) / B
+prix <- c(9.27, 9.32, 4.05) / 100
+round(B * (prix - i) / (1 + prix))               # 2022, 2023, 2024
+```
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: fp-prudence-python
+import csv
+
+fichier = open("../code/algerie_commerce_2003_2022.csv", encoding="utf-8")
+barils = [float(r["brent_usd"]) for r in csv.DictReader(fichier)]
+
+def cout(x, a, b=1):
+    """coût moyen de la prévision x : un manque coûte a, une surprise b"""
+    return sum(a * (x - p) if p < x else b * (p - x)
+               for p in barils) / len(barils)
+
+for a in (1, 1.86, 3):
+    meilleur = min(range(20, 121), key=lambda x: cout(x, a))
+    print(f"un manque coûte {a} : on écrit {meilleur} dollars")
+print("sous 60 dollars :", sum(p < 60 for p in barils), "années sur 20")
+
+G, T, k, p = 100, 50, 0.4, 80                    # un pays inventé
+for r in (50, 60, 70):
+    deficit, fonds = G - T - k * r, k * (p - r)
+    print(f"prix écrit {r} : déficit {deficit:.0f}, "
+          f"fonds {fonds:.0f}, reste {deficit - fonds:.0f}")
+
+niveau = 682
+for an, entre, sort in ((2022, 2296, 1012), (2023, 1721, 1027),
+                        (2024, 328, 2988), (2025, 96, 96)):
+    niveau += entre - sort
+    print(an, niveau)
+```
+
+**Lecture.** Plus un dinar qui manque coûte cher, plus le prix écrit est bas. Avec $1{,}86$, tous les prix de $55$ à $61$ dollars se valent, et $60$ en fait partie : l'ordinateur montre le premier. Et le prix écrit change le déficit et le fonds, jamais leur différence.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-fp-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Pourquoi l'annonce se trompe-t-elle ? | recettes en plus, dépenses non faites | même champ | @prp-fp-ecart |
+| Pourquoi prévoir trop bas ? | $\Pr(X < x) = b/(a + b)$ | coûts connus | @thm-fp-prudence |
+| Le prix de référence compte-t-il ? | non, c'est une étiquette | le surplus va au fonds | @prp-fp-reference |
+| Quel baril veut le budget ? | $p\,(1 + D/H)$ | recettes proportionnelles | @prp-fp-baril |
+| Qui paie sans le savoir ? | $B\,(\pi - i)/(1 + \pi)$ | dette en dinars | @thm-fp-inflation |
+
+: Les résultats du chapitre et leurs conditions {#tbl-fp-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- En 2024, le pétrole et le gaz donnent $46\,\%$ de l'argent de l'État.
+- Le déficit annoncé n'est pas le déficit. De 2022 à 2025, on en a constaté entre la moitié et un peu plus des huit dixièmes.
+- Un dinar non dépensé n'est pas toujours une économie. C'est parfois une école qui manque.
+- Sans le pétrole, l'État ne paie qu'un tiers de ses dépenses.
+- La réserve est vide depuis la fin de 2024.
+:::
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+## Fermer le livre {#sec-fp-livre}
+
+### Six questions, six réponses
+
+Le livre a commencé avec un devoir de Lila : un seul chiffre sur l'Algérie. Il finit avec six.
+
+| Chapitre | La réponse courte | Ce que les comptes taisent |
+|:-----------------|:----------------------------------------|:----------------------------------|
+| 1. Sources | Trois sites, un seul témoin | Pourquoi un chiffre a changé |
+| 2. Production | Les quatre cinquièmes ne sont pas le pétrole | Ce que fait vraiment le privé depuis 2012 |
+| 3. Prix | Chacun a son inflation | Ce que paient les plus pauvres, aujourd'hui |
+| 4. Emploi | Quatre travailleurs sur dix, non écrits, en 2019 | Leur nombre depuis |
+| 5. Extérieur | Dix dollars, six milliards | Pourquoi deux déficits pour 2025 |
+| 6. Finances | L'annonce n'est pas le compte | Les pertes des entreprises publiques |
+
+: Ce que les chiffres disent, et ce qu'ils taisent {#tbl-fp-livre tbl-colwidths="[20,42,38]"}
+
+### Cinq gestes
+
+Les nombres de ce livre vieilliront. Dans deux ans, la plupart seront révisés. Les gestes, eux, resteront :
+
+1. Demander **l'adresse** : qui publie, quand, dans quelle unité, avec quel champ.
+2. Séparer le **prix** et la **quantité**.
+3. Regarder **qui n'est pas là** : l'atelier caché, la femme que l'on n'a pas interrogée, le bateau que l'on ne voit pas.
+4. Refaire **une** ligne à la main avant de croire le tableau.
+5. Écrire ce que l'on **ne sait pas**, à côté de ce que l'on sait.
+
+::: {.interpretation}
+**Ce que ces comptes racontent ensemble.** Un pays qui produit surtout autre chose que du pétrole, mais qui paie ses bateaux et la moitié de son État avec lui. Des petites entreprises de plus en plus nombreuses, dont une partie du travail reste dans l'ombre. Un État qui dépense plus que son second robinet ne lui donne, et une réserve qu'il faudra remplir de nouveau.
+
+**Ce n'est pas un jugement.** C'est une lecture, avec les documents que nous avions en décembre 2026. Un autre lecteur, avec d'autres documents, devra la corriger. Le livre est fait pour cela : les données et les calculs sont fournis avec lui.
+:::
+
+**Retour au problème.** C'est le soir. La boutique de Karim est encore ouverte. Lila colle un papier dans son cahier. C'est Walid qui le lui a donné. Une copie, avec un numéro et un tampon.
+
+« Alors tu es **écrit** ? »
+
+« Depuis ce matin », dit Walid.
+
+« Tu es dans le chapitre quatre, et dans le chapitre six. »
+
+Karim fait la caisse. « Cette année, je paierai plus. »
+
+« C'est pour le toit », dit Lila.
+
+Dehors, un bateau entre dans la baie. Elle ne sait pas ce qu'il y a dedans. Elle écrit l'heure, et une question.
+
+**Ce qui n'est pas établi.** Presque tout, encore. Le compte définitif de 2024. Le nombre de Walid qui restent. Ce que l'on a acheté avec le pétrole des vingt dernières années. La série « Économie algérienne » ne fait que commencer.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-fp-questions}
+
+1. Un journal annonce : « Déficit record en 2027. » Quelle est la première question à poser ?
+2. Le déficit réalisé est plus petit que le déficit prévu. Est-ce toujours une bonne nouvelle ?
+3. Pourquoi un ministre écrit-il un baril à $60$ dollars quand il en vaut $80$ ?
+4. Le gouvernement passe le prix de référence de $60$ à $70$ dollars. Le déficit annoncé baisse. L'État est-il plus riche ?
+5. Pourquoi le baril du budget est-il plus haut que celui du pays ?
+6. Les prix montent de $8\,\%$, et l'État emprunte à $3\,\%$. Qui gagne, et qui perd ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Est-ce une prévision ou un résultat ? Et de quel déficit parle-t-on ?
+2. Non. Il se peut que l'on n'ait pas construit ce que l'on avait voté.
+3. Parce qu'un dinar qui manque coûte plus qu'un dinar de surprise.
+4. Non. Le budget reçoit plus, le fonds reçoit moins. Le total est le même.
+5. Une partie de ce que l'État dépense reste dans le pays. Le pays n'a besoin de dollars que pour ce qu'il achète dehors.
+6. L'État gagne. Ceux qui lui ont prêté perdent.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-fp-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le livre.
+
+### Démontrer
+
+::: {#exr-fp-t1}
+## Une petite erreur, un grand déficit
+
+Les recettes sont $T$, les dépenses $G$, le déficit $D = G - T$. On se trompe de $x\,\%$ sur $T$. De combien se trompe-t-on sur $D$ ? Quand est-ce le plus dangereux ?
+:::
+
+**Solution.** $D$ change de $x\,T$, soit $x \times T/D\ \%$. C'est le plus dangereux quand $D$ est petit devant $T$ : un budget presque équilibré est le plus difficile à prévoir.
+
+::: {#exr-fp-t2}
+## Tout exécuter pareil
+
+L'État fait la même part $\lambda$ des recettes et des dépenses prévues. Montrer que le déficit réalisé est $\lambda$ fois le déficit prévu.
+:::
+
+**Solution.** $\lambda G_0 - \lambda T_0 = \lambda\,(G_0 - T_0)$.
+
+::: {#exr-fp-t3}
+## La médiane
+
+Montrer que si $a = b$, la meilleure prévision est la médiane, et non la moyenne.
+:::
+
+**Solution.** Le théorème donne $\Pr(X < x) = \frac12$ : c'est la définition de la médiane. Une année de baril à $150$ dollars change la moyenne, et presque pas la médiane.
+
+::: {#exr-fp-t4}
+## Retrouver les coûts
+
+Un ministre écrit toujours un prix dépassé quatre années sur cinq. Que vaut $a/b$ à ses yeux ?
+:::
+
+**Solution.** $F = 1/5 = b/(a + b)$, donc $a + b = 5b$ et $a/b = 4$. Plus généralement, $a/b = (1 - F)/F$.
+
+::: {#exr-fp-t5}
+## Quand le baril est trop bas
+
+La loi écrit $r$, et le baril vaut $p < r$. Le fonds rend au budget $k\,(r - p)$. Montrer que la proposition de l'étiquette reste vraie. Que se passe-t-il si le fonds est vide ?
+:::
+
+**Solution.** Le budget reçoit $k\,p$ du pétrole et $k\,(r - p)$ du fonds, soit $k\,r$. Le fonds perd $k\,(r - p)$. Le total reste $G - T - k\,p$. Si le fonds est vide, le budget ne reçoit que $k\,p$ : l'étiquette redevient un vrai trou.
+
+::: {#exr-fp-t6}
+## Dévaluer pour boucher le trou
+
+L'État reçoit $H = e\,h$ dinars du pétrole, où $e$ est le prix du dollar et $h$ des dollars. De combien faut-il augmenter $e$ pour annuler le déficit $D$, si rien d'autre ne change ? Pourquoi est-ce trop beau ?
+:::
+
+**Solution.** $e'h = e\,h + D$, donc $e'/e = 1 + D/H$ : la même formule que pour le baril. C'est trop beau, car le blé, les médicaments et les machines que l'État achète en dollars coûtent aussi plus cher, et les prix montent.
+
+::: {#exr-fp-t7}
+## Le taux qui ne prend rien
+
+Pour quel taux $i$ les prêteurs ne perdent-ils rien ? Que devient la formule quand $\pi$ est petit ?
+:::
+
+**Solution.** $i = \pi$. Quand $\pi$ est petit, $1 + \pi$ est proche de $1$, et la perte est environ $B\,(\pi - i)$.
+
+::: {#exr-fp-t8}
+## Un seau et un robinet
+
+Un fonds reçoit chaque année $\bar e$ en moyenne et donne $s$. Montrer que s'il commence à $F$, il est vide après $F/(s - \bar e)$ années si $s > \bar e$. Que faut-il pour qu'il dure toujours ?
+:::
+
+**Solution.** Il perd $s - \bar e$ par an. Il dure toujours si $s \leq \bar e$ : on ne donne pas plus, en moyenne, que ce que l'on reçoit. La règle doit porter sur la **sortie**.
+
+::: {#exr-fp-t9}
+## La part du second robinet
+
+On pose $\theta = T/G$, avec $T$ les recettes hors pétrole. Les dépenses augmentent de $g$ et $T$ de $t$. Montrer que $\theta$ baisse si et seulement si $t < g$.
+:::
+
+**Solution.** $\theta' = \theta\,\frac{1 + t}{1 + g}$, plus petit que $\theta$ si et seulement si $t < g$. De 2022 à 2024 : $t = 11\,\%$ et $g = 33\,\%$.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-fp-n1}
+## 2025, d'après les parts
+
+En 2025, le PIB est de $37\,389$ milliards. Les recettes font $26\,\%$, les dépenses $36{,}4\,\%$. Calculer le déficit. Le comparer aux $8\,272$ annoncés.
+:::
+
+**Solution.** $9\,721$ et $13\,610$, donc un déficit de $3\,888$. C'est $47\,\%$ de l'annonce.
+
+::: {#exr-fp-n2}
+## Partager un autre écart
+
+On annonce $T_0 = 100$ et $G_0 = 150$. On réalise $T_1 = 104$ et $G_1 = 134$. Partager.
+:::
+
+**Solution.** Annoncé : $50$. Réalisé : $30$. Écart : $20$, dont $4$ de recettes en plus et $16$ de dépenses non faites, soit $80\,\%$.
+
+::: {#exr-fp-n3}
+## Le lait de Karim
+
+Un litre qui manque lui coûte $20$ dinars de client déçu. Un litre de trop lui coûte $60$ dinars. Il vend $10$, $20$, $30$ ou $40$ litres, avec la même chance. Combien commander ?
+:::
+
+**Solution.** Ici, c'est le **trop** qui coûte cher. On cherche $\Pr(X < x) = 20/80 = 1/4$ : entre $10$ et $20$ litres, le coût est le même. Avec $10$ : $20 \times (10 + 20 + 30)/4 = 300$. Avec $20$ : $(60 \times 10 + 20 \times 30)/4 = 300$. Avec $30$ : $(60 \times 30 + 20 \times 10)/4 = 500$.
+
+::: {#exr-fp-n4}
+## Le baril de 2022
+
+$D = 411{,}6$, $H = 5\,507{,}7$, $p = 103{,}7$. Calculer le baril du budget.
+:::
+
+**Solution.** $103{,}7 \times (1 + 0{,}075) = 111$ dollars.
+
+::: {#exr-fp-n5}
+## Un an de fonds
+
+Un fonds contient $800$. Il reçoit $300$ par an et donne $700$. Quand est-il vide ?
+:::
+
+**Solution.** $800/400 = 2$ ans.
+
+::: {#exr-fp-n6}
+## L'impôt de 2024
+
+$B = 15\,920{,}4$, intérêts $405{,}7$, prix $+4{,}05\,\%$. Calculer la perte des prêteurs, et la comparer aux droits de douane ($367{,}8$).
+:::
+
+**Solution.** $i = 2{,}55\,\%$. Perte : $15\,920{,}4 \times 0{,}0150/1{,}0405 = 230$ milliards, soit $62\,\%$ des droits de douane.
+
+::: {#exr-fp-n7}
+## Le second robinet
+
+Recettes hors pétrole : $4\,016{,}5$ en 2022 et $4\,461{,}6$ en 2024. Dépenses : $9\,935{,}7$ et $13\,232{,}7$. Calculer les deux hausses, puis la part payée par le second robinet.
+:::
+
+**Solution.** $+11\,\%$ et $+33\,\%$. La part passe de $40$ à $34\,\%$.
+
+::: {#exr-fp-n8}
+## Dévaluer de combien ?
+
+En 2024, de combien le dollar aurait-il dû monter pour annuler le déficit, si rien d'autre n'avait changé ? Partir de $134{,}1$ dinars.
+:::
+
+**Solution.** $1 + 4\,930{,}3/3\,840{,}8 = 2{,}28$. Le dollar à $306$ dinars. Une réponse absurde, qui montre que l'hypothèse l'est aussi.
+
+::: {#exr-fp-n9}
+## La poche et la poche
+
+Un pays dépense $900$, reçoit $500$ d'impôts, et $5$ par dollar du baril. Le baril vaut $75$ dollars. La loi écrit $50$. Calculer le déficit annoncé, le fonds, et le manque réel. Refaire avec $70$.
+:::
+
+**Solution.** Avec $50$ : déficit $150$, fonds $125$, manque $25$. Avec $70$ : déficit $50$, fonds $25$, manque $25$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-fp-s1}
+## Sujet A : un budget, trois lectures
+
+(Nombres fictifs, en milliards.) La loi prévoit $600$ de dépenses et $400$ de recettes, dont $150$ de pétrole avec un baril à $50$ dollars. L'année donne $540$ de dépenses, $260$ d'autres recettes, et un baril à $70$ dollars. Le surplus va dans un fonds.
+
+1. Calculer le déficit annoncé.
+2. Calculer les recettes de pétrole, la part du budget et celle du fonds.
+3. Calculer le déficit du budget, puis le manque réel. Partager l'écart avec l'annonce.
+4. Calculer le baril du budget.
+5. Démontrer la proposition de l'étiquette.
+:::
+
+**Solution.**
+
+1. $200$.
+2. $k = 3$. Recettes : $210$, dont $150$ au budget et $60$ au fonds.
+3. Budget : $540 - 410 = 130$. Manque réel : $70$. L'écart de $200$ à $130$ vient de $10$ de recettes en plus et $60$ de dépenses non faites.
+4. $70 \times (1 + 70/210) = 93$ dollars.
+5. C'est la preuve de la @prp-fp-reference.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-fp-s2}
+## Sujet B : commenter quatre phrases
+
+(a) « En 2027, l'État perdra $8\,631$ milliards de dinars. » (b) « En 2023, le déficit a été presque quatre fois plus petit que prévu : l'État a bien géré. » (c) « L'inflation ne coûte rien au budget. » (d) « Avec un baril à $187$ dollars, tout serait réglé. »
+
+1. Corriger (a).
+2. Discuter (b) avec le partage de l'écart.
+3. Discuter (c) : qui gagne, qui perd ? Et en 2025 ?
+4. Discuter (d) : que suppose ce nombre ?
+5. Démontrer le théorème de la prévision prudente.
+:::
+
+**Solution.**
+
+1. C'est une annonce, avec un baril à $60$ dollars. $906$ milliards vont dans le fonds. Et l'État dépense, depuis 2023, entre $81$ et $88\,\%$ de ce qu'il vote.
+2. $26\,\%$ de l'écart vient des recettes. $74\,\%$ vient de dépenses non faites.
+3. En 2023, l'inflation a pris environ $939$ milliards aux prêteurs, dont une partie est l'État lui-même. En 2025, les prix ont monté moins vite que le taux, et l'État a payé.
+4. Des recettes proportionnelles au baril, et des dépenses qui ne bougent pas. L'histoire montre le contraire : quand le baril monte, on dépense plus.
+5. C'est la preuve du @thm-fp-prudence.

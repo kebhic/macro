@@ -12,5 +12,6 @@
 - `algerie_hydrocarbures_2020_2024.csv` : exportations d'hydrocarbures par produit, valeurs en millions de dollars et quantités (Banque d'Algérie, rapport annuel 2024, tableau 15).
 - `algerie_commerce_2003_2022.csv` : exportations et importations de biens, douanes, en millions de dollars, reprises des bulletins de la PME (dernière valeur publiée ; 2017 et 2022 provisoires) ; prix annuel moyen du Brent (EIA).
 - `algerie_autres_exportations_2020_2024.csv` : exportations de biens hors hydrocarbures, en millions de dinars, aux prix de l'année et aux prix de l'année précédente (ONS n° 1067). La valeur de 2020 est calculée avec le volume de 2021. Prix moyen du dollar.
+- `algerie_budget_2022_2025.csv` : milliards de dinars. `rec_loi`, `dep_loi` : lois de finances initiales. `rec`, `fonds`, `hydro`, `dep` : recettes totales, versement au Fonds de régulation, recettes d'hydrocarbures, dépenses. Banque d'Algérie (rapport 2024) pour 2022-2024 ; 2025 calculé avec les parts du PIB de la Banque mondiale (26 %, « près de 10 % », 36,4 %, PIB de 37 389).
 
-`python3 verif_ch01.py` refait tous les nombres du chapitre 1, `verif_ch02.py`, `verif_ch03.py`, `verif_ch04.py` et `verif_ch05.py` ceux des chapitres 2 à 5.
+`python3 verif_ch01.py` refait tous les nombres du chapitre 1, `verif_ch02.py`, `verif_ch03.py`, `verif_ch04.py`, `verif_ch05.py` et `verif_ch06.py` ceux des chapitres 2 à 6.
