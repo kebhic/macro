@@ -1,0 +1,939 @@
+# Commerce extérieur {#sec-cx}
+
+::: {.epigraphe}
+« Un pays vit de ce qui part, et mange ce qui arrive. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : deux bateaux dans la baie {#ouverture-cx .unnumbered}
+
+De la terrasse de Yamina, on voit toute la baie de Béjaïa. Lila compte les bateaux.
+
+« Celui-là s'en va. Il est bas sur l'eau. »
+
+« Il est plein, dit Nadia. C'est du pétrole. »
+
+« Et celui-là arrive. »
+
+« C'est du blé. Pour ton pain. »
+
+Lila réfléchit. « Celui qui part paie celui qui arrive ? »
+
+« Oui. »
+
+« Et si le pétrole vaut moins cher demain ? »
+
+Nadia regarde les deux bateaux. Le premier est déjà loin.
+
+> **Que se passe-t-il quand le baril baisse de dix dollars ?**
+
+La réponse courte : en une année pleine, le pays perd à peu près six milliards de dollars. Le pétrole les perd tout de suite, le gaz un peu plus tard. Est-ce grave ? Cela dépend de l'**autre** bateau. En 2003, un baril à seize dollars suffisait pour payer les marchandises importées. En 2013, il en fallait quatre-vingt-douze. Et en 2025, quand le coffre s'est vidé, les trois quarts du choc venaient d'**ailleurs**.
+
+::: {.enonce titre="Le fil rouge"}
+**Ce que l'Algérie vend.** $59{,}7$ milliards de dollars d'hydrocarbures en 2022, $50{,}5$ en 2023, $45{,}2$ en 2024. Son baril de brut : $103{,}7$ dollars, puis $83{,}7$, puis $82{,}0$ [@BA2024].
+
+**2025.** Un baril à $68{,}6$ dollars. Il est sorti $25{,}3$ milliards de dollars de plus qu'il n'en est entré. Les réserves passent de $68{,}4$ à $52{,}5$ milliards [@BM2026].
+
+Ces nombres sont **réels**. Les deux bateaux de Lila sont inventés, mais le port existe.
+:::
+
+**Ce que l'on sait déjà.** Les lignes de la balance des paiements, et ce qu'elles oublient : *Macroéconomie 2*, chapitre 5, et *Comptes nationaux*, chapitre 6. La durée de vie d'un coffre de réserves : *Macroéconomie 2*, chapitre 5. Pourquoi dévaluer ne fait pas vendre un baril de plus : *Macroéconomie 2*, chapitre 6. Nous n'y revenons pas.
+
+**Les moyens du chapitre.** Des moyennes, l'aire d'un triangle, une règle de trois.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-cx-carte donne le plan.
+
+::: {#fig-cx-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-cx-partage} Le partage}\\ le prix,\\ ou la quantité ?};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faClock\\[2pt]
+        \textbf{\ref*{sec-cx-dix} Dix dollars}\\ le gaz\\ a une mémoire};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faShip\\[2pt]
+        \textbf{\ref*{sec-cx-seuil} Le seuil}\\ le prix qui paie\\ les bateaux};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faRoad\\[2pt]
+        \textbf{\ref*{sec-cx-frein} Le frein}\\ à quelle vitesse\\ freiner ?};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faSeedling\\[2pt]
+        \textbf{\ref*{sec-cx-autres} Le reste}\\ vendre\\ autre chose};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faLightbulb\\[2pt]
+        \textbf{\ref*{sec-cx-2025} 2025}\\ qui a vidé\\ le coffre ?};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-cx-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-cx-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Du bateau qui part au bateau qui arrive.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1950" lieu="Santiago du Chili"}
+Raúl Prebisch s'inquiète pour les pays qui vendent des matières premières : avec le temps, leur cargaison achète de **moins en moins** de machines [@Prebisch1950].
+:::
+
+::: {.jalon an="1964" lieu="Arzew"}
+Le gaz algérien, refroidi jusqu'à devenir liquide, traverse la mer en bateau vers l'Angleterre [@Hayes2006].
+:::
+
+::: {.jalon an="1971" lieu="Alger"}
+Le 24 février, l'Algérie prend la majorité dans les compagnies pétrolières françaises [@Aissaoui2001].
+:::
+
+::: {.jalon an="2015" lieu="Alger"}
+Le baril perd presque la moitié de son prix. Les ventes du pays tombent de $62{,}9$ à $34{,}7$ milliards de dollars en un an.
+:::
+
+::: {.jalon an="2026" lieu="Alger"}
+Une guerre au Moyen-Orient. En avril, le baril algérien se vend autour de $133$ dollars [@BM2026].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Le prix, ou la quantité ? {#sec-cx-partage}
+
+### Une recette a deux moteurs
+
+De 2022 à 2024, l'Algérie a perdu $14{,}5$ milliards de dollars de ventes d'hydrocarbures par an. Deux explications sont possibles. On a vendu **moins**. Ou l'on a vendu **moins cher**. La première regarde nos puits. La seconde, le monde entier.
+
+Au chapitre 2, nous avons partagé avec un logarithme. Ici, nous voulons des dollars. Il existe un partage exact, avec deux moyennes.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-cx-partage}
+## Un partage en dollars
+
+Une recette $R = p\,q$ passe de $p_0 q_0$ à $p_1 q_1$. Alors, exactement,
+$$R_1 - R_0 = \underbrace{\frac{q_0 + q_1}{2}\,(p_1 - p_0)}_{\text{effet du prix}} + \underbrace{\frac{p_0 + p_1}{2}\,(q_1 - q_0)}_{\text{effet de la quantité}} .$$
+Avec plusieurs produits, on fait le partage pour chacun, et l'on additionne.
+:::
+
+::: {.proof}
+On développe. Le premier terme donne $\frac12\,(q_0 p_1 - q_0 p_0 + q_1 p_1 - q_1 p_0)$, le second $\frac12\,(p_0 q_1 - p_0 q_0 + p_1 q_1 - p_1 q_0)$. On ajoute : $q_0 p_1$ et $q_1 p_0$ disparaissent. Il reste $p_1 q_1 - p_0 q_0$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-cx-partage}
+## Le pétrole brut, de 2022 à 2024
+
+(Le fil rouge.) En 2022, le pays vend $147{,}6$ millions de barils de brut à $103{,}7$ dollars. En 2024, $145{,}0$ millions à $82{,}0$ dollars. Partager la baisse.
+:::
+
+**Résolution.** Prix : $\frac{147{,}6 + 145{,}0}{2} \times (82{,}0 - 103{,}7) = 146{,}3 \times (-21{,}7) = -3\,175$ millions de dollars. Quantité : $\frac{103{,}7 + 82{,}0}{2} \times (145{,}0 - 147{,}6) = 92{,}85 \times (-2{,}6) = -241$. En tout : $-3\,416$. La Banque d'Algérie publie $-3\,421$ ; la différence vient des arrondis.
+
+**Résultat.** Le prix fait $93\,\%$ de la baisse. Refaisons ce calcul pour les six produits (@fig-cx-partage). Au total : $-14{,}4$ milliards pour les prix, $-0{,}1$ pour les quantités. En deux ans, les quantités n'ont presque pas changé. C'est le **monde** qui a payé moins.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-cx-partage fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.28cm, y=0.78cm, font=\small]
+  \foreach \v in {-6,-4,-2} \draw[grisA!30] (\v,-0.3) -- (\v,5.95); \draw[grisA!80, line width=0.8pt] (0,-0.3) -- (0,5.95);
+  \foreach \y/\n/\p/\q in {5.1/pétrole brut/-3.18/-0.24,4.1/condensat/-0.31/-0.23,3.1/produits raffinés/-2.07/0.46,2.1/GPL/-0.91/0.02,1.1/gaz liquéfié/-2.12/0.57,0.1/gaz par tuyau/-5.79/-0.71} {
+    \fill[bleuA!70] (0,\y+0.32) rectangle (\p,\y+0.62); \fill[orangeA!85] (0,\y) rectangle (\q,\y+0.3); \node[right] at (0.85,\y+0.31) {\n};}
+  \foreach \v/\t in {-6/{$-6$},-4/{$-4$},-2/{$-2$},0/{$0$}} \node[below] at (\v,-0.3) {\t};
+  \fill[bleuA!70] (-5.9,-1.45) rectangle ++(0.3,0.28); \node[right] at (-5.55,-1.31) {effet du prix}; \fill[orangeA!85] (-2.9,-1.45) rectangle ++(0.3,0.28); \node[right] at (-2.55,-1.31) {effet de la quantité};
+\end{tikzpicture}
+```
+
+La baisse des ventes d'hydrocarbures de 2022 à 2024, produit par produit, en milliards de dollars. Source : @BA2024 ; calculs de l'auteur.
+
+:::
+
+::: {.interpretation}
+**Le baril n'est pas seul.** Regardez la dernière ligne. Le gaz, par tuyau et par bateau, fait plus de la moitié de la baisse : $8{,}1$ milliards sur $14{,}5$. À la radio, on ne parle que du baril. En 2022, le pays a gagné plus avec son gaz qu'avec son pétrole brut.
+
+**Et de 2023 à 2024 ?** L'image change. Sur $5{,}3$ milliards de baisse, le prix en fait $3{,}2$, et la quantité $2{,}0$. Il est parti moins de bateaux de gaz liquéfié. Un partage vaut pour deux dates. Avec deux autres dates, il faut le refaire.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Dix dollars de moins {#sec-cx-dix}
+
+### Un prix qui se souvient
+
+Le pétrole se vend au prix du jour, ou presque. Le gaz par tuyau, non. Il se vend avec des contrats longs, de vingt ans parfois. Longtemps, le prix écrit dans ces contrats a suivi celui des produits pétroliers, mais avec une **moyenne** des mois passés [@Stern2007]. Le contrat se souvient du baril d'hier.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-cx-memoire}
+## La mémoire du contrat
+
+Le prix d'un contrat suit la moyenne du baril sur les $m$ derniers mois, avec $m \leq 12$. À la date $0$, le baril baisse, et il reste bas. Pendant la première année, le contrat ne perd qu'une partie de ce qu'il perdra ensuite chaque année. Cette partie est
+$$1 - \frac{m}{24} .$$
+Et quand le baril remonte, le contrat est aussi en **retard**.
+:::
+
+::: {.proof}
+Après $t$ mois, avec $t \leq m$, la moyenne contient $t$ mois bas et $m - t$ mois hauts. Le contrat a donc fait une part $t/m$ de sa baisse. Après $m$ mois, il a tout fait. Ce qui manque à la baisse est un triangle : base $m$, hauteur $1$, aire $m/2$. Sur douze mois, il manque $m/2$, soit une part $\frac{m/2}{12} = \frac{m}{24}$. À la hausse, la preuve est la même, avec le signe contraire.
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-cx-dix}
+## Dix dollars, à la main
+
+En 2024, si le baril de brut perd dix dollars, on estime sur cinq ans de prix que le baril de produits raffinés en perd $9{,}1$, celui de condensat $7{,}3$, celui de GPL $5{,}0$, et que le gaz perd à la fin $1{,}67$ dollar par unité (un million de BTU, une mesure de chaleur). Le pays a vendu $145{,}0$, $115{,}9$, $23{,}8$ et $66{,}5$ millions de barils, et $1\,857$ millions d'unités de gaz. Calculer la perte d'une année pleine, puis celle de la première année avec $m = 9$.
+:::
+
+**Résolution.** Liquides : $145{,}0 \times 10 + 115{,}9 \times 9{,}1 + 23{,}8 \times 7{,}3 + 66{,}5 \times 5{,}0 = 3\,011$ millions, soit $3{,}0$ milliards. Gaz : $1\,857 \times 1{,}67 = 3{,}1$ milliards. Année pleine : $6{,}1$ milliards. La première année, le gaz ne perd que $1 - 9/24 = 62{,}5\,\%$ de ses $3{,}1$ milliards, soit $1{,}9$. En tout : $4{,}9$.
+
+**Résultat.** Cinq milliards tout de suite, un milliard de plus l'année suivante. Un ministre qui ne regarde que la première année croit que le choc est passé. Il en reste un cinquième.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Trois façons de compter
+
+Ces pentes viennent de cinq années seulement. C'est peu. Vérifions avec deux autres méthodes, qui n'emploient pas les mêmes nombres.
+
+| Méthode | Calcul | Dix dollars |
+|:---------------------------|:----------------------------------|:-------------:|
+| Produit par produit, 2024 | liquides $3{,}0$ et gaz $3{,}1$ | $6{,}1$ |
+| Tout proportionnel, 2024 | $45{,}2 \times 10/82{,}0$ | $5{,}5$ |
+| Vingt ans de douanes, 2003–2022 | pente des variations annuelles | $6{,}7$ |
+
+: La perte annuelle pour un baril qui baisse de dix dollars, en milliards de dollars {#tbl-cx-dix tbl-colwidths="[38,42,20]"}
+
+Sources : @BA2024 ; douanes, dans les bulletins de la PME [@BPME2004; @BPME2014; @BPME2022] ; prix du Brent [@EIABrent] ; calculs de l'auteur.
+
+Les trois réponses se ressemblent. Entre cinq et demi et presque sept. On retient : **à peu près six milliards**.
+
+::: {.attention titre="Tout ne sort pas de la poche du pays"}
+Des compagnies étrangères travaillent aussi sur les puits. Leur part est de $3{,}1$ milliards en 2024, soit $6{,}8\,\%$ des ventes [@BA2024]. Quand le baril baisse, elles perdent aussi. Sur six milliards, l'Algérie en perd donc environ $5{,}7$.
+:::
+
+::: {#fig-cx-gaz fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.35cm, y=0.0165cm, font=\small]
+  \draw[axe] (0,0) -- (4.45,0) node[right] {année}; \draw[axe] (0,0) -- (0,335) node[right, xshift=1mm] {prix, 2020 $=$ 100}; \foreach \v in {100,200,300} \node[left] at (0,\v) {$\v$}; \foreach \x/\t in {0/2020,1/2021,2/2022,3/2023,4/2024} \node[below] at (\x,0) {$\t$};
+  \draw[bleuA, line width=1.7pt] plot coordinates {(0,100) (1,172.7) (2,246.3) (3,198.8) (4,194.8)}; \draw[orangeA, line width=1.7pt] plot coordinates {(0,100) (1,105.9) (2,299.6) (3,260.4) (4,208.9)};
+  \foreach \q in {(0,100),(1,172.7),(2,246.3),(3,198.8),(4,194.8)} \fill[bleuA] \q circle (2.2pt); \foreach \q in {(1,105.9),(2,299.6),(3,260.4),(4,208.9)} \fill[orangeA] \q circle (2.2pt);
+  \node[bleuA, above left] at (1.05,176) {pétrole brut}; \node[orangeA, below right] at (1.02,103) {gaz par tuyau}; 
+\end{tikzpicture}
+```
+
+En 2021, le pétrole se réveille et le gaz algérien dort encore. En 2022, il rattrape tout, et davantage. Source : @BA2024 ; calculs de l'auteur.
+
+:::
+
+::: {.critique titre="La mémoire explique-t-elle tout ?"}
+**Ce que l'on voit.** En 2021, le brut gagne $73\,\%$, et le gaz par tuyau $6\,\%$ (@fig-cx-gaz). C'est bien un retard.
+
+**Ce que l'on ne voit pas.** En 2022, il y a eu la guerre en Ukraine. L'Europe manquait de gaz, et des contrats ont été discutés de nouveau. Le saut du gaz a donc deux causes, et cinq points ne permettent pas de les séparer.
+
+**Ce qu'il faudrait.** Lire les contrats. Ils ne sont pas publics. Le nombre $m = 9$ est une **hypothèse**.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Le prix qui paie les bateaux {#sec-cx-seuil}
+
+### Six milliards, est-ce beaucoup ?
+
+Pour Karim, perdre mille dinars est grave le jour où il doit payer son fournisseur. Pas les autres jours. Pour un pays, c'est pareil. Six milliards de moins, cela dépend de ce qu'il a promis d'acheter.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#prp-cx-seuil}
+## Le prix d'équilibre
+
+Les ventes d'hydrocarbures sont proportionnelles au baril : $H = k\,p$. Tout le reste du solde courant (les autres ventes, moins les achats) ne dépend pas de $p$. Si l'on observe un solde $S$ au prix $p$, le solde est nul au prix
+$$p^{*} = p\,\Bigl(1 - \frac{S}{H}\Bigr) , \qquad \text{et} \quad S = k\,(p - p^{*}) .$$
+Un milliard d'importations de plus fait monter $p^{*}$ de $1/k$.
+:::
+
+::: {.proof}
+Le reste vaut $S - H$. Le solde est nul quand $k\,p^{*} = H - S$. Or $k = H/p$. Donc $p^{*} = p\,(H - S)/H$. On remplace : $k\,(p - p^{*}) = H - (H - S) = S$. Un milliard de plus à payer demande $k\,\Delta p^{*} = 1$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-cx-seuil}
+## 2024
+
+(Le fil rouge.) $H = 45{,}2$ milliards, $S = -2{,}9$, $p = 82{,}0$. Trouver $k$, puis $p^{*}$. De combien monte $p^{*}$ si le pays importe un milliard de plus ?
+:::
+
+**Résolution.** $k = 45{,}2/82{,}0 = 0{,}55$ milliard par dollar. $p^{*} = 82{,}0 \times (1 + 2{,}9/45{,}2) = 87$ dollars. Un milliard d'importations de plus : $1/0{,}55 = 1{,}8$ dollar.
+
+**Résultat.** En 2024, il manquait cinq dollars par baril. Refaites le calcul pour les autres années (@tbl-cx-seuil).
+
+| | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|:-------------------------------|:------:|:------:|:------:|:------:|:------:|:------:|
+| Prix du brut algérien | $64$ | $42$ | $73$ | $104$ | $84$ | $82$ |
+| Prix d'équilibre | $97$ | $81$ | $82$ | $70$ | $73$ | $87$ |
+
+: Le prix reçu et le prix qu'il aurait fallu, en dollars par baril {#tbl-cx-seuil tbl-colwidths="[40,10,10,10,10,10,10]"}
+
+Sources : @BA2023 pour 2019, @BA2024 pour les autres années ; calculs de l'auteur.
+
+En 2022, le prix d'équilibre est tombé à $70$ dollars. Le pays n'avait pas appris à dépenser moins : son **gaz** se vendait très cher, et $k$ avait grandi.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Vingt ans de bateaux
+
+Pour remonter plus loin, il faut simplifier. Prenons les **marchandises** seules, celles que voit la douane. Le prix qui équilibre est alors $p \times M/X$, avec $M$ les importations et $X$ les exportations.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-cx-seuil fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.6cm, y=0.047cm, font=\small]
+  \draw[axe] (0,0) -- (20,0) node[right] {année}; \draw[axe] (0,0) -- (0,126) node[right, xshift=1mm] {dollars par baril}; \foreach \v in {20,40,60,80,100} {\node[left] at (0,\v) {$\v$}; \draw[grisA!22] (0,\v) -- (19,\v);} \foreach \x/\t in {0/2003,5/2008,10/2013,14/2017,19/2022} \node[below] at (\x,0) {$\t$};
+  \draw[bleuA, line width=1.7pt] plot coordinates {(0,28.9) (1,38.3) (2,54.6) (3,65.2) (4,72.4) (5,96.9) (6,61.7) (7,79.6) (8,111.3) (9,111.6) (10,108.6) (11,99.0) (12,52.3) (13,43.6) (14,54.1) (15,71.3) (16,64.3) (17,42.0) (18,70.9) (19,100.9)};
+  \draw[orangeA, line width=1.7pt] plot coordinates {(0,15.9) (1,21.8) (2,24.1) (3,25.6) (4,33.3) (5,48.3) (6,53.7) (7,56.5) (8,71.5) (9,78.2) (10,91.9) (11,92.2) (12,78.0) (13,68.4) (14,71.6) (15,79.1) (16,75.3) (17,60.6) (18,68.0) (19,67.1)};
+  \node[bleuA, right] at (10.3,113) {le Brent}; \node[orangeA, align=left, right] at (4.6,9) {le prix qu'il faudrait\\ pour payer les marchandises};
+\end{tikzpicture}
+```
+
+Le baril, et le baril qu'il aurait fallu. Quand la ligne bleue est au-dessus, le pays vend plus de marchandises qu'il n'en achète. Sources : douanes, dans les bulletins de la PME ; EIA pour le Brent ; calculs de l'auteur.
+
+:::
+
+::: {.interpretation}
+**Seize, quatre-vingt-douze, soixante-sept.** En 2003, un baril à $16$ dollars payait les marchandises. En 2013, il en fallait $92$. Pendant ces dix ans, le baril montait, et personne ne voyait la ligne orange monter derrière lui.
+
+**Pourquoi monte-t-elle ?** Deux raisons. Les importations ont été multipliées par quatre. Et chaque dollar du baril rapporte moins : $853$ millions en 2003, $599$ en 2013. On vend **moins** de pétrole et de gaz, sans doute parce que le pays en consomme plus, et que les vieux puits se fatiguent.
+
+**Ce qui est difficile à redescendre.** En 2015, le baril tombe de moitié en un an. La ligne orange, elle, met six ans à perdre un tiers. Un prix tombe. Des habitudes ne tombent pas.
+:::
+
+::: {.critique titre="« Le prix d'équilibre de l'Algérie est de tant »"}
+**On lit cette phrase partout.** Un nombre, sans date et sans méthode.
+
+**Premier défaut.** Ce nombre bouge. De $70$ à $87$ dollars en deux ans. Et l'on verra qu'il a bondi en 2025.
+
+**Deuxième défaut.** Il suppose que le gaz suit le baril. Or le gaz suit plus tard, et parfois pas du tout.
+
+**Troisième défaut.** Équilibre de **quoi** ? Celui du pays avec le monde n'est pas celui du budget de l'État. Le second est bien plus élevé. C'est le sujet du chapitre 6.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## À quelle vitesse freiner ? {#sec-cx-frein}
+
+### Le mur et la voiture
+
+Quand le solde est négatif, le pays paie avec son coffre. *Macroéconomie 2* a calculé combien de temps il tient. Posons la question du conducteur, qui voit un mur : à quelle vitesse faut-il **freiner** ?
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-cx-frein}
+## Le carré du déficit
+
+Un pays perd $D$ par an. Son coffre contient $R$ au-dessus du minimum qu'il veut garder. Il réduit son déficit de $a$ chaque année, régulièrement. Le coffre suffit si et seulement si
+$$a \geq \frac{D^2}{2R} .$$
+Si le déficit est deux fois plus grand, il faut donc freiner **quatre** fois plus fort.
+:::
+
+::: {.proof}
+Après $t$ années, le déficit est $D - a\,t$. Il devient nul après $D/a$ années. Tout ce que l'on a perdu est l'aire d'un triangle : base $D/a$, hauteur $D$. Cette aire est $\frac12 \times \frac Da \times D = \frac{D^2}{2a}$. Il faut qu'elle ne dépasse pas $R$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-cx-frein}
+## Le coffre de fin 2025
+
+(Le fil rouge.) $D = 25{,}3$ milliards, réserves $52{,}5$. Le pays veut garder trois mois d'importations, soit $18{,}5$. Trouver $a$. Et si le baril perd dix dollars, ce qui ajoute $5{,}8$ milliards au déficit ?
+:::
+
+**Résolution.** $R = 52{,}5 - 18{,}5 = 34{,}0$. $a \geq 25{,}3^2/68{,}0 = 9{,}4$ milliards par an. Avec dix dollars de moins : $D = 31{,}1$, et $a \geq 31{,}1^2/68{,}0 = 14{,}2$.
+
+**Résultat.** Le déficit augmente de $23\,\%$, et le frein de $51\,\%$ (@fig-cx-frein). C'est le carré. Un petit choc devient grand quand on roule déjà vite.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-cx-frein fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.6cm, y=0.135cm, font=\small]
+  \fill[rougeA!14] (0,0) -- (0,31.1) -- (2.186,0) -- cycle; \fill[bleuA!18] (0,0) -- (0,25.3) -- (2.688,0) -- cycle;
+  \draw[axe] (0,0) -- (3.25,0) node[right] {années}; \draw[axe] (0,0) -- (0,37) node[right, xshift=1mm] {déficit, en milliards de dollars par an}; \foreach \v in {10,20,30} \node[left] at (0,\v) {$\v$}; \foreach \x in {1,2,3} \node[below] at (\x,0) {$\x$};
+  \draw[bleuA, line width=1.7pt] (0,25.3) -- (2.688,0); \draw[rougeA, line width=1.7pt] (0,31.1) -- (2.186,0);
+  \node[rougeA!85!black, right] at (0.62,24.5) {dix dollars de moins : $a = 14{,}2$}; \node[bleuA!85!black, right] at (1.62,11.5) {sans choc : $a = 9{,}4$};
+\end{tikzpicture}
+```
+
+Deux triangles, une même aire : $34$ milliards de dollars. Le plus haut doit être le plus court.
+
+:::
+
+::: {.attention titre="Pas une prévision"}
+En 2025, il est sorti $25{,}3$ milliards du solde courant, mais le coffre n'en a perdu que $16$ : des capitaux sont entrés, et la valeur de certaines réserves a changé. En 2026, le baril est monté très haut. La Banque mondiale attend un déficit bien plus petit, $2{,}9\,\%$ du PIB au lieu de $8{,}8$ [@BM2026]. Pourtant, en juillet 2026, le coffre était encore descendu, à $42{,}2$ milliards. Le théorème ne dit pas ce qui va arriver. Il dit ce qu'il faudrait faire **si** rien d'autre ne change.
+:::
+
+### Freiner, mais sur quoi ?
+
+Freiner, cela veut dire importer moins, ou vendre plus. Importer moins paraît simple. On ferme la porte aux bateaux. Mais dans ces bateaux, il y a aussi le four de Yamina, les pièces de l'usine, les médicaments de Ouardia. En 2024, le pays a acheté $11{,}1$ milliards de dollars de machines et d'équipements industriels, et $11{,}0$ de nourriture, sur $45{,}3$ de marchandises [@BA2024]. Un frein brutal touche aussi le moteur.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Vendre autre chose {#sec-cx-autres}
+
+### Le bel été de 2022
+
+De 2020 à 2022, les ventes de biens **hors** hydrocarbures passent de $261$ à $953$ milliards de dinars. Presque quatre fois plus, en deux ans. Des engrais, du ciment, de l'acier. On a parlé d'un tournant. Que disent les comptes ?
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-cx-autres}
+## Quatre fois plus de quoi ?
+
+L'ONS donne, pour ces ventes, la hausse du volume et celle du prix [@ONS1067]. 2021 : $+47{,}8\,\%$ et $+105{,}0\,\%$. 2022 : $-3{,}4$ et $+24{,}8$. 2023 : $+4{,}8$ et $-34{,}1$. 2024 : $-20{,}8$ et $-6{,}1$. Calculer le volume et le prix de 2022, puis ceux de 2024, avec 2020 pour départ.
+:::
+
+**Résolution.** Volume en 2022 : $1{,}478 \times 0{,}966 = 1{,}43$. Prix : $2{,}050 \times 1{,}248 = 2{,}56$. On vérifie : $1{,}43 \times 2{,}56 = 3{,}65$, et $953/261 = 3{,}65$. En 2024, volume : $1{,}43 \times 1{,}048 \times 0{,}792 = 1{,}19$. Prix : $2{,}56 \times 0{,}659 \times 0{,}939 = 1{,}58$.
+
+**Résultat.** Les quantités ont augmenté de $43\,\%$. C'est beaucoup, et c'est réel. Le reste, c'est le prix, qui a plus que doublé. Puis le prix est redescendu, et une partie des quantités avec lui. Après quatre ans, il reste $19\,\%$ de volume en plus.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Une danse à deux
+
+Pourquoi ces prix ont-ils bougé ainsi ? Regardez la @fig-cx-autres.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-cx-autres fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.35cm, y=0.0195cm, font=\small]
+  \draw[axe] (0,0) -- (4.45,0) node[right] {année}; \draw[axe] (0,0) -- (0,285) node[right, xshift=1mm] {2020 $=$ 100}; \foreach \v in {100,200} \node[left] at (0,\v) {$\v$}; \foreach \x/\t in {0/2020,1/2021,2/2022,3/2023,4/2024} \node[below] at (\x,0) {$\t$};
+  \draw[bleuA, line width=1.7pt] plot coordinates {(0,100) (1,172.7) (2,246.3) (3,198.8) (4,194.8)}; \draw[tealA, line width=1.7pt] plot coordinates {(0,100) (1,192.4) (2,228.5) (3,157.4) (4,149.7)}; \draw[grisA, dashed, line width=1.3pt] plot coordinates {(0,100) (1,147.8) (2,142.8) (3,149.7) (4,118.6)};
+  \foreach \q in {(1,172.7),(2,246.3),(3,198.8),(4,194.8)} \fill[bleuA] \q circle (2.2pt); \foreach \q in {(1,192.4),(2,228.5),(3,157.4),(4,149.7)} \fill[tealA] \q circle (2.2pt);
+  \node[bleuA, above] at (3.45,203) {prix du pétrole brut}; \node[tealA!85!black, above] at (0.92,221) {prix des autres ventes}; \node[grisA!85!black, below] at (1.75,138) {quantité des autres ventes};
+\end{tikzpicture}
+```
+
+Les prix en dollars. Les autres produits dansent avec le baril. Sources : @ONS1067 pour les ventes hors hydrocarbures, converties au prix moyen du dollar ; @BA2024 pour le brut ; calculs de l'auteur.
+
+:::
+
+L'engrais azoté se fait avec du **gaz**. L'ammoniac aussi. Quand l'énergie est chère dans le monde, l'engrais est cher. Le pays vend autre chose, mais cette autre chose est cousine de la première.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-cx-autres}
+## Diversifier vraiment
+
+Les hydrocarbures font une part $w$ des ventes, les autres produits $1 - w$. Quand le baril change de $1\,\%$, les premiers changent de $\varepsilon_H\,\%$ et les seconds de $\varepsilon_A\,\%$. Le total change de
+$$\varepsilon = w\,\varepsilon_H + (1 - w)\,\varepsilon_A\ \% .$$
+Vendre plus d'autres produits ne protège que si $\varepsilon_A < \varepsilon_H$.
+:::
+
+::: {.proof}
+La hausse du total est la somme des deux hausses, $H\,\varepsilon_H + A\,\varepsilon_A$. On divise par $H + A$. Et $\varepsilon = \varepsilon_H - (1 - w)\,(\varepsilon_H - \varepsilon_A)$ : si $1 - w$ grandit, $\varepsilon$ ne baisse que si la parenthèse est positive.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-cx-danse}
+## Trente pour cent d'autre chose
+
+On prend $\varepsilon_H = 1$. Sur les cinq points de la figure, on trouve $\varepsilon_A = 0{,}8$. Le baril perd $10\,\%$. Calculer la baisse des ventes totales aujourd'hui ($w = 92\,\%$). Puis dans un pays qui vendrait $30\,\%$ d'autres produits, avec $\varepsilon_A = 0{,}8$. Puis avec $\varepsilon_A = 0$.
+:::
+
+**Résolution.** Aujourd'hui : $0{,}92 + 0{,}08 \times 0{,}8 = 0{,}98$, donc $-9{,}8\,\%$. Avec $30\,\%$ d'autres produits : $0{,}70 + 0{,}30 \times 0{,}8 = 0{,}94$, donc $-9{,}4\,\%$. Avec $\varepsilon_A = 0$ : $-7{,}0\,\%$.
+
+**Résultat.** On ferait trois ou quatre fois plus d'engrais et d'acier, et l'on gagnerait presque rien en sécurité. Pour être protégé, il faut vendre des choses qui ne savent pas ce que vaut le baril : des dattes, des logiciels, des touristes.
+
+::: {.portrait nom="Raúl Prebisch" dates="1901–1986" lieux="Tucumán, Buenos Aires, Santiago" initiales="RP" image="images/portraits/prebisch.jpg" index="Prebisch, Raúl"}
+**Un élève sage.** Il naît à Tucumán, dans le nord de l'Argentine. À Buenos Aires, il apprend l'économie des livres anglais. Que chaque pays vende ce qu'il fait le mieux, et tout le monde y gagne.
+
+**La leçon de 1930.** Le prix du blé et celui de la viande s'effondrent. L'Argentine a bien suivi le livre, et elle est ruinée. Il dirige la banque centrale à trente-quatre ans. Il en est chassé en 1943.
+
+**Santiago.** Il rejoint une petite commission des Nations unies. Son texte dit : ceux qui vendent des matières premières voient leur cargaison perdre de la valeur face aux machines. Il faut aussi apprendre à **fabriquer**.
+
+**La suite.** En 1964, il devient le premier chef de la CNUCED, la maison du commerce et du développement.
+
+**Avait-il raison ?** En partie. Sur vingt-cinq produits suivis pendant des siècles, onze perdent de la valeur à long terme. Pas tous.
+
+::: {.plusloin}
+Voir @Prebisch1950 ; sur sa vie, @Dosman2008 ; sur les siècles de prix, @HarveyEtAl2010.
+:::
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {.donnees titre="Combien vend-on vraiment hors hydrocarbures ?"}
+Pour 2022, la Banque d'Algérie compte $6{,}0$ milliards de dollars, et l'ONS $953$ milliards de dinars, soit $6{,}7$. Pour 2024 : $3{,}8$ pour la Banque, $3{,}7$ pour l'ONS. Certains comptent avec elles des produits tirés du pétrole, d'autres non. Avant de comparer deux années, il faut donc garder **la même** source.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : qui a vidé le coffre en 2025 ? {#sec-cx-2025}
+
+### L'accusé habituel
+
+En 2025, le baril algérien passe de $82{,}0$ à $68{,}6$ dollars. Le solde courant passe de $-2{,}9$ à $-25{,}3$ milliards. Le coupable paraît trouvé. Faisons le procès.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-cx-2025}
+## Le procès du baril
+
+La Banque mondiale donne, en part du PIB de 2025, des ventes d'hydrocarbures de $13{,}8\,\%$, des importations de biens et services de $25{,}8\,\%$, et un déficit de $8{,}8\,\%$, soit $25{,}3$ milliards. En 2024, les importations étaient de $54{,}4$ milliards. Retrouver les valeurs en dollars. Partager la chute du solde. Calculer le nouveau prix d'équilibre.
+:::
+
+**Résolution.** PIB : $25{,}3/0{,}088 = 287{,}5$ milliards. Hydrocarbures : $39{,}7$, donc $5{,}5$ de moins qu'en 2024. Importations : $74{,}2$, donc $19{,}8$ de plus. Le solde a perdu $22{,}4$. Le reste, $+2{,}9$, vient des autres lignes. Prix d'équilibre : $68{,}6 \times (1 + 25{,}3/39{,}7) = 112$ dollars. Avec les importations de 2024, il aurait été de $68{,}6 \times (1 + 5{,}5/39{,}7) = 78$.
+
+**Résultat.** Le baril et les quantités font $5{,}5$ milliards. Les importations, presque **vingt**. Le prix d'équilibre a sauté de $87$ à $112$ dollars en un an. Même en vendant autant qu'en 2024, le pays aurait eu un déficit de vingt milliards.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-cx-2025 fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.4cm, y=0.8cm, font=\small]
+  \draw[grisA!80, line width=0.8pt] (0,-0.25) -- (0,4.85); \foreach \v in {-25,-20,-15,-10,-5,0} {\node[below] at (\v,-0.25) {$\v$}; \draw[grisA!25] (\v,-0.25) -- (\v,4.85);}
+  \foreach \y/\a/\b/\c/\n in {4.05/0/-2.9/grisA!55/{solde de 2024 : $-2{,}9$},3.05/-2.9/-8.4/bleuA!70/{hydrocarbures : $-5{,}5$},2.05/-8.4/-5.5/tealA!70/{autres lignes : $+2{,}9$},1.05/-5.5/-25.3/orangeA!85/{importations : $-19{,}8$},0.05/0/-25.3/rougeA!75/{solde de 2025 : $-25{,}3$}} {\fill[\c] (\a,\y) rectangle (\b,\y+0.55); \node[right] at (0.3,\y+0.27) {\n};}
+  \draw[grisA, dashed] (-2.9,4.05) -- (-2.9,3.6) (-8.4,3.05) -- (-8.4,2.6) (-5.5,2.05) -- (-5.5,1.6) (-25.3,1.05) -- (-25.3,0.6);
+\end{tikzpicture}
+```
+
+De $-2{,}9$ à $-25{,}3$ milliards de dollars. Source : @BA2024 et @BM2026 ; calculs de l'auteur.
+
+:::
+
+::: {.attention titre="Le baril n'est pas innocent, il est aidé"}
+Avec notre règle ($k = 0{,}55$), un baril qui perd $13{,}4$ dollars devait coûter $7{,}4$ milliards. On en trouve $5{,}5$. Le gaz a aidé : en Europe, son prix a même un peu **monté** en 2025 [@BM2026]. Si les contrats ont de la mémoire, une partie de la perte de 2025 attendait donc 2026. La hausse du baril, au printemps 2026, est arrivée avant.
+:::
+
+::: {.donnees titre="Un déficit de 4,5 ou de 25 ?"}
+**Deux nombres pour 2025.** Dans la presse, on lit que le pays a exporté $44{,}3$ milliards de dollars de marchandises, et importé $48{,}8$ : un déficit de $4{,}5$ [@Le360FMI2026]. La Banque mondiale et le FMI donnent un solde courant de $-25$ milliards environ [@BM2026; @FMI2026art4].
+
+**Ce qui est normal.** Le premier compte les marchandises. Le second ajoute les services, les bénéfices partis à l'étranger, l'argent des émigrés. En 2024, cela faisait $6{,}6$ milliards d'écart.
+
+**Ce qui ne l'est pas.** En 2025, cela ferait $21$ milliards. Les importations de marchandises ne peuvent pas être les mêmes dans les deux comptes. Nous n'avons pas trouvé d'explication publiée, ni le rapport 2025 de la Banque d'Algérie. Si le premier nombre était le bon, notre procès changerait de coupable. Le coffre, lui, a bien perdu $16$ milliards.
+:::
+
+::: {.interpretation}
+**Ce que l'on peut répondre à Lila.** Dix dollars de moins, c'est six milliards de moins par an. En 2008, le pays aurait à peine senti ce choc : il encaissait quarante milliards de plus qu'il ne dépensait en marchandises. En 2025, il ne pouvait plus. Ce n'est pas le vent qui a changé. C'est le bateau qui est plus chargé.
+
+**Ce que ces nombres ne disent pas.** Une partie des importations de 2025 sont des machines et des chantiers. Si elles produisent un jour, elles paieront le voyage. Un déficit pour une usine et un déficit pour des voitures donnent la même ligne dans le compte. Nous ne savons pas les séparer ici.
+:::
+
+```{=latex}
+\needspace{42\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-cx-code}
+
+Le premier code refait le partage des six produits, le calcul des dix dollars et les prix d'équilibre. Le second relit vingt ans de douanes, puis essaie plusieurs freins, année après année, au lieu d'employer la formule.
+
+### En R
+
+```{r}
+#| label: cx-partage-r
+d <- read.csv("../code/algerie_hydrocarbures_2020_2024.csv",
+              encoding = "UTF-8")
+d$prix <- d$valeur_musd / d$volume
+a <- d[d$annee == 2022, ]; b <- d[d$annee == 2024, ]
+prix <- (a$volume + b$volume) / 2 * (b$prix - a$prix)
+quantite <- (a$prix + b$prix) / 2 * (b$volume - a$volume)
+data.frame(produit = a$produit, prix = round(prix),
+           quantite = round(quantite))
+round(c(prix = sum(prix), quantite = sum(quantite)))
+
+brut <- d$prix[d$produit == "pétrole brut"]
+pente <- sapply(a$produit, function(k)                 # cinq années
+  coef(lm(d$prix[d$produit == k] ~ brut))[[2]])
+perte <- 10 * pente * b$volume / 1000                  # milliards de dollars
+liquides <- sum(perte[1:4]); gaz <- sum(perte[5:6])
+round(c(liquides = liquides, gaz = gaz, total = liquides + gaz,
+        annee_1 = liquides + gaz * (1 - 9 / 24)), 1)
+
+p <- c(64.4, 42.1, 72.7, 103.7, 83.7, 82.0)            # 2019 à 2024
+H <- c(33.244, 20.016, 34.058, 59.738, 50.496, 45.228)
+S <- c(-16.911, -18.701, -4.513, 19.406, 6.475, -2.891)
+round(p * (1 - S / H))
+```
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: cx-frein-python
+import csv
+
+fichier = open("../code/algerie_commerce_2003_2022.csv", encoding="utf-8")
+T = [[float(x) for x in r.values()] for r in csv.DictReader(fichier)]
+for an, p, X, M in T:
+    if an in (2003, 2008, 2013, 2022):
+        print(f"{an:.0f} : un dollar rapporte {X / p:.0f} millions, "
+              f"équilibre à {p * M / X:.0f} dollars")
+
+dp = [b[1] - a[1] for a, b in zip(T, T[1:])]           # variations annuelles
+dX = [(b[2] - a[2]) / 1000 for a, b in zip(T, T[1:])]
+mp, mX = sum(dp) / len(dp), sum(dX) / len(dX)
+pente = (sum((x - mp) * (y - mX) for x, y in zip(dp, dX))
+         / sum((x - mp) ** 2 for x in dp))
+print(f"dix dollars : {10 * pente:.1f} milliards")
+
+def coffre(D, a, reserves=52.5, pas=0.01):
+    """le point le plus bas du coffre, si le déficit baisse de a par an"""
+    while D > 0:
+        reserves -= D * pas
+        D -= a * pas
+    return reserves
+
+for D in (25.3, 31.1):
+    for a in (5, 9.4, 14.2):
+        print(f"déficit {D}, frein {a} : il reste {coffre(D, a):.1f}")
+```
+
+**Lecture.** Le minimum voulu est $18{,}5$ milliards. Avec le frein de $9{,}4$, on s'arrête juste devant, si rien ne change. Avec dix dollars de moins, le même frein ne suffit plus : il ne reste presque rien.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-cx-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Le prix ou la quantité ? | un partage exact en dollars | deux dates choisies | @prp-cx-partage |
+| Quand le gaz baisse-t-il ? | il manque $m/24$ la première année | contrat en moyenne | @thm-cx-memoire |
+| Quel prix paie les achats ? | $p\,(1 - S/H)$ | ventes proportionnelles | @prp-cx-seuil |
+| Comment freiner ? | $D^2/(2R)$ par an | rien d'autre ne change | @thm-cx-frein |
+| Vendre autre chose suffit-il ? | seulement si cela ne suit pas le baril | parts fixées | @prp-cx-autres |
+
+: Les résultats du chapitre et leurs conditions {#tbl-cx-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- De 2022 à 2024, le pays a vendu presque autant, mais moins cher.
+- Dix dollars de moins coûtent à peu près six milliards par an. Le gaz paie avec du retard.
+- Le prix d'équilibre bouge. Il est passé de $16$ dollars en 2003 à $92$ en 2013, pour les marchandises.
+- Quand le déficit double, il faut freiner quatre fois plus fort.
+- En 2025, le choc vient surtout des importations, si les comptes disent vrai.
+:::
+
+**Retour au problème.** Le soir tombe sur la baie. Lila a fait deux colonnes : les bateaux qui partent, les bateaux qui arrivent.
+
+« Aujourd'hui, il en est parti un, et arrivé trois. »
+
+« Compte aussi ce qu'il y a dedans », dit Nadia.
+
+« Je ne peux pas voir. »
+
+« Moi non plus. C'est pour cela qu'il y a des comptes. »
+
+Lila pose son crayon. « Et l'argent du pétrole, il va où, quand il arrive ? »
+
+**Ce qui n'est pas établi.** L'argent du premier bateau n'arrive pas dans la poche de Karim. Il arrive d'abord chez l'État. C'est lui qui le distribue : des salaires, des routes, du lait moins cher. D'où vient l'argent de l'État, et combien en manque-t-il vraiment ? C'est le chapitre 6.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-cx-questions}
+
+1. Les recettes de pétrole baissent, mais les quantités augmentent. Est-ce possible ?
+2. Pourquoi le gaz algérien n'a-t-il presque pas monté en 2021 ?
+3. Le baril monte de dix dollars, et les importations de dix milliards. Le pays va-t-il mieux ?
+4. Pourquoi le prix d'équilibre est-il tombé en 2022 ?
+5. Un pays vend du pétrole et de l'engrais. Est-il protégé d'une baisse du baril ?
+6. Une radio annonce un déficit de $4{,}5$ milliards, une autre de $25$. Quelle question poser ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Oui. Il suffit que le prix baisse plus que la quantité ne monte.
+2. Son prix, dans les contrats, suit une moyenne des mois passés. Le contrat se souvenait encore de 2020.
+3. Non. Il gagne environ six milliards et en dépense dix.
+4. Parce que le gaz se vendait très cher. Chaque dollar du baril s'accompagnait de plus de recettes.
+5. Peu. Le prix de l'engrais suit celui de l'énergie.
+6. Le déficit de quoi ? Des marchandises seules, ou de tout ce qui entre et sort ? Et selon qui ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-cx-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-cx-t1}
+## Le morceau qui reste
+
+On partage souvent ainsi : $q_0\,\Delta p + p_0\,\Delta q$. Montrer qu'il reste un morceau, le donner, et dire ce que la proposition du chapitre en fait.
+:::
+
+**Solution.** $p_1 q_1 - p_0 q_0 = q_0\,\Delta p + p_0\,\Delta q + \Delta p\,\Delta q$. Le reste est $\Delta p\,\Delta q$. En prenant les moyennes, on en donne la moitié au prix et la moitié à la quantité.
+
+::: {#exr-cx-t2}
+## Barils ou litres
+
+Montrer que le partage ne change pas si l'on compte en litres au lieu de barils.
+:::
+
+**Solution.** Si un baril contient $c$ litres, $q$ devient $c\,q$ et $p$ devient $p/c$. Dans chaque effet, $c$ et $1/c$ se simplifient.
+
+::: {#exr-cx-t3}
+## Un orage court
+
+Le baril baisse de $\Delta$ pendant $d$ mois, puis revient. Montrer qu'un contrat en moyenne sur $m$ mois perd, au total, autant que s'il avait suivi le prix du jour.
+:::
+
+**Solution.** Chaque mois bas entre dans $m$ moyennes, avec le poids $1/m$. Il compte donc pour $m \times \frac1m = 1$ mois. Total : $d\,\Delta$, dans les deux cas. La mémoire déplace la perte. Elle ne l'efface pas.
+
+::: {#exr-cx-t4}
+## Une longue mémoire
+
+Que devient le théorème de la mémoire si $m > 12$ ? Vérifier que les deux formules se rejoignent en $m = 12$.
+:::
+
+**Solution.** Pendant douze mois, la baisse est $t/m$ : son aire est $\frac{144}{2m} = 72/m$. La part de la première année est $\frac{72/m}{12} = 6/m$. En $m = 12$ : $\frac12$, et $1 - \frac{12}{24} = \frac12$.
+
+::: {#exr-cx-t5}
+## La part des autres
+
+Des compagnies étrangères reçoivent une part $\alpha$ des ventes d'hydrocarbures. Montrer que $p^{*} = \dfrac{p\,(1 - \alpha)H - p\,S}{(1 - \alpha)H}$. Le prix d'équilibre est-il plus haut, si $S < 0$ ?
+:::
+
+**Solution.** Seule la recette nette $(1 - \alpha)\,k\,p$ varie avec $p$. On remplace $H$ par $(1 - \alpha)H$ dans la proposition. Alors $p^{*} = p\,\bigl(1 - \frac{S}{(1 - \alpha)H}\bigr)$. Si $S < 0$, il est plus haut : chaque dollar rapporte moins au pays.
+
+::: {#exr-cx-t6}
+## Pourquoi la ligne orange monte
+
+Pour les marchandises seules, $p^{*} = p\,M/X$. On pose $k = X/p$. Montrer que $\ln p^{*} = \ln M - \ln k$, et lire cette formule.
+:::
+
+**Solution.** $p^{*} = M/k$. On prend le logarithme. Le seuil monte quand on achète plus, ou quand chaque dollar du baril rapporte moins.
+
+::: {#exr-cx-t7}
+## Freiner en pourcentage
+
+Au lieu de réduire le déficit de $a$ par an, on le réduit de $g\,\%$ par an, sans arrêt. Montrer que la perte totale est $D/g$. Comparer avec le frein régulier qui commence à la même vitesse.
+:::
+
+**Solution.** Le déficit est $D\,e^{-gt}$, d'aire $D/g$. Le frein régulier part avec $a = g\,D$, et perd $\frac{D^2}{2gD} = \frac{D}{2g}$. Le pourcentage coûte deux fois plus : il freine de moins en moins.
+
+::: {#exr-cx-t8}
+## Attendre un an
+
+Le pays attend $\tau$ années avant de freiner. Montrer que le frein nécessaire devient $\dfrac{D^2}{2\,(R - \tau D)}$. Que se passe-t-il si $\tau \geq R/D$ ?
+:::
+
+**Solution.** Pendant l'attente, le coffre perd $\tau D$. Il reste $R - \tau D$, et l'on applique le théorème. Si $\tau \geq R/D$, il ne reste rien : aucun frein ne suffit.
+
+::: {#exr-cx-t9}
+## Une danse plus forte
+
+Montrer que si $\varepsilon_A > \varepsilon_H$, vendre plus d'autres produits rend le pays plus fragile. Donner un exemple possible.
+:::
+
+**Solution.** $\varepsilon = \varepsilon_H + (1 - w)(\varepsilon_A - \varepsilon_H)$ augmente avec $1 - w$. Exemple : un engrais dont le prix double quand le baril monte de moitié.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-cx-n1}
+## Un partage simple
+
+Un pays vend $100$ barils à $80$ dollars, puis $110$ à $60$. Partager la variation.
+:::
+
+**Solution.** Prix : $105 \times (-20) = -2\,100$. Quantité : $70 \times 10 = +700$. Total : $-1\,400$, et $6\,600 - 8\,000 = -1\,400$.
+
+::: {#exr-cx-n2}
+## Les produits raffinés
+
+De 2022 à 2024 : de $110{,}7$ à $115{,}9$ millions de barils, de $97{,}4$ à $79{,}1$ dollars. Partager.
+:::
+
+**Solution.** Prix : $113{,}3 \times (-18{,}3) = -2\,073$ millions. Quantité : $88{,}25 \times 5{,}2 = +459$. Total : $-1\,614$. On en a vendu plus, et gagné moins.
+
+::: {#exr-cx-n3}
+## Le gaz liquéfié, de 2023 à 2024
+
+De $752{,}3$ à $580{,}8$ millions d'unités, de $10{,}6$ à $10{,}5$ dollars. Quel est le coupable ?
+:::
+
+**Solution.** Prix : $666{,}55 \times (-0{,}1) = -67$ millions. Quantité : $10{,}55 \times (-171{,}5) = -1\,809$. Cette fois, c'est la **quantité**.
+
+::: {#exr-cx-n4}
+## Six mois, douze mois
+
+À la fin, un contrat perd $4$ milliards par an. Combien perd-il la première année si $m = 6$ ? si $m = 12$ ?
+:::
+
+**Solution.** $4 \times (1 - 6/24) = 3$ milliards. $4 \times \frac12 = 2$ milliards.
+
+::: {#exr-cx-n5}
+## Deux années opposées
+
+Refaire les prix d'équilibre de 2019 ($p = 64{,}4$, $H = 33{,}2$, $S = -16{,}9$) et de 2022 ($103{,}7$, $59{,}7$, $+19{,}4$).
+:::
+
+**Solution.** 2019 : $64{,}4 \times (1 + 16{,}9/33{,}2) = 97$ dollars. 2022 : $103{,}7 \times (1 - 19{,}4/59{,}7) = 70$.
+
+::: {#exr-cx-n6}
+## De seize à quatre-vingt-douze
+
+Douanes, en millions de dollars. 2003 : $X = 24\,612$, $M = 13\,534$, baril à $28{,}85$. 2013 : $64\,974$, $55\,028$ et $108{,}56$. Retrouver les deux seuils, puis partager la hausse entre $M$ et $k$.
+:::
+
+**Solution.** $28{,}85 \times 13\,534/24\,612 = 15{,}9$ et $108{,}56 \times 55\,028/64\,974 = 91{,}9$ : multiplié par $5{,}8$. Les importations ont été multipliées par $4{,}07$, et $k$ est passé de $853$ à $599$, soit divisé par $1{,}43$. Et $4{,}07 \times 1{,}43 = 5{,}8$.
+
+::: {#exr-cx-n7}
+## Attendre coûte
+
+$D = 20$ milliards, $R = 60$. Quel frein aujourd'hui ? Et si l'on attend un an ?
+:::
+
+**Solution.** $400/120 = 3{,}3$ milliards par an. Après un an d'attente : $400/80 = 5$. Un an de patience, et l'effort est multiplié par une fois et demie.
+
+::: {#exr-cx-n8}
+## Après quatre ans
+
+Les ventes hors hydrocarbures passent de $260{,}8$ à $489{,}7$ milliards de dinars de 2020 à 2024. Avec un prix multiplié par $1{,}58$, trouver le volume.
+:::
+
+**Solution.** $489{,}7/260{,}8 = 1{,}88$. Volume : $1{,}88/1{,}58 = 1{,}19$, soit $+19\,\%$.
+
+::: {#exr-cx-n9}
+## Un pays à moitié protégé
+
+$w = 75\,\%$, $\varepsilon_H = 1$, $\varepsilon_A = 0{,}4$. Le baril perd $15\,\%$. De combien baissent les ventes ?
+:::
+
+**Solution.** $\varepsilon = 0{,}75 + 0{,}25 \times 0{,}4 = 0{,}85$. Baisse : $12{,}75\,\%$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-cx-s1}
+## Sujet A : un petit exportateur
+
+(Nombres fictifs.) Un pays vend $200$ millions de barils à $90$ dollars, puis $210$ millions à $70$. Tout le reste de son solde courant vaut $-15$ milliards. Son coffre contient $12$ milliards au-dessus du minimum.
+
+1. Partager la variation des ventes de pétrole.
+2. Calculer le solde de la seconde année et le prix d'équilibre.
+3. Le reste passe à $-20$ milliards. Quel est le nouveau prix d'équilibre ? le nouveau déficit ?
+4. Quel frein faut-il ?
+5. Démontrer le théorème du carré du déficit.
+:::
+
+**Solution.**
+
+1. Prix : $205 \times (-20) = -4{,}1$ milliards. Quantité : $80 \times 10 = +0{,}8$. Total : $-3{,}3$.
+2. $14{,}7 - 15 = -0{,}3$ milliard. $k = 0{,}21$, donc $p^{*} = 15/0{,}21 = 71{,}4$ dollars.
+3. $20/0{,}21 = 95{,}2$ dollars. Déficit : $5{,}3$ milliards.
+4. $5{,}3^2/24 = 1{,}2$ milliard par an.
+5. C'est la preuve du @thm-cx-frein.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-cx-s2}
+## Sujet B : commenter trois phrases
+
+(a) « De 2022 à 2024, l'Algérie a gagné moins parce qu'elle a moins produit. » (b) « En deux ans, les exportations hors hydrocarbures ont presque quadruplé : la diversification est faite. » (c) « Le coffre s'est vidé en 2025 à cause de la baisse du baril. »
+
+1. Corriger (a) avec le partage en dollars.
+2. Discuter (b) : que disent le volume et le prix ? et la sensibilité au baril ?
+3. Discuter (c), avec les nombres de 2025. Quelle réserve faut-il faire sur les importations ?
+4. Quel document faudrait-il lire pour connaître la vraie mémoire du gaz ?
+5. Démontrer le théorème de la mémoire du contrat.
+:::
+
+**Solution.**
+
+1. Les prix font $14{,}4$ milliards de la baisse sur $14{,}5$. Les quantités n'ont presque pas changé.
+2. Le volume a augmenté de $43\,\%$, le prix a été multiplié par $2{,}6$. Ce prix suit celui de l'énergie, donc la protection est faible.
+3. Les hydrocarbures font $5{,}5$ milliards de la chute, les importations $19{,}8$. Mais un autre chiffre, cité par la presse, donne bien moins d'importations.
+4. Les contrats de vente, qui ne sont pas publics.
+5. C'est la preuve du @thm-cx-memoire.

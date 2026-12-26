@@ -9,5 +9,8 @@
 - `algerie_prix_1999_2025.csv` : hausse annuelle moyenne des prix à la consommation, en % (Banque mondiale).
 - `algerie_emploi_declare_pme.csv` : emplois déclarés par les PME privées en fin d'année, salariés et employeurs (bulletins de la PME). Pas de valeur pour 2018.
 - `algerie_emploi_2024_groupes.csv` : enquête emploi de l'ONS, octobre 2024, premiers résultats repris par la presse. Actifs en milliers. Les hommes actifs sont calculés par différence.
+- `algerie_hydrocarbures_2020_2024.csv` : exportations d'hydrocarbures par produit, valeurs en millions de dollars et quantités (Banque d'Algérie, rapport annuel 2024, tableau 15).
+- `algerie_commerce_2003_2022.csv` : exportations et importations de biens, douanes, en millions de dollars, reprises des bulletins de la PME (dernière valeur publiée ; 2017 et 2022 provisoires) ; prix annuel moyen du Brent (EIA).
+- `algerie_autres_exportations_2020_2024.csv` : exportations de biens hors hydrocarbures, en millions de dinars, aux prix de l'année et aux prix de l'année précédente (ONS n° 1067). La valeur de 2020 est calculée avec le volume de 2021. Prix moyen du dollar.
 
-`python3 verif_ch01.py` refait tous les nombres du chapitre 1, `verif_ch02.py`, `verif_ch03.py` et `verif_ch04.py` ceux des chapitres 2 à 4.
+`python3 verif_ch01.py` refait tous les nombres du chapitre 1, `verif_ch02.py`, `verif_ch03.py`, `verif_ch04.py` et `verif_ch05.py` ceux des chapitres 2 à 5.
