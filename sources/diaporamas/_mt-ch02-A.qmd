@@ -1,0 +1,465 @@
+## {.plain}
+
+```{=latex}
+\couverture{.6}{Récurrences d'ordre deux, exposé 1 sur 3}
+```
+
+## Une route, une seule fois
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La commune a construit une route. Les ouvriers sont venus. Puis ils sont \cle{repartis}.
+
+
+\onslide<2->
+
+C'était il y a dix ans.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Nadia a tout noté. Chaque année, l'écart avec une année normale :
+
+
+```{=latex}
+\formule{+100,\ +130,\ +89,\ +12,\ -56,\ -82}
+```
+
+
+
+\onslide<4->
+
+Puis $-62$, $-15$ et $+30$.
+
+
+\onslide<5->
+
+Pas de sécheresse. Pas de grève. Pas d'autre route.
+
+
+```{=latex}
+\resultat{Qui fait monter et descendre le \textbf{village} ?}
+```
+
+:::
+::::
+
+## Deux habitudes
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Les \cle{familles} dépensent la moitié de ce qu'elles ont gagné hier.
+
+
+\onslide<2->
+
+Les \cle{commerçants} achètent des machines.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Mais quand ? Pas quand les ventes sont hautes. Quand elles \cle{montent}.
+
+
+\onslide<4->
+
+Un dinar de ventes en plus, et ils achètent pour 1,6 dinar.
+
+
+\onslide<5->
+
+Une hausse, c'est aujourd'hui moins \cle{hier}.
+
+
+```{=latex}
+\resultat{Le village se souvient donc de \textbf{deux} années.}
+```
+
+:::
+::::
+
+## La règle du village
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+$x_t$ : l'écart avec une année normale.
+
+
+\onslide<2->
+
+Les familles : $C_t = 0{,}5\,x_{t-1}$.
+
+
+\onslide<3->
+
+Les commerçants : $I_t = 1{,}6\,(C_t - C_{t-1})$.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<4->
+
+On additionne les deux :
+
+
+```{=latex}
+\formule{x_t = 1{,}3\,x_{t-1} - 0{,}8\,x_{t-2}}
+```
+
+
+
+\onslide<5->
+
+En général : $x_{t+2} = a\,x_{t+1} + b\,x_t$.
+
+
+```{=latex}
+\resultat{C'est une récurrence d'\textbf{ordre deux} : hier, et avant-hier.}
+```
+
+:::
+::::
+
+## Le cahier, à la main
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Année 0 : la route apporte 100.
+
+
+```{=latex}
+\formule{1{,}3 \times 100 = \dep{130}}
+```
+
+
+
+```{=latex}
+\formule{1{,}3 \times 130 - 0{,}8 \times 100 = \dep{89}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+
+```{=latex}
+\formule{1{,}3 \times 89 - 0{,}8 \times 130 = \dep{11{,}7}}
+```
+
+
+
+```{=latex}
+\formule{1{,}3 \times 11{,}7 - 0{,}8 \times 89 = \dep{-56}}
+```
+
+
+
+\onslide<3->
+
+L'année 3, on est encore au-dessus. Mais on \cle{descend}. Alors, plus personne n'achète de machine.
+
+
+```{=latex}
+\resultat{Et le village \textbf{tombe}.}
+```
+
+:::
+::::
+
+## Essayer une puissance
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Au chapitre 1, la solution était une puissance. Essayons $x_t = z^t$.
+
+
+\onslide<2->
+
+On la met dans la règle, et l'on divise par $z^t$ :
+
+
+```{=latex}
+\formule{z^2 = a\,z + b}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Une équation du second degré, comme au lycée !
+
+
+\onslide<4->
+
+On regarde le discriminant : $\Delta = a^2 + 4b$.
+
+
+\onslide<5->
+
+Pour le village :
+
+
+```{=latex}
+\formule{\Delta = 1{,}69 - 3{,}2 = \dep{-1{,}51}}
+```
+
+
+
+```{=latex}
+\resultat{Il est négatif. Au lycée, on s'arrêtait \textbf{là}. Ici, tout commence.}
+```
+
+:::
+::::
+
+## Le théorème de la vague
+
+:::: {.columns .onlytextwidth}
+::: {.column width="46%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} Si $\Delta < 0$, la solution est une vague : \[\dep{x_t = \rho^t\,(A\cos\theta t + B\sin\theta t)}\] avec $\rho = \sqrt{-b}$ et $\cos\theta = \dfrac{a}{2\rho}$.}
+```
+
+
+:::
+::: {.column width="50%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} On sait que
+
+
+```{=latex}
+\formule{\cos((t{+}2)\theta) + \cos(t\theta) = 2\cos\theta\,\cos((t{+}1)\theta)}
+```
+
+
+
+\onslide<3->
+
+On multiplie par $\rho^{t+2}$. On remplace $2\rho\cos\theta$ par $a$, et $-\rho^2$ par $b$.
+
+
+\onslide<4->
+
+C'est notre règle. Le sinus la suit aussi. $\blacksquare$
+:::
+::::
+
+## Huit ans
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Pour le village, $\rho = \sqrt{0{,}8} = 0{,}894$.
+
+
+```{=latex}
+\formule{\cos\theta = \frac{1{,}3}{1{,}789} = 0{,}727}
+```
+
+
+
+\onslide<2->
+
+Donc $\theta = 43{,}4$ degrés.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Un tour complet fait 360 degrés :
+
+
+```{=latex}
+\formule{\frac{360}{43{,}4} = \dep{8{,}3\ \text{ans}}}
+```
+
+
+
+\onslide<4->
+
+Et chaque année, la hauteur baisse de 11 \%.
+
+
+```{=latex}
+\resultat{Le nombre huit n'est écrit \textbf{nulle part}. Il vient de deux habitudes.}
+```
+
+:::
+::::
+
+## La vague du village
+
+:::: {.columns .onlytextwidth}
+::: {.column width="28%"}
+Une seule dépense, l'année 0.
+
+\onslide<2->
+
+Puis une vague de \cle{huit ans}, qui s'éteint doucement.
+
+\onslide<3->
+
+Personne ne la pousse.
+
+:::
+::: {.column width="68%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=3.7mm,y=.17mm]
+  \foreach \v in {-50,50,100} {\draw[encre,opacity=.2] (0,\v)--(20,\v); \node[et,left] at (0,\v){$\v$};} \node[et,left] at (0,0){0}; \draw[encre] (0,0)--(20,0);
+  \foreach \x in {4,8,12,16,20} \node[et,below] at (\x,-88){\x};
+  \fill[eau] (0,100) circle (2.6pt); \node[etg,text=eau,right] at (-.3,156){la route};
+  \onslide<2->{\draw[encre,line width=1.6pt] plot[smooth] coordinates {(0.00,100.00) (1.00,130.00) (2.00,89.00) (3.00,11.70) (4.00,-55.99) (5.00,-82.15) (6.00,-62.00) (7.00,-14.88) (8.00,30.25) (9.00,51.23) (10.00,42.40) (11.00,14.14) (12.00,-15.55) (13.00,-31.52) (14.00,-28.54) (15.00,-11.88) (16.00,7.38) (17.00,19.10) (18.00,18.93) (19.00,9.32) (20.00,-3.02)};}
+\end{tikzpicture}\\[1mm]
+\legende{Écart à une année normale. En bas : les années. Nombres fictifs.}
+```
+:::
+::::
+
+## La carte des destins
+
+:::: {.columns .onlytextwidth}
+::: {.column width="28%"}
+Deux nombres, $a$ et $b$. Donc une feuille \cle{suffit}.
+
+\onslide<2->
+
+Dans le triangle, on \cle{revient}.
+
+\onslide<3->
+
+Sous la courbe, on fait des \cle{vagues}.
+
+:::
+::: {.column width="68%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=17mm,y=17mm]
+  \draw[encre] (-2.2,0)--(2.4,0) node[et,right]{$a$}; \draw[encre] (0,-1.1)--(0,1.2) node[et,right]{$b$};
+  \onslide<2->{\draw[encre,line width=1.6pt] (-2,-1)--(2,-1)--(0,1)--cycle;}
+  \onslide<3->{\fill[eau,opacity=.25] (-2,-1) -- plot[domain=-2:2,samples=40] (\x,{-\x*\x/4}) -- cycle; \draw[eau,line width=1.4pt,domain=-2:2,samples=40] plot (\x,{-\x*\x/4});}
+  \fill[encre] (1.3,-.8) circle (2.6pt); \node[etg,left] at (1.25,-.8){village}; \fill[encre] (1,1) circle (2.6pt); \node[etg,right] at (1.05,1){lapins de Fibonacci};
+\end{tikzpicture}
+```
+:::
+::::
+
+## L’oscillateur de Samuelson
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Paul Samuelson, 1939. Il a vingt-quatre ans.
+
+
+\onslide<2->
+
+$\alpha$ : la part dépensée. $\beta$ : la réaction des commerçants.
+
+
+```{=latex}
+\enonce{\cle{Proposition.} On revient si $\dep{\alpha\,\beta < 1}$. On fait des vagues si $\dep{\alpha < \dfrac{4\beta}{(1+\beta)^2}}$.}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+\cle{La preuve.} Ici, $a = \alpha\,(1+\beta)$ et $b = -\alpha\,\beta$. La première condition est $b > -1$. La seconde est $\Delta < 0$. $\blacksquare$
+
+
+\onslide<4->
+
+Le village : $0{,}5 \times 1{,}6 = 0{,}8$. On revient.
+
+
+```{=latex}
+\resultat{Et si $\alpha\,\beta = 1$ ? La vague ne meurt \textbf{jamais}. Mais c'est un fil de rasoir.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+Le cahier de Nadia, puis la période.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+x <- c(100, 130)
+for (t in 3:9)
+  x[t] <- 1.3*x[t-1] - .8*x[t-2]
+round(x, 1)
+r <- sqrt(.8)
+2 * pi / acos(1.3 / 2 / r)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+from math import acos, pi, sqrt
+x = [100, 130]
+for t in range(7):
+    x.append(1.3*x[-1] - .8*x[-2])
+print([round(v, 1) for v in x])
+r = sqrt(.8)
+print(2 * pi / acos(1.3 / 2 / r))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{Le cahier : 100, 130, 89, 11,7, $-$56, $-$82,1... Période : \textbf{8,3} ans.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Deux années de mémoire suffisent pour faire des vagues.
+- Le discriminant dit si l'on ondule. L'angle donne la durée.
+- Personne n'est coupable de l'année à $-82$. L'habitude, si.
+
+Les vagues meurent. Pourtant, les vraies économies ondulent toujours. Qui les relance ? C'est le deuxième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+On a $a = 1$ et $b = -0{,}5$. Fait-on des vagues ? De quelle durée ?
+\onslide<2->{\par\ruban{Réponse}
+$\Delta = 1 - 2 = -1$ : oui. $\rho = 0{,}707$ et $\cos\theta = 0{,}707$ : 45 degrés. Donc \textbf{huit} ans.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Mathématiques du temps}, chapitre 2.}}
+```
+:::
+::::
