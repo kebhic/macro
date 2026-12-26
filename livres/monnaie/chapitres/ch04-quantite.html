@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -164,8 +248,53 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-tq" id="toc-ouverture-tq" class="nav-link active" data-scroll-target="#ouverture-tq">Le problème : le jeu de Lila</a></li>
+  <li><a href="#sec-tq-unite" id="toc-sec-tq-unite" class="nav-link" data-scroll-target="#sec-tq-unite"><span class="header-section-number">4.1</span> Doubler, c’est renommer</a>
+  <ul class="collapse">
+  <li><a href="#pourquoi-le-sucre-le-savait" id="toc-pourquoi-le-sucre-le-savait" class="nav-link" data-scroll-target="#pourquoi-le-sucre-le-savait"><span class="header-section-number">4.1.1</span> Pourquoi le sucre « le savait »</a></li>
+  </ul></li>
+  <li><a href="#sec-tq-premier" id="toc-sec-tq-premier" class="nav-link" data-scroll-target="#sec-tq-premier"><span class="header-section-number">4.2</span> Le premier qui reçoit</a>
+  <ul class="collapse">
+  <li><a href="#un-cadeau-pour-une-seule-personne" id="toc-un-cadeau-pour-une-seule-personne" class="nav-link" data-scroll-target="#un-cadeau-pour-une-seule-personne"><span class="header-section-number">4.2.1</span> Un cadeau pour une seule personne</a></li>
+  </ul></li>
+  <li><a href="#sec-tq-attente" id="toc-sec-tq-attente" class="nav-link" data-scroll-target="#sec-tq-attente"><span class="header-section-number">4.3</span> Le sucre avant l’étiquette</a>
+  <ul class="collapse">
+  <li><a href="#des-étiquettes-qui-collent" id="toc-des-étiquettes-qui-collent" class="nav-link" data-scroll-target="#des-étiquettes-qui-collent"><span class="header-section-number">4.3.1</span> Des étiquettes qui collent</a></li>
+  </ul></li>
+  <li><a href="#sec-tq-vitesse" id="toc-sec-tq-vitesse" class="nav-link" data-scroll-target="#sec-tq-vitesse"><span class="header-section-number">4.4</span> Un saut, puis un rythme</a>
+  <ul class="collapse">
+  <li><a href="#largent-qui-brûle-les-doigts" id="toc-largent-qui-brûle-les-doigts" class="nav-link" data-scroll-target="#largent-qui-brûle-les-doigts"><span class="header-section-number">4.4.1</span> L’argent qui brûle les doigts</a></li>
+  </ul></li>
+  <li><a href="#sec-tq-temps" id="toc-sec-tq-temps" class="nav-link" data-scroll-target="#sec-tq-temps"><span class="header-section-number">4.5</span> Le temps efface la vitesse</a>
+  <ul class="collapse">
+  <li><a href="#pourquoi-un-an-ne-suffit-pas" id="toc-pourquoi-un-an-ne-suffit-pas" class="nav-link" data-scroll-target="#pourquoi-un-an-ne-suffit-pas"><span class="header-section-number">4.5.1</span> Pourquoi un an ne suffit pas</a></li>
+  </ul></li>
+  <li><a href="#sec-tq-algerie" id="toc-sec-tq-algerie" class="nav-link" data-scroll-target="#sec-tq-algerie"><span class="header-section-number">4.6</span> Application : cinquante-cinq ans</a>
+  <ul class="collapse">
+  <li><a href="#deux-mille-fois-plus-de-monnaie" id="toc-deux-mille-fois-plus-de-monnaie" class="nav-link" data-scroll-target="#deux-mille-fois-plus-de-monnaie"><span class="header-section-number">4.6.1</span> Deux mille fois plus de monnaie</a></li>
+  <li><a href="#décennie-par-décennie" id="toc-décennie-par-décennie" class="nav-link" data-scroll-target="#décennie-par-décennie"><span class="header-section-number">4.6.2</span> Décennie par décennie</a></li>
+  <li><a href="#un-an-ou-dix-ans" id="toc-un-an-ou-dix-ans" class="nav-link" data-scroll-target="#un-an-ou-dix-ans"><span class="header-section-number">4.6.3</span> Un an, ou dix ans ?</a></li>
+  </ul></li>
+  <li><a href="#sec-tq-code" id="toc-sec-tq-code" class="nav-link" data-scroll-target="#sec-tq-code"><span class="header-section-number">4.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">4.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">4.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-tq-synthese" id="toc-sec-tq-synthese" class="nav-link" data-scroll-target="#sec-tq-synthese"><span class="header-section-number">4.8</span> Synthèse</a></li>
+  <li><a href="#sec-tq-questions" id="toc-sec-tq-questions" class="nav-link" data-scroll-target="#sec-tq-questions"><span class="header-section-number">4.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-tq-exercices" id="toc-sec-tq-exercices" class="nav-link" data-scroll-target="#sec-tq-exercices"><span class="header-section-number">4.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">4.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">4.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">4.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -177,7 +306,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">La théorie quantitative</span></h1>
+<h1 class="title"><span id="sec-tq" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">La théorie quantitative</span></span></h1>
 </div>
 
 
@@ -194,10 +323,757 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Si l’on double la monnaie, double-t-on les prix ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Si tout le monde a deux fois plus d’argent, personne n’a deux fois plus de sucre. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-tq" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-tq">Le problème : le jeu de Lila</h2>
+<p>Lila a posé trente morceaux de sucre sur la table. Elle a donné trente jetons à chacun de ses dix invités.</p>
+<p>« Le sucre est à vendre. Dites un prix. »</p>
+<p>On discute. On se dispute un peu. À dix jetons le morceau, tout est vendu. Chacun en a trois.</p>
+<p>« On recommence, dit Lila. Mais cette fois, je donne <strong>soixante</strong> jetons à chacun. »</p>
+<p>Walid saute de joie. « On est riches ! »</p>
+<p>On discute encore. À dix jetons, tout le monde veut six morceaux. Il n’y en a que trente. Le prix monte. Il s’arrête à vingt. Chacun a trois morceaux.</p>
+<p>Walid regarde ses mains. « Mais… j’avais deux fois plus d’argent ! »</p>
+<p>« Oui, dit Lila. Et le sucre aussi le savait. »</p>
+<blockquote class="blockquote">
+<p><strong>Si l’on double la monnaie, double-t-on les prix ?</strong></p>
+</blockquote>
+<p>La réponse courte : dans le jeu de Lila, oui. Dans la vie, cela dépend de <strong>trois</strong> choses : qui reçoit l’argent le premier, combien de temps on attend, et à quelle vitesse il passe de main en main. Au bout d’un an, on ne voit presque rien. Au bout de cinquante ans, on ne voit que cela.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le jeu.</strong> Dix joueurs, <span class="math inline">\(30\)</span> jetons chacun, donc <span class="math inline">\(M = 300\)</span>. Trente morceaux de sucre. Chaque jeton sert une fois. Le prix est <span class="math inline">\(10\)</span>.</p>
+<p><strong>La surprise.</strong> On ajoute <span class="math inline">\(300\)</span> jetons. On peut les donner à tous, ou à un seul.</p>
+<p><strong>Les marchands lents.</strong> Chaque mois, seule la moitié de l’écart entre l’ancien prix et le nouveau est rattrapée.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-tq-algerie" class="quarto-xref"><span>section 4.6</span></a> emploie ceux de l’Algérie, de 1970 à 2025.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> La <strong>vitesse</strong> <span class="math inline">\(V\)</span> de la monnaie est le nombre de fois où un dinar sert dans l’année. Par définition, <span class="math inline">\(M V = P Y\)</span>, où <span class="math inline">\(Y\)</span> est la production et <span class="math inline">\(P\)</span> son prix. <em>Macroéconomie 1</em>, chapitre 9, en a tiré une règle sur les taux, et a prévenu : une égalité n’est pas une cause. <em>Macroéconomie 2</em>, chapitre 1, a montré qu’à long terme la monnaie ne change que les prix, dans un modèle. Ici, on cherche <strong>quand</strong> cela devient vrai.</p>
+<p><strong>Les moyens du chapitre.</strong> Un changement d’unité, une suite qui s’approche d’un but, une moyenne sur plusieurs années.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-tq-carte" class="quarto-xref">figure&nbsp;<span>4.1</span></a> donne le plan.</p>
+<div id="fig-tq-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tq-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/61abfe8523.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tq-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: Carte du chapitre. De trente morceaux de sucre à cinquante-cinq ans de prix.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1568</span> <span class="lieu">Paris</span>
+</div>
+<p>Les prix montent en Europe, et personne ne sait pourquoi. Jean Bodin répond : l’or et l’argent venus d’Amérique <span class="citation" data-cites="Bodin1568">(<a href="../references.html#ref-Bodin1568" role="doc-biblioref">Bodin, 1568</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1724</span> <span class="lieu">Versailles</span>
+</div>
+<p>Le roi de France baisse par décret la valeur des pièces. En quelques mois, il efface presque la moitié de la monnaie du pays <span class="citation" data-cites="Velde2009">(<a href="../references.html#ref-Velde2009" role="doc-biblioref">Velde, 2009</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1755</span> <span class="lieu">Paris</span>
+</div>
+<p>On publie le livre d’un banquier mort depuis vingt et un ans. Cantillon y demande <strong>par où</strong> l’argent entre <span class="citation" data-cites="Cantillon1755">(<a href="../references.html#ref-Cantillon1755" role="doc-biblioref">Cantillon, 1755</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1911</span> <span class="lieu">New Haven</span>
+</div>
+<p>Irving Fisher écrit l’équation des échanges et la défend avec des chiffres <span class="citation" data-cites="Fisher1911">(<a href="../references.html#ref-Fisher1911" role="doc-biblioref">Fisher, 1911</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1995</span> <span class="lieu">Minneapolis</span>
+</div>
+<p>Deux économistes comparent <span class="math inline">\(110\)</span> pays pendant trente ans : la monnaie et les prix y vont ensemble, presque un pour un <span class="citation" data-cites="McCandlessWeber1995">(<a href="../references.html#ref-McCandlessWeber1995" role="doc-biblioref">McCandless et Weber, 1995</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-tq-unite" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-tq-unite"><span class="header-section-number">4.1</span> Doubler, c’est renommer</h2>
+<section id="pourquoi-le-sucre-le-savait" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="pourquoi-le-sucre-le-savait"><span class="header-section-number">4.1.1</span> Pourquoi le sucre « le savait »</h3>
+<p>En 1960, cent anciens francs sont devenus un nouveau franc (chapitre 1). Le lendemain, tous les prix, tous les salaires et tous les billets étaient divisés par cent. Personne n’était plus pauvre. Dans le jeu de Lila, il s’est passé la même chose à l’envers. Pour en être sûr, il faut savoir ce que les gens regardent avant d’acheter.</p>
+<div id="thm-tq-unite" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.1 (Doubler, c’est renommer)</strong></span> Chacun décide de ses achats en regardant ce que son argent peut <strong>acheter</strong> : si son argent et le prix sont multipliés par le même nombre, il achète la même quantité. L’offre de sucre est fixe, et il existe un seul prix <span class="math inline">\(P\)</span> qui vend tout. Alors, si l’argent de <strong>chacun</strong> est multiplié par <span class="math inline">\(\lambda\)</span>, le prix est multiplié par <span class="math inline">\(\lambda\)</span>, et chacun repart avec la même quantité.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Au prix <span class="math inline">\(P\)</span>, avec l’ancien argent, les achats font exactement l’offre. Essayons le prix <span class="math inline">\(\lambda P\)</span> avec le nouvel argent. L’argent et le prix de chacun ont été multipliés par <span class="math inline">\(\lambda\)</span> : il achète comme avant. La somme des achats fait donc encore l’offre. Le prix <span class="math inline">\(\lambda P\)</span> vend tout. Comme il n’y en a qu’un, c’est lui.</p>
+</div>
+<div id="exm-tq-unite" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.1 (Le jeu, à la main)</strong></span> (Le fil rouge.) Chaque joueur dépense tout. Calculer le prix avec <span class="math inline">\(300\)</span>, puis <span class="math inline">\(600\)</span> jetons. Que se passe-t-il si, au même moment, Lila pose <span class="math inline">\(60\)</span> morceaux au lieu de <span class="math inline">\(30\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(P = M V/Y = 300 \times 1/30 = 10\)</span>. Puis <span class="math inline">\(600/30 = 20\)</span>. Avec <span class="math inline">\(60\)</span> morceaux : <span class="math inline">\(600/60 = 10\)</span>.</p>
+<p><strong>Résultat.</strong> Dans le dernier cas, on a doublé la monnaie, et le prix n’a pas bougé. On a <strong>aussi</strong> doublé le sucre. Une monnaie qui grandit avec la production ne fait pas monter les prix.</p>
+<p>Le théorème a quatre conditions. Elles sont cachées dans des mots simples.</p>
+<div id="tbl-tq-conditions" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[36,28,36]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tq-conditions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.1: Quatre conditions, et quatre façons de les perdre
+</figcaption>
+<div aria-describedby="tbl-tq-conditions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 28%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">La condition</th>
+<th style="text-align: left;">Dans le jeu</th>
+<th style="text-align: left;">Dans la vie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">L’argent de <strong>chacun</strong> est multiplié</td>
+<td style="text-align: left;">Lila en donne à tous</td>
+<td style="text-align: left;">il entre par une porte</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Le prix change tout de suite</td>
+<td style="text-align: left;">on crie les prix</td>
+<td style="text-align: left;">on colle des étiquettes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">L’argent sert toujours autant</td>
+<td style="text-align: left;">une fois</td>
+<td style="text-align: left;">plus ou moins vite</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Le sucre ne change pas</td>
+<td style="text-align: left;">trente morceaux</td>
+<td style="text-align: left;">on peut en produire plus</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Les sections qui suivent les retirent une par une.</p>
+</section>
+</section>
+<section id="sec-tq-premier" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-tq-premier"><span class="header-section-number">4.2</span> Le premier qui reçoit</h2>
+<section id="un-cadeau-pour-une-seule-personne" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="un-cadeau-pour-une-seule-personne"><span class="header-section-number">4.2.1</span> Un cadeau pour une seule personne</h3>
+<p>« Troisième partie, dit Lila. J’ajoute encore trois cents jetons. Mais je les donne <strong>tous</strong> à Nadia. »</p>
+<div id="prp-tq-premier" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.1 (L’argent neuf prend la place de l’ancien)</strong></span> Il y a <span class="math inline">\(M\)</span> jetons, et l’on en ajoute <span class="math inline">\(X\)</span>, donnés à une seule personne. Elle en avait <span class="math inline">\(a\)</span>. Quand le prix s’est ajusté, elle achète la part <span class="math inline">\(\dfrac{a + X}{M + X}\)</span> de la production. <strong>Tous les autres</strong> perdent la même proportion de leurs achats : <span class="math inline">\(\dfrac{X}{M + X}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Chacun achète une part de la production égale à sa part de l’argent. Nadia a <span class="math inline">\(a + X\)</span> sur <span class="math inline">\(M + X\)</span>. Un autre joueur avait <span class="math inline">\(b\)</span> sur <span class="math inline">\(M\)</span>. Il a maintenant <span class="math inline">\(b\)</span> sur <span class="math inline">\(M + X\)</span>. Sa part est multipliée par <span class="math inline">\(M/(M + X)\)</span>. Il perd donc <span class="math inline">\(1 - M/(M + X) = X/(M + X)\)</span>.</p>
+</div>
+<div id="exm-tq-premier" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.2 (Seize morceaux et demi)</strong></span> (Le fil rouge.) On revient au départ : <span class="math inline">\(300\)</span> jetons, <span class="math inline">\(30\)</span> chacun. Lila en donne <span class="math inline">\(300\)</span> de plus à Nadia. Combien de morceaux chacun obtient-il ?</p>
+</div>
+<p><strong>Résolution.</strong> Le prix est <span class="math inline">\(600/30 = 20\)</span>. Nadia a <span class="math inline">\(330\)</span> jetons : <span class="math inline">\(16{,}5\)</span> morceaux. Les neuf autres en ont <span class="math inline">\(30\)</span> : <span class="math inline">\(1{,}5\)</span> morceau. Total : <span class="math inline">\(16{,}5 + 9 \times 1{,}5 = 30\)</span>.</p>
+<p><strong>Résultat.</strong> Le prix est le même que dans le deuxième jeu. Mais les autres ont <strong>perdu la moitié</strong> de leur sucre. Personne n’a touché à leurs jetons. La hausse des prix a pris leur sucre, et l’a donné à celle qui a reçu l’argent.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+RC
+</div>
+<div class="p-nom">
+Richard Cantillon
+</div>
+<div class="p-dates">
+vers 1680–1734
+</div>
+<div class="p-lieux">
+Irlande, Paris, Londres
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Un Irlandais à Paris.</strong> On sait peu de chose de sa jeunesse. Il devient banquier à Paris.</p>
+<p><strong>La bulle.</strong> Vers 1719, tout Paris achète les actions de la compagnie de John Law, payées avec du papier neuf. Cantillon entre tôt, vend à temps, et parie sur la chute. Il en sort très riche.</p>
+<p><strong>Le livre.</strong> Il a <strong>vu</strong> de l’argent neuf entrer dans un pays. Il écrit ce qu’il a compris. L’argent ne monte pas partout à la fois, comme l’eau d’un lac. Il entre par une rivière. Ceux qui sont près de la source achètent encore aux anciens prix. Ceux qui sont loin paient les nouveaux, avec un ancien salaire.</p>
+<p><strong>La fin.</strong> En 1734, sa maison de Londres brûle. On ne sait toujours pas s’il a été assassiné. Son livre ne paraît que vingt et un ans plus tard.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Cantillon1755">Cantillon (<a href="../references.html#ref-Cantillon1755" role="doc-biblioref">1755</a>)</span>.</p>
+</div>
+</div>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Pourquoi les prix ne montent pas ensemble.</strong> L’argent neuf va d’abord à quelqu’un, qui achète d’abord quelque chose. Ce prix-là monte le premier. Le salaire de Yamina, lui, est à la fin de la rivière.</p>
+<p><strong>Qui est près de la source ?</strong> Celui qui emprunte à la banque. Celui qui vend à l’État. Et, plus près encore, l’<strong>État</strong> lui-même. Le chapitre 5 commencera là.</p>
+</div>
+</section>
+</section>
+<section id="sec-tq-attente" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-tq-attente"><span class="header-section-number">4.3</span> Le sucre avant l’étiquette</h2>
+<section id="des-étiquettes-qui-collent" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="des-étiquettes-qui-collent"><span class="header-section-number">4.3.1</span> Des étiquettes qui collent</h3>
+<p>Dans la boutique de Karim, personne ne crie les prix. Ils sont écrits. Changer une étiquette prend du temps, et fâche les clients. Quand l’argent double, Karim voit d’abord une chose : on achète <strong>plus</strong>. Il commande davantage. Il ne comprend qu’ensuite.</p>
+<div id="prp-tq-attente" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.2 (D’abord les quantités, ensuite les prix)</strong></span> La monnaie passe de <span class="math inline">\(M_0\)</span> à <span class="math inline">\(M\)</span>, et la vitesse reste <span class="math inline">\(V\)</span>. Le prix d’équilibre passe de <span class="math inline">\(P_0\)</span> à <span class="math inline">\(P^{*} = M V/Y^{*}\)</span>. Chaque mois, les marchands rattrapent la part <span class="math inline">\(\theta\)</span> de l’écart, avec <span class="math inline">\(0 &lt; \theta &lt; 1\)</span>, et ils vendent tout ce qu’on leur demande. Alors, après <span class="math inline">\(t\)</span> mois, <span class="math display">\[P_t = P^{*} - (P^{*} - P_0)\,(1 - \theta)^t \qquad \text{et} \qquad \frac{Y_t}{Y^{*}} = \frac{P^{*}}{P_t} .\]</span> Les ventes montent d’abord, puis reviennent. Le prix fait le chemin inverse.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>L’écart <span class="math inline">\(P^{*} - P_t\)</span> est multiplié par <span class="math inline">\(1 - \theta\)</span> chaque mois : d’où la première formule. Les clients dépensent <span class="math inline">\(M V\)</span> : ils achètent <span class="math inline">\(Y_t = M V/P_t = P^{*} Y^{*}/P_t\)</span>. Quand <span class="math inline">\(t\)</span> grandit, <span class="math inline">\((1 - \theta)^t\)</span> tend vers <span class="math inline">\(0\)</span>, donc <span class="math inline">\(P_t\)</span> tend vers <span class="math inline">\(P^{*}\)</span>, et <span class="math inline">\(Y_t\)</span> vers <span class="math inline">\(Y^{*}\)</span>.</p>
+</div>
+<div id="exm-tq-attente" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.3 (Quatre mois chez Karim)</strong></span> (Le fil rouge.) <span class="math inline">\(P_0 = 10\)</span>, <span class="math inline">\(P^{*} = 20\)</span>, <span class="math inline">\(Y^{*} = 30\)</span>, <span class="math inline">\(\theta = 1/2\)</span>. Calculer le prix et les ventes pendant quatre mois.</p>
+</div>
+<p><strong>Résolution.</strong> Prix : <span class="math inline">\(15\)</span> ; <span class="math inline">\(17{,}5\)</span> ; <span class="math inline">\(18{,}75\)</span> ; <span class="math inline">\(19{,}4\)</span>. Ventes : <span class="math inline">\(600/15 = 40\)</span> ; <span class="math inline">\(34{,}3\)</span> ; <span class="math inline">\(32\)</span> ; <span class="math inline">\(31\)</span>.</p>
+<p><strong>Résultat.</strong> Le premier mois, Karim vend un tiers de plus que d’habitude. Il embauche Walid à temps plein. Le quatrième mois, il ne vend presque plus rien de plus, et tout coûte le double (<a href="#fig-tq-attente" class="quarto-xref">figure&nbsp;<span>4.2</span></a>). La monnaie a eu un effet <strong>réel</strong>. Il n’a pas duré.</p>
+<div id="fig-tq-attente" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tq-attente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/24f2142252.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tq-attente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: Une monnaie doublée d’un coup. Les ventes bondissent et reviennent. Le prix monte et reste.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Le roi qui a retiré la moitié de l’argent
+</div>
+<p><strong>L’expérience que l’on n’ose pas faire.</strong> Pour savoir ce que fait la monnaie, il faudrait la changer un matin, partout, sans raison. En 1724, la France l’a fait.</p>
+<p><strong>Le décret.</strong> Les pièces n’avaient pas de valeur écrite dessus. Le roi la fixait. En sept mois, il la baisse trois fois. Chaque Français se réveille avec les mêmes pièces, et presque moitié moins d’argent.</p>
+<p><strong>Ce que la théorie prédit.</strong> Tous les prix devraient baisser d’autant, tout de suite.</p>
+<p><strong>Ce que François Velde a trouvé.</strong> Le prix des monnaies étrangères s’ajuste aussitôt. Le prix du blé et des tissus, lentement, et pas en entier. La production de tissu recule. Même quand la mesure est connue de tous, même quand elle touche chacun de la même façon, les étiquettes collent.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Velde2009">Velde (<a href="../references.html#ref-Velde2009" role="doc-biblioref">2009</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-tq-vitesse" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-tq-vitesse"><span class="header-section-number">4.4</span> Un saut, puis un rythme</h2>
+<section id="largent-qui-brûle-les-doigts" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="largent-qui-brûle-les-doigts"><span class="header-section-number">4.4.1</span> L’argent qui brûle les doigts</h3>
+<p>Jusqu’ici, un jeton servait toujours autant de fois. Mais si les prix montent de <span class="math inline">\(20\,\%\)</span> par an, garder un billet coûte cher (chapitre 1). On le dépense plus vite. La vitesse <strong>dépend</strong> donc de la hausse des prix. Cela détruit-il la théorie ? Non. Cela la complète.</p>
+<div id="thm-tq-rythme" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.2 (La vitesse change le niveau, pas le rythme)</strong></span> La production monte de <span class="math inline">\(g\)</span> par an et la monnaie de <span class="math inline">\(\mu\)</span>. La vitesse <span class="math inline">\(V(\pi)\)</span> dépend de la hausse des prix <span class="math inline">\(\pi\)</span>, et elle est d’autant plus grande que <span class="math inline">\(\pi\)</span> est grand. Tant que la hausse des prix est constante, elle vaut <span class="math display">\[\pi = \frac{1 + \mu}{1 + g} - 1 ,\]</span> quelle que soit la vitesse. Si <span class="math inline">\(\mu\)</span> passe à <span class="math inline">\(\mu' &gt; \mu\)</span> pour toujours, <span class="math inline">\(\pi\)</span> passe à <span class="math inline">\(\pi' &gt; \pi\)</span>, et le niveau des prix fait <strong>en plus</strong> un saut : il est multiplié par <span class="math inline">\(V(\pi')/V(\pi) &gt; 1\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Si <span class="math inline">\(\pi\)</span> est constant, <span class="math inline">\(V(\pi)\)</span> l’est aussi. Dans <span class="math inline">\(M V = P Y\)</span>, d’une année à l’autre, <span class="math inline">\(M\)</span> est multiplié par <span class="math inline">\(1 + \mu\)</span> et <span class="math inline">\(Y\)</span> par <span class="math inline">\(1 + g\)</span>, donc <span class="math inline">\(P\)</span> par <span class="math inline">\((1 + \mu)/(1 + g)\)</span>. Pour le saut : juste avant le changement, <span class="math inline">\(P = M V(\pi)/Y\)</span>. Une fois la nouvelle hausse installée, <span class="math inline">\(P = M V(\pi')/Y\)</span>, avec les mêmes <span class="math inline">\(M\)</span> et <span class="math inline">\(Y\)</span> de la date. Le rapport des deux est <span class="math inline">\(V(\pi')/V(\pi)\)</span>. Il est plus grand que <span class="math inline">\(1\)</span>, car <span class="math inline">\(\pi' &gt; \pi\)</span>.</p>
+</div>
+<div id="exm-tq-rythme" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.4 (De zéro à dix pour cent)</strong></span> La production monte de <span class="math inline">\(3\,\%\)</span> par an. La monnaie montait de <span class="math inline">\(3\,\%\)</span>. Elle monte maintenant de <span class="math inline">\(13\,\%\)</span>. La vitesse passe de <span class="math inline">\(2\)</span> à <span class="math inline">\(2{,}4\)</span>. Quelle est la nouvelle hausse des prix ? Quel est le saut ?</p>
+</div>
+<p><strong>Résolution.</strong> Avant : <span class="math inline">\(\pi = 0\)</span>. Après : <span class="math inline">\(1{,}13/1{,}03 - 1 = 9{,}7\,\%\)</span> par an. Saut : <span class="math inline">\(2{,}4/2 = 1{,}2\)</span>, soit <span class="math inline">\(+20\,\%\)</span>, une fois.</p>
+<p><strong>Résultat.</strong> Pendant le passage, les prix montent <strong>plus vite</strong> que la monnaie. Celui qui ne regarde que cette année-là conclut que la théorie est fausse. Ensuite, les deux avancent du même pas. Et le chemin inverse existe : quand la confiance revient, la vitesse baisse, et la monnaie peut grandir longtemps sans faire monter les prix.</p>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Trois phrases que l’on confond
+</div>
+<p><strong>« <span class="math inline">\(M V = P Y\)</span>. »</strong> Toujours vrai. C’est la définition de <span class="math inline">\(V\)</span>.</p>
+<p><strong>« Quand <span class="math inline">\(M\)</span> double, <span class="math inline">\(P\)</span> double. »</strong> Vrai si <span class="math inline">\(V\)</span> et <span class="math inline">\(Y\)</span> ne bougent pas. C’est une hypothèse.</p>
+<p><strong>« Les prix montent parce que <span class="math inline">\(M\)</span> monte. »</strong> C’est une cause. L’inverse existe aussi : les prix montent, les entreprises empruntent plus pour payer, et les banques créent la monnaie (chapitre 2). L’égalité ne dit pas qui a commencé.</p>
+</div>
+</section>
+</section>
+<section id="sec-tq-temps" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-tq-temps"><span class="header-section-number">4.5</span> Le temps efface la vitesse</h2>
+<section id="pourquoi-un-an-ne-suffit-pas" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="pourquoi-un-an-ne-suffit-pas"><span class="header-section-number">4.5.1</span> Pourquoi un an ne suffit pas</h3>
+<p>La vitesse monte, puis redescend. Elle ne monte pas toujours. Un billet ne peut pas servir mille fois par jour, ni jamais. Elle reste donc entre deux bornes. C’est peu de chose, et cela suffit.</p>
+<div id="prp-tq-temps" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.3 (Le temps efface la vitesse)</strong></span> Pendant <span class="math inline">\(n\)</span> années, on note <span class="math inline">\(\bar\pi\)</span>, <span class="math inline">\(\bar\mu\)</span> et <span class="math inline">\(\bar g\)</span> les hausses moyennes par an, en logarithme, des prix, de la monnaie et de la production. Si la vitesse reste entre <span class="math inline">\(V_{\min}\)</span> et <span class="math inline">\(V_{\max}\)</span>, alors <span class="math display">\[\bigl|\,\bar\pi - (\bar\mu - \bar g)\,\bigr| \leq \frac{1}{n}\,\ln\frac{V_{\max}}{V_{\min}} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On prend le logarithme de <span class="math inline">\(P = M V/Y\)</span> au début et à la fin, on soustrait, et l’on divise par <span class="math inline">\(n\)</span> : <span class="math inline">\(\bar\pi = \bar\mu - \bar g + \frac1n \ln\frac{V_n}{V_0}\)</span>. Et <span class="math inline">\(\ln(V_n/V_0)\)</span> est compris entre <span class="math inline">\(-\ln\frac{V_{\max}}{V_{\min}}\)</span> et <span class="math inline">\(+\ln\frac{V_{\max}}{V_{\min}}\)</span>.</p>
+</div>
+<div id="exm-tq-temps" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.5 (La même vitesse, trois durées)</strong></span> La vitesse reste entre <span class="math inline">\(1{,}5\)</span> et <span class="math inline">\(3\)</span>. De combien la règle « monnaie moins production » peut-elle se tromper, par an, sur un an ? sur dix ans ? sur cinquante ans ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\ln 2 = 0{,}693\)</span>. Sur un an : <span class="math inline">\(69\)</span> points. Sur dix ans : <span class="math inline">\(6{,}9\)</span> points. Sur cinquante ans : <span class="math inline">\(1{,}4\)</span> point.</p>
+<p><strong>Résultat.</strong> Sur un an, la règle ne promet rien. Sur cinquante ans, elle est presque une loi. Les deux camps ont raison, mais ils ne parlent pas de la même <strong>durée</strong>.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Vraie partout, ou vraie dans les tempêtes ?
+</div>
+<p><strong>Le fait.</strong> McCandless et Weber comparent <span class="math inline">\(110\)</span> pays sur trente ans. Là où la monnaie a grandi plus vite, les prix ont monté plus vite, presque un pour un <span class="citation" data-cites="McCandlessWeber1995">(<a href="../references.html#ref-McCandlessWeber1995" role="doc-biblioref">McCandless et Weber, 1995</a>)</span>.</p>
+<p><strong>L’objection.</strong> De Grauwe et Polan reprennent un travail du même genre, avec environ <span class="math inline">\(160\)</span> pays. Ils séparent les pays calmes des autres. Le lien fort vient surtout des pays à <strong>très forte</strong> inflation. Là où les prix montent de moins de dix pour cent par an, il est faible <span class="citation" data-cites="DeGrauwePolan2005">(<a href="../references.html#ref-DeGrauwePolan2005" role="doc-biblioref">De Grauwe et Polan, 2005</a>)</span>.</p>
+<p><strong>Ce que l’on comprend.</strong> Quand la monnaie est multipliée par mille, la vitesse et la production n’y peuvent rien. Quand elle monte de <span class="math inline">\(6\,\%\)</span>, elles peuvent tout cacher. La proposition le dit : l’erreur ne dépend pas de <span class="math inline">\(\mu\)</span>. Une grande hausse la rend petite, en comparaison.</p>
+</div>
+</section>
+</section>
+<section id="sec-tq-algerie" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-tq-algerie"><span class="header-section-number">4.6</span> Application : cinquante-cinq ans</h2>
+<section id="deux-mille-fois-plus-de-monnaie" class="level3" data-number="4.6.1">
+<h3 data-number="4.6.1" class="anchored" data-anchor-id="deux-mille-fois-plus-de-monnaie"><span class="header-section-number">4.6.1</span> Deux mille fois plus de monnaie</h3>
+<p>La Banque mondiale donne la monnaie, la production et les prix de l’Algérie depuis plus de cinquante ans <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>.</p>
+<div id="exm-tq-longue" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.6 (De 1970 à 2025)</strong></span> Entre 1970 et 2025, la monnaie est multipliée par <span class="math inline">\(2\,171\)</span>, et la production en volume par <span class="math inline">\(5{,}95\)</span>. Le PIB valait <span class="math inline">\(1{,}84\)</span> fois la monnaie en 1970, et <span class="math inline">\(1{,}33\)</span> fois en 2025. De combien le prix du PIB a-t-il été multiplié ? Que prédisait la règle sans la vitesse ?</p>
+</div>
+<p><strong>Résolution.</strong> Règle : <span class="math inline">\(2\,171/5{,}95 = 365\)</span>. Vitesse : <span class="math inline">\(1{,}33/1{,}84 = 0{,}72\)</span>. Prix : <span class="math inline">\(365 \times 0{,}72 = 264\)</span>. Par an, sur cinquante-cinq ans : la règle donne <span class="math inline">\(11{,}3\,\%\)</span>, et l’on a <span class="math inline">\(10{,}7\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Après un demi-siècle de crises, de réformes et de chocs du pétrole, la règle se trompe de <strong>six dixièmes</strong> de point par an (<a href="#fig-tq-longue" class="quarto-xref">figure&nbsp;<span>4.3</span></a>).</p>
+<div id="fig-tq-longue" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tq-longue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/94f0f19bcb.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tq-longue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.3: Chaque trait gris est dix fois plus haut que le précédent. Source : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span> ; calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+<p>Il y a pourtant une surprise. Le prix du <strong>panier</strong> des familles n’a été multiplié que par <span class="math inline">\(77\)</span>. Pourquoi trois fois et demie moins ? Le prix du PIB contient celui du pétrole vendu, qui s’est envolé. Le panier contient le pain, le lait et l’énergie, dont l’État tient les prix, et des biens importés. La théorie parle de <strong>tous</strong> les prix. Elle ne dit pas lesquels.</p>
+</section>
+<section id="décennie-par-décennie" class="level3" data-number="4.6.2">
+<h3 data-number="4.6.2" class="anchored" data-anchor-id="décennie-par-décennie"><span class="header-section-number">4.6.2</span> Décennie par décennie</h3>
+<div id="tbl-tq-decennies" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,14,14,14,14,14]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tq-decennies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.2: La règle et les prix, de 1970 à 2025. Source : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span> ; calculs de l’auteur
+</figcaption>
+<div aria-describedby="tbl-tq-decennies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Par an, en %</th>
+<th style="text-align: right;">1970–80</th>
+<th style="text-align: right;">1980–90</th>
+<th style="text-align: right;">1990–2000</th>
+<th style="text-align: right;">2000–10</th>
+<th style="text-align: right;">2010–25</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Monnaie</td>
+<td style="text-align: right;"><span class="math inline">\(21{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(18{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8{,}6\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Production</td>
+<td style="text-align: right;"><span class="math inline">\(6{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}4\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>La règle prédit</strong></td>
+<td style="text-align: right;"><span class="math inline">\(14{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6{,}0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prix du PIB</td>
+<td style="text-align: right;"><span class="math inline">\(14{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(20{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}7\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Prix du panier</td>
+<td style="text-align: right;"><span class="math inline">\(8{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5{,}1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vitesse</td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+5{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1{,}2\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="exm-tq-decennies" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.7 (Deux décennies qui désobéissent)</strong></span> Dans quelles décennies la règle se trompe-t-elle beaucoup ? Dans quel sens ? Que fait la vitesse ? Vérifier la première colonne à la main.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(1{,}217/1{,}060 - 1 = 14{,}8\,\%\)</span> ; sans arrondir avant, <span class="math inline">\(14{,}9\)</span>. Les prix du PIB montent de <span class="math inline">\(14{,}2\)</span> : écart <span class="math inline">\(0{,}6\)</span>. En 1990–2000, les prix montent <strong>plus</strong> que prévu, de six points. En 2000–2010, <strong>moins</strong>, de presque six points.</p>
+<p><strong>Résultat.</strong> Les deux erreurs s’annulent presque. Dans les années 1990, le dinar est dévalué, les prix sont libérés, et l’on se défait vite de ses billets : la vitesse monte. Dans les années 2000, le pétrole remplit les comptes, la confiance revient, et la monnaie <strong>dort</strong> : la vitesse redescend. C’est le <a href="#thm-tq-rythme" class="quarto-xref">théorème&nbsp;<span>4.2</span></a>, joué deux fois, dans les deux sens. Une prudence : en 2001, la mesure de la monnaie a changé, et une partie de la hausse des années 2000 vient de là.</p>
+</section>
+<section id="un-an-ou-dix-ans" class="level3" data-number="4.6.3">
+<h3 data-number="4.6.3" class="anchored" data-anchor-id="un-an-ou-dix-ans"><span class="header-section-number">4.6.3</span> Un an, ou dix ans ?</h3>
+<p>On fait un test simple. Pour chaque durée <span class="math inline">\(n\)</span>, on prend toutes les périodes de <span class="math inline">\(n\)</span> années depuis 1969. On compare deux nombres : la hausse de la monnaie moins celle de la production, et la hausse des prix. Vont-elles ensemble ? La <strong>corrélation</strong> répond : <span class="math inline">\(1\)</span> si elles vont parfaitement ensemble, <span class="math inline">\(0\)</span> si elles s’ignorent, <span class="math inline">\(-1\)</span> si elles vont en sens contraire.</p>
+<div id="fig-tq-horizon" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tq-horizon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/cde06ab1bf.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tq-horizon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.4: Plus on attend, plus la monnaie et les prix se ressemblent. Source : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span> ; calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+<p><strong>Lecture.</strong> Sur un an : <span class="math inline">\(0{,}31\)</span> avec le prix du PIB, <span class="math inline">\(0{,}19\)</span> avec le panier. Sur dix ans : <span class="math inline">\(0{,}66\)</span> et <span class="math inline">\(0{,}39\)</span>. C’est la <a href="#prp-tq-temps" class="quarto-xref">proposition&nbsp;<span>4.3</span></a>, visible à l’œil. <em>Mathématiques du temps</em>, chapitre 4, cherchait un lien d’une année à la suivante, et ne trouvait presque rien. Il cherchait trop <strong>court</strong>.</p>
+<div id="exm-tq-2025" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.8 (L’année dernière)</strong></span> En 2025, la monnaie monte de <span class="math inline">\(7{,}0\,\%\)</span> et la production de <span class="math inline">\(3{,}8\,\%\)</span>. Que prédit la règle ? Les prix du panier ont monté de <span class="math inline">\(1{,}4\,\%\)</span>. Faut-il jeter la règle ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(1{,}070/1{,}038 - 1 = 3{,}1\,\%\)</span>. Écart : <span class="math inline">\(1{,}7\)</span> point.</p>
+<p><strong>Résultat.</strong> Non. Sur un an, la <a href="#prp-tq-temps" class="quarto-xref">proposition&nbsp;<span>4.3</span></a> permet bien plus. Entre 1970 et 2025, la vitesse algérienne est restée entre <span class="math inline">\(1{,}18\)</span> et <span class="math inline">\(3{,}03\)</span>. La règle peut donc se tromper de <span class="math inline">\(94\)</span> points en un an. De moins de deux points par an en cinquante-cinq ans.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Ce que ces nombres ne disent pas
+</div>
+<p><strong>Une corrélation n’est pas une cause.</strong> Le pétrole fait monter à la fois la monnaie, par la porte de l’extérieur (chapitre 3), et le prix du PIB. Les deux peuvent aller ensemble sans que l’une fasse l’autre.</p>
+<p><strong>Des périodes qui se chevauchent.</strong> Il n’y a que cinq décennies complètes. Les <span class="math inline">\(47\)</span> périodes de dix ans se ressemblent beaucoup. La figure montre une tendance, non une preuve.</p>
+<p><strong>La rupture de 2001.</strong> La monnaie bondit de <span class="math inline">\(54\,\%\)</span> parce que l’on compte plus de dépôts. Sans les périodes qui la contiennent, les corrélations montent : <span class="math inline">\(0{,}73\)</span> et <span class="math inline">\(0{,}59\)</span> sur dix ans.</p>
+<p><strong>Un panier dont on tient les prix.</strong> Quand l’État fixe le prix du pain, l’inflation se voit ailleurs : dans le budget, dans les files, dans l’autre marché.</p>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que l’on peut répondre à Lila.</strong> Oui, à la longue, les étiquettes suivent la monnaie. Mais entre-temps, il se passe des choses. On vend plus. On embauche. Les uns gagnent, les autres perdent. Un pays ne vit pas « à la longue ». Il vit entre-temps.</p>
+</div>
+</section>
+</section>
+<section id="sec-tq-code" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="sec-tq-code"><span class="header-section-number">4.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code refait le jeu et l’attente, puis les cinquante-cinq ans. Le second mesure la corrélation pour chaque durée.</p>
+<section id="en-r" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">4.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">jeu1 =</span> <span class="dv">300</span>, <span class="at">jeu2 =</span> <span class="dv">600</span>) <span class="sc">/</span> <span class="dv">30</span>                   <span class="co"># les deux prix</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Nadia =</span> <span class="dv">330</span>, <span class="at">les_autres =</span> <span class="dv">30</span>) <span class="sc">/</span> <span class="dv">20</span>             <span class="co"># morceaux</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>; P <span class="ot">&lt;-</span> <span class="dv">20</span> <span class="sc">-</span> <span class="dv">10</span> <span class="sc">*</span> <span class="fl">0.5</span><span class="sc">^</span>t</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">prix =</span> P, <span class="at">ventes =</span> <span class="dv">600</span> <span class="sc">/</span> P), <span class="dv">1</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../code/algerie_monnaie_pib_prix_1964_2025.csv"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(d) <span class="ot">&lt;-</span> d<span class="sc">$</span>annee</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>fois <span class="ot">&lt;-</span> <span class="cf">function</span>(x) d[<span class="st">"2025"</span>, x] <span class="sc">/</span> d[<span class="st">"1970"</span>, x]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>regle <span class="ot">&lt;-</span> <span class="fu">fois</span>(<span class="st">"monnaie"</span>) <span class="sc">/</span> <span class="fu">fois</span>(<span class="st">"pib_volume"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>prix <span class="ot">&lt;-</span> <span class="fu">fois</span>(<span class="st">"pib"</span>) <span class="sc">/</span> <span class="fu">fois</span>(<span class="st">"pib_volume"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">monnaie =</span> <span class="fu">fois</span>(<span class="st">"monnaie"</span>), <span class="at">production =</span> <span class="fu">fois</span>(<span class="st">"pib_volume"</span>),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">regle =</span> regle, <span class="at">prix_pib =</span> prix, <span class="at">panier =</span> <span class="fu">fois</span>(<span class="st">"ipc"</span>)), <span class="dv">2</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> (<span class="fu">c</span>(<span class="at">regle =</span> regle, <span class="at">prix =</span> prix)<span class="sc">^</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">55</span>) <span class="sc">-</span> <span class="dv">1</span>), <span class="dv">1</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> (d<span class="sc">$</span>pib <span class="sc">/</span> d<span class="sc">$</span>monnaie)[d<span class="sc">$</span>annee <span class="sc">&gt;=</span> <span class="dv">1970</span>]</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">bas =</span> <span class="fu">min</span>(v), <span class="at">haut =</span> <span class="fu">max</span>(v), <span class="at">marge =</span> <span class="fu">log</span>(<span class="fu">max</span>(v) <span class="sc">/</span> <span class="fu">min</span>(v))), <span class="dv">2</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>jeu1 jeu2 
+  10   20 
+     Nadia les_autres 
+      16.5        1.5 
+       [,1] [,2] [,3] [,4]
+prix     15 17.5 18.8 19.4
+ventes   40 34.3 32.0 31.0
+   monnaie production      regle   prix_pib     panier 
+   2171.11       5.95     365.17     264.60      76.49 
+regle  prix 
+ 11.3  10.7 
+  bas  haut marge 
+ 1.18  3.03  0.94 </code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">4.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statistics <span class="im">import</span> correlation</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="st">"../code/algerie_monnaie_pib_prix_1964_2025.csv"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> [r <span class="cf">for</span> r <span class="kw">in</span> csv.DictReader(<span class="bu">open</span>(f)) <span class="cf">if</span> <span class="bu">int</span>(r[<span class="st">"annee"</span>]) <span class="op">&gt;=</span> <span class="dv">1969</span>]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> [<span class="bu">float</span>(r[<span class="st">"monnaie"</span>]) <span class="cf">for</span> r <span class="kw">in</span> d]</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> [<span class="bu">float</span>(r[<span class="st">"pib_volume"</span>]) <span class="cf">for</span> r <span class="kw">in</span> d]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>panier <span class="op">=</span> [<span class="bu">float</span>(r[<span class="st">"ipc"</span>]) <span class="cf">for</span> r <span class="kw">in</span> d]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>pib <span class="op">=</span> [<span class="bu">float</span>(r[<span class="st">"pib"</span>]) <span class="op">/</span> y <span class="cf">for</span> r, y <span class="kw">in</span> <span class="bu">zip</span>(d, Y)]</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> par_an(x, n):</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""hausse moyenne par an, pour toutes les périodes de n années"""</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [(b <span class="op">/</span> a) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> n) <span class="op">-</span> <span class="dv">1</span> <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">zip</span>(x, x[n:])]</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"durée   prix du PIB   panier"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">10</span>):</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    regle <span class="op">=</span> [m <span class="op">-</span> y <span class="cf">for</span> m, y <span class="kw">in</span> <span class="bu">zip</span>(par_an(M, n), par_an(Y, n))]</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    c1 <span class="op">=</span> correlation(regle, par_an(pib, n))</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    c2 <span class="op">=</span> correlation(regle, par_an(panier, n))</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n<span class="sc">:&gt;5}</span><span class="ss">   </span><span class="sc">{</span>c1<span class="sc">:&gt;11.2f}</span><span class="ss">   </span><span class="sc">{</span>c2<span class="sc">:&gt;6.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>durée   prix du PIB   panier
+    1          0.31     0.19
+    2          0.41     0.21
+    3          0.49     0.26
+    5          0.58     0.30
+    8          0.62     0.36
+   10          0.66     0.39</code></pre>
+</div>
+</div>
+<p><strong>Lecture.</strong> Les deux colonnes montent avec la durée. Rien n’a changé dans les données. On a seulement regardé de plus <strong>loin</strong>.</p>
+</section>
+</section>
+<section id="sec-tq-synthese" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="sec-tq-synthese"><span class="header-section-number">4.8</span> Synthèse</h2>
+<div id="tbl-tq-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[27,33,23,17]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tq-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.3: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-tq-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Et si tout double ?</td>
+<td style="text-align: left;"><span class="math inline">\(P\)</span> est multiplié par <span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;">l’argent de chacun</td>
+<td style="text-align: left;"><a href="#thm-tq-unite" class="quarto-xref">théorème&nbsp;<span>4.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qui y perd ?</td>
+<td style="text-align: left;">les autres : <span class="math inline">\(\frac{X}{M+X}\)</span></td>
+<td style="text-align: left;">un seul reçoit</td>
+<td style="text-align: left;"><a href="#prp-tq-premier" class="quarto-xref">proposition&nbsp;<span>4.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Que voit-on d’abord ?</td>
+<td style="text-align: left;"><span class="math inline">\(Y_t/Y^{*} = P^{*}/P_t\)</span></td>
+<td style="text-align: left;">des étiquettes lentes</td>
+<td style="text-align: left;"><a href="#prp-tq-attente" class="quarto-xref">proposition&nbsp;<span>4.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">À quel rythme ?</td>
+<td style="text-align: left;"><span class="math inline">\(\pi = \frac{1+\mu}{1+g} - 1\)</span></td>
+<td style="text-align: left;">hausse constante</td>
+<td style="text-align: left;"><a href="#thm-tq-rythme" class="quarto-xref">théorème&nbsp;<span>4.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">De combien se trompe-t-on ?</td>
+<td style="text-align: left;"><span class="math inline">\(\frac1n \ln\frac{V_{\max}}{V_{\min}}\)</span></td>
+<td style="text-align: left;">vitesse bornée</td>
+<td style="text-align: left;"><a href="#prp-tq-temps" class="quarto-xref">proposition&nbsp;<span>4.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Doubler l’argent de chacun ne fait que changer les étiquettes.</li>
+<li>Si un seul le reçoit, il prend le sucre des autres.</li>
+<li>D’abord les ventes montent, ensuite les prix.</li>
+<li>Sur un an, la monnaie n’explique presque rien. Sur cinquante ans, presque tout.</li>
+<li>En Algérie, de 1970 à 2025, la règle se trompe de six dixièmes de point par an.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Le jeu est fini. On mange le sucre. Nadia en a seize morceaux et demi, et elle en donne à tout le monde.</p>
+<p>Hocine, lui, n’a pas ri. Il tourne un jeton entre ses doigts.</p>
+<p>« La troisième partie, dit-il. Celle où Nadia reçoit tout. Ce n’est pas un jeu. »</p>
+<p>« Pourquoi ? » demande Lila.</p>
+<p>« Parce que je connais quelqu’un qui reçoit toujours le <strong>premier</strong>. Il n’a même pas besoin de demander. Il imprime. »</p>
+<p>Lila réfléchit. « L’État ? Mais alors, il pourrait tout acheter ! »</p>
+<p>« Il a essayé, dit Hocine. Plusieurs fois. Dans plusieurs pays. »</p>
+<p><strong>Ce qui n’est pas établi.</strong> Celui qui imprime prend une part du sucre. Peut-il prendre <strong>autant</strong> qu’il veut ? S’il imprime deux fois plus, prend-il deux fois plus ? Il existe des pays où l’on a imprimé des billets de cent mille milliards. L’État y était plus pauvre qu’avant. C’est le chapitre 5.</p>
+</section>
+<section id="sec-tq-questions" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="sec-tq-questions"><span class="header-section-number">4.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Un pays enlève trois zéros à tous ses billets, prix et salaires. Que change-t-il ?</li>
+<li>La monnaie double, la production double. Que font les prix ?</li>
+<li>Pourquoi celui qui reçoit l’argent neuf en dernier y perd-il ?</li>
+<li>Les prix montent de <span class="math inline">\(30\,\%\)</span> et la monnaie de <span class="math inline">\(15\,\%\)</span>. La théorie est-elle fausse ?</li>
+<li>Pourquoi une étude sur trente ans et une étude sur un an peuvent-elles se contredire ?</li>
+<li>La monnaie et les prix montent ensemble. Donner deux histoires où la monnaie n’est pas la cause.</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Rien de réel, si tout est changé en même temps. Les calculs sont plus courts.</li>
+<li>Rien, si la vitesse ne change pas.</li>
+<li>Il paie déjà les nouveaux prix, avec un ancien revenu.</li>
+<li>Non. La vitesse a pu monter, ou la production baisser. Il faut regarder plus longtemps.</li>
+<li>Sur un an, la vitesse cache tout. Sur trente ans, elle s’efface.</li>
+<li>Le pétrole monte : il entre des dollars, et le prix du PIB monte. Ou bien les prix montent d’abord, les entreprises empruntent plus, et les banques créent la monnaie.</li>
+</ol>
+</section>
+<section id="sec-tq-exercices" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="sec-tq-exercices"><span class="header-section-number">4.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="4.10.1">
+<h3 data-number="4.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">4.10.1</span> Démontrer</h3>
+<div id="exr-tq-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.1 (Tout dépenser)</strong></span> Chaque joueur <span class="math inline">\(i\)</span> a <span class="math inline">\(m_i\)</span> jetons et les dépense tous. L’offre est <span class="math inline">\(S\)</span>. Montrer que <span class="math inline">\(P = \sum m_i/S\)</span>, et que ce comportement vérifie l’hypothèse du <a href="#thm-tq-unite" class="quarto-xref">théorème&nbsp;<span>4.1</span></a>.</p>
+</div>
+<p><strong>Solution.</strong> Il achète <span class="math inline">\(m_i/P\)</span>. La somme fait <span class="math inline">\(S\)</span> si <span class="math inline">\(P = \sum m_i/S\)</span>. Si <span class="math inline">\(m_i\)</span> et <span class="math inline">\(P\)</span> sont multipliés par <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(m_i/P\)</span> ne change pas.</p>
+<div id="exr-tq-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.2 (Une dette oubliée)</strong></span> Karim doit <span class="math inline">\(D\)</span> jetons à Hocine. On double l’argent de chacun, mais pas la dette. Qui gagne, et combien, en morceaux de sucre ?</p>
+</div>
+<p><strong>Solution.</strong> Le prix passe de <span class="math inline">\(P\)</span> à <span class="math inline">\(2P\)</span>. La dette valait <span class="math inline">\(D/P\)</span> morceaux, elle en vaut <span class="math inline">\(D/(2P)\)</span>. Karim gagne <span class="math inline">\(D/(2P)\)</span>, et Hocine les perd. Le théorème demande que <strong>tout</strong> soit doublé, dettes comprises.</p>
+<div id="exr-tq-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.3 (Rien ne se crée)</strong></span> Dans la <a href="#prp-tq-premier" class="quarto-xref">proposition&nbsp;<span>4.1</span></a>, montrer que ce que gagne la première est exactement ce que perdent les autres.</p>
+</div>
+<p><strong>Solution.</strong> Elle gagne <span class="math inline">\(\frac{a+X}{M+X} - \frac{a}{M} = \frac{X\,(M-a)}{M\,(M+X)}\)</span>. Les autres avaient la part <span class="math inline">\(\frac{M-a}{M}\)</span>, et en perdent la proportion <span class="math inline">\(\frac{X}{M+X}\)</span> : le même produit.</p>
+<div id="exr-tq-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.4 (Doubler le cadeau)</strong></span> Montrer que la part prise aux autres, <span class="math inline">\(X/(M + X)\)</span>, augmente avec <span class="math inline">\(X\)</span>, mais n’atteint jamais <span class="math inline">\(1\)</span>. Que gagne-t-on à passer de <span class="math inline">\(X = M\)</span> à <span class="math inline">\(X = 2M\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{X}{M+X} = 1 - \frac{M}{M+X}\)</span>. Pour <span class="math inline">\(X = M\)</span> : <span class="math inline">\(1/2\)</span>. Pour <span class="math inline">\(X = 2M\)</span> : <span class="math inline">\(2/3\)</span>. Le second cadeau prend moins que le premier.</p>
+<div id="exr-tq-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.5 (Des marchands prévenus)</strong></span> Que devient la <a href="#prp-tq-attente" class="quarto-xref">proposition&nbsp;<span>4.2</span></a> si <span class="math inline">\(\theta = 1\)</span> ? En déduire ce que change une annonce que tout le monde croit.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(P_1 = P^{*}\)</span> et <span class="math inline">\(Y_1 = Y^{*}\)</span> : aucun effet sur les ventes. Une annonce qui fait changer les étiquettes le jour même retire à la monnaie son effet réel. En 1724, l’annonce n’a pas suffi.</p>
+<div id="exr-tq-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.6 (La demi-attente)</strong></span> Montrer que la moitié de l’écart de prix est rattrapée après <span class="math inline">\(\ln 2/(-\ln(1 - \theta))\)</span> mois.</p>
+</div>
+<p><strong>Solution.</strong> On cherche <span class="math inline">\((1 - \theta)^t = 1/2\)</span>, et l’on prend le logarithme.</p>
+<div id="exr-tq-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.7 (Un saut vers le bas)</strong></span> La hausse de la monnaie passe de <span class="math inline">\(\mu'\)</span> à <span class="math inline">\(\mu &lt; \mu'\)</span>. Montrer que le niveau des prix fait un saut vers le bas par rapport à l’ancien chemin. Pourquoi une banque centrale peut-elle alors créer un peu de monnaie sans danger ?</p>
+</div>
+<p><strong>Solution.</strong> Il est multiplié par <span class="math inline">\(V(\pi)/V(\pi') &lt; 1\)</span>. Les gens veulent garder plus de monnaie. Si on la leur donne une fois, le saut n’a pas lieu, et la hausse des prix reste <span class="math inline">\(\pi\)</span>.</p>
+<div id="exr-tq-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.8 (La cause à l’envers)</strong></span> Dans un pays, les prix montent de <span class="math inline">\(\pi\)</span> pour une raison étrangère à la monnaie. Les banques prêtent tout ce qu’on leur demande, si bien que <span class="math inline">\(M = P Y/V\)</span>, avec <span class="math inline">\(V\)</span> constant. Quelle est la hausse de la monnaie ? Peut-on distinguer ce pays d’un autre, où la monnaie est la cause ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1 + \mu = (1 + \pi)(1 + g)\)</span> : la même égalité. Les deux nombres seuls ne disent rien. Il faut un événement extérieur, comme le décret de 1724.</p>
+<div id="exr-tq-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.9 (L’erreur exacte)</strong></span> Montrer que l’erreur moyenne de la règle sur <span class="math inline">\(n\)</span> années ne dépend que de la vitesse au début et à la fin. Quand est-elle nulle ?</p>
+</div>
+<p><strong>Solution.</strong> Elle vaut <span class="math inline">\(\frac1n \ln\frac{V_n}{V_0}\)</span>, d’après la preuve de la <a href="#prp-tq-temps" class="quarto-xref">proposition&nbsp;<span>4.3</span></a>. Elle est nulle si la vitesse revient à son point de départ, quoi qu’elle ait fait entre-temps.</p>
+</section>
+<section id="calculer" class="level3" data-number="4.10.2">
+<h3 data-number="4.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">4.10.2</span> Calculer</h3>
+<div id="exr-tq-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.10 (Un prix)</strong></span> <span class="math inline">\(M = 500\)</span>, <span class="math inline">\(V = 4\)</span>, <span class="math inline">\(Y = 100\)</span>. Calculer <span class="math inline">\(P\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(20\)</span>.</p>
+<div id="exr-tq-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.11 (La règle)</strong></span> La monnaie monte de <span class="math inline">\(12\,\%\)</span>, la production de <span class="math inline">\(4\,\%\)</span>, la vitesse ne bouge pas. De combien montent les prix ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1{,}12/1{,}04 - 1 = 7{,}7\,\%\)</span>.</p>
+<div id="exr-tq-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.12 (Une vitesse qui baisse)</strong></span> Mêmes nombres, mais la vitesse baisse de <span class="math inline">\(5\,\%\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1{,}12 \times 0{,}95/1{,}04 - 1 = 2{,}3\,\%\)</span>.</p>
+<div id="exr-tq-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.13 (Un cadeau de cinquante)</strong></span> <span class="math inline">\(M = 200\)</span>. Une personne a <span class="math inline">\(20\)</span>, et en reçoit <span class="math inline">\(50\)</span> de plus. Quelle part achète-t-elle avant, et après ? Que perdent les autres ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(10\,\%\)</span>, puis <span class="math inline">\(70/250 = 28\,\%\)</span>. Les autres perdent <span class="math inline">\(50/250 = 20\,\%\)</span> de leurs achats.</p>
+<div id="exr-tq-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.14 (Trois mois d’attente)</strong></span> <span class="math inline">\(P_0 = 10\)</span>, <span class="math inline">\(P^{*} = 20\)</span>, <span class="math inline">\(\theta = 30\,\%\)</span>. Quel est le prix après trois mois ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(20 - 10 \times 0{,}7^3 = 16{,}6\)</span>.</p>
+<div id="exr-tq-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.15 (La moitié du chemin)</strong></span> Avec <span class="math inline">\(\theta = 30\,\%\)</span>, combien de mois pour rattraper la moitié de l’écart ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(0{,}693/0{,}357 = 1{,}9\)</span> mois.</p>
+<div id="exr-tq-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.16 (Vingt pour cent de monnaie)</strong></span> <span class="math inline">\(\mu = 20\,\%\)</span>, <span class="math inline">\(g = 5\,\%\)</span>. Quelle hausse des prix, quand elle est constante ? Et si la vitesse passe de <span class="math inline">\(2\)</span> à <span class="math inline">\(2{,}5\)</span> en route ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1{,}20/1{,}05 - 1 = 14{,}3\,\%\)</span> par an. Plus un saut de <span class="math inline">\(25\,\%\)</span>, une fois.</p>
+<div id="exr-tq-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.17 (L’erreur permise)</strong></span> La vitesse reste entre <span class="math inline">\(1{,}5\)</span> et <span class="math inline">\(2{,}5\)</span>. De combien la règle peut-elle se tromper, par an, sur cinq ans ? sur vingt-cinq ans ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\ln(2{,}5/1{,}5) = 0{,}511\)</span>. Sur cinq ans : <span class="math inline">\(10{,}2\)</span> points. Sur vingt-cinq : <span class="math inline">\(2{,}0\)</span>.</p>
+<div id="exr-tq-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.18 (Les années 1980)</strong></span> Avec le <a href="#tbl-tq-decennies" class="quarto-xref">tableau&nbsp;<span>4.2</span></a>, refaire le calcul de la règle pour 1980–90. Quel est l’écart avec le prix du PIB ? avec le panier ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1{,}139/1{,}028 - 1 = 10{,}8\,\%\)</span>. Écarts : <span class="math inline">\(0{,}8\)</span> et <span class="math inline">\(1{,}1\)</span> point.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="4.10.3">
+<h3 data-number="4.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">4.10.3</span> Sujets d’examen</h3>
+<div id="exr-tq-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.19 (Sujet A : une île et ses poissons)</strong></span> (Nombres fictifs.) Une île a <span class="math inline">\(M = 400\)</span> pièces, <span class="math inline">\(V = 2\)</span>, et pêche <span class="math inline">\(Y = 80\)</span> poissons.</p>
+<ol type="1">
+<li>Calculer le prix d’un poisson.</li>
+<li>On ajoute <span class="math inline">\(100\)</span> pièces, données au seul chef, qui en avait <span class="math inline">\(40\)</span>. Quel est le nouveau prix ? Quelle part de la pêche achète-t-il avant, et après ?</li>
+<li>Les marchands rattrapent <span class="math inline">\(40\,\%\)</span> de l’écart chaque mois. Quel est le prix après deux mois ? Combien de poissons demande-t-on ?</li>
+<li>L’île crée ensuite <span class="math inline">\(10\,\%\)</span> de pièces par an, et pêche <span class="math inline">\(2\,\%\)</span> de plus par an. Quelle est la hausse des prix à la longue ?</li>
+<li>Démontrer le théorème « Doubler, c’est renommer ».</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(400 \times 2/80 = 10\)</span>.</li>
+<li><span class="math inline">\(500 \times 2/80 = 12{,}5\)</span>. De <span class="math inline">\(10\,\%\)</span> à <span class="math inline">\(140/500 = 28\,\%\)</span>.</li>
+<li><span class="math inline">\(12{,}5 - 2{,}5 \times 0{,}36 = 11{,}6\)</span>. On demande <span class="math inline">\(1\,000/11{,}6 = 86\)</span> poissons.</li>
+<li><span class="math inline">\(1{,}10/1{,}02 - 1 = 7{,}8\,\%\)</span>.</li>
+<li>C’est la preuve du <a href="#thm-tq-unite" class="quarto-xref">théorème&nbsp;<span>4.1</span></a>.</li>
+</ol>
+<div id="exr-tq-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.20 (Sujet B : commenter quatre phrases)</strong></span> Quatre phrases, notées de a à d.&nbsp;Phrase a : « <span class="math inline">\(M V = P Y\)</span> prouve que la monnaie fait les prix. » Phrase b : « En 2025, la monnaie algérienne a monté de <span class="math inline">\(7\,\%\)</span> et les prix de <span class="math inline">\(1{,}4\,\%\)</span> : la théorie est fausse. » Phrase c : « L’inflation prend la même chose à tout le monde. » Phrase d : « Créer de la monnaie ne sert jamais à rien. »</p>
+<ol type="1">
+<li>Quel mot de la phrase a est de trop ?</li>
+<li>Répondre à la phrase b avec la <a href="#prp-tq-temps" class="quarto-xref">proposition&nbsp;<span>4.3</span></a>.</li>
+<li>Réfuter la phrase c avec le jeu de Lila.</li>
+<li>Nuancer la phrase d : pendant combien de temps ?</li>
+<li>Démontrer le théorème « La vitesse change le niveau, pas le rythme ».</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li>« Prouve ». C’est une définition de <span class="math inline">\(V\)</span>. Elle ne dit pas qui commence.</li>
+<li>Il manque la production, qui a monté de <span class="math inline">\(3{,}8\,\%\)</span>. Et sur un an, la vitesse peut tout cacher.</li>
+<li>Quand Nadia reçoit tout, elle a <span class="math inline">\(16{,}5\)</span> morceaux, et les autres perdent la moitié.</li>
+<li>Tant que les étiquettes n’ont pas suivi, les ventes montent. Elle ne sert plus à rien <strong>ensuite</strong>.</li>
+<li>C’est la preuve du <a href="#thm-tq-rythme" class="quarto-xref">théorème&nbsp;<span>4.2</span></a>.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-Bodin1568" class="csl-entry" role="listitem">
+Bodin, J. (1568). <em><span>La response de maistre Jean Bodin au paradoxe de monsieur de Malestroit</span></em>. Martin le Jeune, Paris.
+</div>
+<div id="ref-Cantillon1755" class="csl-entry" role="listitem">
+Cantillon, R. (1755). <em><span>Essai sur la nature du commerce en général</span></em>. Fletcher Gyles, Londres (adresse fictive).
+</div>
+<div id="ref-DeGrauwePolan2005" class="csl-entry" role="listitem">
+De Grauwe, P., et Polan, M. (2005). <span>Is Inflation Always and Everywhere a Monetary Phenomenon?</span> <em>Scandinavian Journal of Economics</em>, <em>107</em>(2), 239‑259. <a href="https://doi.org/10.1111/j.1467-9442.2005.00406.x">https://doi.org/10.1111/j.1467-9442.2005.00406.x</a>
+</div>
+<div id="ref-Fisher1911" class="csl-entry" role="listitem">
+Fisher, I. (1911). <em><span>The Purchasing Power of Money</span></em>. Macmillan, New York.
+</div>
+<div id="ref-McCandlessWeber1995" class="csl-entry" role="listitem">
+McCandless, G. T., et Weber, W. E. (1995). <span>Some Monetary Facts</span>. <em>Federal Reserve Bank of Minneapolis Quarterly Review</em>, <em>19</em>(3), 2‑11. <a href="https://doi.org/10.21034/qr.1931">https://doi.org/10.21034/qr.1931</a>
+</div>
+<div id="ref-Velde2009" class="csl-entry" role="listitem">
+Velde, F. R. (2009). <span>Chronicle of a Deflation Unforetold</span>. <em>Journal of Political Economy</em>, <em>117</em>(4), 591‑634. <a href="https://doi.org/10.1086/605130">https://doi.org/10.1086/605130</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

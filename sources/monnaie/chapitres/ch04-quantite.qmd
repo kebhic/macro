@@ -1,0 +1,852 @@
+# La théorie quantitative {#sec-tq}
+
+::: {.epigraphe}
+« Si tout le monde a deux fois plus d'argent, personne n'a deux fois plus de sucre. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le jeu de Lila {#ouverture-tq .unnumbered}
+
+Lila a posé trente morceaux de sucre sur la table. Elle a donné trente jetons à chacun de ses dix invités.
+
+« Le sucre est à vendre. Dites un prix. »
+
+On discute. On se dispute un peu. À dix jetons le morceau, tout est vendu. Chacun en a trois.
+
+« On recommence, dit Lila. Mais cette fois, je donne **soixante** jetons à chacun. »
+
+Walid saute de joie. « On est riches ! »
+
+On discute encore. À dix jetons, tout le monde veut six morceaux. Il n'y en a que trente. Le prix monte. Il s'arrête à vingt. Chacun a trois morceaux.
+
+Walid regarde ses mains. « Mais… j'avais deux fois plus d'argent ! »
+
+« Oui, dit Lila. Et le sucre aussi le savait. »
+
+> **Si l'on double la monnaie, double-t-on les prix ?**
+
+La réponse courte : dans le jeu de Lila, oui. Dans la vie, cela dépend de **trois** choses : qui reçoit l'argent le premier, combien de temps on attend, et à quelle vitesse il passe de main en main. Au bout d'un an, on ne voit presque rien. Au bout de cinquante ans, on ne voit que cela.
+
+::: {.enonce titre="Le fil rouge"}
+**Le jeu.** Dix joueurs, $30$ jetons chacun, donc $M = 300$. Trente morceaux de sucre. Chaque jeton sert une fois. Le prix est $10$.
+
+**La surprise.** On ajoute $300$ jetons. On peut les donner à tous, ou à un seul.
+
+**Les marchands lents.** Chaque mois, seule la moitié de l'écart entre l'ancien prix et le nouveau est rattrapée.
+
+Ces nombres sont **fictifs**. La @sec-tq-algerie emploie ceux de l'Algérie, de 1970 à 2025.
+:::
+
+**Ce que l'on sait déjà.** La **vitesse** $V$ de la monnaie est le nombre de fois où un dinar sert dans l'année. Par définition, $M V = P Y$, où $Y$ est la production et $P$ son prix. *Macroéconomie 1*, chapitre 9, en a tiré une règle sur les taux, et a prévenu : une égalité n'est pas une cause. *Macroéconomie 2*, chapitre 1, a montré qu'à long terme la monnaie ne change que les prix, dans un modèle. Ici, on cherche **quand** cela devient vrai.
+
+**Les moyens du chapitre.** Un changement d'unité, une suite qui s'approche d'un but, une moyenne sur plusieurs années.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-tq-carte donne le plan.
+
+::: {#fig-tq-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faTags\\[2pt]
+        \textbf{\ref*{sec-tq-unite} L'étiquette}\\ doubler,\\ c'est renommer};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faHandHoldingUsd\\[2pt]
+        \textbf{\ref*{sec-tq-premier} Le premier}\\ qui reçoit\\ gagne};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-tq-attente} L'attente}\\ le sucre\\ avant le prix};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faSyncAlt\\[2pt]
+        \textbf{\ref*{sec-tq-vitesse} La vitesse}\\ un saut,\\ puis un rythme};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faEraser\\[2pt]
+        \textbf{\ref*{sec-tq-temps} Le temps}\\ il efface\\ la vitesse};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faLightbulb\\[2pt]
+        \textbf{\ref*{sec-tq-algerie} L'Algérie}\\ cinquante-cinq\\ ans};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-tq-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-tq-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. De trente morceaux de sucre à cinquante-cinq ans de prix.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1568" lieu="Paris"}
+Les prix montent en Europe, et personne ne sait pourquoi. Jean Bodin répond : l'or et l'argent venus d'Amérique [@Bodin1568].
+:::
+
+::: {.jalon an="1724" lieu="Versailles"}
+Le roi de France baisse par décret la valeur des pièces. En quelques mois, il efface presque la moitié de la monnaie du pays [@Velde2009].
+:::
+
+::: {.jalon an="1755" lieu="Paris"}
+On publie le livre d'un banquier mort depuis vingt et un ans. Cantillon y demande **par où** l'argent entre [@Cantillon1755].
+:::
+
+::: {.jalon an="1911" lieu="New Haven"}
+Irving Fisher écrit l'équation des échanges et la défend avec des chiffres [@Fisher1911].
+:::
+
+::: {.jalon an="1995" lieu="Minneapolis"}
+Deux économistes comparent $110$ pays pendant trente ans : la monnaie et les prix y vont ensemble, presque un pour un [@McCandlessWeber1995].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Doubler, c'est renommer {#sec-tq-unite}
+
+### Pourquoi le sucre « le savait »
+
+En 1960, cent anciens francs sont devenus un nouveau franc (chapitre 1). Le lendemain, tous les prix, tous les salaires et tous les billets étaient divisés par cent. Personne n'était plus pauvre. Dans le jeu de Lila, il s'est passé la même chose à l'envers. Pour en être sûr, il faut savoir ce que les gens regardent avant d'acheter.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#thm-tq-unite}
+## Doubler, c'est renommer
+
+Chacun décide de ses achats en regardant ce que son argent peut **acheter** : si son argent et le prix sont multipliés par le même nombre, il achète la même quantité. L'offre de sucre est fixe, et il existe un seul prix $P$ qui vend tout. Alors, si l'argent de **chacun** est multiplié par $\lambda$, le prix est multiplié par $\lambda$, et chacun repart avec la même quantité.
+:::
+
+::: {.proof}
+Au prix $P$, avec l'ancien argent, les achats font exactement l'offre. Essayons le prix $\lambda P$ avec le nouvel argent. L'argent et le prix de chacun ont été multipliés par $\lambda$ : il achète comme avant. La somme des achats fait donc encore l'offre. Le prix $\lambda P$ vend tout. Comme il n'y en a qu'un, c'est lui.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-tq-unite}
+## Le jeu, à la main
+
+(Le fil rouge.) Chaque joueur dépense tout. Calculer le prix avec $300$, puis $600$ jetons. Que se passe-t-il si, au même moment, Lila pose $60$ morceaux au lieu de $30$ ?
+:::
+
+**Résolution.** $P = M V/Y = 300 \times 1/30 = 10$. Puis $600/30 = 20$. Avec $60$ morceaux : $600/60 = 10$.
+
+**Résultat.** Dans le dernier cas, on a doublé la monnaie, et le prix n'a pas bougé. On a **aussi** doublé le sucre. Une monnaie qui grandit avec la production ne fait pas monter les prix.
+
+Le théorème a quatre conditions. Elles sont cachées dans des mots simples.
+
+| La condition | Dans le jeu | Dans la vie |
+|:------------------------------|:-------------------------|:--------------------------------|
+| L'argent de **chacun** est multiplié | Lila en donne à tous | il entre par une porte |
+| Le prix change tout de suite | on crie les prix | on colle des étiquettes |
+| L'argent sert toujours autant | une fois | plus ou moins vite |
+| Le sucre ne change pas | trente morceaux | on peut en produire plus |
+
+: Quatre conditions, et quatre façons de les perdre {#tbl-tq-conditions tbl-colwidths="[36,28,36]"}
+
+Les sections qui suivent les retirent une par une.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le premier qui reçoit {#sec-tq-premier}
+
+### Un cadeau pour une seule personne
+
+« Troisième partie, dit Lila. J'ajoute encore trois cents jetons. Mais je les donne **tous** à Nadia. »
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#prp-tq-premier}
+## L'argent neuf prend la place de l'ancien
+
+Il y a $M$ jetons, et l'on en ajoute $X$, donnés à une seule personne. Elle en avait $a$. Quand le prix s'est ajusté, elle achète la part $\dfrac{a + X}{M + X}$ de la production. **Tous les autres** perdent la même proportion de leurs achats : $\dfrac{X}{M + X}$.
+:::
+
+::: {.proof}
+Chacun achète une part de la production égale à sa part de l'argent. Nadia a $a + X$ sur $M + X$. Un autre joueur avait $b$ sur $M$. Il a maintenant $b$ sur $M + X$. Sa part est multipliée par $M/(M + X)$. Il perd donc $1 - M/(M + X) = X/(M + X)$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-tq-premier}
+## Seize morceaux et demi
+
+(Le fil rouge.) On revient au départ : $300$ jetons, $30$ chacun. Lila en donne $300$ de plus à Nadia. Combien de morceaux chacun obtient-il ?
+:::
+
+**Résolution.** Le prix est $600/30 = 20$. Nadia a $330$ jetons : $16{,}5$ morceaux. Les neuf autres en ont $30$ : $1{,}5$ morceau. Total : $16{,}5 + 9 \times 1{,}5 = 30$.
+
+**Résultat.** Le prix est le même que dans le deuxième jeu. Mais les autres ont **perdu la moitié** de leur sucre. Personne n'a touché à leurs jetons. La hausse des prix a pris leur sucre, et l'a donné à celle qui a reçu l'argent.
+
+::: {.portrait nom="Richard Cantillon" dates="vers 1680–1734" lieux="Irlande, Paris, Londres" initiales="RC" image="images/portraits/cantillon.jpg" index="Cantillon, Richard"}
+**Un Irlandais à Paris.** On sait peu de chose de sa jeunesse. Il devient banquier à Paris.
+
+**La bulle.** Vers 1719, tout Paris achète les actions de la compagnie de John Law, payées avec du papier neuf. Cantillon entre tôt, vend à temps, et parie sur la chute. Il en sort très riche.
+
+**Le livre.** Il a **vu** de l'argent neuf entrer dans un pays. Il écrit ce qu'il a compris. L'argent ne monte pas partout à la fois, comme l'eau d'un lac. Il entre par une rivière. Ceux qui sont près de la source achètent encore aux anciens prix. Ceux qui sont loin paient les nouveaux, avec un ancien salaire.
+
+**La fin.** En 1734, sa maison de Londres brûle. On ne sait toujours pas s'il a été assassiné. Son livre ne paraît que vingt et un ans plus tard.
+
+::: {.plusloin}
+Voir @Cantillon1755.
+:::
+:::
+
+::: {.interpretation}
+**Pourquoi les prix ne montent pas ensemble.** L'argent neuf va d'abord à quelqu'un, qui achète d'abord quelque chose. Ce prix-là monte le premier. Le salaire de Yamina, lui, est à la fin de la rivière.
+
+**Qui est près de la source ?** Celui qui emprunte à la banque. Celui qui vend à l'État. Et, plus près encore, l'**État** lui-même. Le chapitre 5 commencera là.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le sucre avant l'étiquette {#sec-tq-attente}
+
+### Des étiquettes qui collent
+
+Dans la boutique de Karim, personne ne crie les prix. Ils sont écrits. Changer une étiquette prend du temps, et fâche les clients. Quand l'argent double, Karim voit d'abord une chose : on achète **plus**. Il commande davantage. Il ne comprend qu'ensuite.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-tq-attente}
+## D'abord les quantités, ensuite les prix
+
+La monnaie passe de $M_0$ à $M$, et la vitesse reste $V$. Le prix d'équilibre passe de $P_0$ à $P^{*} = M V/Y^{*}$. Chaque mois, les marchands rattrapent la part $\theta$ de l'écart, avec $0 < \theta < 1$, et ils vendent tout ce qu'on leur demande. Alors, après $t$ mois,
+$$P_t = P^{*} - (P^{*} - P_0)\,(1 - \theta)^t \qquad \text{et} \qquad \frac{Y_t}{Y^{*}} = \frac{P^{*}}{P_t} .$$
+Les ventes montent d'abord, puis reviennent. Le prix fait le chemin inverse.
+:::
+
+::: {.proof}
+L'écart $P^{*} - P_t$ est multiplié par $1 - \theta$ chaque mois : d'où la première formule. Les clients dépensent $M V$ : ils achètent $Y_t = M V/P_t = P^{*} Y^{*}/P_t$. Quand $t$ grandit, $(1 - \theta)^t$ tend vers $0$, donc $P_t$ tend vers $P^{*}$, et $Y_t$ vers $Y^{*}$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-tq-attente}
+## Quatre mois chez Karim
+
+(Le fil rouge.) $P_0 = 10$, $P^{*} = 20$, $Y^{*} = 30$, $\theta = 1/2$. Calculer le prix et les ventes pendant quatre mois.
+:::
+
+**Résolution.** Prix : $15$ ; $17{,}5$ ; $18{,}75$ ; $19{,}4$. Ventes : $600/15 = 40$ ; $34{,}3$ ; $32$ ; $31$.
+
+**Résultat.** Le premier mois, Karim vend un tiers de plus que d'habitude. Il embauche Walid à temps plein. Le quatrième mois, il ne vend presque plus rien de plus, et tout coûte le double (@fig-tq-attente). La monnaie a eu un effet **réel**. Il n'a pas duré.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-tq-attente fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.15cm, y=0.085cm, font=\small]
+  \draw[axe] (0,0) -- (8.8,0) node[right] {mois}; \draw[axe] (0,0) -- (0,48); \foreach \v in {10,20,30,40} {\node[left] at (0,\v) {$\v$}; \draw[grisA!25] (0,\v) -- (8,\v);} \foreach \x in {0,2,4,6,8} \node[below] at (\x,0) {$\x$};
+  \draw[orangeA, line width=1.7pt] (0,30) -- (0.99,30); \draw[orangeA, line width=1.7pt] plot coordinates {(1,40) (2,34.29) (3,32) (4,30.97) (5,30.48) (6,30.24) (7,30.12) (8,30.06)}; \draw[orangeA, dotted, line width=1pt] (1,30) -- (1,40);
+  \draw[bleuA, line width=1.7pt] plot coordinates {(0,10) (1,15) (2,17.5) (3,18.75) (4,19.375) (5,19.69) (6,19.84) (7,19.92) (8,19.96)};
+  \node[orangeA!85!black, above right] at (1.7,35) {les ventes : un éclair}; \node[bleuA, below right] at (2.6,18) {le prix : un escalier};
+\end{tikzpicture}
+```
+
+Une monnaie doublée d'un coup. Les ventes bondissent et reviennent. Le prix monte et reste.
+
+:::
+
+::: {.vivante titre="Le roi qui a retiré la moitié de l'argent"}
+**L'expérience que l'on n'ose pas faire.** Pour savoir ce que fait la monnaie, il faudrait la changer un matin, partout, sans raison. En 1724, la France l'a fait.
+
+**Le décret.** Les pièces n'avaient pas de valeur écrite dessus. Le roi la fixait. En sept mois, il la baisse trois fois. Chaque Français se réveille avec les mêmes pièces, et presque moitié moins d'argent.
+
+**Ce que la théorie prédit.** Tous les prix devraient baisser d'autant, tout de suite.
+
+**Ce que François Velde a trouvé.** Le prix des monnaies étrangères s'ajuste aussitôt. Le prix du blé et des tissus, lentement, et pas en entier. La production de tissu recule. Même quand la mesure est connue de tous, même quand elle touche chacun de la même façon, les étiquettes collent.
+
+::: {.plusloin}
+Voir @Velde2009.
+:::
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un saut, puis un rythme {#sec-tq-vitesse}
+
+### L'argent qui brûle les doigts
+
+Jusqu'ici, un jeton servait toujours autant de fois. Mais si les prix montent de $20\,\%$ par an, garder un billet coûte cher (chapitre 1). On le dépense plus vite. La vitesse **dépend** donc de la hausse des prix. Cela détruit-il la théorie ? Non. Cela la complète.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-tq-rythme}
+## La vitesse change le niveau, pas le rythme
+
+La production monte de $g$ par an et la monnaie de $\mu$. La vitesse $V(\pi)$ dépend de la hausse des prix $\pi$, et elle est d'autant plus grande que $\pi$ est grand. Tant que la hausse des prix est constante, elle vaut
+$$\pi = \frac{1 + \mu}{1 + g} - 1 ,$$
+quelle que soit la vitesse. Si $\mu$ passe à $\mu' > \mu$ pour toujours, $\pi$ passe à $\pi' > \pi$, et le niveau des prix fait **en plus** un saut : il est multiplié par $V(\pi')/V(\pi) > 1$.
+:::
+
+::: {.proof}
+Si $\pi$ est constant, $V(\pi)$ l'est aussi. Dans $M V = P Y$, d'une année à l'autre, $M$ est multiplié par $1 + \mu$ et $Y$ par $1 + g$, donc $P$ par $(1 + \mu)/(1 + g)$. Pour le saut : juste avant le changement, $P = M V(\pi)/Y$. Une fois la nouvelle hausse installée, $P = M V(\pi')/Y$, avec les mêmes $M$ et $Y$ de la date. Le rapport des deux est $V(\pi')/V(\pi)$. Il est plus grand que $1$, car $\pi' > \pi$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-tq-rythme}
+## De zéro à dix pour cent
+
+La production monte de $3\,\%$ par an. La monnaie montait de $3\,\%$. Elle monte maintenant de $13\,\%$. La vitesse passe de $2$ à $2{,}4$. Quelle est la nouvelle hausse des prix ? Quel est le saut ?
+:::
+
+**Résolution.** Avant : $\pi = 0$. Après : $1{,}13/1{,}03 - 1 = 9{,}7\,\%$ par an. Saut : $2{,}4/2 = 1{,}2$, soit $+20\,\%$, une fois.
+
+**Résultat.** Pendant le passage, les prix montent **plus vite** que la monnaie. Celui qui ne regarde que cette année-là conclut que la théorie est fausse. Ensuite, les deux avancent du même pas. Et le chemin inverse existe : quand la confiance revient, la vitesse baisse, et la monnaie peut grandir longtemps sans faire monter les prix.
+
+::: {.attention titre="Trois phrases que l'on confond"}
+**« $M V = P Y$. »** Toujours vrai. C'est la définition de $V$.
+
+**« Quand $M$ double, $P$ double. »** Vrai si $V$ et $Y$ ne bougent pas. C'est une hypothèse.
+
+**« Les prix montent parce que $M$ monte. »** C'est une cause. L'inverse existe aussi : les prix montent, les entreprises empruntent plus pour payer, et les banques créent la monnaie (chapitre 2). L'égalité ne dit pas qui a commencé.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le temps efface la vitesse {#sec-tq-temps}
+
+### Pourquoi un an ne suffit pas
+
+La vitesse monte, puis redescend. Elle ne monte pas toujours. Un billet ne peut pas servir mille fois par jour, ni jamais. Elle reste donc entre deux bornes. C'est peu de chose, et cela suffit.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#prp-tq-temps}
+## Le temps efface la vitesse
+
+Pendant $n$ années, on note $\bar\pi$, $\bar\mu$ et $\bar g$ les hausses moyennes par an, en logarithme, des prix, de la monnaie et de la production. Si la vitesse reste entre $V_{\min}$ et $V_{\max}$, alors
+$$\bigl|\,\bar\pi - (\bar\mu - \bar g)\,\bigr| \leq \frac{1}{n}\,\ln\frac{V_{\max}}{V_{\min}} .$$
+:::
+
+::: {.proof}
+On prend le logarithme de $P = M V/Y$ au début et à la fin, on soustrait, et l'on divise par $n$ : $\bar\pi = \bar\mu - \bar g + \frac1n \ln\frac{V_n}{V_0}$. Et $\ln(V_n/V_0)$ est compris entre $-\ln\frac{V_{\max}}{V_{\min}}$ et $+\ln\frac{V_{\max}}{V_{\min}}$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-tq-temps}
+## La même vitesse, trois durées
+
+La vitesse reste entre $1{,}5$ et $3$. De combien la règle « monnaie moins production » peut-elle se tromper, par an, sur un an ? sur dix ans ? sur cinquante ans ?
+:::
+
+**Résolution.** $\ln 2 = 0{,}693$. Sur un an : $69$ points. Sur dix ans : $6{,}9$ points. Sur cinquante ans : $1{,}4$ point.
+
+**Résultat.** Sur un an, la règle ne promet rien. Sur cinquante ans, elle est presque une loi. Les deux camps ont raison, mais ils ne parlent pas de la même **durée**.
+
+::: {.critique titre="Vraie partout, ou vraie dans les tempêtes ?"}
+**Le fait.** McCandless et Weber comparent $110$ pays sur trente ans. Là où la monnaie a grandi plus vite, les prix ont monté plus vite, presque un pour un [@McCandlessWeber1995].
+
+**L'objection.** De Grauwe et Polan reprennent un travail du même genre, avec environ $160$ pays. Ils séparent les pays calmes des autres. Le lien fort vient surtout des pays à **très forte** inflation. Là où les prix montent de moins de dix pour cent par an, il est faible [@DeGrauwePolan2005].
+
+**Ce que l'on comprend.** Quand la monnaie est multipliée par mille, la vitesse et la production n'y peuvent rien. Quand elle monte de $6\,\%$, elles peuvent tout cacher. La proposition le dit : l'erreur ne dépend pas de $\mu$. Une grande hausse la rend petite, en comparaison.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : cinquante-cinq ans {#sec-tq-algerie}
+
+### Deux mille fois plus de monnaie
+
+La Banque mondiale donne la monnaie, la production et les prix de l'Algérie depuis plus de cinquante ans [@WDI2026].
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-tq-longue}
+## De 1970 à 2025
+
+Entre 1970 et 2025, la monnaie est multipliée par $2\,171$, et la production en volume par $5{,}95$. Le PIB valait $1{,}84$ fois la monnaie en 1970, et $1{,}33$ fois en 2025. De combien le prix du PIB a-t-il été multiplié ? Que prédisait la règle sans la vitesse ?
+:::
+
+**Résolution.** Règle : $2\,171/5{,}95 = 365$. Vitesse : $1{,}33/1{,}84 = 0{,}72$. Prix : $365 \times 0{,}72 = 264$. Par an, sur cinquante-cinq ans : la règle donne $11{,}3\,\%$, et l'on a $10{,}7\,\%$.
+
+**Résultat.** Après un demi-siècle de crises, de réformes et de chocs du pétrole, la règle se trompe de **six dixièmes** de point par an (@fig-tq-longue).
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-tq-longue fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.172cm, y=1.72cm, font=\small]
+  \draw[axe] (0,0) -- (57.5,0) node[right] {année}; \draw[axe] (0,0) -- (0,2.85) node[right, xshift=1mm] {multiplié par (1970 = 1)}; \foreach \v/\t in {0/1,1/10,2/100} {\node[left] at (0,\v) {$\t$}; \draw[grisA!25] (0,\v) -- (55,\v);} \foreach \x in {1970,1980,1990,2000,2010,2020} \node[below] at (\x-1970,0) {$\x$};
+  \draw[orangeA, line width=1.6pt] plot coordinates {(0,0.000) (1,0.080) (2,0.089) (3,0.123) (4,0.194) (5,0.290) (6,0.366) (7,0.420) (8,0.495) (9,0.536) (10,0.602) (11,0.656) (12,0.731) (13,0.789) (14,0.834) (15,0.879) (16,0.884) (17,0.942) (18,1.002) (19,1.005) (20,1.048) (21,1.136) (22,1.246) (23,1.286) (24,1.353) (25,1.376) (26,1.418) (27,1.486) (28,1.542) (29,1.585) (30,1.627) (31,1.801) (32,1.851) (33,1.889) (34,1.913) (35,1.938) (36,2.004) (37,2.081) (38,2.134) (39,2.150) (40,2.185) (41,2.251) (42,2.285) (43,2.309) (44,2.350) (45,2.338) (46,2.325) (47,2.353) (48,2.393) (49,2.386) (50,2.439) (51,2.477) (52,2.520) (53,2.528) (54,2.549) (55,2.562)}; \draw[bleuA, line width=1.6pt] plot coordinates {(0,0.000) (1,0.069) (2,0.048) (3,0.088) (4,0.261) (5,0.286) (6,0.331) (7,0.380) (8,0.421) (9,0.478) (10,0.578) (11,0.636) (12,0.645) (13,0.673) (14,0.708) (15,0.730) (16,0.740) (17,0.777) (18,0.814) (19,0.879) (20,0.994) (21,1.181) (22,1.267) (23,1.322) (24,1.433) (25,1.542) (26,1.636) (27,1.665) (28,1.651) (29,1.696) (30,1.785) (31,1.818) (32,1.824) (33,1.861) (34,1.908) (35,1.959) (36,2.004) (37,2.033) (38,2.094) (39,2.061) (40,2.124) (41,2.192) (42,2.225) (43,2.229) (44,2.235) (45,2.213) (46,2.217) (47,2.238) (48,2.264) (49,2.268) (50,2.247) (51,2.311) (52,2.400) (53,2.405) (54,2.419) (55,2.423)}; \draw[tealA, line width=1.6pt] plot coordinates {(0,0.000) (1,0.011) (2,0.027) (3,0.053) (4,0.073) (5,0.107) (6,0.146) (7,0.195) (8,0.266) (9,0.312) (10,0.352) (11,0.411) (12,0.439) (13,0.464) (14,0.498) (15,0.541) (16,0.592) (17,0.623) (18,0.648) (19,0.686) (20,0.753) (21,0.853) (22,0.973) (23,1.054) (24,1.165) (25,1.278) (26,1.352) (27,1.376) (28,1.397) (29,1.409) (30,1.410) (31,1.428) (32,1.434) (33,1.452) (34,1.469) (35,1.475) (36,1.485) (37,1.501) (38,1.522) (39,1.546) (40,1.562) (41,1.582) (42,1.619) (43,1.633) (44,1.645) (45,1.665) (46,1.692) (47,1.716) (48,1.734) (49,1.742) (50,1.753) (51,1.783) (52,1.822) (53,1.860) (54,1.878) (55,1.884)};
+  \node[orangeA!85!black, right] at (55.2,2.62) {monnaie par unité produite}; \node[bleuA, right] at (55.2,2.38) {prix du PIB}; \node[tealA!80!black, right] at (55.2,1.88) {prix du panier};
+\end{tikzpicture}
+```
+
+Chaque trait gris est dix fois plus haut que le précédent. Source : @WDI2026 ; calculs de l'auteur.
+
+:::
+
+Il y a pourtant une surprise. Le prix du **panier** des familles n'a été multiplié que par $77$. Pourquoi trois fois et demie moins ? Le prix du PIB contient celui du pétrole vendu, qui s'est envolé. Le panier contient le pain, le lait et l'énergie, dont l'État tient les prix, et des biens importés. La théorie parle de **tous** les prix. Elle ne dit pas lesquels.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Décennie par décennie
+
+| Par an, en % | 1970–80 | 1980–90 | 1990–2000 | 2000–10 | 2010–25 |
+|:-------------------------|--------:|--------:|--------:|--------:|--------:|
+| Monnaie | $21{,}7$ | $13{,}9$ | $16{,}3$ | $18{,}2$ | $8{,}6$ |
+| Production | $6{,}0$ | $2{,}8$ | $1{,}8$ | $3{,}9$ | $2{,}4$ |
+| **La règle prédit** | $14{,}9$ | $10{,}8$ | $14{,}2$ | $13{,}7$ | $6{,}0$ |
+| Prix du PIB | $14{,}2$ | $10{,}0$ | $20{,}0$ | $8{,}1$ | $4{,}7$ |
+| Prix du panier | $8{,}4$ | $9{,}7$ | $16{,}3$ | $3{,}6$ | $5{,}1$ |
+| Vitesse | $-0{,}6$ | $-0{,}7$ | $+5{,}0$ | $-4{,}9$ | $-1{,}2$ |
+
+: La règle et les prix, de 1970 à 2025. Source : @WDI2026 ; calculs de l'auteur {#tbl-tq-decennies tbl-colwidths="[30,14,14,14,14,14]"}
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-tq-decennies}
+## Deux décennies qui désobéissent
+
+Dans quelles décennies la règle se trompe-t-elle beaucoup ? Dans quel sens ? Que fait la vitesse ? Vérifier la première colonne à la main.
+:::
+
+**Résolution.** $1{,}217/1{,}060 - 1 = 14{,}8\,\%$ ; sans arrondir avant, $14{,}9$. Les prix du PIB montent de $14{,}2$ : écart $0{,}6$. En 1990–2000, les prix montent **plus** que prévu, de six points. En 2000–2010, **moins**, de presque six points.
+
+**Résultat.** Les deux erreurs s'annulent presque. Dans les années 1990, le dinar est dévalué, les prix sont libérés, et l'on se défait vite de ses billets : la vitesse monte. Dans les années 2000, le pétrole remplit les comptes, la confiance revient, et la monnaie **dort** : la vitesse redescend. C'est le @thm-tq-rythme, joué deux fois, dans les deux sens. Une prudence : en 2001, la mesure de la monnaie a changé, et une partie de la hausse des années 2000 vient de là.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Un an, ou dix ans ?
+
+On fait un test simple. Pour chaque durée $n$, on prend toutes les périodes de $n$ années depuis 1969. On compare deux nombres : la hausse de la monnaie moins celle de la production, et la hausse des prix. Vont-elles ensemble ? La **corrélation** répond : $1$ si elles vont parfaitement ensemble, $0$ si elles s'ignorent, $-1$ si elles vont en sens contraire.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-tq-horizon fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.95cm, y=4.1cm, font=\small]
+  \draw[axe] (0,0) -- (10.9,0) node[right] {années}; \draw[axe] (0,0) -- (0,0.88) node[right, xshift=1mm] {corrélation}; \foreach \v/\t in {0.2/{0{,}2},0.4/{0{,}4},0.6/{0{,}6}} {\node[left] at (0,\v) {$\t$}; \draw[grisA!25] (0,\v) -- (10.3,\v);} \foreach \x in {1,2,3,5,8,10} \node[below] at (\x,0) {$\x$};
+  \draw[bleuA, line width=1.7pt] plot[mark=*, mark size=1.8pt] coordinates {(1,0.314) (2,0.407) (3,0.487) (5,0.583) (8,0.618) (10,0.657)}; \draw[tealA, line width=1.7pt] plot[mark=*, mark size=1.8pt] coordinates {(1,0.192) (2,0.215) (3,0.256) (5,0.301) (8,0.357) (10,0.388)};
+  \node[bleuA, above] at (8.6,0.66) {avec le prix du PIB}; \node[tealA!80!black, below] at (8.6,0.34) {avec le prix du panier};
+\end{tikzpicture}
+```
+
+Plus on attend, plus la monnaie et les prix se ressemblent. Source : @WDI2026 ; calculs de l'auteur.
+
+:::
+
+**Lecture.** Sur un an : $0{,}31$ avec le prix du PIB, $0{,}19$ avec le panier. Sur dix ans : $0{,}66$ et $0{,}39$. C'est la @prp-tq-temps, visible à l'œil. *Mathématiques du temps*, chapitre 4, cherchait un lien d'une année à la suivante, et ne trouvait presque rien. Il cherchait trop **court**.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-tq-2025}
+## L'année dernière
+
+En 2025, la monnaie monte de $7{,}0\,\%$ et la production de $3{,}8\,\%$. Que prédit la règle ? Les prix du panier ont monté de $1{,}4\,\%$. Faut-il jeter la règle ?
+:::
+
+**Résolution.** $1{,}070/1{,}038 - 1 = 3{,}1\,\%$. Écart : $1{,}7$ point.
+
+**Résultat.** Non. Sur un an, la @prp-tq-temps permet bien plus. Entre 1970 et 2025, la vitesse algérienne est restée entre $1{,}18$ et $3{,}03$. La règle peut donc se tromper de $94$ points en un an. De moins de deux points par an en cinquante-cinq ans.
+
+::: {.donnees titre="Ce que ces nombres ne disent pas"}
+**Une corrélation n'est pas une cause.** Le pétrole fait monter à la fois la monnaie, par la porte de l'extérieur (chapitre 3), et le prix du PIB. Les deux peuvent aller ensemble sans que l'une fasse l'autre.
+
+**Des périodes qui se chevauchent.** Il n'y a que cinq décennies complètes. Les $47$ périodes de dix ans se ressemblent beaucoup. La figure montre une tendance, non une preuve.
+
+**La rupture de 2001.** La monnaie bondit de $54\,\%$ parce que l'on compte plus de dépôts. Sans les périodes qui la contiennent, les corrélations montent : $0{,}73$ et $0{,}59$ sur dix ans.
+
+**Un panier dont on tient les prix.** Quand l'État fixe le prix du pain, l'inflation se voit ailleurs : dans le budget, dans les files, dans l'autre marché.
+:::
+
+::: {.interpretation}
+**Ce que l'on peut répondre à Lila.** Oui, à la longue, les étiquettes suivent la monnaie. Mais entre-temps, il se passe des choses. On vend plus. On embauche. Les uns gagnent, les autres perdent. Un pays ne vit pas « à la longue ». Il vit entre-temps.
+:::
+
+
+```{=latex}
+\needspace{42\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-tq-code}
+
+Le premier code refait le jeu et l'attente, puis les cinquante-cinq ans. Le second mesure la corrélation pour chaque durée.
+
+### En R
+
+```{r}
+#| label: tq-calculs-r
+c(jeu1 = 300, jeu2 = 600) / 30                   # les deux prix
+c(Nadia = 330, les_autres = 30) / 20             # morceaux
+t <- 1:4; P <- 20 - 10 * 0.5^t
+round(rbind(prix = P, ventes = 600 / P), 1)
+
+d <- read.csv("../code/algerie_monnaie_pib_prix_1964_2025.csv")
+rownames(d) <- d$annee
+fois <- function(x) d["2025", x] / d["1970", x]
+regle <- fois("monnaie") / fois("pib_volume")
+prix <- fois("pib") / fois("pib_volume")
+round(c(monnaie = fois("monnaie"), production = fois("pib_volume"),
+        regle = regle, prix_pib = prix, panier = fois("ipc")), 2)
+round(100 * (c(regle = regle, prix = prix)^(1 / 55) - 1), 1)
+v <- (d$pib / d$monnaie)[d$annee >= 1970]
+round(c(bas = min(v), haut = max(v), marge = log(max(v) / min(v))), 2)
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: tq-horizon-python
+import csv
+from statistics import correlation
+
+f = "../code/algerie_monnaie_pib_prix_1964_2025.csv"
+d = [r for r in csv.DictReader(open(f)) if int(r["annee"]) >= 1969]
+M = [float(r["monnaie"]) for r in d]
+Y = [float(r["pib_volume"]) for r in d]
+panier = [float(r["ipc"]) for r in d]
+pib = [float(r["pib"]) / y for r, y in zip(d, Y)]
+
+def par_an(x, n):
+    """hausse moyenne par an, pour toutes les périodes de n années"""
+    return [(b / a) ** (1 / n) - 1 for a, b in zip(x, x[n:])]
+
+print("durée   prix du PIB   panier")
+for n in (1, 2, 3, 5, 8, 10):
+    regle = [m - y for m, y in zip(par_an(M, n), par_an(Y, n))]
+    c1 = correlation(regle, par_an(pib, n))
+    c2 = correlation(regle, par_an(panier, n))
+    print(f"{n:>5}   {c1:>11.2f}   {c2:>6.2f}")
+```
+
+**Lecture.** Les deux colonnes montent avec la durée. Rien n'a changé dans les données. On a seulement regardé de plus **loin**.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-tq-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Et si tout double ? | $P$ est multiplié par $\lambda$ | l'argent de chacun | @thm-tq-unite |
+| Qui y perd ? | les autres : $\frac{X}{M+X}$ | un seul reçoit | @prp-tq-premier |
+| Que voit-on d'abord ? | $Y_t/Y^{*} = P^{*}/P_t$ | des étiquettes lentes | @prp-tq-attente |
+| À quel rythme ? | $\pi = \frac{1+\mu}{1+g} - 1$ | hausse constante | @thm-tq-rythme |
+| De combien se trompe-t-on ? | $\frac1n \ln\frac{V_{\max}}{V_{\min}}$ | vitesse bornée | @prp-tq-temps |
+
+: Les résultats du chapitre et leurs conditions {#tbl-tq-synthese tbl-colwidths="[27,33,23,17]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Doubler l'argent de chacun ne fait que changer les étiquettes.
+- Si un seul le reçoit, il prend le sucre des autres.
+- D'abord les ventes montent, ensuite les prix.
+- Sur un an, la monnaie n'explique presque rien. Sur cinquante ans, presque tout.
+- En Algérie, de 1970 à 2025, la règle se trompe de six dixièmes de point par an.
+:::
+
+**Retour au problème.** Le jeu est fini. On mange le sucre. Nadia en a seize morceaux et demi, et elle en donne à tout le monde.
+
+Hocine, lui, n'a pas ri. Il tourne un jeton entre ses doigts.
+
+« La troisième partie, dit-il. Celle où Nadia reçoit tout. Ce n'est pas un jeu. »
+
+« Pourquoi ? » demande Lila.
+
+« Parce que je connais quelqu'un qui reçoit toujours le **premier**. Il n'a même pas besoin de demander. Il imprime. »
+
+Lila réfléchit. « L'État ? Mais alors, il pourrait tout acheter ! »
+
+« Il a essayé, dit Hocine. Plusieurs fois. Dans plusieurs pays. »
+
+**Ce qui n'est pas établi.** Celui qui imprime prend une part du sucre. Peut-il prendre **autant** qu'il veut ? S'il imprime deux fois plus, prend-il deux fois plus ? Il existe des pays où l'on a imprimé des billets de cent mille milliards. L'État y était plus pauvre qu'avant. C'est le chapitre 5.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-tq-questions}
+
+1. Un pays enlève trois zéros à tous ses billets, prix et salaires. Que change-t-il ?
+2. La monnaie double, la production double. Que font les prix ?
+3. Pourquoi celui qui reçoit l'argent neuf en dernier y perd-il ?
+4. Les prix montent de $30\,\%$ et la monnaie de $15\,\%$. La théorie est-elle fausse ?
+5. Pourquoi une étude sur trente ans et une étude sur un an peuvent-elles se contredire ?
+6. La monnaie et les prix montent ensemble. Donner deux histoires où la monnaie n'est pas la cause.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Rien de réel, si tout est changé en même temps. Les calculs sont plus courts.
+2. Rien, si la vitesse ne change pas.
+3. Il paie déjà les nouveaux prix, avec un ancien revenu.
+4. Non. La vitesse a pu monter, ou la production baisser. Il faut regarder plus longtemps.
+5. Sur un an, la vitesse cache tout. Sur trente ans, elle s'efface.
+6. Le pétrole monte : il entre des dollars, et le prix du PIB monte. Ou bien les prix montent d'abord, les entreprises empruntent plus, et les banques créent la monnaie.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-tq-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-tq-t1}
+## Tout dépenser
+
+Chaque joueur $i$ a $m_i$ jetons et les dépense tous. L'offre est $S$. Montrer que $P = \sum m_i/S$, et que ce comportement vérifie l'hypothèse du @thm-tq-unite.
+:::
+
+**Solution.** Il achète $m_i/P$. La somme fait $S$ si $P = \sum m_i/S$. Si $m_i$ et $P$ sont multipliés par $\lambda$, $m_i/P$ ne change pas.
+
+::: {#exr-tq-t2}
+## Une dette oubliée
+
+Karim doit $D$ jetons à Hocine. On double l'argent de chacun, mais pas la dette. Qui gagne, et combien, en morceaux de sucre ?
+:::
+
+**Solution.** Le prix passe de $P$ à $2P$. La dette valait $D/P$ morceaux, elle en vaut $D/(2P)$. Karim gagne $D/(2P)$, et Hocine les perd. Le théorème demande que **tout** soit doublé, dettes comprises.
+
+::: {#exr-tq-t3}
+## Rien ne se crée
+
+Dans la @prp-tq-premier, montrer que ce que gagne la première est exactement ce que perdent les autres.
+:::
+
+**Solution.** Elle gagne $\frac{a+X}{M+X} - \frac{a}{M} = \frac{X\,(M-a)}{M\,(M+X)}$. Les autres avaient la part $\frac{M-a}{M}$, et en perdent la proportion $\frac{X}{M+X}$ : le même produit.
+
+::: {#exr-tq-t4}
+## Doubler le cadeau
+
+Montrer que la part prise aux autres, $X/(M + X)$, augmente avec $X$, mais n'atteint jamais $1$. Que gagne-t-on à passer de $X = M$ à $X = 2M$ ?
+:::
+
+**Solution.** $\frac{X}{M+X} = 1 - \frac{M}{M+X}$. Pour $X = M$ : $1/2$. Pour $X = 2M$ : $2/3$. Le second cadeau prend moins que le premier.
+
+::: {#exr-tq-t5}
+## Des marchands prévenus
+
+Que devient la @prp-tq-attente si $\theta = 1$ ? En déduire ce que change une annonce que tout le monde croit.
+:::
+
+**Solution.** $P_1 = P^{*}$ et $Y_1 = Y^{*}$ : aucun effet sur les ventes. Une annonce qui fait changer les étiquettes le jour même retire à la monnaie son effet réel. En 1724, l'annonce n'a pas suffi.
+
+::: {#exr-tq-t6}
+## La demi-attente
+
+Montrer que la moitié de l'écart de prix est rattrapée après $\ln 2/(-\ln(1 - \theta))$ mois.
+:::
+
+**Solution.** On cherche $(1 - \theta)^t = 1/2$, et l'on prend le logarithme.
+
+::: {#exr-tq-t7}
+## Un saut vers le bas
+
+La hausse de la monnaie passe de $\mu'$ à $\mu < \mu'$. Montrer que le niveau des prix fait un saut vers le bas par rapport à l'ancien chemin. Pourquoi une banque centrale peut-elle alors créer un peu de monnaie sans danger ?
+:::
+
+**Solution.** Il est multiplié par $V(\pi)/V(\pi') < 1$. Les gens veulent garder plus de monnaie. Si on la leur donne une fois, le saut n'a pas lieu, et la hausse des prix reste $\pi$.
+
+::: {#exr-tq-t8}
+## La cause à l'envers
+
+Dans un pays, les prix montent de $\pi$ pour une raison étrangère à la monnaie. Les banques prêtent tout ce qu'on leur demande, si bien que $M = P Y/V$, avec $V$ constant. Quelle est la hausse de la monnaie ? Peut-on distinguer ce pays d'un autre, où la monnaie est la cause ?
+:::
+
+**Solution.** $1 + \mu = (1 + \pi)(1 + g)$ : la même égalité. Les deux nombres seuls ne disent rien. Il faut un événement extérieur, comme le décret de 1724.
+
+::: {#exr-tq-t9}
+## L'erreur exacte
+
+Montrer que l'erreur moyenne de la règle sur $n$ années ne dépend que de la vitesse au début et à la fin. Quand est-elle nulle ?
+:::
+
+**Solution.** Elle vaut $\frac1n \ln\frac{V_n}{V_0}$, d'après la preuve de la @prp-tq-temps. Elle est nulle si la vitesse revient à son point de départ, quoi qu'elle ait fait entre-temps.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-tq-n1}
+## Un prix
+
+$M = 500$, $V = 4$, $Y = 100$. Calculer $P$.
+:::
+
+**Solution.** $20$.
+
+::: {#exr-tq-n2}
+## La règle
+
+La monnaie monte de $12\,\%$, la production de $4\,\%$, la vitesse ne bouge pas. De combien montent les prix ?
+:::
+
+**Solution.** $1{,}12/1{,}04 - 1 = 7{,}7\,\%$.
+
+::: {#exr-tq-n3}
+## Une vitesse qui baisse
+
+Mêmes nombres, mais la vitesse baisse de $5\,\%$.
+:::
+
+**Solution.** $1{,}12 \times 0{,}95/1{,}04 - 1 = 2{,}3\,\%$.
+
+::: {#exr-tq-n4}
+## Un cadeau de cinquante
+
+$M = 200$. Une personne a $20$, et en reçoit $50$ de plus. Quelle part achète-t-elle avant, et après ? Que perdent les autres ?
+:::
+
+**Solution.** $10\,\%$, puis $70/250 = 28\,\%$. Les autres perdent $50/250 = 20\,\%$ de leurs achats.
+
+::: {#exr-tq-n5}
+## Trois mois d'attente
+
+$P_0 = 10$, $P^{*} = 20$, $\theta = 30\,\%$. Quel est le prix après trois mois ?
+:::
+
+**Solution.** $20 - 10 \times 0{,}7^3 = 16{,}6$.
+
+::: {#exr-tq-n6}
+## La moitié du chemin
+
+Avec $\theta = 30\,\%$, combien de mois pour rattraper la moitié de l'écart ?
+:::
+
+**Solution.** $0{,}693/0{,}357 = 1{,}9$ mois.
+
+::: {#exr-tq-n7}
+## Vingt pour cent de monnaie
+
+$\mu = 20\,\%$, $g = 5\,\%$. Quelle hausse des prix, quand elle est constante ? Et si la vitesse passe de $2$ à $2{,}5$ en route ?
+:::
+
+**Solution.** $1{,}20/1{,}05 - 1 = 14{,}3\,\%$ par an. Plus un saut de $25\,\%$, une fois.
+
+::: {#exr-tq-n8}
+## L'erreur permise
+
+La vitesse reste entre $1{,}5$ et $2{,}5$. De combien la règle peut-elle se tromper, par an, sur cinq ans ? sur vingt-cinq ans ?
+:::
+
+**Solution.** $\ln(2{,}5/1{,}5) = 0{,}511$. Sur cinq ans : $10{,}2$ points. Sur vingt-cinq : $2{,}0$.
+
+::: {#exr-tq-n9}
+## Les années 1980
+
+Avec le @tbl-tq-decennies, refaire le calcul de la règle pour 1980–90. Quel est l'écart avec le prix du PIB ? avec le panier ?
+:::
+
+**Solution.** $1{,}139/1{,}028 - 1 = 10{,}8\,\%$. Écarts : $0{,}8$ et $1{,}1$ point.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-tq-s1}
+## Sujet A : une île et ses poissons
+
+(Nombres fictifs.) Une île a $M = 400$ pièces, $V = 2$, et pêche $Y = 80$ poissons.
+
+1. Calculer le prix d'un poisson.
+2. On ajoute $100$ pièces, données au seul chef, qui en avait $40$. Quel est le nouveau prix ? Quelle part de la pêche achète-t-il avant, et après ?
+3. Les marchands rattrapent $40\,\%$ de l'écart chaque mois. Quel est le prix après deux mois ? Combien de poissons demande-t-on ?
+4. L'île crée ensuite $10\,\%$ de pièces par an, et pêche $2\,\%$ de plus par an. Quelle est la hausse des prix à la longue ?
+5. Démontrer le théorème « Doubler, c'est renommer ».
+:::
+
+**Solution.**
+
+1. $400 \times 2/80 = 10$.
+2. $500 \times 2/80 = 12{,}5$. De $10\,\%$ à $140/500 = 28\,\%$.
+3. $12{,}5 - 2{,}5 \times 0{,}36 = 11{,}6$. On demande $1\,000/11{,}6 = 86$ poissons.
+4. $1{,}10/1{,}02 - 1 = 7{,}8\,\%$.
+5. C'est la preuve du @thm-tq-unite.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-tq-s2}
+## Sujet B : commenter quatre phrases
+
+Quatre phrases, notées de a à d. Phrase a : « $M V = P Y$ prouve que la monnaie fait les prix. » Phrase b : « En 2025, la monnaie algérienne a monté de $7\,\%$ et les prix de $1{,}4\,\%$ : la théorie est fausse. » Phrase c : « L'inflation prend la même chose à tout le monde. » Phrase d : « Créer de la monnaie ne sert jamais à rien. »
+
+1. Quel mot de la phrase a est de trop ?
+2. Répondre à la phrase b avec la @prp-tq-temps.
+3. Réfuter la phrase c avec le jeu de Lila.
+4. Nuancer la phrase d : pendant combien de temps ?
+5. Démontrer le théorème « La vitesse change le niveau, pas le rythme ».
+:::
+
+**Solution.**
+
+1. « Prouve ». C'est une définition de $V$. Elle ne dit pas qui commence.
+2. Il manque la production, qui a monté de $3{,}8\,\%$. Et sur un an, la vitesse peut tout cacher.
+3. Quand Nadia reçoit tout, elle a $16{,}5$ morceaux, et les autres perdent la moitié.
+4. Tant que les étiquettes n'ont pas suivi, les ventes montent. Elle ne sert plus à rien **ensuite**.
+5. C'est la preuve du @thm-tq-rythme.
