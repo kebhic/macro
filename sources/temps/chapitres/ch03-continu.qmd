@@ -1,0 +1,884 @@
+# Équations différentielles {#sec-ed}
+
+::: {.epigraphe}
+« L'horloge avance par petits coups. Le café, lui, ne l'écoute pas. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le café de Karim {#ouverture-ed .unnumbered}
+
+Karim pose son café sur le comptoir. Il est à $90$ degrés. La pièce est à $20$. Un client arrive, puis un autre.
+
+Lila a neuf ans, et un thermomètre neuf. « Chaque minute, dit-elle, l'écart avec la pièce baisse de dix pour cent. Dans dix minutes, il sera à $44{,}4$ degrés. »
+
+Nadia refait le calcul, mais toutes les trente secondes : cinq pour cent à chaque fois. Elle trouve $45{,}1$.
+
+Yamina passe par là. « Et toutes les secondes ? » Elles essaient : $45{,}7$.
+
+Karim soupire. « Trois femmes, trois températures. Et moi, j'ai un café froid. »
+
+> **Si l'on regarde de plus en plus souvent, finit-on par tomber d'accord ?**
+
+La réponse courte : oui. Les nombres se serrent, et s'arrêtent sur $45{,}75$. À cette limite, il n'y a plus de pas, plus de minutes. Il n'y a qu'une **vitesse**. Ce chapitre passe de « combien demain ? » à « à quelle vitesse maintenant ? ». On y gagne une formule plus belle. On y perd quelque chose aussi : la toile d'araignée du chapitre 1 va disparaître sous nos yeux.
+
+::: {.enonce titre="Le fil rouge"}
+**Le café.** $90$ degrés au départ, $20$ dans la pièce. La vitesse de refroidissement est $0{,}1$ fois l'écart, par minute.
+
+**Les oignons.** Le marché « fou » du chapitre 1 : les familles achètent $176 - p$, les fermiers offrent $1{,}2\,p$.
+
+**La rumeur.** « Samia vend ses oignons à moitié prix. » Le village compte $1\,000$ personnes. Ce matin, $10$ le savent.
+
+Ces nombres sont **fictifs**. La @sec-ed-algerie emploie la population de l'Algérie, de 1960 à 2024.
+:::
+
+**Ce que l'on sait déjà.** Au chapitre 1, l'écart au point fixe est multiplié par $a$ à chaque pas, et l'on revient si $a$ est entre $-1$ et $1$. *Macroéconomie 3* a déjà employé une dérivée par rapport au temps, sans s'arrêter. Ici, on s'arrête.
+
+**Les moyens du chapitre.** La dérivée, l'exponentielle, une intégrale.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-ed-carte donne le plan.
+
+::: {#fig-ed-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faMugHot\\[2pt]
+        \textbf{\ref*{sec-ed-limite} La limite}\\ des pas de plus\\ en plus petits};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faTachometer*\\[2pt]
+        \textbf{\ref*{sec-ed-vitesse} La vitesse}\\ une formule,\\ une condition};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faBan\\[2pt]
+        \textbf{\ref*{sec-ed-danse} Sans danse}\\ où est passée\\ la toile ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faBullhorn\\[2pt]
+        \textbf{\ref*{sec-ed-logistique} La rumeur}\\ une courbe\\ en S};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faSearch\\[2pt]
+        \textbf{\ref*{sec-ed-plafond} Le plafond}\\ une prévision\\ célèbre et fausse};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-ed-algerie} Algérie}\\ combien\\ serons-nous ?};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-ed-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-ed-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'un café à un pays.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1683" lieu="Bâle"}
+Jacques Bernoulli se demande ce que devient une dette quand les intérêts tombent **sans arrêt**. Il cherche une limite, et la trouve entre $2$ et $3$ [@MacTutorE]. On l'appellera $e$.
+:::
+
+::: {.jalon an="1701" lieu="Londres"}
+Isaac Newton publie, sans signer, une échelle de la chaleur. Un corps perd sa chaleur d'autant plus vite que l'**écart** est grand [@Newton1701].
+:::
+
+::: {.jalon an="1768" lieu="Saint-Pétersbourg"}
+Leonhard Euler fait le chemin inverse : pour calculer une courbe, il avance par **petits pas** [@Euler1768]. Les ordinateurs font encore comme lui.
+:::
+
+::: {.jalon an="1838" lieu="Bruxelles"}
+Pierre-François Verhulst écrit qu'une population freine d'elle-même. Il trouve la **courbe en S** [@Verhulst1838].
+:::
+
+::: {.jalon an="1920" lieu="Baltimore"}
+Raymond Pearl et Lowell Reed la retrouvent, et annoncent un **plafond** à la population des États-Unis [@PearlReed1920].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## La limite : des pas de plus en plus petits {#sec-ed-limite}
+
+### Couper la minute
+
+On note $x$ l'écart entre le café et la pièce. Il vaut $70$ au départ. Avec un pas de $h$ minutes, on enlève $0{,}1 \times h$ de l'écart à chaque pas. En dix minutes, il y a $10/h$ pas :
+$$x(10) = 70 \times (1 - 0{,}1\,h)^{10/h} .$$
+
+| On regarde toutes les... | Nombre de pas | Ce qui reste de l'écart | Température |
+|:--|--:|--:|--:|
+| cinq minutes | $2$ | $0{,}2500$ | $37{,}5$ |
+| minutes | $10$ | $0{,}3487$ | $44{,}4$ |
+| trente secondes | $20$ | $0{,}3585$ | $45{,}1$ |
+| secondes | $600$ | $0{,}3676$ | $45{,}7$ |
+| sans arrêt | infini | $0{,}3679$ | $45{,}75$ |
+
+: Le café après dix minutes {#tbl-ed-cafe tbl-colwidths="[34,18,28,20]"}
+
+La dernière ligne n'est pas une mesure. C'est une **limite**. Il faut la démontrer.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-ed-limite}
+## Des pas sans fin
+
+Pour tout nombre $x$, quand $n$ tend vers l'infini,
+$$\Bigl(1 + \frac{x}{n}\Bigr)^n \longrightarrow e^x .$$
+:::
+
+::: {.proof}
+Si $x = 0$, il n'y a rien à faire. Sinon, on prend $n$ assez grand pour que $1 + x/n$ soit positif, et l'on passe au logarithme :
+$$n\,\ln\Bigl(1 + \frac{x}{n}\Bigr) = x \times \frac{\ln(1 + x/n)}{x/n} .$$
+La fraction est le taux de variation du logarithme au point $1$. Quand $x/n$ tend vers $0$, elle tend vers la dérivée du logarithme en $1$, qui vaut $1$. Le tout tend donc vers $x$. On revient par l'exponentielle.
+:::
+
+Pour le café, $x = -1$ : la limite est $e^{-1} = 0{,}3679$. Pour Bernoulli, $x = 1$ : un dinar placé à $100\,\%$ par an, avec des intérêts versés à chaque instant, devient $2{,}718$ dinars. Pas l'infini. C'était sa surprise.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-ed-cafe fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.33cm, y=0.055cm, font=\small]
+  \foreach \v in {20,40,60,80} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (30,\v); \node[left] at (0,\v) {$\v$};}
+  \draw[axe] (0,10) -- (0,98) node[right, xshift=1mm] {température}; \draw[orA, line width=1.1pt] (0,20) -- (30,20); \node[orA, below] at (20,20) {la pièce};
+  \foreach \x in {5,10,15,20,25,30} \node[below] at (\x,10) {$\x$}; \node[right] at (30.8,8) {min};
+  \draw[orangeA, line width=1.1pt] (0.000,90.000) -- (5.000,55.000) -- (10.000,37.500) -- (15.000,28.750) -- (20.000,24.375) -- (25.000,22.188) -- (30.000,21.094); \foreach \x/\y in {0/90.00,5/55.00,10/37.50,15/28.75,20/24.38,25/22.19,30/21.09} \fill[orangeA] (\x,\y) circle (1.8pt);
+  \draw[bleuA, line width=1.6pt] plot[smooth] coordinates {(0.00,90.00) (2.00,77.31) (4.00,66.92) (6.00,58.42) (8.00,51.45) (10.00,45.75) (12.00,41.08) (14.00,37.26) (16.00,34.13) (18.00,31.57) (20.00,29.47) (22.00,27.76) (24.00,26.35) (26.00,25.20) (28.00,24.26) (30.00,23.49)};
+  \node[bleuA, right] at (6.2,62) {sans arrêt}; \node[orangeA, right] at (0.2,30) {toutes les cinq minutes};
+\end{tikzpicture}
+```
+
+Le café, vu de deux façons. En orange, on regarde toutes les cinq minutes. En bleu, on ne quitte pas la tasse des yeux.
+
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## La vitesse : une formule, une condition {#sec-ed-vitesse}
+
+### Écrire « maintenant »
+
+Avec un pas $h$, on avait $x(t + h) = x(t) - 0{,}1\,h\,x(t)$. On met la différence à gauche, et l'on divise par $h$ :
+$$\frac{x(t + h) - x(t)}{h} = -0{,}1\,x(t) .$$
+Quand $h$ tend vers $0$, le membre de gauche devient la **dérivée** : la vitesse de $x$ à l'instant $t$. On la note $\dot x$.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#def-ed-equation}
+## Équation différentielle linéaire
+
+C'est une règle de la forme $\dot x = a\,x + b$. Elle donne la **vitesse** de $x$ à chaque instant, quand on connaît $x$. Il faut aussi un départ, $x(0) = x_0$.
+:::
+
+Attention : la lettre $a$ a changé de sens. Au chapitre 1, $a$ disait ce que l'on **garde**. Ici, $a$ dit à quelle vitesse on **change**.
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+::: {#thm-ed-solution}
+## La formule, en temps continu
+
+Si $a \neq 0$, le point fixe est $x^* = -\dfrac{b}{a}$, et la seule solution est
+$$x(t) = x^* + e^{a\,t}\,(x_0 - x^*) .$$
+On revient au point fixe, d'où que l'on parte, si et seulement si $a < 0$. La demi-vie de l'écart est alors $\dfrac{\ln 2}{-a}$.
+:::
+
+::: {.proof}
+*Point fixe.* La vitesse est nulle : $a\,x^* + b = 0$.
+
+*Solution.* On suit l'écart $z = x - x^*$. Sa vitesse est $\dot z = a\,x + b = a\,(x - x^*) = a\,z$. On regarde le produit $w = z\,e^{-a t}$. Sa dérivée est $\dot z\,e^{-a t} - a\,z\,e^{-a t} = 0$. Il est donc **constant**, égal à $z(0)$. On trouve $z = z(0)\,e^{a t}$, et rien d'autre n'est possible.
+
+*Retour.* $e^{a t}$ tend vers $0$ si et seulement si $a < 0$. La demi-vie est la solution de $e^{a T} = \tfrac12$.
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-ed-cafe}
+## Boire à temps
+
+(Le fil rouge.) Karim aime son café à $60$ degrés. Quand doit-il le boire ? Quelle est la demi-vie de l'écart ?
+:::
+
+**Résolution.** $T(t) = 20 + 70\,e^{-0{,}1 t}$. On veut $70\,e^{-0{,}1 t} = 40$ : $t = 10\,\ln(70/40) = 5{,}6$ minutes. Demi-vie : $\ln 2/0{,}1 = 6{,}9$ minutes.
+
+**Résultat.** Il a cinq minutes et demie. Au chapitre 1, avec un pas d'une minute, la demi-vie du même café était de $6{,}6$ minutes. Les deux nombres sont voisins, sans être égaux : perdre $10\,\%$ **par minute**, et perdre à la **vitesse** de $10\,\%$, ce n'est pas la même chose.
+
+### Le dictionnaire
+
+Comment passer d'un monde à l'autre sans se tromper ? On compare ce qui reste de l'écart après un pas.
+
+| | Pas à pas (chapitre 1) | Sans arrêt (ici) |
+|:--|:--|:--|
+| La règle | $u_{t+1} = a_d\,u_t + b$ | $\dot x = a\,x + b$ |
+| L'écart après un temps $t$ | $a_d^{\,t}$ | $e^{a\,t}$ |
+| On revient si | $-1 < a_d < 1$ | $a < 0$ |
+| On danse si | $a_d < 0$ | jamais |
+| Le même chemin si | $a_d = e^{a}$ | $a = \ln a_d$ |
+
+: Deux façons d'écrire le temps {#tbl-ed-dico tbl-colwidths="[28,36,36]"}
+
+La dernière ligne cache un secret. Un logarithme n'existe que si $a_d$ est **positif**. Les récurrences qui dansent, celles où $a_d < 0$, n'ont donc **aucune** traduction. Où sont-elles passées ?
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Sans danse : où est passée la toile ? {#sec-ed-danse}
+
+### Une seule route
+
+Une équation peut être bien plus tordue qu'une droite. Pourtant, il y a une chose qu'elle ne saura jamais faire.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-ed-danse}
+## Pas de retour en arrière
+
+On suppose que $x$ suit $\dot x = f(x)$, où $f$ est continue. Alors $x$ ne change jamais de sens : il monte toujours, ou descend toujours, au sens large. En particulier, il ne fait **ni vague, ni toile**.
+:::
+
+::: {.proof}
+Supposons que $x$ prenne deux fois la même valeur, aux instants $s < t$. On note $F$ une primitive de $f$. Alors
+$$\int_s^t \dot x(u)^2\,du = \int_s^t f\bigl(x(u)\bigr)\,\dot x(u)\,du = F\bigl(x(t)\bigr) - F\bigl(x(s)\bigr) = 0 .$$
+Un carré n'est jamais négatif. Si son intégrale est nulle, il est nul partout : entre $s$ et $t$, $x$ n'a pas bougé. Or une courbe continue qui changerait de sens prendrait deux fois une même valeur, en bougeant entre les deux. C'est impossible.
+:::
+
+L'idée est simple. La vitesse ne dépend que de l'**endroit**. Si l'on est passé par ici en montant, alors ici, on monte. On ne peut donc pas y repasser en descendant.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### Le marché fou devient sage
+
+Au chapitre 1, le marché de Samia s'affolait. Les fermiers plantaient d'après le prix d'hier, et l'on tournait autour de $80$, de plus en plus loin. Changeons une seule chose : le prix bouge **sans arrêt**, et monte quand il manque des oignons.
+
+::: {#exm-ed-marche}
+## Les mêmes oignons
+
+(Le fil rouge.) Les familles achètent $176 - p$. Les fermiers offrent $1{,}2\,p$, tout de suite. Le prix monte à la vitesse $0{,}5$ fois ce qui manque. Trouver son chemin, en partant de $90$.
+:::
+
+**Résolution.** $\dot p = 0{,}5\,(176 - p - 1{,}2\,p) = 88 - 1{,}1\,p$. Point fixe : $88/1{,}1 = 80$. Donc $p(t) = 80 + 10\,e^{-1{,}1 t}$.
+
+**Résultat.** Le prix descend tranquillement de $90$ à $80$. Les mêmes familles, les mêmes fermiers, le même équilibre. Le marché n'était pas fou. Il était **en retard**. Ce qui fait danser les oignons, c'est la saison qui sépare la décision de la récolte.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#prp-ed-euler}
+## La toile est dans le pas
+
+On suit $\dot x = -k\,x$, avec $k > 0$, par la méthode d'Euler : $x_{n+1} = x_n - k\,h\,x_n$, avec un pas $h$. Alors
+
+1. si $h < 1/k$, on descend tout droit, comme la vraie courbe ;
+2. si $1/k < h < 2/k$, on danse, et l'on revient ;
+3. si $h > 2/k$, on danse, et l'on s'envole.
+:::
+
+::: {.proof}
+On a $x_{n+1} = (1 - k\,h)\,x_n$ : c'est une récurrence du chapitre 1, avec $a_d = 1 - k\,h$. On compare $a_d$ à $0$, puis à $-1$.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-ed-euler fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[shift={(0.0,0)}]
+    \draw[axe] (0,-1.5) -- (0,1.7); \draw[orA, line width=1.1pt] (0,0) -- (4.1,0); \node at (2.0,2.15) {$h = 0{,}5$ : on descend};
+    \draw[bleuA!45, line width=1.2pt] plot[smooth] coordinates {(0.00,1.20) (0.22,0.73) (0.44,0.44) (0.66,0.27) (0.88,0.16) (1.10,0.10) (1.32,0.06) (1.54,0.04) (1.76,0.02) (1.98,0.01) (2.20,0.01) (2.42,0.00) (2.64,0.00) (2.86,0.00) (3.08,0.00) (3.30,0.00) (3.52,0.00) (3.74,0.00) (3.96,0.00)};
+    \draw[orangeA, line width=1pt] (0.000,1.200) -- (0.220,0.600) -- (0.440,0.300) -- (0.660,0.150) -- (0.880,0.075) -- (1.100,0.037) -- (1.320,0.019) -- (1.540,0.009) -- (1.760,0.005) -- (1.980,0.002) -- (2.200,0.001) -- (2.420,0.001) -- (2.640,0.000) -- (2.860,0.000) -- (3.080,0.000) -- (3.300,0.000) -- (3.520,0.000) -- (3.740,0.000) -- (3.960,0.000); \foreach \x/\y in {0.000/1.200,0.220/0.600,0.440/0.300,0.660/0.150,0.880/0.075,1.100/0.037,1.320/0.019,1.540/0.009,1.760/0.005,1.980/0.002,2.200/0.001,2.420/0.001,2.640/0.000,2.860/0.000,3.080/0.000,3.300/0.000,3.520/0.000,3.740/0.000,3.960/0.000} \fill[orangeA] (\x,\y) circle (1.7pt);
+  \end{scope}
+  \begin{scope}[shift={(4.9,0)}]
+    \draw[axe] (0,-1.5) -- (0,1.7); \draw[orA, line width=1.1pt] (0,0) -- (4.1,0); \node at (2.0,2.15) {$h = 1{,}5$ : on danse};
+    \draw[bleuA!45, line width=1.2pt] plot[smooth] coordinates {(0.00,1.20) (0.22,0.73) (0.44,0.44) (0.66,0.27) (0.88,0.16) (1.10,0.10) (1.32,0.06) (1.54,0.04) (1.76,0.02) (1.98,0.01) (2.20,0.01) (2.42,0.00) (2.64,0.00) (2.86,0.00) (3.08,0.00) (3.30,0.00) (3.52,0.00) (3.74,0.00) (3.96,0.00)};
+    \draw[orangeA, line width=1pt] (0.000,1.200) -- (0.660,-0.600) -- (1.320,0.300) -- (1.980,-0.150) -- (2.640,0.075) -- (3.300,-0.037) -- (3.960,0.019); \foreach \x/\y in {0.000/1.200,0.660/-0.600,1.320/0.300,1.980/-0.150,2.640/0.075,3.300/-0.037,3.960/0.019} \fill[orangeA] (\x,\y) circle (1.7pt);
+  \end{scope}
+  \begin{scope}[shift={(9.8,0)}]
+    \draw[axe] (0,-1.5) -- (0,1.7); \draw[orA, line width=1.1pt] (0,0) -- (4.1,0); \node at (2.0,2.15) {$h = 2{,}2$ : on s'envole};
+    \draw[bleuA!45, line width=1.2pt] plot[smooth] coordinates {(0.00,0.48) (0.22,0.29) (0.44,0.18) (0.66,0.11) (0.88,0.06) (1.10,0.04) (1.32,0.02) (1.54,0.01) (1.76,0.01) (1.98,0.01) (2.20,0.00) (2.42,0.00) (2.64,0.00) (2.86,0.00) (3.08,0.00) (3.30,0.00) (3.52,0.00) (3.74,0.00) (3.96,0.00)};
+    \draw[orangeA, line width=1pt] (0.000,0.480) -- (0.968,-0.576) -- (1.936,0.691) -- (2.904,-0.829) -- (3.872,0.995); \foreach \x/\y in {0.000/0.480,0.968/-0.576,1.936/0.691,2.904/-0.829,3.872/0.995} \fill[orangeA] (\x,\y) circle (1.7pt);
+  \end{scope}
+\end{tikzpicture}
+```
+
+La même équation, $\dot x = -x$, avec trois pas. En bleu pâle, la vraie courbe. En orange, ce que l'on calcule.
+
+:::
+
+::: {.interpretation}
+**Pour celui qui calcule.** Si votre programme danse, ce n'est pas toujours l'économie qui danse. C'est peut-être votre pas. Divisez-le par deux, et regardez.
+
+**Pour celui qui décide.** Une correction **trop forte et trop tardive** fabrique la danse qu'elle voulait éteindre. Une banque centrale qui réagit une fois par an, et très fort, ressemble à la troisième figure. La même réaction, étalée, ressemble à la première.
+
+**Ce que cela ne dit pas.** Le retard des oignons est réel. On ne peut pas récolter à chaque instant. Écrire une équation continue ne supprime pas la saison : cela l'**oublie**. Le bon outil est celui qui a le même temps que la chose.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## La rumeur : une courbe en S {#sec-ed-logistique}
+
+### Quand il ne reste plus personne à prévenir
+
+Dix personnes savent. Chacune le dit à une autre tous les deux jours : la nouvelle grandit à la vitesse de $50\,\%$ par jour. Mais bientôt, on raconte à des gens qui savent déjà. La rumeur **freine**, parce qu'elle a réussi.
+
+On note $P$ le nombre de gens qui savent, et $K$ la taille du village. La part de ceux qui ignorent est $1 - P/K$. La vitesse devient
+$$\dot P = r\,P\,\Bigl(1 - \frac{P}{K}\Bigr) .$$
+C'est l'équation de Verhulst. On l'appelle **logistique**.
+
+```{=latex}
+\needspace{27\baselineskip}
+```
+
+::: {#prp-ed-logistique}
+## La courbe en S
+
+Si $0 < P_0 < K$, la solution est
+$$P(t) = \frac{K}{1 + C\,e^{-r t}}, \qquad C = \frac{K - P_0}{P_0} .$$
+Elle monte toujours, tend vers $K$, et sa vitesse est la plus grande quand $P = K/2$.
+:::
+
+::: {.proof}
+Cette équation n'est pas linéaire. Mais son **inverse** l'est. On pose $y = 1/P$. Alors
+$$\dot y = -\frac{\dot P}{P^2} = -r\,\Bigl(\frac{1}{P} - \frac{1}{K}\Bigr) = -r\,y + \frac{r}{K} .$$
+C'est une équation du @thm-ed-solution. Son point fixe est $1/K$, donc $y = \frac1K + e^{-r t}\bigl(\frac{1}{P_0} - \frac1K\bigr)$. On prend l'inverse, et l'on multiplie le haut et le bas par $K$. Comme $C > 0$, le bas diminue vers $1$ : $P$ monte vers $K$. Enfin, $r\,P\,(1 - P/K)$ est une parabole en $P$, nulle en $0$ et en $K$ : son sommet est au milieu.
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-ed-rumeur}
+## Les oignons à moitié prix
+
+(Le fil rouge.) $K = 1\,000$, $P_0 = 10$, $r = 0{,}5$ par jour. Combien de gens savent après cinq jours ? Quand la moitié du village sait-elle ?
+:::
+
+**Résolution.** $C = 990/10 = 99$. $P(5) = 1\,000/(1 + 99\,e^{-2{,}5}) = 110$. La moitié : $99\,e^{-0{,}5 t} = 1$, donc $t = 2\,\ln 99 = 9{,}2$ jours.
+
+**Résultat.** Après cinq jours, un habitant sur dix. Neuf jours, la moitié. Quinze jours, presque tous. Au début, personne ne remarque rien. Au milieu, tout le monde en parle. À la fin, c'est fini avant que l'on s'en rende compte.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-ed-rumeur fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.50cm, y=0.0045cm, font=\small]
+  \foreach \v in {250,500,750} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (20,\v); \node[left] at (0,\v) {$\v$};}
+  \draw[orA, line width=1.1pt, dashed] (0,1000) -- (20,1000); \node[left] at (0,1000) {$1\,000$}; \draw[axe] (0,0) -- (21,0) node[below, xshift=-2mm] {jours}; \draw[axe] (0,0) -- (0,1120);
+  \foreach \x in {5,10,15} \node[below] at (\x,0) {$\x$};
+  \draw[bleuA, line width=1.6pt] plot[smooth] coordinates {(0.00,10.00) (1.00,16.38) (2.00,26.72) (3.00,43.31) (4.00,69.45) (5.00,109.57) (6.00,168.66) (7.00,250.66) (8.00,355.46) (9.00,476.24) (10.00,599.86) (11.00,711.95) (12.00,802.96) (13.00,870.44) (14.00,917.20) (15.00,948.09) (16.00,967.86) (17.00,980.25) (18.00,987.93) (19.00,992.64) (20.00,995.53)};
+  \fill[orangeA] (9.19,500) circle (2.2pt); \node[orangeA, right] at (9.6,480) {le plus vite, à la moitié}; \node[right] at (0.4,190) {on accélère}; \node[left] at (11.6,880) {on freine};
+\end{tikzpicture}
+```
+
+Une rumeur dans un village de $1\,000$ personnes.
+
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.portrait nom="Pierre-François Verhulst" dates="1804–1849" lieux="Bruxelles, Gand, Rome" initiales="PV" image="images/portraits/verhulst.jpg" index="Verhulst, Pierre-François"}
+**L'élève de Quetelet.** Pierre-François Verhulst naît à Bruxelles, dans une famille riche. Au lycée, son professeur de mathématiques est Adolphe Quetelet, le grand statisticien. Il devient docteur à Gand, à vingt ans.
+
+**Renvoyé de Rome.** En 1830, il part à Rome pour soigner sa santé. Il en profite pour écrire un projet de constitution pour les États du pape. On lui demande de quitter la ville.
+
+**L'École militaire.** De retour, il enseigne l'analyse aux officiers du jeune royaume de Belgique.
+
+**La courbe.** Malthus disait qu'une population grandit comme des intérêts composés. Verhulst répond qu'elle se freine elle-même. Il écrit son équation en 1838, et lui donne en 1845 le nom de **logistique**.
+
+**L'oubli.** Il annonce une limite pour la Belgique : $9\,400\,000$ habitants. Elle sera dépassée dans les années 1960. Malade depuis longtemps, il meurt à quarante-quatre ans. On oublie sa courbe pendant soixante-dix ans.
+
+**Lien avec le chapitre.** La @prp-ed-logistique est la sienne.
+
+::: {.plusloin}
+Voir @Verhulst1838 et @Verhulst1845 ; sur sa vie, @MacTutorVerhulst.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Le plafond : une prévision célèbre {#sec-ed-plafond}
+
+### Une courbe trop belle
+
+::: {.critique titre="197 millions d'Américains, pas un de plus"}
+**L'histoire.** En 1920, Raymond Pearl et Lowell Reed prennent les recensements des États-Unis, de 1790 à 1910. Ils cherchent la courbe en S qui passe par les points. Elle passe **merveilleusement**. Ils lisent le plafond : $197$ millions d'habitants.
+
+**La suite.** Le pays dépasse ce nombre à la fin des années 1960. En 2020, il compte environ $330$ millions d'habitants.
+
+**Pourquoi l'erreur ?** Tant que l'on est au début du S, la courbe ressemble à une exponentielle. Le plafond ne se voit pas encore. On le devine à un tout petit ralentissement. Une guerre, une crise, une vague d'émigration font le même ralentissement.
+
+**Le mot de trop.** Pearl parlait d'une **loi**. Mais une courbe qui passe par des points n'est pas une loi. Beaucoup d'autres courbes passent par les mêmes points, et ne vont pas au même endroit.
+
+**Ce que l'on peut garder.** La courbe en S décrit bien une chose dont on connaît d'avance la limite : un village de mille personnes, un marché de téléphones. Pour un pays, $K$ n'est pas une donnée. C'est un **souhait** du modèle.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="Et si la population ne s'arrêtait pas au plafond ?"}
+**L'habitude.** Dans presque tous les modèles, la population grandit, ou se stabilise. La courbe en S finit à plat.
+
+**Le fait.** Dans beaucoup de pays riches, les femmes ont moins de deux enfants. À la longue, la population ne se stabilise pas. Elle **baisse**.
+
+**L'idée.** En 2022, Charles Jones se demande ce que devient alors la croissance. Dans ses modèles, ce sont les gens qui trouvent les idées. Moins de gens, moins d'idées nouvelles.
+
+**Ce qu'il trouve.** Si la population baisse sans fin, le niveau de vie finit par s'arrêter de monter, pour des gens de moins en moins nombreux. Il appelle cela la « planète vide ».
+
+**Ce qui se discute.** Les machines pourraient trouver des idées à notre place. Et la fécondité peut remonter. Personne ne le sait.
+
+::: {.plusloin}
+Voir @Jones2022.
+:::
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : combien serons-nous ? {#sec-ed-algerie}
+
+### Refaire la faute de Pearl, exprès
+
+La population de l'Algérie est passée de $11{,}4$ millions en 1960 à $46{,}8$ millions en 2024 [@WDI2026]. Elle a l'air de freiner. Vers quel nombre va-t-elle ?
+
+Nous allons répondre six fois. À chaque fois, nous faisons semblant d'être à une date passée. Nous ne regardons que les données connues ce jour-là, et nous cherchons la meilleure courbe en S.
+
+::: {#exm-ed-plafonds}
+## Six plafonds
+
+On ajuste $P(t) = K/(1 + C\,e^{-r t})$ par les moindres carrés, de 1960 à la date choisie. Lire le plafond $K$.
+:::
+
+**Résolution.**
+
+| On s'arrête en | Plafond $K$, en millions | Ce que la courbe prévoit pour 2024 |
+|:--|--:|--:|
+| 1995 | aucun | $66{,}7$ |
+| 2000 | $96$ | $51{,}4$ |
+| 2005 | $58$ | $43{,}8$ |
+| 2010 | $53$ | $42{,}4$ |
+| 2015 | $57$ | $43{,}5$ |
+| 2024 | $72$ | $46{,}1$ |
+| **La réalité en 2024** | **?** | $\mathbf{46{,}8}$ |
+
+: Le plafond de l'Algérie, selon la date où on le calcule {#tbl-ed-plafonds tbl-colwidths="[34,30,36]"}
+
+**Résultat.** Avec les données de 1995, il n'y a pas de plafond du tout : la meilleure courbe est une exponentielle. Cinq ans plus tard, il est à $96$ millions. Encore dix ans, à $53$. Puis il remonte. Le plafond ne décrit pas le pays. Il décrit **l'année** où l'on fait le calcul.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#fig-ed-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.112cm, y=0.072cm, font=\small]
+  \foreach \v in {0,20,40,60,80} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (100,\v); \node[left] at (0,\v) {$\v$};}
+  \draw[axe] (0,0) -- (103,0); \draw[axe] (0,0) -- (0,88) node[right, xshift=1mm] {millions d'habitants};
+  \foreach \x/\t in {0/1960,20/1980,40/2000,60/2020,80/2040,100/2060} \node[below] at (\x,0) {\t};
+  \draw[rougeA, line width=1.3pt] plot[smooth] coordinates {(40.00,31.82) (44.00,34.87) (48.00,38.05) (52.00,41.32) (56.00,44.65) (60.00,48.02) (64.00,51.40) (68.00,54.74) (72.00,58.01) (76.00,61.20) (80.00,64.27) (84.00,67.20) (88.00,69.97) (92.00,72.57) (96.00,74.99) (100.00,77.23) (100.00,77.23)};
+  \draw[tealA, line width=1.3pt] plot[smooth] coordinates {(50.00,36.18) (54.00,38.15) (58.00,39.98) (62.00,41.65) (66.00,43.16) (70.00,44.51) (74.00,45.71) (78.00,46.76) (82.00,47.69) (86.00,48.49) (90.00,49.18) (94.00,49.78) (98.00,50.29) (100.00,50.51)};
+  \draw[orangeA, line width=1.3pt] plot[smooth] coordinates {(64.00,46.07) (68.00,48.45) (72.00,50.71) (76.00,52.84) (80.00,54.84) (84.00,56.69) (88.00,58.40) (92.00,59.96) (96.00,61.38) (100.00,62.66) (100.00,62.66)};
+  \foreach \x/\y in {0/11.43,2/11.80,4/12.18,6/12.59,8/13.17,10/13.78,12/14.43,14/15.13,16/16.41,18/17.51,20/18.61,22/19.87,24/21.27,26/22.75,28/24.11,30/25.38,32/26.63,34/27.89,36/29.03,38/30.05,40/30.90,42/31.75,44/32.63,46/33.62,48/34.82,50/36.19,52/37.65,54/39.20,56/40.85,58/42.51,60/44.04,62/45.48,64/46.81} \fill[bleuA] (\x,\y) circle (1.3pt);
+  \fill[violetA] (90,59.57) circle (2.4pt); \fill[violetA] (80,54.87) circle (2.4pt);
+  \node[rougeA, right] at (101,77) {calculée en 2000}; \node[orangeA, right] at (101,62.5) {en 2024}; \node[tealA, right] at (101,50.5) {en 2010};
+  \node[violetA, below right] at (80,48) {Nations unies};
+\end{tikzpicture}
+```
+
+La population de l'Algérie (points bleus), et trois courbes en S calculées à trois dates. En violet, la projection moyenne des Nations unies pour 2040 et 2050. Sources : Banque mondiale [@WDI2026], Nations unies [@ONUWPP2024] ; calculs de l'auteur.
+
+:::
+
+### Ce que la courbe ne sait pas faire
+
+La courbe en S a une règle : la croissance, en pourcentage, doit **toujours** baisser. Or voici l'Algérie.
+
+::: {.donnees titre="La croissance de la population, en % par an"}
+
+| 1970 | 1976 | 1985 | 1995 | 2003 | 2016 | 2024 |
+|--:|--:|--:|--:|--:|--:|--:|
+| $2{,}3$ | $4{,}6$ | $3{,}4$ | $2{,}1$ | $1{,}3$ | $2{,}1$ | $1{,}4$ |
+
+: Une croissance qui repart {#tbl-ed-croissance}
+
+Source : Banque mondiale [@WDI2026] ; variations du logarithme, calculs de l'auteur.
+:::
+
+De 2003 à 2016, elle a **remonté**, de $1{,}3$ à $2{,}1\,\%$. Aucune courbe en S ne fait cela. Pourquoi est-ce arrivé ? Les enfants nombreux des années 1980 sont devenus parents. Une population a une **mémoire** : son âge. Une équation d'ordre un, qui ne regarde que le nombre d'habitants, ne peut pas la voir.
+
+::: {.interpretation}
+**Combien serons-nous, alors ?** Les Nations unies ne tracent pas une courbe. Elles comptent les femmes, âge par âge, et leurs enfants. Elles annoncent $59{,}6$ millions en 2050. Notre courbe de 2024 dit $59{,}2$. C'est presque pareil !
+
+**Pourquoi ne pas s'en réjouir.** L'accord en 2050 ne prouve rien pour la suite. Après 2090, les Nations unies voient la population **baisser** un peu, vers $64{,}5$ millions en 2100. La courbe en S, elle, continue vers $72$. Elle ne sait pas descendre : c'est le @thm-ed-danse.
+
+**Ce que l'on peut dire.** La croissance ralentit depuis 2016. L'ONS le voit aussi : l'accroissement naturel est de $1{,}52\,\%$ en 2023, et les naissances reculent depuis 2017 [@ONSdemo1030]. Le nombre final, personne ne l'a. Il dépend de familles qui n'existent pas encore.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-ed-code}
+
+Le premier code coupe la minute de Karim, puis calcule les plafonds de l'Algérie. Le second fait danser la méthode d'Euler.
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+### En R
+
+```{r}
+#| label: ed-cafe-r
+h <- c(5, 1, 1/2, 1/60)
+round(20 + 70 * (1 - .1 * h)^(10 / h), 2)      # de plus en plus souvent
+round(20 + 70 * exp(-1), 2)                    # sans arrêt
+
+d <- read.csv("../code/algerie_population_1960_2024.csv")
+plafond <- function(fin) {
+  m <- nls(population ~ K / (1 + C * exp(-r * (annee - 1960))),
+           data = d[d$annee <= fin, ], start = list(K = 70, r = .036, C = 5))
+  c(coef(m)["K"], pour_2024 = predict(m, list(annee = 2024)),
+    pour_2050 = predict(m, list(annee = 2050)))
+}
+dates <- c(2000, 2005, 2010, 2015, 2024)
+round(setNames(data.frame(sapply(dates, plafond)), dates), 1)
+```
+
+```{=latex}
+\needspace{28\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: ed-euler-python
+import numpy as np
+
+def euler(k, h, x, n):                      # x' = -k x, avec un pas h
+    L = [x]
+    for _ in range(n):
+        L.append(L[-1] - k * h * L[-1])
+    return np.round(L, 2)
+
+for h in (.5, 1.5, 2.2):
+    print("pas", h, ":", *euler(1, h, 10, 6))
+
+P, r, K = 10., .5, 1000                     # la rumeur, par petits pas
+for h in (1, .1, .001):
+    P = 10.
+    for _ in range(round(5 / h)):
+        P += h * r * P * (1 - P / K)
+    print("rumeur, pas", h, ":", round(P, 1))
+print("formule :", round(K / (1 + 99 * np.exp(-2.5)), 1))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-ed-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Que devient un pas qui rétrécit ? | $(1 + x/n)^n$ tend vers $e^x$ | $n$ tend vers l'infini | @prp-ed-limite |
+| Où est-on à l'instant $t$ ? | $x^* + e^{a t}\,(x_0 - x^*)$ | $a \neq 0$ ; retour si $a < 0$ | @thm-ed-solution |
+| Peut-on danser ? | jamais | une seule grandeur, sans retard | @thm-ed-danse |
+| D'où vient la toile ? | d'un pas trop long | $h > 1/k$ | @prp-ed-euler |
+| Comment finit une rumeur ? | en S, vers $K$ | $K$ est connu et fixe | @prp-ed-logistique |
+
+: Les résultats du chapitre et leurs conditions {#tbl-ed-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Une équation différentielle donne une **vitesse**, à chaque instant.
+- On revient si $a$ est négatif. Ce n'est plus la condition du chapitre 1.
+- Une seule grandeur, sans retard, ne danse jamais. La danse vient du retard.
+- Une courbe en S est belle. Son plafond est fragile.
+- Le bon temps est celui de la chose : la saison pour l'oignon, l'instant pour le café.
+:::
+
+**Retour au problème.** « Alors, qui avait raison ? » demande Karim.
+
+« Toutes les trois », dit Nadia. « Lila regardait toutes les minutes. Moi, toutes les trente secondes. Plus on regarde souvent, plus on est d'accord. »
+
+Lila plonge le thermomètre dans la tasse. $31{,}6$ degrés.
+
+« Vous avez parlé dix-huit minutes », dit-elle.
+
+**Ce qui n'est pas établi.** Une grandeur seule ne danse pas. Mais au chapitre 2, le village dansait bien. C'est qu'il avait **deux** mémoires. En temps continu, il faudra donc deux grandeurs qui se répondent : des prix et des salaires, des lapins et des renards, une dette et un revenu. Qui entraîne l'autre ? C'est le chapitre 4, et il demande des matrices.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-ed-questions}
+
+1. Une banque verse des intérêts chaque seconde au lieu de chaque année. Devient-on infiniment riche ?
+2. Au chapitre 1, $a = 0{,}5$ veut dire que l'on revient. Et dans ce chapitre ?
+3. Un programme calcule un prix qui saute de plus en plus fort. Que faut-il essayer d'abord ?
+4. Pourquoi une population qui suit une courbe en S ne peut-elle pas baisser ?
+5. On vend un nouveau téléphone. Les ventes ralentissent. A-t-on dépassé la moitié du marché ?
+6. Les oignons de Samia : faut-il une récurrence, ou une équation différentielle ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Non. À $100\,\%$ par an, un dinar devient $2{,}72$ dinars. C'est la limite de Bernoulli.
+2. On s'enfuit : $a$ est positif.
+3. Un pas plus petit. Si la danse s'arrête, elle venait du calcul.
+4. Parce qu'elle ne regarde que $P$, et qu'à cet endroit la règle dit de monter.
+5. Si le marché suit vraiment un S, oui. Mais une crise, ou un concurrent, ralentit aussi les ventes.
+6. Une récurrence : on récolte par saison. Pour un prix de bourse, qui bouge à chaque seconde, plutôt une équation.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-ed-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-ed-t1}
+## La règle des soixante-dix
+
+Une grandeur suit $\dot x = g\,x$, avec $g > 0$. Montrer qu'elle double en $\ln 2/g$. En déduire la règle : « à $2\,\%$ par an, on double en trente-cinq ans ».
+:::
+
+**Solution.** $e^{g T} = 2$ donne $T = 0{,}693/g$. Avec $g$ en pour cent, $T \approx 70/g$. À $2\,\%$, $35$ ans.
+
+::: {#exr-ed-t2}
+## Le capital d'une usine
+
+On investit $I$ par an, et une part $\delta$ des machines s'use à chaque instant : $\dot K = I - \delta\,K$. Trouver le point fixe, et montrer que l'on y va toujours. Que se passe-t-il si l'on double $I$ ?
+:::
+
+**Solution.** $a = -\delta < 0$ : on revient toujours. $K^* = I/\delta$. Doubler $I$ double $K^*$, sans changer la vitesse d'approche.
+
+
+```{=latex}
+\needspace{9\baselineskip}
+```
+
+::: {#exr-ed-t3}
+## La dette, sans arrêt
+
+La dette d'un pays, en part du PIB, suit $\dot d = (r - g)\,d - s$, où $s > 0$ est le solde primaire. Trouver le point fixe. Que se passe-t-il si $r > g$ et $d_0 < s/(r - g)$ ? Et si $r < g$ ?
+:::
+
+**Solution.** $d^* = s/(r - g)$. Si $r > g$, le point fixe **chasse** : en dessous, la dette descend. C'est la dette de Karim. Si $r < g$, il attire, et $d^*$ est négatif : la dette disparaît d'elle-même.
+
+::: {#exr-ed-t4}
+## Une dépense qui change
+
+On suppose $\dot x = a\,x + b(t)$. Montrer que $x(t) = e^{a t}\,x_0 + \displaystyle\int_0^t e^{a (t - s)}\,b(s)\,ds$.
+:::
+
+**Solution.** On dérive $w = x\,e^{-a t}$ : $\dot w = b(t)\,e^{-a t}$. On intègre de $0$ à $t$, et l'on multiplie par $e^{a t}$. C'est la somme de l'exercice du chapitre 1 sur « un ajout qui change » : l'intégrale a remplacé la somme.
+
+::: {#exr-ed-t5}
+## Pas de traduction pour la toile
+
+Montrer que $\dot x = a\,x$ ne donne jamais $x(t + 1) = -0{,}5\,x(t)$. Existe-t-il une équation $\dot x = f(x)$ qui le fasse ?
+:::
+
+**Solution.** $x(t + 1) = e^a\,x(t)$, et $e^a > 0$. Plus généralement, la suite $x(0)$, $x(1)$, $x(2)$ changerait de sens, ce que le @thm-ed-danse interdit.
+
+::: {#exr-ed-t6}
+## L'explosion à date fixe
+
+On suppose $\dot x = x^2$ et $x_0 > 0$. En posant $y = 1/x$, montrer que $x(t) = \dfrac{x_0}{1 - x_0\,t}$. Que se passe-t-il quand $t$ approche $1/x_0$ ?
+:::
+
+**Solution.** $\dot y = -\dot x/x^2 = -1$, donc $y = 1/x_0 - t$. La suite est l'inverse. En $t = 1/x_0$, $x$ devient infini : pas « un jour », mais à une **date**. Aucune exponentielle ne fait cela.
+
+::: {#exr-ed-t7}
+## Pêcher sans détruire
+
+Des poissons suivent une courbe en S, et l'on en pêche $H$ par an : $\dot P = r\,P\,(1 - P/K) - H$. Montrer que si $H > r K/4$, ils disparaissent, quel que soit leur nombre de départ.
+:::
+
+**Solution.** Le maximum de $r\,P\,(1 - P/K)$ est atteint en $K/2$, et vaut $r K/4$. Si $H$ est plus grand, $\dot P$ est toujours négatif, et reste sous un nombre négatif fixe : $P$ atteint zéro en un temps fini.
+
+::: {#exr-ed-t8}
+## À deux, on peut danser
+
+On suppose $\dot x = y$ et $\dot y = -x$. Montrer que $x^2 + y^2$ ne change pas. Conclure que l'on tourne en rond. Pourquoi le @thm-ed-danse ne s'applique-t-il pas ?
+:::
+
+**Solution.** La dérivée est $2x\,\dot x + 2y\,\dot y = 2xy - 2xy = 0$. On reste sur un cercle, avec une vitesse qui n'est jamais nulle. Le théorème parle d'une seule grandeur : ici, la vitesse de $x$ dépend de $y$, pas de $x$ seul.
+
+::: {#exr-ed-t9}
+## Trois points et un plafond
+
+On connaît $P_0$, $P_1$, $P_2$, à trois dates régulières. On pose $y_i = 1/P_i$. Montrer que, pour une courbe en S, $\dfrac1K = \dfrac{y_0\,y_2 - y_1^2}{y_0 + y_2 - 2\,y_1}$.
+:::
+
+**Solution.** $y_i - \frac1K$ est multiplié par le même nombre à chaque pas. Donc $(y_1 - \frac1K)^2 = (y_0 - \frac1K)(y_2 - \frac1K)$. On développe : les $\frac{1}{K^2}$ s'en vont, et l'on isole $\frac1K$. Verhulst faisait ainsi. Le bas de la fraction est souvent minuscule : une petite erreur sur les données change tout.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-ed-n1}
+## Un thé
+
+Un thé est à $80$ degrés, la pièce à $20$, et la vitesse est $0{,}05$ par minute. Température après vingt minutes ? Demi-vie ?
+:::
+
+**Solution.** $20 + 60\,e^{-1} = 42{,}1$ degrés. $\ln 2/0{,}05 = 13{,}9$ minutes.
+
+::: {#exr-ed-n2}
+## Doubler
+
+En combien de temps l'Algérie double-t-elle au rythme de 1976 ($4{,}55\,\%$ par an) ? Et à celui de 2024 ($1{,}40\,\%$) ?
+:::
+
+**Solution.** $15{,}2$ ans, et $49{,}5$ ans.
+
+::: {#exr-ed-n3}
+## Une usine
+
+$I = 30$, $\delta = 0{,}1$, $K_0 = 100$. Point fixe ? Capital après dix ans ?
+:::
+
+**Solution.** $300$. Puis $300 - 200\,e^{-1} = 226{,}4$.
+
+::: {#exr-ed-n4}
+## Traduire
+
+Yamina garde $80\,\%$ de ses clients chaque mois. Quelle est la vitesse $a$ équivalente ? Vérifier la demi-vie du chapitre 1.
+:::
+
+**Solution.** $a = \ln 0{,}8 = -0{,}223$. $\ln 2/0{,}223 = 3{,}1$ mois : la même.
+
+::: {#exr-ed-n5}
+## Trois pas
+
+On suit $\dot x = -0{,}5\,x$ par la méthode d'Euler. Que se passe-t-il avec $h = 1$, $h = 3$, $h = 5$ ?
+:::
+
+**Solution.** Les facteurs sont $0{,}5$ ; $-0{,}5$ ; $-1{,}5$. On descend ; on danse et l'on revient ; on danse et l'on s'envole.
+
+::: {#exr-ed-n6}
+## Un nouveau téléphone
+
+$K = 500$, $P_0 = 50$, $r = 0{,}3$ par mois. Quand vend-on le plus vite ? Combien de clients après dix mois ?
+:::
+
+**Solution.** $C = 9$. À la moitié : $\ln 9/0{,}3 = 7{,}3$ mois. $500/(1 + 9\,e^{-3}) = 345$.
+
+::: {#exr-ed-n7}
+## Karim paie sans arrêt
+
+La dette suit $\dot d = 0{,}02\,d - 3$, avec $d_0 = 100$. Quand est-elle nulle ? Comparer au chapitre 1.
+:::
+
+**Solution.** $d = 150 - 50\,e^{0{,}02 t}$. $t = \ln 3/0{,}02 = 54{,}9$ mois, au lieu de $55{,}5$.
+
+::: {#exr-ed-n8}
+## Les poissons
+
+$K = 1\,000$ et $r = 0{,}2$. Combien peut-on pêcher par an, au plus ? Si l'on pêche $32$, trouver les deux points fixes.
+:::
+
+**Solution.** $r K/4 = 50$. $P^2 - 1\,000\,P + 160\,000 = 0$ : $200$ et $800$. Au-dessus de $200$, on va vers $800$. En dessous, tout disparaît.
+
+::: {#exr-ed-n9}
+## Le plafond en trois points
+
+La population de l'Algérie est de $18{,}607$ en 1980, $30{,}904$ en 2000 et $44{,}042$ en 2020. Trouver $K$ par l'exercice sur les trois points. Recommencer en remplaçant $44{,}042$ par $43{,}2$, soit $2\,\%$ de moins.
+:::
+
+**Solution.** $67{,}7$ millions. Puis $61{,}8$. Une erreur de $2\,\%$ sur un seul point déplace le plafond de six millions.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-ed-s1}
+## Sujet A : un barrage
+
+Un barrage reçoit $12$ d'eau par jour. Il en perd $6\,\%$ de son volume par jour : $\dot V = 12 - 0{,}06\,V$. Au départ, $V_0 = 50$.
+
+1. Trouver le point fixe, et dire si l'on y va.
+2. Donner $V(t)$, puis $V(10)$.
+3. Calculer la demi-vie de l'écart.
+4. On calcule par la méthode d'Euler. Au-delà de quel pas danse-t-on ? S'envole-t-on ?
+5. Démontrer la formule de la solution.
+:::
+
+**Solution.**
+
+1. $12/0{,}06 = 200$. Oui, car $a = -0{,}06 < 0$.
+2. $V = 200 - 150\,e^{-0{,}06 t}$, et $V(10) = 117{,}7$.
+3. $\ln 2/0{,}06 = 11{,}6$ jours.
+4. $1/0{,}06 = 16{,}7$ jours ; $2/0{,}06 = 33{,}3$ jours.
+5. C'est la preuve du @thm-ed-solution.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-ed-s2}
+## Sujet B : commenter trois phrases
+
+(a) « La population de l'Algérie s'arrêtera à $53$ millions : le modèle le prouve. » (b) « Le prix danse, donc le marché est irrationnel. » (c) « Une équation différentielle est toujours plus précise qu'une récurrence. »
+
+1. Discuter (a), avec le tableau des plafonds.
+2. Quelle propriété de la croissance contredit la courbe en S entre 2003 et 2016 ? Pourquoi ?
+3. Discuter (b), avec le marché de Samia écrit de deux façons.
+4. Discuter (c).
+5. Démontrer que $\dot x = f(x)$ ne fait jamais de vague.
+:::
+
+**Solution.**
+
+1. C'est le plafond calculé en 2010. En 2000, il était à $96$ ; en 2024, à $72$. Le modèle ne prouve rien : il suppose le plafond, puis le mesure mal.
+2. Elle remonte, alors qu'elle devrait baisser sans cesse. Les enfants nombreux des années 1980 ont eu des enfants : l'âge compte.
+3. Les mêmes fermiers et les mêmes familles donnent une danse avec un an de retard, et le calme sans retard. C'est le retard qui danse, pas la raison.
+4. Non. Une récolte vient par saison : l'équation continue oublierait ce retard. Le bon outil a le même temps que la chose.
+5. C'est la preuve du @thm-ed-danse.

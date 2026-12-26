@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,54 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-ed" id="toc-ouverture-ed" class="nav-link active" data-scroll-target="#ouverture-ed">Le problème : le café de Karim</a></li>
+  <li><a href="#sec-ed-limite" id="toc-sec-ed-limite" class="nav-link" data-scroll-target="#sec-ed-limite"><span class="header-section-number">3.1</span> La limite : des pas de plus en plus petits</a>
+  <ul class="collapse">
+  <li><a href="#couper-la-minute" id="toc-couper-la-minute" class="nav-link" data-scroll-target="#couper-la-minute"><span class="header-section-number">3.1.1</span> Couper la minute</a></li>
+  </ul></li>
+  <li><a href="#sec-ed-vitesse" id="toc-sec-ed-vitesse" class="nav-link" data-scroll-target="#sec-ed-vitesse"><span class="header-section-number">3.2</span> La vitesse : une formule, une condition</a>
+  <ul class="collapse">
+  <li><a href="#écrire-maintenant" id="toc-écrire-maintenant" class="nav-link" data-scroll-target="#écrire-maintenant"><span class="header-section-number">3.2.1</span> Écrire « maintenant »</a></li>
+  <li><a href="#le-dictionnaire" id="toc-le-dictionnaire" class="nav-link" data-scroll-target="#le-dictionnaire"><span class="header-section-number">3.2.2</span> Le dictionnaire</a></li>
+  </ul></li>
+  <li><a href="#sec-ed-danse" id="toc-sec-ed-danse" class="nav-link" data-scroll-target="#sec-ed-danse"><span class="header-section-number">3.3</span> Sans danse : où est passée la toile ?</a>
+  <ul class="collapse">
+  <li><a href="#une-seule-route" id="toc-une-seule-route" class="nav-link" data-scroll-target="#une-seule-route"><span class="header-section-number">3.3.1</span> Une seule route</a></li>
+  <li><a href="#le-marché-fou-devient-sage" id="toc-le-marché-fou-devient-sage" class="nav-link" data-scroll-target="#le-marché-fou-devient-sage"><span class="header-section-number">3.3.2</span> Le marché fou devient sage</a></li>
+  </ul></li>
+  <li><a href="#sec-ed-logistique" id="toc-sec-ed-logistique" class="nav-link" data-scroll-target="#sec-ed-logistique"><span class="header-section-number">3.4</span> La rumeur : une courbe en S</a>
+  <ul class="collapse">
+  <li><a href="#quand-il-ne-reste-plus-personne-à-prévenir" id="toc-quand-il-ne-reste-plus-personne-à-prévenir" class="nav-link" data-scroll-target="#quand-il-ne-reste-plus-personne-à-prévenir"><span class="header-section-number">3.4.1</span> Quand il ne reste plus personne à prévenir</a></li>
+  </ul></li>
+  <li><a href="#sec-ed-plafond" id="toc-sec-ed-plafond" class="nav-link" data-scroll-target="#sec-ed-plafond"><span class="header-section-number">3.5</span> Le plafond : une prévision célèbre</a>
+  <ul class="collapse">
+  <li><a href="#une-courbe-trop-belle" id="toc-une-courbe-trop-belle" class="nav-link" data-scroll-target="#une-courbe-trop-belle"><span class="header-section-number">3.5.1</span> Une courbe trop belle</a></li>
+  </ul></li>
+  <li><a href="#sec-ed-algerie" id="toc-sec-ed-algerie" class="nav-link" data-scroll-target="#sec-ed-algerie"><span class="header-section-number">3.6</span> Application : combien serons-nous ?</a>
+  <ul class="collapse">
+  <li><a href="#refaire-la-faute-de-pearl-exprès" id="toc-refaire-la-faute-de-pearl-exprès" class="nav-link" data-scroll-target="#refaire-la-faute-de-pearl-exprès"><span class="header-section-number">3.6.1</span> Refaire la faute de Pearl, exprès</a></li>
+  <li><a href="#ce-que-la-courbe-ne-sait-pas-faire" id="toc-ce-que-la-courbe-ne-sait-pas-faire" class="nav-link" data-scroll-target="#ce-que-la-courbe-ne-sait-pas-faire"><span class="header-section-number">3.6.2</span> Ce que la courbe ne sait pas faire</a></li>
+  </ul></li>
+  <li><a href="#sec-ed-code" id="toc-sec-ed-code" class="nav-link" data-scroll-target="#sec-ed-code"><span class="header-section-number">3.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">3.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">3.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-ed-synthese" id="toc-sec-ed-synthese" class="nav-link" data-scroll-target="#sec-ed-synthese"><span class="header-section-number">3.8</span> Synthèse</a></li>
+  <li><a href="#sec-ed-questions" id="toc-sec-ed-questions" class="nav-link" data-scroll-target="#sec-ed-questions"><span class="header-section-number">3.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-ed-exercices" id="toc-sec-ed-exercices" class="nav-link" data-scroll-target="#sec-ed-exercices"><span class="header-section-number">3.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">3.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">3.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">3.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Équations différentielles</span></h1>
+<h1 class="title"><span id="sec-ed" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Équations différentielles</span></span></h1>
 </div>
 
 
@@ -200,10 +330,835 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Que devient une récurrence quand le pas de temps devient tout petit ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« L’horloge avance par petits coups. Le café, lui, ne l’écoute pas. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-ed" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-ed">Le problème : le café de Karim</h2>
+<p>Karim pose son café sur le comptoir. Il est à <span class="math inline">\(90\)</span> degrés. La pièce est à <span class="math inline">\(20\)</span>. Un client arrive, puis un autre.</p>
+<p>Lila a neuf ans, et un thermomètre neuf. « Chaque minute, dit-elle, l’écart avec la pièce baisse de dix pour cent. Dans dix minutes, il sera à <span class="math inline">\(44{,}4\)</span> degrés. »</p>
+<p>Nadia refait le calcul, mais toutes les trente secondes : cinq pour cent à chaque fois. Elle trouve <span class="math inline">\(45{,}1\)</span>.</p>
+<p>Yamina passe par là. « Et toutes les secondes ? » Elles essaient : <span class="math inline">\(45{,}7\)</span>.</p>
+<p>Karim soupire. « Trois femmes, trois températures. Et moi, j’ai un café froid. »</p>
+<blockquote class="blockquote">
+<p><strong>Si l’on regarde de plus en plus souvent, finit-on par tomber d’accord ?</strong></p>
+</blockquote>
+<p>La réponse courte : oui. Les nombres se serrent, et s’arrêtent sur <span class="math inline">\(45{,}75\)</span>. À cette limite, il n’y a plus de pas, plus de minutes. Il n’y a qu’une <strong>vitesse</strong>. Ce chapitre passe de « combien demain ? » à « à quelle vitesse maintenant ? ». On y gagne une formule plus belle. On y perd quelque chose aussi : la toile d’araignée du chapitre 1 va disparaître sous nos yeux.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le café.</strong> <span class="math inline">\(90\)</span> degrés au départ, <span class="math inline">\(20\)</span> dans la pièce. La vitesse de refroidissement est <span class="math inline">\(0{,}1\)</span> fois l’écart, par minute.</p>
+<p><strong>Les oignons.</strong> Le marché « fou » du chapitre 1 : les familles achètent <span class="math inline">\(176 - p\)</span>, les fermiers offrent <span class="math inline">\(1{,}2\,p\)</span>.</p>
+<p><strong>La rumeur.</strong> « Samia vend ses oignons à moitié prix. » Le village compte <span class="math inline">\(1\,000\)</span> personnes. Ce matin, <span class="math inline">\(10\)</span> le savent.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-ed-algerie" class="quarto-xref"><span>section 3.6</span></a> emploie la population de l’Algérie, de 1960 à 2024.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> Au chapitre 1, l’écart au point fixe est multiplié par <span class="math inline">\(a\)</span> à chaque pas, et l’on revient si <span class="math inline">\(a\)</span> est entre <span class="math inline">\(-1\)</span> et <span class="math inline">\(1\)</span>. <em>Macroéconomie 3</em> a déjà employé une dérivée par rapport au temps, sans s’arrêter. Ici, on s’arrête.</p>
+<p><strong>Les moyens du chapitre.</strong> La dérivée, l’exponentielle, une intégrale.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-ed-carte" class="quarto-xref">figure&nbsp;<span>3.1</span></a> donne le plan.</p>
+<div id="fig-ed-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ed-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/89280bfa19.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ed-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: Carte du chapitre. D’un café à un pays.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1683</span> <span class="lieu">Bâle</span>
+</div>
+<p>Jacques Bernoulli se demande ce que devient une dette quand les intérêts tombent <strong>sans arrêt</strong>. Il cherche une limite, et la trouve entre <span class="math inline">\(2\)</span> et <span class="math inline">\(3\)</span> <span class="citation" data-cites="MacTutorE">(<a href="../references.html#ref-MacTutorE" role="doc-biblioref">O’Connor et Robertson, 2026b</a>)</span>. On l’appellera <span class="math inline">\(e\)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1701</span> <span class="lieu">Londres</span>
+</div>
+<p>Isaac Newton publie, sans signer, une échelle de la chaleur. Un corps perd sa chaleur d’autant plus vite que l’<strong>écart</strong> est grand <span class="citation" data-cites="Newton1701">(<a href="../references.html#ref-Newton1701" role="doc-biblioref">Newton, 1701</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1768</span> <span class="lieu">Saint-Pétersbourg</span>
+</div>
+<p>Leonhard Euler fait le chemin inverse : pour calculer une courbe, il avance par <strong>petits pas</strong> <span class="citation" data-cites="Euler1768">(<a href="../references.html#ref-Euler1768" role="doc-biblioref">Euler, 1768</a>)</span>. Les ordinateurs font encore comme lui.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1838</span> <span class="lieu">Bruxelles</span>
+</div>
+<p>Pierre-François Verhulst écrit qu’une population freine d’elle-même. Il trouve la <strong>courbe en S</strong> <span class="citation" data-cites="Verhulst1838">(<a href="../references.html#ref-Verhulst1838" role="doc-biblioref">Verhulst, 1838</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1920</span> <span class="lieu">Baltimore</span>
+</div>
+<p>Raymond Pearl et Lowell Reed la retrouvent, et annoncent un <strong>plafond</strong> à la population des États-Unis <span class="citation" data-cites="PearlReed1920">(<a href="../references.html#ref-PearlReed1920" role="doc-biblioref">Pearl et Reed, 1920</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-ed-limite" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sec-ed-limite"><span class="header-section-number">3.1</span> La limite : des pas de plus en plus petits</h2>
+<section id="couper-la-minute" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="couper-la-minute"><span class="header-section-number">3.1.1</span> Couper la minute</h3>
+<p>On note <span class="math inline">\(x\)</span> l’écart entre le café et la pièce. Il vaut <span class="math inline">\(70\)</span> au départ. Avec un pas de <span class="math inline">\(h\)</span> minutes, on enlève <span class="math inline">\(0{,}1 \times h\)</span> de l’écart à chaque pas. En dix minutes, il y a <span class="math inline">\(10/h\)</span> pas : <span class="math display">\[x(10) = 70 \times (1 - 0{,}1\,h)^{10/h} .\]</span></p>
+<div id="tbl-ed-cafe" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[34,18,28,20]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ed-cafe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.1: Le café après dix minutes
+</figcaption>
+<div aria-describedby="tbl-ed-cafe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 18%">
+<col style="width: 28%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">On regarde toutes les…</th>
+<th style="text-align: right;">Nombre de pas</th>
+<th style="text-align: right;">Ce qui reste de l’écart</th>
+<th style="text-align: right;">Température</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">cinq minutes</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}2500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(37{,}5\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">minutes</td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}3487\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(44{,}4\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">trente secondes</td>
+<td style="text-align: right;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}3585\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(45{,}1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">secondes</td>
+<td style="text-align: right;"><span class="math inline">\(600\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}3676\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(45{,}7\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sans arrêt</td>
+<td style="text-align: right;">infini</td>
+<td style="text-align: right;"><span class="math inline">\(0{,}3679\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(45{,}75\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La dernière ligne n’est pas une mesure. C’est une <strong>limite</strong>. Il faut la démontrer.</p>
+<div id="prp-ed-limite" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.1 (Des pas sans fin)</strong></span> Pour tout nombre <span class="math inline">\(x\)</span>, quand <span class="math inline">\(n\)</span> tend vers l’infini, <span class="math display">\[\Bigl(1 + \frac{x}{n}\Bigr)^n \longrightarrow e^x .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Si <span class="math inline">\(x = 0\)</span>, il n’y a rien à faire. Sinon, on prend <span class="math inline">\(n\)</span> assez grand pour que <span class="math inline">\(1 + x/n\)</span> soit positif, et l’on passe au logarithme : <span class="math display">\[n\,\ln\Bigl(1 + \frac{x}{n}\Bigr) = x \times \frac{\ln(1 + x/n)}{x/n} .\]</span> La fraction est le taux de variation du logarithme au point <span class="math inline">\(1\)</span>. Quand <span class="math inline">\(x/n\)</span> tend vers <span class="math inline">\(0\)</span>, elle tend vers la dérivée du logarithme en <span class="math inline">\(1\)</span>, qui vaut <span class="math inline">\(1\)</span>. Le tout tend donc vers <span class="math inline">\(x\)</span>. On revient par l’exponentielle.</p>
+</div>
+<p>Pour le café, <span class="math inline">\(x = -1\)</span> : la limite est <span class="math inline">\(e^{-1} = 0{,}3679\)</span>. Pour Bernoulli, <span class="math inline">\(x = 1\)</span> : un dinar placé à <span class="math inline">\(100\,\%\)</span> par an, avec des intérêts versés à chaque instant, devient <span class="math inline">\(2{,}718\)</span> dinars. Pas l’infini. C’était sa surprise.</p>
+<div id="fig-ed-cafe" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ed-cafe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/42afeba9da.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ed-cafe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: Le café, vu de deux façons. En orange, on regarde toutes les cinq minutes. En bleu, on ne quitte pas la tasse des yeux.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-ed-vitesse" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-ed-vitesse"><span class="header-section-number">3.2</span> La vitesse : une formule, une condition</h2>
+<section id="écrire-maintenant" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="écrire-maintenant"><span class="header-section-number">3.2.1</span> Écrire « maintenant »</h3>
+<p>Avec un pas <span class="math inline">\(h\)</span>, on avait <span class="math inline">\(x(t + h) = x(t) - 0{,}1\,h\,x(t)\)</span>. On met la différence à gauche, et l’on divise par <span class="math inline">\(h\)</span> : <span class="math display">\[\frac{x(t + h) - x(t)}{h} = -0{,}1\,x(t) .\]</span> Quand <span class="math inline">\(h\)</span> tend vers <span class="math inline">\(0\)</span>, le membre de gauche devient la <strong>dérivée</strong> : la vitesse de <span class="math inline">\(x\)</span> à l’instant <span class="math inline">\(t\)</span>. On la note <span class="math inline">\(\dot x\)</span>.</p>
+<div id="def-ed-equation" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 3.1 (Équation différentielle linéaire)</strong></span> C’est une règle de la forme <span class="math inline">\(\dot x = a\,x + b\)</span>. Elle donne la <strong>vitesse</strong> de <span class="math inline">\(x\)</span> à chaque instant, quand on connaît <span class="math inline">\(x\)</span>. Il faut aussi un départ, <span class="math inline">\(x(0) = x_0\)</span>.</p>
+</div>
+<p>Attention : la lettre <span class="math inline">\(a\)</span> a changé de sens. Au chapitre 1, <span class="math inline">\(a\)</span> disait ce que l’on <strong>garde</strong>. Ici, <span class="math inline">\(a\)</span> dit à quelle vitesse on <strong>change</strong>.</p>
+<div id="thm-ed-solution" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 3.1 (La formule, en temps continu)</strong></span> Si <span class="math inline">\(a \neq 0\)</span>, le point fixe est <span class="math inline">\(x^* = -\dfrac{b}{a}\)</span>, et la seule solution est <span class="math display">\[x(t) = x^* + e^{a\,t}\,(x_0 - x^*) .\]</span> On revient au point fixe, d’où que l’on parte, si et seulement si <span class="math inline">\(a &lt; 0\)</span>. La demi-vie de l’écart est alors <span class="math inline">\(\dfrac{\ln 2}{-a}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Point fixe.</em> La vitesse est nulle : <span class="math inline">\(a\,x^* + b = 0\)</span>.</p>
+<p><em>Solution.</em> On suit l’écart <span class="math inline">\(z = x - x^*\)</span>. Sa vitesse est <span class="math inline">\(\dot z = a\,x + b = a\,(x - x^*) = a\,z\)</span>. On regarde le produit <span class="math inline">\(w = z\,e^{-a t}\)</span>. Sa dérivée est <span class="math inline">\(\dot z\,e^{-a t} - a\,z\,e^{-a t} = 0\)</span>. Il est donc <strong>constant</strong>, égal à <span class="math inline">\(z(0)\)</span>. On trouve <span class="math inline">\(z = z(0)\,e^{a t}\)</span>, et rien d’autre n’est possible.</p>
+<p><em>Retour.</em> <span class="math inline">\(e^{a t}\)</span> tend vers <span class="math inline">\(0\)</span> si et seulement si <span class="math inline">\(a &lt; 0\)</span>. La demi-vie est la solution de <span class="math inline">\(e^{a T} = \tfrac12\)</span>.</p>
+</div>
+<div id="exm-ed-cafe" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.1 (Boire à temps)</strong></span> (Le fil rouge.) Karim aime son café à <span class="math inline">\(60\)</span> degrés. Quand doit-il le boire ? Quelle est la demi-vie de l’écart ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(T(t) = 20 + 70\,e^{-0{,}1 t}\)</span>. On veut <span class="math inline">\(70\,e^{-0{,}1 t} = 40\)</span> : <span class="math inline">\(t = 10\,\ln(70/40) = 5{,}6\)</span> minutes. Demi-vie : <span class="math inline">\(\ln 2/0{,}1 = 6{,}9\)</span> minutes.</p>
+<p><strong>Résultat.</strong> Il a cinq minutes et demie. Au chapitre 1, avec un pas d’une minute, la demi-vie du même café était de <span class="math inline">\(6{,}6\)</span> minutes. Les deux nombres sont voisins, sans être égaux : perdre <span class="math inline">\(10\,\%\)</span> <strong>par minute</strong>, et perdre à la <strong>vitesse</strong> de <span class="math inline">\(10\,\%\)</span>, ce n’est pas la même chose.</p>
+</section>
+<section id="le-dictionnaire" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="le-dictionnaire"><span class="header-section-number">3.2.2</span> Le dictionnaire</h3>
+<p>Comment passer d’un monde à l’autre sans se tromper ? On compare ce qui reste de l’écart après un pas.</p>
+<div id="tbl-ed-dico" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,36,36]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ed-dico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.2: Deux façons d’écrire le temps
+</figcaption>
+<div aria-describedby="tbl-ed-dico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Pas à pas (chapitre 1)</th>
+<th style="text-align: left;">Sans arrêt (ici)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">La règle</td>
+<td style="text-align: left;"><span class="math inline">\(u_{t+1} = a_d\,u_t + b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dot x = a\,x + b\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">L’écart après un temps <span class="math inline">\(t\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_d^{\,t}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(e^{a\,t}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">On revient si</td>
+<td style="text-align: left;"><span class="math inline">\(-1 &lt; a_d &lt; 1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a &lt; 0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">On danse si</td>
+<td style="text-align: left;"><span class="math inline">\(a_d &lt; 0\)</span></td>
+<td style="text-align: left;">jamais</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Le même chemin si</td>
+<td style="text-align: left;"><span class="math inline">\(a_d = e^{a}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a = \ln a_d\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La dernière ligne cache un secret. Un logarithme n’existe que si <span class="math inline">\(a_d\)</span> est <strong>positif</strong>. Les récurrences qui dansent, celles où <span class="math inline">\(a_d &lt; 0\)</span>, n’ont donc <strong>aucune</strong> traduction. Où sont-elles passées ?</p>
+</section>
+</section>
+<section id="sec-ed-danse" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-ed-danse"><span class="header-section-number">3.3</span> Sans danse : où est passée la toile ?</h2>
+<section id="une-seule-route" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="une-seule-route"><span class="header-section-number">3.3.1</span> Une seule route</h3>
+<p>Une équation peut être bien plus tordue qu’une droite. Pourtant, il y a une chose qu’elle ne saura jamais faire.</p>
+<div id="thm-ed-danse" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 3.2 (Pas de retour en arrière)</strong></span> On suppose que <span class="math inline">\(x\)</span> suit <span class="math inline">\(\dot x = f(x)\)</span>, où <span class="math inline">\(f\)</span> est continue. Alors <span class="math inline">\(x\)</span> ne change jamais de sens : il monte toujours, ou descend toujours, au sens large. En particulier, il ne fait <strong>ni vague, ni toile</strong>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Supposons que <span class="math inline">\(x\)</span> prenne deux fois la même valeur, aux instants <span class="math inline">\(s &lt; t\)</span>. On note <span class="math inline">\(F\)</span> une primitive de <span class="math inline">\(f\)</span>. Alors <span class="math display">\[\int_s^t \dot x(u)^2\,du = \int_s^t f\bigl(x(u)\bigr)\,\dot x(u)\,du = F\bigl(x(t)\bigr) - F\bigl(x(s)\bigr) = 0 .\]</span> Un carré n’est jamais négatif. Si son intégrale est nulle, il est nul partout : entre <span class="math inline">\(s\)</span> et <span class="math inline">\(t\)</span>, <span class="math inline">\(x\)</span> n’a pas bougé. Or une courbe continue qui changerait de sens prendrait deux fois une même valeur, en bougeant entre les deux. C’est impossible.</p>
+</div>
+<p>L’idée est simple. La vitesse ne dépend que de l’<strong>endroit</strong>. Si l’on est passé par ici en montant, alors ici, on monte. On ne peut donc pas y repasser en descendant.</p>
+</section>
+<section id="le-marché-fou-devient-sage" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="le-marché-fou-devient-sage"><span class="header-section-number">3.3.2</span> Le marché fou devient sage</h3>
+<p>Au chapitre 1, le marché de Samia s’affolait. Les fermiers plantaient d’après le prix d’hier, et l’on tournait autour de <span class="math inline">\(80\)</span>, de plus en plus loin. Changeons une seule chose : le prix bouge <strong>sans arrêt</strong>, et monte quand il manque des oignons.</p>
+<div id="exm-ed-marche" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.2 (Les mêmes oignons)</strong></span> (Le fil rouge.) Les familles achètent <span class="math inline">\(176 - p\)</span>. Les fermiers offrent <span class="math inline">\(1{,}2\,p\)</span>, tout de suite. Le prix monte à la vitesse <span class="math inline">\(0{,}5\)</span> fois ce qui manque. Trouver son chemin, en partant de <span class="math inline">\(90\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\dot p = 0{,}5\,(176 - p - 1{,}2\,p) = 88 - 1{,}1\,p\)</span>. Point fixe : <span class="math inline">\(88/1{,}1 = 80\)</span>. Donc <span class="math inline">\(p(t) = 80 + 10\,e^{-1{,}1 t}\)</span>.</p>
+<p><strong>Résultat.</strong> Le prix descend tranquillement de <span class="math inline">\(90\)</span> à <span class="math inline">\(80\)</span>. Les mêmes familles, les mêmes fermiers, le même équilibre. Le marché n’était pas fou. Il était <strong>en retard</strong>. Ce qui fait danser les oignons, c’est la saison qui sépare la décision de la récolte.</p>
+<div id="prp-ed-euler" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.2 (La toile est dans le pas)</strong></span> On suit <span class="math inline">\(\dot x = -k\,x\)</span>, avec <span class="math inline">\(k &gt; 0\)</span>, par la méthode d’Euler : <span class="math inline">\(x_{n+1} = x_n - k\,h\,x_n\)</span>, avec un pas <span class="math inline">\(h\)</span>. Alors</p>
+<ol type="1">
+<li>si <span class="math inline">\(h &lt; 1/k\)</span>, on descend tout droit, comme la vraie courbe ;</li>
+<li>si <span class="math inline">\(1/k &lt; h &lt; 2/k\)</span>, on danse, et l’on revient ;</li>
+<li>si <span class="math inline">\(h &gt; 2/k\)</span>, on danse, et l’on s’envole.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On a <span class="math inline">\(x_{n+1} = (1 - k\,h)\,x_n\)</span> : c’est une récurrence du chapitre 1, avec <span class="math inline">\(a_d = 1 - k\,h\)</span>. On compare <span class="math inline">\(a_d\)</span> à <span class="math inline">\(0\)</span>, puis à <span class="math inline">\(-1\)</span>.</p>
+</div>
+<div id="fig-ed-euler" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ed-euler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/8e23fe2884.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ed-euler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.3: La même équation, <span class="math inline">\(\dot x = -x\)</span>, avec trois pas. En bleu pâle, la vraie courbe. En orange, ce que l’on calcule.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Pour celui qui calcule.</strong> Si votre programme danse, ce n’est pas toujours l’économie qui danse. C’est peut-être votre pas. Divisez-le par deux, et regardez.</p>
+<p><strong>Pour celui qui décide.</strong> Une correction <strong>trop forte et trop tardive</strong> fabrique la danse qu’elle voulait éteindre. Une banque centrale qui réagit une fois par an, et très fort, ressemble à la troisième figure. La même réaction, étalée, ressemble à la première.</p>
+<p><strong>Ce que cela ne dit pas.</strong> Le retard des oignons est réel. On ne peut pas récolter à chaque instant. Écrire une équation continue ne supprime pas la saison : cela l’<strong>oublie</strong>. Le bon outil est celui qui a le même temps que la chose.</p>
+</div>
+</section>
+</section>
+<section id="sec-ed-logistique" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec-ed-logistique"><span class="header-section-number">3.4</span> La rumeur : une courbe en S</h2>
+<section id="quand-il-ne-reste-plus-personne-à-prévenir" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="quand-il-ne-reste-plus-personne-à-prévenir"><span class="header-section-number">3.4.1</span> Quand il ne reste plus personne à prévenir</h3>
+<p>Dix personnes savent. Chacune le dit à une autre tous les deux jours : la nouvelle grandit à la vitesse de <span class="math inline">\(50\,\%\)</span> par jour. Mais bientôt, on raconte à des gens qui savent déjà. La rumeur <strong>freine</strong>, parce qu’elle a réussi.</p>
+<p>On note <span class="math inline">\(P\)</span> le nombre de gens qui savent, et <span class="math inline">\(K\)</span> la taille du village. La part de ceux qui ignorent est <span class="math inline">\(1 - P/K\)</span>. La vitesse devient <span class="math display">\[\dot P = r\,P\,\Bigl(1 - \frac{P}{K}\Bigr) .\]</span> C’est l’équation de Verhulst. On l’appelle <strong>logistique</strong>.</p>
+<div id="prp-ed-logistique" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 3.3 (La courbe en S)</strong></span> Si <span class="math inline">\(0 &lt; P_0 &lt; K\)</span>, la solution est <span class="math display">\[P(t) = \frac{K}{1 + C\,e^{-r t}}, \qquad C = \frac{K - P_0}{P_0} .\]</span> Elle monte toujours, tend vers <span class="math inline">\(K\)</span>, et sa vitesse est la plus grande quand <span class="math inline">\(P = K/2\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Cette équation n’est pas linéaire. Mais son <strong>inverse</strong> l’est. On pose <span class="math inline">\(y = 1/P\)</span>. Alors <span class="math display">\[\dot y = -\frac{\dot P}{P^2} = -r\,\Bigl(\frac{1}{P} - \frac{1}{K}\Bigr) = -r\,y + \frac{r}{K} .\]</span> C’est une équation du <a href="#thm-ed-solution" class="quarto-xref">théorème&nbsp;<span>3.1</span></a>. Son point fixe est <span class="math inline">\(1/K\)</span>, donc <span class="math inline">\(y = \frac1K + e^{-r t}\bigl(\frac{1}{P_0} - \frac1K\bigr)\)</span>. On prend l’inverse, et l’on multiplie le haut et le bas par <span class="math inline">\(K\)</span>. Comme <span class="math inline">\(C &gt; 0\)</span>, le bas diminue vers <span class="math inline">\(1\)</span> : <span class="math inline">\(P\)</span> monte vers <span class="math inline">\(K\)</span>. Enfin, <span class="math inline">\(r\,P\,(1 - P/K)\)</span> est une parabole en <span class="math inline">\(P\)</span>, nulle en <span class="math inline">\(0\)</span> et en <span class="math inline">\(K\)</span> : son sommet est au milieu.</p>
+</div>
+<div id="exm-ed-rumeur" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.3 (Les oignons à moitié prix)</strong></span> (Le fil rouge.) <span class="math inline">\(K = 1\,000\)</span>, <span class="math inline">\(P_0 = 10\)</span>, <span class="math inline">\(r = 0{,}5\)</span> par jour. Combien de gens savent après cinq jours ? Quand la moitié du village sait-elle ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(C = 990/10 = 99\)</span>. <span class="math inline">\(P(5) = 1\,000/(1 + 99\,e^{-2{,}5}) = 110\)</span>. La moitié : <span class="math inline">\(99\,e^{-0{,}5 t} = 1\)</span>, donc <span class="math inline">\(t = 2\,\ln 99 = 9{,}2\)</span> jours.</p>
+<p><strong>Résultat.</strong> Après cinq jours, un habitant sur dix. Neuf jours, la moitié. Quinze jours, presque tous. Au début, personne ne remarque rien. Au milieu, tout le monde en parle. À la fin, c’est fini avant que l’on s’en rende compte.</p>
+<div id="fig-ed-rumeur" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ed-rumeur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/706352379a.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ed-rumeur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.4: Une rumeur dans un village de <span class="math inline">\(1\,000\)</span> personnes.
+</figcaption>
+</figure>
+</div>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+PV
+</div>
+<div class="p-nom">
+Pierre-François Verhulst
+</div>
+<div class="p-dates">
+1804–1849
+</div>
+<div class="p-lieux">
+Bruxelles, Gand, Rome
+</div>
+</div>
+<div class="p-texte">
+<p><strong>L’élève de Quetelet.</strong> Pierre-François Verhulst naît à Bruxelles, dans une famille riche. Au lycée, son professeur de mathématiques est Adolphe Quetelet, le grand statisticien. Il devient docteur à Gand, à vingt ans.</p>
+<p><strong>Renvoyé de Rome.</strong> En 1830, il part à Rome pour soigner sa santé. Il en profite pour écrire un projet de constitution pour les États du pape. On lui demande de quitter la ville.</p>
+<p><strong>L’École militaire.</strong> De retour, il enseigne l’analyse aux officiers du jeune royaume de Belgique.</p>
+<p><strong>La courbe.</strong> Malthus disait qu’une population grandit comme des intérêts composés. Verhulst répond qu’elle se freine elle-même. Il écrit son équation en 1838, et lui donne en 1845 le nom de <strong>logistique</strong>.</p>
+<p><strong>L’oubli.</strong> Il annonce une limite pour la Belgique : <span class="math inline">\(9\,400\,000\)</span> habitants. Elle sera dépassée dans les années 1960. Malade depuis longtemps, il meurt à quarante-quatre ans. On oublie sa courbe pendant soixante-dix ans.</p>
+<p><strong>Lien avec le chapitre.</strong> La <a href="#prp-ed-logistique" class="quarto-xref">proposition&nbsp;<span>3.3</span></a> est la sienne.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Verhulst1838">Verhulst (<a href="../references.html#ref-Verhulst1838" role="doc-biblioref">1838</a>)</span> et <span class="citation" data-cites="Verhulst1845">Verhulst (<a href="../references.html#ref-Verhulst1845" role="doc-biblioref">1845</a>)</span> ; sur sa vie, <span class="citation" data-cites="MacTutorVerhulst">O’Connor et Robertson (<a href="../references.html#ref-MacTutorVerhulst" role="doc-biblioref">2026a</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ed-plafond" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sec-ed-plafond"><span class="header-section-number">3.5</span> Le plafond : une prévision célèbre</h2>
+<section id="une-courbe-trop-belle" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="une-courbe-trop-belle"><span class="header-section-number">3.5.1</span> Une courbe trop belle</h3>
+<div class="enc enc-critique">
+<div class="enc-titre">
+197 millions d’Américains, pas un de plus
+</div>
+<p><strong>L’histoire.</strong> En 1920, Raymond Pearl et Lowell Reed prennent les recensements des États-Unis, de 1790 à 1910. Ils cherchent la courbe en S qui passe par les points. Elle passe <strong>merveilleusement</strong>. Ils lisent le plafond : <span class="math inline">\(197\)</span> millions d’habitants.</p>
+<p><strong>La suite.</strong> Le pays dépasse ce nombre à la fin des années 1960. En 2020, il compte environ <span class="math inline">\(330\)</span> millions d’habitants.</p>
+<p><strong>Pourquoi l’erreur ?</strong> Tant que l’on est au début du S, la courbe ressemble à une exponentielle. Le plafond ne se voit pas encore. On le devine à un tout petit ralentissement. Une guerre, une crise, une vague d’émigration font le même ralentissement.</p>
+<p><strong>Le mot de trop.</strong> Pearl parlait d’une <strong>loi</strong>. Mais une courbe qui passe par des points n’est pas une loi. Beaucoup d’autres courbes passent par les mêmes points, et ne vont pas au même endroit.</p>
+<p><strong>Ce que l’on peut garder.</strong> La courbe en S décrit bien une chose dont on connaît d’avance la limite : un village de mille personnes, un marché de téléphones. Pour un pays, <span class="math inline">\(K\)</span> n’est pas une donnée. C’est un <strong>souhait</strong> du modèle.</p>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Et si la population ne s’arrêtait pas au plafond ?
+</div>
+<p><strong>L’habitude.</strong> Dans presque tous les modèles, la population grandit, ou se stabilise. La courbe en S finit à plat.</p>
+<p><strong>Le fait.</strong> Dans beaucoup de pays riches, les femmes ont moins de deux enfants. À la longue, la population ne se stabilise pas. Elle <strong>baisse</strong>.</p>
+<p><strong>L’idée.</strong> En 2022, Charles Jones se demande ce que devient alors la croissance. Dans ses modèles, ce sont les gens qui trouvent les idées. Moins de gens, moins d’idées nouvelles.</p>
+<p><strong>Ce qu’il trouve.</strong> Si la population baisse sans fin, le niveau de vie finit par s’arrêter de monter, pour des gens de moins en moins nombreux. Il appelle cela la « planète vide ».</p>
+<p><strong>Ce qui se discute.</strong> Les machines pourraient trouver des idées à notre place. Et la fécondité peut remonter. Personne ne le sait.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Jones2022">Jones (<a href="../references.html#ref-Jones2022" role="doc-biblioref">2022</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ed-algerie" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="sec-ed-algerie"><span class="header-section-number">3.6</span> Application : combien serons-nous ?</h2>
+<section id="refaire-la-faute-de-pearl-exprès" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="refaire-la-faute-de-pearl-exprès"><span class="header-section-number">3.6.1</span> Refaire la faute de Pearl, exprès</h3>
+<p>La population de l’Algérie est passée de <span class="math inline">\(11{,}4\)</span> millions en 1960 à <span class="math inline">\(46{,}8\)</span> millions en 2024 <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>. Elle a l’air de freiner. Vers quel nombre va-t-elle ?</p>
+<p>Nous allons répondre six fois. À chaque fois, nous faisons semblant d’être à une date passée. Nous ne regardons que les données connues ce jour-là, et nous cherchons la meilleure courbe en S.</p>
+<div id="exm-ed-plafonds" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 3.4 (Six plafonds)</strong></span> On ajuste <span class="math inline">\(P(t) = K/(1 + C\,e^{-r t})\)</span> par les moindres carrés, de 1960 à la date choisie. Lire le plafond <span class="math inline">\(K\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong></p>
+<div id="tbl-ed-plafonds" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[34,30,36]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ed-plafonds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.3: Le plafond de l’Algérie, selon la date où on le calcule
+</figcaption>
+<div aria-describedby="tbl-ed-plafonds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 30%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">On s’arrête en</th>
+<th style="text-align: right;">Plafond <span class="math inline">\(K\)</span>, en millions</th>
+<th style="text-align: right;">Ce que la courbe prévoit pour 2024</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1995</td>
+<td style="text-align: right;">aucun</td>
+<td style="text-align: right;"><span class="math inline">\(66{,}7\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2000</td>
+<td style="text-align: right;"><span class="math inline">\(96\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(51{,}4\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2005</td>
+<td style="text-align: right;"><span class="math inline">\(58\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(43{,}8\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2010</td>
+<td style="text-align: right;"><span class="math inline">\(53\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(42{,}4\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2015</td>
+<td style="text-align: right;"><span class="math inline">\(57\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(43{,}5\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: right;"><span class="math inline">\(72\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(46{,}1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>La réalité en 2024</strong></td>
+<td style="text-align: right;"><strong>?</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{46{,}8}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Avec les données de 1995, il n’y a pas de plafond du tout : la meilleure courbe est une exponentielle. Cinq ans plus tard, il est à <span class="math inline">\(96\)</span> millions. Encore dix ans, à <span class="math inline">\(53\)</span>. Puis il remonte. Le plafond ne décrit pas le pays. Il décrit <strong>l’année</strong> où l’on fait le calcul.</p>
+<div id="fig-ed-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ed-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/47557466d1.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ed-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.5: La population de l’Algérie (points bleus), et trois courbes en S calculées à trois dates. En violet, la projection moyenne des Nations unies pour 2040 et 2050. Sources : Banque mondiale <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>, Nations unies <span class="citation" data-cites="ONUWPP2024">(<a href="../references.html#ref-ONUWPP2024" role="doc-biblioref">Nations unies, 2024</a>)</span> ; calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="ce-que-la-courbe-ne-sait-pas-faire" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="ce-que-la-courbe-ne-sait-pas-faire"><span class="header-section-number">3.6.2</span> Ce que la courbe ne sait pas faire</h3>
+<p>La courbe en S a une règle : la croissance, en pourcentage, doit <strong>toujours</strong> baisser. Or voici l’Algérie.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+La croissance de la population, en % par an
+</div>
+<div id="tbl-ed-croissance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ed-croissance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.4: Une croissance qui repart
+</figcaption>
+<div aria-describedby="tbl-ed-croissance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">1970</th>
+<th style="text-align: right;">1976</th>
+<th style="text-align: right;">1985</th>
+<th style="text-align: right;">1995</th>
+<th style="text-align: right;">2003</th>
+<th style="text-align: right;">2016</th>
+<th style="text-align: right;">2024</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(2{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}4\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Source : Banque mondiale <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span> ; variations du logarithme, calculs de l’auteur.</p>
+</div>
+<p>De 2003 à 2016, elle a <strong>remonté</strong>, de <span class="math inline">\(1{,}3\)</span> à <span class="math inline">\(2{,}1\,\%\)</span>. Aucune courbe en S ne fait cela. Pourquoi est-ce arrivé ? Les enfants nombreux des années 1980 sont devenus parents. Une population a une <strong>mémoire</strong> : son âge. Une équation d’ordre un, qui ne regarde que le nombre d’habitants, ne peut pas la voir.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Combien serons-nous, alors ?</strong> Les Nations unies ne tracent pas une courbe. Elles comptent les femmes, âge par âge, et leurs enfants. Elles annoncent <span class="math inline">\(59{,}6\)</span> millions en 2050. Notre courbe de 2024 dit <span class="math inline">\(59{,}2\)</span>. C’est presque pareil !</p>
+<p><strong>Pourquoi ne pas s’en réjouir.</strong> L’accord en 2050 ne prouve rien pour la suite. Après 2090, les Nations unies voient la population <strong>baisser</strong> un peu, vers <span class="math inline">\(64{,}5\)</span> millions en 2100. La courbe en S, elle, continue vers <span class="math inline">\(72\)</span>. Elle ne sait pas descendre : c’est le <a href="#thm-ed-danse" class="quarto-xref">théorème&nbsp;<span>3.2</span></a>.</p>
+<p><strong>Ce que l’on peut dire.</strong> La croissance ralentit depuis 2016. L’ONS le voit aussi : l’accroissement naturel est de <span class="math inline">\(1{,}52\,\%\)</span> en 2023, et les naissances reculent depuis 2017 <span class="citation" data-cites="ONSdemo1030">(<a href="../references.html#ref-ONSdemo1030" role="doc-biblioref">Office national des statistiques, 2024</a>)</span>. Le nombre final, personne ne l’a. Il dépend de familles qui n’existent pas encore.</p>
+</div>
+</section>
+</section>
+<section id="sec-ed-code" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="sec-ed-code"><span class="header-section-number">3.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code coupe la minute de Karim, puis calcule les plafonds de l’Algérie. Le second fait danser la méthode d’Euler.</p>
+<section id="en-r" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">3.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">60</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">20</span> <span class="sc">+</span> <span class="dv">70</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> .<span class="dv">1</span> <span class="sc">*</span> h)<span class="sc">^</span>(<span class="dv">10</span> <span class="sc">/</span> h), <span class="dv">2</span>)      <span class="co"># de plus en plus souvent</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">20</span> <span class="sc">+</span> <span class="dv">70</span> <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="dv">1</span>), <span class="dv">2</span>)                    <span class="co"># sans arrêt</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../code/algerie_population_1960_2024.csv"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>plafond <span class="ot">&lt;-</span> <span class="cf">function</span>(fin) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">nls</span>(population <span class="sc">~</span> K <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> C <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>r <span class="sc">*</span> (annee <span class="sc">-</span> <span class="dv">1960</span>))),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>           <span class="at">data =</span> d[d<span class="sc">$</span>annee <span class="sc">&lt;=</span> fin, ], <span class="at">start =</span> <span class="fu">list</span>(<span class="at">K =</span> <span class="dv">70</span>, <span class="at">r =</span> .<span class="dv">036</span>, <span class="at">C =</span> <span class="dv">5</span>))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">coef</span>(m)[<span class="st">"K"</span>], <span class="at">pour_2024 =</span> <span class="fu">predict</span>(m, <span class="fu">list</span>(<span class="at">annee =</span> <span class="dv">2024</span>)),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">pour_2050 =</span> <span class="fu">predict</span>(m, <span class="fu">list</span>(<span class="at">annee =</span> <span class="dv">2050</span>)))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>dates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2000</span>, <span class="dv">2005</span>, <span class="dv">2010</span>, <span class="dv">2015</span>, <span class="dv">2024</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">setNames</span>(<span class="fu">data.frame</span>(<span class="fu">sapply</span>(dates, plafond)), dates), <span class="dv">1</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 37.50 44.41 45.09 45.73
+[1] 45.75
+          2000 2005 2010 2015 2024
+K         96.4 57.6 53.1 57.0 72.4
+pour_2024 51.4 43.8 42.4 43.5 46.1
+pour_2050 71.3 52.1 49.2 51.6 59.2</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">3.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> euler(k, h, x, n):                      <span class="co"># x' = -k x, avec un pas h</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    L <span class="op">=</span> [x]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        L.append(L[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> k <span class="op">*</span> h <span class="op">*</span> L[<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="bu">round</span>(L, <span class="dv">2</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h <span class="kw">in</span> (<span class="fl">.5</span>, <span class="fl">1.5</span>, <span class="fl">2.2</span>):</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"pas"</span>, h, <span class="st">":"</span>, <span class="op">*</span>euler(<span class="dv">1</span>, h, <span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>P, r, K <span class="op">=</span> <span class="fl">10.</span>, <span class="fl">.5</span>, <span class="dv">1000</span>                     <span class="co"># la rumeur, par petits pas</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h <span class="kw">in</span> (<span class="dv">1</span>, <span class="fl">.1</span>, <span class="fl">.001</span>):</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    P <span class="op">=</span> <span class="fl">10.</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">round</span>(<span class="dv">5</span> <span class="op">/</span> h)):</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        P <span class="op">+=</span> h <span class="op">*</span> r <span class="op">*</span> P <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> P <span class="op">/</span> K)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"rumeur, pas"</span>, h, <span class="st">":"</span>, <span class="bu">round</span>(P, <span class="dv">1</span>))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"formule :"</span>, <span class="bu">round</span>(K <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> <span class="dv">99</span> <span class="op">*</span> np.exp(<span class="op">-</span><span class="fl">2.5</span>)), <span class="dv">1</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>pas 0.5 : 10.0 5.0 2.5 1.25 0.62 0.31 0.16
+pas 1.5 : 10.0 -5.0 2.5 -1.25 0.62 -0.31 0.16
+pas 2.2 : 10.0 -12.0 14.4 -17.28 20.74 -24.88 29.86
+rumeur, pas 1 : 72.7
+rumeur, pas 0.1 : 104.3
+rumeur, pas 0.001 : 109.5
+formule : 109.6</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ed-synthese" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="sec-ed-synthese"><span class="header-section-number">3.8</span> Synthèse</h2>
+<div id="tbl-ed-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[29,30,23,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ed-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.5: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-ed-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Que devient un pas qui rétrécit ?</td>
+<td style="text-align: left;"><span class="math inline">\((1 + x/n)^n\)</span> tend vers <span class="math inline">\(e^x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> tend vers l’infini</td>
+<td style="text-align: left;"><a href="#prp-ed-limite" class="quarto-xref">proposition&nbsp;<span>3.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Où est-on à l’instant <span class="math inline">\(t\)</span> ?</td>
+<td style="text-align: left;"><span class="math inline">\(x^* + e^{a t}\,(x_0 - x^*)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a \neq 0\)</span> ; retour si <span class="math inline">\(a &lt; 0\)</span></td>
+<td style="text-align: left;"><a href="#thm-ed-solution" class="quarto-xref">théorème&nbsp;<span>3.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Peut-on danser ?</td>
+<td style="text-align: left;">jamais</td>
+<td style="text-align: left;">une seule grandeur, sans retard</td>
+<td style="text-align: left;"><a href="#thm-ed-danse" class="quarto-xref">théorème&nbsp;<span>3.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D’où vient la toile ?</td>
+<td style="text-align: left;">d’un pas trop long</td>
+<td style="text-align: left;"><span class="math inline">\(h &gt; 1/k\)</span></td>
+<td style="text-align: left;"><a href="#prp-ed-euler" class="quarto-xref">proposition&nbsp;<span>3.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Comment finit une rumeur ?</td>
+<td style="text-align: left;">en S, vers <span class="math inline">\(K\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(K\)</span> est connu et fixe</td>
+<td style="text-align: left;"><a href="#prp-ed-logistique" class="quarto-xref">proposition&nbsp;<span>3.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Une équation différentielle donne une <strong>vitesse</strong>, à chaque instant.</li>
+<li>On revient si <span class="math inline">\(a\)</span> est négatif. Ce n’est plus la condition du chapitre 1.</li>
+<li>Une seule grandeur, sans retard, ne danse jamais. La danse vient du retard.</li>
+<li>Une courbe en S est belle. Son plafond est fragile.</li>
+<li>Le bon temps est celui de la chose : la saison pour l’oignon, l’instant pour le café.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> « Alors, qui avait raison ? » demande Karim.</p>
+<p>« Toutes les trois », dit Nadia. « Lila regardait toutes les minutes. Moi, toutes les trente secondes. Plus on regarde souvent, plus on est d’accord. »</p>
+<p>Lila plonge le thermomètre dans la tasse. <span class="math inline">\(31{,}6\)</span> degrés.</p>
+<p>« Vous avez parlé dix-huit minutes », dit-elle.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Une grandeur seule ne danse pas. Mais au chapitre 2, le village dansait bien. C’est qu’il avait <strong>deux</strong> mémoires. En temps continu, il faudra donc deux grandeurs qui se répondent : des prix et des salaires, des lapins et des renards, une dette et un revenu. Qui entraîne l’autre ? C’est le chapitre 4, et il demande des matrices.</p>
+</section>
+<section id="sec-ed-questions" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="sec-ed-questions"><span class="header-section-number">3.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Une banque verse des intérêts chaque seconde au lieu de chaque année. Devient-on infiniment riche ?</li>
+<li>Au chapitre 1, <span class="math inline">\(a = 0{,}5\)</span> veut dire que l’on revient. Et dans ce chapitre ?</li>
+<li>Un programme calcule un prix qui saute de plus en plus fort. Que faut-il essayer d’abord ?</li>
+<li>Pourquoi une population qui suit une courbe en S ne peut-elle pas baisser ?</li>
+<li>On vend un nouveau téléphone. Les ventes ralentissent. A-t-on dépassé la moitié du marché ?</li>
+<li>Les oignons de Samia : faut-il une récurrence, ou une équation différentielle ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Non. À <span class="math inline">\(100\,\%\)</span> par an, un dinar devient <span class="math inline">\(2{,}72\)</span> dinars. C’est la limite de Bernoulli.</li>
+<li>On s’enfuit : <span class="math inline">\(a\)</span> est positif.</li>
+<li>Un pas plus petit. Si la danse s’arrête, elle venait du calcul.</li>
+<li>Parce qu’elle ne regarde que <span class="math inline">\(P\)</span>, et qu’à cet endroit la règle dit de monter.</li>
+<li>Si le marché suit vraiment un S, oui. Mais une crise, ou un concurrent, ralentit aussi les ventes.</li>
+<li>Une récurrence : on récolte par saison. Pour un prix de bourse, qui bouge à chaque seconde, plutôt une équation.</li>
+</ol>
+</section>
+<section id="sec-ed-exercices" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="sec-ed-exercices"><span class="header-section-number">3.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="3.10.1">
+<h3 data-number="3.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">3.10.1</span> Démontrer</h3>
+<div id="exr-ed-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.1 (La règle des soixante-dix)</strong></span> Une grandeur suit <span class="math inline">\(\dot x = g\,x\)</span>, avec <span class="math inline">\(g &gt; 0\)</span>. Montrer qu’elle double en <span class="math inline">\(\ln 2/g\)</span>. En déduire la règle : « à <span class="math inline">\(2\,\%\)</span> par an, on double en trente-cinq ans ».</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(e^{g T} = 2\)</span> donne <span class="math inline">\(T = 0{,}693/g\)</span>. Avec <span class="math inline">\(g\)</span> en pour cent, <span class="math inline">\(T \approx 70/g\)</span>. À <span class="math inline">\(2\,\%\)</span>, <span class="math inline">\(35\)</span> ans.</p>
+<div id="exr-ed-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.2 (Le capital d’une usine)</strong></span> On investit <span class="math inline">\(I\)</span> par an, et une part <span class="math inline">\(\delta\)</span> des machines s’use à chaque instant : <span class="math inline">\(\dot K = I - \delta\,K\)</span>. Trouver le point fixe, et montrer que l’on y va toujours. Que se passe-t-il si l’on double <span class="math inline">\(I\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(a = -\delta &lt; 0\)</span> : on revient toujours. <span class="math inline">\(K^* = I/\delta\)</span>. Doubler <span class="math inline">\(I\)</span> double <span class="math inline">\(K^*\)</span>, sans changer la vitesse d’approche.</p>
+<div id="exr-ed-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.3 (La dette, sans arrêt)</strong></span> La dette d’un pays, en part du PIB, suit <span class="math inline">\(\dot d = (r - g)\,d - s\)</span>, où <span class="math inline">\(s &gt; 0\)</span> est le solde primaire. Trouver le point fixe. Que se passe-t-il si <span class="math inline">\(r &gt; g\)</span> et <span class="math inline">\(d_0 &lt; s/(r - g)\)</span> ? Et si <span class="math inline">\(r &lt; g\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(d^* = s/(r - g)\)</span>. Si <span class="math inline">\(r &gt; g\)</span>, le point fixe <strong>chasse</strong> : en dessous, la dette descend. C’est la dette de Karim. Si <span class="math inline">\(r &lt; g\)</span>, il attire, et <span class="math inline">\(d^*\)</span> est négatif : la dette disparaît d’elle-même.</p>
+<div id="exr-ed-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.4 (Une dépense qui change)</strong></span> On suppose <span class="math inline">\(\dot x = a\,x + b(t)\)</span>. Montrer que <span class="math inline">\(x(t) = e^{a t}\,x_0 + \displaystyle\int_0^t e^{a (t - s)}\,b(s)\,ds\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> On dérive <span class="math inline">\(w = x\,e^{-a t}\)</span> : <span class="math inline">\(\dot w = b(t)\,e^{-a t}\)</span>. On intègre de <span class="math inline">\(0\)</span> à <span class="math inline">\(t\)</span>, et l’on multiplie par <span class="math inline">\(e^{a t}\)</span>. C’est la somme de l’exercice du chapitre 1 sur « un ajout qui change » : l’intégrale a remplacé la somme.</p>
+<div id="exr-ed-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.5 (Pas de traduction pour la toile)</strong></span> Montrer que <span class="math inline">\(\dot x = a\,x\)</span> ne donne jamais <span class="math inline">\(x(t + 1) = -0{,}5\,x(t)\)</span>. Existe-t-il une équation <span class="math inline">\(\dot x = f(x)\)</span> qui le fasse ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(x(t + 1) = e^a\,x(t)\)</span>, et <span class="math inline">\(e^a &gt; 0\)</span>. Plus généralement, la suite <span class="math inline">\(x(0)\)</span>, <span class="math inline">\(x(1)\)</span>, <span class="math inline">\(x(2)\)</span> changerait de sens, ce que le <a href="#thm-ed-danse" class="quarto-xref">théorème&nbsp;<span>3.2</span></a> interdit.</p>
+<div id="exr-ed-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.6 (L’explosion à date fixe)</strong></span> On suppose <span class="math inline">\(\dot x = x^2\)</span> et <span class="math inline">\(x_0 &gt; 0\)</span>. En posant <span class="math inline">\(y = 1/x\)</span>, montrer que <span class="math inline">\(x(t) = \dfrac{x_0}{1 - x_0\,t}\)</span>. Que se passe-t-il quand <span class="math inline">\(t\)</span> approche <span class="math inline">\(1/x_0\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\dot y = -\dot x/x^2 = -1\)</span>, donc <span class="math inline">\(y = 1/x_0 - t\)</span>. La suite est l’inverse. En <span class="math inline">\(t = 1/x_0\)</span>, <span class="math inline">\(x\)</span> devient infini : pas « un jour », mais à une <strong>date</strong>. Aucune exponentielle ne fait cela.</p>
+<div id="exr-ed-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.7 (Pêcher sans détruire)</strong></span> Des poissons suivent une courbe en S, et l’on en pêche <span class="math inline">\(H\)</span> par an : <span class="math inline">\(\dot P = r\,P\,(1 - P/K) - H\)</span>. Montrer que si <span class="math inline">\(H &gt; r K/4\)</span>, ils disparaissent, quel que soit leur nombre de départ.</p>
+</div>
+<p><strong>Solution.</strong> Le maximum de <span class="math inline">\(r\,P\,(1 - P/K)\)</span> est atteint en <span class="math inline">\(K/2\)</span>, et vaut <span class="math inline">\(r K/4\)</span>. Si <span class="math inline">\(H\)</span> est plus grand, <span class="math inline">\(\dot P\)</span> est toujours négatif, et reste sous un nombre négatif fixe : <span class="math inline">\(P\)</span> atteint zéro en un temps fini.</p>
+<div id="exr-ed-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.8 (À deux, on peut danser)</strong></span> On suppose <span class="math inline">\(\dot x = y\)</span> et <span class="math inline">\(\dot y = -x\)</span>. Montrer que <span class="math inline">\(x^2 + y^2\)</span> ne change pas. Conclure que l’on tourne en rond. Pourquoi le <a href="#thm-ed-danse" class="quarto-xref">théorème&nbsp;<span>3.2</span></a> ne s’applique-t-il pas ?</p>
+</div>
+<p><strong>Solution.</strong> La dérivée est <span class="math inline">\(2x\,\dot x + 2y\,\dot y = 2xy - 2xy = 0\)</span>. On reste sur un cercle, avec une vitesse qui n’est jamais nulle. Le théorème parle d’une seule grandeur : ici, la vitesse de <span class="math inline">\(x\)</span> dépend de <span class="math inline">\(y\)</span>, pas de <span class="math inline">\(x\)</span> seul.</p>
+<div id="exr-ed-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.9 (Trois points et un plafond)</strong></span> On connaît <span class="math inline">\(P_0\)</span>, <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span>, à trois dates régulières. On pose <span class="math inline">\(y_i = 1/P_i\)</span>. Montrer que, pour une courbe en S, <span class="math inline">\(\dfrac1K = \dfrac{y_0\,y_2 - y_1^2}{y_0 + y_2 - 2\,y_1}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(y_i - \frac1K\)</span> est multiplié par le même nombre à chaque pas. Donc <span class="math inline">\((y_1 - \frac1K)^2 = (y_0 - \frac1K)(y_2 - \frac1K)\)</span>. On développe : les <span class="math inline">\(\frac{1}{K^2}\)</span> s’en vont, et l’on isole <span class="math inline">\(\frac1K\)</span>. Verhulst faisait ainsi. Le bas de la fraction est souvent minuscule : une petite erreur sur les données change tout.</p>
+</section>
+<section id="calculer" class="level3" data-number="3.10.2">
+<h3 data-number="3.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">3.10.2</span> Calculer</h3>
+<div id="exr-ed-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.10 (Un thé)</strong></span> Un thé est à <span class="math inline">\(80\)</span> degrés, la pièce à <span class="math inline">\(20\)</span>, et la vitesse est <span class="math inline">\(0{,}05\)</span> par minute. Température après vingt minutes ? Demi-vie ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(20 + 60\,e^{-1} = 42{,}1\)</span> degrés. <span class="math inline">\(\ln 2/0{,}05 = 13{,}9\)</span> minutes.</p>
+<div id="exr-ed-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.11 (Doubler)</strong></span> En combien de temps l’Algérie double-t-elle au rythme de 1976 (<span class="math inline">\(4{,}55\,\%\)</span> par an) ? Et à celui de 2024 (<span class="math inline">\(1{,}40\,\%\)</span>) ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(15{,}2\)</span> ans, et <span class="math inline">\(49{,}5\)</span> ans.</p>
+<div id="exr-ed-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.12 (Une usine)</strong></span> <span class="math inline">\(I = 30\)</span>, <span class="math inline">\(\delta = 0{,}1\)</span>, <span class="math inline">\(K_0 = 100\)</span>. Point fixe ? Capital après dix ans ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(300\)</span>. Puis <span class="math inline">\(300 - 200\,e^{-1} = 226{,}4\)</span>.</p>
+<div id="exr-ed-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.13 (Traduire)</strong></span> Yamina garde <span class="math inline">\(80\,\%\)</span> de ses clients chaque mois. Quelle est la vitesse <span class="math inline">\(a\)</span> équivalente ? Vérifier la demi-vie du chapitre 1.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(a = \ln 0{,}8 = -0{,}223\)</span>. <span class="math inline">\(\ln 2/0{,}223 = 3{,}1\)</span> mois : la même.</p>
+<div id="exr-ed-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.14 (Trois pas)</strong></span> On suit <span class="math inline">\(\dot x = -0{,}5\,x\)</span> par la méthode d’Euler. Que se passe-t-il avec <span class="math inline">\(h = 1\)</span>, <span class="math inline">\(h = 3\)</span>, <span class="math inline">\(h = 5\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> Les facteurs sont <span class="math inline">\(0{,}5\)</span> ; <span class="math inline">\(-0{,}5\)</span> ; <span class="math inline">\(-1{,}5\)</span>. On descend ; on danse et l’on revient ; on danse et l’on s’envole.</p>
+<div id="exr-ed-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.15 (Un nouveau téléphone)</strong></span> <span class="math inline">\(K = 500\)</span>, <span class="math inline">\(P_0 = 50\)</span>, <span class="math inline">\(r = 0{,}3\)</span> par mois. Quand vend-on le plus vite ? Combien de clients après dix mois ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(C = 9\)</span>. À la moitié : <span class="math inline">\(\ln 9/0{,}3 = 7{,}3\)</span> mois. <span class="math inline">\(500/(1 + 9\,e^{-3}) = 345\)</span>.</p>
+<div id="exr-ed-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.16 (Karim paie sans arrêt)</strong></span> La dette suit <span class="math inline">\(\dot d = 0{,}02\,d - 3\)</span>, avec <span class="math inline">\(d_0 = 100\)</span>. Quand est-elle nulle ? Comparer au chapitre 1.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(d = 150 - 50\,e^{0{,}02 t}\)</span>. <span class="math inline">\(t = \ln 3/0{,}02 = 54{,}9\)</span> mois, au lieu de <span class="math inline">\(55{,}5\)</span>.</p>
+<div id="exr-ed-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.17 (Les poissons)</strong></span> <span class="math inline">\(K = 1\,000\)</span> et <span class="math inline">\(r = 0{,}2\)</span>. Combien peut-on pêcher par an, au plus ? Si l’on pêche <span class="math inline">\(32\)</span>, trouver les deux points fixes.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(r K/4 = 50\)</span>. <span class="math inline">\(P^2 - 1\,000\,P + 160\,000 = 0\)</span> : <span class="math inline">\(200\)</span> et <span class="math inline">\(800\)</span>. Au-dessus de <span class="math inline">\(200\)</span>, on va vers <span class="math inline">\(800\)</span>. En dessous, tout disparaît.</p>
+<div id="exr-ed-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.18 (Le plafond en trois points)</strong></span> La population de l’Algérie est de <span class="math inline">\(18{,}607\)</span> en 1980, <span class="math inline">\(30{,}904\)</span> en 2000 et <span class="math inline">\(44{,}042\)</span> en 2020. Trouver <span class="math inline">\(K\)</span> par l’exercice sur les trois points. Recommencer en remplaçant <span class="math inline">\(44{,}042\)</span> par <span class="math inline">\(43{,}2\)</span>, soit <span class="math inline">\(2\,\%\)</span> de moins.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(67{,}7\)</span> millions. Puis <span class="math inline">\(61{,}8\)</span>. Une erreur de <span class="math inline">\(2\,\%\)</span> sur un seul point déplace le plafond de six millions.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="3.10.3">
+<h3 data-number="3.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">3.10.3</span> Sujets d’examen</h3>
+<div id="exr-ed-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.19 (Sujet A : un barrage)</strong></span> Un barrage reçoit <span class="math inline">\(12\)</span> d’eau par jour. Il en perd <span class="math inline">\(6\,\%\)</span> de son volume par jour : <span class="math inline">\(\dot V = 12 - 0{,}06\,V\)</span>. Au départ, <span class="math inline">\(V_0 = 50\)</span>.</p>
+<ol type="1">
+<li>Trouver le point fixe, et dire si l’on y va.</li>
+<li>Donner <span class="math inline">\(V(t)\)</span>, puis <span class="math inline">\(V(10)\)</span>.</li>
+<li>Calculer la demi-vie de l’écart.</li>
+<li>On calcule par la méthode d’Euler. Au-delà de quel pas danse-t-on ? S’envole-t-on ?</li>
+<li>Démontrer la formule de la solution.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(12/0{,}06 = 200\)</span>. Oui, car <span class="math inline">\(a = -0{,}06 &lt; 0\)</span>.</li>
+<li><span class="math inline">\(V = 200 - 150\,e^{-0{,}06 t}\)</span>, et <span class="math inline">\(V(10) = 117{,}7\)</span>.</li>
+<li><span class="math inline">\(\ln 2/0{,}06 = 11{,}6\)</span> jours.</li>
+<li><span class="math inline">\(1/0{,}06 = 16{,}7\)</span> jours ; <span class="math inline">\(2/0{,}06 = 33{,}3\)</span> jours.</li>
+<li>C’est la preuve du <a href="#thm-ed-solution" class="quarto-xref">théorème&nbsp;<span>3.1</span></a>.</li>
+</ol>
+<div id="exr-ed-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 3.20 (Sujet B : commenter trois phrases)</strong></span> &nbsp;</p>
+<ol type="a">
+<li>« La population de l’Algérie s’arrêtera à <span class="math inline">\(53\)</span> millions : le modèle le prouve. » (b) « Le prix danse, donc le marché est irrationnel. » (c) « Une équation différentielle est toujours plus précise qu’une récurrence. »</li>
+</ol>
+<ol type="1">
+<li>Discuter (a), avec le tableau des plafonds.</li>
+<li>Quelle propriété de la croissance contredit la courbe en S entre 2003 et 2016 ? Pourquoi ?</li>
+<li>Discuter (b), avec le marché de Samia écrit de deux façons.</li>
+<li>Discuter (c).</li>
+<li>Démontrer que <span class="math inline">\(\dot x = f(x)\)</span> ne fait jamais de vague.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li>C’est le plafond calculé en 2010. En 2000, il était à <span class="math inline">\(96\)</span> ; en 2024, à <span class="math inline">\(72\)</span>. Le modèle ne prouve rien : il suppose le plafond, puis le mesure mal.</li>
+<li>Elle remonte, alors qu’elle devrait baisser sans cesse. Les enfants nombreux des années 1980 ont eu des enfants : l’âge compte.</li>
+<li>Les mêmes fermiers et les mêmes familles donnent une danse avec un an de retard, et le calme sans retard. C’est le retard qui danse, pas la raison.</li>
+<li>Non. Une récolte vient par saison : l’équation continue oublierait ce retard. Le bon outil a le même temps que la chose.</li>
+<li>C’est la preuve du <a href="#thm-ed-danse" class="quarto-xref">théorème&nbsp;<span>3.2</span></a>.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-Euler1768" class="csl-entry" role="listitem">
+Euler, L. (1768). <em><span>Institutionum calculi integralis, volume I</span></em>. Académie impériale des sciences.
+</div>
+<div id="ref-Jones2022" class="csl-entry" role="listitem">
+Jones, C. I. (2022). <span>The End of Economic Growth? Unintended Consequences of a Declining Population</span>. <em>American Economic Review</em>, <em>112</em>(11), 3489‑3527. <a href="https://doi.org/10.1257/aer.20201605">https://doi.org/10.1257/aer.20201605</a>
+</div>
+<div id="ref-ONUWPP2024" class="csl-entry" role="listitem">
+Nations unies. (2024). <em><span>World Population Prospects 2024, variante moyenne</span></em>. Reprise par PopulationPyramid.net. <a href="https://www.populationpyramid.net/algeria/2100/">https://www.populationpyramid.net/algeria/2100/</a>
+</div>
+<div id="ref-Newton1701" class="csl-entry" role="listitem">
+Newton, I. (1701). <span>Scala graduum caloris</span>. <em>Philosophical Transactions</em>, <em>22</em>(270), 824‑829.
+</div>
+<div id="ref-MacTutorVerhulst" class="csl-entry" role="listitem">
+O’Connor, J. J., et Robertson, E. F. (2026a). <em><span>Pierre François Verhulst</span></em>. MacTutor, Université de St Andrews, page consultée en 2026. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Verhulst">https://mathshistory.st-andrews.ac.uk/Biographies/Verhulst</a>
+</div>
+<div id="ref-MacTutorE" class="csl-entry" role="listitem">
+O’Connor, J. J., et Robertson, E. F. (2026b). <em><span>The Number e</span></em>. MacTutor, Université de St Andrews, page consultée en 2026. <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/e/">https://mathshistory.st-andrews.ac.uk/HistTopics/e/</a>
+</div>
+<div id="ref-ONSdemo1030" class="csl-entry" role="listitem">
+Office national des statistiques. (2024). <em><span>Démographie algérienne, 2020 à 2023</span></em> (N° 1030). ONS, Alger. <a href="https://www.ambassade-algerie.ch/decouvrir-l-algerie/04/demographie_algerienne2020_2023.pdf">https://www.ambassade-algerie.ch/decouvrir-l-algerie/04/demographie_algerienne2020_2023.pdf</a>
+</div>
+<div id="ref-PearlReed1920" class="csl-entry" role="listitem">
+Pearl, R., et Reed, L. J. (1920). <span>On the Rate of Growth of the Population of the United States since 1790 and Its Mathematical Representation</span>. <em>Proceedings of the National Academy of Sciences</em>, <em>6</em>(6), 275‑288. <a href="https://doi.org/10.1073/pnas.6.6.275">https://doi.org/10.1073/pnas.6.6.275</a>
+</div>
+<div id="ref-Verhulst1838" class="csl-entry" role="listitem">
+Verhulst, P.-F. (1838). <span>Notice sur la loi que la population suit dans son accroissement</span>. <em>Correspondance mathématique et physique</em>, <em>10</em>, 113‑121.
+</div>
+<div id="ref-Verhulst1845" class="csl-entry" role="listitem">
+Verhulst, P.-F. (1845). <span>Recherches mathématiques sur la loi d’accroissement de la population</span>. <em>Nouveaux mémoires de l’Académie royale de Bruxelles</em>, <em>18</em>, 1‑42.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
