@@ -1,0 +1,875 @@
+# Les fonctions de la monnaie {#sec-fo}
+
+::: {.epigraphe}
+« Un billet ne vaut rien pour celui qui le garde, et beaucoup pour celui qui le donne. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le billet de Lila {#ouverture-fo .unnumbered}
+
+Lila a dessiné un billet. Il y a un lion, une montagne, et un grand « $1\,000$ ». Elle le pose sur le comptoir.
+
+« Un kilo de sucre, s'il te plaît. »
+
+Karim regarde le dessin. « Il est très beau. Mais je ne peux pas. »
+
+« Pourquoi ? Le tien aussi, c'est du papier. »
+
+Karim sort un vrai billet de la caisse. Il le tourne. Du papier, de l'encre, un dessin. Celui de Lila est plus joli.
+
+« Le mien, dit-il, le boulanger le prendra. »
+
+« Et le boulanger, pourquoi il le prend ? »
+
+« Parce que le meunier le prendra. »
+
+Lila fronce les sourcils. « Et le meunier ? »
+
+> **Pourquoi Karim accepte-t-il un bout de papier contre un kilo de sucre ?**
+
+La réponse courte : parce qu'il croit que les autres l'accepteront. Le papier n'a pas de valeur. C'est l'**accord** qui en a. Cet accord rend trois services : il fait gagner du temps, il permet de compter, il permet d'attendre. Et il est moins solide qu'on ne le pense. Nous verrons qu'il existe un nombre, un seuil, en dessous duquel plus personne ne veut du billet.
+
+::: {.enonce titre="Le fil rouge"}
+**Le marché de Lila.** Dix personnes. Chacune apporte **un** objet, et en veut **un** autre. Elles se rencontrent au hasard, deux par deux.
+
+**Le choix de Karim.** Son kilo de sucre vaut $80$ pour lui. Avec un billet accepté, il aura quelque chose qui vaut $100$. Mais il devra attendre, et il n'aime pas attendre : chaque rencontre de plus réduit de $5\,\%$ la valeur de ce qu'il aura.
+
+Ces nombres sont **fictifs**. La @sec-fo-algerie emploie ceux du dinar.
+:::
+
+**Ce que l'on sait déjà.** La monnaie est faite de billets et de dépôts, et un prêt crée un dépôt : *Macroéconomie 1*, chapitre 9. Ce livre y reviendra au chapitre 2. Ici, on pose la question d'avant : pourquoi y a-t-il de la monnaie ?
+
+**Les moyens du chapitre.** Une chance sur neuf, un comptage de paires, une inégalité.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-fo-carte donne le plan.
+
+::: {#fig-fo-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faHandshake\\[2pt]
+        \textbf{\ref*{sec-fo-troc} Payer}\\ le temps\\ que l'on perd};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faCalculator\\[2pt]
+        \textbf{\ref*{sec-fo-compter} Compter}\\ combien\\ d'étiquettes ?};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-fo-accord} L'accord}\\ prendre parce\\ que l'on prend};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faCoins\\[2pt]
+        \textbf{\ref*{sec-fo-choisir} Choisir}\\ quelle chose\\ devient monnaie ?};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-fo-garder} Garder}\\ le billet\\ qui fond};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faLightbulb\\[2pt]
+        \textbf{\ref*{sec-fo-algerie} Le dinar}\\ trois fonctions,\\ trois notes};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-fo-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-fo-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Du billet de Lila au dinar.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1024" lieu="Chengdu, Chine"}
+L'État prend en main des reçus de papier que des marchands s'échangeaient déjà. C'est la première monnaie de papier d'un **État** [@VonGlahn1996].
+:::
+
+::: {.jalon an="1875" lieu="Londres"}
+Jevons donne un nom à la difficulté du troc : il faut une **double coïncidence** des besoins [@Jevons1875].
+:::
+
+::: {.jalon an="1892" lieu="Vienne"}
+Carl Menger explique comment une marchandise devient monnaie sans que personne ne le décide [@Menger1892].
+:::
+
+::: {.jalon an="1945" lieu="Un camp de prisonniers"}
+Un ancien prisonnier raconte un marché où tout se paie en **cigarettes** [@Radford1945].
+:::
+
+::: {.jalon an="1964" lieu="Alger"}
+Le 1er avril, le dinar remplace le franc. L'Algérie a sa monnaie [@Algerie360Dinar].
+:::
+
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+## Payer : le temps que l'on perd {#sec-fo-troc}
+
+### Un marché sans argent
+
+Yamina a du pain, et ses chaussures sont trouées. Elle cherche un cordonnier. Ce n'est pas assez. Il lui faut un cordonnier **qui a faim**. Jevons appelle cela la double coïncidence des besoins : il a ce que je veux, **et** il veut ce que j'ai.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#thm-fo-troc}
+## Le troc est long
+
+Sur un marché, il y a $N$ objets. Chacun en apporte un, au hasard, et en veut un autre, au hasard. On se rencontre deux par deux.
+
+- Sans monnaie, il faut en moyenne $(N - 1)^2$ rencontres pour faire l'échange que l'on veut.
+- Avec une monnaie que tout le monde accepte et a dans sa poche, il en faut $2\,(N - 1)$.
+
+La monnaie fait gagner du temps dès que $N > 3$.
+:::
+
+::: {.proof}
+La personne que je rencontre a l'objet que je veux avec la chance $1/(N - 1)$. Elle veut le mien avec la chance $1/(N - 1)$. Les deux ensemble : $1/(N - 1)^2$. Quand une chose arrive une fois sur $k$, on l'attend $k$ fois en moyenne : il faut $(N - 1)^2$ rencontres. Avec la monnaie, je vends d'abord, à quelqu'un qui veut mon objet : $N - 1$ rencontres. Puis j'achète : $N - 1$ encore. Enfin, $(N - 1)^2 > 2\,(N - 1)$ si et seulement si $N - 1 > 2$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-fo-troc}
+## Le marché de Lila
+
+(Le fil rouge.) $N = 10$. Combien de rencontres sans monnaie ? avec ? Et sur un marché de $100$ objets ?
+:::
+
+**Résolution.** $N = 10$ : $9^2 = 81$, contre $2 \times 9 = 18$. $N = 100$ : $99^2 = 9\,801$, contre $198$.
+
+**Résultat.** Avec dix objets, la monnaie va quatre fois et demie plus vite. Avec cent, cinquante fois (@fig-fo-troc). Plus un pays fabrique de choses différentes, plus la monnaie lui est utile. Et l'inverse est vrai : sans monnaie, on n'ose pas se spécialiser.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#fig-fo-troc fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.92cm, y=0.026cm, font=\small]
+  \draw[axe] (0,0) -- (11.6,0) node[right] {objets}; \draw[axe] (0,0) -- (0,142) node[right, xshift=1mm] {rencontres, en moyenne}; \foreach \v in {40,80,120} {\node[left] at (0,\v) {$\v$}; \draw[grisA!25] (0,\v) -- (11.2,\v);} \foreach \x in {2,4,6,8,10,12} \node[below] at (\x-1,0) {$\x$};
+  \draw[orangeA, line width=1.7pt] plot coordinates {(1,1) (2,4) (3,9) (4,16) (5,25) (6,36) (7,49) (8,64) (9,81) (10,100) (11,121)}; \draw[bleuA, line width=1.7pt] plot coordinates {(1,2) (2,4) (3,6) (4,8) (5,10) (6,12) (7,14) (8,16) (9,18) (10,20) (11,22)};
+  \fill[orangeA] (9,81) circle (2.4pt); \fill[bleuA] (9,18) circle (2.4pt); \node[orangeA, above left] at (9,81) {$81$}; \node[bleuA, above] at (9,20) {$18$};
+  \node[orangeA] at (5.7,58) {sans monnaie}; \node[bleuA] at (7.6,28) {avec monnaie};
+\end{tikzpicture}
+```
+
+Le temps perdu à chercher. Une courbe qui grimpe, et une droite.
+
+:::
+
+::: {.critique titre="« Avant l'argent, il y avait le troc »"}
+**On l'apprend à l'école.** D'abord le troc, puis les coquillages, puis l'or, puis le papier.
+
+**Ce que disent les anthropologues.** Caroline Humphrey a cherché une société qui vivait de troc, avant la monnaie. Elle n'en a trouvé **aucune** dans les récits. Dans un village, on ne troque pas avec son voisin. On lui donne aujourd'hui, et il rendra demain. On vit de **dettes** et de confiance [@Humphrey1985].
+
+**Alors, le théorème est-il faux ?** Non. Il ne raconte pas l'histoire. Il compare deux marchés imaginaires, où les gens ne se connaissent pas. Le troc existe bien quand la confiance manque : entre étrangers, ou quand une monnaie s'effondre.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+## Compter : combien d'étiquettes ? {#sec-fo-compter}
+
+### L'épicerie sans dinar
+
+Imaginons Karim sans monnaie. Un kilo de sucre vaut trois pains, ou deux litres de lait, ou une demi-bouteille d'huile. Combien d'étiquettes doit-il écrire ?
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#prp-fo-prix}
+## Le nombre de prix
+
+Avec $N$ objets et sans unité commune, il y a $\dfrac{N\,(N - 1)}{2}$ prix. Avec une unité commune, il y en a $N$.
+:::
+
+::: {.proof}
+Sans unité, il faut un prix pour chaque **paire** d'objets. On choisit le premier de $N$ façons, le second de $N - 1$. Chaque paire est comptée deux fois, car le prix du sucre en pain donne celui du pain en sucre. Avec une unité, chaque objet a une seule étiquette.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-fo-prix}
+## Cent articles
+
+Karim vend $100$ articles. Combien d'étiquettes sans dinar ? avec ? Et un hypermarché de $10\,000$ articles ?
+:::
+
+**Résolution.** $100 \times 99/2 = 4\,950$, contre $100$. Puis $10\,000 \times 9\,999/2 = 49\,995\,000$, contre $10\,000$.
+
+**Résultat.** Cinquante millions d'étiquettes. Aucun magasin ne pourrait ouvrir. L'unité de compte est la fonction la plus discrète de la monnaie. On ne la voit que lorsqu'elle manque.
+
+::: {.interpretation}
+**Compter n'est pas payer.** Les deux fonctions vont souvent ensemble. Pas toujours. Un pays peut payer avec une monnaie et compter avec une **autre**. Quand les prix montent très vite, on voit des loyers écrits en dollars et payés en monnaie du pays. Et l'on verra qu'en Algérie, beaucoup de gens comptent encore dans une unité qui a disparu depuis plus de soixante ans.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+## Accepter parce que les autres acceptent {#sec-fo-accord}
+
+### La question de Lila
+
+Le théorème du troc suppose que **tout le monde** accepte la monnaie. Mais pourquoi l'accepterait-on ? Kiyotaki et Wright ont répondu avec un modèle que Karim comprendrait [@KiyotakiWright1989; @KiyotakiWright1993].
+
+Karim tient son kilo de sucre. On lui tend un billet. S'il le prend, il devra trouver quelqu'un qui le prendra à son tour. Une part $x$ des gens accepte les billets. À chaque rencontre, il a donc une chance $x$ de s'en servir.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#thm-fo-accord}
+## Le seuil de l'accord
+
+Karim donne un objet qui vaut $c$ pour lui. Le jour où il dépense le billet, il obtient $u > c$. Entre deux rencontres, il attend, et ce qui viendra plus tard est multiplié par $\beta < 1$. Il accepte le billet si et seulement si la part $x$ de ceux qui l'acceptent vérifie
+$$x \geq x^{*} = \frac{c\,(1 - \beta)}{\beta\,(u - c)} .$$
+Si $x^{*} < 1$, deux situations sont stables : **tout le monde** accepte, ou **personne**.
+:::
+
+::: {.proof}
+Soit $V$ ce que vaut le billet pour lui. À la prochaine rencontre, il obtient $u$ avec la chance $x$. Sinon, il garde un billet qui vaut encore $V$. Donc $V = \beta\,\bigl(x\,u + (1 - x)\,V\bigr)$, d'où
+$$V = \frac{\beta\,x\,u}{1 - \beta + \beta\,x} .$$
+Il accepte si $V \geq c$, c'est-à-dire $\beta x u \geq c\,(1 - \beta) + c\,\beta x$. On isole $x$. Pour la seconde partie : si $x > x^{*}$, chacun a intérêt à accepter, et $x$ monte jusqu'à $1$. Si $x < x^{*}$, chacun refuse, et $x$ tombe à $0$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-fo-accord}
+## Le sucre de Karim
+
+(Le fil rouge.) $c = 80$, $u = 100$, $\beta = 0{,}95$. Calculer $x^{*}$. Puis la valeur du billet quand tout le monde l'accepte, quand trois personnes sur dix l'acceptent, et quand une sur dix l'accepte.
+:::
+
+**Résolution.** $x^{*} = \dfrac{80 \times 0{,}05}{0{,}95 \times 20} = \dfrac{4}{19} = 0{,}21$. Si $x = 1$ : $V = 95$. Si $x = 0{,}3$ : $V = \dfrac{28{,}5}{0{,}335} = 85$. Si $x = 0{,}1$ : $V = \dfrac{9{,}5}{0{,}145} = 66$.
+
+**Résultat.** Il suffit que **deux personnes sur dix** environ prennent le billet pour que Karim le prenne. Avec une sur dix, il garde son sucre (@fig-fo-accord). Voilà pourquoi il refuse le beau billet de Lila : pour ce billet-là, $x = 0$.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-fo-accord fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=10cm, y=0.047cm, font=\small]
+  \fill[rougeA!10] (0,0) rectangle (0.2105,108); \fill[vertA!12] (0.2105,0) rectangle (1,108);
+  \draw[axe] (0,0) -- (1.08,0) node[right] {$x$}; \draw[axe] (0,0) -- (0,120) node[right, xshift=1mm] {valeur du billet pour Karim}; \foreach \v in {20,40,60,80,100} \node[left] at (0,\v) {$\v$}; \foreach \x/\t in {0/0,0.2105/{0{,}21},0.5/{0{,}5},1/1} \node[below] at (\x,0) {$\t$};
+  \draw[bleuA, line width=1.7pt] plot[smooth] coordinates {(0.000,0.0) (0.010,16.0) (0.020,27.5) (0.035,39.9) (0.050,48.7) (0.075,58.8) (0.100,65.5) (0.150,74.0) (0.210,80.0) (0.300,85.1) (0.400,88.4) (0.500,90.5) (0.600,91.9) (0.700,93.0) (0.800,93.8) (0.900,94.5) (1.000,95.0)}; \draw[orangeA, dashed, line width=1.2pt] (0,80) -- (1,80); \node[orangeA!85!black, above] at (0.86,65) {ce que vaut le sucre}; \fill[orangeA] (0.2105,80) circle (3pt); \draw[orangeA, dashed] (0.2105,0) -- (0.2105,80);
+  \node[rougeA!85!black, align=center] at (0.105,28) {on refuse,\\ $x$ tombe à $0$}; \node[vertA!70!black, align=center] at (0.6,28) {on accepte,\\ $x$ monte à $1$};
+\end{tikzpicture}
+```
+
+La part de ceux qui acceptent, et la valeur du billet. Au milieu, un point où l'on ne reste pas.
+
+:::
+
+::: {.interpretation}
+**Ni magie, ni mensonge.** La valeur du billet n'est ni dans le papier, ni dans la tête d'un seul homme. Elle est dans un **accord** entre tous. Personne ne l'a signé, et chacun y gagne.
+
+**Un accord fragile.** Entre les deux situations stables, il y a un précipice. Si assez de gens commencent à douter, les autres ont raison de douter aussi.
+
+**Le rôle de l'État.** L'État accepte **toujours** son propre billet : pour l'impôt, l'amende, l'électricité. S'il fait à lui seul plus de deux achats ou deux ventes sur dix, il tient $x$ au-dessus du seuil. Il n'a pas besoin de menacer les commerçants. Il lui suffit d'être un gros client.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+## Quelle chose devient monnaie ? {#sec-fo-choisir}
+
+### Ni les tomates, ni les diamants
+
+Des coquillages, du sel, du bétail, de l'argent, du papier : on a payé avec tout cela. Pas avec des tomates. Une bonne monnaie se garde, se coupe, se porte, se reconnaît, et ne se fabrique pas chez soi.
+
+| | Se garde | Se coupe | Se porte | Se reconnaît | Difficile à copier |
+|:-----------------|:--------:|:--------:|:--------:|:------------:|:------------------:|
+| Tomate | non | oui | non | oui | non |
+| Mouton | oui | non | non | oui | oui |
+| Diamant | oui | non | oui | non | oui |
+| Or | oui | oui | oui | un peu | oui |
+| Billet | oui | oui | oui | oui | si l'État y veille |
+
+: Qui ferait une bonne monnaie ? {#tbl-fo-qualites tbl-colwidths="[20,15,15,15,17,18]"}
+
+Pour Menger, personne n'a choisi. Au marché, chacun remarque que certaines marchandises se revendent plus facilement. On les prend même sans en avoir besoin. Alors elles se revendent encore plus facilement. C'est le théorème de l'accord, raconté cent ans plus tôt.
+
+::: {.portrait nom="Carl Menger" dates="1840–1921" lieux="Nowy Sącz, Vienne" initiales="CM" image="images/portraits/menger.jpg" index="Menger, Carl"}
+**Un journaliste au marché.** Il naît en Galicie, dans l'empire d'Autriche. Avant d'être professeur, il écrit sur les prix dans les journaux. Il voit que les commerçants ne calculent pas comme les livres le disent.
+
+**1871.** Il a trente et un ans. Il publie un livre où la valeur d'une chose ne vient pas du travail qu'elle a coûté, mais de ce qu'elle permet de faire.
+
+**Le prince.** Il devient le professeur du prince héritier Rodolphe. Il voyage avec lui.
+
+**1892.** Il pose la question de Lila : pourquoi des gens échangent-ils des biens utiles contre de petits disques de métal, ou contre du papier ? Sa réponse tient sans roi et sans loi. L'habitude suffit.
+
+**Ce qu'on lui a reproché.** Il laisse peu de place à l'État. Or beaucoup de monnaies sont nées avec un impôt à payer.
+
+::: {.plusloin}
+Voir @Menger1892 ; sur les légendes de la monnaie de papier, @Goldberg2005.
+:::
+:::
+
+### Quand deux monnaies vivent ensemble
+
+Un roi a besoin d'argent. Il frappe de nouvelles pièces, avec moins de métal, et le même nombre dessus. La loi oblige à les accepter au même prix que les anciennes. Que se passe-t-il ?
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#prp-fo-gresham}
+## La mauvaise monnaie chasse la bonne
+
+Deux pièces ont le même prix légal $F$. Fondue ou vendue ailleurs, la première vaut $v_1$, la seconde $v_2 > v_1$. Chacun paie avec la première, et garde la seconde. Si $v_2 > F$, la seconde quitte le marché.
+:::
+
+::: {.proof}
+Pour payer $F$, je peux me séparer de la première, et perdre $v_1$, ou de la seconde, et perdre $v_2$. Je donne celle dont la perte est la plus petite. Si $v_2 > F$, je gagne même $v_2 - F$ en la fondant. Personne ne la dépense donc plus.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-fo-gresham}
+## Les deux pièces du roi
+
+(Nombres fictifs.) Les deux pièces portent « $100$ ». L'ancienne contient $5$ grammes d'argent, la nouvelle $4$. Le gramme vaut $22$. Laquelle dépense-t-on ? Combien gagne-t-on à fondre l'autre ?
+:::
+
+**Résolution.** $v_2 = 5 \times 22 = 110$ et $v_1 = 4 \times 22 = 88$. On dépense la nouvelle. En fondant l'ancienne, on gagne $110 - 100 = 10$.
+
+**Résultat.** Les anciennes pièces disparaissent en quelques semaines. Le roi n'a rien interdit. On dit : « La mauvaise monnaie chasse la bonne. » C'est la loi de **Gresham**.
+
+::: {.attention titre="La loi a besoin d'une loi"}
+Tout repose sur le prix **obligatoire**. Si les commerçants peuvent accepter l'ancienne pièce à $110$ et la nouvelle à $88$, les deux restent au marché, chacune à son prix. Deux économistes ont relu l'histoire américaine et anglaise : souvent, la « bonne » monnaie n'a pas disparu, elle a circulé avec un prix plus haut [@RolnickWeber1986].
+:::
+
+::: {.vivante titre="Des cigarettes pour monnaie"}
+**Un camp, 1942–1945.** Radford, un jeune économiste, est prisonnier de guerre. Chaque prisonnier reçoit le même colis : lait, confiture, biscuits, cigarettes. Les goûts sont différents. On échange.
+
+**Très vite, tout a un prix en cigarettes.** Même ceux qui ne fument pas les acceptent. Elles se gardent, se comptent, se reconnaissent. Les prix sont affichés sur un tableau.
+
+**La loi de Gresham.** Les bonnes cigarettes sont fumées. Celles que l'on roule soi-même, plus maigres, servent à payer.
+
+**L'inflation.** Quand les colis arrivent, les prix montent. Quand ils n'arrivent plus, on fume la monnaie, et les prix tombent. Le chapitre 4 reprendra cette histoire.
+
+::: {.plusloin}
+Voir @Radford1945.
+:::
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+## Garder : le billet qui fond {#sec-fo-garder}
+
+### Une armoire et dix ans
+
+Ouardia garde des billets dans son armoire. Personne ne les vole. Personne ne les touche. Pourtant, chaque année, il en manque un peu. Pas en nombre. En **sucre**.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#prp-fo-garder}
+## La fonte
+
+Si les prix montent de $\pi$ par an, un billet gardé $n$ années n'achète plus que la part $\dfrac{1}{(1 + \pi)^n}$ de ce qu'il achetait. Il a perdu la moitié de son pouvoir après
+$$n = \frac{\ln 2}{\ln(1 + \pi)} \approx \frac{70}{100\,\pi} \ \text{années.}$$
+:::
+
+::: {.proof}
+Après $n$ années, ce qui coûtait $1$ coûte $(1 + \pi)^n$. Avec un dinar, on en achète donc $1/(1 + \pi)^n$. On cherche $(1 + \pi)^n = 2$, et l'on prend le logarithme. Pour $\pi$ petit, $\ln(1 + \pi) \approx \pi$, et $\ln 2 \approx 0{,}70$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-fo-garder}
+## L'armoire de Ouardia
+
+(Nombres fictifs.) Elle garde $100\,000$ dinars pendant dix ans. Les prix montent de $5\,\%$ par an. Que peut-elle encore acheter, en dinars d'aujourd'hui ? En combien d'années perd-elle la moitié ? Et si les prix montaient de $50\,\%$ par an ?
+:::
+
+**Résolution.** $100\,000/1{,}05^{10} = 100\,000/1{,}629 = 61\,391$. Moitié : $\ln 2/\ln 1{,}05 = 14{,}2$ ans. À $50\,\%$ : $\ln 2/\ln 1{,}5 = 1{,}7$ an.
+
+**Résultat.** En dix ans, l'armoire a mangé presque quatre billets sur dix. À $50\,\%$, personne ne garderait plus de billets. La monnaie perd d'abord sa troisième fonction. Puis la deuxième : on compte dans autre chose. La première, payer, résiste la **dernière**.
+
+::: {.interpretation}
+**Pourquoi garder des billets, alors ?** Parce qu'ils ont une qualité que la maison et l'or n'ont pas. On peut les dépenser **tout de suite**, sans chercher d'acheteur. Les économistes appellent cela la **liquidité**. L'inflation est le prix que l'on paie pour l'avoir.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+## Application : le dinar, trois fonctions, trois notes {#sec-fo-algerie}
+
+### Payer
+
+Fin 2024, il y a $8\,894{,}5$ milliards de dinars en billets hors des banques [@BA2024]. Le pays compte $46{,}8$ millions d'habitants [@WDI2026].
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-fo-billets}
+## Quatre-vingt-quinze billets par personne
+
+Combien de billets, en dinars, par habitant ? En billets de $2\,000$ dinars ? Pour une famille de cinq ? En 2024, les paiements électroniques font $643{,}8$ milliards [@Horizons2026], et les ménages ont consommé pour $14\,901{,}7$ milliards [@ONS1067]. Quelle part est-ce, au plus ?
+:::
+
+**Résolution.** $8\,894{,}5/46{,}8 = 190$ milliers de dinars, soit $95$ billets de $2\,000$. Pour cinq : $950\,000$ dinars. Paiements électroniques : $643{,}8/14\,901{,}7 = 4{,}3\,\%$.
+
+**Résultat.** Regardez autour de vous. Avez-vous $95$ billets de $2\,000$ dans votre poche ? Alors quelqu'un en a beaucoup plus : un commerçant, un éleveur, une armoire. Ces billets ne servent donc pas seulement à **payer**. Une grande part sert à **garder**.
+
+Payer autrement progresse vite. $939$ milliards en 2025, soit $46\,\%$ de plus en un an [@Horizons2026]. Les commerçants avaient $68\,140$ terminaux fin 2024, et $78\,774$ fin 2025 [@Horizons2026]. C'est le seuil $x^{*}$ que l'on voit à l'œuvre : Karim installera un terminal quand assez de clients auront une carte, et les clients sortiront leur carte quand assez de Karim auront un terminal.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Compter
+
+Le 1er avril 1964, un dinar remplace un nouveau franc. Quatre ans plus tôt, en 1960, un nouveau franc avait remplacé cent anciens [@WikiFrancAlgerien]. Un centime de dinar vaut donc **un ancien franc**.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-fo-centimes}
+## « Dix millions »
+
+Au marché, un vendeur demande « dix millions » pour un téléphone. Combien de dinars ? Un billet de $1\,000$ dinars s'appelle souvent « cent mille ». Pourquoi ?
+:::
+
+**Résolution.** Dix millions de centimes font $10\,000\,000/100 = 100\,000$ dinars. Et $1\,000$ dinars font $100\,000$ centimes.
+
+**Résultat.** On paie en dinars, et l'on compte en anciens francs. Cette unité n'a plus de billets, plus de pièces, plus de banque. Des gens nés trente ans après sa mort la parlent encore. L'unité de compte est une **langue**. On n'en change pas par décret.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Garder
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-fo-garder-dz}
+## Mille dinars de l'an 2000
+
+De 2000 à 2025, les prix à la consommation ont été multipliés par $2{,}97$ [@WDI2026]. Qu'achète, en 2025, un billet de $1\,000$ dinars gardé depuis 2000 ? Quelle est la hausse moyenne par an ? En combien d'années un billet perd-il la moitié ?
+:::
+
+**Résolution.** $1\,000/2{,}97 = 336$ dinars de l'an 2000. Hausse moyenne : $2{,}97^{1/25} - 1 = 4{,}5\,\%$. Moitié : $\ln 2/\ln 1{,}0446 = 15{,}9$ ans.
+
+**Résultat.** Le billet est le même. Il achète trois fois moins (@fig-fo-dinar).
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#fig-fo-dinar fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.43cm, y=0.0044cm, font=\small]
+  \draw[axe] (0,0) -- (26.6,0) node[right] {année}; \draw[axe] (0,0) -- (0,1130) node[right, xshift=1mm] {ce qu'achètent 1\,000 dinars, en dinars de 2000}; \foreach \v/\t in {250/250,500/500,750/750,1000/{1\,000}} {\node[left] at (0,\v) {$\t$}; \draw[grisA!25] (0,\v) -- (26,\v);} \foreach \x/\t in {0/2000,5/2005,10/2010,15/2015,20/2020,25/2025} \node[below] at (\x,0) {$\t$};
+  \fill[tealA!18] (0,0) -- plot coordinates {(0,1000) (1,959) (2,946) (3,907) (4,873) (5,861) (6,841) (7,812) (8,774) (9,732) (10,704) (11,674) (12,619) (13,599) (14,582) (15,556) (16,522) (17,495) (18,474) (19,465) (20,454) (21,424) (22,388) (23,355) (24,341) (25,336)} -- (25,0) -- cycle; \draw[tealA, line width=1.7pt] plot coordinates {(0,1000) (1,959) (2,946) (3,907) (4,873) (5,861) (6,841) (7,812) (8,774) (9,732) (10,704) (11,674) (12,619) (13,599) (14,582) (15,556) (16,522) (17,495) (18,474) (19,465) (20,454) (21,424) (22,388) (23,355) (24,341) (25,336)}; \fill[tealA] (25,336) circle (2.6pt); \node[above] at (24.6,370) {$336$}; \fill[orangeA] (16.81,500) circle (2.6pt); \node[orangeA!85!black, above right] at (16.81,500) {la moitié};
+\end{tikzpicture}
+```
+
+Un billet dans une armoire, de 2000 à 2025. Source : @WDI2026 ; calculs de l'auteur.
+
+:::
+
+| Fonction | Ce que l'on observe | La note de Lila |
+|:-------------|:-------------------------------------------------|:--------------------|
+| Payer | accepté partout, presque toujours en billets | très bien |
+| Compter | les livres en dinars, la rue en centimes | bien, avec un accent |
+| Garder | les deux tiers perdus en vingt-cinq ans | peut mieux faire |
+
+: Le bulletin du dinar {#tbl-fo-bulletin tbl-colwidths="[18,54,28]"}
+
+::: {.donnees titre="Ce que ces nombres ne disent pas"}
+**Des paiements qui n'en sont pas.** Le total électronique contient aussi des versements à l'administration, par exemple la première tranche des logements AADL 3, payée en ligne en décembre 2025 [@Horizons2026]. La part de $4{,}3\,\%$ est donc un **maximum** pour les achats des ménages.
+
+**Combien de terminaux ?** $78\,774$ fin 2025 selon l'organisme de la monétique, cité par la presse. En mai 2026, le ministre des Finances annonce plus de $104\,000$ [@WAT2026]. Un tiers de plus en quelques mois : le périmètre a peut-être changé.
+
+**Des billets hors du pays, ou dehors depuis longtemps.** On sait combien de billets sont sortis de la Banque d'Algérie. On ne sait pas où ils sont. $190\,000$ dinars par personne est une moyenne, non un portrait.
+
+**L'habitude de compter en centimes.** Tout le monde la connaît en Algérie. Nous n'avons pas trouvé d'enquête qui la mesure.
+
+**Les prix.** L'indice suit un panier moyen. Le chapitre 3 de *Lire l'économie algérienne* montre que chacun a le sien.
+:::
+
+::: {.interpretation}
+**Ce que l'on peut répondre à Lila.** Karim prend le papier parce que presque tout le monde le prend. L'État le prend toujours. Le papier fait gagner du temps, et il permet d'écrire une seule étiquette. En échange, il fond un peu chaque année. C'est un bon marché, tant qu'il ne fond pas trop vite.
+:::
+
+
+```{=latex}
+\needspace{42\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-fo-code}
+
+Le premier code refait les calculs du chapitre. Le second fait **jouer** les deux marchés : des gens qui se rencontrent au hasard, avec et sans monnaie, puis un pays où chacun regarde ce que font les autres.
+
+### En R
+
+```{r}
+#| label: fo-calculs-r
+N <- c(4, 10, 100)
+data.frame(objets = N, troc = (N - 1)^2, monnaie = 2 * (N - 1),
+           prix_sans = N * (N - 1) / 2, prix_avec = N)
+
+cout <- 80; utile <- 100; beta <- 0.95           # le sucre de Karim
+round(cout * (1 - beta) / (beta * (utile - cout)), 2)
+x <- c(1, 0.3, 0.1)
+round(beta * x * utile / (1 - beta + beta * x))
+
+d <- read.csv("../code/algerie_prix_1999_2025.csv")
+h <- d[[2]][d[[1]] > 2000] / 100                 # de 2001 à 2025
+niveau <- prod(1 + h)
+moyenne <- niveau^(1 / 25) - 1
+round(c(niveau = niveau, billet = 1000 / niveau,
+        moyenne = 100 * moyenne, moitie = log(2) / log(1 + moyenne)), 2)
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: fo-marche-python
+import random
+random.seed(1)
+
+def attendre(chance):
+    """nombre de rencontres avant qu'une chose arrive"""
+    n = 1
+    while random.random() > chance:
+        n += 1
+    return n
+
+for N in (4, 10):
+    p = 1 / (N - 1)
+    troc = sum(attendre(p * p) for _ in range(20000)) / 20000
+    argent = sum(attendre(p) + attendre(p) for _ in range(20000)) / 20000
+    print(f"{N} objets : troc {troc:.1f}, monnaie {argent:.1f}")
+
+def pays(x, c=80, u=100, beta=0.95):
+    """chaque mois, une personne sur cinq change d'avis si elle a raison"""
+    chemin = [x]
+    for _ in range(12):
+        V = beta * x * u / (1 - beta + beta * x)
+        x += (1 - x) / 5 if V >= c else -x / 5
+        chemin.append(x)
+    return chemin
+
+for depart in (0.19, 0.23):
+    c = pays(depart)
+    print(f"départ {depart} : après un an, {c[-1]:.2f}")
+```
+
+**Lecture.** Le hasard confirme les moyennes. Et deux pays presque pareils, l'un à $19\,\%$, l'autre à $23\,\%$, finissent très loin l'un de l'autre. Un seuil fait cela.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+## Synthèse {#sec-fo-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Combien de temps perd-on ? | $(N-1)^2$, ou $2\,(N-1)$ | rencontres au hasard | @thm-fo-troc |
+| Combien d'étiquettes ? | $N(N-1)/2$, ou $N$ | une unité commune | @prp-fo-prix |
+| Quand accepte-t-on ? | $x \geq c(1-\beta)/\beta(u-c)$ | on regarde les autres | @thm-fo-accord |
+| Quelle monnaie dépense-t-on ? | la moins bonne | prix obligatoire | @prp-fo-gresham |
+| Que devient un billet gardé ? | $1/(1 + \pi)^n$ | hausse régulière | @prp-fo-garder |
+
+: Les résultats du chapitre et leurs conditions {#tbl-fo-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- La monnaie sert à payer, à compter et à garder.
+- On accepte un billet parce que l'on croit que les autres l'accepteront.
+- Il existe un seuil. Au-dessus, tout le monde accepte. En dessous, personne.
+- La loi de Gresham a besoin d'un prix obligatoire.
+- Depuis 2000, un billet algérien gardé dans une armoire a perdu les deux tiers de son pouvoir.
+:::
+
+**Retour au problème.** Lila reprend son dessin. Elle réfléchit, puis elle va voir Walid.
+
+« Si je te donne ce billet, tu fais mes exercices de calcul ? »
+
+« Et moi, j'en fais quoi ? »
+
+« Tu le donnes à Samia. Elle te doit un café. Je lui ai demandé : elle le prend. »
+
+« Et Samia ? »
+
+« Elle me le rend. Contre un vrai dessin. »
+
+Walid prend le billet. Karim les regarde. Dans sa boutique, il y a maintenant **deux** monnaies.
+
+**Ce qui n'est pas établi.** Nous savons pourquoi l'on accepte un billet. Mais fin 2024, les deux tiers de la monnaie du pays ne sont pas des billets. Ce sont des nombres, sur des comptes. Et Samia, qui travaille à la banque, dit une chose étrange : quand elle prête, elle ne prend l'argent à personne. La banque prête un argent qu'elle n'a pas. Est-ce un mensonge ? C'est le chapitre 2.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-fo-questions}
+
+1. Deux amis échangent une veste contre un livre. Est-ce la preuve que le troc marche bien ?
+2. Une carte bancaire est-elle une monnaie ?
+3. Un pays fabrique plus d'objets différents. Pourquoi la monnaie lui devient-elle plus utile ?
+4. L'État annonce qu'il n'acceptera plus un billet pour l'impôt. Que peut-il se passer chez Karim ?
+5. Pourquoi les cigarettes, et non la confiture, dans le camp de Radford ?
+6. Les prix montent très vite. Quelle fonction de la monnaie disparaît la première ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Non. Ils se connaissent, et la coïncidence est tombée juste. Il faut compter toutes les fois où elle ne tombe pas.
+2. Non. C'est une clé, qui ouvre un compte. La monnaie est sur le compte.
+3. La double coïncidence devient plus rare : le temps perdu grandit comme le carré du nombre d'objets.
+4. La part $x$ de ceux qui acceptent baisse. Si elle passe sous le seuil, Karim refuse aussi.
+5. Elles se gardent, se comptent, se portent, et tout le monde les reconnaît.
+6. Garder. Puis compter. On paie encore avec elle, mais on la dépense tout de suite.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-fo-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-fo-t1}
+## Attendre $k$ fois
+
+Une chose arrive avec la chance $p$ à chaque essai. Soit $E$ le nombre moyen d'essais. Expliquer pourquoi $E = 1 + (1 - p)\,E$, et trouver $E$.
+:::
+
+**Solution.** On fait un essai. S'il échoue, avec la chance $1 - p$, on recommence comme au début. Donc $p\,E = 1$, et $E = 1/p$.
+
+::: {#exr-fo-t2}
+## Une monnaie qui n'est pas acceptée par tous
+
+Une part $x$ des gens accepte la monnaie. Montrer qu'il faut $\dfrac{2\,(N - 1)}{x}$ rencontres. Quand le troc est-il plus rapide ?
+:::
+
+**Solution.** Pour vendre contre de la monnaie, il faut quelqu'un qui veut mon objet et qui a de la monnaie, ce que l'on suppose arriver avec la chance $x/(N - 1)$. De même pour acheter. Le troc est plus rapide si $x < 2/(N - 1)$.
+
+::: {#exr-fo-t3}
+## Un objet pour unité
+
+On choisit l'un des $N$ objets comme unité. Combien reste-t-il de prix ? Montrer que l'on peut retrouver tous les autres.
+:::
+
+**Solution.** $N - 1$ : l'unité vaut $1$ dans elle-même. Le prix de $A$ en $B$ est le prix de $A$ divisé par celui de $B$.
+
+::: {#exr-fo-t4}
+## Le seuil et la patience
+
+Montrer que $x^{*}$ baisse quand $\beta$ augmente et quand $u$ augmente. Interpréter.
+:::
+
+**Solution.** $x^{*} = \frac{c}{u - c}\left(\frac1\beta - 1\right)$. Les deux facteurs baissent. Des gens patients, ou un commerce plus utile, rendent l'accord plus solide.
+
+::: {#exr-fo-t5}
+## Quand aucun accord n'est possible
+
+À quelle condition a-t-on $x^{*} > 1$ ? Que se passe-t-il alors ?
+:::
+
+**Solution.** $c\,(1 - \beta) > \beta\,(u - c)$, soit $c > \beta\,u$. Même accepté par tous, le billet vaut $\beta u$, moins que ce que l'on donne. Personne ne l'accepte.
+
+::: {#exr-fo-t6}
+## L'inflation et l'accord
+
+Les prix montent, et à chaque rencontre le billet perd une part $\delta$ de ce qu'il achète. On remplace $\beta$ par $\beta\,(1 - \delta)$. Que devient le seuil ?
+:::
+
+**Solution.** $\beta$ baisse, donc $x^{*}$ monte (exercice 4). Il faut plus de monde pour tenir l'accord. Si $c > \beta\,(1 - \delta)\,u$, il n'y en a plus aucun.
+
+::: {#exr-fo-t7}
+## Deux monnaies, un prix libre
+
+Les deux pièces du roi circulent, mais chaque commerçant choisit leur prix. Montrer que si l'une est acceptée à $v_1$ et l'autre à $v_2$, on dépense l'une ou l'autre sans rien perdre.
+:::
+
+**Solution.** Pour payer une somme $S$, on se sépare de $S/v_1$ pièces de la première, qui valent $S$ ailleurs, ou de $S/v_2$ de la seconde, qui valent $S$ aussi. La perte est la même. La loi de Gresham ne joue plus.
+
+::: {#exr-fo-t8}
+## Garder un billet, ou un livret
+
+Un livret rapporte $i$. Montrer que garder un billet pendant $n$ années au lieu du livret coûte la part $1 - \frac{1}{(1 + i)^n}$ de ce que l'on aurait eu, **quelle que soit** l'inflation.
+:::
+
+**Solution.** À la fin, on a $1$ avec le billet et $(1 + i)^n$ avec le livret. Les deux achètent aux mêmes prix : le rapport est $1/(1 + i)^n$. L'inflation enlève autant aux deux.
+
+::: {#exr-fo-t9}
+## Trois habitants, et un cercle
+
+A veut l'objet de B, B veut celui de C, C veut celui de A. Montrer qu'aucun troc direct n'est possible, et qu'un seul billet suffit pour que chacun ait ce qu'il veut.
+:::
+
+**Solution.** Dans chaque paire, un seul des deux est intéressé. Avec un billet chez A : A paie B, B paie C, C paie A. Le billet revient à son point de départ. Il n'a rien coûté à personne.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-fo-n1}
+## Un petit marché
+
+$N = 6$. Combien de rencontres avec et sans monnaie ?
+:::
+
+**Solution.** $25$ sans, $10$ avec.
+
+::: {#exr-fo-n2}
+## Les étiquettes du marchand
+
+$N = 20$. Combien de prix sans unité commune ? avec ?
+:::
+
+**Solution.** $190$, et $20$.
+
+::: {#exr-fo-n3}
+## Un autre commerçant
+
+$c = 60$, $u = 100$, $\beta = 0{,}9$. Calculer le seuil. Accepte-t-il si deux personnes sur dix acceptent ?
+:::
+
+**Solution.** $x^{*} = 60 \times 0{,}1/(0{,}9 \times 40) = 0{,}17$. Oui, car $0{,}2 > 0{,}17$.
+
+::: {#exr-fo-n4}
+## La valeur d'un billet
+
+Mêmes nombres. Calculer $V$ pour $x = 0{,}5$.
+:::
+
+**Solution.** $V = 0{,}9 \times 0{,}5 \times 100/(0{,}1 + 0{,}45) = 45/0{,}55 = 82$.
+
+::: {#exr-fo-n5}
+## Fondre ou dépenser ?
+
+Une pièce de $200$ contient $8$ grammes d'un métal à $24$ le gramme. La fond-on ? Et si le gramme passe à $26$ ?
+:::
+
+**Solution.** $192 < 200$ : non. Puis $208 > 200$ : oui, on gagne $8$ par pièce, avant les frais.
+
+::: {#exr-fo-n6}
+## Vingt ans d'armoire
+
+$50\,000$ dinars gardés vingt ans, avec des prix qui montent de $4\,\%$ par an. Que reste-t-il ?
+:::
+
+**Solution.** $50\,000/1{,}04^{20} = 50\,000/2{,}191 = 22\,819$ dinars d'aujourd'hui.
+
+::: {#exr-fo-n7}
+## La règle de soixante-dix
+
+En combien d'années un billet perd-il la moitié à $2\,\%$ ? à $7\,\%$ ? à $10\,\%$ ? Comparer la règle et le calcul exact.
+:::
+
+**Solution.** Règle : $35$, $10$ et $7$ ans. Exact : $35{,}0$, $10{,}2$ et $7{,}3$.
+
+::: {#exr-fo-n8}
+## Compter en centimes
+
+Une voiture est annoncée à « deux cent cinquante millions ». Combien de dinars ? Combien de billets de $2\,000$ ?
+:::
+
+**Solution.** $2\,500\,000$ dinars, soit $1\,250$ billets.
+
+::: {#exr-fo-n9}
+## Le terminal de Karim
+
+En 2024, les paiements électroniques font $643{,}8$ milliards, et $939$ en 2025. À ce rythme, combien en 2027 ? Pourquoi se méfier ?
+:::
+
+**Solution.** $939 \times 1{,}459^2 = 1\,998$ milliards. Un rythme de départ ne dure pas toujours. Mais si un seuil est franchi, il peut aussi accélérer.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-fo-s1}
+## Sujet A : une monnaie dans une école
+
+(Nombres fictifs.) Dans une école, les élèves échangent $8$ sortes de cartes. L'un d'eux imprime des bons.
+
+1. Combien de rencontres faut-il en moyenne sans les bons ? avec, si tout le monde les accepte ?
+2. Une carte vaut $40$ pour celui qui la donne. Un bon dépensé apporte $50$. $\beta = 0{,}96$. Calculer le seuil.
+3. La cantine annonce qu'elle prend les bons. Un élève sur quatre y va chaque jour. Que se passe-t-il ?
+4. L'imprimeur distribue des bons à tout le monde, chaque matin. Quel danger ?
+5. Démontrer le théorème du troc.
+:::
+
+**Solution.**
+
+1. $49$, et $14$.
+2. $x^{*} = 40 \times 0{,}04/(0{,}96 \times 10) = 0{,}17$.
+3. La cantine donne à elle seule environ $0{,}25$ de chances d'employer un bon : plus que le seuil. L'accord devient solide.
+4. Les bons achètent de moins en moins. Le seuil monte, et l'accord peut tomber.
+5. C'est la preuve du @thm-fo-troc.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exr-fo-s2}
+## Sujet B : commenter quatre phrases
+
+Quatre phrases, notées de a à d. Phrase a : « Un billet a de la valeur parce qu'il y a de l'or derrière. » Phrase b : « Avant la monnaie, les hommes vivaient de troc. » Phrase c : « La mauvaise monnaie chasse toujours la bonne. » Phrase d : « En Algérie, chacun a $190\,000$ dinars en billets. »
+
+1. Corriger la phrase a avec le théorème de l'accord.
+2. Discuter la phrase b avec ce que disent les anthropologues.
+3. Quelle condition manque dans la phrase c ?
+4. Corriger la phrase d. Que montre pourtant ce nombre ?
+5. Démontrer le théorème du seuil.
+:::
+
+**Solution.**
+
+1. Aujourd'hui, un billet n'est pas échangeable contre de l'or. On l'accepte parce que les autres l'acceptent, et l'État d'abord.
+2. On n'a pas trouvé de société vivant du seul troc avant la monnaie. On vivait de dons et de dettes.
+3. Un prix légal unique pour les deux monnaies. Si le prix est libre, les deux circulent.
+4. C'est une moyenne. Elle montre que beaucoup de billets ne servent pas à payer : ils sont gardés.
+5. C'est la preuve du @thm-fo-accord.
