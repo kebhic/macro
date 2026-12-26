@@ -1,0 +1,529 @@
+## {.plain}
+
+```{=latex}
+\couverture{.55}{Systèmes linéaires et valeurs propres, exposé 1 sur 3}
+```
+
+## Une dispute à la boulangerie
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La farine a augmenté. Yamina monte le prix du pain de \cle{7 \%}.
+
+
+\onslide<2->
+
+Son frère Mourad travaille au four. Il vient la voir : « Tout est cher. Il faut augmenter ma \cle{paie}. »
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Elle l'augmente. Mais la paie est dans le coût du pain.
+
+
+\onslide<4->
+
+Alors elle monte encore le pain. Alors il \cle{revient}.
+
+
+\onslide<5->
+
+« C'est la faute de ta paie ! » « C'est la faute de ton pain ! »
+
+
+```{=latex}
+\resultat{Lequel des deux \textbf{décide} ?}
+```
+
+:::
+::::
+
+## Deux règles
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+$p$ : l'écart du prix du pain, en \%.
+
+$w$ : l'écart de la paie, en \%.
+
+
+\onslide<2->
+
+Au départ, $p = 7$ et $w = 0$.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Chaque trimestre, le \cle{pain} garde 60 \% de son écart, et prend 30 \% de celui de la paie.
+
+
+\onslide<4->
+
+La \cle{paie} garde 50 \% de son écart, et prend 40 \% de celui du pain.
+
+
+```{=latex}
+\resultat{Chacun se souvient de lui-même, et \textbf{écoute} l'autre.}
+```
+
+:::
+::::
+
+## Un petit carré
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Quatre nombres. On les range dans un carré : une \cle{matrice}.
+
+
+```{=latex}
+\formule{A = \begin{pmatrix} 0{,}6 & 0{,}3 \\ 0{,}4 & 0{,}5 \end{pmatrix}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+Sur la \cle{diagonale} : ce que chacun garde.
+
+
+\onslide<3->
+
+\cle{Hors} de la diagonale : ce qu'il reçoit de l'autre.
+
+
+\onslide<4->
+
+Les deux règles n'en font plus qu'une :
+
+
+```{=latex}
+\formule{x_{t+1} = \dep{A\,x_t}}
+```
+
+
+
+```{=latex}
+\resultat{C'est la règle du chapitre 1. Mais $x$ a maintenant \textbf{deux} étages.}
+```
+
+:::
+::::
+
+## Comment on multiplie
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+On pose la \cle{ligne} sur la \cle{colonne}.
+
+
+\onslide<2->
+
+Le pain, au premier trimestre :
+
+
+```{=latex}
+\formule{0{,}6 \times 7 + 0{,}3 \times 0 = \dep{4{,}2}}
+```
+
+
+
+\onslide<3->
+
+La paie :
+
+
+```{=latex}
+\formule{0{,}4 \times 7 + 0{,}5 \times 0 = \dep{2{,}8}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<4->
+
+Deuxième trimestre, le pain :
+
+
+```{=latex}
+\formule{0{,}6 \times 4{,}2 + 0{,}3 \times 2{,}8 = \dep{3{,}36}}
+```
+
+
+
+\onslide<5->
+
+La paie :
+
+
+```{=latex}
+\formule{0{,}4 \times 4{,}2 + 0{,}5 \times 2{,}8 = \dep{3{,}08}}
+```
+
+
+
+```{=latex}
+\resultat{La paie est partie de zéro. Elle \textbf{rattrape} le pain.}
+```
+
+:::
+::::
+
+## Une année de dispute
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{20}\selectfont\begin{tabular}{@{}l@{\hskip 11mm}r@{\hskip 11mm}r@{\hskip 11mm}r@{\hskip 11mm}r@{\hskip 11mm}r@{}}\toprule
+ Trimestre & 0 & 1 & 2 & 3 & 4\\ \midrule
+Le pain, en \% & 7 & 4,20 & 3,36 & 2,94 & \dep{\textbf{2,63}}\\
+La paie, en \% & 0 & 2,80 & 3,08 & 2,88 & \dep{\textbf{2,62}}\\ \bottomrule
+\end{tabular}\par}
+```
+
+
+\onslide<2->
+
+Après un an, les deux écarts sont presque \cle{égaux}.
+
+
+\onslide<3->
+
+Ensuite, ils baissent ensemble, d'environ dix pour cent par trimestre. Personne ne l'a \cle{demandé}.
+
+## Deux courbes, puis une seule
+
+:::: {.columns .onlytextwidth}
+::: {.column width="28%"}
+Le \cle{pain} descend.
+
+\onslide<2->
+
+La \cle{paie} monte.
+
+\onslide<3->
+
+Puis on ne les distingue plus.
+
+:::
+::: {.column width="68%"}
+
+```{=latex}
+\onslide<1->\centering\vspace{1mm}
+\begin{tikzpicture}[x=9.3mm,y=5.4mm]
+  \foreach \v in {2,4,6} {\draw[encre,opacity=.2] (0,\v)--(8,\v); \node[et,left] at (0,\v){\v};} \draw[encre] (0,0)--(8,0);
+  \foreach \x in {0,...,8} \node[et,below] at (\x,0){\x};
+  \draw[encre,line width=1.6pt] (0.00,7.00)--(1.00,4.20)--(2.00,3.36)--(3.00,2.94)--(4.00,2.63)--(5.00,2.36)--(6.00,2.13)--(7.00,1.91)--(8.00,1.72); \node[etg,right] at (.6,5.4){le pain};
+  \onslide<2->{\draw[eau,line width=1.8pt] (0.00,0.00)--(1.00,2.80)--(2.00,3.08)--(3.00,2.88)--(4.00,2.62)--(5.00,2.36)--(6.00,2.13)--(7.00,1.91)--(8.00,1.72); \node[etg,text=eau,right] at (.8,1.4){la paie};}
+\end{tikzpicture}\\[1mm]
+\legende{Écart, en \%. En bas : les trimestres. Nombres fictifs.}
+```
+:::
+::::
+
+## Une direction qui ne tourne pas
+
+:::: {.columns .onlytextwidth}
+::: {.column width="38%"}
+Une matrice change la longueur d'une colonne. Et elle la fait \cle{tourner}.
+
+
+\onslide<2->
+
+Essayons pourtant $(1\,;\,1)$.
+
+:::
+::: {.column width="58%"}
+
+
+\onslide<3->
+
+
+```{=latex}
+\formule{\begin{pmatrix} 0{,}6 & 0{,}3 \\ 0{,}4 & 0{,}5 \end{pmatrix}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 0{,}9 \\ 0{,}9 \end{pmatrix} = \dep{0{,}9}\begin{pmatrix} 1 \\ 1 \end{pmatrix}}
+```
+
+
+
+\onslide<4->
+
+Elle n'a pas tourné ! Elle a seulement perdu \cle{dix pour cent}.
+
+
+\onslide<5->
+
+On dit que $(1\,;\,1)$ est un \cle{vecteur propre}, et 0,9 sa \cle{valeur propre}.
+
+
+```{=latex}
+\resultat{Dans cette direction, la matrice n'est qu'un \textbf{nombre}.}
+```
+
+:::
+::::
+
+## L’équation qui les trouve
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} Pour $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, les valeurs propres sont les solutions de \[\dep{\lambda^2 - T\,\lambda + D = 0}\] avec $T = a + d$ (la trace) et $D = a\,d - b\,c$ (le déterminant).}
+```
+
+
+:::
+::: {.column width="48%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} On veut $A\,v = \lambda\,v$, donc
+
+
+```{=latex}
+\formule{(a - \lambda)\,x + b\,y = 0}
+```
+
+
+
+```{=latex}
+\formule{c\,x + (d - \lambda)\,y = 0}
+```
+
+
+
+\onslide<3->
+
+Il faut une solution qui ne soit pas zéro. Les deux lignes doivent dire la \cle{même} chose :
+
+
+```{=latex}
+\formule{(a - \lambda)(d - \lambda) - b\,c = 0}
+```
+
+
+
+\onslide<4->
+
+On développe. C'est l'équation. $\blacksquare$
+:::
+::::
+
+## À la main
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+
+```{=latex}
+\formule{T = 0{,}6 + 0{,}5 = 1{,}1}
+```
+
+
+
+```{=latex}
+\formule{D = 0{,}30 - 0{,}12 = 0{,}18}
+```
+
+
+
+\onslide<2->
+
+Le discriminant :
+
+
+```{=latex}
+\formule{1{,}21 - 0{,}72 = 0{,}49 = 0{,}7^2}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+
+```{=latex}
+\formule{\lambda_1 = \frac{1{,}1 + 0{,}7}{2} = \dep{0{,}9}}
+```
+
+
+
+```{=latex}
+\formule{\lambda_2 = \frac{1{,}1 - 0{,}7}{2} = \dep{0{,}2}}
+```
+
+
+
+\onslide<4->
+
+Pour 0,9 : la direction $(1\,;\,1)$. Ensemble.
+
+
+\onslide<5->
+
+Pour 0,2 : la direction $(3\,;\,-4)$. Opposés.
+
+
+```{=latex}
+\resultat{Monter ensemble dure. S'opposer \textbf{fond} tout de suite.}
+```
+
+:::
+::::
+
+## La formule complète
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} Si $\lambda_1 \neq \lambda_2$, on coupe le départ : $x_0 = c_1\,v_1 + c_2\,v_2$. Alors \[\dep{x_t = c_1\,\lambda_1^t\,v_1 + c_2\,\lambda_2^t\,v_2}\] On revient si, et seulement si, les deux valeurs sont entre $-1$ et 1 (en module).}
+```
+
+
+:::
+::: {.column width="48%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} Les deux directions sont différentes : tout départ se coupe en deux, d'une seule façon.
+
+
+\onslide<3->
+
+On applique $A$. Chaque morceau reste sur sa droite. Il est seulement multiplié par $\lambda$.
+
+
+\onslide<4->
+
+On recommence $t$ fois. $\blacksquare$
+:::
+::::
+
+## Couper le départ en deux
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+On part de $(7\,;\,0)$.
+
+
+\onslide<2->
+
+
+```{=latex}
+\formule{\begin{pmatrix} 7 \\ 0 \end{pmatrix} = \dep{4}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + \dep{1}\begin{pmatrix} 3 \\ -4 \end{pmatrix}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Le pain :
+
+
+```{=latex}
+\formule{p_t = 4 \times 0{,}9^t + 3 \times 0{,}2^t}
+```
+
+
+
+\onslide<4->
+
+La paie :
+
+
+```{=latex}
+\formule{w_t = 4 \times 0{,}9^t - 4 \times 0{,}2^t}
+```
+
+
+
+\onslide<5->
+
+Au trimestre 4, $0{,}2^4 = 0{,}0016$. Le second morceau a \cle{disparu}.
+
+
+```{=latex}
+\resultat{Il reste $4 \times 0{,}9^t$, pour l'un \textbf{comme} pour l'autre.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+Une année de dispute, puis les valeurs propres.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+A <- matrix(c(.6, .4, .3, .5), 2)
+x <- c(7, 0)
+for (t in 1:4) {
+  x <- A %*% x
+  print(round(c(x), 2))
+}
+eigen(A)$values
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+import numpy as np
+A = np.array([[.6, .3], [.4, .5]])
+x = np.array([7, 0])
+for t in range(4):
+    x = A @ x
+    print(x.round(2))
+print(np.linalg.eigvals(A).real)
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{Après quatre trimestres : \textbf{2,63} et \textbf{2,62}. Les valeurs propres : \textbf{0,9} et \textbf{0,2}. En R, on remplit la matrice colonne par colonne.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Une matrice range qui garde quoi, et qui reçoit de qui.
+- Dans une direction propre, elle n'est qu'un nombre.
+- On coupe le départ en deux, et chaque morceau avance seul.
+
+Mais alors, qui avait raison ? Yamina, ou Mourad ? C'est le deuxième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Trouver les valeurs propres de $\begin{pmatrix} 0{,}5 & 0{,}2 \\ 0{,}3 & 0{,}4 \end{pmatrix}$.
+\onslide<2->{\par\ruban{Réponse}
+$T = 0{,}9$ et $D = 0{,}20 - 0{,}06 = 0{,}14$. Le discriminant est 0,25. Donc \textbf{0,7} et \textbf{0,2}.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Mathématiques du temps}, chapitre 4.}}
+```
+:::
+::::
