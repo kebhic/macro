@@ -1,0 +1,862 @@
+# Stabilité locale {#sec-sl}
+
+::: {.epigraphe}
+« Deux choses immobiles se ressemblent. Il suffit de souffler dessus. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : deux billes {#ouverture-sl .unnumbered}
+
+Lila a deux billes. Elle pose la première au fond d'un bol. Elle retourne un autre bol, et pose la seconde tout en haut, avec beaucoup de soin.
+
+Les deux billes ne bougent pas.
+
+« Tu vois, dit Karim, elles sont pareilles. »
+
+Lila souffle, très doucement. La première tremble, et revient. La seconde roule, tombe de la table, et disparaît sous le comptoir.
+
+« Pareilles ? » dit Lila.
+
+> **Deux billes ne bougent pas. Comment savoir laquelle va tomber ?**
+
+La réponse courte : on regarde la **pente**, de très près. Autour d'un point calme, une règle courbe ressemble à une règle droite. Et les règles droites, nous savons les lire depuis le chapitre 4. Ce chapitre transforme cette idée en théorème. Puis il montre où elle s'arrête : parfois la loupe ne voit rien, et parfois elle ne regarde pas assez loin.
+
+::: {.enonce titre="Le fil rouge"}
+**Le lac.** Des poissons vivent dans le lac de la commune. On en pêche $32$ par an. Leur nombre suit $\dot P = 0{,}2\,P\,(1 - P/1\,000) - 32$. Il y a deux points calmes : $200$ et $800$.
+
+**Les oignons.** Le prix du kilo, en dizaines de dinars, suit $p_{t+1} = 1 + \dfrac{6}{p_t}$ : cher cette année, on plante beaucoup, et il baisse l'an prochain.
+
+**Le pré.** Les lapins et les renards du chapitre 5, mais l'herbe manque : $\dot L = L\,(2 - R - 0{,}1\,L)$ et $\dot R = R\,(L - 3)$.
+
+Ces nombres sont **fictifs**. La @sec-sl-algerie emploie la hausse des prix en Algérie, de 1970 à 2025.
+:::
+
+**Ce que l'on sait déjà.** Une règle droite revient si $a$ est entre $-1$ et $1$ (pas à pas), si $a < 0$ (sans arrêt), si $T < 0$ et $D > 0$ (deux grandeurs). Les lapins sans limite tournent en boucle.
+
+**Les moyens du chapitre.** La dérivée, une matrice, et une fonction qui descend.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-sl-carte donne le plan.
+
+::: {#fig-sl-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faMountain\\[2pt]
+        \textbf{\ref*{sec-sl-bol} Bol et toit}\\ le signe\\ de la pente};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faShoePrints\\[2pt]
+        \textbf{\ref*{sec-sl-pas} Pas à pas}\\ la toile,\\ de près};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faSearchPlus\\[2pt]
+        \textbf{\ref*{sec-sl-loupe} La loupe}\\ une matrice\\ pour une courbe};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faEyeSlash\\[2pt]
+        \textbf{\ref*{sec-sl-aveugle} Aveugle}\\ quand elle\\ ne voit rien};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faSortAmountDown\\[2pt]
+        \textbf{\ref*{sec-sl-hauteur} La hauteur}\\ qui descend\\ toujours};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faTags\\[2pt]
+        \textbf{\ref*{sec-sl-algerie} Algérie}\\ un bol,\\ ou deux ?};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-sl-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-sl-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. De deux billes à une question sur les prix.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1788" lieu="Paris"}
+Joseph-Louis Lagrange explique pourquoi un objet reste en place là où sa **hauteur** est la plus basse [@Lagrange1788].
+:::
+
+::: {.jalon an="1868" lieu="Londres"}
+James Clerk Maxwell étudie les machines à vapeur qui s'emballent. Il regarde de tout petits écarts, et cherche le **signe** des racines [@Maxwell1868].
+:::
+
+::: {.jalon an="1892" lieu="Kharkov"}
+Alexandre Liapounov demande quand on a le **droit** de remplacer une courbe par une droite [@Liapounoff1907].
+:::
+
+::: {.jalon an="1941" lieu="Cambridge, Massachusetts"}
+Paul Samuelson apporte la question en économie : un équilibre où l'on ne **revient** pas ne sert à rien [@Samuelson1941].
+:::
+
+::: {.jalon an="2001" lieu="New York"}
+Jess Benhabib, Stephanie Schmitt-Grohé et Martín Uribe montrent qu'une règle de banque centrale peut être sage de près, et dangereuse de **loin** [@BenhabibEtAl2001].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## Le bol et le toit : le signe de la pente {#sec-sl-bol}
+
+### Trois mots à ne pas mélanger
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#def-sl-stable}
+## Stable, attirant, instable
+
+Un point fixe $x^*$ est **stable** si l'on reste aussi près de lui que l'on veut, à condition de partir assez près. Il **attire** si, en plus, on y retourne. Il est **instable** s'il n'est pas stable : on a beau partir tout près, on peut s'éloigner.
+:::
+
+La bille au fond du bol : stable, et attirante. La bille sur le toit : instable. Et le bateau du chapitre 5, sur sa boucle ? Il reste près, mais ne revient pas au centre : stable, sans attirer.
+
+```{=latex}
+\needspace{28\baselineskip}
+```
+
+::: {#thm-sl-pente}
+## Une grandeur, sans arrêt
+
+Soit $\dot x = f(x)$, avec $f$ dérivable de dérivée continue, et $f(x^*) = 0$.
+
+1. Si $f'(x^*) < 0$, le point $x^*$ attire. Tout près, l'écart se divise par deux en $\dfrac{\ln 2}{-f'(x^*)}$ environ.
+2. Si $f'(x^*) > 0$, il est instable.
+:::
+
+::: {.proof}
+On suit $V = (x - x^*)^2$, le carré de l'écart. Sa vitesse est $\dot V = 2\,(x - x^*)\,f(x)$. Par le théorème des accroissements finis, $f(x) = f'(c)\,(x - x^*)$, avec $c$ entre $x$ et $x^*$. Donc $\dot V = 2\,f'(c)\,V$.
+
+*Point 1.* Comme $f'$ est continue, il existe un intervalle autour de $x^*$ où $f'(c) \leq -k < 0$. Là, $\dot V \leq -2 k\,V$ : $V$ diminue, on ne sort donc pas de l'intervalle, et $V \leq V_0\,e^{-2 k t}$ tend vers zéro. Plus on est près, plus $k$ peut être choisi proche de $-f'(x^*)$ : c'est la vitesse annoncée.
+
+*Point 2.* Sur un intervalle, $f'(c) \geq k > 0$ : alors $V \geq V_0\,e^{2 k t}$ grandit, jusqu'à la sortie de l'intervalle, si petit que soit $V_0 > 0$.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-sl-lac}
+## Les deux calmes du lac
+
+(Le fil rouge.) Les points $200$ et $800$ sont-ils des bols ou des toits ? Après un accident, il reste $790$ poissons. En combien de temps l'écart se divise-t-il par deux ?
+:::
+
+**Résolution.** $f'(P) = 0{,}2 - 0{,}0004\,P$. En $800$ : $0{,}2 - 0{,}32 = -0{,}12$. En $200$ : $0{,}2 - 0{,}08 = +0{,}12$. Et $\ln 2/0{,}12 = 5{,}8$ ans.
+
+**Résultat.** $800$ est un bol, $200$ est un toit. À $800$, on peut perdre dix poissons, ou cent : ils reviennent. Mais si une maladie en laisse $199$, le lac se **vide**. Vu de la rive, un lac à $210$ poissons et un lac à $190$ se ressemblent. Ils n'ont pas le même avenir (@fig-sl-lac).
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#fig-sl-lac fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.95cm, y=0.42cm, font=\small]
+  \draw[axe] (0,-6) -- (11.8,-6) node[right] {poissons}; \foreach \x/\t in {2/200,4/400,6/600,8/800,10/1\,000} \node[below] at (\x,-6) {$\t$};
+  \draw[bleuA, line width=1.6pt] plot[smooth] coordinates {(0.20,0.60) (0.70,1.77) (1.20,2.52) (1.70,2.88) (2.20,2.91) (2.70,2.66) (3.20,2.18) (3.70,1.53) (4.20,0.74) (4.70,-0.13) (5.20,-1.03) (5.70,-1.90) (6.20,-2.71) (6.70,-3.40) (7.20,-3.92) (7.70,-4.21) (8.20,-4.24) (8.70,-3.95) (9.20,-3.29) (9.70,-2.21) (10.20,-0.65) (10.70,1.42) (11.20,4.06)};
+  \fill[rougeA] (2,3.55) circle (4pt); \node[rougeA, above] at (2,4.1) {le toit}; \fill[tealA] (8,-3.65) circle (4pt); \node[tealA, above] at (8,-2.9) {le bol};
+  \draw[->, rougeA, line width=1pt] (1.6,3.3) -- (0.75,2.4); \draw[->, bleuA, line width=1pt] (2.5,3.3) -- (3.6,1.9);
+\end{tikzpicture}
+```
+
+Le paysage du lac. La « hauteur » est $-\int f$ : la bille descend toujours. Une pente $f'$ négative fait un creux, une pente positive fait une bosse.
+
+:::
+
+::: {.interpretation}
+**Local veut dire local.** Le théorème dit : « si l'on part assez près ». Assez près, c'est combien ? Il ne le dit pas. Dans le lac, le bol de $800$ s'étend jusqu'à $200$, et pas plus loin. C'est le dessin entier qui donne cette frontière, jamais la pente au fond du bol.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Pas à pas : la toile, vue de près {#sec-sl-pas}
+
+### La même idée, avec une horloge
+
+Au chapitre 1, la règle droite $u_{t+1} = a\,u_t + b$ revenait si $a$ était entre $-1$ et $1$. Pour une règle courbe, $a$ devient la pente **au point fixe**.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#prp-sl-pas}
+## Une grandeur, pas à pas
+
+Soit $x_{t+1} = g(x_t)$, avec $g$ dérivable de dérivée continue, et $g(x^*) = x^*$. Si $|g'(x^*)| < 1$, le point attire. Si $|g'(x^*)| > 1$, il est instable.
+:::
+
+::: {.proof}
+On a $x_{t+1} - x^* = g(x_t) - g(x^*) = g'(c)\,(x_t - x^*)$, avec $c$ entre $x_t$ et $x^*$. Si $|g'(x^*)| < 1$, il existe un intervalle centré en $x^*$ où $|g'| \leq k < 1$ : l'écart est multiplié par $k$ au plus, on reste dans l'intervalle, et l'écart est au plus $k^t$ fois celui du départ. Si $|g'(x^*)| > 1$, l'écart est multiplié par $k > 1$ au moins, tant que l'on est dans l'intervalle : on finit par en sortir.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-sl-oignons}
+## Des oignons raisonnables
+
+(Le fil rouge.) Trouver le prix fixe de $p_{t+1} = 1 + 6/p_t$. Y revient-on ? Partir de $2$.
+:::
+
+**Résolution.** $p = 1 + 6/p$ donne $p^2 - p - 6 = 0$, donc $p^* = 3$ (l'autre racine, $-2$, n'est pas un prix). La pente est $g'(p) = -6/p^2$, et $g'(3) = -\tfrac23$. À la main : $2$ ; $4$ ; $2{,}5$ ; $3{,}4$ ; $2{,}76$ ; $3{,}17$.
+
+**Résultat.** On danse, car la pente est négative. Et l'on revient, car elle est plus petite que $1$ en taille. Chaque saison, l'écart garde environ les deux tiers de sa taille. La toile d'araignée du chapitre 1 est là, mais sur une courbe (@fig-sl-oignons).
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-sl-oignons fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.35cm, y=0.95cm, font=\small]
+  \draw[axe] (1,0.8) -- (6,0.8) node[right] {$p_t$}; \draw[axe] (1,0.8) -- (1,5.5) node[right, xshift=1mm] {$p_{t+1}$}; \foreach \v in {2,3,4,5} {\node[below] at (\v,0.8) {$\v$}; \node[left] at (1,\v) {$\v$};}
+  \draw[grisA, line width=0.8pt] (1,1) -- (5.3,5.3) node[right] {$p_{t+1} = p_t$};
+  \begin{scope} \clip (1,0.8) rectangle (5.6,5.4);
+  \draw[bleuA, line width=1.5pt] plot[smooth] coordinates {(1.45,5.14) (1.70,4.53) (1.95,4.08) (2.20,3.73) (2.45,3.45) (2.70,3.22) (2.95,3.03) (3.20,2.88) (3.45,2.74) (3.70,2.62) (3.95,2.52) (4.20,2.43) (4.45,2.35) (4.70,2.28) (4.95,2.21) (5.20,2.15) (5.45,2.10)};
+  \draw[orangeA, line width=1.1pt] (2.00,0.00) -- (2.00,4.00) -- (4.00,4.00) -- (4.00,2.50) -- (2.50,2.50) -- (2.50,3.40) -- (3.40,3.40) -- (3.40,2.76) -- (2.76,2.76) -- (2.76,3.17) -- (3.17,3.17) -- (3.17,2.89) -- (2.89,2.89) -- (2.89,3.07) -- (3.07,3.07) -- (3.07,2.95) -- (2.95,2.95) -- (2.95,3.03) -- (3.03,3.03);
+  \end{scope}
+  \fill[rougeA] (3,3) circle (2.6pt); \node[bleuA, right] at (5.4,2.15) {$1 + 6/p_t$};
+\end{tikzpicture}
+```
+
+La toile se resserre autour de $3$. Seule la pente au croisement compte.
+
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## La loupe : une matrice pour une courbe {#sec-sl-loupe}
+
+### Quatre pentes au lieu d'une
+
+Avec deux grandeurs, $\dot x = f(x, y)$ et $\dot y = g(x, y)$, il y a quatre pentes : comment chaque vitesse change avec chaque grandeur. On les range dans une matrice.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#def-sl-jacobienne}
+## La matrice au point fixe
+
+La **matrice jacobienne** au point fixe est
+$$J = \begin{pmatrix} \partial f/\partial x & \partial f/\partial y \\ \partial g/\partial x & \partial g/\partial y \end{pmatrix}, \quad \text{calculée en } (x^*, y^*) .$$
+On note $T$ sa trace et $D$ son déterminant.
+:::
+
+Tout près du point fixe, l'écart $z$ suit $\dot z = J\,z + r(z)$, où le reste $r(z)$ est **beaucoup plus petit** que $z$. Peut-on le jeter ?
+
+```{=latex}
+\needspace{40\baselineskip}
+```
+
+::: {#thm-sl-loupe}
+## La loupe dit vrai
+
+On suppose $f$ et $g$ dérivables, de dérivées continues.
+
+1. Si $T < 0$ et $D > 0$, le point fixe attire.
+2. Si $D < 0$, ou si $D > 0$ et $T > 0$, il est instable.
+:::
+
+::: {.proof}
+*Point 1.* On cherche une « hauteur » $V = z^{\mathsf T} P z$ qui descend. On note $B = T\,I - J$. La règle de Cayley du chapitre 4 donne $B J = J B = D\,I$. On pose
+$$P = \frac{D\,I + B^{\mathsf T} B}{-2\,T\,D} .$$
+Comme $T < 0 < D$, on a $z^{\mathsf T} P z > 0$ pour $z \neq 0$. De plus, $J^{\mathsf T} B^{\mathsf T} B = (B J)^{\mathsf T} B = D\,B$ et $B^{\mathsf T} B\,J = D\,B^{\mathsf T}$, donc
+$$J^{\mathsf T} P + P J = \frac{D\,(J + J^{\mathsf T} + B + B^{\mathsf T})}{-2\,T\,D} = \frac{2\,T\,D\,I}{-2\,T\,D} = -I .$$
+Le long du vrai chemin, $\dot V = -|z|^2 + 2\,z^{\mathsf T} P\,r(z)$. Le reste est petit : assez près de zéro, $2\,|z^{\mathsf T} P\,r(z)| \leq \tfrac12 |z|^2$. Donc $\dot V \leq -\tfrac12 |z|^2 \leq -k\,V$, avec $k > 0$. $V$ descend : on ne sort pas, et $V$ tend vers zéro.
+
+*Point 2, si $T > 0$ et $D > 0$.* On retourne le temps : la matrice devient $-J$, et le point 1 s'applique. Dans le bon sens du temps, on a donc $\dot V \geq k\,V$ : on s'éloigne.
+
+*Point 2, si $D < 0$.* On prend pour axes les deux directions propres, avec $\lambda_2 < 0 < \lambda_1$ : $\dot u = \lambda_1 u + \dots$ et $\dot v = \lambda_2 v + \dots$, où les points sont petits. Soit $W = u^2 - v^2$. Alors $\dot W = 2 \lambda_1 u^2 - 2 \lambda_2 v^2 + \dots \geq m\,(u^2 + v^2) \geq m\,W$ assez près de zéro, avec $m > 0$. En partant de $v = 0$ et de $u$ aussi petit que l'on veut, $W > 0$ grandit comme $e^{m t}$ : on finit par sortir.
+:::
+
+Le secret de la preuve est dans le mot « assez près ». La partie droite est proportionnelle à $|z|$. Le reste est plus petit. De près, la partie droite **gagne**.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-sl-pre}
+## Le pré qui n'est pas infini
+
+(Le fil rouge.) Trouver le point calme du pré, sa matrice, et dire ce que l'on voit.
+:::
+
+**Résolution.** $\dot R = 0$ donne $L = 3$. Puis $2 - R - 0{,}3 = 0$ donne $R = 1{,}7$. Les pentes : $\partial \dot L/\partial L = 2 - R - 0{,}2\,L = -0{,}3$ ; $\partial \dot L/\partial R = -L = -3$ ; $\partial \dot R/\partial L = R = 1{,}7$ ; $\partial \dot R/\partial R = L - 3 = 0$. Donc
+$$J = \begin{pmatrix} -0{,}3 & -3 \\ 1{,}7 & 0 \end{pmatrix}, \qquad T = -0{,}3, \qquad D = 5{,}1 .$$
+
+**Résultat.** $T < 0$ et $D > 0$ : on arrive. $T^2 = 0{,}09$ est plus petit que $4 D$ : en tournant. C'est un foyer. Un tour dure $2{,}8$ ans, et la taille des tours se divise par deux en $4{,}6$ ans. Il a suffi d'un peu d'herbe en moins pour que la boucle éternelle du chapitre 5 devienne une spirale (@fig-sl-pre).
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+::: {#fig-sl-pre fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.3cm, y=1.9cm, font=\small]
+  \draw[axe] (1.4,0.35) -- (5.0,0.35) node[right] {lapins $L$}; \draw[axe] (1.4,0.35) -- (1.4,3.1) node[right, xshift=1mm] {renards $R$}; \foreach \v in {2,3,4} \node[below] at (\v,0.35) {$\v$}; \foreach \v in {1,2} \node[left] at (1.4,\v) {$\v$};
+  \draw[orangeA, line width=1pt, dashed] plot[smooth] coordinates {(4.60,1.70) (4.55,1.89) (4.46,2.07) (4.33,2.23) (4.18,2.38) (4.00,2.51) (3.80,2.62) (3.58,2.70) (3.35,2.76) (3.12,2.79) (2.89,2.79) (2.67,2.76) (2.46,2.71) (2.27,2.63) (2.10,2.54) (1.96,2.42) (1.85,2.29) (1.76,2.15) (1.71,2.00) (1.69,1.84) (1.70,1.69) (1.75,1.54) (1.83,1.39) (1.93,1.26) (2.06,1.14) (2.20,1.03) (2.37,0.95) (2.54,0.88) (2.73,0.84) (2.92,0.82) (3.10,0.82) (3.28,0.84) (3.45,0.89) (3.60,0.95) (3.74,1.03) (3.85,1.12) (3.94,1.23) (4.01,1.35) (4.05,1.47) (4.06,1.59) (4.05,1.72) (4.01,1.84) (3.95,1.96) (3.86,2.07) (3.76,2.16) (3.64,2.25) (3.50,2.32) (3.36,2.37) (3.21,2.40) (3.06,2.42) (2.91,2.41) (2.76,2.39) (2.63,2.36) (2.50,2.31) (2.39,2.24) (2.30,2.16) (2.23,2.07) (2.18,1.98) (2.15,1.88) (2.14,1.78) (2.15,1.67) (2.18,1.58) (2.24,1.48) (2.31,1.39) (2.39,1.32) (2.49,1.25) (2.60,1.20) (2.72,1.16) (2.84,1.13) (2.96,1.12) (3.09,1.12) (3.20,1.14) (3.31,1.17) (3.41,1.21) (3.50,1.27) (3.57,1.33) (3.63,1.40) (3.67,1.48) (3.69,1.56) (3.70,1.64) (3.69,1.73) (3.66,1.81) (3.61,1.88) (3.56,1.95) (3.49,2.02) (3.40,2.07) (3.31,2.11) (3.22,2.14) (3.12,2.16) (3.02,2.17) (2.92,2.17) (2.83,2.15) (2.74,2.13) (2.66,2.09) (2.59,2.05) (2.53,1.99) (2.49,1.94) (2.45,1.87) (2.44,1.81) (2.43,1.74) (2.44,1.67) (2.47,1.61) (2.50,1.55) (2.55,1.49) (2.61,1.44) (2.68,1.40) (2.75,1.36) (2.83,1.34) (2.91,1.32) (2.99,1.32) (3.07,1.32) (3.15,1.33) (3.22,1.36) (3.28,1.38) (3.34,1.42) (3.38,1.46) (3.42,1.51) (3.44,1.56) (3.46,1.62) (3.46,1.67) (3.45,1.73) (3.43,1.78) (3.40,1.83) (3.36,1.87) (3.31,1.91) (3.26,1.95) (3.20,1.97) (3.13,1.99) (3.07,2.01) (3.00,2.01) (2.94,2.01) (2.88,2.00) (2.82,1.98) (2.77,1.95) (2.72,1.92) (2.69,1.89) (2.66,1.85) (2.64,1.81) (2.63,1.76) (2.63,1.72) (2.64,1.67) (2.65,1.63) (2.68,1.59) (2.71,1.56) (2.75,1.52) (2.80,1.50) (2.84,1.48) (2.90,1.46) (2.95,1.45) (3.00,1.45) (3.05,1.45) (3.10,1.46) (3.15,1.48) (3.19,1.50) (3.23,1.52) (3.26,1.55) (3.28,1.58) (3.29,1.62)};
+  \draw[bleuA, line width=1.3pt] plot[smooth] coordinates {(4.60,1.70) (4.52,1.90) (4.38,2.10) (4.19,2.30) (3.96,2.48) (3.71,2.63) (3.45,2.74) (3.19,2.80) (2.95,2.81) (2.74,2.78) (2.55,2.71) (2.39,2.61) (2.26,2.49) (2.16,2.36) (2.09,2.22) (2.04,2.08) (2.01,1.94) (2.00,1.81) (2.00,1.69) (2.03,1.57) (2.07,1.47) (2.12,1.38) (2.19,1.30) (2.27,1.23) (2.36,1.18) (2.46,1.13) (2.57,1.09) (2.70,1.06) (2.83,1.04) (2.96,1.04) (3.10,1.04) (3.24,1.05) (3.38,1.08) (3.52,1.11) (3.65,1.16) (3.76,1.21) (3.86,1.29) (3.94,1.37) (3.99,1.47) (4.01,1.57) (4.00,1.69) (3.96,1.81) (3.89,1.93) (3.79,2.05) (3.67,2.15) (3.53,2.25) (3.37,2.32) (3.22,2.37) (3.07,2.39) (2.92,2.39) (2.79,2.37) (2.67,2.32) (2.57,2.26) (2.48,2.19) (2.42,2.10) (2.37,2.01) (2.33,1.93) (2.32,1.84) (2.31,1.75) (2.32,1.67) (2.34,1.59) (2.38,1.52) (2.42,1.46) (2.48,1.40) (2.54,1.36) (2.62,1.32) (2.70,1.29) (2.78,1.26) (2.88,1.25) (2.97,1.24) (3.07,1.24) (3.16,1.25) (3.26,1.27) (3.35,1.30) (3.43,1.33) (3.50,1.38) (3.56,1.43) (3.61,1.49) (3.63,1.56) (3.65,1.63) (3.64,1.70) (3.61,1.78) (3.57,1.85) (3.51,1.93) (3.43,1.99) (3.35,2.05) (3.25,2.09) (3.16,2.12) (3.06,2.14) (2.97,2.14) (2.88,2.13) (2.80,2.10) (2.73,2.07) (2.67,2.03) (2.62,1.98) (2.58,1.92) (2.56,1.87) (2.54,1.81) (2.53,1.75) (2.54,1.69) (2.55,1.64) (2.58,1.59) (2.61,1.55) (2.65,1.51) (2.69,1.47) (2.74,1.44) (2.80,1.42) (2.86,1.40) (2.92,1.39) (2.99,1.39) (3.05,1.39) (3.12,1.40) (3.18,1.41) (3.24,1.43) (3.29,1.46) (3.33,1.49) (3.37,1.53) (3.40,1.57) (3.41,1.62) (3.42,1.66) (3.41,1.71) (3.39,1.76) (3.36,1.81) (3.32,1.85) (3.28,1.89) (3.22,1.93) (3.16,1.95) (3.10,1.97) (3.04,1.98) (2.98,1.98) (2.93,1.98) (2.87,1.96) (2.83,1.94) (2.79,1.91) (2.75,1.88) (2.72,1.85) (2.70,1.81) (2.69,1.78) (2.69,1.74) (2.69,1.70) (2.70,1.66) (2.72,1.63) (2.74,1.60) (2.76,1.57) (2.80,1.55) (2.83,1.53) (2.87,1.51) (2.91,1.50) (2.96,1.49) (3.00,1.49) (3.04,1.49) (3.09,1.50) (3.13,1.51) (3.16,1.53) (3.20,1.55) (3.22,1.57) (3.24,1.59) (3.26,1.62)};
+  \fill[rougeA] (3,1.7) circle (2.6pt); \node[bleuA, right] at (3.95,2.72) {le vrai chemin}; \node[orangeA, right] at (4.35,1.05) {la loupe (la matrice)};
+\end{tikzpicture}
+```
+
+Le pré, en partant de $(4{,}6\,;\,1{,}7)$. Loin du centre, la matrice se trompe. Près du centre, les deux chemins se ressemblent.
+
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Aveugle : quand la loupe ne voit rien {#sec-sl-aveugle}
+
+### Zéro n'est pas une réponse
+
+Le théorème laisse un trou. Que se passe-t-il si $T = 0$ et $D > 0$ ? Ou, avec une seule grandeur, si $f'(x^*) = 0$ ? La partie droite ne tire plus vers le centre, ni vers le dehors. Alors le reste, si petit soit-il, décide **seul**.
+
+```{=latex}
+\needspace{27\baselineskip}
+```
+
+::: {#prp-sl-centre}
+## Un centre ne prouve rien
+
+Soient les deux systèmes, avec $s = -1$ ou $s = +1$ :
+$$\dot x = -y + s\,x\,(x^2 + y^2), \qquad \dot y = x + s\,y\,(x^2 + y^2) .$$
+Au point zéro, ils ont la **même** matrice, un centre. Pourtant, si $s = -1$, zéro attire ; si $s = +1$, il est instable.
+:::
+
+::: {.proof}
+Les termes en $s$ sont du troisième degré : leurs pentes sont nulles en zéro. La matrice est $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ dans les deux cas. Soit $\rho = x^2 + y^2$. Alors $\dot\rho = 2 x\,\dot x + 2 y\,\dot y = 2 s\,\rho^2$. On résout, comme l'explosion du chapitre 3 : $\rho(t) = \dfrac{\rho_0}{1 - 2 s\,\rho_0\,t}$. Si $s = -1$, $\rho$ tend vers zéro. Si $s = +1$, $\rho$ grandit, et devient infini à la date $\dfrac{1}{2\,\rho_0}$.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-sl-centre fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.0cm, y=1.0cm, font=\small]
+  \begin{scope}[shift={(0.0,0)}] \node at (0,2.1) {$s = -1$ : on arrive}; \draw[axe] (-1.8,0) -- (1.8,0); \draw[axe] (0,-1.8) -- (0,1.8); \draw[bleuA, line width=1.1pt] plot[smooth] coordinates {(1.60,0.00) (1.44,0.17) (1.30,0.32) (1.17,0.44) (1.04,0.54) (0.92,0.63) (0.79,0.70) (0.67,0.75) (0.56,0.79) (0.44,0.82) (0.33,0.84) (0.22,0.84) (0.11,0.84) (0.01,0.82) (-0.09,0.79) (-0.18,0.76) (-0.26,0.71) (-0.34,0.66) (-0.40,0.60) (-0.46,0.54) (-0.51,0.47) (-0.55,0.40) (-0.59,0.32) (-0.61,0.24) (-0.62,0.17) (-0.63,0.09) (-0.62,0.01) (-0.61,-0.06) (-0.59,-0.13) (-0.56,-0.20) (-0.53,-0.26) (-0.48,-0.32) (-0.44,-0.37) (-0.38,-0.41) (-0.33,-0.45) (-0.27,-0.48) (-0.21,-0.50) (-0.14,-0.51) (-0.08,-0.52) (-0.02,-0.52) (0.05,-0.51) (0.11,-0.50) (0.16,-0.48) (0.22,-0.45) (0.27,-0.42) (0.31,-0.38) (0.35,-0.34) (0.38,-0.29) (0.41,-0.24) (0.43,-0.18) (0.45,-0.13) (0.46,-0.08) (0.46,-0.02) (0.45,0.03) (0.44,0.09) (0.42,0.14) (0.40,0.19) (0.37,0.23) (0.34,0.27) (0.30,0.31) (0.26,0.34) (0.22,0.37) (0.17,0.39) (0.12,0.40) (0.07,0.41) (0.02,0.41) (-0.03,0.41) (-0.08,0.40) (-0.12,0.39) (-0.17,0.37) (-0.21,0.34) (-0.25,0.31) (-0.28,0.28) (-0.31,0.24) (-0.33,0.20) (-0.35,0.16) (-0.37,0.12) (-0.38,0.07) (-0.38,0.02) (-0.38,-0.02) (-0.37,-0.07) (-0.36,-0.11) (-0.34,-0.15) (-0.32,-0.19) (-0.29,-0.22) (-0.26,-0.26) (-0.23,-0.28) (-0.19,-0.31) (-0.15,-0.32) (-0.11,-0.34) (-0.07,-0.35) (-0.03,-0.35) (0.02,-0.35) (0.06,-0.34) (0.10,-0.33) (0.14,-0.32) (0.17,-0.30) (0.21,-0.27) (0.24,-0.25) (0.26,-0.21) (0.28,-0.18) (0.30,-0.14) (0.32,-0.11) (0.33,-0.07) (0.33,-0.03) (0.33,0.01) (0.32,0.05) (0.31,0.09) (0.30,0.12) (0.28,0.16) (0.26,0.19) (0.23,0.22) (0.21,0.24) (0.17,0.27) (0.14,0.28) (0.10,0.30) (0.07,0.31) (0.03,0.31) (-0.01,0.31) (-0.04,0.31) (-0.08,0.30) (-0.11,0.29) (-0.15,0.27) (-0.18,0.25) (-0.21,0.22) (-0.23,0.20)}; \draw[->, bleuA, line width=1.1pt] (0.917,0.627) -- (0.876,0.652); \end{scope}
+  \begin{scope}[shift={(5.0,0)}] \node at (0,2.1) {$s = +1$ : on part}; \draw[axe] (-1.8,0) -- (1.8,0); \draw[axe] (0,-1.8) -- (0,1.8); \draw[rougeA, line width=1.1pt] plot[smooth] coordinates {(0.35,0.00) (0.35,0.04) (0.34,0.08) (0.33,0.13) (0.32,0.17) (0.30,0.20) (0.27,0.24) (0.24,0.27) (0.21,0.30) (0.17,0.32) (0.13,0.34) (0.09,0.36) (0.05,0.37) (0.00,0.38) (-0.04,0.38) (-0.09,0.37) (-0.13,0.36) (-0.17,0.34) (-0.22,0.32) (-0.25,0.30) (-0.29,0.27) (-0.32,0.23) (-0.35,0.19) (-0.37,0.15) (-0.39,0.10) (-0.40,0.06) (-0.41,0.01) (-0.41,-0.04) (-0.40,-0.09) (-0.39,-0.14) (-0.38,-0.19) (-0.36,-0.23) (-0.33,-0.27) (-0.29,-0.31) (-0.26,-0.35) (-0.21,-0.38) (-0.17,-0.41) (-0.12,-0.43) (-0.07,-0.44) (-0.01,-0.45) (0.04,-0.45) (0.09,-0.45) (0.15,-0.44) (0.20,-0.42) (0.25,-0.40) (0.30,-0.37) (0.35,-0.33) (0.39,-0.29) (0.43,-0.25) (0.46,-0.20) (0.48,-0.14) (0.50,-0.08) (0.51,-0.02) (0.52,0.04) (0.51,0.10) (0.50,0.17) (0.49,0.23) (0.46,0.29) (0.43,0.35) (0.39,0.40) (0.34,0.45) (0.29,0.49) (0.23,0.53) (0.17,0.56) (0.10,0.59) (0.03,0.61) (-0.04,0.62) (-0.12,0.62) (-0.19,0.61) (-0.27,0.59) (-0.34,0.57) (-0.42,0.53) (-0.49,0.49) (-0.55,0.43) (-0.61,0.37) (-0.67,0.30) (-0.72,0.22) (-0.75,0.14) (-0.79,0.05) (-0.81,-0.04) (-0.82,-0.15) (-0.82,-0.25) (-0.81,-0.36) (-0.79,-0.47) (-0.75,-0.58) (-0.71,-0.69) (-0.65,-0.81) (-0.57,-0.92) (-0.48,-1.03) (-0.37,-1.15) (-0.25,-1.26) (-0.10,-1.38) (0.07,-1.51) (0.28,-1.66)}; \draw[->, rougeA, line width=1.1pt] (0.166,-1.586) -- (0.238,-1.637); \end{scope}
+\end{tikzpicture}
+```
+
+La même matrice au centre, et deux destins. La loupe n'a rien vu.
+
+:::
+
+::: {.critique titre="« Les valeurs propres sont imaginaires, donc l'économie oscille »"}
+**L'erreur.** On lit parfois cette phrase. Elle est vraie si la règle est **droite**. Si la règle est courbe, elle ne prouve rien.
+
+**Et les lapins du chapitre 5 ?** Ils tournaient vraiment en boucle. Mais ce n'est pas la matrice qui l'a démontré : c'est la quantité $H$, qui ne bougeait pas.
+
+**La règle.** Un centre dans la matrice veut dire : « je ne sais pas ». Il faut alors un autre outil. Le voici.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## La hauteur qui descend toujours {#sec-sl-hauteur}
+
+### Regarder la bille, pas la pente
+
+Une bille descend. Si l'on trouve une « hauteur » qui diminue tout le long du chemin, on n'a besoin d'aucune matrice.
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+::: {#prp-sl-liapounov}
+## Le critère de Liapounov
+
+Soit $x^*$ un point fixe, et $V$ une fonction de dérivées continues, définie autour de lui. On suppose que, partout ailleurs, $V > V(x^*)$ et $\dot V < 0$ le long des chemins. Alors $x^*$ attire.
+:::
+
+::: {.proof}
+*On reste près.* On prend un petit disque autour de $x^*$. Sur son bord, $V$ est au moins égale à un nombre $m > V(x^*)$. On part assez près pour que $V < m$. Comme $V$ descend, elle ne peut jamais valoir $m$ : on ne touche pas le bord.
+
+*On revient.* $V$ descend et reste au-dessus de $V(x^*)$ : elle a une limite $\ell$. Si $\ell > V(x^*)$, le chemin resterait à une distance positive de $x^*$, dans une zone fermée où $\dot V \leq -c < 0$. Alors $V$ descendrait sans fin : impossible. Donc $V$ tend vers $V(x^*)$, et $x$ tend vers $x^*$, seul point du disque où $V$ prend cette valeur.
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-sl-plat}
+## Un bol presque plat
+
+Pour $\dot x = -x^3$, que dit la pente en zéro ? Que dit la hauteur $V = x^2$ ?
+:::
+
+**Résolution.** $f'(0) = 0$ : la pente ne dit rien. $\dot V = 2 x\,\dot x = -2 x^4 < 0$ dès que $x \neq 0$.
+
+**Résultat.** On revient. Mais **lentement** : $x(t) = x_0/\sqrt{1 + 2 x_0^2\,t}$. En partant de $1$, il faut attendre $t = 50$ pour arriver à $0{,}1$, et $t = 5\,000$ pour arriver à $0{,}01$. Un bol plat ramène la bille, mais il prend son temps.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {.portrait nom="Alexandre Liapounov" dates="1857–1918" lieux="Iaroslavl, Kharkov, Saint-Pétersbourg" initiales="AL" image="images/portraits/liapounov.jpg" index="Liapounov, Alexandre"}
+**Une maison de savants.** Alexandre Liapounov naît à Iaroslavl, en Russie. Son père est astronome. L'un de ses frères sera compositeur, l'autre spécialiste des langues slaves.
+
+**Le problème de Tchebychev.** À vingt-cinq ans, il demande un sujet à son maître. Tchebychev lui répond par une énigme : quand une masse d'eau tourne sur elle-même, un peu plus vite, change-t-elle de forme ? Elle est trop difficile. Mais elle ne le quittera plus.
+
+**Kharkov.** Il enseigne la mécanique. En 1892, il soutient sa thèse : *Problème général de la stabilité du mouvement*.
+
+**La hauteur.** Avant lui, on remplaçait la courbe par la droite sans se poser de question. Il a donné les conditions, puis une méthode pour s'en passer.
+
+**Lien avec le chapitre.** Le @thm-sl-loupe et la @prp-sl-liapounov viennent de lui.
+
+::: {.plusloin}
+Voir @Liapounoff1907, la traduction française, qu'il a relue ; sur sa vie, @MacTutorLyapunov.
+:::
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {.vivante titre="Sage de près, dangereux de loin"}
+**La règle.** On résume souvent la conduite d'une banque centrale par une règle simple : si les prix montent, on monte le taux d'intérêt, et plus vite que les prix. Autour de l'objectif, disons $2\,\%$, tout va bien.
+
+**Le piège.** Mais un taux d'intérêt ne descend guère sous zéro. En 2001, trois économistes regardent la règle **entière**, et non plus seulement près de $2\,\%$. Ils trouvent un second point calme : des prix qui stagnent, et un taux proche de zéro. Et l'on peut y glisser en partant de tout près du premier.
+
+**L'enquête.** En 2018, trois autres cherchent ce second point dans les données. Au Japon, à la fin des années 1990, leur réponse est plutôt oui. Aux États-Unis, après 2008, plutôt non.
+
+**Ce qui se discute.** Leur réponse change un peu quand on change le modèle. Ils le disent eux-mêmes.
+
+**La leçon.** Étudier un équilibre de près ne dit pas ce qu'il y a derrière la colline.
+
+::: {.plusloin}
+Voir @BenhabibEtAl2001 et @AruobaEtAl2018.
+:::
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : un bol, ou deux ? {#sec-sl-algerie}
+
+### La hausse des prix, d'une année à l'autre
+
+On reprend la hausse des prix en Algérie, de 1970 à 2025 [@WDI2026]. On met l'année $t$ en bas, et l'année suivante en haut. C'est la même feuille que pour les oignons. Un point calme, c'est un endroit où la règle coupe la **diagonale**.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-sl-algerie}
+## Une droite, puis une courbe
+
+Chercher la meilleure droite. Puis la meilleure courbe du troisième degré. Combien de points calmes ?
+:::
+
+**Résolution.** La droite : $\pi_{t+1} = 1{,}47 + 0{,}82\,\pi_t$. Un seul point calme, à $8{,}0\,\%$, et une pente de $0{,}82$ : c'est un bol, et l'on y revient lentement, en $3{,}4$ ans pour la moitié de l'écart.
+
+La courbe du troisième degré coupe la diagonale **trois** fois :
+
+| Point calme | Pente au croisement | On y lit |
+|--:|--:|:--|
+| $5{,}1\,\%$ | $0{,}67$ | un bol |
+| $12{,}8\,\%$ | $1{,}19$ | un toit |
+| $23{,}8\,\%$ | $0{,}54$ | un bol |
+
+: Trois points calmes ? {#tbl-sl-trois tbl-colwidths="[28,34,38]"}
+
+**Résultat.** Quelle belle histoire ! Deux Algéries : l'une calme, à $5\,\%$ ; l'autre malade, à $24\,\%$ ; et, entre les deux, un col à $13\,\%$ qu'il ne faut pas franchir. On voudrait l'écrire tout de suite. Attendons.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-sl-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.25cm, y=0.19cm, font=\small]
+  \draw[axe] (0,0) -- (35,0) node[right] {cette année, en \%}; \draw[axe] (0,0) -- (0,35) node[right, xshift=1mm] {l'année suivante, en \%}; \foreach \v in {10,20,30} {\node[below] at (\v,0) {$\v$}; \node[left] at (0,\v) {$\v$};}
+  \draw[grisA!70, line width=0.8pt, dashed] (0,0) -- (33,33) node[right] {la diagonale};
+  \foreach \x/\y in {6.60/2.63,2.63/3.66,3.66/6.17,6.17/4.70,4.70/8.23,8.23/9.43,9.43/11.99,11.99/17.52,17.52/11.35,11.35/9.52,9.52/14.65,14.65/6.54,6.54/5.97,5.97/8.12,8.12/10.48,10.48/12.37,12.37/7.44,7.44/5.91,5.91/9.30,9.30/16.65,16.65/25.89,25.89/31.67,31.67/20.54,20.54/29.05,29.05/29.78,29.78/18.68,18.68/5.73,5.73/4.95,4.95/2.65,2.65/0.34,0.34/4.23,4.23/1.42,1.42/4.27,4.27/3.96,3.96/1.38,1.38/2.31,2.31/3.68,3.68/4.86,4.86/5.74,5.74/3.91,3.91/4.52,4.52/8.89,8.89/3.25,3.25/2.92,2.92/4.78,4.78/6.40,6.40/5.59,5.59/4.27,4.27/1.95,1.95/2.42,2.42/7.23,7.23/9.27,9.27/9.32,9.32/4.05,4.05/1.42} \fill[grisA] (\x,\y) circle (1.6pt);
+  \draw[tealA, line width=1.2pt] (0,1.47) -- (32,27.60);
+  \draw[orangeA, line width=1.5pt] plot[smooth] coordinates {(0.00,3.49) (2.00,3.63) (4.00,4.42) (6.00,5.74) (8.00,7.49) (10.00,9.56) (12.00,11.85) (14.00,14.23) (16.00,16.61) (18.00,18.87) (20.00,20.92) (22.00,22.63) (24.00,23.90) (26.00,24.63) (28.00,24.70) (30.00,24.00) (32.00,22.44)};
+  \fill[rougeA] (5.06,5.06) circle (2.8pt) (12.84,12.84) circle (2.8pt) (23.79,23.79) circle (2.8pt); \node[tealA, right] at (32,27.4) {la droite}; \node[orangeA, right] at (32,22.6) {la courbe};
+\end{tikzpicture}
+```
+
+La hausse des prix en Algérie, d'une année à la suivante. En rouge, les trois points calmes de la courbe. Source : Banque mondiale [@WDI2026] ; calculs de l'auteur.
+
+:::
+
+### Essayer de détruire sa découverte
+
+Le chapitre 2 nous a appris une habitude. On invente des Algéries où il n'y a **qu'un** bol : la droite, plus des coups tirés au hasard dans ceux que l'on a mesurés. On en fabrique vingt mille. Sur chacune, on refait la courbe, et l'on compte.
+
+Dans $7$ cas sur $100$, la courbe montre **trois** points calmes, alors qu'il n'y en a qu'un. Sept sur cent, ce n'est pas beaucoup. Ce n'est pas rien non plus. L'usage demande moins de cinq.
+
+::: {.interpretation}
+**Ce que l'on peut dire.** Les données ne prouvent pas qu'il y a deux bols. Elles ne prouvent pas le contraire. C'est un **indice**, à garder dans un tiroir.
+
+**Une autre lecture.** Coupons le temps, au lieu de courber la règle. De 1971 à 1989, la droite donne un point calme à $8{,}9\,\%$. De 1990 à 1997, à $22{,}0\,\%$. De 1998 à 2025, à $4{,}2\,\%$. Et dans les trois époques, la pente est petite : $0{,}49$, $0{,}34$ et $0{,}38$. On revient vite, en un an ou moins pour la moitié de l'écart.
+
+**La surprise.** Au chapitre 4, nous disions : la hausse des prix se prolonge longtemps, trois ans et demi. Si le bol a **bougé** deux fois, ce n'est plus vrai. La bille était rapide. C'est le bol qui se déplaçait, et nous prenions son mouvement pour de la lenteur.
+
+**La prudence.** Nous avons choisi les époques en regardant la courbe, et celle du milieu n'a que huit années. Une loupe honnête montre aussi ses rayures.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-sl-code}
+
+Le premier code calcule les pentes du lac, la matrice du pré, et les trois points calmes de l'Algérie. Le second fabrique des Algéries à un seul bol. Il en fait quatre mille, pour aller vite, et trouve $6$ sur cent au lieu de $7$ : le hasard aussi arrondit.
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+### En R
+
+```{r}
+#| label: sl-pentes-r
+pente <- function(f, x, h = 1e-5) (f(x + h) - f(x - h)) / (2 * h)
+lac <- function(P) .2 * P * (1 - P / 1000) - 32
+round(c(P200 = pente(lac, 200), P800 = pente(lac, 800)), 3)
+
+pre <- function(z) c(z[1] * (2 - z[2] - .1 * z[1]), z[2] * (z[1] - 3))
+J <- sapply(1:2, function(j) {                 # une colonne par grandeur
+  e <- replace(c(0, 0), j, 1e-5)
+  (pre(c(3, 1.7) + e) - pre(c(3, 1.7) - e)) / 2e-5 })
+round(J, 3)
+round(c(trace = sum(diag(J)), det = det(J)), 3)
+
+p <- read.csv("../code/algerie_monnaie_prix_1970_2025.csv")$prix
+x <- p[-length(p)]; y <- p[-1]
+b <- coef(lm(y ~ x + I(x^2) + I(x^3)))
+calme <- Re(polyroot(b - c(0, 1, 0, 0)))
+rbind(calme = round(sort(calme), 1),
+      pente = round(b[2] + 2*b[3]*sort(calme) + 3*b[4]*sort(calme)^2, 2))
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: sl-un-bol-python
+import numpy as np
+
+f = "../code/algerie_monnaie_prix_1970_2025.csv"
+an, p = np.loadtxt(f, delimiter=",", skiprows=1, usecols=(0, 2)).T
+x, y = p[:-1], p[1:]
+a, b = np.polyfit(x, y, 1)
+coups = y - a * x - b
+hasard = np.random.default_rng(1)
+trois = 0
+for _ in range(4000):                          # des Algéries à un seul bol
+    z = [p[0]]
+    for e in hasard.choice(coups, 55):
+        z.append(b + a * z[-1] + e)
+    z = np.array(z)
+    r = np.roots(np.polyfit(z[:-1], z[1:], 3) - [0, 0, 1, 0])
+    r = r[abs(r.imag) < 1e-9].real
+    trois += ((r > z.min()) & (r < z.max())).sum() == 3
+print("trois points calmes, par hasard :", round(100 * trois / 4000), "%")
+
+for deb, fin in ((1971, 1989), (1990, 1997), (1998, 2025)):
+    k = (an[1:] >= deb) & (an[1:] <= fin)
+    a, b = np.polyfit(x[k], y[k], 1)
+    print(deb, fin, "pente", round(a, 2), "; calme", round(b / (1 - a), 1))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-sl-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| Bol ou toit ? | bol si $f'(x^*) < 0$ | une grandeur, sans arrêt | @thm-sl-pente |
+| Et pas à pas ? | on revient si $|g'(x^*)| < 1$ | une grandeur, par pas | @prp-sl-pas |
+| Avec deux grandeurs ? | on revient si $T < 0$ et $D > 0$ | assez près | @thm-sl-loupe |
+| Et si $T = 0$ ? | la matrice ne dit rien | règle courbe | @prp-sl-centre |
+| Sans matrice ? | une hauteur qui descend suffit | $\dot V < 0$ partout ailleurs | @prp-sl-liapounov |
+
+: Les résultats du chapitre et leurs conditions {#tbl-sl-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Immobile ne veut pas dire stable. On souffle, et l'on regarde.
+- De très près, une courbe est une droite. La pente décide.
+- Une pente nulle, ou un centre, ne décide rien.
+- Si une hauteur descend toujours, on arrive. Pas besoin de matrice.
+- La loupe ne dit pas où finit le bol. Pour cela, il faut reculer.
+:::
+
+**Retour au problème.** Karim cherche la bille sous le comptoir. Il trouve un vieux dinar, et un bouton.
+
+« Et si je pose la bille sur la table ? » demande Lila. « Ni bol, ni toit. »
+
+Elle la pose. Elle souffle. La bille roule un peu, et s'arrête **ailleurs**.
+
+Nadia sourit. « Pente nulle. Là, je ne peux rien te promettre. »
+
+**Ce qui n'est pas établi.** Nous avons gardé la règle fixe. Mais une règle change. On pêche un peu plus chaque année. Une dette monte. Dans le lac, si l'on pêche $42$ au lieu de $32$, le bol et le toit se rapprochent : $300$ et $700$. Et si l'on pêche $50$ ? Ils se **touchent**. Et à $51$ ? Un réglage change d'un rien, et tout bascule. C'est le chapitre 7, le dernier.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-sl-questions}
+
+1. Un prix n'a pas bougé depuis deux ans. Est-il stable ?
+2. Au point fixe, $f' = -3$ dans un modèle, et $-0{,}1$ dans un autre. Où revient-on le plus vite ?
+3. Pas à pas, la pente au point fixe est $-0{,}9$. Que voit-on ?
+4. La matrice au point fixe a $T = 0$ et $D = 4$. L'économie oscille-t-elle pour toujours ?
+5. Le lac a $210$ poissons. La loupe, posée en $800$, dit « stable ». Peut-on pêcher davantage ?
+6. Pourquoi une hausse des prix peut-elle sembler lente à baisser, alors qu'elle ne l'est pas ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. On ne sait pas. Une bille sur un toit ne bouge pas non plus, tant que personne ne souffle.
+2. Dans le premier : l'écart se divise par deux en $0{,}23$, contre $6{,}9$.
+3. On danse, et l'on revient, mais lentement : $90\,\%$ de l'écart reste à chaque pas.
+4. On ne sait pas, si la règle est courbe. La loupe est aveugle.
+5. Non ! $210$ est tout près du toit. La loupe posée en $800$ ne voit pas si loin.
+6. Parce que le point calme a pu se déplacer. On prend le voyage du bol pour la lenteur de la bille.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-sl-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-sl-t1}
+## Le paysage
+
+On pose $U(x) = -\int f$. Montrer que $U$ descend le long de tout chemin de $\dot x = f(x)$. Relier bols et toits aux signes de $U''$.
+:::
+
+**Solution.** $\dot U = -f(x)\,\dot x = -f(x)^2 \leq 0$. Au point fixe, $U' = -f = 0$ et $U'' = -f'$ : creux si $f' < 0$, bosse si $f' > 0$.
+
+::: {#exr-sl-t2}
+## Entre deux bols, un toit
+
+Soit $f$ continue, avec deux points fixes $a < b$ où $f' < 0$. Montrer qu'il y a un autre point fixe entre eux.
+:::
+
+**Solution.** Juste à droite de $a$, $f < 0$. Juste à gauche de $b$, $f > 0$. Entre les deux, $f$ s'annule. Pour deux calmes, il faut donc une colline.
+
+::: {#exr-sl-t3}
+## Les oignons reviennent toujours
+
+Pour $p_{t+1} = 1 + c/p_t$, avec $c > 0$, montrer que la pente au prix fixe est $-(p^* - 1)/p^*$. En déduire que ce prix attire, quel que soit $c$.
+:::
+
+**Solution.** $c = p^*(p^* - 1)$, avec $p^* > 1$. La pente est $-c/p^{*2} = -(p^* - 1)/p^*$, entre $-1$ et $0$. La courbe a sauvé le marché que la droite du chapitre 1 rendait fou.
+
+::: {#exr-sl-t4}
+## Héron et la racine de deux
+
+Soit $x_{t+1} = \frac12\bigl(x_t + \frac{2}{x_t}\bigr)$. Montrer que $\sqrt2$ est un point fixe de pente nulle. Montrer que $x_{t+1} - \sqrt2 = \dfrac{(x_t - \sqrt2)^2}{2\,x_t}$. Pourquoi est-ce si rapide ?
+:::
+
+**Solution.** $g'(x) = \frac12(1 - 2/x^2)$, nulle en $\sqrt2$. $x_{t+1} - \sqrt2 = \dfrac{x_t^2 + 2 - 2\sqrt2\,x_t}{2 x_t}$ : c'est le carré annoncé. L'écart est mis au **carré** à chaque pas : le nombre de décimales justes double.
+
+::: {#exr-sl-t5}
+## La roue de Goodwin, à la loupe
+
+Pour $\dot e = e\,(\alpha - \beta w)$ et $\dot w = w\,(\delta e - \gamma)$, trouver la matrice au point fixe. Que dit-elle ? Combien dure un petit tour ?
+:::
+
+**Solution.** $J = \begin{pmatrix} 0 & -\beta\,e^* \\ \delta\,w^* & 0 \end{pmatrix}$ : $T = 0$ et $D = \beta e^* \delta w^* = \alpha\,\gamma$. La loupe ne prouve pas la boucle : c'est la quantité $H$ du chapitre 5 qui la prouve. Un petit tour dure environ $2\pi/\sqrt{\alpha\,\gamma}$.
+
+::: {#exr-sl-t6}
+## Le pré, sans loupe
+
+Pour le pré, on a $\dot V = -0{,}1\,(L - 3)^2$ (exercice du chapitre 5). Pourquoi le critère de Liapounov ne s'applique-t-il pas tel quel ? Montrer que l'on revient quand même.
+:::
+
+**Solution.** $\dot V = 0$ sur toute la ligne $L = 3$, pas seulement au point fixe. Mais on ne **reste** pas sur cette ligne : si $L = 3$ et $R \neq 1{,}7$, alors $\dot L \neq 0$, et l'on en sort. $V$ recommence donc à descendre. Elle ne peut s'arrêter qu'au point fixe.
+
+::: {#exr-sl-t7}
+## Une épargne qui s'use
+
+Une boutique suit $\dot k = s\,k^{\alpha} - \delta\,k$, avec $0 < \alpha < 1$. Montrer que la pente au point fixe positif est $-(1 - \alpha)\,\delta$.
+:::
+
+**Solution.** $f'(k) = \alpha\,s\,k^{\alpha - 1} - \delta$, et $s\,k^{*\,\alpha - 1} = \delta$. Donc $f' = \alpha\,\delta - \delta$. C'est un bol. La vitesse du retour ne dépend pas de l'épargne $s$.
+
+::: {#exr-sl-t8}
+## La matrice $P$
+
+Vérifier la formule de $P$ dans le théorème de la loupe pour $J = \begin{pmatrix} -1 & 0 \\ 0 & -2 \end{pmatrix}$.
+:::
+
+**Solution.** $T = -3$, $D = 2$, $B = \begin{pmatrix} -2 & 0 \\ 0 & -1 \end{pmatrix}$. $P = \dfrac{1}{12}\begin{pmatrix} 6 & 0 \\ 0 & 3 \end{pmatrix} = \begin{pmatrix} 1/2 & 0 \\ 0 & 1/4 \end{pmatrix}$. Et $J^{\mathsf T}P + PJ = -I$ : oui.
+
+::: {#exr-sl-t9}
+## Stable sans attirer
+
+Montrer que le point calme des lapins **sans** limite est stable, avec $H = L - 3\ln L + R - 2\ln R$, et qu'il n'attire pas.
+:::
+
+**Solution.** $H$ est la plus petite en $(3\,;\,2)$, et ne change pas le long d'un chemin. Par le même argument du bord, on reste près. Mais $H$ garde sa valeur de départ : on ne revient jamais au centre.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-sl-n1}
+## Trois calmes
+
+Pour $\dot x = x\,(x - 1)\,(3 - x)$, trouver les points fixes et leur nature.
+:::
+
+**Solution.** $f'(0) = -3$ : bol. $f'(1) = 1 \times 2 = 2$ : toit. $f'(3) = 3 \times 2 \times (-1) = -6$ : bol.
+
+::: {#exr-sl-n2}
+## On pêche davantage
+
+On pêche $42$ poissons par an au lieu de $32$. Trouver les points calmes, et le temps pour diviser l'écart par deux en haut.
+:::
+
+**Solution.** $P^2 - 1\,000\,P + 210\,000 = 0$ : $300$ et $700$. $f'(700) = 0{,}2 - 0{,}28 = -0{,}08$, donc $8{,}7$ ans au lieu de $5{,}8$. Le bol est moins profond, et la bille plus **lente**. Retenez ce signe.
+
+::: {#exr-sl-n3}
+## D'autres oignons
+
+$p_{t+1} = 1 + 20/p_t$. Prix fixe, pente, puis trois pas en partant de $4$.
+:::
+
+**Solution.** $p^2 - p - 20 = 0$ : $5$. Pente $-20/25 = -0{,}8$. $4$ ; $6$ ; $4{,}33$ ; $5{,}62$.
+
+::: {#exr-sl-n4}
+## Des racines dans des racines
+
+$x_{t+1} = \sqrt{6 + x_t}$. Point fixe, pente, puis trois pas en partant de $10$.
+:::
+
+**Solution.** $x^2 = 6 + x$ : $3$. Pente $1/(2 \times 3) = 0{,}17$. $4$ ; $3{,}16$ ; $3{,}03$. On revient très vite, sans danser.
+
+::: {#exr-sl-n5}
+## Un pré plus pauvre
+
+Dans le pré, on remplace $0{,}1$ par $0{,}2$. Point fixe, $T$, $D$, dessin ?
+:::
+
+**Solution.** $L = 3$, $R = 1{,}4$. $T = -0{,}6$ et $D = 4{,}2$. Foyer, on arrive, deux fois plus vite.
+
+::: {#exr-sl-n6}
+## Deux épiciers, deux calmes
+
+$\dot x = x\,(6 - 2x - y)$ et $\dot y = y\,(6 - x - 2y)$. Étudier $(2\,;\,2)$ et $(3\,;\,0)$.
+:::
+
+**Solution.** En $(2\,;\,2)$ : $J = \begin{pmatrix} -4 & -2 \\ -2 & -4 \end{pmatrix}$, $T = -8$, $D = 12$ : nœud, on arrive. En $(3\,;\,0)$ : $J = \begin{pmatrix} -6 & -3 \\ 0 & 3 \end{pmatrix}$, $D = -18$ : col. Si le second épicier ouvre, même tout petit, le premier ne reste pas seul.
+
+::: {#exr-sl-n7}
+## La même matrice
+
+Dans la proposition du centre, on part de $\rho_0 = 1$. Où est-on à $t = 12$ si $s = -1$ ? Quand explose-t-on si $s = +1$ ?
+:::
+
+**Solution.** $\rho = 1/25$ : distance $0{,}2$. Explosion à $t = 0{,}5$.
+
+::: {#exr-sl-n8}
+## Trois époques
+
+Avec les pentes $0{,}82$, $0{,}49$ et $0{,}38$, en combien d'années l'écart se divise-t-il par deux ?
+:::
+
+**Solution.** $\ln 2/(-\ln a)$ : $3{,}5$ ; $1{,}0$ ; $0{,}7$. (Avec la pente non arrondie, la première donne $3{,}4$.)
+
+::: {#exr-sl-n9}
+## Héron
+
+Trois pas de la suite de Héron, en partant de $1$.
+:::
+
+**Solution.** $1{,}5$ ; $1{,}41667$ ; $1{,}414216$. Déjà cinq décimales justes : $\sqrt2 = 1{,}414214$.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-sl-s1}
+## Sujet A : la boutique qui grandit
+
+Une boutique suit $\dot k = 2\sqrt{k} - k$, avec $k_0 = 1$.
+
+1. Trouver les points fixes. Étudier celui qui est positif avec la pente.
+2. En combien de temps l'écart se divise-t-il par deux, près de lui ?
+3. On pose $u = \sqrt{k}$. Montrer que $\dot u = 1 - u/2$. Donner $k(t)$.
+4. Comparer, à $t = 2$, la valeur exacte et celle de la loupe.
+5. Démontrer le théorème de la pente.
+:::
+
+**Solution.**
+
+1. $0$ et $4$. $f'(4) = 1/\sqrt4 - 1 = -0{,}5$ : bol.
+2. $\ln 2/0{,}5 = 1{,}4$.
+3. $\dot u = \dot k/(2 u) = (2 u - u^2)/(2 u) = 1 - u/2$. Donc $u = 2 - e^{-t/2}$, et $k = (2 - e^{-t/2})^2$.
+4. Exact : $(2 - 0{,}368)^2 = 2{,}66$. Loupe : $4 - 3\,e^{-1} = 2{,}90$. On partait de loin : la loupe se trompe un peu.
+5. C'est la preuve du @thm-sl-pente.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-sl-s2}
+## Sujet B : commenter trois phrases
+
+(a) « L'équilibre existe, donc l'économie y va. » (b) « L'Algérie a deux équilibres de prix, à $5$ et à $24\,\%$ : la courbe le montre. » (c) « Les valeurs propres sont imaginaires, donc il y a un cycle. »
+
+1. Discuter (a), avec le lac.
+2. Discuter (b). Que veut dire « sept sur cent » ?
+3. Proposer une autre lecture des mêmes prix.
+4. Discuter (c), avec les deux systèmes de même matrice.
+5. Démontrer le critère de Liapounov.
+:::
+
+**Solution.**
+
+1. $200$ est un équilibre, et l'on n'y va jamais : c'est un toit. Un équilibre qui n'attire pas ne se voit pas dans la vie.
+2. Si l'Algérie n'avait qu'un bol, on verrait quand même trois points calmes sept fois sur cent, par hasard. C'est un indice, pas une preuve.
+3. Un seul bol, qui se déplace : $8{,}9$, puis $22{,}0$, puis $4{,}2\,\%$. Mais les époques sont choisies après avoir vu la courbe.
+4. La même matrice donne un retour si $s = -1$, une explosion si $s = +1$. Avec une règle courbe, un centre ne prouve rien.
+5. C'est la preuve de la @prp-sl-liapounov.

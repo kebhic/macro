@@ -6,4 +6,4 @@
 - `algerie_monnaie_prix_1970_2025.csv` : croissance de la monnaie au sens large et hausse des prix à la consommation, en % par an, 1970 à 2025 (Banque mondiale, FM.LBL.BMNY.ZG et FP.CPI.TOTL.ZG, reprises par agentdatahub.de). La valeur de 2001 pour la monnaie est une rupture de série.
 - `algerie_chomage_prix_1991_2025.csv` : taux de chômage (estimation du BIT, en % des actifs) et hausse des prix à la consommation (en % par an), 1991 à 2025 (Banque mondiale, SL.UEM.TOTL.ZS et FP.CPI.TOTL.ZG, reprises par agentdatahub.de).
 
-`python3 verif_ch01.py` refait tous les calculs du chapitre 1, `verif_ch02.py` ceux du chapitre 2, `verif_ch03.py` ceux du chapitre 3, `verif_ch04.py` ceux du chapitre 4, `verif_ch05.py` ceux du chapitre 5.
+`python3 verif_ch01.py` refait tous les calculs du chapitre 1, `verif_ch02.py` ceux du chapitre 2, `verif_ch03.py` ceux du chapitre 3, `verif_ch04.py` ceux du chapitre 4, `verif_ch05.py` ceux du chapitre 5, `verif_ch06.py` ceux du chapitre 6 (il refait 20 000 économies inventées, en une minute).

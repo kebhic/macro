@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,52 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-sl" id="toc-ouverture-sl" class="nav-link active" data-scroll-target="#ouverture-sl">Le problème : deux billes</a></li>
+  <li><a href="#sec-sl-bol" id="toc-sec-sl-bol" class="nav-link" data-scroll-target="#sec-sl-bol"><span class="header-section-number">6.1</span> Le bol et le toit : le signe de la pente</a>
+  <ul class="collapse">
+  <li><a href="#trois-mots-à-ne-pas-mélanger" id="toc-trois-mots-à-ne-pas-mélanger" class="nav-link" data-scroll-target="#trois-mots-à-ne-pas-mélanger"><span class="header-section-number">6.1.1</span> Trois mots à ne pas mélanger</a></li>
+  </ul></li>
+  <li><a href="#sec-sl-pas" id="toc-sec-sl-pas" class="nav-link" data-scroll-target="#sec-sl-pas"><span class="header-section-number">6.2</span> Pas à pas : la toile, vue de près</a>
+  <ul class="collapse">
+  <li><a href="#la-même-idée-avec-une-horloge" id="toc-la-même-idée-avec-une-horloge" class="nav-link" data-scroll-target="#la-même-idée-avec-une-horloge"><span class="header-section-number">6.2.1</span> La même idée, avec une horloge</a></li>
+  </ul></li>
+  <li><a href="#sec-sl-loupe" id="toc-sec-sl-loupe" class="nav-link" data-scroll-target="#sec-sl-loupe"><span class="header-section-number">6.3</span> La loupe : une matrice pour une courbe</a>
+  <ul class="collapse">
+  <li><a href="#quatre-pentes-au-lieu-dune" id="toc-quatre-pentes-au-lieu-dune" class="nav-link" data-scroll-target="#quatre-pentes-au-lieu-dune"><span class="header-section-number">6.3.1</span> Quatre pentes au lieu d’une</a></li>
+  </ul></li>
+  <li><a href="#sec-sl-aveugle" id="toc-sec-sl-aveugle" class="nav-link" data-scroll-target="#sec-sl-aveugle"><span class="header-section-number">6.4</span> Aveugle : quand la loupe ne voit rien</a>
+  <ul class="collapse">
+  <li><a href="#zéro-nest-pas-une-réponse" id="toc-zéro-nest-pas-une-réponse" class="nav-link" data-scroll-target="#zéro-nest-pas-une-réponse"><span class="header-section-number">6.4.1</span> Zéro n’est pas une réponse</a></li>
+  </ul></li>
+  <li><a href="#sec-sl-hauteur" id="toc-sec-sl-hauteur" class="nav-link" data-scroll-target="#sec-sl-hauteur"><span class="header-section-number">6.5</span> La hauteur qui descend toujours</a>
+  <ul class="collapse">
+  <li><a href="#regarder-la-bille-pas-la-pente" id="toc-regarder-la-bille-pas-la-pente" class="nav-link" data-scroll-target="#regarder-la-bille-pas-la-pente"><span class="header-section-number">6.5.1</span> Regarder la bille, pas la pente</a></li>
+  </ul></li>
+  <li><a href="#sec-sl-algerie" id="toc-sec-sl-algerie" class="nav-link" data-scroll-target="#sec-sl-algerie"><span class="header-section-number">6.6</span> Application : un bol, ou deux ?</a>
+  <ul class="collapse">
+  <li><a href="#la-hausse-des-prix-dune-année-à-lautre" id="toc-la-hausse-des-prix-dune-année-à-lautre" class="nav-link" data-scroll-target="#la-hausse-des-prix-dune-année-à-lautre"><span class="header-section-number">6.6.1</span> La hausse des prix, d’une année à l’autre</a></li>
+  <li><a href="#essayer-de-détruire-sa-découverte" id="toc-essayer-de-détruire-sa-découverte" class="nav-link" data-scroll-target="#essayer-de-détruire-sa-découverte"><span class="header-section-number">6.6.2</span> Essayer de détruire sa découverte</a></li>
+  </ul></li>
+  <li><a href="#sec-sl-code" id="toc-sec-sl-code" class="nav-link" data-scroll-target="#sec-sl-code"><span class="header-section-number">6.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">6.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">6.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-sl-synthese" id="toc-sec-sl-synthese" class="nav-link" data-scroll-target="#sec-sl-synthese"><span class="header-section-number">6.8</span> Synthèse</a></li>
+  <li><a href="#sec-sl-questions" id="toc-sec-sl-questions" class="nav-link" data-scroll-target="#sec-sl-questions"><span class="header-section-number">6.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-sl-exercices" id="toc-sec-sl-exercices" class="nav-link" data-scroll-target="#sec-sl-exercices"><span class="header-section-number">6.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">6.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">6.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">6.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +311,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Stabilité locale</span></h1>
+<h1 class="title"><span id="sec-sl" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Stabilité locale</span></span></h1>
 </div>
 
 
@@ -200,10 +328,679 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Une bille posée au fond d’un bol, une autre sur un toit : comment les distinguer ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Deux choses immobiles se ressemblent. Il suffit de souffler dessus. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-sl" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-sl">Le problème : deux billes</h2>
+<p>Lila a deux billes. Elle pose la première au fond d’un bol. Elle retourne un autre bol, et pose la seconde tout en haut, avec beaucoup de soin.</p>
+<p>Les deux billes ne bougent pas.</p>
+<p>« Tu vois, dit Karim, elles sont pareilles. »</p>
+<p>Lila souffle, très doucement. La première tremble, et revient. La seconde roule, tombe de la table, et disparaît sous le comptoir.</p>
+<p>« Pareilles ? » dit Lila.</p>
+<blockquote class="blockquote">
+<p><strong>Deux billes ne bougent pas. Comment savoir laquelle va tomber ?</strong></p>
+</blockquote>
+<p>La réponse courte : on regarde la <strong>pente</strong>, de très près. Autour d’un point calme, une règle courbe ressemble à une règle droite. Et les règles droites, nous savons les lire depuis le chapitre 4. Ce chapitre transforme cette idée en théorème. Puis il montre où elle s’arrête : parfois la loupe ne voit rien, et parfois elle ne regarde pas assez loin.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le lac.</strong> Des poissons vivent dans le lac de la commune. On en pêche <span class="math inline">\(32\)</span> par an. Leur nombre suit <span class="math inline">\(\dot P = 0{,}2\,P\,(1 - P/1\,000) - 32\)</span>. Il y a deux points calmes : <span class="math inline">\(200\)</span> et <span class="math inline">\(800\)</span>.</p>
+<p><strong>Les oignons.</strong> Le prix du kilo, en dizaines de dinars, suit <span class="math inline">\(p_{t+1} = 1 + \dfrac{6}{p_t}\)</span> : cher cette année, on plante beaucoup, et il baisse l’an prochain.</p>
+<p><strong>Le pré.</strong> Les lapins et les renards du chapitre 5, mais l’herbe manque : <span class="math inline">\(\dot L = L\,(2 - R - 0{,}1\,L)\)</span> et <span class="math inline">\(\dot R = R\,(L - 3)\)</span>.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-sl-algerie" class="quarto-xref"><span>section 6.6</span></a> emploie la hausse des prix en Algérie, de 1970 à 2025.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> Une règle droite revient si <span class="math inline">\(a\)</span> est entre <span class="math inline">\(-1\)</span> et <span class="math inline">\(1\)</span> (pas à pas), si <span class="math inline">\(a &lt; 0\)</span> (sans arrêt), si <span class="math inline">\(T &lt; 0\)</span> et <span class="math inline">\(D &gt; 0\)</span> (deux grandeurs). Les lapins sans limite tournent en boucle.</p>
+<p><strong>Les moyens du chapitre.</strong> La dérivée, une matrice, et une fonction qui descend.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-sl-carte" class="quarto-xref">figure&nbsp;<span>6.1</span></a> donne le plan.</p>
+<div id="fig-sl-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sl-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/1a3d93606b.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sl-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: Carte du chapitre. De deux billes à une question sur les prix.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1788</span> <span class="lieu">Paris</span>
+</div>
+<p>Joseph-Louis Lagrange explique pourquoi un objet reste en place là où sa <strong>hauteur</strong> est la plus basse <span class="citation" data-cites="Lagrange1788">(<a href="../references.html#ref-Lagrange1788" role="doc-biblioref">Lagrange, 1788</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1868</span> <span class="lieu">Londres</span>
+</div>
+<p>James Clerk Maxwell étudie les machines à vapeur qui s’emballent. Il regarde de tout petits écarts, et cherche le <strong>signe</strong> des racines <span class="citation" data-cites="Maxwell1868">(<a href="../references.html#ref-Maxwell1868" role="doc-biblioref">Maxwell, 1868</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1892</span> <span class="lieu">Kharkov</span>
+</div>
+<p>Alexandre Liapounov demande quand on a le <strong>droit</strong> de remplacer une courbe par une droite <span class="citation" data-cites="Liapounoff1907">(<a href="../references.html#ref-Liapounoff1907" role="doc-biblioref">Liapounoff, 1907</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1941</span> <span class="lieu">Cambridge, Massachusetts</span>
+</div>
+<p>Paul Samuelson apporte la question en économie : un équilibre où l’on ne <strong>revient</strong> pas ne sert à rien <span class="citation" data-cites="Samuelson1941">(<a href="../references.html#ref-Samuelson1941" role="doc-biblioref">Samuelson, 1941</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2001</span> <span class="lieu">New York</span>
+</div>
+<p>Jess Benhabib, Stephanie Schmitt-Grohé et Martín Uribe montrent qu’une règle de banque centrale peut être sage de près, et dangereuse de <strong>loin</strong> <span class="citation" data-cites="BenhabibEtAl2001">(<a href="../references.html#ref-BenhabibEtAl2001" role="doc-biblioref">Benhabib et al., 2001</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-sl-bol" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-sl-bol"><span class="header-section-number">6.1</span> Le bol et le toit : le signe de la pente</h2>
+<section id="trois-mots-à-ne-pas-mélanger" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="trois-mots-à-ne-pas-mélanger"><span class="header-section-number">6.1.1</span> Trois mots à ne pas mélanger</h3>
+<div id="def-sl-stable" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 6.1 (Stable, attirant, instable)</strong></span> Un point fixe <span class="math inline">\(x^*\)</span> est <strong>stable</strong> si l’on reste aussi près de lui que l’on veut, à condition de partir assez près. Il <strong>attire</strong> si, en plus, on y retourne. Il est <strong>instable</strong> s’il n’est pas stable : on a beau partir tout près, on peut s’éloigner.</p>
+</div>
+<p>La bille au fond du bol : stable, et attirante. La bille sur le toit : instable. Et le bateau du chapitre 5, sur sa boucle ? Il reste près, mais ne revient pas au centre : stable, sans attirer.</p>
+<div id="thm-sl-pente" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.1 (Une grandeur, sans arrêt)</strong></span> Soit <span class="math inline">\(\dot x = f(x)\)</span>, avec <span class="math inline">\(f\)</span> dérivable de dérivée continue, et <span class="math inline">\(f(x^*) = 0\)</span>.</p>
+<ol type="1">
+<li>Si <span class="math inline">\(f'(x^*) &lt; 0\)</span>, le point <span class="math inline">\(x^*\)</span> attire. Tout près, l’écart se divise par deux en <span class="math inline">\(\dfrac{\ln 2}{-f'(x^*)}\)</span> environ.</li>
+<li>Si <span class="math inline">\(f'(x^*) &gt; 0\)</span>, il est instable.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On suit <span class="math inline">\(V = (x - x^*)^2\)</span>, le carré de l’écart. Sa vitesse est <span class="math inline">\(\dot V = 2\,(x - x^*)\,f(x)\)</span>. Par le théorème des accroissements finis, <span class="math inline">\(f(x) = f'(c)\,(x - x^*)\)</span>, avec <span class="math inline">\(c\)</span> entre <span class="math inline">\(x\)</span> et <span class="math inline">\(x^*\)</span>. Donc <span class="math inline">\(\dot V = 2\,f'(c)\,V\)</span>.</p>
+<p><em>Point 1.</em> Comme <span class="math inline">\(f'\)</span> est continue, il existe un intervalle autour de <span class="math inline">\(x^*\)</span> où <span class="math inline">\(f'(c) \leq -k &lt; 0\)</span>. Là, <span class="math inline">\(\dot V \leq -2 k\,V\)</span> : <span class="math inline">\(V\)</span> diminue, on ne sort donc pas de l’intervalle, et <span class="math inline">\(V \leq V_0\,e^{-2 k t}\)</span> tend vers zéro. Plus on est près, plus <span class="math inline">\(k\)</span> peut être choisi proche de <span class="math inline">\(-f'(x^*)\)</span> : c’est la vitesse annoncée.</p>
+<p><em>Point 2.</em> Sur un intervalle, <span class="math inline">\(f'(c) \geq k &gt; 0\)</span> : alors <span class="math inline">\(V \geq V_0\,e^{2 k t}\)</span> grandit, jusqu’à la sortie de l’intervalle, si petit que soit <span class="math inline">\(V_0 &gt; 0\)</span>.</p>
+</div>
+<div id="exm-sl-lac" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.1 (Les deux calmes du lac)</strong></span> (Le fil rouge.) Les points <span class="math inline">\(200\)</span> et <span class="math inline">\(800\)</span> sont-ils des bols ou des toits ? Après un accident, il reste <span class="math inline">\(790\)</span> poissons. En combien de temps l’écart se divise-t-il par deux ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(f'(P) = 0{,}2 - 0{,}0004\,P\)</span>. En <span class="math inline">\(800\)</span> : <span class="math inline">\(0{,}2 - 0{,}32 = -0{,}12\)</span>. En <span class="math inline">\(200\)</span> : <span class="math inline">\(0{,}2 - 0{,}08 = +0{,}12\)</span>. Et <span class="math inline">\(\ln 2/0{,}12 = 5{,}8\)</span> ans.</p>
+<p><strong>Résultat.</strong> <span class="math inline">\(800\)</span> est un bol, <span class="math inline">\(200\)</span> est un toit. À <span class="math inline">\(800\)</span>, on peut perdre dix poissons, ou cent : ils reviennent. Mais si une maladie en laisse <span class="math inline">\(199\)</span>, le lac se <strong>vide</strong>. Vu de la rive, un lac à <span class="math inline">\(210\)</span> poissons et un lac à <span class="math inline">\(190\)</span> se ressemblent. Ils n’ont pas le même avenir (<a href="#fig-sl-lac" class="quarto-xref">figure&nbsp;<span>6.2</span></a>).</p>
+<div id="fig-sl-lac" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sl-lac-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/6111acabdd.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sl-lac-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: Le paysage du lac. La « hauteur » est <span class="math inline">\(-\int f\)</span> : la bille descend toujours. Une pente <span class="math inline">\(f'\)</span> négative fait un creux, une pente positive fait une bosse.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Local veut dire local.</strong> Le théorème dit : « si l’on part assez près ». Assez près, c’est combien ? Il ne le dit pas. Dans le lac, le bol de <span class="math inline">\(800\)</span> s’étend jusqu’à <span class="math inline">\(200\)</span>, et pas plus loin. C’est le dessin entier qui donne cette frontière, jamais la pente au fond du bol.</p>
+</div>
+</section>
+</section>
+<section id="sec-sl-pas" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-sl-pas"><span class="header-section-number">6.2</span> Pas à pas : la toile, vue de près</h2>
+<section id="la-même-idée-avec-une-horloge" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="la-même-idée-avec-une-horloge"><span class="header-section-number">6.2.1</span> La même idée, avec une horloge</h3>
+<p>Au chapitre 1, la règle droite <span class="math inline">\(u_{t+1} = a\,u_t + b\)</span> revenait si <span class="math inline">\(a\)</span> était entre <span class="math inline">\(-1\)</span> et <span class="math inline">\(1\)</span>. Pour une règle courbe, <span class="math inline">\(a\)</span> devient la pente <strong>au point fixe</strong>.</p>
+<div id="prp-sl-pas" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.1 (Une grandeur, pas à pas)</strong></span> Soit <span class="math inline">\(x_{t+1} = g(x_t)\)</span>, avec <span class="math inline">\(g\)</span> dérivable de dérivée continue, et <span class="math inline">\(g(x^*) = x^*\)</span>. Si <span class="math inline">\(|g'(x^*)| &lt; 1\)</span>, le point attire. Si <span class="math inline">\(|g'(x^*)| &gt; 1\)</span>, il est instable.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On a <span class="math inline">\(x_{t+1} - x^* = g(x_t) - g(x^*) = g'(c)\,(x_t - x^*)\)</span>, avec <span class="math inline">\(c\)</span> entre <span class="math inline">\(x_t\)</span> et <span class="math inline">\(x^*\)</span>. Si <span class="math inline">\(|g'(x^*)| &lt; 1\)</span>, il existe un intervalle centré en <span class="math inline">\(x^*\)</span> où <span class="math inline">\(|g'| \leq k &lt; 1\)</span> : l’écart est multiplié par <span class="math inline">\(k\)</span> au plus, on reste dans l’intervalle, et l’écart est au plus <span class="math inline">\(k^t\)</span> fois celui du départ. Si <span class="math inline">\(|g'(x^*)| &gt; 1\)</span>, l’écart est multiplié par <span class="math inline">\(k &gt; 1\)</span> au moins, tant que l’on est dans l’intervalle : on finit par en sortir.</p>
+</div>
+<div id="exm-sl-oignons" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.2 (Des oignons raisonnables)</strong></span> (Le fil rouge.) Trouver le prix fixe de <span class="math inline">\(p_{t+1} = 1 + 6/p_t\)</span>. Y revient-on ? Partir de <span class="math inline">\(2\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(p = 1 + 6/p\)</span> donne <span class="math inline">\(p^2 - p - 6 = 0\)</span>, donc <span class="math inline">\(p^* = 3\)</span> (l’autre racine, <span class="math inline">\(-2\)</span>, n’est pas un prix). La pente est <span class="math inline">\(g'(p) = -6/p^2\)</span>, et <span class="math inline">\(g'(3) = -\tfrac23\)</span>. À la main : <span class="math inline">\(2\)</span> ; <span class="math inline">\(4\)</span> ; <span class="math inline">\(2{,}5\)</span> ; <span class="math inline">\(3{,}4\)</span> ; <span class="math inline">\(2{,}76\)</span> ; <span class="math inline">\(3{,}17\)</span>.</p>
+<p><strong>Résultat.</strong> On danse, car la pente est négative. Et l’on revient, car elle est plus petite que <span class="math inline">\(1\)</span> en taille. Chaque saison, l’écart garde environ les deux tiers de sa taille. La toile d’araignée du chapitre 1 est là, mais sur une courbe (<a href="#fig-sl-oignons" class="quarto-xref">figure&nbsp;<span>6.3</span></a>).</p>
+<div id="fig-sl-oignons" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sl-oignons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/c9980e2c56.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sl-oignons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: La toile se resserre autour de <span class="math inline">\(3\)</span>. Seule la pente au croisement compte.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-sl-loupe" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-sl-loupe"><span class="header-section-number">6.3</span> La loupe : une matrice pour une courbe</h2>
+<section id="quatre-pentes-au-lieu-dune" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="quatre-pentes-au-lieu-dune"><span class="header-section-number">6.3.1</span> Quatre pentes au lieu d’une</h3>
+<p>Avec deux grandeurs, <span class="math inline">\(\dot x = f(x, y)\)</span> et <span class="math inline">\(\dot y = g(x, y)\)</span>, il y a quatre pentes : comment chaque vitesse change avec chaque grandeur. On les range dans une matrice.</p>
+<div id="def-sl-jacobienne" class="theorem definition">
+<p><span class="theorem-title"><strong>Définition 6.2 (La matrice au point fixe)</strong></span> La <strong>matrice jacobienne</strong> au point fixe est <span class="math display">\[J = \begin{pmatrix} \partial f/\partial x &amp; \partial f/\partial y \\ \partial g/\partial x &amp; \partial g/\partial y \end{pmatrix}, \quad \text{calculée en } (x^*, y^*) .\]</span> On note <span class="math inline">\(T\)</span> sa trace et <span class="math inline">\(D\)</span> son déterminant.</p>
+</div>
+<p>Tout près du point fixe, l’écart <span class="math inline">\(z\)</span> suit <span class="math inline">\(\dot z = J\,z + r(z)\)</span>, où le reste <span class="math inline">\(r(z)\)</span> est <strong>beaucoup plus petit</strong> que <span class="math inline">\(z\)</span>. Peut-on le jeter ?</p>
+<div id="thm-sl-loupe" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.2 (La loupe dit vrai)</strong></span> On suppose <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> dérivables, de dérivées continues.</p>
+<ol type="1">
+<li>Si <span class="math inline">\(T &lt; 0\)</span> et <span class="math inline">\(D &gt; 0\)</span>, le point fixe attire.</li>
+<li>Si <span class="math inline">\(D &lt; 0\)</span>, ou si <span class="math inline">\(D &gt; 0\)</span> et <span class="math inline">\(T &gt; 0\)</span>, il est instable.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>Point 1.</em> On cherche une « hauteur » <span class="math inline">\(V = z^{\mathsf T} P z\)</span> qui descend. On note <span class="math inline">\(B = T\,I - J\)</span>. La règle de Cayley du chapitre 4 donne <span class="math inline">\(B J = J B = D\,I\)</span>. On pose <span class="math display">\[P = \frac{D\,I + B^{\mathsf T} B}{-2\,T\,D} .\]</span> Comme <span class="math inline">\(T &lt; 0 &lt; D\)</span>, on a <span class="math inline">\(z^{\mathsf T} P z &gt; 0\)</span> pour <span class="math inline">\(z \neq 0\)</span>. De plus, <span class="math inline">\(J^{\mathsf T} B^{\mathsf T} B = (B J)^{\mathsf T} B = D\,B\)</span> et <span class="math inline">\(B^{\mathsf T} B\,J = D\,B^{\mathsf T}\)</span>, donc <span class="math display">\[J^{\mathsf T} P + P J = \frac{D\,(J + J^{\mathsf T} + B + B^{\mathsf T})}{-2\,T\,D} = \frac{2\,T\,D\,I}{-2\,T\,D} = -I .\]</span> Le long du vrai chemin, <span class="math inline">\(\dot V = -|z|^2 + 2\,z^{\mathsf T} P\,r(z)\)</span>. Le reste est petit : assez près de zéro, <span class="math inline">\(2\,|z^{\mathsf T} P\,r(z)| \leq \tfrac12 |z|^2\)</span>. Donc <span class="math inline">\(\dot V \leq -\tfrac12 |z|^2 \leq -k\,V\)</span>, avec <span class="math inline">\(k &gt; 0\)</span>. <span class="math inline">\(V\)</span> descend : on ne sort pas, et <span class="math inline">\(V\)</span> tend vers zéro.</p>
+<p><em>Point 2, si <span class="math inline">\(T &gt; 0\)</span> et <span class="math inline">\(D &gt; 0\)</span>.</em> On retourne le temps : la matrice devient <span class="math inline">\(-J\)</span>, et le point 1 s’applique. Dans le bon sens du temps, on a donc <span class="math inline">\(\dot V \geq k\,V\)</span> : on s’éloigne.</p>
+<p><em>Point 2, si <span class="math inline">\(D &lt; 0\)</span>.</em> On prend pour axes les deux directions propres, avec <span class="math inline">\(\lambda_2 &lt; 0 &lt; \lambda_1\)</span> : <span class="math inline">\(\dot u = \lambda_1 u + \dots\)</span> et <span class="math inline">\(\dot v = \lambda_2 v + \dots\)</span>, où les points sont petits. Soit <span class="math inline">\(W = u^2 - v^2\)</span>. Alors <span class="math inline">\(\dot W = 2 \lambda_1 u^2 - 2 \lambda_2 v^2 + \dots \geq m\,(u^2 + v^2) \geq m\,W\)</span> assez près de zéro, avec <span class="math inline">\(m &gt; 0\)</span>. En partant de <span class="math inline">\(v = 0\)</span> et de <span class="math inline">\(u\)</span> aussi petit que l’on veut, <span class="math inline">\(W &gt; 0\)</span> grandit comme <span class="math inline">\(e^{m t}\)</span> : on finit par sortir.</p>
+</div>
+<p>Le secret de la preuve est dans le mot « assez près ». La partie droite est proportionnelle à <span class="math inline">\(|z|\)</span>. Le reste est plus petit. De près, la partie droite <strong>gagne</strong>.</p>
+<div id="exm-sl-pre" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.3 (Le pré qui n’est pas infini)</strong></span> (Le fil rouge.) Trouver le point calme du pré, sa matrice, et dire ce que l’on voit.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\dot R = 0\)</span> donne <span class="math inline">\(L = 3\)</span>. Puis <span class="math inline">\(2 - R - 0{,}3 = 0\)</span> donne <span class="math inline">\(R = 1{,}7\)</span>. Les pentes : <span class="math inline">\(\partial \dot L/\partial L = 2 - R - 0{,}2\,L = -0{,}3\)</span> ; <span class="math inline">\(\partial \dot L/\partial R = -L = -3\)</span> ; <span class="math inline">\(\partial \dot R/\partial L = R = 1{,}7\)</span> ; <span class="math inline">\(\partial \dot R/\partial R = L - 3 = 0\)</span>. Donc <span class="math display">\[J = \begin{pmatrix} -0{,}3 &amp; -3 \\ 1{,}7 &amp; 0 \end{pmatrix}, \qquad T = -0{,}3, \qquad D = 5{,}1 .\]</span></p>
+<p><strong>Résultat.</strong> <span class="math inline">\(T &lt; 0\)</span> et <span class="math inline">\(D &gt; 0\)</span> : on arrive. <span class="math inline">\(T^2 = 0{,}09\)</span> est plus petit que <span class="math inline">\(4 D\)</span> : en tournant. C’est un foyer. Un tour dure <span class="math inline">\(2{,}8\)</span> ans, et la taille des tours se divise par deux en <span class="math inline">\(4{,}6\)</span> ans. Il a suffi d’un peu d’herbe en moins pour que la boucle éternelle du chapitre 5 devienne une spirale (<a href="#fig-sl-pre" class="quarto-xref">figure&nbsp;<span>6.4</span></a>).</p>
+<div id="fig-sl-pre" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sl-pre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/d532695bf1.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sl-pre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: Le pré, en partant de <span class="math inline">\((4{,}6\,;\,1{,}7)\)</span>. Loin du centre, la matrice se trompe. Près du centre, les deux chemins se ressemblent.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-sl-aveugle" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-sl-aveugle"><span class="header-section-number">6.4</span> Aveugle : quand la loupe ne voit rien</h2>
+<section id="zéro-nest-pas-une-réponse" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="zéro-nest-pas-une-réponse"><span class="header-section-number">6.4.1</span> Zéro n’est pas une réponse</h3>
+<p>Le théorème laisse un trou. Que se passe-t-il si <span class="math inline">\(T = 0\)</span> et <span class="math inline">\(D &gt; 0\)</span> ? Ou, avec une seule grandeur, si <span class="math inline">\(f'(x^*) = 0\)</span> ? La partie droite ne tire plus vers le centre, ni vers le dehors. Alors le reste, si petit soit-il, décide <strong>seul</strong>.</p>
+<div id="prp-sl-centre" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.2 (Un centre ne prouve rien)</strong></span> Soient les deux systèmes, avec <span class="math inline">\(s = -1\)</span> ou <span class="math inline">\(s = +1\)</span> : <span class="math display">\[\dot x = -y + s\,x\,(x^2 + y^2), \qquad \dot y = x + s\,y\,(x^2 + y^2) .\]</span> Au point zéro, ils ont la <strong>même</strong> matrice, un centre. Pourtant, si <span class="math inline">\(s = -1\)</span>, zéro attire ; si <span class="math inline">\(s = +1\)</span>, il est instable.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Les termes en <span class="math inline">\(s\)</span> sont du troisième degré : leurs pentes sont nulles en zéro. La matrice est <span class="math inline">\(\begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}\)</span> dans les deux cas. Soit <span class="math inline">\(\rho = x^2 + y^2\)</span>. Alors <span class="math inline">\(\dot\rho = 2 x\,\dot x + 2 y\,\dot y = 2 s\,\rho^2\)</span>. On résout, comme l’explosion du chapitre 3 : <span class="math inline">\(\rho(t) = \dfrac{\rho_0}{1 - 2 s\,\rho_0\,t}\)</span>. Si <span class="math inline">\(s = -1\)</span>, <span class="math inline">\(\rho\)</span> tend vers zéro. Si <span class="math inline">\(s = +1\)</span>, <span class="math inline">\(\rho\)</span> grandit, et devient infini à la date <span class="math inline">\(\dfrac{1}{2\,\rho_0}\)</span>.</p>
+</div>
+<div id="fig-sl-centre" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sl-centre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/632a34a4c1.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sl-centre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.5: La même matrice au centre, et deux destins. La loupe n’a rien vu.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-critique">
+<div class="enc-titre">
+« Les valeurs propres sont imaginaires, donc l’économie oscille »
+</div>
+<p><strong>L’erreur.</strong> On lit parfois cette phrase. Elle est vraie si la règle est <strong>droite</strong>. Si la règle est courbe, elle ne prouve rien.</p>
+<p><strong>Et les lapins du chapitre 5 ?</strong> Ils tournaient vraiment en boucle. Mais ce n’est pas la matrice qui l’a démontré : c’est la quantité <span class="math inline">\(H\)</span>, qui ne bougeait pas.</p>
+<p><strong>La règle.</strong> Un centre dans la matrice veut dire : « je ne sais pas ». Il faut alors un autre outil. Le voici.</p>
+</div>
+</section>
+</section>
+<section id="sec-sl-hauteur" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-sl-hauteur"><span class="header-section-number">6.5</span> La hauteur qui descend toujours</h2>
+<section id="regarder-la-bille-pas-la-pente" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="regarder-la-bille-pas-la-pente"><span class="header-section-number">6.5.1</span> Regarder la bille, pas la pente</h3>
+<p>Une bille descend. Si l’on trouve une « hauteur » qui diminue tout le long du chemin, on n’a besoin d’aucune matrice.</p>
+<div id="prp-sl-liapounov" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.3 (Le critère de Liapounov)</strong></span> Soit <span class="math inline">\(x^*\)</span> un point fixe, et <span class="math inline">\(V\)</span> une fonction de dérivées continues, définie autour de lui. On suppose que, partout ailleurs, <span class="math inline">\(V &gt; V(x^*)\)</span> et <span class="math inline">\(\dot V &lt; 0\)</span> le long des chemins. Alors <span class="math inline">\(x^*\)</span> attire.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><em>On reste près.</em> On prend un petit disque autour de <span class="math inline">\(x^*\)</span>. Sur son bord, <span class="math inline">\(V\)</span> est au moins égale à un nombre <span class="math inline">\(m &gt; V(x^*)\)</span>. On part assez près pour que <span class="math inline">\(V &lt; m\)</span>. Comme <span class="math inline">\(V\)</span> descend, elle ne peut jamais valoir <span class="math inline">\(m\)</span> : on ne touche pas le bord.</p>
+<p><em>On revient.</em> <span class="math inline">\(V\)</span> descend et reste au-dessus de <span class="math inline">\(V(x^*)\)</span> : elle a une limite <span class="math inline">\(\ell\)</span>. Si <span class="math inline">\(\ell &gt; V(x^*)\)</span>, le chemin resterait à une distance positive de <span class="math inline">\(x^*\)</span>, dans une zone fermée où <span class="math inline">\(\dot V \leq -c &lt; 0\)</span>. Alors <span class="math inline">\(V\)</span> descendrait sans fin : impossible. Donc <span class="math inline">\(V\)</span> tend vers <span class="math inline">\(V(x^*)\)</span>, et <span class="math inline">\(x\)</span> tend vers <span class="math inline">\(x^*\)</span>, seul point du disque où <span class="math inline">\(V\)</span> prend cette valeur.</p>
+</div>
+<div id="exm-sl-plat" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.4 (Un bol presque plat)</strong></span> Pour <span class="math inline">\(\dot x = -x^3\)</span>, que dit la pente en zéro ? Que dit la hauteur <span class="math inline">\(V = x^2\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(f'(0) = 0\)</span> : la pente ne dit rien. <span class="math inline">\(\dot V = 2 x\,\dot x = -2 x^4 &lt; 0\)</span> dès que <span class="math inline">\(x \neq 0\)</span>.</p>
+<p><strong>Résultat.</strong> On revient. Mais <strong>lentement</strong> : <span class="math inline">\(x(t) = x_0/\sqrt{1 + 2 x_0^2\,t}\)</span>. En partant de <span class="math inline">\(1\)</span>, il faut attendre <span class="math inline">\(t = 50\)</span> pour arriver à <span class="math inline">\(0{,}1\)</span>, et <span class="math inline">\(t = 5\,000\)</span> pour arriver à <span class="math inline">\(0{,}01\)</span>. Un bol plat ramène la bille, mais il prend son temps.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+AL
+</div>
+<div class="p-nom">
+Alexandre Liapounov
+</div>
+<div class="p-dates">
+1857–1918
+</div>
+<div class="p-lieux">
+Iaroslavl, Kharkov, Saint-Pétersbourg
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Une maison de savants.</strong> Alexandre Liapounov naît à Iaroslavl, en Russie. Son père est astronome. L’un de ses frères sera compositeur, l’autre spécialiste des langues slaves.</p>
+<p><strong>Le problème de Tchebychev.</strong> À vingt-cinq ans, il demande un sujet à son maître. Tchebychev lui répond par une énigme : quand une masse d’eau tourne sur elle-même, un peu plus vite, change-t-elle de forme ? Elle est trop difficile. Mais elle ne le quittera plus.</p>
+<p><strong>Kharkov.</strong> Il enseigne la mécanique. En 1892, il soutient sa thèse : <em>Problème général de la stabilité du mouvement</em>.</p>
+<p><strong>La hauteur.</strong> Avant lui, on remplaçait la courbe par la droite sans se poser de question. Il a donné les conditions, puis une méthode pour s’en passer.</p>
+<p><strong>Lien avec le chapitre.</strong> Le <a href="#thm-sl-loupe" class="quarto-xref">théorème&nbsp;<span>6.2</span></a> et la <a href="#prp-sl-liapounov" class="quarto-xref">proposition&nbsp;<span>6.3</span></a> viennent de lui.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Liapounoff1907">Liapounoff (<a href="../references.html#ref-Liapounoff1907" role="doc-biblioref">1907</a>)</span>, la traduction française, qu’il a relue ; sur sa vie, <span class="citation" data-cites="MacTutorLyapunov">O’Connor et Robertson (<a href="../references.html#ref-MacTutorLyapunov" role="doc-biblioref">2026</a>)</span>.</p>
+</div>
+</div>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Sage de près, dangereux de loin
+</div>
+<p><strong>La règle.</strong> On résume souvent la conduite d’une banque centrale par une règle simple : si les prix montent, on monte le taux d’intérêt, et plus vite que les prix. Autour de l’objectif, disons <span class="math inline">\(2\,\%\)</span>, tout va bien.</p>
+<p><strong>Le piège.</strong> Mais un taux d’intérêt ne descend guère sous zéro. En 2001, trois économistes regardent la règle <strong>entière</strong>, et non plus seulement près de <span class="math inline">\(2\,\%\)</span>. Ils trouvent un second point calme : des prix qui stagnent, et un taux proche de zéro. Et l’on peut y glisser en partant de tout près du premier.</p>
+<p><strong>L’enquête.</strong> En 2018, trois autres cherchent ce second point dans les données. Au Japon, à la fin des années 1990, leur réponse est plutôt oui. Aux États-Unis, après 2008, plutôt non.</p>
+<p><strong>Ce qui se discute.</strong> Leur réponse change un peu quand on change le modèle. Ils le disent eux-mêmes.</p>
+<p><strong>La leçon.</strong> Étudier un équilibre de près ne dit pas ce qu’il y a derrière la colline.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="BenhabibEtAl2001">Benhabib et al. (<a href="../references.html#ref-BenhabibEtAl2001" role="doc-biblioref">2001</a>)</span> et <span class="citation" data-cites="AruobaEtAl2018">Aruoba et al. (<a href="../references.html#ref-AruobaEtAl2018" role="doc-biblioref">2018</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-sl-algerie" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-sl-algerie"><span class="header-section-number">6.6</span> Application : un bol, ou deux ?</h2>
+<section id="la-hausse-des-prix-dune-année-à-lautre" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="la-hausse-des-prix-dune-année-à-lautre"><span class="header-section-number">6.6.1</span> La hausse des prix, d’une année à l’autre</h3>
+<p>On reprend la hausse des prix en Algérie, de 1970 à 2025 <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span>. On met l’année <span class="math inline">\(t\)</span> en bas, et l’année suivante en haut. C’est la même feuille que pour les oignons. Un point calme, c’est un endroit où la règle coupe la <strong>diagonale</strong>.</p>
+<div id="exm-sl-algerie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.5 (Une droite, puis une courbe)</strong></span> Chercher la meilleure droite. Puis la meilleure courbe du troisième degré. Combien de points calmes ?</p>
+</div>
+<p><strong>Résolution.</strong> La droite : <span class="math inline">\(\pi_{t+1} = 1{,}47 + 0{,}82\,\pi_t\)</span>. Un seul point calme, à <span class="math inline">\(8{,}0\,\%\)</span>, et une pente de <span class="math inline">\(0{,}82\)</span> : c’est un bol, et l’on y revient lentement, en <span class="math inline">\(3{,}4\)</span> ans pour la moitié de l’écart.</p>
+<p>La courbe du troisième degré coupe la diagonale <strong>trois</strong> fois :</p>
+<div id="tbl-sl-trois" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,34,38]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sl-trois-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.1: Trois points calmes ?
+</figcaption>
+<div aria-describedby="tbl-sl-trois-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 34%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Point calme</th>
+<th style="text-align: right;">Pente au croisement</th>
+<th style="text-align: left;">On y lit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(5{,}1\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}67\)</span></td>
+<td style="text-align: left;">un bol</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(12{,}8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}19\)</span></td>
+<td style="text-align: left;">un toit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(23{,}8\,\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}54\)</span></td>
+<td style="text-align: left;">un bol</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Quelle belle histoire ! Deux Algéries : l’une calme, à <span class="math inline">\(5\,\%\)</span> ; l’autre malade, à <span class="math inline">\(24\,\%\)</span> ; et, entre les deux, un col à <span class="math inline">\(13\,\%\)</span> qu’il ne faut pas franchir. On voudrait l’écrire tout de suite. Attendons.</p>
+<div id="fig-sl-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sl-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/d33cbd4962.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sl-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.6: La hausse des prix en Algérie, d’une année à la suivante. En rouge, les trois points calmes de la courbe. Source : Banque mondiale <span class="citation" data-cites="WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>)</span> ; calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="essayer-de-détruire-sa-découverte" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="essayer-de-détruire-sa-découverte"><span class="header-section-number">6.6.2</span> Essayer de détruire sa découverte</h3>
+<p>Le chapitre 2 nous a appris une habitude. On invente des Algéries où il n’y a <strong>qu’un</strong> bol : la droite, plus des coups tirés au hasard dans ceux que l’on a mesurés. On en fabrique vingt mille. Sur chacune, on refait la courbe, et l’on compte.</p>
+<p>Dans <span class="math inline">\(7\)</span> cas sur <span class="math inline">\(100\)</span>, la courbe montre <strong>trois</strong> points calmes, alors qu’il n’y en a qu’un. Sept sur cent, ce n’est pas beaucoup. Ce n’est pas rien non plus. L’usage demande moins de cinq.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que l’on peut dire.</strong> Les données ne prouvent pas qu’il y a deux bols. Elles ne prouvent pas le contraire. C’est un <strong>indice</strong>, à garder dans un tiroir.</p>
+<p><strong>Une autre lecture.</strong> Coupons le temps, au lieu de courber la règle. De 1971 à 1989, la droite donne un point calme à <span class="math inline">\(8{,}9\,\%\)</span>. De 1990 à 1997, à <span class="math inline">\(22{,}0\,\%\)</span>. De 1998 à 2025, à <span class="math inline">\(4{,}2\,\%\)</span>. Et dans les trois époques, la pente est petite : <span class="math inline">\(0{,}49\)</span>, <span class="math inline">\(0{,}34\)</span> et <span class="math inline">\(0{,}38\)</span>. On revient vite, en un an ou moins pour la moitié de l’écart.</p>
+<p><strong>La surprise.</strong> Au chapitre 4, nous disions : la hausse des prix se prolonge longtemps, trois ans et demi. Si le bol a <strong>bougé</strong> deux fois, ce n’est plus vrai. La bille était rapide. C’est le bol qui se déplaçait, et nous prenions son mouvement pour de la lenteur.</p>
+<p><strong>La prudence.</strong> Nous avons choisi les époques en regardant la courbe, et celle du milieu n’a que huit années. Une loupe honnête montre aussi ses rayures.</p>
+</div>
+</section>
+</section>
+<section id="sec-sl-code" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="sec-sl-code"><span class="header-section-number">6.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code calcule les pentes du lac, la matrice du pré, et les trois points calmes de l’Algérie. Le second fabrique des Algéries à un seul bol. Il en fait quatre mille, pour aller vite, et trouve <span class="math inline">\(6\)</span> sur cent au lieu de <span class="math inline">\(7\)</span> : le hasard aussi arrondit.</p>
+<section id="en-r" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">6.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pente <span class="ot">&lt;-</span> <span class="cf">function</span>(f, x, <span class="at">h =</span> <span class="fl">1e-5</span>) (<span class="fu">f</span>(x <span class="sc">+</span> h) <span class="sc">-</span> <span class="fu">f</span>(x <span class="sc">-</span> h)) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> h)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>lac <span class="ot">&lt;-</span> <span class="cf">function</span>(P) .<span class="dv">2</span> <span class="sc">*</span> P <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> P <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">-</span> <span class="dv">32</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">P200 =</span> <span class="fu">pente</span>(lac, <span class="dv">200</span>), <span class="at">P800 =</span> <span class="fu">pente</span>(lac, <span class="dv">800</span>)), <span class="dv">3</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>pre <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">c</span>(z[<span class="dv">1</span>] <span class="sc">*</span> (<span class="dv">2</span> <span class="sc">-</span> z[<span class="dv">2</span>] <span class="sc">-</span> .<span class="dv">1</span> <span class="sc">*</span> z[<span class="dv">1</span>]), z[<span class="dv">2</span>] <span class="sc">*</span> (z[<span class="dv">1</span>] <span class="sc">-</span> <span class="dv">3</span>))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>J <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="cf">function</span>(j) {                 <span class="co"># une colonne par grandeur</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  e <span class="ot">&lt;-</span> <span class="fu">replace</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), j, <span class="fl">1e-5</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  (<span class="fu">pre</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="fl">1.7</span>) <span class="sc">+</span> e) <span class="sc">-</span> <span class="fu">pre</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="fl">1.7</span>) <span class="sc">-</span> e)) <span class="sc">/</span> <span class="fl">2e-5</span> })</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(J, <span class="dv">3</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">trace =</span> <span class="fu">sum</span>(<span class="fu">diag</span>(J)), <span class="at">det =</span> <span class="fu">det</span>(J)), <span class="dv">3</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../code/algerie_monnaie_prix_1970_2025.csv"</span>)<span class="sc">$</span>prix</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> p[<span class="sc">-</span><span class="fu">length</span>(p)]; y <span class="ot">&lt;-</span> p[<span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x <span class="sc">+</span> <span class="fu">I</span>(x<span class="sc">^</span><span class="dv">2</span>) <span class="sc">+</span> <span class="fu">I</span>(x<span class="sc">^</span><span class="dv">3</span>)))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>calme <span class="ot">&lt;-</span> <span class="fu">Re</span>(<span class="fu">polyroot</span>(b <span class="sc">-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>)))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">calme =</span> <span class="fu">round</span>(<span class="fu">sort</span>(calme), <span class="dv">1</span>),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">pente =</span> <span class="fu">round</span>(b[<span class="dv">2</span>] <span class="sc">+</span> <span class="dv">2</span><span class="sc">*</span>b[<span class="dv">3</span>]<span class="sc">*</span><span class="fu">sort</span>(calme) <span class="sc">+</span> <span class="dv">3</span><span class="sc">*</span>b[<span class="dv">4</span>]<span class="sc">*</span><span class="fu">sort</span>(calme)<span class="sc">^</span><span class="dv">2</span>, <span class="dv">2</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> P200  P800 
+ 0.12 -0.12 
+     [,1] [,2]
+[1,] -0.3   -3
+[2,]  1.7    0
+trace   det 
+ -0.3   5.1 
+      [,1]  [,2]  [,3]
+calme 5.10 12.80 23.80
+pente 0.67  1.19  0.54</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="6.7.2">
+<h3 data-number="6.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">6.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="st">"../code/algerie_monnaie_prix_1970_2025.csv"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>an, p <span class="op">=</span> np.loadtxt(f, delimiter<span class="op">=</span><span class="st">","</span>, skiprows<span class="op">=</span><span class="dv">1</span>, usecols<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">2</span>)).T</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> p[:<span class="op">-</span><span class="dv">1</span>], p[<span class="dv">1</span>:]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> np.polyfit(x, y, <span class="dv">1</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>coups <span class="op">=</span> y <span class="op">-</span> a <span class="op">*</span> x <span class="op">-</span> b</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>hasard <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>trois <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4000</span>):                          <span class="co"># des Algéries à un seul bol</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> [p[<span class="dv">0</span>]]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> e <span class="kw">in</span> hasard.choice(coups, <span class="dv">55</span>):</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        z.append(b <span class="op">+</span> a <span class="op">*</span> z[<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> e)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> np.array(z)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> np.roots(np.polyfit(z[:<span class="op">-</span><span class="dv">1</span>], z[<span class="dv">1</span>:], <span class="dv">3</span>) <span class="op">-</span> [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>])</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> r[<span class="bu">abs</span>(r.imag) <span class="op">&lt;</span> <span class="fl">1e-9</span>].real</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    trois <span class="op">+=</span> ((r <span class="op">&gt;</span> z.<span class="bu">min</span>()) <span class="op">&amp;</span> (r <span class="op">&lt;</span> z.<span class="bu">max</span>())).<span class="bu">sum</span>() <span class="op">==</span> <span class="dv">3</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"trois points calmes, par hasard :"</span>, <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> trois <span class="op">/</span> <span class="dv">4000</span>), <span class="st">"%"</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> deb, fin <span class="kw">in</span> ((<span class="dv">1971</span>, <span class="dv">1989</span>), (<span class="dv">1990</span>, <span class="dv">1997</span>), (<span class="dv">1998</span>, <span class="dv">2025</span>)):</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> (an[<span class="dv">1</span>:] <span class="op">&gt;=</span> deb) <span class="op">&amp;</span> (an[<span class="dv">1</span>:] <span class="op">&lt;=</span> fin)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    a, b <span class="op">=</span> np.polyfit(x[k], y[k], <span class="dv">1</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(deb, fin, <span class="st">"pente"</span>, <span class="bu">round</span>(a, <span class="dv">2</span>), <span class="st">"; calme"</span>, <span class="bu">round</span>(b <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> a), <span class="dv">1</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>trois points calmes, par hasard : 6 %
+1971 1989 pente 0.49 ; calme 8.9
+1990 1997 pente 0.34 ; calme 22.0
+1998 2025 pente 0.38 ; calme 4.2</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-sl-synthese" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="sec-sl-synthese"><span class="header-section-number">6.8</span> Synthèse</h2>
+<div id="tbl-sl-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[29,30,23,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sl-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.2: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-sl-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bol ou toit ?</td>
+<td style="text-align: left;">bol si <span class="math inline">\(f'(x^*) &lt; 0\)</span></td>
+<td style="text-align: left;">une grandeur, sans arrêt</td>
+<td style="text-align: left;"><a href="#thm-sl-pente" class="quarto-xref">théorème&nbsp;<span>6.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Et pas à pas ?</td>
+<td style="text-align: left;">on revient si <span class="math inline">\(|g'(x^*)| &lt; 1\)</span></td>
+<td style="text-align: left;">une grandeur, par pas</td>
+<td style="text-align: left;"><a href="#prp-sl-pas" class="quarto-xref">proposition&nbsp;<span>6.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Avec deux grandeurs ?</td>
+<td style="text-align: left;">on revient si <span class="math inline">\(T &lt; 0\)</span> et <span class="math inline">\(D &gt; 0\)</span></td>
+<td style="text-align: left;">assez près</td>
+<td style="text-align: left;"><a href="#thm-sl-loupe" class="quarto-xref">théorème&nbsp;<span>6.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Et si <span class="math inline">\(T = 0\)</span> ?</td>
+<td style="text-align: left;">la matrice ne dit rien</td>
+<td style="text-align: left;">règle courbe</td>
+<td style="text-align: left;"><a href="#prp-sl-centre" class="quarto-xref">proposition&nbsp;<span>6.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sans matrice ?</td>
+<td style="text-align: left;">une hauteur qui descend suffit</td>
+<td style="text-align: left;"><span class="math inline">\(\dot V &lt; 0\)</span> partout ailleurs</td>
+<td style="text-align: left;"><a href="#prp-sl-liapounov" class="quarto-xref">proposition&nbsp;<span>6.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Immobile ne veut pas dire stable. On souffle, et l’on regarde.</li>
+<li>De très près, une courbe est une droite. La pente décide.</li>
+<li>Une pente nulle, ou un centre, ne décide rien.</li>
+<li>Si une hauteur descend toujours, on arrive. Pas besoin de matrice.</li>
+<li>La loupe ne dit pas où finit le bol. Pour cela, il faut reculer.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Karim cherche la bille sous le comptoir. Il trouve un vieux dinar, et un bouton.</p>
+<p>« Et si je pose la bille sur la table ? » demande Lila. « Ni bol, ni toit. »</p>
+<p>Elle la pose. Elle souffle. La bille roule un peu, et s’arrête <strong>ailleurs</strong>.</p>
+<p>Nadia sourit. « Pente nulle. Là, je ne peux rien te promettre. »</p>
+<p><strong>Ce qui n’est pas établi.</strong> Nous avons gardé la règle fixe. Mais une règle change. On pêche un peu plus chaque année. Une dette monte. Dans le lac, si l’on pêche <span class="math inline">\(42\)</span> au lieu de <span class="math inline">\(32\)</span>, le bol et le toit se rapprochent : <span class="math inline">\(300\)</span> et <span class="math inline">\(700\)</span>. Et si l’on pêche <span class="math inline">\(50\)</span> ? Ils se <strong>touchent</strong>. Et à <span class="math inline">\(51\)</span> ? Un réglage change d’un rien, et tout bascule. C’est le chapitre 7, le dernier.</p>
+</section>
+<section id="sec-sl-questions" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="sec-sl-questions"><span class="header-section-number">6.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Un prix n’a pas bougé depuis deux ans. Est-il stable ?</li>
+<li>Au point fixe, <span class="math inline">\(f' = -3\)</span> dans un modèle, et <span class="math inline">\(-0{,}1\)</span> dans un autre. Où revient-on le plus vite ?</li>
+<li>Pas à pas, la pente au point fixe est <span class="math inline">\(-0{,}9\)</span>. Que voit-on ?</li>
+<li>La matrice au point fixe a <span class="math inline">\(T = 0\)</span> et <span class="math inline">\(D = 4\)</span>. L’économie oscille-t-elle pour toujours ?</li>
+<li>Le lac a <span class="math inline">\(210\)</span> poissons. La loupe, posée en <span class="math inline">\(800\)</span>, dit « stable ». Peut-on pêcher davantage ?</li>
+<li>Pourquoi une hausse des prix peut-elle sembler lente à baisser, alors qu’elle ne l’est pas ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>On ne sait pas. Une bille sur un toit ne bouge pas non plus, tant que personne ne souffle.</li>
+<li>Dans le premier : l’écart se divise par deux en <span class="math inline">\(0{,}23\)</span>, contre <span class="math inline">\(6{,}9\)</span>.</li>
+<li>On danse, et l’on revient, mais lentement : <span class="math inline">\(90\,\%\)</span> de l’écart reste à chaque pas.</li>
+<li>On ne sait pas, si la règle est courbe. La loupe est aveugle.</li>
+<li>Non ! <span class="math inline">\(210\)</span> est tout près du toit. La loupe posée en <span class="math inline">\(800\)</span> ne voit pas si loin.</li>
+<li>Parce que le point calme a pu se déplacer. On prend le voyage du bol pour la lenteur de la bille.</li>
+</ol>
+</section>
+<section id="sec-sl-exercices" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="sec-sl-exercices"><span class="header-section-number">6.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="6.10.1">
+<h3 data-number="6.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">6.10.1</span> Démontrer</h3>
+<div id="exr-sl-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.1 (Le paysage)</strong></span> On pose <span class="math inline">\(U(x) = -\int f\)</span>. Montrer que <span class="math inline">\(U\)</span> descend le long de tout chemin de <span class="math inline">\(\dot x = f(x)\)</span>. Relier bols et toits aux signes de <span class="math inline">\(U''\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\dot U = -f(x)\,\dot x = -f(x)^2 \leq 0\)</span>. Au point fixe, <span class="math inline">\(U' = -f = 0\)</span> et <span class="math inline">\(U'' = -f'\)</span> : creux si <span class="math inline">\(f' &lt; 0\)</span>, bosse si <span class="math inline">\(f' &gt; 0\)</span>.</p>
+<div id="exr-sl-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.2 (Entre deux bols, un toit)</strong></span> Soit <span class="math inline">\(f\)</span> continue, avec deux points fixes <span class="math inline">\(a &lt; b\)</span> où <span class="math inline">\(f' &lt; 0\)</span>. Montrer qu’il y a un autre point fixe entre eux.</p>
+</div>
+<p><strong>Solution.</strong> Juste à droite de <span class="math inline">\(a\)</span>, <span class="math inline">\(f &lt; 0\)</span>. Juste à gauche de <span class="math inline">\(b\)</span>, <span class="math inline">\(f &gt; 0\)</span>. Entre les deux, <span class="math inline">\(f\)</span> s’annule. Pour deux calmes, il faut donc une colline.</p>
+<div id="exr-sl-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.3 (Les oignons reviennent toujours)</strong></span> Pour <span class="math inline">\(p_{t+1} = 1 + c/p_t\)</span>, avec <span class="math inline">\(c &gt; 0\)</span>, montrer que la pente au prix fixe est <span class="math inline">\(-(p^* - 1)/p^*\)</span>. En déduire que ce prix attire, quel que soit <span class="math inline">\(c\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(c = p^*(p^* - 1)\)</span>, avec <span class="math inline">\(p^* &gt; 1\)</span>. La pente est <span class="math inline">\(-c/p^{*2} = -(p^* - 1)/p^*\)</span>, entre <span class="math inline">\(-1\)</span> et <span class="math inline">\(0\)</span>. La courbe a sauvé le marché que la droite du chapitre 1 rendait fou.</p>
+<div id="exr-sl-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.4 (Héron et la racine de deux)</strong></span> Soit <span class="math inline">\(x_{t+1} = \frac12\bigl(x_t + \frac{2}{x_t}\bigr)\)</span>. Montrer que <span class="math inline">\(\sqrt2\)</span> est un point fixe de pente nulle. Montrer que <span class="math inline">\(x_{t+1} - \sqrt2 = \dfrac{(x_t - \sqrt2)^2}{2\,x_t}\)</span>. Pourquoi est-ce si rapide ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(g'(x) = \frac12(1 - 2/x^2)\)</span>, nulle en <span class="math inline">\(\sqrt2\)</span>. <span class="math inline">\(x_{t+1} - \sqrt2 = \dfrac{x_t^2 + 2 - 2\sqrt2\,x_t}{2 x_t}\)</span> : c’est le carré annoncé. L’écart est mis au <strong>carré</strong> à chaque pas : le nombre de décimales justes double.</p>
+<div id="exr-sl-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.5 (La roue de Goodwin, à la loupe)</strong></span> Pour <span class="math inline">\(\dot e = e\,(\alpha - \beta w)\)</span> et <span class="math inline">\(\dot w = w\,(\delta e - \gamma)\)</span>, trouver la matrice au point fixe. Que dit-elle ? Combien dure un petit tour ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(J = \begin{pmatrix} 0 &amp; -\beta\,e^* \\ \delta\,w^* &amp; 0 \end{pmatrix}\)</span> : <span class="math inline">\(T = 0\)</span> et <span class="math inline">\(D = \beta e^* \delta w^* = \alpha\,\gamma\)</span>. La loupe ne prouve pas la boucle : c’est la quantité <span class="math inline">\(H\)</span> du chapitre 5 qui la prouve. Un petit tour dure environ <span class="math inline">\(2\pi/\sqrt{\alpha\,\gamma}\)</span>.</p>
+<div id="exr-sl-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.6 (Le pré, sans loupe)</strong></span> Pour le pré, on a <span class="math inline">\(\dot V = -0{,}1\,(L - 3)^2\)</span> (exercice du chapitre 5). Pourquoi le critère de Liapounov ne s’applique-t-il pas tel quel ? Montrer que l’on revient quand même.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\dot V = 0\)</span> sur toute la ligne <span class="math inline">\(L = 3\)</span>, pas seulement au point fixe. Mais on ne <strong>reste</strong> pas sur cette ligne : si <span class="math inline">\(L = 3\)</span> et <span class="math inline">\(R \neq 1{,}7\)</span>, alors <span class="math inline">\(\dot L \neq 0\)</span>, et l’on en sort. <span class="math inline">\(V\)</span> recommence donc à descendre. Elle ne peut s’arrêter qu’au point fixe.</p>
+<div id="exr-sl-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.7 (Une épargne qui s’use)</strong></span> Une boutique suit <span class="math inline">\(\dot k = s\,k^{\alpha} - \delta\,k\)</span>, avec <span class="math inline">\(0 &lt; \alpha &lt; 1\)</span>. Montrer que la pente au point fixe positif est <span class="math inline">\(-(1 - \alpha)\,\delta\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(f'(k) = \alpha\,s\,k^{\alpha - 1} - \delta\)</span>, et <span class="math inline">\(s\,k^{*\,\alpha - 1} = \delta\)</span>. Donc <span class="math inline">\(f' = \alpha\,\delta - \delta\)</span>. C’est un bol. La vitesse du retour ne dépend pas de l’épargne <span class="math inline">\(s\)</span>.</p>
+<div id="exr-sl-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.8 (La matrice <span class="math inline">\(P\)</span>)</strong></span> Vérifier la formule de <span class="math inline">\(P\)</span> dans le théorème de la loupe pour <span class="math inline">\(J = \begin{pmatrix} -1 &amp; 0 \\ 0 &amp; -2 \end{pmatrix}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(T = -3\)</span>, <span class="math inline">\(D = 2\)</span>, <span class="math inline">\(B = \begin{pmatrix} -2 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\)</span>. <span class="math inline">\(P = \dfrac{1}{12}\begin{pmatrix} 6 &amp; 0 \\ 0 &amp; 3 \end{pmatrix} = \begin{pmatrix} 1/2 &amp; 0 \\ 0 &amp; 1/4 \end{pmatrix}\)</span>. Et <span class="math inline">\(J^{\mathsf T}P + PJ = -I\)</span> : oui.</p>
+<div id="exr-sl-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.9 (Stable sans attirer)</strong></span> Montrer que le point calme des lapins <strong>sans</strong> limite est stable, avec <span class="math inline">\(H = L - 3\ln L + R - 2\ln R\)</span>, et qu’il n’attire pas.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(H\)</span> est la plus petite en <span class="math inline">\((3\,;\,2)\)</span>, et ne change pas le long d’un chemin. Par le même argument du bord, on reste près. Mais <span class="math inline">\(H\)</span> garde sa valeur de départ : on ne revient jamais au centre.</p>
+</section>
+<section id="calculer" class="level3" data-number="6.10.2">
+<h3 data-number="6.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">6.10.2</span> Calculer</h3>
+<div id="exr-sl-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.10 (Trois calmes)</strong></span> Pour <span class="math inline">\(\dot x = x\,(x - 1)\,(3 - x)\)</span>, trouver les points fixes et leur nature.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(f'(0) = -3\)</span> : bol. <span class="math inline">\(f'(1) = 1 \times 2 = 2\)</span> : toit. <span class="math inline">\(f'(3) = 3 \times 2 \times (-1) = -6\)</span> : bol.</p>
+<div id="exr-sl-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.11 (On pêche davantage)</strong></span> On pêche <span class="math inline">\(42\)</span> poissons par an au lieu de <span class="math inline">\(32\)</span>. Trouver les points calmes, et le temps pour diviser l’écart par deux en haut.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(P^2 - 1\,000\,P + 210\,000 = 0\)</span> : <span class="math inline">\(300\)</span> et <span class="math inline">\(700\)</span>. <span class="math inline">\(f'(700) = 0{,}2 - 0{,}28 = -0{,}08\)</span>, donc <span class="math inline">\(8{,}7\)</span> ans au lieu de <span class="math inline">\(5{,}8\)</span>. Le bol est moins profond, et la bille plus <strong>lente</strong>. Retenez ce signe.</p>
+<div id="exr-sl-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.12 (D’autres oignons)</strong></span> <span class="math inline">\(p_{t+1} = 1 + 20/p_t\)</span>. Prix fixe, pente, puis trois pas en partant de <span class="math inline">\(4\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(p^2 - p - 20 = 0\)</span> : <span class="math inline">\(5\)</span>. Pente <span class="math inline">\(-20/25 = -0{,}8\)</span>. <span class="math inline">\(4\)</span> ; <span class="math inline">\(6\)</span> ; <span class="math inline">\(4{,}33\)</span> ; <span class="math inline">\(5{,}62\)</span>.</p>
+<div id="exr-sl-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.13 (Des racines dans des racines)</strong></span> <span class="math inline">\(x_{t+1} = \sqrt{6 + x_t}\)</span>. Point fixe, pente, puis trois pas en partant de <span class="math inline">\(10\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(x^2 = 6 + x\)</span> : <span class="math inline">\(3\)</span>. Pente <span class="math inline">\(1/(2 \times 3) = 0{,}17\)</span>. <span class="math inline">\(4\)</span> ; <span class="math inline">\(3{,}16\)</span> ; <span class="math inline">\(3{,}03\)</span>. On revient très vite, sans danser.</p>
+<div id="exr-sl-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.14 (Un pré plus pauvre)</strong></span> Dans le pré, on remplace <span class="math inline">\(0{,}1\)</span> par <span class="math inline">\(0{,}2\)</span>. Point fixe, <span class="math inline">\(T\)</span>, <span class="math inline">\(D\)</span>, dessin ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(L = 3\)</span>, <span class="math inline">\(R = 1{,}4\)</span>. <span class="math inline">\(T = -0{,}6\)</span> et <span class="math inline">\(D = 4{,}2\)</span>. Foyer, on arrive, deux fois plus vite.</p>
+<div id="exr-sl-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.15 (Deux épiciers, deux calmes)</strong></span> <span class="math inline">\(\dot x = x\,(6 - 2x - y)\)</span> et <span class="math inline">\(\dot y = y\,(6 - x - 2y)\)</span>. Étudier <span class="math inline">\((2\,;\,2)\)</span> et <span class="math inline">\((3\,;\,0)\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> En <span class="math inline">\((2\,;\,2)\)</span> : <span class="math inline">\(J = \begin{pmatrix} -4 &amp; -2 \\ -2 &amp; -4 \end{pmatrix}\)</span>, <span class="math inline">\(T = -8\)</span>, <span class="math inline">\(D = 12\)</span> : nœud, on arrive. En <span class="math inline">\((3\,;\,0)\)</span> : <span class="math inline">\(J = \begin{pmatrix} -6 &amp; -3 \\ 0 &amp; 3 \end{pmatrix}\)</span>, <span class="math inline">\(D = -18\)</span> : col.&nbsp;Si le second épicier ouvre, même tout petit, le premier ne reste pas seul.</p>
+<div id="exr-sl-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.16 (La même matrice)</strong></span> Dans la proposition du centre, on part de <span class="math inline">\(\rho_0 = 1\)</span>. Où est-on à <span class="math inline">\(t = 12\)</span> si <span class="math inline">\(s = -1\)</span> ? Quand explose-t-on si <span class="math inline">\(s = +1\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\rho = 1/25\)</span> : distance <span class="math inline">\(0{,}2\)</span>. Explosion à <span class="math inline">\(t = 0{,}5\)</span>.</p>
+<div id="exr-sl-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.17 (Trois époques)</strong></span> Avec les pentes <span class="math inline">\(0{,}82\)</span>, <span class="math inline">\(0{,}49\)</span> et <span class="math inline">\(0{,}38\)</span>, en combien d’années l’écart se divise-t-il par deux ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\ln 2/(-\ln a)\)</span> : <span class="math inline">\(3{,}5\)</span> ; <span class="math inline">\(1{,}0\)</span> ; <span class="math inline">\(0{,}7\)</span>. (Avec la pente non arrondie, la première donne <span class="math inline">\(3{,}4\)</span>.)</p>
+<div id="exr-sl-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.18 (Héron)</strong></span> Trois pas de la suite de Héron, en partant de <span class="math inline">\(1\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1{,}5\)</span> ; <span class="math inline">\(1{,}41667\)</span> ; <span class="math inline">\(1{,}414216\)</span>. Déjà cinq décimales justes : <span class="math inline">\(\sqrt2 = 1{,}414214\)</span>.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="6.10.3">
+<h3 data-number="6.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">6.10.3</span> Sujets d’examen</h3>
+<div id="exr-sl-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.19 (Sujet A : la boutique qui grandit)</strong></span> Une boutique suit <span class="math inline">\(\dot k = 2\sqrt{k} - k\)</span>, avec <span class="math inline">\(k_0 = 1\)</span>.</p>
+<ol type="1">
+<li>Trouver les points fixes. Étudier celui qui est positif avec la pente.</li>
+<li>En combien de temps l’écart se divise-t-il par deux, près de lui ?</li>
+<li>On pose <span class="math inline">\(u = \sqrt{k}\)</span>. Montrer que <span class="math inline">\(\dot u = 1 - u/2\)</span>. Donner <span class="math inline">\(k(t)\)</span>.</li>
+<li>Comparer, à <span class="math inline">\(t = 2\)</span>, la valeur exacte et celle de la loupe.</li>
+<li>Démontrer le théorème de la pente.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(0\)</span> et <span class="math inline">\(4\)</span>. <span class="math inline">\(f'(4) = 1/\sqrt4 - 1 = -0{,}5\)</span> : bol.</li>
+<li><span class="math inline">\(\ln 2/0{,}5 = 1{,}4\)</span>.</li>
+<li><span class="math inline">\(\dot u = \dot k/(2 u) = (2 u - u^2)/(2 u) = 1 - u/2\)</span>. Donc <span class="math inline">\(u = 2 - e^{-t/2}\)</span>, et <span class="math inline">\(k = (2 - e^{-t/2})^2\)</span>.</li>
+<li>Exact : <span class="math inline">\((2 - 0{,}368)^2 = 2{,}66\)</span>. Loupe : <span class="math inline">\(4 - 3\,e^{-1} = 2{,}90\)</span>. On partait de loin : la loupe se trompe un peu.</li>
+<li>C’est la preuve du <a href="#thm-sl-pente" class="quarto-xref">théorème&nbsp;<span>6.1</span></a>.</li>
+</ol>
+<div id="exr-sl-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.20 (Sujet B : commenter trois phrases)</strong></span> &nbsp;</p>
+<ol type="a">
+<li>« L’équilibre existe, donc l’économie y va. » (b) « L’Algérie a deux équilibres de prix, à <span class="math inline">\(5\)</span> et à <span class="math inline">\(24\,\%\)</span> : la courbe le montre. » (c) « Les valeurs propres sont imaginaires, donc il y a un cycle. »</li>
+</ol>
+<ol type="1">
+<li>Discuter (a), avec le lac.</li>
+<li>Discuter (b). Que veut dire « sept sur cent » ?</li>
+<li>Proposer une autre lecture des mêmes prix.</li>
+<li>Discuter (c), avec les deux systèmes de même matrice.</li>
+<li>Démontrer le critère de Liapounov.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong></p>
+<ol type="1">
+<li><span class="math inline">\(200\)</span> est un équilibre, et l’on n’y va jamais : c’est un toit. Un équilibre qui n’attire pas ne se voit pas dans la vie.</li>
+<li>Si l’Algérie n’avait qu’un bol, on verrait quand même trois points calmes sept fois sur cent, par hasard. C’est un indice, pas une preuve.</li>
+<li>Un seul bol, qui se déplace : <span class="math inline">\(8{,}9\)</span>, puis <span class="math inline">\(22{,}0\)</span>, puis <span class="math inline">\(4{,}2\,\%\)</span>. Mais les époques sont choisies après avoir vu la courbe.</li>
+<li>La même matrice donne un retour si <span class="math inline">\(s = -1\)</span>, une explosion si <span class="math inline">\(s = +1\)</span>. Avec une règle courbe, un centre ne prouve rien.</li>
+<li>C’est la preuve de la <a href="#prp-sl-liapounov" class="quarto-xref">proposition&nbsp;<span>6.3</span></a>.</li>
+</ol>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-AruobaEtAl2018" class="csl-entry" role="listitem">
+Aruoba, S. B., Cuba-Borda, P., et Schorfheide, F. (2018). <span>Macroeconomic Dynamics Near the ZLB: A Tale of Two Countries</span>. <em>Review of Economic Studies</em>, <em>85</em>(1), 87‑118. <a href="https://doi.org/10.1093/restud/rdx027">https://doi.org/10.1093/restud/rdx027</a>
+</div>
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-BenhabibEtAl2001" class="csl-entry" role="listitem">
+Benhabib, J., Schmitt-Grohé, S., et Uribe, M. (2001). <span>The Perils of Taylor Rules</span>. <em>Journal of Economic Theory</em>, <em>96</em>(1–2), 40‑69. <a href="https://doi.org/10.1006/jeth.1999.2585">https://doi.org/10.1006/jeth.1999.2585</a>
+</div>
+<div id="ref-Lagrange1788" class="csl-entry" role="listitem">
+Lagrange, J.-L. (1788). <em><span>Méchanique analitique</span></em>. Veuve Desaint.
+</div>
+<div id="ref-Liapounoff1907" class="csl-entry" role="listitem">
+Liapounoff, A. (1907). <span>Problème général de la stabilité du mouvement</span>. <em>Annales de la Faculté des sciences de Toulouse, série 2</em>, <em>9</em>, 203‑474. <a href="https://www.numdam.org/item/AFST_1907_2_9__203_0/">https://www.numdam.org/item/AFST_1907_2_9__203_0/</a>
+</div>
+<div id="ref-Maxwell1868" class="csl-entry" role="listitem">
+Maxwell, J. C. (1868). <span>On Governors</span>. <em>Proceedings of the Royal Society of London</em>, <em>16</em>, 270‑283.
+</div>
+<div id="ref-MacTutorLyapunov" class="csl-entry" role="listitem">
+O’Connor, J. J., et Robertson, E. F. (2026). <em><span>Aleksandr Mikhailovich Lyapunov</span></em>. MacTutor, Université de St Andrews, page consultée en 2026. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Lyapunov/">https://mathshistory.st-andrews.ac.uk/Biographies/Lyapunov/</a>
+</div>
+<div id="ref-Samuelson1941" class="csl-entry" role="listitem">
+Samuelson, P. A. (1941). <span>The Stability of Equilibrium: Comparative Statics and Dynamics</span>. <em>Econometrica</em>, <em>9</em>(2), 97‑120.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
