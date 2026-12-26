@@ -1,0 +1,870 @@
+# Récurrences d'ordre deux {#sec-rd}
+
+::: {.epigraphe}
+« Une vague ne prouve pas qu'il y a du vent. Elle prouve seulement que l'eau se souvient. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : la route n'a été construite qu'une fois {#ouverture-rd .unnumbered}
+
+La commune a construit une route. Les ouvriers sont venus, ils ont mangé, dormi, acheté. Puis ils sont repartis. C'était il y a dix ans.
+
+Nadia a gardé le cahier. Chaque année, elle a noté l'écart entre les ventes du village et une année normale. Elle lit à voix haute : « $+100$. $+130$. $+89$. $+12$. $-56$. $-82$. $-62$. $-15$. $+30$. »
+
+Karim l'arrête. « Attends. L'année où l'on était à moins $82$, qui a fait ça ? Et celle où l'on est remonté ? »
+
+Nadia cherche. Il n'y a pas eu de sécheresse, pas de grève, pas d'autre route.
+
+« Personne », dit-elle.
+
+> **La route n'a été construite qu'une fois. Pourquoi le village monte-t-il et descend-il encore ?**
+
+La réponse courte : parce qu'il se souvient de **deux** années, et non d'une. Le chapitre 1 a étudié la mémoire courte. On y revient tout droit, ou l'on saute d'un côté à l'autre à chaque pas. Avec une année de mémoire en plus, tout change. De vraies vagues apparaissent, qui montent pendant des années et redescendent pendant des années, sans que personne les pousse. Ce chapitre dit **quand**. Puis il dit pourquoi il faut se méfier des vagues que l'on voit.
+
+::: {.enonce titre="Le fil rouge"}
+**Le village.** Quand une famille gagne un dinar de plus, elle en dépense la moitié l'année suivante. Quand les ventes **augmentent** d'un dinar, Yamina et Karim achètent pour $1{,}6$ dinar de matériel. Une route apporte $100$, une seule fois.
+
+**Les nombres du cahier** sont des écarts à une année normale, en milliers de dinars. Ils sont **fictifs**. La @sec-rd-algerie emploie les données de l'Algérie, de 1974 à 2019.
+:::
+
+**Ce que l'on sait déjà.** Le chapitre 1 a montré qu'il faut suivre l'**écart** au point fixe, et qu'il est multiplié par $a$ à chaque pas. *Macroéconomie 1* a rencontré une première vague, à la fin du chapitre sur l'investissement, sans pouvoir l'expliquer.
+
+**Les moyens du chapitre.** L'équation du second degré, un cosinus.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-rd-carte donne le plan.
+
+::: {#fig-rd-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faRoad\\[2pt]
+        \textbf{\ref*{sec-rd-memoire} La mémoire}\\ hier,\\ et avant-hier};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faSuperscript\\[2pt]
+        \textbf{\ref*{sec-rd-racines} Les racines}\\ une équation\\ qui décide};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faMap\\[2pt]
+        \textbf{\ref*{sec-rd-triangle} La carte}\\ un triangle,\\ une courbe};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faDice\\[2pt]
+        \textbf{\ref*{sec-rd-hasard} Le hasard}\\ une loterie\\ qui ondule};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faExclamationTriangle\\[2pt]
+        \textbf{\ref*{sec-rd-piege} Le piège}\\ la vague que\\ l'on fabrique};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-rd-algerie} Algérie}\\ des vagues,\\ ou le pétrole ?};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-rd-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-rd-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'abord d'où viennent les vagues, puis lesquelles sont vraies.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1202" lieu="Pise"}
+Léonard de Pise, dit Fibonacci, compte des lapins. Chaque mois est la somme des **deux** mois d'avant. C'est la plus célèbre des récurrences d'ordre deux. Il avait appris à compter ici, à Béjaïa, où son père travaillait à la douane des marchands de Pise [@MacTutorFibonacci].
+:::
+
+::: {.jalon an="1927" lieu="Cambridge et Moscou"}
+Udny Yule imagine des enfants qui lancent des petits pois sur un pendule [@Yule1927]. La même année, Eugen Slutsky additionne des numéros de loterie [@Slutsky1937]. Tous deux voient naître des vagues **du hasard**.
+:::
+
+::: {.jalon an="1933" lieu="Oslo"}
+Ragnar Frisch sépare deux questions : qui **frappe** l'économie, et comment elle **balance** ensuite [@Frisch1933].
+:::
+
+::: {.jalon an="1939" lieu="Harvard"}
+Paul Samuelson, vingt-quatre ans, réunit la dépense et l'investissement en une seule équation. Elle fait des vagues [@Samuelson1939].
+:::
+
+::: {.jalon an="1981" lieu="Seattle"}
+Charles Nelson et Heejoon Kang montrent que l'on peut **fabriquer** une vague en retirant une droite [@NelsonKang1981].
+:::
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+## La mémoire : hier, et avant-hier {#sec-rd-memoire}
+
+### D'où vient la deuxième année ?
+
+Regardons le village. On note $x_t$ l'écart des revenus à une année normale.
+
+*Les familles.* Elles dépensent la moitié du revenu d'hier : $C_t = 0{,}5\,x_{t-1}$.
+
+*Les commerçants.* Ils n'achètent pas une machine parce que les ventes sont hautes. Ils en achètent une parce qu'elles **montent** : $I_t = 1{,}6\,(C_t - C_{t-1})$. C'est l'accélérateur de *Macroéconomie 1*. Et une hausse, c'est aujourd'hui **moins** hier. Voilà la deuxième année.
+
+Le revenu est ce que l'on dépense : $x_t = C_t + I_t$. On remplace :
+$$x_t = 0{,}5\,x_{t-1} + 1{,}6\,(0{,}5\,x_{t-1} - 0{,}5\,x_{t-2}) = 1{,}3\,x_{t-1} - 0{,}8\,x_{t-2} .$$
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#def-rd-recurrence}
+## Récurrence d'ordre deux
+
+C'est une règle de la forme $x_{t+2} = a\,x_{t+1} + b\,x_t$, où $x$ est un écart au point fixe. Il faut **deux** départs, $x_0$ et $x_1$.
+:::
+
+S'il y a une dépense fixe $k$, la règle est $y_{t+2} = a\,y_{t+1} + b\,y_t + k$. Son point fixe est $y^* = k/(1 - a - b)$, et l'écart $x = y - y^*$ suit la règle sans $k$. On a donc le droit de n'étudier que l'écart.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#exm-rd-village}
+## Le cahier de Nadia, à la main
+
+(Le fil rouge.) La route apporte $100$ l'année $0$. Avant, tout était normal. Refaire le cahier.
+:::
+
+**Résolution.** Année $1$ : $1{,}3 \times 100 - 0{,}8 \times 0 = 130$. Année $2$ : $1{,}3 \times 130 - 0{,}8 \times 100 = 89$. Année $3$ : $115{,}7 - 104 = 11{,}7$. Année $4$ : $15{,}2 - 71{,}2 = -56{,}0$. Puis $-82{,}1$, $-62{,}0$, $-14{,}9$, $30{,}3$.
+
+**Résultat.** C'est le cahier, ligne par ligne. L'année $3$, les ventes sont encore **au-dessus** de la normale, mais elles ont baissé. Les commerçants n'achètent plus de machines. Ceux qui les vendent gagnent moins, et l'année d'après tout le village passe sous la normale. Personne n'a rien fait de mal.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#fig-rd-village fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.50cm, y=0.0175cm, font=\small]
+  \foreach \v in {-100,-50,50,100,150} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (24,\v); \node[left] at (0,\v) {$\v$};} \node[left] at (0,0) {$0$};
+  \draw[axe] (0,-110) -- (0,165); \draw[orA, line width=1.1pt] (0,0) -- (24.6,0) node[below, xshift=-3mm] {année};
+  \foreach \x in {4,8,12,16,20,24} \node[below] at (\x,-100) {$\x$};
+  \draw[bleuA, line width=1.5pt] plot[smooth] coordinates {(0,100.0) (1,130.0) (2,89.0) (3,11.7) (4,-56.0) (5,-82.1) (6,-62.0) (7,-14.9) (8,30.3) (9,51.2) (10,42.4) (11,14.1) (12,-15.5) (13,-31.5) (14,-28.5) (15,-11.9) (16,7.4) (17,19.1) (18,18.9) (19,9.3) (20,-3.0) (21,-11.4) (22,-12.4) (23,-7.0) (24,0.8)};
+  \foreach \x/\y in {0/100.0,1/130.0,2/89.0,3/11.7,4/-56.0,5/-82.1,6/-62.0,7/-14.9,8/30.3,9/51.2,10/42.4,11/14.1,12/-15.5,13/-31.5,14/-28.5,15/-11.9,16/7.4,17/19.1,18/18.9,19/9.3,20/-3.0,21/-11.4,22/-12.4,23/-7.0,24/0.8} \fill[bleuA] (\x,\y) circle (1.6pt);
+\end{tikzpicture}
+```
+
+Le village après la route. Une seule dépense, l'année $0$. Écart à une année normale, en milliers de dinars.
+
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Les racines : une équation qui décide {#sec-rd-racines}
+
+### Essayer une puissance
+
+Au chapitre 1, la solution était une puissance, $a^t$. Essayons encore : $x_t = z^t$. On met cela dans la règle : $z^{t+2} = a\,z^{t+1} + b\,z^t$. On divise par $z^t$ :
+$$z^2 = a\,z + b .$$
+C'est l'**équation caractéristique**. Une équation du second degré, comme au lycée. Son discriminant est $\Delta = a^2 + 4b$.
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+::: {#thm-rd-solution}
+## Les trois visages
+
+On suppose $b \neq 0$.
+
+1. Si $\Delta > 0$, il y a deux racines $r_1 \neq r_2$, et $x_t = A\,r_1^t + B\,r_2^t$.
+2. Si $\Delta = 0$, il y a une seule racine $r = a/2$, et $x_t = (A + B\,t)\,r^t$.
+3. Si $\Delta < 0$, il n'y a pas de racine réelle. On pose $\rho = \sqrt{-b}$, et $\theta$ tel que $\cos\theta = \dfrac{a}{2\rho}$. Alors
+$$x_t = \rho^t\,\bigl(A\cos\theta t + B\sin\theta t\bigr) .$$
+C'est une **vague**, de période $2\pi/\theta$, dont la hauteur est multipliée par $\rho$ à chaque pas.
+
+Dans chaque cas, $x_0$ et $x_1$ donnent $A$ et $B$.
+:::
+
+::: {.proof}
+La règle et les deux départs donnent **toute** la suite. Il suffit donc de vérifier que chaque formule suit la règle, et peut prendre les deux valeurs de départ.
+
+*Point 1.* Une racine vérifie $r^2 = a\,r + b$ ; on multiplie par $r^t$. Une somme de solutions est une solution. Pour les départs, $A + B = x_0$ et $A\,r_1 + B\,r_2 = x_1$ : ce système a une solution, car $r_1 \neq r_2$.
+
+*Point 2.* On a $a = 2r$ et $b = -r^2$. On vérifie pour $t\,r^t$ : $2r\,(t + 1)\,r^{t+1} - r^2\,t\,r^t = (t + 2)\,r^{t+2}$. Départs : $A = x_0$ et $(A + B)\,r = x_1$, avec $r \neq 0$.
+
+*Point 3.* On part d'une égalité connue : $\cos\bigl((t + 2)\theta\bigr) + \cos(t\theta) = 2\cos\theta\,\cos\bigl((t + 1)\theta\bigr)$. On multiplie par $\rho^{t+2}$ :
+$$\rho^{t+2}\cos\bigl((t + 2)\theta\bigr) = (2\rho\cos\theta)\,\rho^{t+1}\cos\bigl((t + 1)\theta\bigr) - \rho^2\,\rho^t\cos(t\theta) .$$
+Or $2\rho\cos\theta = a$ et $-\rho^2 = b$. C'est la règle. Le sinus vérifie la même égalité. L'angle existe, car $\Delta < 0$ veut dire $a^2 < 4\rho^2$. Départs : $A = x_0$ et $\rho\,(A\cos\theta + B\sin\theta) = x_1$, avec $\sin\theta \neq 0$.
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#exm-rd-periode}
+## La vague du village
+
+$a = 1{,}3$ et $b = -0{,}8$. Trouver la période, et de combien chaque année réduit la hauteur.
+:::
+
+**Résolution.** $\Delta = 1{,}69 - 3{,}2 = -1{,}51 < 0$ : c'est une vague. $\rho = \sqrt{0{,}8} = 0{,}894$. $\cos\theta = 1{,}3/1{,}789 = 0{,}727$, donc $\theta = 43{,}4$ degrés. Période : $360/43{,}4 = 8{,}3$ ans.
+
+**Résultat.** Une vague tous les huit ans, dont la hauteur baisse de $11\,\%$ par an. Sa demi-vie est de $\ln 2/0{,}1116 = 6{,}2$ ans. Le nombre **huit** n'est écrit nulle part. Il vient de deux habitudes : dépenser la moitié, acheter $1{,}6$ fois la hausse.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Quand la plus forte gagne
+
+Lila élève des lapins. Un couple donne un couple par mois, à partir de son deuxième mois. Le nombre de couples suit $F_{t+2} = F_{t+1} + F_t$ : $1$, $1$, $2$, $3$, $5$, $8$, $13$. Les racines de $z^2 = z + 1$ sont $1{,}618$ et $-0{,}618$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-rd-dominante}
+## La racine qui commande
+
+Deux racines réelles, avec $|r_1| > |r_2|$, et $A \neq 0$. Alors $x_{t+1}/x_t$ tend vers $r_1$. À long terme, la récurrence d'ordre deux se conduit comme une récurrence d'ordre **un**, de pente $r_1$.
+:::
+
+::: {.proof}
+On divise le haut et le bas par $r_1^t$ :
+$$\frac{x_{t+1}}{x_t} = \frac{A\,r_1 + B\,r_2\,(r_2/r_1)^t}{A + B\,(r_2/r_1)^t} .$$
+Comme $|r_2/r_1| < 1$, la puissance tend vers zéro. Il reste $A\,r_1/A$.
+:::
+
+Pour les lapins, $13/8 = 1{,}625$ : on y est déjà presque. Lila aura $62\,\%$ de lapins en plus chaque mois. La seconde racine n'a joué qu'au début.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## La carte : un triangle et une courbe {#sec-rd-triangle}
+
+### Tous les destins sur une feuille
+
+Il y a deux nombres, $a$ et $b$. On peut donc dessiner **toutes** les récurrences d'ordre deux sur une feuille. Chaque point est une économie possible.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-rd-triangle}
+## Le triangle de la stabilité
+
+La suite revient à zéro, d'où qu'elle parte, si et seulement si
+$$a + b < 1, \qquad b - a < 1, \qquad b > -1 .$$
+Elle fait des vagues si et seulement si $b < -\dfrac{a^2}{4}$.
+:::
+
+::: {.proof}
+La seconde phrase est $\Delta < 0$. Pour la première, on veut que tout ce qui est multiplié à chaque pas soit plus petit que $1$.
+
+*S'il y a une vague*, il faut $\rho < 1$, donc $-b < 1$. Les deux autres conditions sont alors vraies toutes seules. En effet, $P(z) = z^2 - a\,z - b$ n'a pas de racine, donc il est positif partout, et $P(1) = 1 - a - b$, $P(-1) = 1 + a - b$.
+
+*S'il y a deux racines réelles*, il faut qu'elles soient entre $-1$ et $1$. Dans ce cas, $P(1) > 0$, $P(-1) > 0$, et leur produit, qui vaut $-b$, est plus petit que $1$. Dans l'autre sens, si $P(1)$ et $P(-1)$ sont positifs, ni $1$ ni $-1$ n'est entre les racines. Elles sont donc toutes deux au-dessus de $1$, toutes deux en dessous de $-1$, ou toutes deux entre les deux. Les deux premiers cas donnent un produit $-b > 1$, ce qui est exclu. La racine double se traite de même.
+:::
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {#fig-rd-triangle fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=2.35cm, y=2.35cm, font=\small]
+  \fill[bleuA!14] (-2,-1) -- plot[domain=-2:2, samples=60] (\x,{-\x*\x/4}) -- cycle;
+  \fill[orA!16] plot[domain=-2:2, samples=60] (\x,{-\x*\x/4}) -- (0,1) -- cycle;
+  \draw[encre!80, line width=1.3pt] (-2,-1) -- (2,-1) -- (0,1) -- cycle;
+  \draw[bleuA, line width=1.1pt, domain=-2:2, samples=60] plot (\x,{-\x*\x/4});
+  \draw[axe] (-2.35,0) -- (2.55,0) node[below] {$a$}; \draw[axe] (0,-1.3) -- (0,1.35) node[right] {$b$};
+  \foreach \v in {-2,-1,1,2} \node[below] at (\v,-1.02) {$\v$}; \node[left] at (-0.02,1) {$1$};
+  \node[bleuA] at (-0.75,-0.68) {retour en vagues}; \node[orangeA] at (-0.33,0.27) {retour droit}; \node[rougeA] at (1.75,0.75) {on s'éloigne};
+  \fill[bleuA] (1.3,-0.8) circle (2.4pt) node[left] {village}; \fill[rougeA] (1,1) circle (2.4pt) node[right] {lapins};
+  \fill[vertA] (0.432,0.055) circle (2.4pt) node[right, font=\footnotesize, inner sep=2pt] {Algérie}; 
+\end{tikzpicture}
+```
+
+La carte. Dans le triangle, on revient. Sous la courbe, on revient en faisant des vagues. Le point « Algérie » vient de la @sec-rd-algerie.
+
+:::
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#prp-rd-samuelson}
+## L'oscillateur de Samuelson
+
+Les familles dépensent une part $\alpha$ du revenu d'hier, avec $0 < \alpha < 1$. Les commerçants investissent $\beta > 0$ fois la hausse de la consommation. Alors $a = \alpha\,(1 + \beta)$ et $b = -\alpha\,\beta$, et :
+
+1. l'économie revient au calme si et seulement si $\alpha\,\beta < 1$ ;
+2. elle fait des vagues si et seulement si $\alpha < \dfrac{4\,\beta}{(1 + \beta)^2}$.
+:::
+
+::: {.proof}
+On refait le calcul du village avec des lettres : $x_t = \alpha\,x_{t-1} + \beta\,(\alpha\,x_{t-1} - \alpha\,x_{t-2})$. *Point 1.* $a + b = \alpha < 1$, et $b - a < 0 < 1$. Il reste la troisième condition du @thm-rd-triangle : $\alpha\,\beta < 1$. *Point 2.* $a^2 < -4b$ s'écrit $\alpha^2 (1 + \beta)^2 < 4\,\alpha\,\beta$. On divise par $\alpha\,(1 + \beta)^2$.
+:::
+
+Pour le village : $\alpha\,\beta = 0{,}8 < 1$, on revient ; $4 \times 1{,}6/2{,}6^2 = 0{,}95 > 0{,}5$, on fait des vagues.
+
+::: {.interpretation}
+**Ce que cela apprend.** Sans accélérateur ($\beta = 0$), le village reviendrait tout droit. Les familles seules ne font pas de vagues. Ce sont les **machines** qui en font, parce que l'on achète une machine quand les ventes montent, et non quand elles sont hautes.
+
+**Le fil du rasoir.** Pour que les vagues durent toujours avec la même hauteur, il faut $\alpha\,\beta = 1$, exactement. Un millième de moins, et elles meurent. Un millième de plus, et elles explosent. Or les vraies économies font des vagues depuis deux siècles. Quelque chose doit donc les **relancer**. Quoi ? C'est la question de Frisch.
+
+**À manipuler.** Le site de la bibliothèque a un modèle, *L'oscillateur de Samuelson*, où l'on déplace un point sur cette carte.
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Le hasard : une loterie qui ondule {#sec-rd-hasard}
+
+### Dix numéros, additionnés
+
+Prenons des chiffres au hasard, comme à la loterie : $3$, $8$, $0$, $5$, $9$... Rien n'est plus désordonné. Maintenant, à chaque pas, on additionne les **dix** derniers. C'est ce que fait une économie qui se souvient : ce qui arrive aujourd'hui porte encore les accidents des dix dernières années.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#fig-rd-loterie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[x=0.205cm, y=0.155cm]
+    \draw[axe] (0,0) -- (62,0); \draw[axe] (0,0) -- (0,11); \node[right] at (0.5,11.4) {les chiffres tirés};
+    \node[left] at (0,0) {$0$}; \node[left] at (0,9) {$9$};
+    \foreach \x/\y in {1/6,2/8,3/7,4/9,5/1,6/8,7/0,8/5,9/2,10/2,11/6,12/3,13/5,14/2,15/1,16/7,17/4,18/6,19/6,20/9,21/4,22/2,23/6,24/9,25/9,26/8,27/6,28/3,29/3,30/0,31/1,32/3,33/3,34/5,35/5,36/6,37/8,38/8,39/7,40/9,41/3,42/9,43/9,44/2,45/4,46/5,47/6,48/7,49/1,50/4,51/1,52/9,53/2,54/4,55/8,56/5,57/6,58/4,59/8,60/5} \fill[grisA] (\x,\y) circle (1.1pt);
+  \end{scope}
+  \begin{scope}[shift={(0,-4.3)}, x=0.205cm, y=0.052cm]
+    \begin{scope}[shift={(0,-25)}]
+    \draw[axe] (0,25) -- (62,25); \draw[axe] (0,25) -- (0,78); \node[right] at (0.5,80) {la somme des dix derniers};
+    \draw[orA, line width=0.9pt] (0,45) -- (61,45); \node[left] at (0,45) {$45$}; \node[left] at (0,70) {$70$}; \node[left] at (0,25) {$25$};
+    \draw[bleuA, line width=1.3pt] (1.000,38.000) -- (2.000,38.000) -- (3.000,43.000) -- (4.000,51.000) -- (5.000,50.000) -- (6.000,54.000) -- (7.000,46.000) -- (8.000,47.000) -- (9.000,49.000) -- (10.000,48.000) -- (11.000,48.000) -- (12.000,43.000) -- (13.000,41.000) -- (14.000,34.000) -- (15.000,34.000) -- (16.000,33.000) -- (17.000,37.000) -- (18.000,38.000) -- (19.000,42.000) -- (20.000,49.000) -- (21.000,47.000) -- (22.000,46.000) -- (23.000,47.000) -- (24.000,54.000) -- (25.000,62.000) -- (26.000,63.000) -- (27.000,65.000) -- (28.000,62.000) -- (29.000,59.000) -- (30.000,50.000) -- (31.000,47.000) -- (32.000,48.000) -- (33.000,45.000) -- (34.000,41.000) -- (35.000,37.000) -- (36.000,35.000) -- (37.000,37.000) -- (38.000,42.000) -- (39.000,46.000) -- (40.000,55.000) -- (41.000,57.000) -- (42.000,63.000) -- (43.000,69.000) -- (44.000,66.000) -- (45.000,65.000) -- (46.000,64.000) -- (47.000,62.000) -- (48.000,61.000) -- (49.000,55.000) -- (50.000,50.000) -- (51.000,48.000) -- (52.000,48.000) -- (53.000,41.000) -- (54.000,43.000) -- (55.000,47.000) -- (56.000,47.000) -- (57.000,47.000) -- (58.000,44.000) -- (59.000,51.000) -- (60.000,52.000);
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+```
+
+En haut, le hasard pur. En bas, sa somme glissante. Tirage de l'auteur, choisi parmi sept pour la clarté du dessin ; les six autres ondulent aussi.
+
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-rd-somme}
+## Pourquoi la somme ondule
+
+Les tirages $z_1, z_2, \dots$ sont indépendants, de même variance. On pose $m_t = z_t + z_{t-1} + \dots + z_{t-n+1}$. La corrélation entre $m_t$ et $m_{t+k}$ est
+$$1 - \frac{k}{n} \quad \text{si } k \leq n, \qquad \text{et } 0 \text{ au-delà.}$$
+:::
+
+::: {.proof}
+Les deux sommes ont $n - k$ tirages en commun. Leur covariance est donc $(n - k)\,s^2$, où $s^2$ est la variance d'un tirage. Chaque somme a pour variance $n\,s^2$. On divise.
+:::
+
+Avec dix numéros, deux sommes voisines se ressemblent à $90\,\%$. La somme ne peut donc pas sauter. Elle doit monter **doucement**, et redescendre doucement. On jurerait qu'une force la conduit. Il n'y en a aucune. Slutsky compara une de ses courbes aux affaires anglaises de 1855 à 1877. Elles se ressemblaient à s'y tromper.
+
+```{=latex}
+\needspace{25\baselineskip}
+```
+
+::: {.portrait nom="Eugen Slutsky" dates="1880–1948" lieux="Yaroslavl, Kiev, Moscou" initiales="ES" image="images/portraits/slutsky.jpg" index="Slutsky, Eugen"}
+**Renvoyé.** Eugen Slutsky naît en 1880 dans la région de Yaroslavl, d'un père enseignant. Il étudie à Kiev. En 1902, on le chasse de l'université pour avoir manifesté. Il y revient trois ans plus tard.
+
+**Deux fois célèbre.** Tous les étudiants de microéconomie connaissent son nom : c'est lui qui sépare l'effet d'un prix en deux. Beaucoup ignorent qu'il est aussi l'homme des vagues.
+
+**La loterie.** En 1926, il entre à l'Institut de conjoncture de Moscou, que dirige Nikolaï Kondratiev. On y cherche les lois des cycles. Slutsky prend des numéros de la loterie de l'État, les additionne dix par dix, et trouve des cycles.
+
+**Le silence.** Kondratiev est arrêté, et l'institut fermé. Slutsky ne parle plus d'économie. Il travaille sur la météorologie et les mathématiques, jusqu'à sa mort en 1948.
+
+**Le voyage d'une idée.** Son article paraît en anglais en 1937. Il devient l'une des sources des modèles d'aujourd'hui, où des chocs au hasard font les cycles.
+
+**Lien avec le chapitre.** La @prp-rd-somme et la @fig-rd-loterie viennent de lui.
+
+::: {.plusloin}
+Voir @Slutsky1937 ; sur sa vie, @FedSlutsky2009.
+:::
+:::
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### Le cheval à bascule
+
+Frisch assemble les deux idées. L'économie est un cheval à bascule. Si on le laisse, il se balance deux ou trois fois, puis s'arrête : c'est notre triangle. Mais des enfants le frappent sans arrêt, n'importe quand et n'importe comment : c'est la loterie. Alors il se balance toujours. Les coups sont **désordonnés**. Le balancement, lui, a un rythme. Ce rythme vient du bois, non des coups.
+
+::: {.vivante titre="Et si le cheval se balançait tout seul ?"}
+**La dispute.** Depuis Slutsky et Frisch, presque tout le monde pense comme eux : sans chocs, pas de cycles.
+
+**L'idée.** En 2020, Paul Beaudry, Dana Galizia et Franck Portier regardent de plus près les heures travaillées et le chômage aux États-Unis. Ils cherchent un rythme.
+
+**Ce qu'ils trouvent.** Une vague revient environ tous les neuf à dix ans. Ils en tirent un modèle où chaque bonne époque **prépare** la mauvaise : les gens s'équipent tous en même temps, puis n'achètent plus rien, tous en même temps.
+
+**Ce qui se discute.** L'équilibre serait alors instable de près, et les vagues ne mourraient jamais. Avec des droites, on a vu que c'est impossible, sauf sur le fil du rasoir. Il faut des courbes. Ce sera le chapitre 7.
+
+::: {.plusloin}
+Voir @BeaudryGaliziaPortier2020.
+:::
+:::
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+## Le piège : la vague que l'on fabrique {#sec-rd-piege}
+
+### Retirer une droite
+
+Le PIB grandit. Pour voir ses vagues, on retire d'abord la montée. Le geste habituel est de tracer une droite, et de garder l'écart. Cela semble innocent.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {.critique titre="Une vague de vingt ans, sortie de rien"}
+**L'expérience.** On fabrique une économie **sans** vague : sa croissance suit une récurrence d'ordre un, $g_{t+1} = 1{,}6 + 0{,}46\,g_t$, plus un hasard. On suit son PIB pendant $46$ ans. On retire une droite. On mesure la règle d'ordre deux de ce qui reste. On recommence deux mille fois.
+
+**Le résultat.** Dans $60$ cas sur $100$, on tombe **sous** la courbe de la carte : une vague. Sa période typique est de $21$ ans. Pourtant, il n'y a aucune vague dans la règle.
+
+**Pourquoi ?** Une droite tirée au milieu d'une courbe laisse toujours la même forme : dessus, dessous, dessus. Ou l'inverse. L'œil voit un cycle. Ce n'est que la trace de la règle.
+
+**Ce que disent Nelson et Kang.** Ils partent d'une marche au hasard, la plus désordonnée des séries. Une fois la droite retirée, on y voit un cycle dont la durée est d'environ $83\,\%$ de la période étudiée. Plus on a d'années, plus le « cycle » est long.
+
+**Ce que l'on peut garder.** Quand on vous montre un cycle, demandez d'abord **comment** on a enlevé la tendance. Et si la durée du cycle ressemble à la moitié de la période, ou à la période entière, méfiez-vous beaucoup.
+:::
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Application : l'Algérie fait-elle des vagues ? {#sec-rd-algerie}
+
+### Deux façons de regarder
+
+On prend le PIB de l'Algérie, prix enlevés, de 1974 à 2019. On le regarde de deux façons.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#fig-rd-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[x=0.275cm, y=0.30cm]
+    \foreach \v in {-2,0,2,4,6,8} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (45,\v); \node[left] at (0,\v) {$\v$};}
+    \draw[axe] (0,-3) -- (0,11); \node[right] at (0.5,10.8) {(a) croissance, en \% par an};
+    \draw[bleuA, line width=1.3pt] (1.000,5.049) -- (2.000,8.372) -- (3.000,5.258) -- (4.000,9.225) -- (5.000,7.466) -- (6.000,0.796) -- (7.000,3.001) -- (8.000,6.399) -- (9.000,5.398) -- (10.000,5.607) -- (11.000,3.696) -- (12.000,0.397) -- (13.000,-0.701) -- (14.000,-0.991) -- (15.000,4.393) -- (16.000,0.804) -- (17.000,-1.202) -- (18.000,1.803) -- (19.000,-2.108) -- (20.000,-0.899) -- (21.000,3.808) -- (22.000,4.100) -- (23.000,1.099) -- (24.000,5.095) -- (25.000,3.200) -- (26.000,3.800) -- (27.000,3.005) -- (28.000,5.393) -- (29.000,6.501) -- (30.000,4.505) -- (31.000,5.396) -- (32.000,2.903) -- (33.000,3.099) -- (34.000,2.501) -- (35.000,1.197) -- (36.000,4.802) -- (37.000,3.001) -- (38.000,2.396) -- (39.000,2.598) -- (40.000,4.103) -- (41.000,3.198) -- (42.000,3.904) -- (43.000,1.499) -- (44.000,1.401) -- (45.000,0.898);
+  \end{scope}
+  \begin{scope}[shift={(0,-4.1)}, x=0.275cm, y=0.095cm]
+    \foreach \v in {-10,0,10} {\draw[grisA!30, line width=0.3pt] (0,\v) -- (45,\v); \node[left] at (0,\v) {$\v$};}
+    \draw[axe] (0,-16) -- (0,20); \node[right] at (0.5,19.5) {(b) écart à une droite, en \%};
+    \foreach \x/\t in {1/1975,11/1985,21/1995,31/2005,41/2015} \node[below] at (\x,-15) {\t};
+    \draw[orangeA, line width=1.5pt] (0.000,-13.241) -- (1.000,-11.186) -- (2.000,-6.017) -- (3.000,-3.764) -- (4.000,2.189) -- (5.000,6.519) -- (6.000,4.441) -- (7.000,4.527) -- (8.000,7.859) -- (9.000,10.246) -- (10.000,12.830) -- (11.000,13.589) -- (12.000,11.114) -- (13.000,7.540) -- (14.000,3.673) -- (15.000,5.102) -- (16.000,3.032) -- (17.000,-1.048) -- (18.000,-2.132) -- (19.000,-7.134) -- (20.000,-10.908) -- (21.000,-10.041) -- (22.000,-8.894) -- (23.000,-10.672) -- (24.000,-8.573) -- (25.000,-8.295) -- (26.000,-7.436) -- (27.000,-7.346) -- (28.000,-4.964) -- (29.000,-1.537) -- (30.000,-0.001) -- (31.000,2.384) -- (32.000,2.375) -- (33.000,2.557) -- (34.000,2.156) -- (35.000,0.474) -- (36.000,2.294) -- (37.000,2.380) -- (38.000,1.877) -- (39.000,1.571) -- (40.000,2.721) -- (41.000,2.998) -- (42.000,3.957) -- (43.000,2.574) -- (44.000,1.094) -- (45.000,-0.883);
+  \end{scope}
+\end{tikzpicture}
+```
+
+Le même PIB, regardé de deux façons. En (b), on a retiré une droite au logarithme du PIB. Source : Banque mondiale [@WDI2026] ; calculs de l'auteur.
+
+:::
+
+::: {#exm-rd-algerie}
+## Deux mesures
+
+On mesure $x_{t+2} = a\,x_{t+1} + b\,x_t + k$ par les moindres carrés. Pour la croissance : $a = 0{,}432$ et $b = 0{,}055$. Pour l'écart à la droite : $a = 1{,}386$ et $b = -0{,}505$. Placer les deux points sur la carte.
+:::
+
+**Résolution.** *Croissance :* $\Delta = 0{,}187 + 0{,}220 = 0{,}41 > 0$. Racines : $0{,}53$ et $-0{,}10$. Pas de vague. *Écart à la droite :* $\Delta = 1{,}921 - 2{,}020 = -0{,}10 < 0$. $\rho = 0{,}711$, $\cos\theta = 0{,}975$, $\theta = 12{,}8$ degrés. Période : $28$ ans.
+
+**Résultat.** La première mesure dit : pas de vague. La seconde dit : un cycle de vingt-huit ans. Ce sont les **mêmes** données. Laquelle croire ? La @sec-rd-piege a déjà répondu. Dans notre expérience, une économie sans vague donnait un faux cycle plus d'une fois sur deux. Vingt-huit ans sur quarante-six : c'est exactement ce que l'on doit redouter.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+### Alors, d'où viennent les hauts et les bas ?
+
+Car il y en a, et ils ont été cruels.
+
+::: {.donnees titre="Cinq époques"}
+
+| Époque | Croissance par an | Investissement, hausse par an |
+|:--|--:|--:|
+| 1975–1985 | $5{,}5\,\%$ | $6{,}0\,\%$ |
+| 1986–1994 | $0{,}2\,\%$ | $-4{,}9\,\%$ |
+| 1995–2005 | $4{,}2\,\%$ | $4{,}9\,\%$ |
+| 2006–2014 | $3{,}0\,\%$ | $8{,}7\,\%$ |
+| 2015–2019 | $2{,}2\,\%$ | $2{,}2\,\%$ |
+
+: L'économie algérienne par époques {#tbl-rd-epoques tbl-colwidths="[36,30,34]"}
+
+Source : Banque mondiale [@WDI2026] ; moyennes simples, calculs de l'auteur. Les époques sont choisies par l'auteur.
+:::
+
+L'année 1986 est celle où le prix du pétrole s'effondre. Ce n'est pas la fin d'une vague : c'est un **coup**. Mesurons ce que l'on peut, de 1990 à 2019, avec le prix du Brent [@EIABrent].
+
+- La croissance et la variation du prix, la **même** année : corrélation de $0{,}30$. C'est peu.
+- La hausse de l'investissement et la variation du prix **deux ans plus tôt** : $0{,}48$. C'est davantage.
+
+::: {.interpretation}
+**Ce que cela apprend.** Quand le baril monte, on lance des chantiers. Ils commencent un an ou deux plus tard. Le rythme de l'Algérie semble venir moins du **bois** du cheval que des coups qu'il reçoit, et du temps que l'on met à y répondre.
+
+**Ce que cela ne dit pas.** Nous avons essayé trois délais, et nous montrons celui qui marche le mieux. C'est une façon connue de se tromper. Et vingt-sept années, c'est peu. *Macroéconomie d'une économie pétrolière*, plus loin dans la bibliothèque, reprendra la question avec de meilleurs outils.
+
+**La main de Samia.** Une économie sans vague propre n'est pas une économie calme. Elle ressemble à un champ sans irrigation : elle n'a pas de rythme à elle, elle attend la pluie.
+:::
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-rd-code}
+
+Le premier code refait le cahier de Nadia, puis les deux mesures de l'Algérie. Le second refait l'expérience des fausses vagues.
+
+```{=latex}
+\needspace{42\baselineskip}
+```
+
+### En R
+
+```{r}
+#| label: rd-village-r
+x <- c(100, 130)
+for (t in 3:9) x[t] <- 1.3 * x[t - 1] - .8 * x[t - 2]
+round(x, 1)
+
+carte <- function(a, b) {                     # où est-on sur la carte ?
+  if (a^2 + 4 * b < 0)
+    c(vague = 1, rho = sqrt(-b), periode = 2 * pi / acos(a / 2 / sqrt(-b)))
+  else c(vague = 0, racines = (a + c(1, -1) * sqrt(a^2 + 4 * b)) / 2)
+}
+round(carte(1.3, -.8), 3)
+
+d <- read.csv("../code/algerie_pib_investissement_brent.csv")
+mesurer <- function(x) {
+  n <- length(x)
+  unname(coef(lm(x[3:n] ~ x[2:(n - 1)] + x[1:(n - 2)]))[2:3])
+}
+croissance <- 100 * (d$pib[-1] / d$pib[-46] - 1)
+ecart <- 100 * resid(lm(log(pib) ~ annee, d))
+k <- mesurer(croissance); round(c(k, carte(k[1], k[2])), 3)
+k <- mesurer(ecart); round(c(k, carte(k[1], k[2])), 3)
+```
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: rd-fausses-python
+import numpy as np
+
+def mesurer(x):
+    X = np.c_[x[1:-1], x[:-2], np.ones(len(x) - 2)]
+    return np.linalg.lstsq(X, x[2:], rcond=None)[0][:2]
+
+rng, t, periodes = np.random.default_rng(1), np.arange(46), []
+for essai in range(2000):
+    g = [3.]                                  # une croissance sans vague
+    for k in range(45):
+        g.append(1.6 + .46 * g[-1] + 2.3 * rng.normal())
+    pib = np.cumsum(g)
+    a, b = mesurer(pib - np.polyval(np.polyfit(t, pib, 1), t))
+    if a * a + 4 * b < 0:                     # une vague apparaît
+        periodes.append(2 * np.pi / np.arccos(a / 2 / np.sqrt(-b)))
+print(len(periodes) / 2000, round(np.median(periodes), 1))
+
+z = rng.integers(0, 10, 100000)               # la loterie de Slutsky
+m = np.convolve(z, np.ones(10), "valid")
+print(*[round(np.corrcoef(m[:-k], m[k:])[0, 1], 2) for k in (1, 5, 10)])
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+## Synthèse {#sec-rd-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:----------------------|:-----------------------------|:---------------------|:---------------|
+| À quoi ressemble la solution ? | deux puissances, ou une vague | signe de $a^2 + 4b$ | @thm-rd-solution |
+| Qui commande à la fin ? | la plus grande racine | racines réelles | @prp-rd-dominante |
+| Revient-on ? | si l'on est dans le triangle | trois inégalités | @thm-rd-triangle |
+| Une économie fait-elle des vagues ? | si $\alpha < 4\beta/(1 + \beta)^2$ | on investit sur la hausse | @prp-rd-samuelson |
+| Le hasard fait-il des vagues ? | oui, dès qu'on l'additionne | tirages indépendants | @prp-rd-somme |
+
+: Les résultats du chapitre et leurs conditions {#tbl-rd-synthese tbl-colwidths="[29,30,23,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Avec deux années de mémoire, un système peut faire des vagues sans que rien ne le pousse.
+- L'équation $z^2 = a\,z + b$ décide de tout : le retour, la période, la hauteur.
+- Des vagues qui durent toujours, avec des droites, n'existent que sur un fil.
+- Le hasard, additionné, ondule. Une belle courbe n'est pas une preuve.
+- Retirer une droite peut fabriquer un cycle.
+:::
+
+**Retour au problème.** Karim referme le cahier. « Alors, l'année à moins $82$, ce n'était la faute de personne ? »
+
+« C'était un peu la nôtre », dit Yamina. « J'ai acheté un four quand tout montait. Et rien quand cela montait moins vite. Toi aussi. Tout le monde aussi. »
+
+Karim réfléchit. « Et si l'on avait acheté nos fours chacun son année ? »
+
+Nadia lève les yeux de son cahier. C'est une très bonne question.
+
+**Ce qui n'est pas établi.** Nous avons compté par années. Mais le café ne refroidit pas une fois par minute, et les prix ne changent pas une fois par saison. Que devient une récurrence quand le pas de temps devient tout petit ? La toile d'araignée du chapitre 1 disparaît-elle ? C'est le chapitre 3.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-rd-questions}
+
+1. Pourquoi l'accélérateur ajoute-t-il une année de mémoire ?
+2. Le village dépense la moitié de son revenu et investit $1{,}6$ fois la hausse. Quel nombre change si les familles deviennent plus économes : la période, la hauteur, ou les deux ?
+3. On lit $x_0 = 0$ et $x_1 = 0$. Que devient la suite ? Et l'économie peut-elle bouger quand même ?
+4. Un ami voit un cycle de sept ans dans les ventes de son magasin, sur douze ans de données. Que lui dire ?
+5. Quelle est la différence entre le cheval de Frisch et la loterie de Slutsky ?
+6. L'Algérie a-t-elle un cycle économique propre ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Parce qu'une **hausse** compare deux années.
+2. Les deux. La hauteur dépend de $\alpha\,\beta$, et l'angle de $\alpha\,(1 + \beta)$ aussi.
+3. Elle reste à zéro. Seul un choc venu du dehors peut la faire bouger.
+4. Qu'il n'a pas vu deux cycles entiers. Et qu'une somme de hasards ondule aussi.
+5. Le cheval a un rythme à lui, dans son bois ; les coups l'empêchent de s'arrêter. La loterie n'a aucun rythme : c'est l'**addition** qui lisse.
+6. Nos mesures n'en montrent pas. Elles ne prouvent pas non plus qu'il n'y en a pas : quarante-cinq années, c'est court.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-rd-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-rd-t1}
+## Somme et produit
+
+Montrer que la somme des racines est $a$, et leur produit $-b$. En déduire le signe des racines quand $a > 0$ et $-a^2/4 < b < 0$.
+:::
+
+**Solution.** $(z - r_1)(z - r_2) = z^2 - (r_1 + r_2)\,z + r_1\,r_2$ ; on compare avec $z^2 - a\,z - b$. Le produit est positif, donc même signe ; la somme aussi, donc elles sont toutes deux positives.
+
+::: {#exr-rd-t2}
+## Le point fixe avec une dépense
+
+La règle est $y_{t+2} = a\,y_{t+1} + b\,y_t + k$, avec $a + b \neq 1$. Trouver $y^*$, et montrer que $x_t = y_t - y^*$ suit la règle sans $k$.
+:::
+
+**Solution.** $y^*\,(1 - a - b) = k$. On soustrait $y^* = a\,y^* + b\,y^* + k$ de la règle : $k$ disparaît.
+
+::: {#exr-rd-t3}
+## La formule des lapins
+
+Avec $F_1 = F_2 = 1$, montrer que $F_t = \dfrac{r_1^t - r_2^t}{\sqrt 5}$, où $r_1$ et $r_2$ sont les racines de $z^2 = z + 1$.
+:::
+
+**Solution.** On remonte d'un pas : $F_0 = F_2 - F_1 = 0$. Donc $A + B = 0$, et $A\,(r_1 - r_2) = F_1 = 1$. Or $r_1 - r_2 = \sqrt 5$. Une formule pleine de racines carrées ne donne que des nombres entiers !
+
+::: {#exr-rd-t4}
+## Le fil du rasoir
+
+On suppose $b = -1$ et $|a| < 2$. Montrer que la suite fait des vagues dont la hauteur ne change jamais. Pour Samuelson, quelle égalité cela demande-t-il ?
+:::
+
+**Solution.** $\Delta = a^2 - 4 < 0$, et $\rho = 1$. C'est le point 3 du @thm-rd-solution. Il faut $\alpha\,\beta = 1$, exactement.
+
+::: {#exr-rd-t5}
+## L'accélérateur sur tout le revenu
+
+Les commerçants regardent la hausse du revenu, et non celle de la consommation : $x_t = c\,x_{t-1} + \beta\,(x_{t-1} - x_{t-2})$, avec $0 < c < 1$. Donner la condition de retour, et celle des vagues.
+:::
+
+**Solution.** $a = c + \beta$ et $b = -\beta$. Retour : $a + b = c < 1$, $b - a < 1$, donc il reste $\beta < 1$. Vagues : $(c + \beta)^2 < 4\,\beta$. C'est le modèle de *Macroéconomie 1* : avec $c = 0{,}6$ et $\beta = 0{,}8$, $1{,}96 < 3{,}2$, et il ondulait bien.
+
+::: {#exr-rd-t6}
+## La bosse
+
+Les racines sont réelles, avec $0 < r_2 < r_1 < 1$. Un choc arrive : $x_0 = 1$ et $x_1 = a$. Montrer que l'effet grandit d'abord si et seulement si $r_1 + r_2 > 1$. Est-ce possible à l'ordre un ?
+:::
+
+**Solution.** $x_1 > x_0$ s'écrit $a > 1$, et $a = r_1 + r_2$. À l'ordre un, l'effet est $a^t$ avec $a < 1$ : il baisse dès le début. Il faut deux années de mémoire pour qu'une politique ait son plus grand effet **plus tard**.
+
+::: {#exr-rd-t7}
+## Deux lignes au lieu d'une
+
+On pose $u_t = x_{t+1}$. Montrer que la règle devient $x_{t+1} = u_t$ et $u_{t+1} = b\,x_t + a\,u_t$. À quoi cela servira-t-il ?
+:::
+
+**Solution.** La première ligne est la définition. La seconde est la règle. Une récurrence d'ordre deux est donc **deux** grandeurs d'ordre un qui se poussent. C'est l'idée du chapitre 4, avec des matrices.
+
+::: {#exr-rd-t8}
+## L'écho de Slutsky
+
+Avec la somme $m_t$ de $n$ tirages, montrer que $m_{t+1} - m_t = z_{t+1} - z_{t+1-n}$. Que se passe-t-il $n$ pas après un très gros tirage ?
+:::
+
+**Solution.** Les tirages communs s'en vont. Quand le gros tirage **sort** de la somme, elle tombe d'un coup. Un choc a donc un écho, de signe opposé, exactement $n$ pas plus tard. L'œil y voit un cycle.
+
+::: {#exr-rd-t9}
+## Chacun son année
+
+Dans le village, une part $s$ des commerçants achète sur la hausse ; les autres achètent toujours la même chose. L'accélérateur devient $s\,\beta$. Avec $\alpha = 0{,}5$ et $\beta = 1{,}6$, pour quelles parts $s$ les vagues disparaissent-elles ?
+:::
+
+**Solution.** On note $\beta' = 1{,}6\,s$. Plus de vagues si $0{,}5\,(1 + \beta')^2 \geq 4\,\beta'$, c'est-à-dire $\beta'^2 - 6\,\beta' + 1 \geq 0$. Comme $\beta' < 1{,}6$, il faut $\beta' \leq 3 - 2\sqrt 2 = 0{,}17$, donc $s \leq 0{,}11$. Neuf commerçants sur dix doivent cesser d'acheter sur la hausse. Voilà la réponse à Karim : son idée est bonne, mais il faut presque tout le monde.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-rd-n1}
+## Deux racines
+
+$a = 0{,}5$ et $b = 0{,}24$. Trouver les racines. Revient-on ?
+:::
+
+**Solution.** $\Delta = 0{,}25 + 0{,}96 = 1{,}21$. Racines : $0{,}8$ et $-0{,}3$. Oui.
+
+::: {#exr-rd-n2}
+## Et les constantes
+
+Même règle, avec $x_0 = 2$ et $x_1 = 0{,}5$. Donner $x_t$, puis $x_2$ de deux façons.
+:::
+
+**Solution.** $A + B = 2$ et $0{,}8\,A - 0{,}3\,B = 0{,}5$ : $A = B = 1$. $x_2 = 0{,}64 + 0{,}09 = 0{,}73$. Et $0{,}5 \times 0{,}5 + 0{,}24 \times 2 = 0{,}73$.
+
+::: {#exr-rd-n3}
+## Une vague de huit ans
+
+$a = 1$ et $b = -0{,}5$, avec $x_0 = x_1 = 1$. Trouver $\rho$, $\theta$, la période, et les cinq valeurs suivantes.
+:::
+
+**Solution.** $\rho = 0{,}707$, $\cos\theta = 0{,}707$, $\theta = 45$ degrés : huit ans. $0{,}5$ ; $0$ ; $-0{,}25$ ; $-0{,}25$ ; $-0{,}125$.
+
+::: {#exr-rd-n4}
+## Un village prudent
+
+$\alpha = 0{,}8$ et $\beta = 0{,}2$. Vagues ? Retour ? Racines ?
+:::
+
+**Solution.** $4\beta/(1 + \beta)^2 = 0{,}56 < 0{,}8$ : pas de vagues. $\alpha\,\beta = 0{,}16$ : retour. $a = 0{,}96$, $b = -0{,}16$ : racines $0{,}75$ et $0{,}21$.
+
+::: {#exr-rd-n5}
+## Un village nerveux
+
+$\alpha = 0{,}6$ et $\beta = 2$. Que se passe-t-il ?
+:::
+
+**Solution.** $8/9 > 0{,}6$ : vagues. $\alpha\,\beta = 1{,}2 > 1$ : elles grandissent de $\sqrt{1{,}2} - 1 = 9{,}5\,\%$ par an. Quelque chose finira par céder.
+
+::: {#exr-rd-n6}
+## Sur la carte
+
+Placer $(1{,}2 ; -0{,}3)$, $(-0{,}5 ; 0{,}6)$ et $(0{,}4 ; -1{,}1)$. Lesquels reviennent ? Lesquels ondulent ?
+:::
+
+**Solution.** Le premier : $0{,}9 < 1$, $-1{,}5 < 1$, $b > -1$, il revient ; $-0{,}3 > -0{,}36$, sans vague. Le deuxième : $b - a = 1{,}1 > 1$, il s'éloigne, sans vague. Le troisième : $b < -1$, il s'éloigne, en vagues.
+
+::: {#exr-rd-n7}
+## Le rapport des lapins
+
+Calculer $F_{10}$, $F_{11}$ et leur rapport.
+:::
+
+**Solution.** $55$, $89$, et $1{,}618$.
+
+::: {#exr-rd-n8}
+## Une petite loterie
+
+On additionne quatre tirages. Quelle est la corrélation entre deux sommes voisines ? À deux pas ? À cinq pas ?
+:::
+
+**Solution.** $0{,}75$ ; $0{,}5$ ; $0$.
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exr-rd-n9}
+## Prévoir 2020
+
+La croissance de l'Algérie est de $1{,}4\,\%$ en 2018 et de $0{,}9\,\%$ en 2019. La règle mesurée est $g_{t+2} = 0{,}432\,g_{t+1} + 0{,}055\,g_t + 1{,}48$. Prévoir 2020. La vraie valeur est $-5{,}0\,\%$. Conclusion ?
+:::
+
+**Solution.** $0{,}39 + 0{,}08 + 1{,}48 = 1{,}9\,\%$. L'écart est de sept points : c'est le choc de 2020. Une règle décrit le bois du cheval. Elle ne prévoit pas les coups.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-rd-s1}
+## Sujet A : une ville et ses machines
+
+Dans une ville, $\alpha = 0{,}48$ et $\beta = 1{,}5$. Un festival apporte $100$, une seule fois. Avant, tout était normal.
+
+1. Écrire la récurrence des écarts.
+2. Calculer les sept années suivantes.
+3. Trouver $\rho$, $\theta$ et la période. Vérifier avec la question 2.
+4. La ville revient-elle au calme ? Quelle est la demi-vie de la hauteur ?
+5. Démontrer les deux conditions de la @prp-rd-samuelson.
+:::
+
+**Solution.**
+
+1. $a = 0{,}48 \times 2{,}5 = 1{,}2$ et $b = -0{,}72$.
+2. $120$ ; $72$ ; $0$ ; $-51{,}8$ ; $-62{,}2$ ; $-37{,}3$ ; $0$.
+3. $\rho = 0{,}849$, $\cos\theta = 0{,}707$, $\theta = 45$ degrés : huit ans. Les écarts s'annulent les années $3$ et $7$ : une demi-période les sépare.
+4. $\alpha\,\beta = 0{,}72 < 1$ : oui. $\ln 2/(-\ln 0{,}849) = 4{,}2$ ans.
+5. C'est la preuve de la @prp-rd-samuelson.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#exr-rd-s2}
+## Sujet B : commenter trois phrases
+
+(a) « Il y a eu un haut, puis un bas : il y a donc un cycle. » (b) « Nous avons retiré la tendance du PIB sur cinquante ans, et trouvé un cycle de vingt-cinq ans. » (c) « Une crise a toujours une cause, l'année même où elle arrive. »
+
+1. Discuter (a) avec la loterie de Slutsky.
+2. Discuter (b). Quelle expérience proposer à l'auteur ?
+3. Discuter (c) avec le village.
+4. Pourquoi des vagues éternelles sont-elles presque impossibles avec une règle linéaire ?
+5. Démontrer la @prp-rd-somme.
+:::
+
+**Solution.**
+
+1. Une somme de tirages au hasard monte et descend doucement. La forme ne prouve rien. Il faudrait un rythme **régulier**, et le revoir plusieurs fois.
+2. Le cycle fait la moitié de la période : c'est le piège de Nelson et Kang. Qu'il fabrique mille économies sans cycle, retire la même droite, et compte les faux cycles.
+3. L'année $5$, le village est au plus bas, à $-82$. La cause est une route construite cinq ans plus tôt, et une habitude : acheter quand les ventes montent.
+4. Il faut $b = -1$ exactement. Au-dessus, les vagues meurent ; en dessous, elles explosent. Une vraie économie ne reste pas sur un fil.
+5. C'est la preuve de la @prp-rd-somme.
