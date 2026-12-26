@@ -1,0 +1,494 @@
+## {.plain}
+
+```{=latex}
+\couverture{.6}{Les sources et leur qualité, exposé 1 sur 3}
+```
+
+## Un devoir d’une ligne
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+« De combien l'économie de l'Algérie a-t-elle grandi en 2024 ? »
+
+
+\onslide<2->
+
+Lila ouvre un site. Le FMI : \cle{3,6 \%}.
+
+
+\onslide<3->
+
+Un autre. La Banque mondiale : \cle{3,7 \%}.
+
+
+\onslide<4->
+
+Un troisième. La Banque africaine : \cle{3,9 \%}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<5->
+
+« J'étais plus tranquille avec un seul », dit Lila.
+
+
+\onslide<6->
+
+« Fais la moyenne », dit Karim.
+
+
+\onslide<7->
+
+« Non, dit Nadia. Demande-leur d'abord où ils l'ont \cle{pris}. »
+
+
+```{=latex}
+\resultat{Lequel croire, et \textbf{pourquoi} ?}
+```
+
+:::
+::::
+
+## Qui a compté ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Aucun des trois n'a compté l'économie algérienne.
+
+
+\onslide<2->
+
+Un seul endroit la compte : l'\cle{ONS}, l'Office national des statistiques, à Alger.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Celui qui calcule est le \cle{producteur}.
+
+
+\onslide<4->
+
+Ceux qui reprennent son chiffre sont des \cle{diffuseurs}.
+
+
+\onslide<5->
+
+Quand l'ONS n'a pas encore publié, les autres estiment. Puis ils remplacent leur estimation, chacun à sa date.
+
+
+```{=latex}
+\resultat{Beaucoup de portes. Une seule \textbf{cuisine}.}
+```
+
+:::
+::::
+
+## Le chemin d’un nombre
+
+```{=latex}
+\centering\vspace{3mm}
+\begin{tikzpicture}[b/.style={draw=encre,line width=1.1pt,align=center,inner sep=6pt,font=\small,text=encre}]
+  \node[b] (e) at (0,0) {enquêtes, douanes,\\ impôts, entreprises};
+  \onslide<2->{\node[b,draw=eau,text=eau,line width=1.8pt] (o) at (3.9,0) {\textbf{ONS}\\ le producteur}; \draw[->,encre,line width=1.2pt] (e)--(o);}
+  \onslide<3->{\node[b] (b) at (7.9,1.25) {Banque d'Algérie,\\ ministère des Finances}; \node[b] (f) at (7.9,-1.25) {FMI, Banque mondiale,\\ Banque africaine}; \draw[->,encre,line width=1.2pt] (o)--(b.west); \draw[->,encre,line width=1.2pt] (o)--(f.west); \draw[->,encre,line width=1.2pt] (b)--(f);}
+  \onslide<4->{\node[b] (l) at (11.6,0) {presse,\\ sites, Lila}; \draw[->,encre,line width=1.2pt] (b.east)--(l); \draw[->,encre,line width=1.2pt] (f.east)--(l);}
+\end{tikzpicture}\par\vspace{3mm}
+```
+
+\onslide<5->
+
+Lila voit trois portes. Elle croit voir trois \cle{témoins}.
+
+## Trois copies, un témoin
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Trois personnes vous racontent un accident.
+
+
+\onslide<2->
+
+Mais deux d'entre elles n'ont rien vu. Elles \cle{répètent} ce que la première leur a dit.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Combien de témoins ? \cle{Un}.
+
+
+\onslide<4->
+
+Pour les chiffres, c'est pareil. Si la source se trompe, tout le monde se trompe avec elle.
+
+
+\onslide<5->
+
+On mesure cela par un nombre entre 0 et 1 : la \cle{corrélation} des erreurs, $\rho$ (« rho »).
+
+
+```{=latex}
+\resultat{$\rho = 0$ : de vrais témoins. $\rho = 1$ : des \textbf{copies}.}
+```
+
+:::
+::::
+
+## Le théorème des témoins
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} Avec $n$ mesures, d'erreurs de variance $\sigma^2$ et de corrélation $\rho$, l'erreur de la moyenne a pour variance \[\dep{V_n = \sigma^2\,\Bigl(\rho + \frac{1 - \rho}{n}\Bigr)}\]}
+```
+
+
+:::
+::: {.column width="48%"}
+
+
+\onslide<2->
+
+Le second morceau fond quand on ajoute des sites.
+
+
+\onslide<3->
+
+Le premier ne fond \cle{jamais}.
+
+
+\onslide<4->
+
+Le nombre de vrais témoins est :
+
+
+```{=latex}
+\formule{n^* = \frac{n}{1 + (n - 1)\,\rho}}
+```
+
+
+
+```{=latex}
+\resultat{Mille copies ne valent pas \textbf{deux} témoins, si $\rho$ dépasse 0,5.}
+```
+
+:::
+::::
+
+## La preuve
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+On additionne $n$ erreurs, puis on divise par $n$.
+
+
+\onslide<2->
+
+La variance d'une somme, c'est la somme de \cle{toutes} les variances et covariances :
+
+
+```{=latex}
+\formule{n\,\sigma^2 + n(n-1)\,\rho\,\sigma^2}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+On divise par $n^2$ :
+
+
+```{=latex}
+\formule{V_n = \frac{\sigma^2}{n}\,\bigl(1 + (n-1)\,\rho\bigr)}
+```
+
+
+
+\onslide<4->
+
+C'est la formule. $\blacksquare$
+
+
+\onslide<5->
+
+Et $n^*$ vrais témoins donneraient $\sigma^2 / n^*$. On égale les deux.
+:::
+::::
+
+## Les trois sites, à la main
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Supposons une corrélation de \cle{0,9}, et une erreur d'un point par site.
+
+
+\onslide<2->
+
+Avec de vrais témoins :
+
+
+```{=latex}
+\formule{\frac{1}{\sqrt 3} = \dep{0{,}58}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Avec des copies :
+
+
+```{=latex}
+\formule{\sqrt{0{,}9 + \frac{0{,}1}{3}} = \dep{0{,}97}}
+```
+
+
+
+\onslide<4->
+
+Et le nombre de vrais témoins :
+
+
+```{=latex}
+\formule{\frac{3}{1 + 2 \times 0{,}9} = \dep{1{,}07}}
+```
+
+
+
+```{=latex}
+\resultat{La moyenne de Karim ne corrige presque \textbf{rien}.}
+```
+
+:::
+::::
+
+## Le piège de la moyenne
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La moyenne des trois sites a un autre défaut.
+
+
+\onslide<2->
+
+Elle fabrique un \cle{quatrième} chiffre.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Personne ne l'a publié. Personne ne pourra le vérifier.
+
+
+\onslide<4->
+
+Au lieu de mélanger trois copies, remontons à \cle{l'original}.
+
+
+```{=latex}
+\resultat{On ne fait pas la moyenne de trois photocopies. On cherche la \textbf{feuille}.}
+```
+
+:::
+::::
+
+## Remonter à la source
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+L'ONS publie le document n° 1067, en août 2025.
+
+
+\onslide<2->
+
+Le PIB de 2023 : \cle{33 678,7} milliards de dinars.
+
+
+\onslide<3->
+
+Celui de 2024, aux prix de 2023 : \cle{34 908,1}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<4->
+
+On divise :
+
+
+```{=latex}
+\formule{\frac{34\,908{,}1}{33\,678{,}7} = 1{,}0365}
+```
+
+
+
+\onslide<5->
+
+La croissance est de \dep{3,65 \%}.
+
+
+\onslide<6->
+
+Juste au milieu entre 3,6 et 3,7 !
+
+
+```{=latex}
+\resultat{Le FMI et la Banque mondiale disent peut-être \textbf{la même chose}.}
+```
+
+:::
+::::
+
+## Un dixième, ce n’est rien
+
+:::: {.columns .onlytextwidth}
+::: {.column width="44%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} Un écart publié d'\dep{un} dixième peut cacher un écart presque nul.}
+```
+
+
+:::
+::: {.column width="52%"}
+
+
+\onslide<2->
+
+\cle{La preuve.} Arrondir déplace un nombre d'un demi-dixième au plus. Deux arrondis : un dixième au plus.
+
+
+\onslide<3->
+
+\cle{L'exemple.} 3,649 devient 3,6. Et 3,651 devient 3,7. $\blacksquare$
+
+
+\onslide<4->
+
+Un écart d'un dixième ne mérite pas un titre de journal.
+
+
+```{=latex}
+\resultat{Et la Banque africaine ? Trois dixièmes, ce n'est \textbf{plus} un arrondi.}
+```
+
+:::
+::::
+
+## Et le troisième site ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La Banque africaine dit 3,9.
+
+
+\onslide<2->
+
+Une estimation plus ancienne, jamais remplacée ? C'est possible.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+La page ne le dit \cle{pas}.
+
+
+\onslide<4->
+
+C'est cela, le vrai défaut. Pas l'écart. Le \cle{silence} sur la date.
+
+
+\onslide<5->
+
+Alors on n'accuse pas. On écrit : « raison inconnue ».
+
+
+```{=latex}
+\resultat{Un trou avoué est une \textbf{information}.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+La croissance de 2024. Puis trois sites, avec $\rho = 0{,}9$, imités deux cent mille fois.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+100 * (34908.1/33678.7 - 1)
+set.seed(1); r <- .9; N <- 2e5
+s <- sqrt(r) * rnorm(N)
+b <- matrix(rnorm(3*N), N)
+m <- s + sqrt(1 - r) * rowMeans(b)
+round(sd(m), 2)
+round(3 / (1 + 2*r), 2)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+import numpy as np
+print(100 * (34908.1/33678.7 - 1))
+g = np.random.default_rng(1)
+r, N = .9, 200000
+s = r**.5 * g.standard_normal(N)
+b = g.standard_normal((N, 3)).mean(1)
+print((s + (1-r)**.5 * b).std())
+print(3 / (1 + 2*r))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{La croissance : \textbf{3,65}. L'erreur de la moyenne : \textbf{0,97}. Les vrais témoins : \textbf{1,07}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Un seul producteur, beaucoup de diffuseurs.
+- Trois copies font un témoin.
+- Un dixième d'écart n'est peut-être rien.
+
+En 2023, le PIB de l'Algérie a gagné 46 milliards de dollars en une annonce. D'où venaient-ils ? C'est le deuxième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Cinq sites, avec une corrélation de 0,8. Combien de vrais témoins ?
+\onslide<2->{\par\ruban{Réponse}
+$5 / (1 + 4 \times 0{,}8) = \textbf{1{,}19}$. Un peu plus d'un.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Lire l’économie algérienne par ses comptes}, chapitre 1.}}
+```
+:::
+::::
