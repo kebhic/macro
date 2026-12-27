@@ -1,0 +1,809 @@
+# L'arithmétique de la dette {#sec-ad}
+
+::: {.epigraphe}
+« Une dette peut baisser sans que personne ne la rembourse. Il suffit que tout le reste grandisse. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le pantalon de Sofiane {#ouverture-ad .unnumbered}
+
+Le pantalon de Sofiane est trop court. On voit ses chevilles.
+
+« Il a **rétréci**, dit Ouardia. Je l'avais dit : pas d'eau chaude. »
+
+« Non, dit Nadia. C'est Sofiane qui a **grandi**. »
+
+Lila sort le ruban de couture. Le pantalon a perdu un centimètre. Sofiane en a pris cinq. Tout le monde a raison, mais pas autant.
+
+Hocine montre son journal. « La dette de l'Algérie a perdu sept points en une seule année, en 2022. L'État a donc remboursé. »
+
+« Ou bien, dit Lila, c'est le pays qui a grandi. »
+
+« En un an ? De sept points ? »
+
+« Alors ce sont les **prix** », dit Karim. Il sait de quoi il parle : il change ses étiquettes tous les mois.
+
+> **Quand la dette monte ou descend, qui a poussé ? Le déficit, l'intérêt, les prix, ou la croissance ?**
+
+La réponse courte : on compte la dette en part du revenu du pays. C'est une **fraction**. Elle bouge par le haut, avec le déficit et l'intérêt. Elle bouge aussi par le bas, avec les prix et la production. On peut mesurer chaque main exactement. On découvre alors trois choses. Un vieux déficit fond avec le temps. Les prix n'allègent une dette que s'ils **surprennent**. Et couper une dépense peut, la première année, alourdir la dette.
+
+::: {.enonce titre="Le fil rouge"}
+**La dette.** Elle vaut $80\,\%$ du revenu. L'intérêt est de $5\,\%$. Le déficit, avant l'intérêt, est de $2\,\%$ du revenu.
+
+**Le pays.** Il produit $2\,\%$ de plus chaque année, et ses prix montent de $3\,\%$.
+
+Ces nombres sont **fictifs**. La @sec-ad-algerie emploie ceux de l'Algérie, de 1999 à 2025.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 1* a démontré l'équation de la dette et la condition de Domar. *Macroéconomie 3* a mesuré, pour l'Algérie, l'effet de la croissance du PIB en dinars. Mais elle mettait ensemble les prix et la production. Ici, on les sépare. Et l'on regarde qui perd quand les prix montent.
+
+**Les moyens du chapitre.** Une fraction, un logarithme, une somme géométrique.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-ad-carte donne le plan.
+
+::: {#fig-ad-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faHands\\[2pt]
+        \textbf{\ref*{sec-ad-mains} Les mains}\\ qui pousse,\\ et combien};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-ad-vieux} Le temps}\\ un vieux trou\\ fond};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faBolt\\[2pt]
+        \textbf{\ref*{sec-ad-surprise} La surprise}\\ quand les prix\\ montent};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faDollarSign\\[2pt]
+        \textbf{\ref*{sec-ad-devises} Les devises}\\ quand la monnaie\\ tombe};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faCut\\[2pt]
+        \textbf{\ref*{sec-ad-remede} Le remède}\\ couper,\\ et alourdir};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-ad-algerie} L'Algérie}\\ année par année};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-ad-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-ad-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Du pantalon de Sofiane aux comptes de l'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1786" lieu="Londres"}
+William Playfair dessine la dette de l'Angleterre comme une montagne [@Playfair1786].
+:::
+
+::: {.jalon an="1933" lieu="New Haven"}
+Irving Fisher remarque que, pendant la crise, plus on rembourse, plus on doit [@Fisher1933].
+:::
+
+::: {.jalon an="1944" lieu="Washington"}
+Evsey Domar montre que le poids d'une dette dépend d'abord de la croissance [@Domar1944].
+:::
+
+::: {.jalon an="2011" lieu="États-Unis"}
+George Hall et Thomas Sargent séparent, titre par titre, ce que l'inflation, la croissance et l'intérêt ont fait à la dette américaine [@HallSargent2011].
+:::
+
+::: {.jalon an="2024" lieu="Washington"}
+Julien Acalin et Laurence Ball refont l'histoire sans la surprise des prix. La dette d'après-guerre ne fond presque plus [@AcalinBall2024].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Quatre mains sur une fraction {#sec-ad-mains}
+
+### Le haut et le bas
+
+Une dette de $80$ milliards est lourde pour un petit pays, et légère pour un grand. On la divise donc par le revenu : $d$. Le haut de la fraction grandit avec l'intérêt $i$ et le déficit **primaire** $p$, celui d'avant l'intérêt. Le bas grandit avec la production, au taux $g$, et avec les prix, au taux $\pi$. Ensemble, le bas grandit de $\gamma$ :
+$$1 + \gamma = (1 + g)(1 + \pi) .$$
+
+La difficulté est de partager le bas. Si la production et les prix montent la même année, qui a effacé quoi ? Cela dépend de celui que l'on compte **en premier**. On voudrait une règle juste. On lui demande une seule chose : si une force agit en deux fois, sa part est la somme des deux.
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+::: {#thm-ad-mains}
+## Les quatre mains
+
+La dette va de $d$ à $d'$ en une année. On note $e$ ce qui la change sans passer par le déficit.
+
+1. On a exactement
+$$d' - d \;=\; \underbrace{p}_{\text{déficit}} + \underbrace{\frac{i\,d}{1 + \gamma}}_{\text{intérêt}} - \underbrace{\frac{\gamma\,d}{1 + \gamma}}_{\text{effacé}} + \underbrace{e}_{\text{reste}} .$$
+2. On partage le terme « effacé » selon une mesure $f$ de chaque force, continue, et telle que $f(xy) = f(x) + f(y)$. Alors $f$ est un logarithme. La part de la production est
+$$\frac{\ln (1 + g)}{\ln (1 + \gamma)} , \qquad \text{et celle des prix est} \qquad \frac{\ln (1 + \pi)}{\ln (1 + \gamma)} .$$
+:::
+
+::: {.proof}
+**Le premier point.** La dette en dinars devient $(1 + i)\,B$, plus le déficit primaire. On divise par le revenu nouveau, $(1 + \gamma)\,Y$ : $d' = \dfrac{1 + i}{1 + \gamma}\,d + p + e$. On retire $d$, et $\dfrac{1 + i}{1 + \gamma} - 1 = \dfrac{i - \gamma}{1 + \gamma}$.
+
+**Le second point.** On pose $h(u) = f(e^{u})$. Alors $h(u + v) = h(u) + h(v)$. Donc $h(n u) = n\,h(u)$ pour tout entier $n$, puis $h(q) = q\,h(1)$ pour toute fraction $q$. Comme $h$ est continue, $h(u) = u\,h(1)$ partout. Donc $f(x) = h(1) \ln x$. Les deux parts font bien $1$, car $\ln (1 + g) + \ln (1 + \pi) = \ln (1 + \gamma)$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-ad-mains}
+## Une année du fil rouge
+
+$d = 80\,\%$, $p = 2$, $i = 5\,\%$, $g = 2\,\%$, $\pi = 3\,\%$, et rien d'autre. Qui pousse, et de combien ?
+:::
+
+**Résolution.** $1 + \gamma = 1{,}02 \times 1{,}03 = 1{,}0506$. Intérêt : $80 \times 0{,}05/1{,}0506 = 3{,}81$. Effacé : $80 \times 0{,}0506/1{,}0506 = 3{,}85$. Part de la production : $0{,}0198/0{,}0494 = 40\,\%$, donc $1{,}55$. Part des prix : $2{,}31$. Total : $2 + 3{,}81 - 3{,}85 = 1{,}95$. La dette passe à $81{,}95\,\%$.
+
+**Résultat.** L'intérêt et la croissance se battent, et font match nul. Il reste le déficit : c'est lui qui fait monter la dette. Et parmi les forces qui la font descendre, les prix comptent plus que le travail des gens. C'est le cas dans beaucoup de pays. Il faut le savoir avant de féliciter un ministre.
+
+::: {.portrait nom="William Playfair" dates="1759–1823" lieux="Liff, Birmingham, Londres" initiales="WP" image="images/portraits/playfair.jpg" index="Playfair, William"}
+**Un dessinateur.** Fils d'un pasteur écossais, il apprend le dessin des machines chez James Watt. Il devient ingénieur, puis marchand, puis écrivain. Il réussit rarement en affaires.
+
+**Une idée d'enfant.** En 1786, il publie un atlas sans une seule carte. À la place, des courbes : le temps en bas, l'argent à gauche. Presque personne ne l'avait fait. Quinze ans plus tard, il invente aussi le « camembert ».
+
+**La montagne.** L'un de ses dessins montre la dette de l'Angleterre. Elle monte à chaque guerre, et ne redescend presque pas. L'œil comprend en une seconde ce qu'une page de chiffres cache.
+
+**Ce qu'il manque.** Il dessine des **livres sterling**, et non une part du revenu. Le pays grandit aussi, et la montagne ne le dit pas. Il a mesuré le pantalon, pas l'enfant.
+
+::: {.plusloin}
+Voir @Playfair1786.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un vieux déficit fond {#sec-ad-vieux}
+
+### Ce qu'il reste d'un trou
+
+Le terme « effacé » travaille chaque année, sans bruit. Que reste-t-il, aujourd'hui, d'un déficit fait il y a vingt ans ? On prend maintenant le déficit **total** $D$, intérêt compris : c'est celui que l'on lit dans les journaux.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#prp-ad-vieux}
+## La fonte
+
+Le revenu en dinars grandit de $\gamma > 0$ par an. L'année $t$, le déficit total est $D_t$, en part du revenu de cette année-là. Alors
+$$d_n = \frac{d_0}{(1 + \gamma)^{n}} + \sum_{t=1}^{n} \frac{D_t}{(1 + \gamma)^{n - t}} .$$
+Un déficit perd la **moitié** de son poids en $\ln 2/\ln (1 + \gamma)$ années. Et si $D$ ne change pas, la dette va vers
+$$d^{*} = \frac{1 + \gamma}{\gamma}\,D .$$
+:::
+
+::: {.proof}
+Avec le déficit total, $B_t = B_{t-1} + D_t\,Y_t$. La dette en dinars est donc la somme des déficits passés. On divise par $Y_n = (1 + \gamma)^{n - t}\,Y_t$. Le poids est divisé par deux quand $(1 + \gamma)^{k} = 2$. Enfin, si $D$ est constant, la somme est géométrique, de raison $1/(1 + \gamma)$, et tend vers $D\,(1 + \gamma)/\gamma$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-ad-vieux}
+## Dix points, il y a vingt ans
+
+(Le fil rouge.) $\gamma = 5{,}06\,\%$. Il y a vingt ans, une crise a coûté $10$ points de déficit. Combien en reste-t-il ? Et vers où va la dette si le déficit total est toujours de $4\,\%$ ?
+:::
+
+**Résolution.** $1{,}0506^{20} = 2{,}68$ : il reste $10/2{,}68 = 3{,}7$ points. La moitié est partie en $0{,}693/0{,}0494 = 14$ ans. Pour $D = 4$ : $d^{*} = 4 \times 1{,}0506/0{,}0506 = 83\,\%$.
+
+**Résultat.** Une grosse crise ne laisse pas une trace éternelle. Un petit déficit qui revient chaque année, si. Voilà pourquoi une dette parle surtout des dernières années. Elle a la mémoire **courte**. Et cette mémoire est encore plus courte là où les prix montent vite.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## La surprise des prix {#sec-ad-surprise}
+
+### « On n'a qu'à laisser monter les prix »
+
+Les prix effacent une partie de la dette. Alors, pourquoi ne pas les laisser monter ? Karim répond tout de suite. « Si je sais que les prix vont monter, je prête plus cher. »
+
+Tout est là. Celui qui **sait** se protège. Celui qui a déjà prêté, à un taux fixe, ne peut plus rien faire. Il attend son argent, et cet argent fond. Plus il a prêté pour longtemps, plus il perd.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#thm-ad-surprise}
+## La surprise et l'horloge
+
+L'État doit $B$, à l'intérêt fixe $i$. Chaque année, il rembourse la part $\delta$ de ce qui reste, avec $0 \leq \delta \leq 1$ : ses emprunts durent $1/\delta$ ans en moyenne. Juste après, une surprise : les prix monteront chaque année plus vite que prévu, et les nouveaux prêteurs demandent $i + x$. Alors, pour les anciens prêteurs, la dette ne vaut plus que
+$$V = \frac{i + \delta}{i + x + \delta}\,B , \qquad \text{et ils perdent la part} \qquad \boxed{\frac{x}{i + x + \delta}} .$$
+Si la hausse était **attendue**, ils ne perdent rien.
+:::
+
+::: {.proof}
+Après $k - 1$ années, il reste à rembourser $(1 - \delta)^{k-1} B$. L'année $k$, l'État verse donc $(i + \delta)(1 - \delta)^{k-1} B$. Un dinar versé dans $k$ ans vaut aujourd'hui $1/(1 + i + x)^{k}$. La somme est géométrique :
+$$V = (i + \delta)\,B \sum_{k \geq 1} \frac{(1 - \delta)^{k-1}}{(1 + i + x)^{k}} = \frac{(i + \delta)\,B}{(1 + i + x) - (1 - \delta)} .$$
+Si la hausse est attendue, le prêt est déjà fait au taux $i + x$. On remplace $i$ par $i + x$ en haut, et $V = B$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-ad-surprise}
+## Un an, dix ans, toujours
+
+(Le fil rouge.) $B = 80$ et $i = 5\,\%$. Les prix se mettent à monter de $3$ points de plus. Que perdent les prêteurs, si l'État emprunte pour un an ? pour dix ans ? pour toujours ?
+:::
+
+**Résolution.** Un an, $\delta = 1$ : $3/108 = 2{,}8\,\%$, soit $2{,}2$. Dix ans, $\delta = 0{,}1$ : $3/18 = 16{,}7\,\%$, soit $13{,}3$. Toujours, $\delta = 0$ : $3/8 = 37{,}5\,\%$, soit $30$.
+
+::: {#fig-ad-surprise fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.33cm, y=0.115cm, font=\small]
+  \draw[axe] (0,0) -- (33,0) node[below, xshift=-16mm, yshift=-4mm] {durée moyenne des emprunts, en années}; \draw[axe] (0,0) -- (0,43) node[right, xshift=1mm] {perte des prêteurs, en \%}; \foreach \x in {1,10,20,30} {\draw (\x,.5) -- (\x,-.5); \node[below] at (\x,0) {$\x$};} \foreach \y in {10,20,30} {\draw[grisA!30] (0,\y) -- (32,\y); \node[left] at (0,\y) {$\y$};}
+  \draw[grisA, dashed] (0,37.5) -- (32,37.5) node[right, text=grisA!80!black] {toujours}; \draw[rougeA, line width=1.8pt, domain=1:32, samples=60] plot (\x,{300/(8+100/\x)}); \draw[bleuA, line width=1.8pt] (0,0) -- (32,0); \node[bleuA, above] at (24,.4) {hausse attendue : rien};
+  \fill[rougeA] (1,2.78) circle (2.2pt) (10,16.67) circle (2.2pt); \node[rougeA, right] at (10.6,15.4) {dix ans : $16{,}7$};
+\end{tikzpicture}
+```
+
+Ce que perd un prêteur quand les prix montent de trois points de plus que prévu. L'intérêt était de $5\,\%$.
+
+:::
+
+**Résultat.** La même surprise prend $2$ milliards à l'un et $30$ à l'autre. Les prix n'allègent donc une dette que s'il y a **deux** choses : une surprise, et des emprunts longs. Jens Hilscher, Alon Raviv et Ricardo Reis l'ont mesuré pour les États-Unis. La dette y est courte, et les surprises durent peu. L'inflation, seule, n'y ferait presque rien [@HilscherRavivReis2022].
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {.interpretation}
+**Qui paie ?** Ce que l'État gagne, quelqu'un le perd : une banque, une caisse de retraite, un épargnant. C'est un impôt, mais personne ne l'a voté.
+
+**Et la deuxième fois ?** On ne surprend pas deux fois. Après la première, les prêteurs demandent plus, et prêtent pour moins longtemps. L'État se retrouve avec une dette courte et chère.
+
+**L'autre façon.** On peut aussi **obliger** les banques à prêter à bas prix. Carmen Reinhart et Belen Sbrancia l'appellent la « répression financière ». Après 1945, elle a beaucoup allégé les dettes des pays riches [@ReinhartSbrancia2015].
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Quand la monnaie tombe {#sec-ad-devises}
+
+### Le pantalon que l'on ne coud pas soi-même
+
+Une partie de la dette peut être en dollars. Là, plus de surprise possible : les prix du pays ne changent rien à un dollar. Et si la monnaie tombe, c'est la dette qui grandit.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-ad-devises}
+## La dette dans la monnaie des autres
+
+La part $\varphi$ de la dette est en devises. Dans l'année, les devises montent de $\varepsilon$ et les prix du pays de $\pi$. Rien d'autre ne bouge. Alors
+$$d' = \frac{1 + \varphi\,\varepsilon}{1 + \pi}\,d ,$$
+et la dette s'alourdit si, et seulement si, $\varphi > \pi/\varepsilon$.
+:::
+
+::: {.proof}
+En dinars, la part $1 - \varphi$ ne change pas, et la part $\varphi$ est multipliée par $1 + \varepsilon$. Ensemble : $1 + \varphi\,\varepsilon$. Le revenu est multiplié par $1 + \pi$. La fraction grandit si $\varphi\,\varepsilon > \pi$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-ad-devises}
+## Quarante pour cent, un matin
+
+La dette vaut $80\,\%$ du revenu. Les devises montent de $40\,\%$, et les prix de $10\,\%$. Que devient la dette, si $10\,\%$ sont en devises ? si la moitié l'est ? Où est le seuil ?
+:::
+
+**Résolution.** Un dixième : $80 \times 1{,}04/1{,}1 = 75{,}6$. La moitié : $80 \times 1{,}2/1{,}1 = 87{,}3$. Seuil : $10/40 = 25\,\%$.
+
+**Résultat.** Le même matin allège un pays et alourdit l'autre. Tout dépend d'une décision prise des années plus tôt : dans quelle monnaie emprunter. Mais beaucoup de pays n'ont pas ce choix. Personne, à l'étranger, ne veut leur prêter dans leur monnaie.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le remède qui alourdit {#sec-ad-remede}
+
+### Couper, et peser plus lourd
+
+Le ministre veut alléger la dette. Il coupe une dépense. Le haut de la fraction baisse. Mais ceux qui recevaient cet argent achètent moins, et le revenu du pays baisse aussi. Le bas de la fraction rétrécit. Qui gagne ?
+
+*Macroéconomie 1* appelle $m$ le **multiplicateur** : un dinar de dépense en moins fait perdre $m$ dinars de revenu. On note $\tau$ la part du revenu que prend l'impôt.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-ad-remede}
+## Le remède de Fisher
+
+La dette vaut $d$ fois le revenu. L'État coupe $c$ fois le revenu, avec $m c < 1$. Les prix et l'intérêt ne bougent pas. À la fin de l'année, la dette pèse **plus lourd** que sans la coupe si, et seulement si,
+$$m\,(d + \tau) > 1 .$$
+:::
+
+::: {.proof}
+Le revenu est multiplié par $1 - m c$. L'impôt perd $\tau m c$. L'État économise donc $c\,(1 - \tau m)$, et non $c$. La fraction devient $\dfrac{d - c\,(1 - \tau m)}{1 - m c}$. Elle dépasse $d$ si $d - c\,(1 - \tau m) > d - d\,m c$, donc si $d\,m > 1 - \tau m$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-ad-remede}
+## Le même remède, trois malades
+
+$d = 0{,}8$ et $\tau = 0{,}25$. L'État coupe $2\,\%$ du revenu. Que devient la dette si $m = 0{,}5$ ? si $m = 1$ ? si $m = 1{,}5$ ?
+:::
+
+**Résolution.** $m = 0{,}5$ : $(80 - 1{,}75)/0{,}99 = 79{,}0$. $m = 1$ : $(80 - 1{,}5)/0{,}98 = 80{,}1$. $m = 1{,}5$ : $(80 - 1{,}25)/0{,}97 = 81{,}2$. Le seuil est $m = 1/1{,}05 = 0{,}95$.
+
+**Résultat.** La même coupe guérit un malade et aggrave l'autre. C'est l'idée de Fisher en 1933 : quand tout le monde rembourse en même temps, le revenu fond plus vite que les dettes [@Fisher1933]. Trois précautions. Ce calcul parle de la **première** année : quand le revenu revient, l'économie reste, et la dette finit plus basse. Il dépend de $m$, qui change avec le moment : c'est tout le chapitre 4. Et il ne dit pas qu'il ne faut jamais couper. Il dit de choisir **quand**.
+
+::: {.critique titre="Compter n'est pas expliquer"}
+**Quatre mains, ou une seule ?** Le @thm-ad-mains additionne quatre nombres. Il ne dit pas qu'ils sont indépendants. Un déficit peut faire grandir le pays. Une hausse des prix peut faire monter l'intérêt.
+
+**L'erreur classique.** « Les prix ont effacé $10$ points, donc sans la hausse des prix la dette serait plus haute de $10$ points. » C'est faux, si l'intérêt aurait été plus bas sans cette hausse. Il faut un **modèle** pour dire ce qui se serait passé.
+
+**Et le reste ?** Les calculs officiels ont toujours un reste. Quand il est petit, on l'oublie. Quand il est grand, il faut le lire en premier.
+:::
+
+::: {.vivante titre="L'Amérique a-t-elle vraiment grandi hors de sa dette ?"}
+**L'histoire que l'on raconte.** En 1946, la dette américaine vaut $106\,\%$ du revenu. En 1974, $23\,\%$. On dit : le pays a grandi, et la dette a fondu toute seule.
+
+**Le calcul.** Julien Acalin et Laurence Ball refont le chemin. Ils enlèvent les excédents du budget, la surprise des prix, et les années où la banque centrale tenait les taux très bas. Alors, en 1974, la dette n'est plus à $23\,\%$. Elle est à $74\,\%$ [@AcalinBall2024].
+
+**La leçon.** La croissance seule a peu fait. Il a fallu des budgets en excédent, et des prêteurs surpris. Celui qui promet de « grandir hors de la dette » oublie qui a payé.
+
+::: {.plusloin}
+Voir @AcalinBall2024 et @HallSargent2011.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« La dette a baissé, donc on a remboursé. »** Regardez le bas de la fraction.
+
+**« L'inflation efface la dette. »** Seulement si elle surprend, et si les emprunts sont longs.
+
+**« Il suffit de couper. »** Quand le multiplicateur est fort et la dette lourde, la première année va dans le mauvais sens.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : l'Algérie, année par année {#sec-ad-algerie}
+
+### Une seule année : 2022
+
+Revenons à la question de Hocine. Les sources sont le FMI pour la dette et le déficit [@FMI2026WEO], et la Banque mondiale pour le PIB, sa production et ses prix [@WDI2026]. On emploie le déficit **total** : l'intérêt est donc déjà dedans.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-ad-2022}
+## Sept points de moins
+
+En 2022, la dette passe de $55{,}1$ à $48{,}1\,\%$ du PIB. Le déficit est de $3\,\%$. La production monte de $3{,}6\,\%$, et les prix du PIB de $22{,}9\,\%$. Qui a poussé ?
+:::
+
+**Résolution.** $1 + \gamma = 1{,}036 \times 1{,}229 = 1{,}2735$. Effacé : $55{,}1 \times 0{,}2735/1{,}2735 = 11{,}8$. Part de la production : $0{,}0354/0{,}2418 = 14{,}6\,\%$, soit $1{,}7$. Part des prix : $10{,}1$. Il reste $-7 - 3 + 11{,}8 = 1{,}8$.
+
+**Résultat.** Karim avait raison. Les **prix** ont effacé dix points, et la production moins de deux. Mais quels prix ? Pas ceux de sa boutique, qui montent de $9{,}3\,\%$. Ceux du **PIB**, où le pétrole compte beaucoup. En 2022, le baril s'envole. Le pays n'a presque pas plus produit. Il a vendu plus cher.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Vingt-six ans
+
+On refait ce calcul pour chaque année, et l'on additionne.
+
+| En points de PIB | 2000–2008 | 2009–2014 | 2015–2020 | 2021–2025 |
+|:-------------------------|-------:|-------:|-------:|-------:|
+| Déficits | $-62{,}6$ | $20{,}8$ | $58{,}4$ | $39{,}3$ |
+| Production | $-13{,}9$ | $-1{,}4$ | $0{,}8$ | $-8{,}6$ |
+| Prix | $-33{,}9$ | $-2{,}7$ | $-0{,}2$ | $-18{,}7$ |
+| Reste | $48{,}3$ | $-17{,}4$ | $-19{,}9$ | $-5{,}9$ |
+| **La dette bouge de** | $\mathbf{-62{,}1}$ | $\mathbf{-0{,}7}$ | $\mathbf{39{,}1}$ | $\mathbf{6{,}1}$ |
+
+: Qui a poussé la dette de l'Algérie ? Calculs de l'auteur, d'après @FMI2026WEO et @WDI2026 {#tbl-ad-algerie tbl-colwidths="[32,17,17,17,17]"}
+
+::: {#fig-ad-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1cm, y=0.034cm, font=\small]
+  \foreach \y in {-60,-30,30,60} {\draw[grisA!30] (0,\y) -- (12.8,\y); \node[left] at (0,\y) {$\y$};} \draw[axe] (0,-72) -- (0,74) node[right, xshift=1mm] {points de PIB}; \node[left] at (0,0) {$0$};
+  \foreach \k/\n/\a/\b/\c/\e in {0/2000--2008/-62.6/-13.9/-33.9/48.3,1/2009--2014/20.8/-1.4/-2.7/-17.4,2/2015--2020/58.4/.8/-.2/-19.9,3/2021--2025/39.3/-8.6/-18.7/-5.9} {
+    \fill[rougeA!80] ({.45+3.1*\k},0) rectangle ++(.55,\a); \fill[vertA!80] ({1.05+3.1*\k},0) rectangle ++(.55,\b); \fill[orA!85] ({1.65+3.1*\k},0) rectangle ++(.55,\c); \fill[grisA!70] ({2.25+3.1*\k},0) rectangle ++(.55,\e); \node[below] at ({1.62+3.1*\k},-74) {\n};}
+  \draw (0,0) -- (12.8,0);
+  \foreach \x/\c/\t in {.6/rougeA!80/déficits,3.4/vertA!80/production,6.6/orA!85/prix,8.9/grisA!70/reste} {\fill[\c] (\x,-108) rectangle ++(.35,9); \node[right] at (\x+.4,-103.5) {\t};}
+\end{tikzpicture}
+```
+
+Les quatre mains sur la dette de l'Algérie, par époque. Au-dessus de zéro, la main alourdit la dette.
+
+:::
+
+::: {.donnees titre="Ce que les quatre colonnes racontent"}
+**2000 à 2008.** Tout tire vers le bas. Les prix du PIB, poussés par le pétrole, effacent deux fois et demie plus que la production. Le reste est grand et positif : l'argent des excédents va aussi dans le fonds du chapitre 1.
+
+**2009 à 2020.** Les déficits font $79$ points. La production et les prix n'en effacent que $3{,}5$. Pourquoi si peu ? Parce que la dette était petite. On ne peut pas faire fondre ce que l'on n'a pas.
+
+**2021 à 2025.** La dette est lourde, et la fonte recommence. Mais presque tout vient de deux années, 2021 et 2022 : les prix y effacent $16{,}3$ points sur $18{,}7$.
+
+**Et depuis ?** De 2023 à 2025, les prix des familles montent de $15\,\%$. Ceux du PIB, de $5\,\%$ seulement. La vie est plus chère, et la dette n'en profite pas.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Trois questions pour aujourd'hui
+
+**Combien pèsent les vieux déficits ?** La dette en dinars est la somme des déficits passés, plus le reste. Les deux dernières années, 2024 et 2025, font ensemble $9\,021$ milliards de déficit. La dette totale est de $19\,681$. Deux ans pèsent donc autant que **$46\,\%$** de toute la dette. La @prp-ad-vieux le disait : une dette parle surtout d'hier.
+
+**Quelle croissance faudrait-il ?** Avec un déficit total de $10{,}5\,\%$ du PIB, la dette ne reste à $52{,}1\,\%$ que si $\gamma/(1 + \gamma) = 10{,}5/52{,}1$, donc $\gamma = 25\,\%$. Il faudrait une année 2022 **chaque** année. Si $\gamma$ n'est que de $5{,}5\,\%$, la dette va vers $10{,}5 \times 1{,}055/0{,}055 = 201\,\%$ du PIB. Et la moitié du chemin est faite en treize ans.
+
+**Le dinar peut-il alourdir la dette ?** Presque pas. À la fin de 2024, toute la dette extérieure du pays, privée et publique, est de $6{,}9$ milliards de dollars, soit $2{,}6\,\%$ du PIB [@WDI2026]. Même si l'État devait tout, $\varphi$ ne dépasserait pas $6\,\%$. C'est une vraie protection. Elle a été payée au temps du pétrole cher.
+
+**Prudence.** Trois chiffres manquent pour finir ce calcul. L'intérêt payé chaque année, pour séparer le déficit en deux. L'échéancier de la dette, sans lequel le @thm-ad-surprise ne peut pas servir. Et le multiplicateur : avec $d = 0{,}52$ et des recettes de $26\,\%$ du PIB, il faudrait $m > 1{,}28$ pour qu'une coupe alourdisse la dette la première année. Le chapitre 4 dira si c'est possible.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-ad-code}
+
+Le premier code sépare les quatre mains, puis paie un prêteur année par année. Le second refait le tableau de l'Algérie.
+
+### En R
+
+```{r}
+#| label: ad-mains-r
+mains <- function(d, p, i, g, pi) {
+  G <- (1 + g) * (1 + pi)
+  efface <- d * (1 - 1 / G)
+  part <- log(1 + g) / log(G)
+  c(deficit = p, interet = i * d / G,
+    production = -efface * part, prix = -efface * (1 - part)) }
+m <- mains(80, 2, 0.05, 0.02, 0.03)
+round(c(m, total = sum(m)), 2)
+
+# si l'on coupe l'année en deux, chaque part se coupe aussi
+log(1.02) / log(1.0506); 2 * log(sqrt(1.02)) / log(1.0506)
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: ad-surprise-r
+# le prêteur : on additionne ce qu'il reçoit, sans formule
+perte <- function(delta, i = 0.05, x = 0.03, n = 3000) {
+  k <- 1:n
+  recu <- (i + delta) * (1 - delta)^(k - 1)
+  1 - sum(recu / (1 + i + x)^k) }
+round(100 * sapply(c(1, 0.1, 0), perte), 1)
+
+m <- c(0.5, 1, 1.5)                       # le remède
+round((80 - 2 * (1 - 0.25 * m)) / (1 - 0.02 * m), 1)
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: ad-algerie-python
+import csv
+from math import log
+f = "../code/algerie_quatre_mains_1999_2025.csv"
+A = {int(r["annee"]): r for r in csv.DictReader(open(f))}
+v = lambda t, c: float(A[t][c])
+
+def mains(t):
+    d, G = v(t-1, "dette"), v(t, "pib") / v(t-1, "pib")
+    efface = d * (1 - 1 / G)
+    part = log(1 + v(t, "volume") / 100) / log(G)
+    m = [-v(t, "solde"), -efface * part, -efface * (1 - part)]
+    return m + [v(t, "dette") - d - sum(m)]
+
+print("période     déficits  produc.   prix   reste   total")
+for a, b in ((2022, 2022), (2000, 2008), (2009, 2014),
+             (2015, 2020), (2021, 2025)):
+    s = [sum(x) for x in zip(*(mains(t) for t in range(a, b+1)))]
+    print(a, "-", b, *(f"{x:7.1f}" for x in s + [sum(s)]))
+D, d = 10.5, 52.1
+print("croissance nécessaire :", round(100 * D / (d - D)), "%")
+print("dette limite :", round(D * 1.055 / 0.055), "% du PIB")
+```
+
+**Lecture.** R retrouve les quatre mains du fil rouge, et les trois pertes sans la formule : $2{,}8$, $16{,}7$ et $37{,}5\,\%$. La coupe d'un an en deux ne change pas la part : c'est le @thm-ad-mains. Python redonne chaque colonne du tableau.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-ad-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:------------------------|:----------------------------|:---------------------|:---------------|
+| Qui pousse ? | quatre mains, parts en logarithmes | aucune | @thm-ad-mains |
+| Que devient un vieux déficit ? | divisé par $(1 + \gamma)^{n}$ | le revenu grandit | @prp-ad-vieux |
+| Que prend une hausse des prix ? | la part $x/(i + x + \delta)$ | une surprise | @thm-ad-surprise |
+| Et si la monnaie tombe ? | plus lourd si $\varphi > \pi/\varepsilon$ | dette en devises | @prp-ad-devises |
+| Couper allège-t-il ? | non, si $m (d + \tau) > 1$ | la première année | @prp-ad-remede |
+
+: Les résultats du chapitre et leurs conditions {#tbl-ad-synthese tbl-colwidths="[25,31,26,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- La dette est une fraction. Regardez le haut **et** le bas.
+- Un vieux déficit fond. Un petit déficit répété reste.
+- Les prix n'allègent une dette que par surprise, et si elle est longue.
+- Couper peut alourdir la dette la première année.
+- En Algérie, en 2022, ce sont les prix du pétrole qui ont effacé la dette. Pas un remboursement.
+:::
+
+**Retour au problème.** Nadia a décousu l'ourlet. Le pantalon a retrouvé trois centimètres.
+
+« Voilà, dit-elle. Personne n'a grandi, personne n'a rétréci. Et pourtant, il est plus long. »
+
+Lila note dans son cahier : « Il y a donc un **reste**. »
+
+Hocine relit son journal. « Alors, en 2022, l'État n'a rien remboursé ? »
+
+« Rien, dit Karim. Le baril a grandi à sa place. »
+
+Sofiane regarde ses chevilles. « Et quand le baril rétrécit ? »
+
+Personne ne répond.
+
+**Ce qui n'est pas établi.** On sait maintenant **compter**. On ne sait pas ce que les gens font quand l'État emprunte. On a supposé qu'ils ne changeaient rien. Et s'ils économisaient, parce qu'ils attendent l'impôt de demain ? Alors emprunter ou lever l'impôt serait la même chose. C'est l'idée la plus étrange du livre, et le sujet du chapitre 3.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-ad-questions}
+
+1. La dette d'un pays passe de $60$ à $55\,\%$ du revenu, et son budget est en déficit. Est-ce possible ?
+2. Pourquoi partager la croissance avec des logarithmes, et non en comptant d'abord la production ?
+3. Un pays emprunte seulement pour trois mois. Peut-il alléger sa dette en laissant monter les prix ?
+4. Qui paie, quand l'inflation allège la dette ?
+5. La monnaie tombe de moitié. Quels pays s'en sortent bien ?
+6. En Algérie, les prix des familles montent de $15\,\%$ entre 2023 et 2025. Pourquoi la dette n'en a-t-elle presque pas profité ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Oui. Il suffit que le revenu grandisse assez vite.
+2. L'ordre change le résultat. Avec les logarithmes, l'ordre ne compte plus.
+3. Presque pas. Tous les trois mois, les prêteurs demandent le nouveau taux.
+4. Ceux qui avaient prêté à taux fixe, pour longtemps.
+5. Ceux qui doivent dans leur propre monnaie.
+6. La dette se compare au PIB. Les prix du PIB suivent aussi le pétrole, qui n'a pas monté.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-ad-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-ad-t1}
+## Qui passe le premier ?
+
+On compte d'abord la production, puis les prix. Montrer que la production efface $\dfrac{g}{1 + g}\,d$. Si l'on compte dans l'autre ordre, elle efface moins. De combien ?
+:::
+
+**Solution.** Avec la production seule, la dette devient $d/(1 + g)$ : elle perd $g\,d/(1 + g)$. Dans l'autre ordre, elle perd $\dfrac{g}{(1 + g)(1 + \pi)}\,d$. L'écart est $\dfrac{g\,\pi}{(1 + g)(1 + \pi)}\,d$.
+
+::: {#exr-ad-t2}
+## De petits taux
+
+Montrer que, si $g$ et $\pi$ sont petits, la production efface environ $g\,d$ et les prix $\pi\,d$.
+:::
+
+**Solution.** $\ln (1 + g) \approx g$ et $\ln (1 + \gamma) \approx \gamma$. Le terme effacé est environ $\gamma\,d$, et la part de la production $g/\gamma$. Le produit est $g\,d$. Pour l'Algérie de 2022, cette règle rapide se trompe de plusieurs points.
+
+::: {#exr-ad-t3}
+## La moitié du chemin
+
+Le déficit total est constant. Montrer que l'écart entre la dette et $d^{*}$ est divisé par $1 + \gamma$ chaque année.
+:::
+
+**Solution.** $d_{t} = d_{t-1}/(1 + \gamma) + D$ et $d^{*} = d^{*}/(1 + \gamma) + D$. On soustrait.
+
+::: {#exr-ad-t4}
+## La durée d'une dette
+
+Chaque année, on rembourse la part $\delta$ de ce qui reste. Montrer que chaque dinar emprunté reste, en moyenne, $1/\delta$ ans.
+:::
+
+**Solution.** Un dinar est rendu l'année $k$ avec la part $\delta (1 - \delta)^{k-1}$. La moyenne $\sum k\,\delta (1 - \delta)^{k-1}$ vaut $\delta/\delta^2 = 1/\delta$.
+
+::: {#exr-ad-t5}
+## Une seule mauvaise année
+
+Les prix montent de $x$ de plus pendant **une** année, puis tout redevient normal. Montrer que tous les prêteurs perdent la même part, quelle que soit la durée.
+:::
+
+**Solution.** Seule la première année change de taux. Chaque versement est divisé par $1 + i + x$ au lieu de $1 + i$, une seule fois. La valeur est multipliée par $\dfrac{1 + i}{1 + i + x}$, et la perte est $\dfrac{x}{1 + i + x}$. La durée ne compte que si la surprise **dure**.
+
+::: {#exr-ad-t6}
+## Le change qui suit les prix
+
+Les devises montent exactement comme les prix : $\varepsilon = \pi$. Montrer que les prix n'allègent que la part en monnaie du pays.
+:::
+
+**Solution.** $\dfrac{1 + \varphi \pi}{1 + \pi} - 1 = -(1 - \varphi)\,\dfrac{\pi}{1 + \pi}$.
+
+::: {#exr-ad-t7}
+## Après la pluie
+
+Dans la @prp-ad-remede, le revenu revient l'année d'après à son niveau d'avant, et la coupe a été faite une seule fois. Montrer que la dette est alors plus basse, si $\tau m < 1$.
+:::
+
+**Solution.** En dinars, la dette a baissé de $c\,(1 - \tau m)$ fois le revenu. Si le revenu revient, la fraction vaut $d - c\,(1 - \tau m) < d$.
+
+::: {#exr-ad-t8}
+## Le taux monte lentement
+
+L'intérêt du marché passe de $i$ à $i + x$ et y reste. La dette ne change pas de taille, et l'État renouvelle chaque année la part $\delta$. Quel est l'intérêt moyen après $n$ années ?
+:::
+
+**Solution.** Il reste $(1 - \delta)^{n}$ d'anciens prêts. L'intérêt moyen est $i + x\,[1 - (1 - \delta)^{n}]$. Avec $\delta = 0{,}1$, la moitié du choc arrive en $6{,}6$ ans. Une dette longue donne du temps.
+
+::: {#exr-ad-t9}
+## Que choisir : long ou court ?
+
+Un pays a l'habitude des surprises, et les prêteurs le savent. Ils demandent $s$ points de plus pour prêter longtemps. Montrer qu'une dette longue ne vaut la peine que si la surprise moyenne attendue par l'État dépasse $s$.
+:::
+
+**Solution.** Avec une dette longue, l'État paie $i + s$, et les prix lui rendent en moyenne la surprise $\bar{x}$. Il paie donc $i + s - \bar{x}$, contre $i$ pour une dette courte. Il faut $\bar{x} > s$. Mais si les prêteurs voient juste, $s = \bar{x}$ : personne ne gagne, en moyenne.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-ad-n1}
+## Quatre mains
+
+$d = 60$, $p = 1$, $i = 3\,\%$, $g = 1\,\%$, $\pi = 4\,\%$. Trouver les quatre forces et le total.
+:::
+
+**Solution.** $1 + \gamma = 1{,}0504$. Déficit $1$, intérêt $1{,}71$, production $-0{,}58$, prix $-2{,}30$. Total : $-0{,}17$.
+
+::: {#exr-ad-n2}
+## Quinze ans plus tard
+
+Un déficit de $10$ points a été fait il y a quinze ans. Le revenu a grandi de $7\,\%$ par an. Qu'en reste-t-il ?
+:::
+
+**Solution.** $10/1{,}07^{15} = 3{,}6$ points.
+
+::: {#exr-ad-n3}
+## Vers où ?
+
+Le déficit total est de $3\,\%$, et le revenu grandit de $5\,\%$. Vers où va la dette ? En combien d'années fait-elle la moitié du chemin ?
+:::
+
+**Solution.** $3 \times 1{,}05/0{,}05 = 63\,\%$. $\ln 2/\ln 1{,}05 = 14$ ans.
+
+::: {#exr-ad-n4}
+## Quatre ans, ou vingt
+
+$i = 4\,\%$ et $x = 2$ points. Que perdent les prêteurs si la dette dure quatre ans ? vingt ans ?
+:::
+
+**Solution.** $2/(6 + 25) = 6{,}5\,\%$. $2/(6 + 5) = 18{,}2\,\%$.
+
+::: {#exr-ad-n5}
+## Un tiers en dollars, ou presque
+
+$d = 60$, $\varphi = 30\,\%$, $\varepsilon = 50\,\%$, $\pi = 10\,\%$. Que devient la dette ? Quel est le seuil ?
+:::
+
+**Solution.** $60 \times 1{,}15/1{,}1 = 62{,}7$. Seuil : $20\,\%$.
+
+::: {#exr-ad-n6}
+## Un pays très endetté
+
+$d = 1{,}2$ et $\tau = 0{,}3$. À partir de quel multiplicateur une coupe alourdit-elle la dette ? Que devient-elle avec $m = 1$ et une coupe de $1\,\%$ ?
+:::
+
+**Solution.** $m > 1/1{,}5 = 0{,}67$. $(120 - 0{,}7)/0{,}99 = 120{,}5$.
+
+::: {#exr-ad-n7}
+## Couper en Algérie
+
+$d = 0{,}521$ et $\tau = 0{,}26$. On suppose $m = 0{,}8$ et une coupe de $2\,\%$ du PIB. Que devient la dette la première année ?
+:::
+
+**Solution.** $52{,}1 - 2 \times 0{,}792 = 50{,}5$, divisé par $0{,}984$ : $51{,}3$. On coupe deux points, et la dette n'en perd que $0{,}8$.
+
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-ad-n8}
+## Moins de déficit
+
+La dette algérienne est de $52{,}1\,\%$. Le déficit total tombe à $5{,}5\,\%$ du PIB. Quelle croissance du PIB en dinars garde la dette immobile ?
+:::
+
+**Solution.** $5{,}5/(52{,}1 - 5{,}5) = 11{,}8\,\%$. C'est encore beaucoup.
+
+::: {#exr-ad-n9}
+## L'année 2020
+
+La dette passe de $40{,}9$ à $46\,\%$ du PIB. Le déficit est de $10{,}5\,\%$. La production baisse de $5\,\%$, et les prix du PIB de $4{,}7\,\%$. Trouver les trois autres mains.
+:::
+
+**Solution.** $1 + \gamma = 0{,}9052$. « Effacé » : $40{,}9 \times (1 - 1/0{,}9052) = -4{,}3$ : la dette **gonfle**. Production : $2{,}2$. Prix : $2{,}1$. Reste : $5{,}1 - 10{,}5 - 4{,}3 = -9{,}7$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-ad-s1}
+## Sujet A : le ministre et les prix
+
+Une dette de $80\,\%$ du revenu, à $5\,\%$, dure cinq ans en moyenne. Un conseiller propose de laisser les prix monter de $4$ points de plus, sans prévenir.
+
+1. Combien l'État gagne-t-il, en points de revenu ?
+2. Même question si tout le monde l'a appris avant de prêter.
+3. Après la surprise, les prêteurs ont peur. Ils demandent un point de plus, pour toujours, sur toute la dette. En combien d'années le gain est-il mangé, une fois la dette renouvelée ?
+4. La moitié des titres est chez les banques publiques et les caisses de retraite. Qu'est-ce que cela change ?
+:::
+
+**Solution.** (1) $\delta = 0{,}2$ : $4/(5 + 4 + 20) = 13{,}8\,\%$, soit $11$ points. (2) Rien. (3) Un point sur $80$ coûte $0{,}8$ par an : $11/0{,}8 = 14$ ans. (4) L'État prend d'une main ce qu'il devra rendre de l'autre : il faudra aider ces banques et ces caisses. Le vrai gain est plus petit.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#exr-ad-s2}
+## Sujet B : commenter quatre phrases
+
+1. « En 2022, l'Algérie a remboursé sept points de sa dette. »
+2. « La croissance réglera le problème. »
+3. « Un pays endetté doit couper tout de suite. »
+4. « Les prix ont effacé dix points, donc l'inflation est bonne pour le pays. »
+:::
+
+**Solution.** (1) Non. Son budget était en déficit. Les prix du PIB ont effacé dix points. (2) Pas avec un déficit de $10{,}5\,\%$ : il faudrait $25\,\%$ de croissance en dinars, chaque année. L'histoire américaine le confirme. (3) Cela dépend du multiplicateur et de la dette. La première année peut aller dans le mauvais sens. (4) Ces prix étaient ceux du pétrole vendu. Et une hausse des prix qui allège une dette prend l'argent à quelqu'un.
