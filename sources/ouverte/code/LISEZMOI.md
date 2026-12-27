@@ -10,3 +10,7 @@
 
 - `algerie_dette_exterieure_1980_2024.csv` : dette extérieure totale (DT.DOD.DECT.CD) et PIB (NY.GDP.MKTP.CD) en milliards de dollars, prix officiel du dollar, indice des prix (2010 = 100). Banque mondiale.
 - `algerie_monnaie_coffre_2002_2025.csv` : monnaie au sens large en milliards de dinars (FM.LBL.BMNY.CN), réserves hors or en milliards de dollars, prix officiel du dollar. Banque mondiale.
+- `algerie_euro_rue_banque_2017_2024.csv` : prix de l'euro en dinars, moyenne de l'année. `rue` : Square Algérie (médianes de prix publiés sur un forum, https://squarealgerie.com/historique). `banque` : Banque mondiale (dollar officiel et euro en dollars).
+- `algerie_euro_rue_2025_2026.csv` : relevés de presse du prix de vente de l'euro au square Port-Saïd, avec la source de chaque ligne.
+
+`python3 verif_ch04.py` refait les nombres du chapitre 4.

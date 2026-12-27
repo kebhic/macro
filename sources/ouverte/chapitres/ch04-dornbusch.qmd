@@ -1,0 +1,853 @@
+# La surréaction de Dornbusch {#sec-db}
+
+::: {.epigraphe}
+« Quand un seul peut courir, il court aussi pour les autres. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le chien et le vieil homme {#ouverture-db .unnumbered}
+
+Chaque matin, Da Arezki va au café. Il marche lentement, avec sa canne. Son chien connaît le chemin.
+
+Ce matin, le café a déménagé. Il est maintenant cent mètres plus loin. Da Arezki le dit à son chien, en lui montrant du doigt.
+
+Le chien part comme une flèche. Il arrive au nouveau café. Il ne s'arrête pas. Il va cent mètres **plus loin**, se retourne, et revient doucement, au pas du vieil homme.
+
+Lila rit. « Il est bête, ton chien. Il a dépassé la porte ! »
+
+« Non, dit Da Arezki. Il sait où est la porte. Mais il a une laisse. »
+
+Hocine lève les yeux de son journal. « Tiens. Le dollar a encore sauté. Et mon café n'a pas bougé. »
+
+> **Pourquoi le change bouge-t-il plus que tout le reste ? Et pourquoi va-t-il trop loin, avant de revenir ?**
+
+La réponse courte : parce que les étiquettes sont **lentes**. Quand la monnaie augmente, tout devrait monter en même temps. Mais Karim ne change ses prix que deux fois par an. Le change, lui, bouge à chaque seconde. Alors il fait le travail de tous les autres, et il dépasse le but. Ce chapitre le démontre, et dit de combien. Puis il regarde ce que disent les faits, qui sont moins sages que le chien. Enfin, il va au square Port-Saïd, en novembre 2025, le mois où l'euro a sauté à $292$ dinars.
+
+::: {.enonce titre="Le fil rouge"}
+**Le départ.** La monnaie, les prix et le dollar valent tous $100$. Le taux d'intérêt est de $6\,\%$, ici et dans le monde. L'argent circule librement.
+
+**Le matin.** La banque centrale augmente la monnaie de $10\,\%$, pour toujours. Tout le monde le sait.
+
+**Les gens.** Quand le taux baisse d'un point, ils gardent $2\,\%$ de monnaie en plus : $\eta = 2$.
+
+**Les étiquettes.** Chaque année, la moitié du chemin est faite : $\lambda = 0{,}5$.
+
+Ces nombres sont **fictifs**. La @sec-db-algerie emploie ceux de l'Algérie, de 2003 à 2026.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 2*, au chapitre 6, a donné deux règles. À long terme, si la monnaie augmente de $10\,\%$, les prix et le dollar montent de $10\,\%$. Et à chaque instant, si l'argent circule, deux placements rapportent autant : un taux plus bas doit être payé par une monnaie qui **remonte**. Un exercice du même chapitre a déjà montré un dollar qui dépasse son but. Ici, on demande : de combien ? pendant combien de temps ? et est-ce vrai ?
+
+**Les moyens du chapitre.** Une somme d'intérêts, une suite géométrique, une équation du second degré.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés. On compte partout en **pour cent**, et l'on additionne les petits pour cent, comme avec des logarithmes.
+
+La @fig-db-carte donne le plan.
+
+::: {#fig-db-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faShoePrints\\[2pt]
+        \textbf{\ref*{sec-db-lent} Deux vitesses}\\ le change court,\\ l'étiquette marche};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faRocket\\[2pt]
+        \textbf{\ref*{sec-db-saut} Le saut}\\ trop loin,\\ et exprès};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faStopwatch\\[2pt]
+        \textbf{\ref*{sec-db-vitesse} La vitesse}\\ combien\\ de temps ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faSearch\\[2pt]
+        \textbf{\ref*{sec-db-faits} Les faits}\\ le chien\\ est en retard};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faComments\\[2pt]
+        \textbf{\ref*{sec-db-rumeur} La rumeur}\\ sauter avant\\ la nouvelle};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-db-algerie} L'Algérie}\\ l'euro à 292};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-db-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-db-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Du chien de Da Arezki au square Port-Saïd.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1973" lieu="Le monde"}
+Les grandes monnaies flottent. Friedman avait promis un change calme. Il est tout sauf calme.
+:::
+
+::: {.jalon an="1976" lieu="Cambridge, États-Unis"}
+Rudiger Dornbusch explique ce désordre avec des gens parfaitement raisonnables [@Dornbusch1976].
+:::
+
+::: {.jalon an="1995" lieu="Chicago"}
+Martin Eichenbaum et Charles Evans regardent les données. Le change ne saute pas d'un coup : il continue de bouger longtemps [@EichenbaumEvans1995].
+:::
+
+::: {.jalon an="2002" lieu="Washington"}
+Vingt-cinq ans après, Kenneth Rogoff fait le bilan du modèle, devant son auteur [@Rogoff2002].
+:::
+
+::: {.jalon an="2024" lieu="Tübingen, Saint-Gall"}
+Une nouvelle explication du retard : les gens ne savent pas tout de suite ce que la banque centrale a fait [@MullerWolfHettig2024].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un prix rapide, un prix lent {#sec-db-lent}
+
+### Le prix de demain est déjà dans celui d'aujourd'hui
+
+Un menu imprimé coûte cher à refaire. Un client fidèle n'aime pas les surprises. Alors les étiquettes attendent. Aux États-Unis, Emi Nakamura et Jón Steinsson ont suivi des milliers de prix. Hors soldes, un prix typique tient de huit à onze mois [@NakamuraSteinsson2008].
+
+Le change n'a pas d'étiquette. Mais il a une **mémoire du futur**. Si demain le dollar doit valoir moins, personne ne veut le garder aujourd'hui, sauf si le taux du pays est plus bas pour compenser. *Macroéconomie 2* l'a écrit pour une année. Écrivons-le pour toutes.
+
+On note $e_t$ le dollar, en pour cent du départ, et $\bar e$ le niveau où il finira. On note $g_t = i^{*} - i_t$ l'écart des taux : de combien le taux du pays est **sous** celui du monde.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-db-escalier}
+## L'escalier des intérêts
+
+Les deux placements rapportent autant chaque année, et le change finit à $\bar e$. Alors
+$$e_t - \bar e = g_t + g_{t+1} + g_{t+2} + \cdots$$
+Le dollar d'aujourd'hui dépasse son but de la **somme** de tous les écarts de taux à venir.
+:::
+
+::: {.proof}
+Rapporter autant : $i_t = i^{*} + (e_{t+1} - e_t)$, donc $e_t - e_{t+1} = g_t$. On écrit cette égalité pour $t$, $t + 1$, $t + 2$, et l'on additionne. À gauche, tout s'en va deux par deux, sauf le premier et le dernier. Le dernier est $\bar e$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-db-escalier}
+## Trois ans de taux bas
+
+La banque centrale annonce des taux plus bas que ceux du monde, de $3$ points la première année, $2$ la deuxième, $1$ la troisième. Après, tout redevient normal. Le niveau final du dollar ne change pas. Que fait le dollar ce matin ?
+:::
+
+**Résolution.** $3 + 2 + 1 = 6$. Il saute de $6\,\%$ ce matin. Puis il redescend de $3$, de $2$ et de $1$.
+
+**Résultat.** Le dollar doit **baisser** pendant trois ans, pour payer ceux qui acceptent un taux plus faible. Et pour pouvoir baisser, il doit d'abord être monté. Il saute donc le premier jour, et le reste est une descente. Un taux qui bouge un peu, mais longtemps, déplace beaucoup le change.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Trop loin, et exprès {#sec-db-saut}
+
+### Quelqu'un doit prendre la monnaie
+
+Un matin, il y a $10\,\%$ de monnaie en plus. Que vont en faire les gens ? Si les prix montaient tout de suite de $10\,\%$, ils en auraient besoin pour leurs courses. Mais les étiquettes n'ont pas bougé. Ils ont donc trop de billets. Pour qu'ils acceptent de les garder, il faut que placer son argent rapporte **moins**. Le taux baisse.
+
+Un taux plus bas que celui du monde ? D'après la @prp-db-escalier, le dollar doit alors commencer au-dessus de son but. C'est tout.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-db-saut}
+## La surréaction de Dornbusch
+
+La monnaie augmente de $\mu$ pour cent, pour toujours. Les gens gardent $\eta$ pour cent de monnaie en plus quand le taux baisse d'un point. Les prix font chaque année la part $\lambda$ du chemin qui reste. L'argent circule librement, et tout le monde a compris. Alors, le premier jour, le dollar saute de
+$$\mu \left(1 + \frac{1}{\eta \lambda}\right) ,$$
+**plus** que son but, qui est $\mu$. Ensuite, il redescend : l'année $t$, il reste au-dessus du but la part $(1 - \lambda)^{t}$ de l'excès.
+:::
+
+::: {.proof}
+À la fin, les prix et le dollar ont monté de $\mu$ : c'est le long terme. L'année $t$, il manque encore $x_t = \mu (1 - \lambda)^{t}$ aux prix. Les gens ont donc $x_t$ pour cent de monnaie de trop. Pour qu'ils la gardent, le taux doit être plus bas de $g_t = x_t/\eta$.
+
+D'après la @prp-db-escalier, l'excès du dollar est
+$$e_t - \bar e = \sum_{k \geq 0} \frac{\mu (1 - \lambda)^{t + k}}{\eta} = \frac{\mu (1 - \lambda)^{t}}{\eta \lambda} .$$
+Pour $t = 0$, il vaut $\mu/(\eta \lambda)$. On ajoute le but, $\mu$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-db-saut}
+## Dix pour cent de billets
+
+(Le fil rouge.) $\mu = 10$, $\eta = 2$ et $\lambda = 0{,}5$. De combien saute le dollar ? Que fait le taux ? Suivre trois années.
+:::
+
+**Résolution.** $\eta \lambda = 1$. Saut : $10 \times 2 = 20$. Le premier jour, le taux baisse de $10/2 = 5$ points.
+
+| Année | $0$ | $1$ | $2$ | $3$ | à la fin |
+|:----------------|---:|---:|---:|---:|---:|
+| Les prix | $100$ | $105$ | $107{,}5$ | $108{,}8$ | $110$ |
+| Le taux, en % | $1$ | $3{,}5$ | $4{,}8$ | $5{,}4$ | $6$ |
+| Le dollar | $120$ | $115$ | $112{,}5$ | $111{,}3$ | $110$ |
+
+: Trois prix, trois vitesses {#tbl-db-fil tbl-colwidths="[30,14,14,14,14,14]"}
+
+**Résultat.** Le but est $110$. Le dollar va d'abord à $120$ (@fig-db-saut). Puis il descend pendant que les prix montent, et ils se retrouvent. Le chien a dépassé la porte, et il attend le vieil homme. Il n'est pas fou. Il est le seul à pouvoir courir.
+
+::: {#fig-db-saut fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.25cm, y=0.155cm, font=\small]
+  \draw[axe] (-1.2,98) -- (7.3,98) node[right] {année}; \draw[axe] (-1.2,98) -- (-1.2,122.5); \foreach \v in {100,105,110,115,120} {\node[left] at (-1.2,\v) {$\v$}; \draw[grisA!25] (-1.2,\v) -- (7,\v);} \foreach \x in {0,1,...,6} \node[below] at (\x,98) {$\x$};
+  \draw[grisA, dashed] (0,110) -- (7,110) node[right] {le but};
+  \draw[orangeA, line width=1.8pt] (-1.2,100) -- (0,100) -- (0,120); \draw[orangeA, line width=1.8pt, domain=0:7, samples=50] plot (\x,{110+10*exp(-0.693147*\x)});
+  \draw[bleuA, line width=1.8pt] (-1.2,99.8) -- (0,99.8); \draw[bleuA, line width=1.8pt, domain=0:7, samples=50] plot (\x,{110-10*exp(-0.693147*\x)});
+  \node[orangeA!85!black, right] at (0.55,117.6) {le dollar}; \node[bleuA, right] at (0.75,103) {les prix};
+\end{tikzpicture}
+```
+
+La monnaie augmente de $10\,\%$ à l'année $0$. Le dollar saute à $120$, puis revient. Les prix partent de $100$ et montent lentement.
+
+:::
+
+::: {.interpretation}
+**Personne ne se trompe.** C'est la grande surprise. On expliquait les sauts du change par la panique, ou par des joueurs. Ici, tout le monde est calme, informé et raisonnable. Le désordre vient d'un seul prix qui est libre, au milieu de prix qui ne le sont pas.
+
+**Qui fait sauter le dollar ?** Ce n'est pas la monnaie seule. C'est la monnaie **et** l'étiquette de Karim. Si toutes les étiquettes changeaient le jour même, le dollar irait droit au but, sans le dépasser.
+
+**Une leçon de lecture.** Le jour de la nouvelle, le dollar a déjà fait plus que son chemin. « Il monte, donc il va encore monter » est alors une erreur. Dans ce modèle, après le saut, il **baisse**.
+:::
+
+::: {.portrait nom="Rudiger Dornbusch" dates="1942–2002" lieux="Krefeld, Cambridge" initiales="RD" image="images/portraits/dornbusch.jpg" index="Dornbusch, Rudiger"}
+**Un Allemand à Boston.** Il naît à Krefeld, pendant la guerre. Il étudie à Genève, puis à Chicago, où il écrit sa thèse. En 1975, il arrive au Massachusetts Institute of Technology. Il y restera toute sa vie.
+
+**Un article.** L'année suivante, il publie seize pages. Le change flottant déçoit tout le monde : il devait être sage. Dornbusch montre que ce désordre est normal.
+
+**Le petit déjeuner de huit heures.** Chaque semaine, il réunit ses étudiants, à une heure que beaucoup ne connaissent pas. Chacun raconte où il en est. Il en a dirigé plus de cent vingt-cinq. Paul Krugman, Kenneth Rogoff et Maurice Obstfeld sont passés par son bureau.
+
+**Une phrase.** On lui attribue cette idée sur les crises : elles mettent plus longtemps à arriver qu'on ne le croit, puis elles vont plus vite qu'on ne l'aurait cru. Le chapitre 5 lui donnera raison.
+
+::: {.plusloin}
+Voir @Dornbusch1976 et @Rogoff2002.
+:::
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Combien de temps ? {#sec-db-vitesse}
+
+### Le chien tire la laisse
+
+Jusqu'ici, la vitesse des prix, $\lambda$, était donnée. Mais elle vient de quelque part. Quand le dollar est très haut, les dattes et les tapis se vendent bien à l'étranger. Les ateliers sont pleins, et les prix montent plus vite. Le change qui saute **accélère** donc les étiquettes. Et des étiquettes plus rapides réduisent le saut. Les deux se tiennent.
+
+On suppose que, chaque année, les prix montent de la part $\delta$ de leur écart avec le dollar.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#thm-db-vitesse}
+## La vitesse qui s'accorde
+
+Chaque année, les prix montent de $\delta\,(e_t - p_t)$, avec $0 < \delta < \dfrac{\eta}{1 + \eta}$. Alors le @thm-db-saut est vrai avec une vitesse $\lambda$, et une seule :
+$$\lambda = \frac{1}{2} \left(\delta + \sqrt{\delta^2 + \frac{4 \delta}{\eta}}\,\right) .$$
+Elle est **plus grande** que $\delta$.
+:::
+
+::: {.proof}
+Avec le @thm-db-saut, le dollar dépasse le but de $x_t/(\eta \lambda)$, et les prix sont sous le but de $x_t$. Leur écart est donc $e_t - p_t = x_t \Bigl(1 + \dfrac{1}{\eta \lambda}\Bigr)$. Les prix montent de $\delta$ fois cet écart, et cela doit être $\lambda x_t$. Donc
+$$\lambda = \delta \Bigl(1 + \frac{1}{\eta \lambda}\Bigr) , \qquad \text{soit} \qquad \lambda^2 - \delta \lambda - \frac{\delta}{\eta} = 0 .$$
+Le produit des racines est négatif : une seule est positive. C'est celle de l'énoncé. La première égalité montre que $\lambda > \delta$. Enfin, le polynôme vaut $1 - \delta - \delta/\eta > 0$ en $1$, donc $\lambda < 1$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-db-vitesse}
+## D'où vient le demi ?
+
+(Le fil rouge.) $\eta = 2$ et $\delta = 0{,}25$. Calculer $\lambda$. Que deviennent $\lambda$ et le saut si les prix sont plus lents, avec $\delta = 0{,}1$ ?
+:::
+
+**Résolution.** $\lambda = \dfrac{0{,}25 + \sqrt{0{,}0625 + 0{,}5}}{2} = \dfrac{0{,}25 + 0{,}75}{2} = 0{,}5$. Avec $\delta = 0{,}1$ : $\lambda = \dfrac{0{,}1 + \sqrt{0{,}01 + 0{,}2}}{2} = 0{,}28$. Le saut est multiplié par $1 + \dfrac{1}{0{,}56} = 2{,}8$, au lieu de $2$.
+
+**Résultat.** Plus les étiquettes sont lentes, plus le dollar saute loin, et plus il met de temps à revenir. Un pays aux prix très surveillés aurait donc un change très nerveux, **si** l'argent y circulait. La moitié de l'excès est encore là après un an avec $\lambda = 0{,}5$, et après deux ans avec $\lambda = 0{,}28$.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Ce que disent les faits {#sec-db-faits}
+
+### Une condition, d'abord
+
+Le premier jour, le dollar est haut, les ateliers embauchent, et les gens gagnent plus. Ils ont alors besoin de plus de monnaie pour leurs courses. Une partie des billets trouve sa place, et le taux baisse moins. Le saut est plus petit. Peut-il même disparaître ?
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-db-revenu}
+## Quand le change ne va pas trop loin
+
+Le revenu monte de $\beta$ pour cent quand le dollar est plus haut d'un pour cent que les prix. Quand le revenu monte d'un pour cent, on garde $\varphi$ pour cent de monnaie en plus. Tous les écarts se ferment à la même vitesse $\lambda$. Alors, le premier jour, le dollar saute de
+$$\mu\; \frac{\eta \lambda + 1}{\eta \lambda + \varphi \beta} .$$
+Il dépasse son but si et seulement si $\varphi \beta < 1$.
+:::
+
+::: {.proof}
+Le premier jour, les prix n'ont pas bougé, et le dollar a sauté de $S$. Le revenu monte de $\beta S$, et absorbe $\varphi \beta S$ de monnaie. Il en reste $\mu - \varphi \beta S$ de trop, donc $g_0 = (\mu - \varphi \beta S)/\eta$. Les écarts de taux se ferment à la vitesse $\lambda$ : leur somme est $g_0/\lambda$. L'escalier donne $S - \mu = \dfrac{\mu - \varphi \beta S}{\eta \lambda}$. On résout. Le saut dépasse $\mu$ si $\eta \lambda + 1 > \eta \lambda + \varphi \beta$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-db-revenu}
+## Un pays qui exporte vite
+
+$\eta \lambda = 1$ et $\varphi = 1$. De combien saute le dollar si $\beta = 0{,}3$ ? si $\beta = 1{,}5$ ?
+:::
+
+**Résolution.** $10 \times 2/1{,}3 = 15{,}4$. Puis $10 \times 2/2{,}5 = 8$.
+
+**Résultat.** Dans le second pays, les usines répondent si vite que le dollar reste **sous** son but, puis monte doucement. La surréaction n'est donc pas une loi de la nature. Elle demande des étiquettes lentes, une production lente et un argent libre. Dans un pays qui ne vend guère que du pétrole, $\beta$ est petit.
+
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {.critique titre="Le chien est en retard"}
+**Ce que dit le modèle.** Une banque centrale monte son taux. Sa monnaie saute le premier jour. Puis elle baisse, tous les jours.
+
+**Ce que l'on voit.** Martin Eichenbaum et Charles Evans suivent le dollar après chaque resserrement américain. Il monte, oui. Mais il **continue** de monter, longtemps. Et pendant ce temps, celui qui place en dollars gagne deux fois : le taux, et la monnaie [@EichenbaumEvans1995]. Almuth Scholl et Harald Uhlig, avec une autre méthode, trouvent encore ce retard [@SchollUhlig2008].
+
+**Pourquoi c'est grave.** La @prp-db-escalier dit que ce gain facile ne peut pas durer. Or il dure. Le sens du saut est bon. Son **heure** est fausse.
+
+**Ce que l'on garde.** Rogoff, vingt-cinq ans après, ne cache pas que le modèle prévoit mal. Mais il le garde pour ce qu'il a changé : on a appris à regarder le change comme un prix qui voit **loin**, au milieu de prix qui voient près [@Rogoff2002].
+:::
+
+::: {.vivante titre="Et si personne n'avait compris la nouvelle ?"}
+**L'énigme.** Pourquoi le change bouge-t-il encore des mois après la décision ?
+
+**Une première idée.** Les deux placements ne rapporteraient pas autant. La règle de base serait fausse.
+
+**Une autre idée, en 2024.** Gernot Müller, Martin Wolf et Thomas Hettig regardent ce que les gens **attendent**. Leurs prévisions de change bougent lentement, elles aussi. La règle tient, mais les gens ne savent pas tout de suite pourquoi le taux a bougé. Est-ce une décision ? Ou la banque a-t-elle vu quelque chose ? Ils apprennent peu à peu.
+
+**Le lien avec le chapitre.** Le chien court très vite. Mais il n'a pas bien entendu où est le nouveau café.
+
+::: {.plusloin}
+Voir @MullerWolfHettig2024.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Sauter avant la nouvelle {#sec-db-rumeur}
+
+### « On dit que… »
+
+Personne n'a encore imprimé un seul billet. Mais au marché, on dit que la banque centrale va le faire. Le dollar attend-il la preuve ? Non. Si l'on savait qu'il va sauter demain, tout le monde achèterait ce soir. Il saute donc **ce soir**.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-db-rumeur}
+## Le saut de la rumeur
+
+Si la nouvelle était sûre, le dollar sauterait de $S$. Ce soir, une rumeur lui donne la probabilité $\pi$. La vérité sera connue bientôt. Les gens n'ont pas peur du risque. Alors :
+
+1. ce soir, le dollar saute de $\pi S$ ;
+2. si la nouvelle est confirmée, il saute encore de $(1 - \pi) S$ ; si elle est démentie, il **retombe** de $\pi S$.
+
+Une nouvelle à laquelle tout le monde croyait déjà ne fait donc rien bouger le jour où elle arrive.
+:::
+
+::: {.proof}
+Le dollar de demain sera à $S$ avec la probabilité $\pi$, et à $0$ sinon. En moyenne, $\pi S$. Si le dollar de ce soir était plus bas, on gagnerait en moyenne à l'acheter, et tout le monde le ferait ; plus haut, tout le monde vendrait. Il vaut donc $\pi S$. Le reste est la différence avec la valeur de demain. Pour $\pi = 1$, $(1 - \pi) S = 0$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-db-rumeur}
+## Trois chances sur quatre
+
+(Le fil rouge.) Le dollar sauterait de $20$. Une rumeur lui donne trois chances sur quatre. Que se passe-t-il ce soir ? Et demain, si elle est vraie ? si elle est fausse ?
+:::
+
+**Résolution.** Ce soir : $0{,}75 \times 20 = 15$, le dollar est à $115$. Vraie : $+5$. Fausse : $-15$.
+
+**Résultat.** Un démenti fait plus de bruit qu'une confirmation. Et pourtant, personne n'avait tort : à trois chances sur quatre, il fallait acheter. Quand un prix s'effondre après un démenti, on accuse les « spéculateurs ». Ils avaient seulement fait un pari juste, et ils l'ont perdu.
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Il a trop monté, donc c'était une folie. »** Le saut peut être raisonnable, même s'il dépasse le but.
+
+**« Le dollar a sauté, donc quelque chose vient d'arriver. »** Peut-être que quelque chose **va** arriver, ou qu'on le croit.
+
+**« Dornbusch dit que tout saut est suivi d'une baisse. »** Il le dit pour une hausse de monnaie, avec des prix lents et un argent libre. Pas pour tout.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : l'euro à 292 {#sec-db-algerie}
+
+### Le rapide et le lent, vingt et un ans de suite
+
+Commençons par ce qui est sûr. De 2003 à 2024, on compare chaque année la variation du dollar officiel et celle des prix algériens.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-db-sd}
+## Trois fois plus nerveux
+
+L'écart-type des variations annuelles est de $6{,}6$ points pour le dollar en dinars, et de $2{,}2$ pour les prix. Comparer. Est-ce la preuve de la surréaction ?
+:::
+
+**Résolution.** $6{,}6/2{,}2 = 3$.
+
+**Résultat.** Le change est **trois fois** plus agité que les prix. C'est ce que Hocine voyait dans son journal. Mais ce n'est pas une preuve. Le chapitre 2 a montré que le dinar officiel suit un panier : quand l'euro et le dollar bougent dans le monde, ils bougent à Alger. Et la surréaction demande un argent libre. En Algérie, la porte est presque fermée. À la banque, le chien est **attaché**.
+
+### Et dans la rue ?
+
+La rue, elle, est libre. Son prix saute-t-il plus loin ? Aucun organisme officiel ne publie ce prix. On emploie ici une série construite par le site Square Algérie, à partir des prix écrits par les gens sur un forum [@SquareAlgerie2026]. Elle s'arrête au début de 2025.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+| Un euro, en dinars | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|:-----------------|---:|---:|---:|---:|---:|---:|---:|---:|
+| Dans la rue | $203$ | $212$ | $209$ | $210$ | $213$ | $218$ | $228$ | $262$ |
+| À la banque | $125$ | $138$ | $134$ | $145$ | $160$ | $150$ | $147$ | $145$ |
+| La prime, en % | $62$ | $54$ | $56$ | $45$ | $33$ | $46$ | $55$ | $81$ |
+
+: L'euro, moyenne de l'année. Sources : @SquareAlgerie2026 ; @WDI2026 ; calculs de l'auteur {#tbl-db-rue tbl-colwidths="[25,9,9,9,9,10,10,10,9]"}
+
+**Une surprise.** D'une année à l'autre, la rue n'est **pas** plus agitée que la banque. L'écart-type de ses variations est de $5{,}3$ points, contre $6{,}9$. En 2020 et 2021, l'euro monte de $20\,\%$ à la banque, et la rue ne bouge presque pas. En 2024, c'est l'inverse : la banque est calme, et la rue monte de $15\,\%$.
+
+### Regarder de plus près
+
+Une moyenne de l'année cache les jours. Prenons l'automne 2025. Beaucoup d'Algériens se groupent pour acheter en Chine des voitures de moins de trois ans. Il faut payer en devises, et la banque n'en donne pas pour cela. L'euro de la rue s'envole. Le $24$ novembre, le ministère du Commerce extérieur annonce qu'il **interdit** ces achats groupés [@TSAchute2025].
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-db-automne fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.094cm, y=0.0305cm, font=\small]
+  \draw[axe] (0,140) -- (127,140); \draw[axe] (0,140) -- (0,305) node[right, xshift=1mm] {dinars pour un euro}; \foreach \v in {150,200,250,300} {\node[left] at (0,\v) {$\v$}; \draw[grisA!25] (0,\v) -- (124,\v);} \foreach \x/\t in {0/{1\textsuperscript{er} sept.},30/{1\textsuperscript{er} oct.},61/{1\textsuperscript{er} nov.},91/{1\textsuperscript{er} déc.},121/{31 déc.}} {\draw (\x,142) -- (\x,138); \node[below, font=\footnotesize] at (\x,138) {\t};}
+  \draw[orangeA, line width=1.7pt] plot coordinates {(0,260) (56,270) (66,272.5) (69,274) (82,280) (85,283) (86,290) (87,292) (89,282) (91,280) (92,279) (101,282) (116,280) (121,277.5)}; \foreach \p in {{(0,260)},{(56,270)},{(66,272.5)},{(69,274)},{(82,280)},{(85,283)},{(86,290)},{(87,292)},{(89,282)},{(91,280)},{(92,279)},{(101,282)},{(116,280)},{(121,277.5)}} \fill[orangeA] \p circle (1.5pt);
+  \draw[bleuA, line width=1.7pt] (0,152) -- (66,150.3) -- (87,151) -- (121,152.1); \node[bleuA, above] at (30,153) {la banque}; \node[orangeA!85!black, above] at (30,268) {la rue};
+  \draw[rougeA, dashed] (84,140) -- (84,300) node[above, font=\footnotesize] {24 nov. : l'interdiction}; \node[right, font=\footnotesize] at (88,294) {$292$};
+\end{tikzpicture}
+```
+
+L'euro au square Port-Saïd et à la Banque d'Algérie, de septembre à décembre 2025. Prix de vente relevés par la presse. Sources : @TSArecord2025 ; @TSAdegringolade2025 ; @TSAchute2025 ; @TSA2025.
+
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-db-automne}
+## Le saut et le retour
+
+Au début de septembre, l'euro vaut environ $260$ dinars dans la rue. Le $27$ novembre, il touche $292$. Un an après, de juin à décembre 2026, il est autour de $276$ [@ObservAlgerie2026]. Quel a été le saut ? Quelle part a duré ? De combien a-t-il dépassé ?
+:::
+
+**Résolution.** Saut : $292 - 260 = 32$. Ce qui a duré : $276 - 260 = 16$. Rapport : $32/16 = 2$.
+
+**Résultat.** La rue a sauté **deux fois** trop loin, puis elle est revenue. C'est, par hasard, le nombre de notre pays fictif. Pendant ce temps, la banque n'a pas bougé de deux dinars.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Est-ce vraiment Dornbusch ?
+
+::: {.interpretation}
+**La forme, oui.** Un saut rapide, au-delà du but, puis un retour. Un prix libre fait seul le travail que les autres ne font pas.
+
+**La cause, non.** Dans le modèle, le saut vient d'une hausse de la monnaie et d'étiquettes lentes. Ici, il vient d'une demande de devises, puis d'une interdiction. La proposition qui convient est plutôt la dernière. On a acheté des euros parce que l'on **croyait** pouvoir importer. La règle a changé, et le prix est retombé, comme après un démenti : dix dinars en deux jours.
+
+**Un détail qui compte.** L'interdiction est annoncée le $24$. Le sommet est du $27$. Le chien était, là aussi, en retard.
+
+**Une hypothèse, non une preuve.** On n'a que quelques prix relevés par des journaux. Pour distinguer les deux explications, il faudrait une série de chaque jour, sur plusieurs années, et la date exacte de chaque décision.
+:::
+
+::: {.donnees titre="Ce que ces nombres ne disent pas"}
+**Une série de forum.** Square Algérie prend le prix du milieu, chaque mois où il trouve au moins trois prix. Certains mois manquent. Personne d'officiel ne la vérifie.
+
+**Deux sources, deux primes.** Pour 2024, elle donne une prime de $81\,\%$ sur l'euro. La Banque mondiale en trouve $71$ [@BM2026]. L'ordre de grandeur est le même. Le nombre exact ne l'est pas.
+
+**Le choix du départ.** En juillet 2025, l'euro valait déjà $265$ dinars. En partant de là, le saut serait de $27$, et la part durable de $11$ : un rapport de $2{,}5$. Celui qui choisit le départ choisit encore la réponse.
+
+**Un écart-type sur sept nombres.** Comparer $5{,}3$ et $6{,}9$ sur sept années prouve peu.
+:::
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-db-code}
+
+Le premier code suit le dollar et les prix, année par année. Le second lit la rue et la banque.
+
+### En R
+
+```{r}
+#| label: db-saut-r
+eta <- 2; mu <- 10; delta <- 0.25
+lambda <- (delta + sqrt(delta^2 + 4 * delta / eta)) / 2
+saut <- mu * (1 + 1 / (eta * lambda))
+c(vitesse = lambda, saut = saut)
+# sans formule : les prix courent après le dollar
+suivre <- function(e0, n = 8) {
+  p <- 0; e <- e0; out <- c()
+  for (t in 0:n) {
+    out <- rbind(out, c(annee = t, prix = p, dollar = e))
+    ecart <- (mu - p) / eta                # i* - i
+    p <- p + delta * (e - p); e <- e - ecart }
+  round(100 + out - c(100 * (col(out) == 1)), 2) }
+suivre(20)[1:4, ]
+sapply(c(19, 20, 21), function(x) suivre(x, 12)[[13, "dollar"]])
+revenu <- function(phibeta) mu * (eta * lambda + 1) / (eta * lambda + phibeta)
+round(revenu(c(0, 0.3, 1, 1.5)), 1)
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: db-rue-python
+import csv
+from statistics import stdev
+
+lire = lambda f: list(csv.DictReader(open("../code/" + f)))
+R = lire("algerie_euro_rue_banque_2017_2024.csv")
+var = lambda k: [100 * (float(b[k]) / float(a[k]) - 1)
+                 for a, b in zip(R, R[1:])]
+for r in R:
+    prime = 100 * (float(r["rue"]) / float(r["banque"]) - 1)
+    print(r["annee"], r["rue"], r["banque"], f"{prime:.0f} %")
+print("agitation :", round(stdev(var("rue")), 1), "dans la rue,",
+      round(stdev(var("banque")), 1), "à la banque")
+
+rue = lire("algerie_euro_rue_2025_2026.csv")
+A = {r["date"]: float(r["euro"]) for r in rue}
+apres = [v for d, v in A.items() if d >= "2026-06"]
+but = sum(apres) / len(apres)
+depart, sommet = A["2025-09-01"], max(A.values())
+print("but :", round(but), "  sommet :", sommet,
+      "  rapport :", round((sommet - depart) / (but - depart), 1))
+```
+
+**Lecture.** R retrouve le saut de $20$ sans la formule : s'il partait de $19$ ou de $21$, le dollar ne reviendrait pas à $110$, il s'en irait. Un seul saut est possible. Python redonne le tableau de la rue, et le rapport de l'automne 2025.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-db-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:------------------------|:----------------------------|:---------------------|:---------------|
+| D'où part le dollar ? | but $+$ somme des écarts de taux | l'argent circule | @prp-db-escalier |
+| De combien saute-t-il ? | $\mu\,(1 + 1/(\eta\lambda))$ | étiquettes lentes | @thm-db-saut |
+| À quelle vitesse ? | $\lambda^2 - \delta\lambda - \delta/\eta = 0$ | les prix suivent le dollar | @thm-db-vitesse |
+| Toujours trop loin ? | si $\varphi\beta < 1$ | la production répond | @prp-db-revenu |
+| Et une rumeur ? | $\pi S$, puis $+(1 - \pi)S$ ou $-\pi S$ | sans peur du risque | @prp-db-rumeur |
+
+: Les résultats du chapitre et leurs conditions {#tbl-db-synthese tbl-colwidths="[24,32,26,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Le change va trop loin parce que les étiquettes sont lentes, non parce que les gens sont fous.
+- Plus les prix sont lents, plus le saut est grand.
+- Dans les faits, le change bouge dans le bon sens, mais en retard.
+- Une rumeur fait sauter le prix avant la nouvelle.
+- En novembre 2025, l'euro de la rue a sauté deux fois trop loin. La banque n'a pas bougé.
+:::
+
+**Retour au problème.** Au nouveau café, Da Arezki s'assoit enfin. Le chien se couche sous la table.
+
+« Demain, dit Lila, il saura. Il s'arrêtera devant la porte. »
+
+« Non. Demain, il courra encore. C'est moi qui suis lent. »
+
+Karim apporte les cafés. « Toujours le même prix ! dit Hocine. Bravo. »
+
+« Jusqu'en janvier, répond Karim. Après, je refais les étiquettes. »
+
+« De combien ? »
+
+Karim regarde le chien. « Moins que lui. »
+
+**Ce qui n'est pas établi.** Dans ce chapitre, le change saute, mais le pays tient. Le chien a une laisse. Et si elle casse ? Certains jours, tout le monde veut sortir de la monnaie à la fois, et la banque centrale perd en un week-end ce qu'elle gardait depuis dix ans. Est-ce une panique, ou un calcul ? C'est le chapitre 5.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-db-questions}
+
+1. Pourquoi un pays où les prix changent tous les jours aurait-il un change plus calme ?
+2. Le taux d'un pays baisse, et sa monnaie baisse aussi. Pourquoi doit-elle ensuite **remonter** ?
+3. Une banque centrale annonce une décision que tout le monde attendait. Que fait le change ce jour-là ?
+4. « Le dollar a dépassé son but, il va donc baisser. » Peut-on s'enrichir avec cette phrase ?
+5. Pourquoi la surréaction de Dornbusch ne peut-elle pas décrire le dinar de la banque ?
+6. La rue a sauté en novembre 2025, et pas la banque. Qui avait raison ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Les prix font leur part du travail. Le change n'a plus besoin de le faire pour tous.
+2. Sinon, personne ne garderait une monnaie qui rapporte moins. Sa remontée paie la différence.
+3. Presque rien. Le saut a eu lieu avant, le jour où l'on a commencé à y croire.
+4. Non. Pendant qu'il baisse, on touche un taux plus bas. Les deux placements rapportent autant.
+5. Elle demande un argent qui circule librement. La porte est presque fermée, et la banque tient son prix.
+6. Les deux répondaient à des questions différentes. La rue disait combien de gens voulaient des euros. La banque disait à quel prix elle en vend à ceux qui y ont droit.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-db-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-db-t1}
+## Un taux bas pour longtemps
+
+Le taux du pays est de $g$ points sous celui du monde pendant $T$ années, puis il revient. De combien saute le dollar ?
+:::
+
+**Solution.** L'escalier donne $T g$. Un petit écart qui dure compte autant qu'un grand qui passe.
+
+::: {#exr-db-t2}
+## Des étiquettes sans fin
+
+Que devient le saut du @thm-db-saut quand $\lambda$ tend vers $0$ ? Interpréter.
+:::
+
+**Solution.** $1/(\eta \lambda)$ devient immense. Si les prix ne bougent presque jamais, le taux reste bas très longtemps, et le dollar doit partir de très haut.
+
+::: {#exr-db-t3}
+## Le change réel saute aussi
+
+Montrer que le change réel, en pour cent, vaut $e_t - p_t$, et qu'il saute de $\mu\,(1 + 1/(\eta\lambda))$ avant de revenir à zéro.
+:::
+
+**Solution.** Les prix étrangers sont fixes, donc $q$ varie de $e_t - p_t$. Le premier jour, $p_0 = 0$ : c'est le saut du dollar. Ensuite, $e_t - p_t = x_t (1 + 1/(\eta \lambda))$, et $x_t$ tend vers zéro.
+
+::: {#exr-db-t4}
+## La vitesse et les gens
+
+Dans le @thm-db-vitesse, montrer que $\lambda$ diminue quand $\eta$ augmente. Vers quoi tend-elle ?
+:::
+
+**Solution.** $\eta$ n'apparaît que dans $4\delta/\eta$, qui diminue. $\lambda$ tend vers $\delta$. Quand les gens acceptent facilement de garder des billets, le taux bouge peu, le dollar saute peu, et il n'aide plus les prix.
+
+::: {#exr-db-t5}
+## Le saut ne dépend que de $\eta \lambda$
+
+Montrer que $\eta \lambda = \dfrac{\delta (1 + \eta \lambda)}{\lambda}$, et en déduire la valeur de $\delta$ pour laquelle le dollar saute du double de son but.
+:::
+
+**Solution.** On multiplie $\lambda = \delta (1 + 1/(\eta\lambda))$ par $\eta$, et l'on simplifie. Le double demande $\eta \lambda = 1$, donc $\lambda = 1/\eta = 2\delta$, soit $\delta = \dfrac{1}{2 \eta}$. Pour $\eta = 2$ : $0{,}25$.
+
+::: {#exr-db-t6}
+## Une hausse qui ne dure pas
+
+La monnaie augmente de $\mu$ pendant un an seulement, puis revient. Les prix n'ont pas le temps de bouger. De combien saute le dollar ?
+:::
+
+**Solution.** Le but est $0$. L'écart de taux est $\mu/\eta$ la première année, puis $0$. Saut : $\mu/\eta$. Avec $\mu = 10$ et $\eta = 2$ : $5$, au lieu de $20$. Ce qui compte, c'est que l'on croie la hausse **durable**.
+
+::: {#exr-db-t7}
+## Exactement au but
+
+Dans la @prp-db-revenu, que se passe-t-il si $\varphi \beta = 1$ ? Que fait alors le taux ?
+:::
+
+**Solution.** Le dollar saute juste de $\mu$. Le revenu absorbe $\mu$ de monnaie : il n'y a rien de trop, et le taux ne bouge pas.
+
+::: {#exr-db-t8}
+## Une rumeur qui grandit
+
+La probabilité passe de $\pi_1$ à $\pi_2$, puis à $1$. Montrer que la somme des sauts vaut $S$, quel que soit le chemin.
+:::
+
+**Solution.** $\pi_1 S + (\pi_2 - \pi_1) S + (1 - \pi_2) S = S$. La nouvelle est la même. Seul le calendrier change.
+
+::: {#exr-db-t9}
+## Le dollar qui baisse avec le taux
+
+Montrer que, dans le @thm-db-saut, le dollar baisse la première année de $\mu/\eta$ exactement.
+:::
+
+**Solution.** $e_0 - e_1 = g_0 = \mu/\eta$. Avec les nombres : $5$, de $120$ à $115$.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-db-n1}
+## Quatre ans de taux bas
+
+Les écarts sont de $4$, $3$, $2$ et $1$ points. De combien saute le dollar ? Où est-il après deux ans ?
+:::
+
+**Solution.** $+10\,\%$. Après deux ans, il a baissé de $7$ : il reste $3\,\%$ au-dessus du but.
+
+::: {#exr-db-n2}
+## Six pour cent de billets
+
+$\mu = 6$, $\eta = 3$, $\lambda = 0{,}5$. Calculer le saut, la baisse du taux, et le dollar après un an.
+:::
+
+**Solution.** $\eta \lambda = 1{,}5$ : $6 \times 1{,}667 = 10$. Le taux baisse de $2$ points. Après un an : $6 + 4 \times 0{,}5 = 8$.
+
+::: {#exr-db-n3}
+## Des prix plus lents
+
+$\mu = 10$, $\eta = 2$, $\lambda = 0{,}2$. Calculer le saut. Combien d'années pour perdre la moitié de l'excès ?
+:::
+
+**Solution.** $10 \times (1 + 2{,}5) = 35$. $\ln 0{,}5/\ln 0{,}8 = 3{,}1$ ans.
+
+::: {#exr-db-n4}
+## Trouver la vitesse
+
+$\eta = 4$ et $\delta = 0{,}2$. Calculer $\lambda$ et le facteur du saut.
+:::
+
+**Solution.** $\lambda = \dfrac{0{,}2 + \sqrt{0{,}04 + 0{,}2}}{2} = 0{,}345$. Facteur : $1 + 1/1{,}38 = 1{,}72$.
+
+::: {#exr-db-n5}
+## Des usines moyennes
+
+$\eta \lambda = 1$, $\varphi = 1$ et $\beta = 0{,}6$. De combien saute le dollar pour $10\,\%$ de monnaie ?
+:::
+
+**Solution.** $10 \times 2/1{,}6 = 12{,}5$. Il dépasse encore le but, mais de peu.
+
+::: {#exr-db-n6}
+## Une chance sur deux
+
+Un dollar sauterait de $30$. La rumeur est vraie une fois sur deux. Que se passe-t-il ce soir, puis demain ?
+:::
+
+**Solution.** $+15$ ce soir. Demain : $+15$ ou $-15$.
+
+::: {#exr-db-n7}
+## Lire la rumeur dans le prix
+
+Un prix monte de $12$. On pense qu'une nouvelle sûre l'aurait fait monter de $20$. Quelle probabilité les gens donnent-ils à la nouvelle ?
+:::
+
+**Solution.** $12/20 = 60\,\%$.
+
+::: {#exr-db-n8}
+## La prime de 2021
+
+En 2021, l'euro vaut $213$ dinars dans la rue et $159{,}7$ à la banque. En 2024, $262$ et $145{,}1$. Calculer les deux primes.
+:::
+
+**Solution.** $33\,\%$, puis $81\,\%$.
+
+
+```{=latex}
+\needspace{5\baselineskip}
+```
+
+::: {#exr-db-n9}
+## Un autre départ
+
+Reprendre l'@exm-db-automne en partant de $265$ dinars. Quel est le rapport ?
+:::
+
+**Solution.** Saut : $27$. Ce qui dure : $11$. Rapport : $2{,}5$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-db-s1}
+## Sujet A : une nouvelle au journal de vingt heures
+
+(Nombres fictifs.) $\eta = 2{,}5$ et $\lambda = 0{,}4$. L'argent circule librement. La monnaie augmentera de $8\,\%$, pour toujours.
+
+1. De combien saute le dollar ? De combien baisse le taux ?
+2. Donner les prix, le taux et le dollar après un an, si le taux de départ est $6\,\%$.
+3. Une rumeur donnait déjà six chances sur dix à la nouvelle. De combien le dollar saute-t-il à vingt heures ?
+4. La production répond : $\varphi \beta = 0{,}5$. Refaire la question 1 pour le dollar.
+5. Démontrer le théorème « La surréaction de Dornbusch ».
+:::
+
+**Solution.**
+
+1. $\eta \lambda = 1$ : $8 \times 2 = 16$. Le taux baisse de $8/2{,}5 = 3{,}2$ points.
+2. Prix : $8 \times 0{,}4 = 3{,}2$. Taux : $6 - 3{,}2 \times 0{,}6 = 4{,}1\,\%$. Dollar : $8 + 8 \times 0{,}6 = 12{,}8$.
+3. $0{,}4 \times 16 = 6{,}4$.
+4. $8 \times 2/1{,}5 = 10{,}7$.
+5. C'est la preuve du @thm-db-saut.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#exr-db-s2}
+## Sujet B : commenter quatre phrases
+
+Quatre phrases, notées de a à d. Phrase a : « Le change saute parce que les spéculateurs sont fous. » Phrase b : « Il suffit d'attendre le saut, puis de parier sur le retour. » Phrase c : « En novembre 2025, l'euro de la rue a surréagi, comme chez Dornbusch. » Phrase d : « La rue est plus agitée que la banque. »
+
+1. Répondre à la phrase a avec le @thm-db-saut.
+2. Discuter la phrase b avec la @prp-db-escalier, puis avec les faits.
+3. Que faut-il corriger dans la phrase c ?
+4. La phrase d est-elle vraie ? Utiliser le @tbl-db-rue et la @fig-db-automne.
+5. Démontrer la proposition « Le saut de la rumeur ».
+:::
+
+**Solution.**
+
+1. Le saut apparaît même si tout le monde est informé et raisonnable. Il vient des étiquettes lentes.
+2. D'après l'escalier, on ne gagne rien : le taux plus bas annule le retour. Dans les faits, le change bouge en retard, et des gains existent, mais ils sont risqués.
+3. La forme est la même, pas la cause. Il s'agit d'une demande de devises, puis d'une interdiction, dans un pays à porte presque fermée.
+4. D'une année à l'autre, non : $5{,}3$ contre $6{,}9$ points. D'un jour à l'autre, à l'automne 2025, oui.
+5. C'est la preuve de la @prp-db-rumeur.
