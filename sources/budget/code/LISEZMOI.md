@@ -7,3 +7,7 @@
 - `algerie_quatre_mains_1999_2025.csv` : `pib` en milliards de dinars courants, `volume` (croissance du PIB réel, NY.GDP.MKTP.KD.ZG) et `prix` (hausse du déflateur du PIB, NY.GDP.DEFL.KD.ZG), en % (Banque mondiale) ; `solde` et `dette` publics en % du PIB (Fonds monétaire international).
 
 `python3 verif_ch02.py` refait les nombres du chapitre 2.
+
+- `algerie_soldes_brent_2000_2025.csv` : solde de l'`etat` et du `pays` (solde courant) en % du PIB (Fonds monétaire international) ; `brent` : prix moyen annuel du baril en dollars (EIA ; 2023 à 2025 arrondis au dollar).
+
+`python3 verif_ch03.py` refait les nombres du chapitre 3.

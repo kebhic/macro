@@ -1,0 +1,804 @@
+# L'équivalence ricardienne {#sec-er}
+
+::: {.epigraphe}
+« Donner dix mille dinars à un grand-père, c'est peut-être les donner à sa petite-fille. Cela dépend du grand-père. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : l'enveloppe de Da Arezki {#ouverture-er .unnumbered}
+
+L'État distribue une aide : $10\,000$ dinars par foyer. Il n'a pas cet argent. Il l'emprunte.
+
+Karim va au marché le jour même. « Il me manquait un pneu depuis trois mois. »
+
+Walid n'a ni femme ni enfant. Il s'achète une canne à pêche.
+
+Da Arezki ne sort pas. Il met les billets dans une enveloppe, et il écrit dessus : « **Lila** ».
+
+« Tu ne dépenses rien ? demande Hocine. L'État fait cela pour aider le commerce. »
+
+« L'État a emprunté, dit Da Arezki. Dans vingt ans, il voudra son argent. Et il le demandera à qui ? »
+
+Hocine regarde Lila. Elle fait ses devoirs.
+
+« Trois voisins, dit-elle sans lever la tête. La même aide. Trois réponses. »
+
+> **Quand l'État emprunte au lieu de lever l'impôt, les familles épargnent-elles pour payer la facture ? Toutes ? Combien ?**
+
+La réponse courte : si chaque famille était comme Da Arezki, emprunter ou lever l'impôt serait **la même chose**. C'est un théorème. Mais il suffit d'une maille cassée dans la chaîne pour que l'argent soit mangé. On peut mesurer chaque maille : l'héritage, la durée de la vie, le travail, le crédit. Ensuite, on cherche la vérité dans les chiffres. Et là, un troisième larron nous attend : en Algérie, il s'appelle le **pétrole**.
+
+::: {.enonce titre="Le fil rouge"}
+**La famille.** Un parent gagne $100$. Son enfant gagnera $60$. Entre les deux, une génération passe, et l'argent placé est multiplié par $1{,}5$. Le bonheur de l'enfant compte pour $0{,}8$ dans celui du parent.
+
+**L'État.** Il doit $60$ milliards, à $4\,\%$.
+
+Ces nombres sont **fictifs**. La @sec-er-algerie emploie ceux de l'Algérie, de 2000 à 2025.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 3*, au chapitre 5, a démontré le théorème pour une famille qui ne meurt jamais, puis trois limites : le crédit refusé, les nouvelles familles, l'impôt qui gaspille. Elle a aussi montré que les soldes de l'Algérie semblent balayer le théorème : une pente de $-0{,}09$ au lieu de $-1$. Ici, on ouvre la famille. On met un prix sur chaque limite. Et l'on refait le calcul algérien, avec une variable de plus.
+
+**Les moyens du chapitre.** Un maximum sous contrainte, une somme géométrique, une régression à deux variables.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-er-carte donne le plan.
+
+::: {#fig-er-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faLink\\[2pt]
+        \textbf{\ref*{sec-er-chaine} La chaîne}\\ parents\\ et enfants};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-er-horizon} L'horizon}\\ vivre jusqu'à\\ la facture ?};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faHammer\\[2pt]
+        \textbf{\ref*{sec-er-travail} Le travail}\\ l'impôt change\\ les horaires};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-er-melange} Le mélange}\\ combien\\ épargne-t-on ?};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faMask\\[2pt]
+        \textbf{\ref*{sec-er-larron} Le larron}\\ ce que cache\\ une pente};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-er-algerie} L'Algérie}\\ avec et sans\\ le pétrole};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-er-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-er-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. De l'enveloppe de Da Arezki aux soldes de l'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1820" lieu="Londres"}
+David Ricardo compare l'impôt et l'emprunt pour payer une guerre. Même prix, écrit-il. Mais les gens ne le voient pas [@Ricardo1820].
+:::
+
+::: {.jalon an="1974" lieu="Chicago"}
+Robert Barro relie les générations par l'héritage [@Barro1974].
+:::
+
+::: {.jalon an="1985" lieu="Cambridge, États-Unis"}
+Olivier Blanchard donne à chacun une chance de mourir avant la facture [@Blanchard1985].
+:::
+
+::: {.jalon an="1997" lieu="États-Unis"}
+Joseph Altonji, Fumio Hayashi et Laurence Kotlikoff suivent de vraies familles, parents et enfants [@AltonjiEtAl1997].
+:::
+
+::: {.jalon an="2010" lieu="Paris"}
+Oliver Röhn mesure, pour l'OCDE, la part du déficit que l'épargne privée compense : environ $40\,\%$ [@Rohn2010].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## La chaîne des familles {#sec-er-chaine}
+
+### Un héritage, ou rien
+
+Da Arezki mourra avant la facture. Pourquoi s'en soucier ? Parce qu'il laisse quelque chose à Lila. S'il reçoit $10$ et que Lila devra payer plus tard, il lui laisse $10$ de plus. Rien n'a changé pour personne.
+
+Mais si un parent ne laisse **rien** ? On ne peut pas laisser une dette à son enfant. Peut-être aurait-il aimé lui prendre un peu : l'enfant sera plus riche que lui. L'État vient de lui en donner le moyen.
+
+```{=latex}
+\needspace{27\baselineskip}
+```
+
+::: {#thm-er-chaine}
+## La chaîne tient, ou casse
+
+Un parent gagne $Y_p$ et laisse $b \geq 0$. Son enfant gagne $Y_e$ et reçoit $R\,b$. Le parent rend maximum $u(Y_p - b) + \beta\,u(Y_e + R\,b)$, où $u$ est croissante et strictement concave. On note $\hat b$ l'héritage qu'il choisirait s'il avait le droit d'être **négatif**. L'État donne $D$ au parent, et prendra $R\,D$ à l'enfant.
+
+1. Si $\hat b \geq 0$, le parent laisse $\hat b + D$. Personne ne consomme autrement.
+2. Si $\hat b < 0$, le parent mange le cadeau, jusqu'à $-\hat b$. Il ne transmet que ce qui dépasse.
+3. Si $u$ est un logarithme, $\hat b = \dfrac{\beta\,Y_p - Y_e/R}{1 + \beta}$.
+:::
+
+::: {.proof}
+Après le cadeau, le parent a $Y_p + D$ et l'enfant $Y_e - R\,D$. On pose $b' = b - D$. Le parent consomme $Y_p - b'$ et l'enfant $Y_e + R\,b'$ : c'est **exactement** le problème d'avant. Seule la limite change : $b \geq 0$ devient $b' \geq -D$. Le problème est concave, de maximum $\hat b$. Si $\hat b \geq -D$, le parent choisit $b' = \hat b$, donc $b = \hat b + D$. Sinon, il va au bord, $b' = -D$, donc $b = 0$. Avant le cadeau, il choisissait $\max(\hat b, 0)$. Dans le premier cas, rien ne change. Dans le second, $b'$ baisse de $\min(D, -\hat b)$, et sa consommation monte d'autant.
+
+Pour le logarithme, $\dfrac{1}{Y_p - b} = \dfrac{\beta R}{Y_e + R b}$ donne $Y_e + R\,b = \beta R\,(Y_p - b)$. On isole $b$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-er-chaine}
+## Deux enfants, deux réponses
+
+(Le fil rouge.) $Y_p = 100$, $R = 1{,}5$, $\beta = 0{,}8$. L'État donne $10$. Que fait le parent si l'enfant doit gagner $60$ ? S'il doit gagner $150$ ? Et si, dans ce second cas, l'État donne $20$ ?
+:::
+
+**Résolution.** Enfant à $60$ : $\hat b = (80 - 40)/1{,}8 = 22{,}2$. L'héritage passe à $32{,}2$, et le parent consomme toujours $77{,}8$. Enfant à $150$ : $\hat b = (80 - 100)/1{,}8 = -11{,}1$. Le parent ne laissait rien. Il mange les $10$. Avec $20$, il mange $11{,}1$ et met $8{,}9$ dans une enveloppe.
+
+**Résultat.** L'amour des parents ne suffit pas. Il faut que l'héritage soit **positif**. Là où les enfants seront plus riches que leurs parents, la dette publique est un moyen de leur emprunter sans demander. Là où ils seront plus pauvres, les parents remplissent des enveloppes. La croissance attendue décide donc, en silence, si Ricardo a raison.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Vivre jusqu'à la facture {#sec-er-horizon}
+
+### Une chance de ne pas payer
+
+Walid n'a pas d'enfant. Il peut mourir avant la facture, ou partir vivre ailleurs. Il peut aussi l'oublier : l'effet est le même. Chaque année, une part $\mu$ des familles **sort du jeu**. De nouvelles les remplacent, et paieront.
+
+::: {#thm-er-horizon}
+## La dette que l'on prend pour une richesse
+
+L'État doit $B$, pour toujours. Il paie l'intérêt $r B$ avec un impôt, partagé entre les familles présentes. Leur nombre ne change pas : chaque année, une part $\mu$ d'entre elles sort et est remplacée. Celles qui sortent ne pensent pas aux suivantes. Alors, pour les familles d'aujourd'hui, les impôts à venir ne valent que
+$$\frac{r}{r + \mu}\,B ,$$
+et elles prennent la part $\theta = \dfrac{\mu}{r + \mu}$ de la dette pour une **richesse**.
+:::
+
+::: {.proof}
+Une famille présente aujourd'hui paie sûrement le premier impôt, et paie celui de l'année $t$ si elle est encore là : avec la chance $(1 - \mu)^{t-1}$. En dinars d'aujourd'hui, l'ensemble attend donc de payer
+$$\sum_{t \geq 1} \frac{(1 - \mu)^{t-1}\,r B}{(1 + r)^{t}} = \frac{r B}{(1 + r) - (1 - \mu)} = \frac{r B}{r + \mu} .$$
+Elles possèdent les titres, qui valent $B$. La différence est $\dfrac{\mu}{r + \mu}\,B$.
+:::
+
+::: {#exm-er-horizon}
+## Vingt milliards d'illusion
+
+(Le fil rouge.) $B = 60$ et $r = 4\,\%$. Quelle part est prise pour une richesse si $\mu = 2\,\%$ ? si $\mu = 10\,\%$, parce que beaucoup oublient ? si $\mu = 0$ ?
+:::
+
+**Résolution.** $\mu = 2\,\%$ : $\theta = 2/6 = 1/3$, soit $20$ milliards. $\mu = 10\,\%$ : $\theta = 10/14 = 71\,\%$, soit $43$ milliards. $\mu = 0$ : rien. C'est la famille de Barro.
+
+**Résultat.** Cette fausse richesse a un vrai effet. Ceux qui se croient riches épargnent moins. Une partie de l'épargne du pays va dans les titres de l'État, et non dans des machines. La dette pèse alors sur les enfants d'une seconde façon : ils reçoivent la facture, **et** moins de machines.
+
+Et si l'intérêt est très bas ? Regardez la formule. Quand $r$ approche de zéro, $\theta$ approche de $1$ : on oublie presque toute la facture, car elle est surtout payée par d'autres, plus tard.
+
+::: {.portrait nom="David Ricardo" dates="1772–1823" lieux="Londres, Gatcombe Park" initiales="DR" image="images/portraits/ricardo.jpg" index="Ricardo, David"}
+**Un homme de Bourse.** Il commence à quatorze ans, dans les affaires de son père. Il devient l'un de ceux qui achètent en gros les emprunts de l'État, pour les revendre. La dette publique fait sa fortune.
+
+**Une légende.** On raconte qu'il est devenu riche en une nuit, après Waterloo. Un historien a refait les comptes : les deux emprunts de 1813 lui ont rapporté davantage.
+
+**Le théorème, et le doute.** En 1820, il compare l'impôt et l'emprunt. Pour l'économie, dit-il, c'est pareil. Puis il ajoute que les gens ne calculent pas ainsi : celui qui emprunte se croit moins pauvre. Il a donc écrit le théorème **et** sa limite, sur la même page.
+
+**Le comble.** Lui qui vit de la dette veut l'effacer d'un coup, par un grand impôt sur les fortunes, la sienne comprise.
+
+::: {.plusloin}
+Voir @Ricardo1820.
+:::
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## L'impôt qui change les horaires {#sec-er-travail}
+
+### « Cette année, je travaille plus »
+
+Jusqu'ici, l'impôt était une somme fixe. Le vrai impôt est une **part** de ce que l'on gagne. Yamina, qui a ses fours, comprend vite. « Cette année, l'impôt est bas. L'an prochain, il sera haut. Je vais donc cuire double cette année. »
+
+Elle n'est ni plus riche, ni plus pauvre. Elle a seulement changé **quand** elle travaille.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#prp-er-travail}
+## Travailler quand l'impôt dort
+
+L'année $t$, une personne travaille $\ell_t$, gagne $\ell_t$, et l'État prend la part $\tau_t$. Son bonheur est ce qu'elle garde, moins la peine $\dfrac{\ell_t^{\,1 + 1/\eta}}{1 + 1/\eta}$, avec $\eta > 0$. Alors
+$$\ell_t = (1 - \tau_t)^{\eta} .$$
+Baisser l'impôt aujourd'hui et le relever demain fait travailler plus aujourd'hui et moins demain, **même si** la personne prévoit tout.
+:::
+
+::: {.proof}
+Elle rend maximum $(1 - \tau_t)\,\ell_t - \dfrac{\ell_t^{\,1 + 1/\eta}}{1 + 1/\eta}$. La fonction est concave. Sa dérivée s'annule quand $1 - \tau_t = \ell_t^{1/\eta}$. Le travail ne dépend que de l'impôt de **l'année**, et il baisse quand cet impôt monte.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-er-travail}
+## Une année à dix, une année à trente-deux
+
+$\eta = 0{,}5$, et l'argent placé ne rapporte rien. L'impôt est de $20\,\%$ les deux années. L'État le baisse à $10\,\%$ la première, et veut garder la même recette en tout. Que fait le travail ?
+:::
+
+**Résolution.** Avant : $\ell = \sqrt{0{,}8} = 0{,}894$, et la recette est $0{,}2 \times 0{,}894 = 0{,}179$ par an. Après, la première année : $\ell = \sqrt{0{,}9} = 0{,}949$, et la recette $0{,}095$. Il faut donc $0{,}263$ la seconde année : un impôt de $31{,}8\,\%$, car $0{,}318 \times \sqrt{0{,}682} = 0{,}263$. Le travail tombe à $0{,}826$.
+
+**Résultat.** Le travail monte de $6\,\%$, puis il est plus bas de $8\,\%$. Sur deux ans, on a travaillé $0{,}8\,\%$ de moins pour la même recette. La date de l'impôt compte donc, même pour quelqu'un de parfait. C'est la raison de lisser l'impôt, démontrée dans *Macroéconomie 3* [@Barro1979]. Ici, elle joue **contre** l'équivalence.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Combien épargne-t-on, en tout ? {#sec-er-melange}
+
+### Trois voisins, une moyenne
+
+Dans l'immeuble, il y a des Da Arezki, des Walid et des Karim. L'aide est la même. La réponse du pays est une moyenne. Quel voisin compte le plus ?
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-er-melange}
+## La part que l'épargne compense
+
+L'État baisse l'impôt de $D$. Une part $\lambda$ va à des gens **contre le mur** : ils dépensent tout. Les autres prennent la part $\theta$ de ce qu'ils reçoivent pour une richesse, et dépensent chaque année la part $m$ d'une richesse. Alors, la première année, l'épargne privée monte de $\psi\,D$, avec
+$$\psi = (1 - \lambda)(1 - m\,\theta) .$$
+L'équivalence de Ricardo est le cas $\psi = 1$.
+:::
+
+::: {.proof}
+Les premiers reçoivent $\lambda D$ et le dépensent. Les autres reçoivent $(1 - \lambda) D$, se croient plus riches de $\theta\,(1 - \lambda) D$, et en dépensent la part $m$. Le reste est épargné : $(1 - \lambda) D - m\,\theta\,(1 - \lambda) D$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-er-melange}
+## Karim, ou Walid ?
+
+$\lambda = 0{,}4$ et $m = 0{,}05$. Trouver $\psi$ si $\theta = 1/3$. Et si personne, parmi ceux qui épargnent, ne pense jamais à la facture ($\theta = 1$) ? Et si $\lambda = 0$ ?
+:::
+
+**Résolution.** $\theta = 1/3$ : $0{,}6 \times 0{,}983 = 0{,}59$. $\theta = 1$ : $0{,}6 \times 0{,}95 = 0{,}57$. $\lambda = 0$ et $\theta = 1/3$ : $0{,}98$.
+
+**Résultat.** La surprise est là. Que Walid pense ou non à la facture ne change presque **rien** la première année. Même un homme qui oublie tout n'épargne pas moins que $95\,\%$ d'un cadeau : il l'étale sur sa vie. Celui qui décide, c'est **Karim**. Le débat sur la mort, l'héritage et la mémoire est passionnant. Mais pour prévoir l'effet d'une aide, il faut d'abord compter les gens contre le mur.
+
+::: {.donnees titre="Ce que l'on a mesuré"}
+**L'aide américaine de 2008.** Les familles ont dépensé entre $50$ et $90\,\%$ de leur chèque dans les trois mois [@ParkerEtAl2013]. Le tirage au sort des dates permet de le savoir.
+
+**Les pays de l'OCDE.** L'épargne privée compense environ $40\,\%$ d'un déficit, en moyenne. Plus quand il vient d'un impôt en baisse, presque rien quand il vient d'un pont que l'on construit. Et plus quand la dette est déjà lourde [@Rohn2010].
+
+**Vingt-huit études ensemble.** Tom Stanley les a réunies. Prises une par une, elles se disputent. Prises toutes ensemble, elles rejettent l'équivalence [@Stanley1998].
+:::
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {.interpretation}
+**Rejeter $\psi = 1$ n'est pas accepter $\psi = 0$.** Le théorème est faux, au sens strict. Mais l'idée contraire, « les gens ne réagissent jamais », est fausse aussi. Le monde vit entre les deux, et change d'un pays à l'autre.
+
+**Une dette lourde réveille.** Quand la facture approche, les Walid deviennent des Da Arezki. L'effet d'un déficit peut donc être grand dans un pays peu endetté, et petit dans un pays inquiet.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le troisième larron {#sec-er-larron}
+
+### Ce que cache une pente
+
+Comment mesurer $\psi$ dans un pays ? L'idée simple : regarder si l'épargne monte quand le budget se creuse. On trace un nuage de points, puis une droite. Mais une troisième chose peut pousser les deux à la fois. Une récession, par exemple. Ou un baril.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#prp-er-larron}
+## La pente qui ment
+
+Le budget de l'État est $G = \alpha\,x + v$ : une cause extérieure $x$, et une décision $v$. Le solde des autres est
+$$A = -\psi\,G + b\,x + w ,$$
+où $x$, $v$ et $w$ n'ont pas de lien entre eux. Alors :
+
+1. la droite de $A$ sur $G$ seul a, dans un grand nombre d'années, la pente
+$$-\psi + \frac{\alpha\,b\,\operatorname{Var}(x)}{\alpha^2 \operatorname{Var}(x) + \operatorname{Var}(v)} ;$$
+2. la régression de $A$ sur $G$ **et** $x$ retrouve $-\psi$.
+:::
+
+::: {.proof}
+**Le premier point.** La pente est $\operatorname{Cov}(A, G)/\operatorname{Var}(G)$. Or $\operatorname{Cov}(A, G) = -\psi \operatorname{Var}(G) + b \operatorname{Cov}(x, G)$, car $w$ n'a pas de lien avec $G$. Et $\operatorname{Cov}(x, G) = \alpha \operatorname{Var}(x)$.
+
+**Le second point.** On enlève de $A$ et de $G$ ce que $x$ explique. Il reste $v$ dans $G$. Il reste $-\psi\,v + w$ dans $A$. La pente entre les deux est $-\psi$. C'est, d'après le théorème de Frisch et Waugh, le coefficient de $G$ dans la régression à deux variables.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-er-larron}
+## Une pente presque plate
+
+La vérité est $\psi = 0{,}6$. La cause extérieure explique les trois quarts des mouvements du budget : $\alpha = 1$, $\operatorname{Var}(x) = 3$ et $\operatorname{Var}(v) = 1$. Elle pousse aussi le solde des autres, avec $b = 0{,}7$. Que trouve la droite simple ?
+:::
+
+**Résolution.** $-0{,}6 + 0{,}7 \times 3/4 = -0{,}6 + 0{,}525 = -0{,}075$.
+
+**Résultat.** On conclut : « Ricardo ne vaut rien ici. » Et l'on se trompe. Les familles compensent $60\,\%$ des décisions de l'État. Mais la bonne fortune, qui remplit les deux poches **en même temps**, cache tout. Une pente plate peut être l'addition de deux forces qui se battent.
+
+::: {.critique titre="Et si l'équivalence prouvait trop ?"}
+**L'argument.** Douglas Bernheim et Kyle Bagwell prennent la chaîne de Barro au sérieux [@BernheimBagwell1988]. Un enfant a deux familles : celle de sa mère et celle de son père. Par les mariages, tout le monde finit relié à tout le monde.
+
+**La conséquence.** Alors, donner à l'un et prendre à l'autre ne change rien non plus. Ni l'impôt sur les riches, ni même les prix. Tout deviendrait neutre. C'est absurde.
+
+**La leçon.** Si une hypothèse prouve que rien ne compte, c'est l'hypothèse qui est fausse. Les liens de famille existent. Ils ne forment pas **une** seule famille.
+
+**Ce qui reste.** Le théorème garde sa place : il dit où chercher. Chaque écart porte un nom, et l'on peut le mesurer.
+:::
+
+::: {.vivante titre="Treize centimes"}
+**L'expérience.** Le @thm-er-chaine fait une prévision que l'on peut tester sans parler de l'État. Un parent aide déjà son enfant. On prend un dollar à l'enfant, et on le donne au parent. Le parent doit donner **un** dollar de plus.
+
+**Les données.** Joseph Altonji, Fumio Hayashi et Laurence Kotlikoff suivent de vraies familles américaines, les parents et leurs grands enfants.
+
+**Le résultat.** Le parent donne moins de **treize centimes** de plus [@AltonjiEtAl1997]. Très loin d'un dollar.
+
+**Comment le lire.** Les parents aident, mais pas comme dans le modèle. Ils donnent pour un mariage, pour un loyer, ou par habitude. Dans une société où plusieurs générations vivent sous le même toit, le nombre serait peut-être plus grand. À notre connaissance, personne ne l'a mesuré en Algérie.
+
+::: {.plusloin}
+Voir @AltonjiEtAl1997.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Ricardo a dit que la dette ne compte pas. »** Il a dit que les gens ne calculent pas ainsi.
+
+**« Les gens meurent, donc le théorème est faux. »** Ils peuvent laisser un héritage. Et la mort compte peu la première année.
+
+**« La pente est nulle, donc personne ne réagit. »** Cherchez d'abord le troisième larron.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : l'Algérie, avec et sans le pétrole {#sec-er-algerie}
+
+### La pente de *Macroéconomie 3*
+
+On reprend les trois soldes du pays, de 2000 à 2025, en parts du PIB [@FMI2026WEO] : l'État, le pays entier, et « tous les autres », par soustraction. Les autres, ce sont les familles et les entreprises, **Sonatrach** comprise. On regarde les vingt-cinq variations d'une année à l'autre. La droite simple donne une pente de $-0{,}09$, avec une erreur type de $0{,}17$. Rien, semble-t-il.
+
+On ajoute le prix moyen du Brent [@EIABrent]. Quand il monte de $10$ dollars, le solde de l'État monte en moyenne de $1{,}6$ point de PIB. Celui des autres monte aussi. Voilà notre larron.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#exm-er-algerie}
+## Le même calcul, un larron en moins
+
+On note $\Delta G$, $\Delta A$ et $\Delta P$ les variations du solde de l'État, de celui des autres et du baril. La régression à deux variables donne
+$$\Delta A = -0{,}91 - \underset{(0{,}16)}{0{,}52}\,\Delta G + \underset{(0{,}04)}{0{,}19}\,\Delta P , \qquad R^2 = 0{,}48 .$$
+La pente de $\Delta P$ sur $\Delta G$ est de $2{,}24$. Retrouver la pente simple. Que dit ce calcul ?
+:::
+
+**Résolution.** D'après la @prp-er-larron, la pente simple est $-0{,}52 + 0{,}193 \times 2{,}24 = -0{,}52 + 0{,}43 = -0{,}09$. On retrouve exactement le nombre de *Macroéconomie 3*.
+
+**Résultat.** Deux forces se cachaient l'une l'autre. Quand le baril monte, tout le monde s'enrichit ensemble : $+0{,}43$. Quand l'État creuse son budget **sans** que le baril bouge, les autres compensent un peu plus de la moitié : $-0{,}52$. L'addition faisait presque zéro. On est loin de $-1$, et loin de $0$. On est près de la moyenne de l'OCDE, $40\,\%$.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Voir la différence
+
+::: {#fig-er-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.205cm, y=0.205cm, font=\small]
+  \begin{scope}
+    \draw[axe] (-14.5,0) -- (14.5,0); \draw[axe] (0,-13) -- (0,13.5); \foreach \v in {-10,10} {\draw (\v,.3) -- (\v,-.3) node[below] {$\v$}; \draw (.3,\v) -- (-.3,\v) node[left] {$\v$};}
+    \foreach \p in {{(-4.92,2.40)},{(-2.22,-1.60)},{(7.78,-1.90)},{(-0.02,1.10)},{(5.78,2.90)},{(2.28,2.40)},{(-7.52,6.50)},{(3.98,-5.40)},{(-13.52,-4.30)},{(5.98,1.50)},{(0.98,2.30)},{(-2.12,-0.60)},{(3.98,-8.00)},{(-5.52,2.20)},{(-6.02,-3.70)},{(2.88,-1.90)},{(5.08,-1.30)},{(2.08,2.00)},{(-1.52,2.50)},{(-1.22,-0.40)},{(4.98,4.90)},{(4.08,7.70)},{(-1.72,-3.10)},{(-7.72,5.00)},{(4.28,-11.10)}} \fill[grisA!80!black] \p circle (1.7pt); \draw[rougeA, line width=1.6pt] (-13.5,1.17) -- (13.5,-1.17);
+    \node[rougeA] at (-8,-8) {pente $-0{,}09$}; \node[below] at (0,-14) {\textbf{sans regarder le baril}};
+  \end{scope}
+  \begin{scope}[xshift=7.4cm]
+    \draw[axe] (-14.5,0) -- (14.5,0); \draw[axe] (0,-13) -- (0,13.5); \foreach \v in {-10,10} {\draw (\v,.3) -- (\v,-.3) node[below] {$\v$}; \draw (.3,\v) -- (-.3,\v) node[left] {$\v$};}
+    \foreach \p in {{(-3.97,3.02)},{(-2.05,-1.49)},{(7.41,-2.15)},{(-1.30,0.25)},{(3.38,1.31)},{(0.81,1.42)},{(-8.45,5.88)},{(0.24,-7.88)},{(-7.51,-0.32)},{(3.32,-0.26)},{(-3.93,-0.95)},{(-1.92,-0.47)},{(4.74,-7.50)},{(-3.69,3.41)},{(1.86,1.52)},{(4.56,-0.79)},{(3.63,-2.26)},{(-0.47,0.31)},{(-0.11,3.43)},{(2.69,2.19)},{(0.52,1.94)},{(-0.57,4.62)},{(1.63,-0.88)},{(-7.30,5.28)},{(6.50,-9.63)}} \fill[bleuA] \p circle (1.7pt); \draw[rougeA, line width=1.6pt] (-10,5.18) -- (10,-5.18);
+    \node[rougeA, above] at (-9,6) {pente $-0{,}52$}; \node[below] at (0,-14) {\textbf{une fois le baril enlevé}};
+  \end{scope}
+\end{tikzpicture}
+```
+
+L'Algérie, de 2001 à 2025. En bas, la variation du solde de l'État ; à gauche, celle du solde des autres, en points de PIB, comptées à partir de leur moyenne. À droite, on a retiré ce que le Brent explique. Sources : @FMI2026WEO, @EIABrent.
+
+:::
+
+Le nuage de gauche n'a pas de forme. Celui de droite descend. Ce sont pourtant les **mêmes** années. On a seulement retiré ce que le baril explique.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.donnees titre="Peut-on s'y fier ?"}
+**Une année décide-t-elle ?** On enlève chaque année, l'une après l'autre. La pente reste toujours entre $-0{,}63$ et $-0{,}40$. L'année la plus importante est 2025.
+
+**Un piège de fabrication.** « Les autres » sont calculés par soustraction : le pays, moins l'État. Si le solde de l'État est mal mesuré, la même erreur entre dans les deux séries, avec des signes opposés. La pente glisse alors vers $-1$ toute seule. Le vrai nombre est donc peut-être plus proche de zéro que $-0{,}52$ (@exr-er-t8).
+
+**Qui sont « les autres » ?** Pas seulement des familles. Quand l'État dépense plus, une partie de l'argent arrive dans les comptes des entreprises, et y reste. Ce n'est pas Da Arezki qui remplit une enveloppe. C'est un fournisseur qui vient d'être payé.
+:::
+
+**Prudence.** Ce calcul ne prouve donc pas que les familles algériennes sont ricardiennes. Il prouve une chose plus simple, et utile : la pente plate ne prouvait **rien**. Pour aller plus loin, il faut l'épargne des **familles** seules. La comptabilité nationale de l'Office national des statistiques peut la donner. Et il faut une décision de l'État prise sans regarder le baril.
+
+**Pourquoi c'est important.** Le chapitre 1 a trouvé un déficit de $10{,}5\,\%$ du PIB en 2025. S'il baisse de $4$ points sans que le baril bouge, le solde des autres baisserait d'environ $0{,}52 \times 4 = 2{,}1$ points. Le solde du **pays** ne s'améliorerait que de $1{,}9$. Réparer le budget de l'État ne répare que la moitié du solde extérieur.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-er-code}
+
+Le premier code fait choisir un parent, puis fabrique un monde où l'on connaît la vérité. Le second enlève le baril des comptes de l'Algérie.
+
+### En R
+
+```{r}
+#| label: er-chaine-r
+# le parent essaie tous les héritages permis ; aucune formule
+heritage <- function(Yp, Ye, R = 1.5, beta = 0.8) {
+  u <- function(b) log(Yp - b) + beta * log(Ye + R * b)
+  optimize(u, c(0, Yp - 1), maximum = TRUE)$maximum }
+essai <- function(Ye, D) heritage(100 + D, Ye - 1.5 * D)
+b <- c(essai(60, 0), essai(60, 10), essai(150, 0),
+       essai(150, 10), essai(150, 20))
+round(b, 1)                                   # l'héritage
+round(100 + c(0, 10, 0, 10, 20) - b, 1)       # ce qu'il mange
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: er-larron-r
+# l'horizon : on additionne les impôts que l'on paiera
+t <- 1:5000
+round(sapply(c(0, 0.02, 0.10), function(mu)
+  1 - sum(0.04 * (1 - mu)^(t - 1) / 1.04^t)), 2)
+
+# un monde inventé, où la vérité est 0.6
+set.seed(1); n <- 1e5
+x <- rnorm(n, sd = sqrt(3)); G <- x + rnorm(n)
+A <- -0.6 * G + 0.7 * x + rnorm(n)
+round(c(seul = coef(lm(A ~ G))[["G"]],
+        avec_x = coef(lm(A ~ G + x))[["G"]]), 2)
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: er-algerie-python
+import csv
+import numpy as np
+
+f = "../code/algerie_soldes_brent_2000_2025.csv"
+L = list(csv.DictReader(open(f)))
+etat, pays, brent = (np.array([float(r[c]) for r in L])
+                     for c in ("etat", "pays", "brent"))
+dG, dA, dP = (np.diff(z) for z in (etat, pays - etat, brent))
+
+def mco(y, *X):
+    X = np.column_stack([np.ones(len(y)), *X])
+    b = np.linalg.lstsq(X, y, rcond=None)[0]
+    e = y - X @ b
+    s2 = e @ e / (len(y) - X.shape[1])
+    return b, np.sqrt(np.diag(s2 * np.linalg.inv(X.T @ X)))
+
+for nom, X in (("seul", (dG,)), ("avec le baril", (dG, dP))):
+    b, s = mco(dA, *X)
+    print(f"{nom:14} pente {b[1]:5.2f}  erreur type {s[1]:.2f}")
+
+propre = lambda y: y - np.polyval(np.polyfit(dP, y, 1), dP)
+print("Frisch et Waugh :", round(mco(propre(dA), propre(dG))[0][1], 2))
+un = [mco(*(np.delete(z, i) for z in (dA, dG, dP)))[0][1]
+      for i in range(len(dG))]
+print("en ôtant une année : de", round(min(un), 2), "à", round(max(un), 2))
+```
+
+**Lecture.** R retrouve les héritages du @thm-er-chaine sans la formule, et les trois parts d'illusion : $0$, $0{,}33$ et $0{,}71$. Dans le monde inventé, la droite simple dit $-0{,}07$ et la vérité est $-0{,}6$. Python fait la même découverte pour l'Algérie : $-0{,}09$, puis $-0{,}52$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-er-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:------------------------|:----------------------------|:---------------------|:---------------|
+| Les parents compensent-ils ? | oui, dinar pour dinar | l'héritage est positif | @thm-er-chaine |
+| Et si l'on sort du jeu ? | illusion : $\mu/(r + \mu)$ | la dette dure toujours | @thm-er-horizon |
+| Et si l'impôt est une part ? | on travaille quand il est bas | toujours | @prp-er-travail |
+| Combien, en tout ? | $(1 - \lambda)(1 - m\,\theta)$ | la première année | @prp-er-melange |
+| Que cache une pente ? | $-\psi$, plus le larron | une cause commune | @prp-er-larron |
+
+: Les résultats du chapitre et leurs conditions {#tbl-er-synthese tbl-colwidths="[25,31,26,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Emprunter ou lever l'impôt est pareil, si chaque parent laisse un héritage.
+- Une maille cassée suffit : crédit refusé, pas d'enfant, impôt sur le travail.
+- La première année, ce sont les gens contre le mur qui décident.
+- Une pente plate peut cacher deux forces opposées.
+- En Algérie, une fois le pétrole enlevé, les autres compensent la moitié du budget.
+:::
+
+**Retour au problème.** Six mois plus tard, le pneu de Karim est usé. Walid a pris trois poissons.
+
+Da Arezki sort l'enveloppe. Il la donne à Lila. « Pour la facture. »
+
+Lila l'ouvre. Elle compte. « Il y a **onze** mille. »
+
+« J'ai ajouté les intérêts. »
+
+Elle réfléchit longtemps. Puis elle referme l'enveloppe, et elle écrit dessus un autre nom, celui d'une petite fille qui n'est pas encore née.
+
+Hocine soupire. « Avec vous deux, le commerce ne repartira jamais. »
+
+**Ce qui n'est pas établi.** On sait maintenant qui dépense un cadeau de l'État, et qui le garde. On ne sait pas ce que devient l'argent **dépensé**. Karim achète un pneu, le marchand de pneus achète du pain, et le boulanger ? Un dinar public fait-il plus d'un dinar de revenu, ou moins ? C'est le multiplicateur. Le chapitre 2 l'attendait. C'est le sujet du chapitre 4.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-er-questions}
+
+1. Un parent aime beaucoup son enfant, mais ne lui laisse rien. Mange-t-il l'aide de l'État ?
+2. Pourquoi l'équivalence a-t-elle plus de chances d'être vraie dans un pays qui s'attend à devenir plus pauvre ?
+3. L'intérêt tombe presque à zéro. Les familles voient-elles mieux la facture ?
+4. L'État construit une route avec de l'argent emprunté. Le théorème dit-il que cela ne change rien ?
+5. Pour prévoir l'effet d'une aide, faut-il d'abord étudier les héritages ou les comptes en banque ?
+6. On trouve une pente nulle entre le déficit et l'épargne. Que faire avant de conclure ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Oui, si son enfant doit être plus riche que lui. Il aurait aimé un héritage négatif.
+2. Les parents veulent alors laisser beaucoup. L'héritage est positif, et la chaîne tient.
+3. Non. La facture est payée surtout plus tard, donc par d'autres. L'illusion grandit.
+4. Non. Il parle de la **façon** de payer une dépense, pas de la dépense.
+5. Les comptes en banque. La part $\lambda$ des gens contre le mur décide presque tout.
+6. Chercher ce qui pousse les deux à la fois, et le mettre dans la régression.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-er-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-er-t1}
+## Une chaîne de plusieurs mailles
+
+La facture arrive dans $n$ générations. Chaque maille tient avec la chance $q$, sans lien avec les autres. Quelle part des familles compense tout ? Que devient-elle quand $n$ grandit ?
+:::
+
+**Solution.** Il faut que les $n$ mailles tiennent : $q^{n}$. Cette part tend vers $0$ si $q < 1$. Une facture très lointaine n'est presque jamais préparée.
+
+::: {#exr-er-t2}
+## Une facture dans $n$ années
+
+Dans le modèle du @thm-er-horizon, l'État baisse l'impôt de $D$ aujourd'hui et prend $(1 + r)^{n} D$ dans $n$ années, une seule fois. Montrer que les familles présentes se croient plus riches de $D\,[1 - (1 - \mu)^{n}]$.
+:::
+
+**Solution.** Une famille sera là avec la chance $(1 - \mu)^{n}$. En dinars d'aujourd'hui, elles attendent de payer $(1 - \mu)^{n} D$. Elles ont reçu $D$.
+
+
+```{=latex}
+\needspace{9\baselineskip}
+```
+
+::: {#exr-er-t3}
+## Les retraites aussi
+
+L'État prend $x$ à l'enfant et le donne au parent, comme une retraite. Montrer, avec le @thm-er-chaine, que cela ne change rien si l'héritage est positif.
+:::
+
+**Solution.** C'est un cadeau $D = x/R$ au parent, payé $R\,D$ par l'enfant. Le premier point s'applique : l'héritage monte de $D$. La dette et la retraite par répartition sont le même objet.
+
+::: {#exr-er-t4}
+## Une petite baisse
+
+Dans la @prp-er-travail, montrer que, si l'impôt change de peu, le travail change d'environ $-\eta\,\dfrac{\Delta \tau}{1 - \tau}$, en proportion.
+:::
+
+**Solution.** $\ln \ell = \eta \ln (1 - \tau)$. On dérive : $\dfrac{\Delta \ell}{\ell} \approx -\eta\,\dfrac{\Delta \tau}{1 - \tau}$.
+
+::: {#exr-er-t5}
+## L'impôt qui assure
+
+Le revenu de demain est incertain, avec l'écart-type $\sigma$. Demain, l'État prendra une part $\tau$ de ce revenu, au lieu d'une somme fixe de même moyenne. Que devient l'écart-type du revenu après l'impôt ? Quel effet sur l'épargne d'aujourd'hui, si l'on épargne par peur ?
+:::
+
+**Solution.** Il devient $(1 - \tau)\,\sigma$. L'avenir fait moins peur, et l'on épargne moins. La baisse d'impôt est donc un peu dépensée, même par une famille qui prévoit tout.
+
+::: {#exr-er-t6}
+## Retrouver les gens contre le mur
+
+On observe $\psi$, et l'on suppose que les autres sont parfaitement ricardiens. Trouver $\lambda$. Montrer que, si les autres ont un peu d'illusion, on surestime $\lambda$.
+:::
+
+**Solution.** Avec $\theta = 0$, $\lambda = 1 - \psi$. En vérité, $\lambda = 1 - \psi/(1 - m\,\theta)$, qui est plus petit, car on divise $\psi$ par un nombre plus petit que $1$.
+
+::: {#exr-er-t7}
+## Quand le larron ne ment pas
+
+Dans la @prp-er-larron, pour quelles valeurs de $\alpha$ et $b$ la droite simple donne-t-elle le bon résultat ?
+:::
+
+**Solution.** Si $\alpha = 0$, la cause ne touche pas le budget. Si $b = 0$, elle ne touche pas les autres. Il faut qu'elle touche les **deux** pour tromper.
+
+::: {#exr-er-t8}
+## L'erreur qui entre deux fois
+
+On calcule $A$ par soustraction. Le vrai budget est $G^{*}$, et l'on mesure $G = G^{*} + \varepsilon$, où $\varepsilon$ est une erreur sans lien avec le reste. Le vrai solde des autres est $-\psi\,G^{*}$. Le solde du pays est bien mesuré. Montrer que la pente trouvée est $-\psi - (1 - \psi)\,s$, avec $s = \dfrac{\operatorname{Var}(\varepsilon)}{\operatorname{Var}(G)}$.
+:::
+
+**Solution.** Le pays a $G^{*} - \psi\,G^{*}$. On calcule $A = G^{*} - \psi\,G^{*} - G = -\psi\,G^{*} - \varepsilon$. Donc $\operatorname{Cov}(A, G) = -\psi \operatorname{Var}(G^{*}) - \operatorname{Var}(\varepsilon)$. On divise par $\operatorname{Var}(G)$ : $-\psi\,(1 - s) - s$. Si l'erreur est grande, on trouve $-1$, même quand $\psi = 0$.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-er-t9}
+## Le mariage de deux enveloppes
+
+Le fils des A épouse la fille des B. Les deux familles laissent un héritage positif au couple, et le couple met tout en commun. L'État prend $1$ aux parents A et le donne aux parents B. Montrer que personne ne change sa consommation, si les deux héritages restent positifs.
+:::
+
+**Solution.** Les A laissent $1$ de moins, et les B laissent $1$ de plus. Le couple reçoit la même somme, et chaque parent consomme autant qu'avant. Si l'équilibre d'avant était un équilibre, celui-ci en est un aussi. C'est le début de l'argument de Bernheim et Bagwell.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-er-n1}
+## Un héritage
+
+$Y_p = 80$, $Y_e = 40$, $R = 1{,}25$, $\beta = 0{,}6$. Quel héritage ? Et si l'État donne $5$ au parent ?
+:::
+
+**Solution.** $\hat b = (48 - 32)/1{,}6 = 10$. Avec le cadeau : $15$.
+
+::: {#exr-er-n2}
+## Un enfant plus riche
+
+Même parent, mais $Y_e = 70$. L'État donne $8$. Que mange le parent ?
+:::
+
+**Solution.** $\hat b = (48 - 56)/1{,}6 = -5$. Il mange $5$ et garde $3$ pour l'enfant.
+
+::: {#exr-er-n3}
+## La moitié
+
+$r = 3\,\%$ et $\mu = 3\,\%$. Quelle part de la dette est prise pour une richesse ?
+:::
+
+**Solution.** $3/6 = 50\,\%$.
+
+::: {#exr-er-n4}
+## Quatre générations
+
+Chaque maille tient neuf fois sur dix. La facture arrive dans quatre générations. Quelle part des familles la prépare ?
+:::
+
+**Solution.** $0{,}9^4 = 66\,\%$.
+
+::: {#exr-er-n5}
+## Dans vingt ans
+
+$\mu = 2\,\%$. L'État baisse l'impôt aujourd'hui et le relève une seule fois, dans vingt ans. Quelle est l'illusion ?
+:::
+
+**Solution.** $1 - 0{,}98^{20} = 33\,\%$.
+
+::: {#exr-er-n6}
+## Lire l'OCDE
+
+On trouve $\psi = 0{,}4$. Si tous les autres sont ricardiens, quelle part de l'argent va à des gens contre le mur ?
+:::
+
+**Solution.** $60\,\%$. C'est beaucoup. Le modèle oublie sûrement quelque chose.
+
+::: {#exr-er-n7}
+## Un autre larron
+
+$\psi = 0{,}5$, $\alpha = 1$, $b = 0{,}4$, $\operatorname{Var}(x) = \operatorname{Var}(v) = 2$. Que trouve la droite simple ?
+:::
+
+**Solution.** $-0{,}5 + 0{,}4 \times 1/2 = -0{,}3$.
+
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-er-n8}
+## L'année 2024
+
+En 2024, le solde de l'État baisse de $8{,}5$ points, et le baril de $1$ dollar. Que prévoit la régression pour le solde des autres ? On observe $+4{,}8$.
+:::
+
+**Solution.** $-0{,}91 + 0{,}518 \times 8{,}5 - 0{,}193 = 3{,}3$. Elle explique les deux tiers du mouvement.
+
+::: {#exr-er-n9}
+## Le doute
+
+L'erreur type est de $0{,}16$ et la pente de $-0{,}52$. À deux erreurs types près, entre quels nombres se trouve la vraie pente ? Peut-on exclure $0$ ? et $-1$ ?
+:::
+
+**Solution.** Entre $-0{,}84$ et $-0{,}20$. On exclut les deux, si le modèle est bon.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-er-s1}
+## Sujet A : une aide pour relancer
+
+Un pays distribue $100$ milliards, empruntés. Trois groupes reçoivent chacun une part : les gens contre le mur ($50\,\%$), des familles qui oublient la facture ($30\,\%$, avec $\theta = 1$ et $m = 0{,}05$), et des Da Arezki ($20\,\%$).
+
+1. Combien est dépensé la première année ? Calculer $\psi$.
+2. L'État ne donne plus qu'aux gens contre le mur, avec la même somme. Qu'est-ce qui change ?
+3. Il annonce en même temps un impôt pour l'an prochain. Qui change de conduite ?
+4. Un journaliste écrit : « L'aide a échoué, car l'épargne a monté. » Que lui répondre ?
+:::
+
+**Solution.** (1) $50 + 0{,}05 \times 30 = 51{,}5$ milliards. $\psi = 48{,}5\,\%$. (2) Les $100$ sont dépensés : l'aide fait presque deux fois plus d'effet, au même prix. (3) Ceux qui oubliaient se réveillent, mais ils dépensaient peu : $1{,}5$ milliard. Les gens contre le mur ne peuvent pas épargner. (4) L'épargne monte **toujours** un peu, car une partie de l'aide va à ceux qui n'en ont pas besoin tout de suite. Il faut regarder la dépense.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#exr-er-s2}
+## Sujet B : commenter quatre phrases
+
+1. « La dette est un impôt remis à demain. »
+2. « Les Algériens ne pensent pas à la dette : la pente est nulle. »
+3. « Le théorème de Barro est faux, donc inutile. »
+4. « Si l'État réduit son déficit de $4$ points, le solde extérieur s'améliore de $4$ points. »
+:::
+
+**Solution.** (1) Oui, si l'État tient son budget (chapitre 1). Mais la question est : **qui** le paiera ? (2) La pente nulle mélange le baril et le budget. Une fois le baril enlevé, elle est de $-0{,}52$. Et « les autres » ne sont pas seulement des familles. (3) Il est faux au sens strict, et très utile : il donne la liste des mailles à vérifier. (4) Seulement si les autres ne bougent pas. Avec $-0{,}52$, l'amélioration serait d'environ deux points.
