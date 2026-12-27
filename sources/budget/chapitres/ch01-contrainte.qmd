@@ -1,0 +1,810 @@
+# La contrainte budgétaire de l'État {#sec-cb}
+
+::: {.epigraphe}
+« Une dette n'est pas un nombre. C'est une promesse sur des années que personne n'a encore vues. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le cahier de Mourad {#ouverture-cb .unnumbered}
+
+Karim fait crédit à quelques clients. Il a un cahier. Une page par personne.
+
+La page de Mourad est étrange. Le premier janvier, il doit $50\,000$ dinars. Le trente et un décembre, il les rembourse, avec l'intérêt. Karim est content. Puis il tourne la page. Le même jour, Mourad a emprunté $52\,500$ dinars, pour payer les $50\,000$ d'avant. Et l'année d'après, la même chose.
+
+« Il paie toujours, dit Karim. Jamais un jour de retard. »
+
+« Il ne paie **jamais**, dit Nadia. Il te rembourse avec ton argent. »
+
+Hocine lève les yeux de son journal. « L'État fait pareil. Il emprunte pour rembourser. Tous les États. Depuis trois cents ans. »
+
+Lila réfléchit. « Alors, est-ce que Mourad est un voleur ? Ou est-ce que Mourad est un État ? »
+
+> **D'où vient l'argent de l'État ? Et peut-il emprunter toujours, sans jamais payer ?**
+
+La réponse courte : l'argent vient de **quatre** robinets, et la dette n'en est qu'un. Emprunter pour rembourser n'est pas une fraude. Tout dépend d'une course entre deux vitesses : celle de l'intérêt et celle du pays. Si l'intérêt va plus vite, un jour il n'y a plus de prêteur, et chacun le sait dès aujourd'hui. S'il va moins vite, l'État a droit à un petit cadeau. Mais ce cadeau a une limite, et l'on peut la calculer. À la fin, on ouvre le cahier de l'Algérie, de 2000 à 2025, et l'on cherche qui a payé.
+
+::: {.enonce titre="Le fil rouge"}
+**Le pays.** Son revenu est de $100$ milliards. Les prix ne bougent pas. Le revenu grandit de $2\,\%$ par an.
+
+**L'État.** Il doit $50$ milliards. L'intérêt est de $5\,\%$.
+
+**Les prêteurs.** Tout ce que les gens possèdent vaut $300$ milliards, et cela grandit aussi de $2\,\%$.
+
+Ces nombres sont **fictifs**. La @sec-cb-algerie emploie ceux de l'Algérie, de 1999 à 2025.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 1*, au chapitre 8, a démontré l'équation de la dette. *Macroéconomie 3*, au chapitre 6, a montré jusqu'où une dette peut monter, et comment la peur peut la faire tomber. Là, on supposait que l'État « tient » son budget. Ici, on demande **pourquoi** il devrait le tenir, ce que cela veut dire, et si l'on peut le voir dans les chiffres.
+
+**Les moyens du chapitre.** Une somme, une suite géométrique, un logarithme, une parabole.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-cb-carte donne le plan.
+
+::: {#fig-cb-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faFaucet\\[2pt]
+        \textbf{\ref*{sec-cb-robinets} Quatre robinets}\\ d'où vient\\ l'argent};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faBook\\[2pt]
+        \textbf{\ref*{sec-cb-valeur} La valeur}\\ ce que vaut\\ une dette};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faUserClock\\[2pt]
+        \textbf{\ref*{sec-cb-dernier} Le dernier}\\ un jour,\\ plus de prêteur};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faGift\\[2pt]
+        \textbf{\ref*{sec-cb-cadeau} Le cadeau}\\ quand l'intérêt\\ est lent};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faHistory\\[2pt]
+        \textbf{\ref*{sec-cb-passe} Le passé}\\ il ne prouve\\ rien};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-cb-algerie} L'Algérie}\\ qui a payé ?};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-cb-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-cb-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Du cahier de Mourad au cahier de l'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1772" lieu="Londres"}
+Le pasteur Richard Price promet d'effacer la dette du royaume grâce à l'intérêt composé [@Price1772].
+:::
+
+::: {.jalon an="1786" lieu="Londres"}
+William Pitt l'écoute. Il met de côté un million de livres par an, dans un fonds qui ne doit servir qu'à cela.
+:::
+
+::: {.jalon an="1986" lieu="États-Unis"}
+James Hamilton et Marjorie Flavin cherchent dans les chiffres si l'État américain tient son budget [@HamiltonFlavin1986].
+:::
+
+::: {.jalon an="2007" lieu="Santa Barbara"}
+Henning Bohn montre que ce genre de test ne peut presque jamais dire non [@Bohn2007].
+:::
+
+::: {.jalon an="2019" lieu="Atlanta"}
+Olivier Blanchard demande ce que coûte une dette quand l'intérêt est plus lent que le pays [@Blanchard2019].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Quatre robinets {#sec-cb-robinets}
+
+### Une ligne que personne ne peut éviter
+
+L'État achète, verse des salaires, paie l'intérêt. L'argent doit sortir de quelque part. Il n'y a que quatre endroits.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-cb-robinets}
+## Les quatre robinets
+
+Pendant une année, l'État achète $G$ et paie l'intérêt $I$. Il lève l'impôt $T$. Sa dette passe de $B$ à $B + \Delta B$. Il reçoit $\Delta M$ de monnaie neuve de la banque centrale. Il retire $V$ de ce qu'il possède : un fonds que l'on vide, une usine que l'on vend. Alors
+$$G + I \;=\; T + \Delta B + \Delta M + V .$$
+Donc la dette monte de
+$$\Delta B = \underbrace{G + I - T}_{\text{le déficit}} - \Delta M - V .$$
+Si l'État reprend la dette de quelqu'un d'autre, ou si sa dette en devises coûte plus cher, on ajoute ce montant, $E$, à droite.
+:::
+
+::: {.proof}
+Chaque dinar qui sort de la caisse y est entré. Il vient d'un impôt, d'un prêteur, de la banque centrale, ou de la vente d'un bien. Ces cas s'excluent, et il n'y en a pas d'autre. La deuxième ligne est la première, retournée. Le terme $E$ change la dette sans passer par la caisse.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cb-robinets}
+## Sept de déficit, quatre de dette
+
+L'État achète pour $30$ et paie $2{,}5$ d'intérêt. L'impôt rapporte $25{,}5$. La banque centrale lui donne $2$. Il retire $1$ de son fonds. De combien monte sa dette ? Et si, la même année, il reprend une dette de $3$ d'une usine publique ?
+:::
+
+**Résolution.** Déficit : $30 + 2{,}5 - 25{,}5 = 7$. Dette : $7 - 2 - 1 = 4$. Avec l'usine : $4 + 3 = 7$.
+
+**Résultat.** Le déficit et la dette ne sont **pas** la même chose. On peut avoir un grand déficit et une dette qui ne bouge pas : il suffit de vider un fonds. On peut avoir un budget équilibré et une dette qui monte : il suffit de reprendre celle d'un autre. Camila Campos, Dany Jaimovich et Ugo Panizza ont comparé les deux dans beaucoup de pays. Les déficits n'expliquent qu'une assez petite part de la hausse des dettes [@CamposEtAl2006]. Le reste est là, dans $V$, $\Delta M$ et $E$. On l'appelle l'**ajustement**. C'est un mot calme pour un endroit où l'on cache beaucoup de choses.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Ce que vaut une dette {#sec-cb-valeur}
+
+### Dérouler le cahier
+
+Oublions les deux petits robinets. L'État rembourse avec ce qui reste de l'impôt après ses achats : l'**excédent primaire**, $S = T - G$. S'il ne suffit pas, il emprunte. On écrit $R = 1 + r$. Le cahier dit
+$$B_{t+1} = R\,B_t - S_{t+1} .$$
+Cette ligne parle d'une année. Mettons-en beaucoup bout à bout.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-cb-valeur}
+## Une dette vaut ce qui la paiera
+
+On suppose $R > 1$. Pour toute date $n$,
+$$B_0 = \sum_{t=1}^{n} \frac{S_t}{R^{t}} \;+\; \frac{B_n}{R^{n}} .$$
+Si la somme a une limite, ces deux phrases disent la même chose :
+
+1. la dette d'aujourd'hui vaut **tous** les excédents à venir, comptés en dinars d'aujourd'hui ;
+2. le dernier terme disparaît : $B_n/R^{n}$ tend vers $0$.
+:::
+
+::: {.proof}
+On divise le cahier de l'année $t$ par $R^{t}$ : $\dfrac{B_{t-1}}{R^{t-1}} - \dfrac{B_t}{R^{t}} = \dfrac{S_t}{R^{t}}$. On additionne de $t = 1$ à $n$. À gauche, tout s'en va deux par deux, sauf le premier et le dernier : $B_0 - B_n/R^{n}$. C'est la formule. Ensuite, on fait grandir $n$. La somme tend vers $B_0$ si, et seulement si, $B_n/R^{n}$ tend vers $0$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cb-valeur}
+## Trois façons de tenir le cahier
+
+(Le fil rouge.) $B_0 = 50$ et $R = 1{,}05$. Que devient la dette, et que vaut le dernier terme, si l'excédent est (premier cas) de $2{,}5$ chaque année ? (deuxième cas) de $0$ ? (troisième cas) de $1$ chaque année ?
+:::
+
+**Résolution.** Premier cas : $50 \times 1{,}05 - 2{,}5 = 50$. La dette ne bouge plus, et $50/1{,}05^{n}$ tend vers $0$. La somme vaut $2{,}5/0{,}05 = 50$. Deuxième cas : $B_n = 50 \times 1{,}05^{n}$, et le dernier terme vaut **toujours** $50$. Troisième cas : la somme vaut $1/0{,}05 = 20$, et le dernier terme tend vers $30$.
+
+**Résultat.** Dans le premier cas, l'État ne rembourse **jamais**, et pourtant il tient parole. Il paie l'intérêt avec son propre argent, et cela suffit. Dans le deuxième, il fait comme Mourad. Dans le troisième, il paie un peu, et $30$ des $50$ milliards ne reposent sur rien. Une dette qui dure toujours n'est donc pas un problème. Une dette qui grandit **aussi vite que son intérêt** en est un.
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {.interpretation}
+**Une égalité, ou une contrainte ?** La première formule est toujours vraie. C'est de la comptabilité. Elle n'oblige personne. La phrase « le dernier terme disparaît » est autre chose : c'est une **condition**. Rien, dans le calcul, ne force l'État à la respecter.
+
+**Alors, qui le force ?** Pas une loi. Pas la morale. Une seule personne peut dire non : celui qui prête. Il faut donc le faire entrer en scène.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le dernier prêteur {#sec-cb-dernier}
+
+### Un jour, il n'y a plus personne
+
+Mourad doit $50\,000$ dinars, et chaque année $5\,\%$ de plus. Karim peut suivre dix ans, vingt ans. Mais sa boutique ne grandit que de $2\,\%$. Un jour, Mourad devra plus que tout ce que Karim possède. Ce jour-là, Karim ne pourra plus lui prêter de quoi le rembourser.
+
+Et la veille ? Karim sait que demain, personne ne pourra. Il ne prêtera donc pas la veille. Et l'avant-veille ? Il sait que la veille…
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-cb-dernier}
+## Le dernier prêteur
+
+L'État doit $B_0 > 0$, à l'intérêt $r > 0$, et ne paie **jamais** avec son propre argent : il emprunte chaque année de quoi rembourser. Tous les prêteurs ensemble possèdent $W_0 > B_0$, et cela grandit de $g$ par an. Tout le monde sait compter.
+
+1. Si $r > g$, la dette dépasse tout ce que possèdent les prêteurs après
+$$T = \frac{\ln (W_0/B_0)}{\ln \dfrac{1 + r}{1 + g}} \quad \text{années.}$$
+Et comme chacun le sait, **personne** ne prête, dès aujourd'hui.
+2. Si $r \leq g$, la dette ne dépasse jamais ce que possèdent les prêteurs. Le jeu peut durer toujours.
+:::
+
+::: {.proof}
+La dette est $B_0 (1 + r)^{t}$, et la richesse $W_0 (1 + g)^{t}$. Leur rapport est $\dfrac{B_0}{W_0} \left( \dfrac{1 + r}{1 + g} \right)^{t}$.
+
+**Si $r > g$**, il grandit sans limite. Il vaut $1$ quand $t = T$. L'année d'après, aucun groupe de prêteurs ne peut avancer la somme. L'État ne rembourse donc pas ceux qui ont prêté l'année d'avant. Ils le savent, et ne prêtent pas. Alors ceux d'encore avant ne sont pas remboursés non plus. On remonte ainsi, année après année, jusqu'à aujourd'hui.
+
+**Si $r \leq g$**, le rapport ne grandit pas. Il reste sous $1$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cb-dernier}
+## Soixante-deux ans
+
+(Le fil rouge.) $B_0 = 50$, $W_0 = 300$, $r = 5\,\%$ et $g = 2\,\%$. Quand n'y a-t-il plus de prêteur ? Et si l'intérêt est de $3\,\%$ ? de $1\,\%$ ?
+:::
+
+**Résolution.** $\ln 6 = 1{,}792$ et $\ln (1{,}05/1{,}02) = 0{,}0290$ : $T = 61{,}8$ ans. Avec $3\,\%$ : $\ln (1{,}03/1{,}02) = 0{,}00976$, donc $184$ ans. Avec $1\,\%$ : jamais.
+
+**Résultat.** Soixante-deux ans, c'est loin. Un prêteur pressé dira : « Je serai parti avant. » C'est vrai pour lui. Mais il doit revendre son titre à quelqu'un, qui le revendra à quelqu'un d'autre. La chaîne entière doit tenir. Si l'on **sait** qu'elle casse au bout, elle casse au début. Voilà pourquoi, quand $r > g$, une dette ne vaut que ce qui la paiera. La condition du @thm-cb-valeur n'est pas une règle de bonne conduite. C'est la prudence des prêteurs.
+
+::: {.portrait nom="Richard Price" dates="1723–1791" lieux="Llangeinor, Londres" initiales="RP" image="images/portraits/price.jpg" index="Price, Richard"}
+**Un pasteur qui compte.** Il naît dans un village du pays de Galles, fils de pasteur. Il devient pasteur lui-même, près de Londres. Il écrit sur la morale, sur la liberté, sur les rentes et sur les chances de vivre vieux. Benjamin Franklin est son ami.
+
+**Un penny et des planètes d'or.** Il adore l'intérêt composé. Un penny, écrit-il, placé à $5\,\%$ à la naissance de Jésus, vaudrait aujourd'hui plus que cent cinquante millions de Terres en or massif. Refaisons le compte avec le prix de l'or de son temps : on trouve plutôt une **cinquantaine** de millions. Peu importe. L'exponentielle fait peur dans les deux cas.
+
+**La machine à effacer la dette.** En 1772, il propose un fonds. L'État y met un peu d'argent chaque année, le fonds rachète la dette, et l'intérêt fait le reste. Pitt l'écoute en 1786.
+
+**L'erreur.** Au début du siècle suivant, un professeur d'Aberdeen, Robert Hamilton, fait une remarque très simple. Si l'État **emprunte** l'argent du fonds, sa dette monte d'un côté et baisse de l'autre. L'intérêt composé travaille pour les deux. Seul un vrai excédent efface une dette. C'est la @prp-cb-robinets.
+
+::: {.plusloin}
+Voir @Price1772.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le cadeau {#sec-cb-cadeau}
+
+### Quand l'intérêt marche moins vite que le pays
+
+Le @thm-cb-dernier a deux cas. Le second fait rêver. Si $r < g$, l'État peut avoir un petit déficit **toujours**, sans que sa dette pèse plus lourd. Le pays grandit, et porte la dette sans la sentir. En 2019, Olivier Blanchard rappelle que c'est arrivé souvent, aux États-Unis, dans le passé [@Blanchard2019].
+
+Mais l'intérêt n'est pas une donnée. Quand l'État emprunte plus, il doit payer plus cher. Le cadeau rétrécit pendant qu'on l'ouvre.
+
+On compte la dette en part du revenu : $d$. On note $p$ le déficit **primaire**, avant l'intérêt, aussi en part du revenu. Pour de petits taux, la dette bouge chaque année de $(r - g)\,d + p$.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#prp-cb-cadeau}
+## La taille du cadeau
+
+L'intérêt monte avec la dette : $r = r_0 + \varphi d$, avec $r_0 < g$ et $\varphi > 0$. Alors :
+
+1. une dette stable $d$ permet, chaque année, le déficit primaire $p = (g - r_0)\,d - \varphi d^2$ ;
+2. le plus grand déficit possible est
+$$p^{*} = \frac{(g - r_0)^2}{4 \varphi} , \qquad \text{pour une dette} \qquad d^{*} = \frac{g - r_0}{2 \varphi} ;$$
+3. si $p < p^{*}$, deux dettes sont stables sur le papier, $d_1 < d_2$. La dette va vers $d_1$ si elle part sous $d_2$. Elle explose si elle part au-dessus.
+:::
+
+::: {.proof}
+Une dette stable demande $(r - g)\,d + p = 0$, avec $r = r_0 + \varphi d$. C'est le premier point. La courbe $p = (g - r_0) d - \varphi d^2$ est une parabole tournée vers le bas. Son sommet est au milieu de ses racines, $0$ et $(g - r_0)/\varphi$. C'est le deuxième point. Pour le troisième, la dette monte de $p - \bigl[(g - r_0) d - \varphi d^2\bigr]$ : elle baisse là où la parabole est **au-dessus** de $p$, donc entre $d_1$ et $d_2$, et monte ailleurs. Les pas sont petits devant l'écart $d_2 - d_1$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cb-cadeau}
+## Un demi pour cent
+
+Un pays voisin grandit de $3\,\%$. Sans dette, il emprunterait à $1\,\%$. L'intérêt monte d'un point quand la dette monte de $50\,\%$ du revenu. Quel est le plus grand déficit gratuit ? Que se passe-t-il pour un déficit de $0{,}32\,\%$, si la dette est de $70\,\%$ ? de $85\,\%$ ?
+:::
+
+**Résolution.** $g - r_0 = 0{,}02$ et $\varphi = 0{,}02$. $d^{*} = 0{,}02/0{,}04 = 50\,\%$, et $p^{*} = 0{,}0004/0{,}08 = 0{,}5\,\%$ du revenu. Pour $p = 0{,}0032$ : $d^2 - d + 0{,}16 = 0$, donc $d_1 = 20\,\%$ et $d_2 = 80\,\%$. Depuis $70\,\%$, la dette descend vers $20\,\%$. Depuis $85\,\%$, elle explose.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-cb-cadeau fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.105cm, y=7.2cm, font=\small]
+  \draw[axe] (0,0) -- (112,0) node[below, xshift=-9mm, yshift=-4mm] {dette, en \% du revenu}; \draw[axe] (0,0) -- (0,.62) node[right, xshift=1mm] {déficit primaire, en \% du revenu}; \foreach \x in {20,50,80,100} {\draw (\x,.008) -- (\x,-.008); \node[below] at (\x,0) {$\x$};} \foreach \v/\t in {.32/{0{,}32},.5/{0{,}5}} \node[left] at (0,\v) {$\t$};
+  \draw[grisA!35] (0,.5) -- (50,.5) -- (50,0); \draw[bleuA, line width=1.8pt, domain=0:100, samples=60] plot (\x,{.02*\x-.0002*\x*\x}); \draw[orangeA, line width=1.2pt] (0,.32) -- (108,.32);
+  \fill[vertA] (20,.32) circle (2.6pt); \fill[rougeA] (80,.32) circle (2.6pt); \fill[bleuA] (50,.5) circle (2.4pt);
+  \draw[vertA, line width=1.6pt, -{Latex[length=2.4mm]}] (3,.27) -- (15,.27); \draw[vertA, line width=1.6pt, -{Latex[length=2.4mm]}] (74,.27) -- (26,.27); \draw[rougeA, line width=1.6pt, -{Latex[length=2.4mm]}] (85,.27) -- (106,.27);
+  \node[vertA!80!black] at (50,.22) {la dette descend}; \node[rougeA!85!black] at (98,.22) {elle explose}; \node[bleuA, above] at (50,.505) {le plus grand cadeau};
+\end{tikzpicture}
+```
+
+Le déficit que chaque dette permet, toujours. Au-dessus de la courbe, la dette monte. Au-dessous, elle descend.
+
+:::
+
+**Résultat.** Le cadeau existe. Il est **petit** : ici, un demi pour cent du revenu. Et il a une limite dangereuse. À $70\,\%$, tout va bien. À $85\,\%$, le même déficit mène à la crise. Entre les deux, rien ne sonne.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le passé ne prouve rien {#sec-cb-passe}
+
+### Peut-on tester un État ?
+
+On a cent ans de chiffres sur un pays. On voudrait savoir s'il tient son budget. L'idée paraît simple : regarder si sa dette grandit « trop ». Beaucoup d'articles l'ont fait, avec des tests de racine unitaire. Il y a deux problèmes.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-cb-passe}
+## Le passé ne prouve rien
+
+On suppose $R > 1$.
+
+1. Après **n'importe quel** passé, il existe un avenir où l'État tient son budget.
+2. Si la dette grandit au plus comme une puissance du temps, $|B_t| \leq C\,t^{m}$, alors $B_t/R^{t}$ tend vers $0$ : l'État tient son budget, même si sa dette grandit sans limite.
+:::
+
+::: {.proof}
+**Le premier point.** L'État doit $B_n$, quelle qu'en soit l'histoire. À partir de demain, il dégage l'excédent $(R - 1)\,B_n$ chaque année. Sa dette ne bouge plus, et $B_n/R^{t}$ tend vers $0$.
+
+**Le second point.** Le logarithme de $C\,t^{m}/R^{t}$ est $\ln C + m \ln t - t \ln R$. Comme $\ln t/t$ tend vers $0$, il tend vers $-\infty$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cb-passe}
+## Une dette sans fin, et pourtant sage
+
+L'État emprunte $1$ la première année, $2$ la deuxième, $3$ la troisième, et ainsi de suite, intérêt compris. Avec $r = 5\,\%$, que vaut le dernier terme après $100$ ans ? $200$ ans ? $300$ ans ?
+:::
+
+**Résolution.** $B_t = t (t + 1)/2$. Après $100$ ans : $5\,050/131{,}5 = 38$. Après $200$ ans : $20\,100/17\,293 = 1{,}2$. Après $300$ ans : $45\,150/2\,274\,000 = 0{,}02$.
+
+**Résultat.** La dette ne s'arrête jamais de grandir, et son déficit non plus. Et pourtant, le dernier terme disparaît. C'est l'idée de Bohn. Une série que l'on différencie une fois, deux fois, dix fois pour la calmer grandit comme une **puissance**. L'intérêt, lui, est une **exponentielle**. Il gagne toujours. Un test qui répond « la dette n'est pas stationnaire » ne prouve donc **rien** contre l'État [@Bohn2007].
+
+::: {.critique titre="Une condition si faible qu'elle ne sert à rien ?"}
+**Le doute.** La condition du @thm-cb-valeur accepte presque tout. Une dette de mille fois le revenu passe, si l'on promet assez d'excédents. Personne n'y croirait.
+
+**Ce qui manque.** L'impôt a un maximum. Les électeurs aussi. *Macroéconomie 3* a ajouté cette limite, au chapitre 6. La contrainte de ce chapitre est donc un **minimum** : la violer est grave, la respecter ne suffit pas.
+
+**Ce que l'on peut regarder.** Non pas le niveau, mais la **réaction**. Quand la dette monte, l'État fait-il quelque chose ? C'est le test que Bohn propose, à la place des autres [@Bohn1998].
+
+**Une autre lecture.** Certains disent que l'égalité tient toujours, parce que les **prix** s'ajustent : si l'État promet trop, la monnaie perd sa valeur. On y reviendra au chapitre 7.
+:::
+
+::: {.vivante titre="Une dette plus chère que ce qui la paie"}
+**Le calcul.** Zhengyang Jiang, Hanno Lustig, Stijn Van Nieuwerburgh et Mindy Xiaolan prennent le @thm-cb-valeur au sérieux. Ils calculent ce que valent les excédents futurs de l'État américain, avec le risque. Ils comparent avec ce que vaut sa dette.
+
+**Le trou.** La dette vaut beaucoup plus. L'impôt rentre mal pendant les crises, quand l'argent est rare : ces excédents sont donc **risqués**, et valent moins qu'on ne croit [@JiangEtAl2024].
+
+**Trois réponses possibles.** Les prêteurs aiment ces titres pour autre chose que l'intérêt : ils sont sûrs, et faciles à vendre. Ou bien ils attendent un effort que rien n'annonce. Ou bien ils se trompent.
+
+**Ce que d'autres ajoutent.** Ricardo Reis compte ce service comme une **recette** de l'État : on le paie pour avoir le droit de lui prêter [@Reis2022]. Mais cette recette, comme notre cadeau, diminue quand la dette monte.
+
+::: {.plusloin}
+Voir @JiangEtAl2024 et @Reis2022.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Le déficit, c'est la hausse de la dette. »** Pas toujours. Il y a trois autres termes.
+
+**« Un État doit un jour tout rembourser. »** Non. Il doit empêcher sa dette de courir aussi vite que l'intérêt.
+
+**« Si l'intérêt est plus lent que le pays, la dette est gratuite. »** Un peu de dette, oui. Pas n'importe laquelle.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : le cahier de l'Algérie {#sec-cb-algerie}
+
+### Qui a payé ?
+
+On a trois séries, de 2000 à 2025 : le déficit de l'État et sa dette [@FMI2026WEO], et le **Fonds de régulation des recettes**, où l'on mettait l'argent du pétrole cher [@DGPP2022FRR; @BM2026]. La @prp-cb-robinets dit que ces trois séries doivent se répondre.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cb-algerie}
+## Huit mille milliards
+
+De 2009 à 2016, les déficits de l'Algérie font ensemble $8\,233$ milliards de dinars. Le fonds passe de $4\,280$ à $784$ milliards. La dette passe de $885$ à $3\,581$ milliards. Qui a payé ?
+:::
+
+**Résolution.** Le fonds a donné $4\,280 - 784 = 3\,496$. Les prêteurs ont donné $3\,581 - 885 = 2\,696$. Ensemble : $6\,192$. Il manque $8\,233 - 6\,192 = 2\,041$ milliards.
+
+**Résultat.** Le premier payeur est le **fonds**, avec $42\,\%$. Les prêteurs viennent après, avec $33\,\%$. Et un dinar sur quatre vient d'ailleurs : des dépôts du Trésor, des arriérés, d'autres comptes. Nos trois séries ne disent pas lequel.
+
+On refait le même calcul pour chaque époque.
+
+| Milliards de dinars | 2000–2008 | 2009–2016 | 2017–2021 | 2022–2025 |
+|:-------------------------|-------:|-------:|-------:|-------:|
+| Déficits, ajoutés | $-4\,768$ | $8\,233$ | $8\,729$ | $11\,834$ |
+| La dette monte de | $-1\,372$ | $2\,696$ | $10\,279$ | $5\,822$ |
+| Le fonds donne | $-4\,280$ | $3\,496$ | $102$ | $682$ |
+| **Le reste** | $884$ | $2\,041$ | $-1\,652$ | $5\,330$ |
+
+: Qui a payé les déficits de l'Algérie ? Un nombre négatif est un excédent, un remboursement ou un versement. Calculs de l'auteur, d'après @FMI2026WEO, @DGPP2022FRR et @BM2026 {#tbl-cb-algerie tbl-colwidths="[32,17,17,17,17]"}
+
+**Quatre époques, quatre cahiers.** De 2000 à 2008, l'État remplit le fonds et rembourse. De 2009 à 2016, il vide le fonds. De 2017 à 2021, le fonds est vide : il emprunte, d'abord à sa banque centrale. Depuis 2022, le pétrole remonte, puis redescend. Le fonds se remplit, puis se vide à nouveau.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### La dette qui ne disait rien
+
+::: {#fig-cb-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.42cm, y=0.085cm, font=\small]
+  \draw[axe] (0,0) -- (26.6,0); \draw[axe] (0,0) -- (0,62) node[right, xshift=1mm] {\% du PIB}; \foreach \y in {20,40} {\draw[grisA!30] (0,\y) -- (26,\y); \node[left] at (0,\y) {$\y$};} \foreach \x/\a in {0/2000,5/2005,10/2010,15/2015,20/2020,25/2025} {\draw (\x,.6) -- (\x,-.6); \node[below] at (\x,0) {\a};}
+  \draw[rougeA, line width=1.8pt] plot coordinates {(0,53.4) (1,50) (2,47.3) (3,38.2) (4,32.7) (5,25.4) (6,22.5) (7,12.8) (8,7.6) (9,8.9) (10,9.5) (11,8.5) (12,8.6) (13,6.5) (14,6.9) (15,7.7) (16,18.1) (17,24) (18,34.5) (19,40.9) (20,46) (21,55.1) (22,48.1) (23,47.7) (24,48.1) (25,52.1)}; \draw[orA!90!black, line width=1.8pt] plot coordinates {(0,5.6) (1,3.7) (2,0.6) (3,5.6) (4,10.9) (5,23.5) (6,32.8) (7,32.6) (8,36.7) (9,39.5) (10,36.6) (11,33.8) (12,32.0) (13,30.5) (14,22.9) (15,11.0) (16,4.0) (17,0.0) (18,1.3) (19,1.3) (20,0.0) (21,2.7) (22,6.1) (23,7.9) (24,0.0) (25,0.0)};
+  \node[rougeA, anchor=south] at (21.3,57) {la dette}; \node[orA!80!black, anchor=south] at (9.6,39.5) {le fonds};
+\end{tikzpicture}
+```
+
+La dette de l'État et le Fonds de régulation des recettes, en Algérie, de 2000 à 2025. Fin d'année. Sources : @FMI2026WEO, @DGPP2022FRR et @BM2026.
+
+:::
+
+Regardons 2014 et 2015. Les deux déficits font ensemble $3\,991$ milliards : $7\,\%$, puis $14\,\%$ du PIB. Que fait la dette ? Elle passe de $6{,}5$ à $7{,}7\,\%$ du PIB. **Rien**. Un lecteur qui ne regarde que la dette croit que tout va bien. Pendant ces deux ans, le fonds a perdu $3\,490$ milliards.
+
+::: {.donnees titre="Ce que l'État doit, moins ce qu'il a"}
+**Fin 2008.** Dette : $7{,}6\,\%$ du PIB. Fonds : $36{,}7\,\%$. L'État possède plus qu'il ne doit. La différence est de $-29\,\%$.
+
+**Fin 2016.** Dette : $18{,}1\,\%$. Fonds : $4\,\%$. La différence est de $+14\,\%$.
+
+**Fin 2025.** Dette : $52{,}1\,\%$. Fonds : zéro. La différence est de $+52\,\%$.
+
+**La lecture.** En dix-sept ans, la vraie position de l'État a changé de **quatre-vingt-un** points de PIB. La dette seule n'en montre que quarante-quatre.
+
+**Le cadeau.** *Macroéconomie 3* a mesuré, pour 2025, un intérêt moyen proche de $2{,}5\,\%$. Si le PIB en dinars grandit de $5{,}5\,\%$, le déficit primaire gratuit est de $(5{,}5 - 2{,}5) \times 0{,}521/1{,}055 = 1{,}5\,\%$ du PIB. Le vrai déficit primaire est de $9{,}2\,\%$. Le cadeau existe, et il paie un sixième de la facture.
+:::
+
+**Prudence.** Le « reste » n'est pas une fraude. C'est ce que trois séries ne voient pas. Mais il est grand : de 2022 à 2025, il vaut $45\,\%$ des déficits. Une partie peut venir des séries elles-mêmes, qui ne couvrent peut-être pas les mêmes comptes. Une autre peut venir des dépôts du Trésor. Et la dette envers la Banque d'Algérie est déjà comptée dans la dette, depuis 2017 : le robinet de la monnaie est caché **dans** celui des prêteurs. Pour séparer les deux, il faut les situations mensuelles du Trésor. Celui qui les réunira fera un travail utile.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-cb-code}
+
+Le premier code déroule le cahier et cherche le dernier prêteur. Le second ouvre les comptes de l'Algérie.
+
+### En R
+
+```{r}
+#| label: cb-cahier-r
+R <- 1.05
+dette <- function(S, n = 300, B = 50) {
+  for (t in 1:n) B <- R * B - S
+  B }
+S <- c(2.5, 0, 1)
+fin <- sapply(S, dette) / R^300        # le dernier terme
+somme <- sapply(S, function(s) sum(s / R^(1:300)))
+round(rbind(somme, fin, total = somme + fin), 2)
+
+# le dernier prêteur : on compte les années, sans formule
+t <- 0; B <- 50; W <- 300
+while (B <= W) { B <- 1.05 * B; W <- 1.02 * W; t <- t + 1 }
+t
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: cb-cadeau-r
+# le cadeau : on essaie toutes les dettes, puis on laisse courir
+d <- seq(0, 1, 0.001); p <- 0.02 * d - 0.02 * d^2
+c(dette = d[which.max(p)], deficit = max(p))
+suite <- function(d) { for (t in 1:200)
+  d <- d + (0.01 + 0.02 * d - 0.03) * d + 0.0032; d }
+round(c(suite(0.70), suite(0.85)), 2)
+```
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: cb-algerie-python
+import csv
+f = "../code/algerie_budget_dette_fonds_1999_2025.csv"
+A = {int(r["annee"]): r for r in csv.DictReader(open(f))}
+def v(t, nom):                       # en milliards de dinars
+    x = float(A[t][nom] or 0)
+    return x if nom == "fonds" else x * float(A[t]["pib"]) / 100
+def qui_paie(a, b):
+    deficit = -sum(v(t, "solde") for t in range(a, b + 1))
+    dette = v(b, "dette") - v(a - 1, "dette")
+    fonds = v(a - 1, "fonds") - v(b, "fonds")
+    return deficit, dette, fonds, deficit - dette - fonds
+
+print("période      déficits   dette   fonds   reste")
+for a, b in ((2000, 2008), (2009, 2016), (2017, 2021),
+             (2022, 2025), (2014, 2015)):
+    print(a, "-", b, *(f"{x:8.0f}" for x in qui_paie(a, b)))
+for t in (2008, 2016, 2025):
+    net = float(A[t]["dette"]) - 100 * v(t, "fonds") / float(A[t]["pib"])
+    print(t, "dette moins fonds :", round(net), "% du PIB")
+```
+
+**Lecture.** R trouve $50$ sur chaque ligne du total : c'est le @thm-cb-valeur. Le dernier prêteur s'en va à l'année $62$. En deux cents ans, le même déficit ramène la dette de $0{,}70$ à $0{,}39$, et la pousse de $0{,}85$ à $3{,}53$. Python redonne les quatre colonnes du tableau, à un milliard près : ce sont les arrondis.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-cb-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:------------------------|:----------------------------|:---------------------|:---------------|
+| D'où vient l'argent ? | $G + I = T + \Delta B + \Delta M + V$ | toujours | @prp-cb-robinets |
+| Que vaut une dette ? | $\sum S_t/R^{t}$ | le dernier terme disparaît | @thm-cb-valeur |
+| Peut-on ne jamais payer ? | non, si $r > g$ | les prêteurs savent compter | @thm-cb-dernier |
+| Que donne $r < g$ ? | au plus $(g - r_0)^2/(4 \varphi)$ | l'intérêt suit la dette | @prp-cb-cadeau |
+| Que dit le passé ? | rien, à lui seul | aucune | @prp-cb-passe |
+
+: Les résultats du chapitre et leurs conditions {#tbl-cb-synthese tbl-colwidths="[25,31,26,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- L'État a quatre robinets. La dette n'en est qu'un.
+- Une dette peut durer toujours. Elle ne peut pas grandir toujours aussi vite que son intérêt.
+- Si l'intérêt est plus lent que le pays, il y a un cadeau. Il est petit, et il a un bord.
+- Un test sur le passé ne prouve pas qu'un État tiendra.
+- En Algérie, regarder la dette seule trompe. Il faut regarder aussi le fonds.
+:::
+
+**Retour au problème.** Karim a appelé Mourad. Il a posé le cahier ouvert sur le comptoir.
+
+« Les cinquante mille, je te les laisse, dit-il. Toute ta vie, si tu veux. »
+
+Mourad ne comprend pas. « Et que veux-tu, alors ? »
+
+« Les deux mille cinq cents de l'année. Mais de **ta** poche. Pas de mon tiroir. »
+
+Lila compte. « Alors il ne remboursera jamais ? »
+
+« Jamais, dit Nadia. Et pourtant, il aura payé. »
+
+Hocine replie son journal. « Il faudrait envoyer ce cahier au ministère. »
+
+**Ce qui n'est pas établi.** On sait maintenant ce que veut dire « tenir son budget ». On ne sait pas à quelle **vitesse** une dette monte, ni ce qui la fait monter le plus : le déficit, l'intérêt, les prix, ou la croissance. On ne sait pas non plus séparer ce que l'État décide de ce qu'il subit. C'est le chapitre 2.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-cb-questions}
+
+1. Un État a un budget équilibré, et sa dette monte. Est-ce possible ?
+2. Un État ne rembourse jamais sa dette. Est-il malhonnête ?
+3. « Je serai mort avant la fin. » Pourquoi cette phrase ne suffit-elle pas à un prêteur ?
+4. L'intérêt est de $2\,\%$ et le pays grandit de $4\,\%$. L'État peut-il dépenser sans compter ?
+5. Un article écrit : « Le test rejette la soutenabilité de la dette. » Que demander à l'auteur ?
+6. En 2015, la dette de l'Algérie était de $7{,}7\,\%$ du PIB. C'est très peu. Le budget allait-il bien ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Oui. Il a repris la dette d'un autre, ou sa dette en devises coûte plus cher.
+2. Non, s'il paie l'intérêt avec son argent. Le dernier terme disparaît quand même.
+3. Il doit revendre son titre. L'acheteur, lui, pense à la suite.
+4. Non. Quand la dette monte, l'intérêt monte. Le cadeau a une limite.
+5. Quel avenir il a supposé. Aucun passé, à lui seul, ne peut rejeter.
+6. Non. Le déficit était de $14\,\%$ du PIB. Le fonds payait, et il se vidait.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-cb-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-cb-t1}
+## En part du revenu
+
+Le revenu grandit de $g$. On note $d$ la dette et $s$ l'excédent, en parts du revenu, et $\beta = \dfrac{1 + g}{1 + r} < 1$. Montrer que $d_0 = \sum s_t\,\beta^{t}$ si le dernier terme disparaît. Quel excédent constant faut-il ?
+:::
+
+**Solution.** On divise le cahier par le revenu : $d_{t} = d_{t-1}/\beta - s_t$. On additionne comme dans le @thm-cb-valeur. Pour $s$ constant, $d_0 = s\,\beta/(1 - \beta)$, donc $s = d_0\,(r - g)/(1 + g)$.
+
+::: {#exr-cb-t2}
+## Le morceau qui flotte
+
+Le dernier terme $B_n/R^{n}$ tend vers $L > 0$. Que vaut la somme des excédents ? Montrer que, tôt ou tard, la dette grandit de près de $r$ par an.
+:::
+
+**Solution.** La somme vaut $B_0 - L$. Comme $B_n \approx L\,R^{n}$, on a $B_{n+1}/B_n$ proche de $R$.
+
+::: {#exr-cb-t3}
+## Des intérêts qui changent
+
+L'intérêt de l'année $t$ est $r_t$. On pose $Q_t = (1 + r_1) \cdots (1 + r_t)$. Montrer que $B_0 = \sum_{t=1}^{n} S_t/Q_t + B_n/Q_n$.
+:::
+
+**Solution.** On divise le cahier de l'année $t$ par $Q_t$. Comme $Q_t = (1 + r_t)\,Q_{t-1}$, on obtient $B_{t-1}/Q_{t-1} - B_t/Q_t = S_t/Q_t$. On additionne.
+
+::: {#exr-cb-t4}
+## La machine de Price
+
+L'État emprunte $a$ chaque année pour nourrir un fonds. Le fonds et la dette portent le même intérêt $r$. Montrer que le fonds ne change rien à la dette nette. Et si l'emprunt coûte $r + \varepsilon$ ?
+:::
+
+**Solution.** Après $n$ ans, le fonds et la dette en plus valent tous deux $a \sum R^{k}$. Leur différence est nulle. Si l'emprunt coûte plus cher, le fonds fait **perdre** de l'argent chaque année.
+
+::: {#exr-cb-t5}
+## Il suffit de réagir
+
+L'État dégage chaque année un excédent égal à une part $\rho$ de sa dette d'avant, avec $0 < \rho < R$. Montrer qu'il tient son budget, même si $\rho$ est tout petit. La dette peut-elle quand même exploser, en part du revenu ?
+:::
+
+**Solution.** $B_t = (R - \rho)^{t} B_0$, donc $B_t/R^{t} = (1 - \rho/R)^{t} B_0$ tend vers $0$. En part du revenu, la dette explose si $r - \rho > g$. Tenir le budget au sens du théorème ne suffit pas à calmer la dette.
+
+::: {#exr-cb-t6}
+## Des prêteurs deux fois plus riches
+
+Dans le @thm-cb-dernier, de combien d'années la date $T$ recule-t-elle si $W_0$ double ?
+:::
+
+**Solution.** De $\ln 2/\ln \frac{1 + r}{1 + g}$ années, quelle que soit la dette. Avec le fil rouge : $24$ ans. Trouver de nouveaux prêteurs donne du temps, pas une solution.
+
+::: {#exr-cb-t7}
+## Un cadeau presque entier
+
+Dans la @prp-cb-cadeau, montrer qu'une dette égale à la moitié de $d^{*}$ permet déjà les trois quarts du plus grand déficit.
+:::
+
+**Solution.** La parabole s'écrit $p = p^{*} \left[ 1 - (1 - d/d^{*})^2 \right]$. Avec $d = d^{*}/2$ : $1 - 1/4 = 3/4$. La seconde moitié de la dette rapporte peu et rapproche du bord.
+
+::: {#exr-cb-t8}
+## L'intérêt au sommet
+
+Montrer qu'à la dette $d^{*}$, l'intérêt est au milieu entre $r_0$ et $g$.
+:::
+
+**Solution.** $r_0 + \varphi d^{*} = r_0 + (g - r_0)/2 = (r_0 + g)/2$. Quand l'intérêt a fait la moitié du chemin vers la croissance, il faut s'arrêter.
+
+::: {#exr-cb-t9}
+## À quelle vitesse a-t-on le droit de courir ?
+
+La dette grandit de $h$ par an, toujours. Pour quels $h$ l'État tient-il son budget ? Et pour quels $h$ sa dette reste-t-elle calme, en part du revenu ? On suppose $r > g$.
+:::
+
+**Solution.** Le dernier terme est $\left(\frac{1 + h}{1 + r}\right)^{n} B_0$ : il faut $h < r$. Pour la dette en part du revenu, il faut $h \leq g$. Entre $g$ et $r$, l'État « tient » son budget, mais il lui faudra un excédent plus grand que tout le revenu. Personne n'y croit.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-cb-n1}
+## Les robinets
+
+Achats : $40$. Intérêt : $3$. Impôt : $35$. Monnaie neuve : $2$. Le fonds donne $5$. Trouver le déficit et la hausse de la dette.
+:::
+
+**Solution.** Déficit : $8$. Dette : $8 - 2 - 5 = 1$.
+
+::: {#exr-cb-n2}
+## Ne jamais rembourser
+
+Un État doit $80$, à $4\,\%$. Quel excédent garde la dette immobile ?
+:::
+
+**Solution.** $3{,}2$ par an.
+
+::: {#exr-cb-n3}
+## Ce qui repose sur rien
+
+Le même État ne dégage que $2$ par an. Quelle part de sa dette est vraiment payée ?
+:::
+
+**Solution.** $2/0{,}04 = 50$. Les $30$ autres ne reposent sur rien.
+
+::: {#exr-cb-n4}
+## Quarante-huit ans
+
+$r = 6\,\%$, $g = 3\,\%$. Les prêteurs possèdent quatre fois la dette. Quand n'y a-t-il plus de prêteur ?
+:::
+
+**Solution.** $\ln 4/\ln (1{,}06/1{,}03) = 1{,}386/0{,}0287 = 48$ ans.
+
+::: {#exr-cb-n5}
+## Un autre cadeau
+
+$g = 4\,\%$, $r_0 = 1\,\%$, $\varphi = 0{,}03$. Trouver $d^{*}$ et $p^{*}$.
+:::
+
+**Solution.** $d^{*} = 0{,}03/0{,}06 = 50\,\%$. $p^{*} = 0{,}0009/0{,}12 = 0{,}75\,\%$.
+
+::: {#exr-cb-n6}
+## Le bord
+
+Dans ce pays, le déficit primaire est de $0{,}63\,\%$. À partir de quelle dette explose-t-elle ?
+:::
+
+**Solution.** $d^2 - d + 0{,}21 = 0$ : $d_1 = 30\,\%$ et $d_2 = 70\,\%$. Au-dessus de $70\,\%$.
+
+::: {#exr-cb-n7}
+## Mille dinars pour un arrière-petit-fils
+
+On place $1\,000$ dinars à $5\,\%$ pendant cent ans. Combien reçoit-il ? Et si les prix montent de $4\,\%$ par an, que vaut cette somme en dinars d'aujourd'hui ?
+:::
+
+**Solution.** $131\,500$ dinars. Mais $1{,}04^{100} = 50{,}5$ : cela vaut $2\,600$ dinars d'aujourd'hui. Price oubliait les prix.
+
+::: {#exr-cb-n8}
+## Deux années algériennes
+
+En 2014 et 2015, les déficits font $3\,991$ milliards. Le fonds passe de $5\,564$ à $2\,074$, et la dette de $1\,185$ à $1\,454$. Trouver la part du fonds, celle des prêteurs, et le reste.
+:::
+
+**Solution.** Le fonds : $3\,490$, soit $87\,\%$. Les prêteurs : $269$, soit $7\,\%$. Le reste : $232$, soit $6\,\%$.
+
+::: {#exr-cb-n9}
+## Le déficit qui laisse la dette en paix
+
+La dette algérienne est de $52{,}1\,\%$ du PIB. Le PIB en dinars grandit de $5{,}5\,\%$. Quel déficit **total** garde ce rapport immobile ? Et si le PIB ne grandit que de $3\,\%$ ?
+:::
+
+**Solution.** $52{,}1 \times 0{,}055/1{,}055 = 2{,}7\,\%$ du PIB. Avec $3\,\%$ : $1{,}5\,\%$. En 2025, le déficit est de $10{,}5\,\%$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-cb-s1}
+## Sujet A : rembourser, ou garder ?
+
+Un pays pétrolier reçoit une fois $100$ de plus. Il doit aussi $100$, à $3\,\%$. Il peut rembourser, ou garder l'argent dans un fonds qui rapporte $1\,\%$.
+
+1. Que possède-t-il de moins, après dix ans, s'il garde l'argent ? On suppose que l'intérêt de la dette s'ajoute à la dette.
+2. Dans dix ans, avec la probabilité $q$, le pétrole chute. L'État doit alors trouver $100$. S'il a remboursé, il doit emprunter en pleine crise, et cela lui coûte $60$ de plus. Pour quel $q$ vaut-il mieux garder l'argent ?
+3. De 2000 à 2008, l'Algérie a fait les deux à la fois : dette en baisse de $1\,372$ milliards, fonds en hausse de $4\,280$. Donner une raison pour chaque choix.
+4. Fin 2008, l'État possédait $29\,\%$ du PIB de plus qu'il ne devait. Fin 2025, il doit $52\,\%$ de plus qu'il ne possède. Peut-on conclure que garder l'argent était une erreur ?
+:::
+
+**Solution.** (1) La dette devient $100 \times 1{,}03^{10} = 134{,}4$, et le fonds $100 \times 1{,}01^{10} = 110{,}5$. Il manque $23{,}9$. (2) On garde si $60\,q > 23{,}9$, donc $q > 40\,\%$. (3) Rembourser évite un intérêt cher et rend libre envers les prêteurs. Garder protège contre un baril qui tombe. (4) Non. Le fonds a payé $3\,496$ milliards de déficits entre 2009 et 2016. Il a fait son travail : donner du temps. La question est ce que l'on a fait de ce temps.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#exr-cb-s2}
+## Sujet B : commenter quatre phrases
+
+1. « Un État n'est pas un ménage. »
+2. « Tant que l'intérêt est plus bas que la croissance, la dette est gratuite. »
+3. « Le test statistique montre que la dette est soutenable. »
+4. « Avec $7\,\%$ de dette, l'Algérie de 2014 était un modèle. »
+:::
+
+**Solution.** (1) C'est vrai pour la durée : l'État ne meurt pas, et peut garder sa dette. C'est faux pour l'addition : la @prp-cb-robinets vaut pour les deux. (2) Une petite dette, oui. L'intérêt monte avec elle, et il y a un bord. (3) Le test ne voit que le passé. La @prp-cb-passe dit qu'il accepte presque tout. Il vaut mieux regarder si l'État réagit. (4) Le déficit était de $7\,\%$ du PIB, et de $14\,\%$ l'année d'après. La dette ne bougeait pas parce que le fonds payait. Il fallait lire les deux séries ensemble.
