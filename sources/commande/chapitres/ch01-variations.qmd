@@ -1,0 +1,905 @@
+# Calcul des variations {#sec-cv}
+
+::: {.epigraphe}
+« Un point, on le compare à ses voisins. Un chemin aussi : il suffit de savoir qui sont ses voisins. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : quatre-vingt-dix gâteaux {#ouverture-cv .unnumbered}
+
+Sofiane se marie dans trois jours. Il lui faut quatre-vingt-dix gâteaux au miel. Yamina a dit oui.
+
+« Trente par jour, dit le neveu. C'est simple. »
+
+« Trop tôt, dit Karim. Les gâteaux d'aujourd'hui vont dormir deux nuits chez toi. Il faut les couvrir, les garder au frais, chasser les enfants. Fais tout le dernier jour. »
+
+« Quatre-vingt-dix en un jour ? dit Yamina. Je serai morte avant le mariage. »
+
+Chacun a un peu raison. Travailler vite fatigue. Travailler tôt encombre.
+
+Lila compte sur ses doigts. « Donc il ne faut pas chercher **un** nombre. Il en faut trois. »
+
+« Et si l'on compte les heures, dit Walid, il en faut soixante-douze. Et si l'on compte les minutes… »
+
+Lila arrête de compter. « Alors il ne faut pas chercher des nombres. Il faut chercher une **ligne**. »
+
+> **Comment choisir tout un chemin, et pas seulement un point ?**
+
+La réponse courte : comme on choisit un point. On prend le chemin, on le pousse **un tout petit peu**, et l'on regarde si l'on y gagne. Au meilleur chemin, aucune petite poussée ne rapporte. Cette phrase devient une équation, celle d'Euler. Elle dit comment avancer, d'un instant au suivant. Mais elle ne dit pas tout : parfois elle ment, et il faut savoir quand la croire. À la fin, on regarde l'Algérie dépenser cent quarante-neuf milliards de dollars de réserves en huit ans, et l'on demande si c'était le bon chemin.
+
+::: {.enonce titre="Le fil rouge"}
+**La commande.** $90$ gâteaux, à livrer dans $3$ jours. Aujourd'hui, Yamina en a $0$.
+
+**La fatigue.** Faire $u$ gâteaux dans une journée lui coûte $u^2$ dinars. Le dixième gâteau de la journée est plus dur que le premier.
+
+**La garde.** Un gâteau déjà fait coûte $20$ dinars par nuit d'attente.
+
+Ces nombres sont **fictifs**. La @sec-cv-algerie emploie ceux de l'Algérie, de 2014 à 2021.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 3*, au chapitre 4, a démontré l'équation d'Euler pour Samia, qui choisit entre deux ou trois années. *Mathématiques du temps* a montré où va un système dont on connaît la règle. Ici, on ne connaît pas la règle : on la **cherche**. Et l'on choisit toutes les dates à la fois.
+
+**Les moyens du chapitre.** Une dérivée, une intégrale, l'intégration par parties, et la phrase « une fonction convexe est au-dessus de ses tangentes ».
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-cv-carte donne le plan.
+
+::: {#fig-cv-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faCookieBite\\[2pt]
+        \textbf{\ref*{sec-cv-jours} Trois jours}\\ trois nombres,\\ à la main};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faRoute\\[2pt]
+        \textbf{\ref*{sec-cv-euler} La ligne}\\ l'équation\\ d'Euler};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-cv-convexe} La preuve}\\ quand croire\\ l'équation};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faFlagCheckered\\[2pt]
+        \textbf{\ref*{sec-cv-fin} La fin}\\ si l'on choisit\\ où s'arrêter};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-cv-impatience} Le trésor}\\ dépenser\\ avec le temps};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-cv-algerie} L'Algérie}\\ les dollars,\\ 2014–2021};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-cv-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-cv-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Des gâteaux de Yamina aux réserves de l'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1696" lieu="Groningue"}
+Jean Bernoulli lance un défi à toute l'Europe : quelle est la glissade la **plus rapide** entre deux points ? Ce n'est pas la ligne droite [@SussmannWillems1997].
+:::
+
+::: {.jalon an="1744" lieu="Berlin"}
+Leonhard Euler publie une méthode générale pour ce genre de question, à partir de dessins [@Fraser1994].
+:::
+
+::: {.jalon an="1755" lieu="Turin"}
+Joseph-Louis Lagrange, dix-neuf ans, écrit à Euler. Il fait la même chose sans aucun dessin [@MacTutorLagrange].
+:::
+
+::: {.jalon an="1924" lieu="Houston"}
+Griffith Evans demande quel chemin de prix doit suivre un vendeur seul sur son marché. C'est l'un des premiers emplois en économie [@Evans1924].
+:::
+
+::: {.jalon an="1931" lieu="Stanford"}
+Harold Hotelling demande à quelle vitesse vider une mine [@Hotelling1931].
+:::
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Trois jours, trois nombres {#sec-cv-jours}
+
+### Déplacer un gâteau
+
+Yamina fait $u_1$ gâteaux le premier jour, $u_2$ le deuxième, $u_3$ le troisième. Les gâteaux du premier jour attendent deux nuits, ceux du deuxième une nuit. Elle paie
+$$u_1^2 + u_2^2 + u_3^2 + 20 \times (2 u_1 + u_2) , \qquad \text{avec} \quad u_1 + u_2 + u_3 = 90 .$$
+
+Voici l'idée de tout le livre. On prend un plan, et l'on déplace **un** gâteau, du premier jour vers le deuxième. Le premier jour, on évite une fatigue de $2 u_1$. On évite aussi une nuit de garde, $20$. Le deuxième jour, on ajoute une fatigue de $2 u_2$. Si le plan est le meilleur, on ne gagne rien, dans aucun sens :
+$$2 u_2 = 2 u_1 + 20 .$$
+Donc $u_2 = u_1 + 10$. De même, $u_3 = u_2 + 10$. Chaque jour, dix gâteaux de plus que la veille.
+
+::: {#prp-cv-jours}
+## Un peu plus chaque jour
+
+Il faut livrer $B$ après $n$ jours. Faire $u$ coûte $a u^2$, avec $a > 0$. Garder un gâteau une nuit coûte $b \geq 0$. Alors un seul plan coûte le moins :
+$$u_k = \frac{B}{n} + \frac{b}{2a} \left( k - \frac{n + 1}{2} \right) , \qquad k = 1, \dots, n .$$
+Il a un sens si $u_1 \geq 0$, donc si $\dfrac{b\,(n - 1)}{4a} \leq \dfrac{B}{n}$.
+:::
+
+::: {.proof}
+Un gâteau du jour $k$ attend $n - k$ nuits. Le plan coûte $C(u) = \sum a u_k^2 + b \sum (n - k)\,u_k$. Prenons un **autre** plan, $u + v$. Comme il livre aussi $B$, on a $\sum v_k = 0$. Alors
+$$C(u + v) - C(u) = \sum_k \bigl[ 2a u_k + b\,(n - k) \bigr] v_k + a \sum_k v_k^2 .$$
+Avec la formule, $u_{k+1} - u_k = b/2a$ : le crochet a la **même** valeur tous les jours. Sa somme avec les $v_k$ est donc nulle. Il reste $a \sum v_k^2$, qui est positif dès que le plan change. Enfin, la somme des $u_k$ vaut $B$, car les $k - \frac{n+1}{2}$ s'annulent deux par deux.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cv-jours}
+## Trois conseils
+
+(Le fil rouge.) Comparer trois plans : celui du neveu, $30$ par jour ; celui de Karim, tout le dernier jour ; celui de la proposition.
+:::
+
+**Résolution.** Le neveu : $3 \times 900 + 20 \times (60 + 30) = 4\,500$. Karim : $90^2 = 8\,100$. La proposition : $b/2a = 10$, donc $20$, $30$ et $40$. Coût : $400 + 900 + 1\,600 + 20 \times (40 + 30) = 4\,300$.
+
+**Résultat.** Ni égal, ni au dernier moment : un peu plus **chaque jour**. La différence avec le neveu est petite, $200$ dinars. C'est le $a \sum v_k^2$ de la preuve : $10^2 + 0 + 10^2$. Près du meilleur plan, une erreur coûte peu. Loin de lui, elle coûte cher : Karim perd $3\,800$.
+
+::: {.interpretation}
+**Le même poids partout.** Au meilleur plan, un gâteau de plus coûte autant le premier jour, le deuxième ou le troisième, tout compris. S'il coûtait moins un jour, on y déplacerait du travail. C'est la seule idée. Le reste du chapitre la dit avec des dérivées.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Toute une ligne {#sec-cv-euler}
+
+### Pousser un chemin
+
+Coupons le jour en heures, puis en minutes. À la limite, le plan devient une fonction : $x(t)$, le nombre de gâteaux déjà faits au temps $t$. Sa vitesse, $x'(t)$, est le travail du moment. Yamina paie, à chaque instant, $x'(t)^2$ de fatigue et $20\,x(t)$ de garde. En tout :
+$$J(x) = \int_0^3 \bigl( x'(t)^2 + 20\,x(t) \bigr)\,dt , \qquad x(0) = 0 , \quad x(3) = 90 .$$
+À **chaque chemin**, $J$ donne **un nombre**. On appelle cela une **fonctionnelle**.
+
+On ne peut pas dériver « par rapport à un chemin ». Mais on peut tricher. On choisit une petite bosse $h(t)$, nulle au départ et à l'arrivée. On pousse le chemin : $x + \varepsilon h$. Tout dépend maintenant d'un seul nombre, $\varepsilon$. Et cela, on sait le dériver.
+
+::: {#thm-cv-euler}
+## L'équation d'Euler
+
+Soit $F(t, x, v)$ une fonction deux fois dérivable, de dérivées continues. On cherche la fonction $x$ qui rend
+$$J(x) = \int_0^T F\bigl(t, x(t), x'(t)\bigr)\,dt$$
+la plus petite, avec $x(0)$ et $x(T)$ donnés. Si $x$ est la meilleure, et si elle est deux fois dérivable, à dérivées continues, alors à chaque instant
+$$\frac{\partial F}{\partial x} \;=\; \frac{d}{dt}\,\frac{\partial F}{\partial v} .$$
+La même équation vaut pour la plus grande.
+:::
+
+::: {.proof}
+On écrit $F_x$ et $F_v$ pour les deux dérivées, prises le long du chemin.
+
+**La poussée.** Soit $h$ une bosse, avec $h(0) = h(T) = 0$. La fonction $\varphi(\varepsilon) = J(x + \varepsilon h)$ est la plus petite en $\varepsilon = 0$, donc $\varphi'(0) = 0$. On dérive sous l'intégrale :
+$$\int_0^T \bigl( F_x\,h + F_v\,h' \bigr)\,dt = 0 .$$
+
+**Par parties.** Le second terme vaut $\bigl[ F_v\,h \bigr]_0^T - \int_0^T \frac{d}{dt}(F_v)\,h\,dt$. Le crochet est nul, car $h$ est nulle aux deux bouts. Donc
+$$\int_0^T \Bigl( F_x - \frac{d}{dt} F_v \Bigr)\,h\,dt = 0 \qquad \text{pour toute bosse } h .$$
+
+**La bosse bien placée.** Appelons $G(t)$ la parenthèse. Si $G(t_0) > 0$ quelque part, alors $G > 0$ autour de $t_0$, car elle est continue. On choisit une bosse positive là, et nulle ailleurs. L'intégrale serait positive. C'est impossible. De même si $G(t_0) < 0$. Donc $G = 0$ partout.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cv-euler}
+## La ligne de Yamina
+
+(Le fil rouge.) Écrire l'équation d'Euler pour $F = x'^2 + 20\,x$. La résoudre. Combien de gâteaux après un jour ? deux jours ? À quelle vitesse travaille-t-elle au début, et à la fin ?
+:::
+
+**Résolution.** $F_x = 20$ et $F_v = 2x'$. L'équation dit $20 = 2x''$, donc $x'' = 10$. On intègre deux fois : $x(t) = 5t^2 + kt$. L'arrivée donne $45 + 3k = 90$, donc $k = 15$ :
+$$x(t) = 5t^2 + 15\,t , \qquad x'(t) = 15 + 10\,t .$$
+Après un jour : $20$. Après deux : $20 + 30 = 50$. Vitesse : $15$ au début, $45$ à la fin.
+
+**Résultat.** On retrouve exactement $20$, $30$ et $40$. La ligne passe par les trois points trouvés à la main. L'équation d'Euler n'est donc pas une idée nouvelle. C'est « déplacer un gâteau d'un jour au suivant », quand le suivant est **tout de suite après**. Le terme $F_x$ est ce que coûte d'attendre un instant de plus. Le terme $\frac{d}{dt} F_v$ est de combien l'effort devient plus dur en un instant. Au meilleur chemin, les deux se compensent.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-cv-chemins fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=3.4cm, y=0.052cm, font=\small]
+  \draw[axe] (0,0) -- (3.35,0) node[below, xshift=-2mm, yshift=-4mm] {jours}; \draw[axe] (0,0) -- (0,101) node[right, xshift=1mm] {gâteaux déjà faits}; \foreach \x in {1,2,3} {\draw (\x,1) -- (\x,-1); \node[below] at (\x,0) {$\x$}; \draw[grisA!30] (\x,0) -- (\x,90);} \foreach \y in {30,60,90} \node[left] at (0,\y) {$\y$};
+  \draw[orangeA, line width=1.3pt] (0,0) -- (3,90); \draw[rougeA, line width=1.3pt] (0,0) -- (2,0) -- (3,90);
+  \draw[bleuA, line width=2pt, domain=0:3, samples=50] plot (\x,{5*\x*\x+15*\x});
+  \draw[bleuA, dashed, domain=0:3, samples=50] plot (\x,{5*\x*\x+15*\x+7*sin(60*\x)});
+  \fill[bleuA] (1,20) circle (2.6pt) node[below right] {$20$}; \fill[bleuA] (2,50) circle (2.6pt) node[below right] {$50$}; \fill[bleuA] (3,90) circle (2.6pt); \fill (0,0) circle (2.6pt);
+  \node[orangeA!85!black, anchor=south east] at (1.45,45) {le neveu}; \node[rougeA!85!black, anchor=west] at (2.42,24) {Karim}; \node[bleuA, anchor=west] at (3.04,82) {Yamina};
+\end{tikzpicture}
+```
+
+Trois chemins du même point au même point. En pointillé : le meilleur chemin, un peu poussé.
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Quand croire l'équation {#sec-cv-convexe}
+
+### Une équation peut mentir
+
+L'équation d'Euler est une condition **nécessaire** : le meilleur chemin la vérifie. Mais un mauvais chemin peut la vérifier aussi. En haut d'une colline, la pente est nulle, comme au fond d'une vallée.
+
+Pour une fonction ordinaire, on connaît la parade : si elle est **convexe**, en forme de bol, la pente nulle ne peut être qu'au fond. C'est vrai ici aussi.
+
+::: {#thm-cv-convexe}
+## Le bol
+
+On suppose que, pour chaque $t$, la fonction $F(t, x, v)$ est convexe en $(x, v)$. Alors tout chemin qui vérifie l'équation d'Euler, et qui relie les deux points donnés, est le **meilleur** de tous. Si de plus $F$ est strictement convexe en $(x, v)$, ou si $F(t, x, v) = f(t, v) + g(t, x)$ avec $f$ strictement convexe en $v$ et $g$ convexe en $x$, il n'y en a qu'un.
+
+Pour un **plus grand**, on remplace convexe par concave.
+:::
+
+::: {.proof}
+Soit $x$ un chemin qui vérifie l'équation, et $y$ un autre chemin entre les mêmes points. On pose $h = y - x$, nul aux deux bouts. Une fonction convexe est au-dessus de ses tangentes :
+$$F(t, y, y') \;\geq\; F(t, x, x') + F_x\,h + F_v\,h' .$$
+On intègre. Par parties, comme avant, $\int (F_x h + F_v h') = \int \bigl( F_x - \frac{d}{dt} F_v \bigr) h = 0$. Il reste $J(y) \geq J(x)$. Dans les deux cas stricts, l'inégalité est stricte dès que $y' \neq x'$ quelque part. Or si $y' = x'$ partout, alors $y = x$, car ils partent du même point.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cv-ecart}
+## Le prix d'une erreur
+
+(Le fil rouge.) $F = x'^2 + 20\,x$ est-elle convexe ? De combien le chemin du neveu, $30\,t$, est-il plus cher que celui de Yamina ?
+:::
+
+**Résolution.** $x'^2$ est strictement convexe, et $20\,x$ est une droite. Le chemin de Yamina est donc le meilleur, et le seul. L'écart est $h = 30t - 5t^2 - 15t = 15t - 5t^2$. Le terme $20 x$ étant une droite, tout le surcoût vient du carré :
+$$J(x + h) - J(x) = \int_0^3 h'^2\,dt = \int_0^3 (15 - 10t)^2\,dt = 675 - 1\,350 + 900 = 225 .$$
+
+**Résultat.** Le meilleur chemin coûte $5\,175$, le neveu $5\,400$. L'erreur coûte $4\,\%$. Comme avec les trois nombres, elle dépend du **carré** de l'écart : deux fois plus loin, quatre fois plus cher.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cv-musique}
+## La musique du mariage
+
+Le musicien de Sofiane choisit le volume $x(t)$ pendant $T$ heures, de $0$ au début à $0$ à la fin. Changer de volume le fatigue : $x'^2$. Mais plus c'est fort, plus on lui donne : $x^2$. Il rend petit $J = \int_0^T (x'^2 - x^2)\,dt$. Vérifier que le silence, $x = 0$, suit l'équation d'Euler. Est-ce le meilleur choix si $T = 4$ ? On essaiera $h(t) = \sin (\pi t/T)$.
+:::
+
+**Résolution.** $F_x = -2x$ et $F_v = 2x'$, donc $x'' = -x$. Le silence convient. Avec la bosse : $\int_0^T h'^2 = \frac{\pi^2}{T^2} \cdot \frac{T}{2}$ et $\int_0^T h^2 = \frac{T}{2}$. Donc
+$$J(h) = \frac{T}{2} \left( \frac{\pi^2}{T^2} - 1 \right) = 2 \times (0{,}617 - 1) = -0{,}77 .$$
+
+**Résultat.** Le silence donne $0$. La bosse donne **moins**. Et une bosse dix fois plus haute donne $-77$. Il n'y a pas de meilleur chemin du tout, et l'équation n'a rien dit. Ici, $-x^2$ n'est pas un bol : c'est une colline. Pour une soirée courte, $T < \pi$, le silence gagne contre cette bosse. Au-delà, il perd.
+
+::: {.portrait nom="Leonhard Euler" dates="1707–1783" lieux="Bâle, Saint-Pétersbourg, Berlin" initiales="LE" image="images/portraits/euler.jpg" index="Euler, Leonhard"}
+**Le fils du pasteur.** Son père veut en faire un pasteur. Jean Bernoulli, celui du défi de 1696, lui conseille des livres et répond à ses questions. Puis il convainc le père.
+
+**Trois villes.** Euler part pour Saint-Pétersbourg à vingt ans. Il passe vingt-cinq ans à Berlin, puis retourne en Russie en 1766. Il a treize enfants. Cinq seulement survivent à la petite enfance.
+
+**Les yeux.** Il perd un œil vers trente ans. Peu après son retour en Russie, il ne voit presque plus. Il continue. Il calcule de tête, et il dicte. Près de la moitié de son œuvre date de ces années-là.
+
+**La lettre.** En 1755, un inconnu de dix-neuf ans lui écrit de Turin. Lagrange a trouvé plus simple que lui. Euler lui répond aussitôt, impressionné. C'est lui qui donnera à la méthode du jeune homme le nom de **calcul des variations**.
+
+::: {.plusloin}
+Voir @MacTutorEuler, @MacTutorLagrange et @Fraser1994.
+:::
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Quand la fin est libre {#sec-cv-fin}
+
+### Le prix du dernier gâteau
+
+Sofiane change d'avis. « Fais-en autant que tu veux. J'en achète chacun à un prix fixe. » Le point d'arrivée n'est plus donné. Yamina le choisit.
+
+Il manque alors une équation. L'équation d'Euler dit comment avancer, mais le chemin a deux constantes, et l'on n'a plus que le départ. Il faut une condition à la **fin**.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#prp-cv-fin}
+## La condition du dernier jour
+
+On garde les hypothèses du @thm-cv-euler.
+
+1. Le départ $x(0)$ est donné, l'arrivée est libre, et arriver en $x(T)$ rapporte $\psi\bigl(x(T)\bigr)$. Le meilleur chemin pour $J(x) - \psi\bigl(x(T)\bigr)$ vérifie l'équation d'Euler, et de plus
+$$F_v \;=\; \psi'\bigl(x(T)\bigr) \qquad \text{en}\;\; t = T .$$
+2. L'arrivée $B$ est imposée. Soit $V(B)$ le coût du meilleur chemin. S'il dépend de $B$ de façon dérivable, alors
+$$V'(B) = F_v \qquad \text{en}\;\; t = T .$$
+:::
+
+::: {.proof}
+**Le premier point.** On pousse le chemin avec un $h$ nul au départ, mais libre à la fin. La dérivée de $J(x + \varepsilon h) - \psi\bigl(x(T) + \varepsilon h(T)\bigr)$ est nulle en $\varepsilon = 0$. Après l'intégration par parties, il reste cette fois le bout du crochet :
+$$\int_0^T \Bigl( F_x - \frac{d}{dt} F_v \Bigr) h\,dt + \Bigl[ F_v - \psi'\bigl(x(T)\bigr) \Bigr]\,h(T) = 0 .$$
+Les poussées avec $h(T) = 0$ donnent l'équation d'Euler. L'intégrale est donc nulle. On prend ensuite $h(T) = 1$ : le second crochet est nul.
+
+**Le second point.** Quand $B$ change, le meilleur chemin change de $h = \partial x/\partial B$, avec $h(0) = 0$ et $h(T) = 1$. Le même calcul donne $V'(B) = 0 + F_v \times 1$.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cv-fin}
+## Cent dinars pièce
+
+(Le fil rouge.) Pour la commande de $90$, combien coûte le dernier gâteau ? Si Sofiane paie $100$ dinars pièce, combien Yamina en fera-t-elle ?
+:::
+
+**Résolution.** $F_v = 2x'(3) = 2 \times 45 = 90$ dinars. À $100$ dinars : $2x'(3) = 100$, donc $x'(3) = 50$. Comme $x' = 10t + k$, on a $k = 20$, et $x(3) = 45 + 60 = 105$.
+
+**Résultat.** Le dernier gâteau coûte $90$ dinars. À $100$, elle en fait $15$ de plus, jusqu'à ce que le dernier coûte **exactement** $100$. On peut vérifier la formule autrement. Le coût du meilleur chemin est $V(B) = \frac{B^2}{3} + 30 B - 225$, donc $V'(90) = 60 + 30 = 90$. Le nombre $F_v$ est donc un **prix** : ce que vaut une unité de plus, à cet instant. Au chapitre 2, ce prix deviendra le personnage principal.
+
+::: {.interpretation}
+**Et si le reste ne vaut rien ?** Si $\psi = 0$, la condition est $F_v = 0$ : à la fin, une unité de plus ne doit plus rien valoir ni rien coûter. Celui qui ferme sa boutique ce soir ne laisse pas sur l'étagère un pain qu'il aurait pu manger avec plaisir. Cela paraît évident quand il y a une fin. Quand il n'y en a **pas**, c'est beaucoup plus délicat. Ce sera le chapitre 3.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Manger un trésor {#sec-cv-impatience}
+
+### Le champ de Da Arezki
+
+Da Arezki a vendu son champ. Il en a tiré $600$ milliers de dinars. Il veut les dépenser en dix ans. L'argent dort dans une boîte : il ne rapporte rien. Combien dépenser la première année ?
+
+« Soixante », dit Lila. Peut-être. Mais il est vieux, et pressé.
+
+On note $c(t)$ ce qu'il dépense, et $u(c)$ le plaisir qu'il en tire. Un plaisir lointain compte moins : il le réduit de $\rho$ (rhô) par an. C'est son **impatience**. On note $r$ ce que rapporte l'argent. Enfin, $\theta$ (thêta) dit combien il déteste les écarts : si $c$ monte de $1\,\%$, le plaisir du dernier dinar baisse de $\theta\,\%$.
+
+::: {#prp-cv-impatience}
+## La pente de l'impatience
+
+On choisit $c(t) > 0$ pour rendre $\int_0^T e^{-\rho t} u\bigl(c(t)\bigr) dt$ la plus grande, avec $W' = rW - c$, un départ $W(0) = W_0$ et une fin $W(T) = W_T$. On suppose $u' > 0$ et $u'' < 0$. Alors le meilleur chemin est celui qui vérifie
+$$\frac{c'(t)}{c(t)} = \frac{r - \rho}{\theta} , \qquad \text{où} \quad \theta = -\frac{c\,u''(c)}{u'(c)} .$$
+Si $\theta$ est constant, la dépense change au rythme $g = (r - \rho)/\theta$, et elle commence, si $m = r - g \neq 0$, à
+$$c(0) = \bigl( W_0 - e^{-rT} W_T \bigr)\,\frac{m}{1 - e^{-mT}} .$$
+:::
+
+::: {.proof}
+**Une seule inconnue.** On remplace $c$ par $rW - W'$. On cherche le chemin $W$, avec $F(t, W, v) = e^{-\rho t}\,u(rW - v)$. Cette fonction est concave en $(W, v)$, car $u$ l'est et $rW - v$ est une droite. Par le @thm-cv-convexe, il **suffit** de suivre l'équation d'Euler.
+
+**L'équation.** $F_W = r\,e^{-\rho t} u'(c)$ et $F_v = -e^{-\rho t} u'(c)$. L'équation $F_W = \frac{d}{dt} F_v$ s'écrit
+$$r\,u'(c) = \rho\,u'(c) - u''(c)\,c' , \qquad \text{donc} \qquad -\frac{u''(c)}{u'(c)}\,c' = r - \rho .$$
+On divise par $\theta = -c\,u''/u'$ : c'est la formule.
+
+**Le départ.** Tout ce qui est dépensé, compté en dinars d'aujourd'hui, vaut $W_0 - e^{-rT} W_T$. Or $\int_0^T e^{-rt} c(0)\,e^{gt}\,dt = c(0)\,\frac{1 - e^{-mT}}{m}$.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cv-arezki}
+## Trois vieux messieurs
+
+$W_0 = 600$, $W_T = 0$, $T = 10$ et $r = 0$. Que dépense Da Arezki au début, et à la fin, s'il est patient ($\rho = 0$) ? S'il est pressé ($\rho = 10\,\%$, $\theta = 1$) ? S'il est pressé, mais qu'il a connu la faim ($\rho = 10\,\%$, $\theta = 2$) ?
+:::
+
+**Résolution.** Patient : $g = 0$, donc $60$ par an, du début à la fin. Pressé : $g = -10\,\%$ et $m = 0{,}1$. $c(0) = 600 \times 0{,}1/(1 - e^{-1}) = 60/0{,}632 = 94{,}9$. Dix ans plus tard : $94{,}9 \times e^{-1} = 34{,}9$. Avec $\theta = 2$ : $g = -5\,\%$, $c(0) = 30/0{,}393 = 76{,}2$, puis $46{,}2$.
+
+**Résultat.** L'impatience donne la **pente**. La somme disponible donne le **niveau**. Et la peur de manquer, $\theta$, aplatit le chemin. Le troisième monsieur est aussi pressé que le deuxième. Mais il sait ce que c'est qu'une mauvaise année, et il s'en garde plus.
+
+Avec un intérêt $r$ égal à l'impatience $\rho$, la dépense ne bouge plus. L'intérêt pousse à attendre. L'impatience pousse à finir. L'équation d'Euler est leur match.
+
+::: {.critique titre="Celui qui fait le plan n'est pas celui qui le suit"}
+**Le doute.** La formule suppose que Da Arezki fait son plan le premier jour, puis obéit pendant dix ans. Robert Strotz pose la question en 1955 : et s'il change d'avis [@Strotz1955] ?
+
+**Un calcul.** Il a $600$ pour trois ans, avec $u = \ln c$. Aujourd'hui compte $1$, et chaque année future compte $\frac12$. Son plan suit ces poids : $300$, puis $150$, puis $150$. Un an passe. Il lui reste $300$. Mais « aujourd'hui » s'est déplacé : il compte de nouveau $1$, et l'année suivante $\frac12$. Il refait son plan, et dépense $200$. Il ne reste que $100$.
+
+**Ce que cela dit.** Il n'est pas bête. À chaque date, il choisit au mieux. Et pourtant, il ne suit jamais son plan. Seule une impatience **régulière**, le $e^{-\rho t}$ de la proposition, évite ce piège.
+
+**Le remède.** S'attacher les mains : une boîte que l'on n'ouvre qu'une fois par an. *Budget et dette publique* en parle au chapitre 5, pour les États.
+:::
+
+::: {.vivante titre="Un chemin pour la planète"}
+**La question.** Combien de carbone brûler, chaque année, jusqu'au siècle prochain ? C'est un chemin à choisir. William Nordhaus travaille dessus depuis les années 1970. Son modèle est celui de Da Arezki, avec des usines et un climat. En 2024, il en publie une nouvelle version avec Lint Barrage [@BarrageNordhaus2024].
+
+**Deux chemins.** Si l'on continue comme aujourd'hui, le modèle prévoit $3{,}6$ degrés de plus en 2100. Sur son meilleur chemin, $2{,}6$.
+
+**Le nombre qui commande tout.** Ce que coûte une tonne de carbone émise en 2020 dépend du poids que l'on donne au futur. Avec un taux de $5\,\%$, les auteurs trouvent $32$ dollars. Avec $2\,\%$ : $176$. Avec $1\,\%$ : $485$. Même climat, mêmes usines. Seule l'**impatience** a changé.
+
+**Ce qui n'est pas réglé.** Aucun calcul ne dit combien vaut un enfant qui n'est pas né. L'équation d'Euler donne le chemin **une fois** ce choix fait. Elle ne le fait pas pour nous.
+
+::: {.plusloin}
+Voir @BarrageNordhaus2024.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Le même travail chaque jour, c'est toujours le mieux. »** Seulement si attendre ne coûte rien et ne rapporte rien.
+
+**« L'équation d'Euler est vérifiée, donc c'est le meilleur chemin. »** Il faut encore le bol : la convexité.
+
+**« Sa dépense baisse, donc il est impatient. »** Ou bien il a eu une mauvaise surprise. L'équation suppose que l'on connaît la suite.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : huit ans de dollars {#sec-cv-algerie}
+
+### Le chemin que l'Algérie a suivi
+
+À la fin de 2013, l'Algérie a $194{,}7$ milliards de dollars de réserves. En 2014, le pétrole tombe. À la fin de 2021, il en reste $46{,}1$. Le pays a donc puisé $148{,}7$ milliards dans son trésor, en huit ans. C'est Da Arezki, en grand.
+
+Avec une différence : le pays **gagne** aussi des dollars, en vendant du pétrole et du gaz. Ce qu'il dépense dehors chaque année est la somme des deux : ce qu'il gagne, et ce qu'il puise.
+
+| Milliards de dollars | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 |
+|:---------------------|----:|----:|----:|----:|----:|----:|----:|----:|
+| Ventes à l'étranger | $62{,}9$ | $34{,}7$ | $30{,}0$ | $34{,}8$ | $41{,}8$ | $35{,}8$ | $23{,}8$ | $39{,}3$ |
+| Puisé dans les réserves | $15{,}1$ | $34{,}9$ | $30{,}3$ | $16{,}8$ | $17{,}4$ | $16{,}9$ | $14{,}4$ | $2{,}8$ |
+| **Dépensé** | $78{,}0$ | $69{,}6$ | $60{,}3$ | $51{,}5$ | $59{,}2$ | $52{,}8$ | $38{,}2$ | $42{,}1$ |
+
+: Les dollars de l'Algérie, dépensés au net des autres entrées et sorties. Ventes : exportations de biens, douanes [@BPME2017; @BPME2022]. Réserves hors or : @WDI2026. Calculs de l'auteur {#tbl-cv-algerie tbl-colwidths="[28,9,9,9,9,9,9,9,9]"}
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cv-plat}
+## Le chemin plat
+
+Supposons que le pays ait su, en 2014, tout ce qui allait venir. Il n'est pas pressé, et l'argent ne rapporte rien. Que dit la @prp-cv-impatience ? Combien aurait-il dépensé par an, avec le même trésor à la fin ? De combien fallait-il se serrer la ceinture dès 2014 ?
+:::
+
+**Résolution.** Avec $r = \rho$, la dépense ne bouge pas. En tout, le pays a dépensé $303{,}0 + 148{,}7 = 451{,}7$ milliards. Par an : $451{,}7/8 = 56{,}5$. En 2014, il a dépensé $78{,}0$. Il fallait donc $56{,}5/78{,}0 - 1 = -28\,\%$.
+
+**Résultat.** Le chemin plat demande une coupe de plus d'un quart, **tout de suite**, quand le coffre est plein. Aucun ministre ne fait cela sans une très bonne raison. En échange, il n'y a plus de coupe ensuite : $56{,}5$ en 2020, au lieu de $38{,}2$. À la fin de 2015, il serait resté $179$ milliards, et non $145$.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-cv-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.35cm, y=0.062cm, font=\small]
+  \draw[axe] (0,0) -- (8.6,0); \draw[axe] (0,0) -- (0,92) node[right, xshift=1mm] {milliards de dollars par an}; \foreach \y in {20,40,60,80} {\draw[grisA!30] (0,\y) -- (8.3,\y); \node[left] at (0,\y) {$\y$};}
+  \foreach \k/\a/\x/\d in {0/2014/62.9/78.0,1/2015/34.7/69.6,2/2016/30.0/60.3,3/2017/34.8/51.5,4/2018/41.8/59.2,5/2019/35.8/52.8,6/2020/23.8/38.2,7/2021/39.3/42.1} {\fill[bleuA!45] ({\k+.25},0) rectangle ({\k+.85},\x); \fill[orA!80] ({\k+.25},\x) rectangle ({\k+.85},\d); \node[below] at ({\k+.55},0) {\a};}
+  \draw[vertA, line width=1.8pt] (.1,56.5) -- (8.15,56.5); \draw[rougeA, line width=1.6pt] plot[smooth] coordinates {(.55,75.8) (1.55,69.3) (2.55,63.3) (3.55,57.8) (4.55,52.8) (5.55,48.3) (6.55,44.1) (7.55,40.3)};
+  \node[vertA!80!black, anchor=south east] at (8.3,57) {le chemin plat : $56{,}5$}; \node[rougeA!85!black, anchor=south west] at (1.0,78) {moins $9\,\%$ par an}; \node[font=\footnotesize] at (3.55,15) {vendu}; \node[font=\footnotesize] at (3.55,43) {puisé};
+\end{tikzpicture}
+```
+
+Ce que l'Algérie a dépensé en dollars, et deux chemins de même somme. Bas de la barre : les ventes. Haut : ce qui vient des réserves. D'après le @tbl-cv-algerie.
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Pressé, ou surpris ?
+
+::: {#exm-cv-rho}
+## Lire une impatience
+
+De 2014 à 2021, la dépense suit à peu près une pente de $-9\,\%$ par an. Si l'argent rapporte $r = 2\,\%$, quelle impatience $\rho$ explique cette pente, pour $\theta = 1$ ? pour $\theta = 2$ ?
+:::
+
+**Résolution.** $g = (r - \rho)/\theta$, donc $\rho = r - \theta g$. Avec $\theta = 1$ : $2 + 9 = 11\,\%$. Avec $\theta = 2$ : $2 + 18 = 20\,\%$.
+
+**Résultat.** Pour un pays, vingt pour cent est un nombre fou. Il voudrait dire qu'un repas dans quatre ans compte moins de la moitié d'un repas d'aujourd'hui. Il y a une autre lecture, plus simple. En 2014, personne ne savait que le pétrole resterait bas. Chaque année, on pouvait espérer qu'il remonte. Chaque année, il fallait couper un peu plus. Un pays **patient** mais **surpris** suit la même pente qu'un pays pressé. Avec nos huit nombres, on ne peut pas séparer les deux. Le hasard entrera au chapitre 7.
+
+::: {.donnees titre="Combien a coûté le mauvais chemin ?"}
+**La mesure.** Quelle dépense **constante** donnerait le même plaisir que les huit années réelles ? On compare avec $56{,}5$.
+
+**Si les écarts font peu souffrir** ($\theta = 1$) : $55{,}1$. La perte est de $2\,\%$.
+
+**S'ils font souffrir** ($\theta = 5$) : $50{,}0$. La perte est de $12\,\%$, près de sept milliards par an.
+
+**La lecture.** La perte dépend du carré des écarts, comme chez Yamina. Pour un pays qui importe des voitures, un chemin en pente est un petit ennui. Pour un pays qui importe son blé et ses médicaments, c'est grave. Tout dépend de ce que l'on coupe.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cv-reste}
+## Et maintenant ?
+
+Il reste $42{,}2$ milliards en juillet 2026, contre $52{,}5$ à la fin de 2025 [@MaghrebBerkouk2026; @WDI2026]. On ne veut pas descendre sous $20$. À ce rythme, combien de mois ? Et combien puiser par an pour tenir cinq ans ?
+:::
+
+**Résolution.** On a puisé $10{,}3$ en sept mois, soit $1{,}46$ par mois. Il reste $22{,}2$ à prendre : $22{,}2/1{,}46 = 15$ mois. Pour cinq ans : $22{,}2/5 = 4{,}4$ par an, au lieu de $17{,}6$.
+
+**Résultat.** Le chemin d'aujourd'hui s'arrête à l'automne 2027, si rien ne change. Le chemin plat demande de puiser quatre fois moins vite. Aucun des deux n'est une prévision. Le premier dit ce qui se passe si l'on continue tout droit. Le second dit combien il faudrait tourner.
+
+**Prudence.** La valeur des réserves bouge aussi quand l'euro change de prix, sans que personne ne dépense rien : en 2015, une partie de la baisse vient de là. Le mot « dépensé » cache les services, les revenus partis à l'étranger, et l'argent envoyé par les familles. Le seuil de $20$ milliards est notre choix, pour l'exemple. Et notre règle, « le chemin plat », suppose que l'on connaît l'avenir. Elle ne juge pas ceux qui ont décidé sans le connaître.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-cv-code}
+
+Le premier code essaie **tous** les plans de Yamina en trois jours, puis coupe les trois jours en trois mille morceaux. Il n'emploie jamais l'équation d'Euler. Le second relit les dollars de l'Algérie.
+
+### En R
+
+```{r}
+#| label: cv-jours-r
+# tous les plans en trois jours, sans aucune formule
+P <- expand.grid(u1 = 0:90, u2 = 0:90)
+P$u3 <- 90 - P$u1 - P$u2
+P <- P[P$u3 >= 0, ]
+P$cout <- with(P, u1^2 + u2^2 + u3^2 + 20 * (2 * u1 + u2))
+nrow(P)
+P[which.min(P$cout), ]
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: cv-ligne-r
+# la ligne : 3 000 petits pas, et l'on descend la pente du coût
+n <- 3000; d <- 3 / n; t <- (1:n) * d
+cout <- function(v) sum(v^2) * d + 20 * sum(cumsum(v) * d) * d
+v <- rep(30, n)                          # on part du plan du neveu
+for (k in 1:200) {
+  pente <- 2 * v + 20 * rev(cumsum(rep(d, n)))
+  v <- v - 0.1 * (pente - mean(pente))   # la somme reste 90
+}
+x <- cumsum(v) * d
+round(c(jour1 = x[1000], jour2 = x[2000], jour3 = x[3000]), 1)
+round(c(neveu = cout(rep(30, n)), meilleur = cout(v)))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: cv-algerie-python
+import csv
+from math import exp, log
+lire = lambda f: {int(r["annee"]): r for r in csv.DictReader(open(f))}
+A = lire("../code/algerie_dollars_2013_2025.csv")
+ans = range(2014, 2022)
+res = lambda t: float(A[t]["reserves"])
+dep = [float(A[t]["exportations"]) + res(t-1) - res(t) for t in ans]
+print([round(x, 1) for x in dep])
+plat = sum(dep) / 8
+print("plat", round(plat, 1), " coupe", round(100*(plat/dep[0]-1)), "%")
+
+# le chemin plat laisse-t-il le même trésor à la fin ?
+R = res(2013)
+for t in ans:
+    R += float(A[t]["exportations"]) - plat
+    if t in (2015, 2021): print(t, round(R, 1), "au lieu de", res(t))
+
+# la pente, par les moindres carrés sur le logarithme
+k = [i - 3.5 for i in range(8)]
+g = sum(a * log(x) for a, x in zip(k, dep)) / sum(a*a for a in k)
+print("pente", round(100 * g, 1), "% par an")
+
+# la dépense constante qui ferait le même plaisir
+def egal(th):
+    if th == 1: return exp(sum(map(log, dep)) / 8)
+    return (sum(x ** (1 - th) for x in dep) / 8) ** (1 / (1 - th))
+print([round(egal(th), 1) for th in (1, 5)])
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{python}
+#| label: cv-arezki-python
+# Da Arezki : dix ans en 10 000 pas, le niveau par essais
+def debut(rho, th, W=600, N=10000):
+    a, b = 0, 600
+    while b - a > 1e-6:
+        c0 = (a + b) / 2
+        s = sum(c0 * exp(-rho/th * (i+.5)*10/N) for i in range(N))*10/N
+        a, b = (c0, b) if s < W else (a, c0)
+    return round(c0, 1)
+print(debut(0, 1), debut(.1, 1), debut(.1, 2))
+```
+
+**Lecture.** Parmi $4\,186$ plans, R trouve $20$, $30$, $40$. Puis, en descendant la pente, il retrouve la ligne de Yamina : $20$, $50$, $90$. Il part du plan du neveu et finit sur celui d'Euler, à un dinar près à cause du découpage, sans avoir jamais lu Euler. Python confirme les nombres de l'Algérie, et les trois débuts de Da Arezki.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-cv-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:-------------------------|:-----------------------------|:--------------------|:---------------|
+| Combien chaque jour ? | $b/2a$ de plus que la veille | fatigue au carré | @prp-cv-jours |
+| Comment avancer ? | $F_x = \frac{d}{dt} F_v$ | chemin lisse | @thm-cv-euler |
+| Est-ce le meilleur ? | oui | $F$ convexe en $(x, v)$ | @thm-cv-convexe |
+| Où s'arrêter ? | $F_v = \psi'$ | fin libre | @prp-cv-fin |
+| À quelle vitesse dépenser ? | $c'/c = (r - \rho)/\theta$ | avenir connu | @prp-cv-impatience |
+
+: Les résultats du chapitre et leurs conditions {#tbl-cv-synthese tbl-colwidths="[25,31,26,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Pour choisir un chemin, on le pousse un peu. Au meilleur, aucune petite poussée ne rapporte.
+- L'équation d'Euler compare un instant au suivant. Elle dit comment avancer, pas où commencer ni où finir.
+- Elle ne suffit que si le problème a la forme d'un bol.
+- À la fin, $F_v$ est le prix d'une unité de plus.
+- L'Algérie a dépensé ses dollars sur une pente de $-9\,\%$ par an. Impatience ou surprise : huit nombres ne suffisent pas à le dire.
+:::
+
+**Retour au problème.** Yamina a fait vingt gâteaux le premier jour, trente le deuxième, quarante le troisième.
+
+Le soir du mariage, le neveu les compte. « Quatre-vingt-dix. Comme avec mon plan. »
+
+« Oui, dit Yamina. Mais moi, je danse. »
+
+Lila regarde la ligne, sur son cahier. Elle monte doucement, puis plus vite.
+
+« Et si tu avais eu une semaine ? »
+
+Yamina réfléchit. « J'aurais commencé plus tard. »
+
+Lila refait le calcul. La formule dit de **défaire** des gâteaux les premiers jours. Elle fronce les sourcils. Une équation ne sait pas qu'on ne peut pas défaire un gâteau.
+
+C'est là que commence le chapitre 2.
+
+**Ce qui n'est pas établi.** Ce chapitre suppose des chemins lisses. Le meilleur peut avoir des coins, et l'on n'a pas montré qu'un meilleur chemin **existe** : la musique du mariage prouve qu'il peut manquer. Il suppose que l'on peut toujours pousser dans les deux sens. Et il suppose que l'on connaît l'avenir. Les chapitres 2, 6 et 7 lèvent ces trois limites, une par une.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-cv-questions}
+
+1. Dire l'équation d'Euler sans aucun symbole, avec des gâteaux.
+2. Pourquoi la bosse $h$ doit-elle être nulle au départ et à l'arrivée ?
+3. Pourquoi une petite erreur près du meilleur chemin coûte-t-elle si peu ?
+4. L'équation d'Euler suffit-elle pour trouver un chemin ? Que manque-t-il ?
+5. Deux personnes ont la même impatience. L'une dépense beaucoup au début, l'autre peu. Pourquoi ?
+6. La dépense d'un pays baisse chaque année. Donner deux explications.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Un gâteau de plus maintenant coûte autant qu'un gâteau de plus un instant plus tard, l'attente comprise.
+2. Le départ et l'arrivée sont donnés : tous les chemins comparés doivent y passer.
+3. Au meilleur chemin, la première dérivée est nulle. Il ne reste que le carré de l'erreur.
+4. Non : il manque deux points d'appui, le départ et l'arrivée, ou une condition à la fin.
+5. L'une est plus riche, ou l'autre craint davantage les écarts.
+6. Il est pressé, ou il apprend chaque année une mauvaise nouvelle.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-cv-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-cv-t1}
+## La ligne droite
+
+Montrer que le plus court chemin entre deux points est la ligne droite. La longueur d'une courbe $x(t)$ est $\int_0^T \sqrt{1 + x'^2}\,dt$.
+:::
+
+**Solution.** $F_x = 0$, donc $F_v = \dfrac{x'}{\sqrt{1 + x'^2}}$ est constante. Cette fonction de $x'$ est croissante : $x'$ est donc constante. Et $\sqrt{1 + v^2}$ est strictement convexe, car sa dérivée seconde, $(1 + v^2)^{-3/2}$, est positive. Le @thm-cv-convexe conclut.
+
+::: {#exr-cv-t2}
+## Un nombre qui ne bouge pas
+
+On suppose que $F$ ne dépend pas de $t$. Montrer que $F - x' F_v$ est constant le long d'un chemin qui suit l'équation d'Euler. Vérifier sur la ligne de Yamina.
+:::
+
+**Solution.** La dérivée est $F_x x' + F_v x'' - x'' F_v - x' \frac{d}{dt} F_v = x' \bigl( F_x - \frac{d}{dt} F_v \bigr) = 0$. Pour Yamina : $x'^2 + 20x - 2x'^2 = 20x - x'^2$. Au début : $-225$. À la fin : $1\,800 - 2\,025 = -225$.
+
+::: {#exr-cv-t3}
+## Commencer plus tard
+
+La fatigue est $a x'^2$, la garde $b x$, et l'on doit livrer $B$ après $T$. Montrer que la solution d'Euler défait des gâteaux au début si $T > \tau = 2 \sqrt{aB/b}$. Que faire alors ?
+:::
+
+**Solution.** $x = \frac{b}{4a} t^2 + kt$, avec $k = \frac{B}{T} - \frac{bT}{4a}$. La vitesse au départ est $k$. Elle est négative si $T^2 > 4aB/b$. Le bon sens dit d'attendre, puis de commencer $\tau$ jours avant la fin, à la vitesse $0$. Le chapitre 2 le démontrera.
+
+::: {#exr-cv-t4}
+## Une équation sans chemin
+
+On suppose $F = A(t, x) + B(t, x)\,x'$. Montrer que l'équation d'Euler ne contient plus $x'$. Que devient-elle si Yamina ne se fatigue jamais, $F = 20\,x$ ?
+:::
+
+**Solution.** $F_x = A_x + B_x x'$ et $\frac{d}{dt} F_v = B_t + B_x x'$. Il reste $A_x = B_t$. Avec $F = 20 x$ : $20 = 0$. Aucun chemin ne convient. Le mieux est de tout faire au dernier instant, et ce n'est pas un chemin lisse.
+
+::: {#exr-cv-t5}
+## Remettre à demain
+
+Yamina ne garde rien, mais une fatigue lointaine la gêne moins : elle rend petite $\int_0^T e^{-\rho t} x'^2\,dt$. Montrer que sa vitesse grandit au rythme $\rho$.
+:::
+
+**Solution.** $F_x = 0$, donc $2 e^{-\rho t} x'$ est constante : $x'(t) = x'(0)\,e^{\rho t}$. L'impatient remet le travail à plus tard, et avance le plaisir.
+
+::: {#exr-cv-t6}
+## Une rente
+
+On suppose $r = \rho > 0$ et $W_T = 0$. Trouver la dépense. Que devient-elle si $T$ est immense ?
+:::
+
+**Solution.** $g = 0$ et $m = r$ : $c = \dfrac{r W_0}{1 - e^{-rT}}$ chaque année. Si $T$ est immense, $c$ tend vers $r W_0$ : on ne mange que l'intérêt.
+
+::: {#exr-cv-t7}
+## La peur des écarts
+
+Montrer que si $\theta$ est très grand, le chemin est presque plat, quelle que soit l'impatience.
+:::
+
+**Solution.** $g = (r - \rho)/\theta$ tend vers $0$. À la limite, on ne regarde plus que la pire année. Le mieux est qu'elles soient toutes égales.
+
+::: {#exr-cv-t8}
+## Des jours de plus en plus courts
+
+On coupe le temps en pas de longueur $\delta$. Pendant un pas, la vitesse est $v_k$. Le coût est $\sum \bigl( a v_k^2 + b x_k \bigr)\,\delta$, où $x_k$ est le nombre de gâteaux à la fin du pas $k$. Retrouver l'équation d'Euler quand $\delta$ tend vers $0$.
+:::
+
+**Solution.** On déplace un gâteau d'un pas au suivant. On gagne $2a v_k + b \delta$ et l'on perd $2a v_{k+1}$. Donc $\dfrac{v_{k+1} - v_k}{\delta} = \dfrac{b}{2a}$. À la limite, $x'' = b/2a$.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-cv-t9}
+## Le milieu de deux chemins
+
+On suppose $F$ strictement convexe en $(x, v)$. Sans l'équation d'Euler, montrer que deux chemins différents ne peuvent pas être tous les deux les meilleurs.
+:::
+
+**Solution.** Soit $x$ et $y$ deux chemins de coût $J^{*}$. Leur milieu, $z = (x + y)/2$, relie aussi les deux points. La convexité stricte donne $J(z) < \frac12 J(x) + \frac12 J(y) = J^{*}$. C'est impossible.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-cv-n1}
+## Une petite commande
+
+$60$ gâteaux en trois jours, avec les coûts du fil rouge. Le plan ? Son coût ?
+:::
+
+**Solution.** $10$, $20$, $30$. Coût : $100 + 400 + 900 + 20 \times (20 + 20) = 2\,200$.
+
+::: {#exr-cv-n2}
+## Une boulangère plus vite fatiguée
+
+La fatigue est $2u^2$. Quel plan pour $90$ gâteaux en trois jours ?
+:::
+
+**Solution.** $b/2a = 5$ : $25$, $30$ et $35$. Plus la fatigue compte, plus on égalise.
+
+::: {#exr-cv-n3}
+## Quatre jours
+
+$B = 100$, $n = 4$, $a = 1$, $b = 10$. Le plan ?
+:::
+
+**Solution.** $25$ en moyenne, et $5$ de plus chaque jour : $17{,}5$, $22{,}5$, $27{,}5$, $32{,}5$.
+
+::: {#exr-cv-n4}
+## Le prix du soixantième
+
+En temps continu, avec $B = 60$. Le chemin ? Que coûte le dernier gâteau ?
+:::
+
+**Solution.** $45 + 3k = 60$, donc $x = 5t^2 + 5t$. $x'(3) = 35$ : le dernier coûte $70$ dinars.
+
+::: {#exr-cv-n5}
+## Quatre-vingts dinars pièce
+
+L'arrivée est libre, et chaque gâteau est payé $80$. Combien en faire ?
+:::
+
+**Solution.** $x'(3) = 40$, donc $k = 10$ et $x(3) = 45 + 30 = 75$.
+
+::: {#exr-cv-n6}
+## Un livret qui rapporte
+
+$W_0 = 600$, $T = 10$, $r = \rho = 5\,\%$. Quelle dépense par an ? Comparer avec la boîte.
+:::
+
+**Solution.** $30/(1 - e^{-0{,}5}) = 30/0{,}393 = 76{,}2$, chaque année, au lieu de $60$.
+
+::: {#exr-cv-n7}
+## Très prudent
+
+$W_0 = 600$, $T = 10$, $r = 0$, $\rho = 10\,\%$, $\theta = 4$. La première dépense ? La dernière ?
+:::
+
+**Solution.** $g = -2{,}5\,\%$ : $15/(1 - e^{-0{,}25}) = 15/0{,}221 = 67{,}8$. Puis $67{,}8 \times e^{-0{,}25} = 52{,}8$.
+
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-cv-n8}
+## L'année 2015
+
+D'après le @tbl-cv-algerie, quelle part des dollars dépensés en 2015 vient des réserves ? Et en 2021 ?
+:::
+
+**Solution.** $34{,}9/69{,}6 = 50\,\%$. Puis $2{,}8/42{,}1 = 7\,\%$.
+
+::: {#exr-cv-n9}
+## Lire une impatience
+
+La dépense d'une famille passe de $100$ à $74$ en trois ans, sans surprise. $r = 2\,\%$ et $\theta = 2$. Son impatience ?
+:::
+
+**Solution.** $g = \ln 0{,}74/3 = -10\,\%$. $\rho = 2 + 2 \times 10 = 22\,\%$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-cv-s1}
+## Sujet A : la route
+
+Une entreprise doit livrer $120$ km de route en $4$ mois. Aller à la vitesse $x'$ coûte $x'^2$ par mois. Chaque kilomètre fini, mais pas encore ouvert, coûte $10$ par mois d'entretien.
+
+1. Écrire l'équation d'Euler, et la résoudre.
+2. Est-ce le meilleur chemin ? Pourquoi ?
+3. De combien le plan « $30$ km par mois » est-il plus cher ?
+4. L'État paie finalement $70$ par kilomètre, sans fixer la longueur. Combien de kilomètres ?
+:::
+
+**Solution.** (1) $2x'' = 10$, donc $x = 2{,}5\,t^2 + kt$. $40 + 4k = 120$ : $k = 20$. La vitesse passe de $20$ à $40$. (2) Oui : $x'^2$ est strictement convexe, et $10x$ est une droite. (3) $h = 10t - 2{,}5\,t^2$ et $h' = 10 - 5t$. $\int_0^4 h'^2 = 400 - 800 + 533 = 133$. (4) $2x'(4) = 70$, donc $x'(4) = 35$, $k = 15$, et $x(4) = 40 + 60 = 100$ km.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#exr-cv-s2}
+## Sujet B : commenter quatre phrases
+
+1. « Un bon plan est un plan régulier. »
+2. « La dérivée est nulle, donc c'est le minimum. »
+3. « Entre 2014 et 2021, l'Algérie a dépensé trop, trop tôt. »
+4. « Les générations futures doivent compter autant que nous : c'est l'économie qui le dit. »
+:::
+
+**Solution.** (1) Régulier, oui, mais pas égal : la règle est stable, pas le nombre. (2) Ce peut être un sommet. Il faut la convexité. (3) Par rapport à quelqu'un qui aurait connu l'avenir, oui : le chemin plat était à $56{,}5$. Par rapport à ce que l'on savait en 2014, nos nombres ne permettent pas de juger. (4) L'économie dit ce que coûte chaque valeur de $\rho$. Le choix de $\rho$ est moral. Il appartient à tous.

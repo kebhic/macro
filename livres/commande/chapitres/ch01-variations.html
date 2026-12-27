@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Calcul des variations – Commande optimale et programmation dynamique</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapitres/ch02-maximum.html" rel="next">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3b5999a100355d029dfc252f7ba52d29.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<link rel="stylesheet" href="../../../assets/livre.css">
+<link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
+<script src="../../../assets/livre.js" defer=""></script>
+
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapitres/ch01-variations.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Calcul des variations</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Commande optimale et programmation dynamique</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Avant-propos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch01-variations.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Calcul des variations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch02-maximum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Le principe du maximum</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch03-transversalite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Conditions de transversalité</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch04-bellman.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">L’équation de Bellman</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch05-contractions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Contractions et point fixe</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch06-iteration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Itération sur la valeur</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapitres/ch07-stochastique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cas stochastique</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Références</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-cv" id="toc-ouverture-cv" class="nav-link active" data-scroll-target="#ouverture-cv">Le problème : quatre-vingt-dix gâteaux</a></li>
+  <li><a href="#sec-cv-jours" id="toc-sec-cv-jours" class="nav-link" data-scroll-target="#sec-cv-jours"><span class="header-section-number">1.1</span> Trois jours, trois nombres</a>
+  <ul class="collapse">
+  <li><a href="#déplacer-un-gâteau" id="toc-déplacer-un-gâteau" class="nav-link" data-scroll-target="#déplacer-un-gâteau"><span class="header-section-number">1.1.1</span> Déplacer un gâteau</a></li>
+  </ul></li>
+  <li><a href="#sec-cv-euler" id="toc-sec-cv-euler" class="nav-link" data-scroll-target="#sec-cv-euler"><span class="header-section-number">1.2</span> Toute une ligne</a>
+  <ul class="collapse">
+  <li><a href="#pousser-un-chemin" id="toc-pousser-un-chemin" class="nav-link" data-scroll-target="#pousser-un-chemin"><span class="header-section-number">1.2.1</span> Pousser un chemin</a></li>
+  </ul></li>
+  <li><a href="#sec-cv-convexe" id="toc-sec-cv-convexe" class="nav-link" data-scroll-target="#sec-cv-convexe"><span class="header-section-number">1.3</span> Quand croire l’équation</a>
+  <ul class="collapse">
+  <li><a href="#une-équation-peut-mentir" id="toc-une-équation-peut-mentir" class="nav-link" data-scroll-target="#une-équation-peut-mentir"><span class="header-section-number">1.3.1</span> Une équation peut mentir</a></li>
+  </ul></li>
+  <li><a href="#sec-cv-fin" id="toc-sec-cv-fin" class="nav-link" data-scroll-target="#sec-cv-fin"><span class="header-section-number">1.4</span> Quand la fin est libre</a>
+  <ul class="collapse">
+  <li><a href="#le-prix-du-dernier-gâteau" id="toc-le-prix-du-dernier-gâteau" class="nav-link" data-scroll-target="#le-prix-du-dernier-gâteau"><span class="header-section-number">1.4.1</span> Le prix du dernier gâteau</a></li>
+  </ul></li>
+  <li><a href="#sec-cv-impatience" id="toc-sec-cv-impatience" class="nav-link" data-scroll-target="#sec-cv-impatience"><span class="header-section-number">1.5</span> Manger un trésor</a>
+  <ul class="collapse">
+  <li><a href="#le-champ-de-da-arezki" id="toc-le-champ-de-da-arezki" class="nav-link" data-scroll-target="#le-champ-de-da-arezki"><span class="header-section-number">1.5.1</span> Le champ de Da Arezki</a></li>
+  </ul></li>
+  <li><a href="#sec-cv-algerie" id="toc-sec-cv-algerie" class="nav-link" data-scroll-target="#sec-cv-algerie"><span class="header-section-number">1.6</span> Application : huit ans de dollars</a>
+  <ul class="collapse">
+  <li><a href="#le-chemin-que-lalgérie-a-suivi" id="toc-le-chemin-que-lalgérie-a-suivi" class="nav-link" data-scroll-target="#le-chemin-que-lalgérie-a-suivi"><span class="header-section-number">1.6.1</span> Le chemin que l’Algérie a suivi</a></li>
+  <li><a href="#pressé-ou-surpris" id="toc-pressé-ou-surpris" class="nav-link" data-scroll-target="#pressé-ou-surpris"><span class="header-section-number">1.6.2</span> Pressé, ou surpris ?</a></li>
+  </ul></li>
+  <li><a href="#sec-cv-code" id="toc-sec-cv-code" class="nav-link" data-scroll-target="#sec-cv-code"><span class="header-section-number">1.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">1.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">1.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-cv-synthese" id="toc-sec-cv-synthese" class="nav-link" data-scroll-target="#sec-cv-synthese"><span class="header-section-number">1.8</span> Synthèse</a></li>
+  <li><a href="#sec-cv-questions" id="toc-sec-cv-questions" class="nav-link" data-scroll-target="#sec-cv-questions"><span class="header-section-number">1.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-cv-exercices" id="toc-sec-cv-exercices" class="nav-link" data-scroll-target="#sec-cv-exercices"><span class="header-section-number">1.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">1.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">1.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">1.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<div class="bandeau">
+  <a class="retour" href="../../../index.html">Bibliothèque de macroéconomie</a>
+  <a href="../../../volumes/q2.html">Fiche du volume et PDF</a>
+  <a href="../../../modeles.html">Manipuler les modèles</a>
+</div>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-cv" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Calcul des variations</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="epigraphe">
+<p>« Un point, on le compare à ses voisins. Un chemin aussi : il suffit de savoir qui sont ses voisins. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-cv" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-cv">Le problème : quatre-vingt-dix gâteaux</h2>
+<p>Sofiane se marie dans trois jours. Il lui faut quatre-vingt-dix gâteaux au miel. Yamina a dit oui.</p>
+<p>« Trente par jour, dit le neveu. C’est simple. »</p>
+<p>« Trop tôt, dit Karim. Les gâteaux d’aujourd’hui vont dormir deux nuits chez toi. Il faut les couvrir, les garder au frais, chasser les enfants. Fais tout le dernier jour. »</p>
+<p>« Quatre-vingt-dix en un jour ? dit Yamina. Je serai morte avant le mariage. »</p>
+<p>Chacun a un peu raison. Travailler vite fatigue. Travailler tôt encombre.</p>
+<p>Lila compte sur ses doigts. « Donc il ne faut pas chercher <strong>un</strong> nombre. Il en faut trois. »</p>
+<p>« Et si l’on compte les heures, dit Walid, il en faut soixante-douze. Et si l’on compte les minutes… »</p>
+<p>Lila arrête de compter. « Alors il ne faut pas chercher des nombres. Il faut chercher une <strong>ligne</strong>. »</p>
+<blockquote class="blockquote">
+<p><strong>Comment choisir tout un chemin, et pas seulement un point ?</strong></p>
+</blockquote>
+<p>La réponse courte : comme on choisit un point. On prend le chemin, on le pousse <strong>un tout petit peu</strong>, et l’on regarde si l’on y gagne. Au meilleur chemin, aucune petite poussée ne rapporte. Cette phrase devient une équation, celle d’Euler. Elle dit comment avancer, d’un instant au suivant. Mais elle ne dit pas tout : parfois elle ment, et il faut savoir quand la croire. À la fin, on regarde l’Algérie dépenser cent quarante-neuf milliards de dollars de réserves en huit ans, et l’on demande si c’était le bon chemin.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>La commande.</strong> <span class="math inline">\(90\)</span> gâteaux, à livrer dans <span class="math inline">\(3\)</span> jours. Aujourd’hui, Yamina en a <span class="math inline">\(0\)</span>.</p>
+<p><strong>La fatigue.</strong> Faire <span class="math inline">\(u\)</span> gâteaux dans une journée lui coûte <span class="math inline">\(u^2\)</span> dinars. Le dixième gâteau de la journée est plus dur que le premier.</p>
+<p><strong>La garde.</strong> Un gâteau déjà fait coûte <span class="math inline">\(20\)</span> dinars par nuit d’attente.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-cv-algerie" class="quarto-xref"><span>section 1.6</span></a> emploie ceux de l’Algérie, de 2014 à 2021.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> <em>Macroéconomie 3</em>, au chapitre 4, a démontré l’équation d’Euler pour Samia, qui choisit entre deux ou trois années. <em>Mathématiques du temps</em> a montré où va un système dont on connaît la règle. Ici, on ne connaît pas la règle : on la <strong>cherche</strong>. Et l’on choisit toutes les dates à la fois.</p>
+<p><strong>Les moyens du chapitre.</strong> Une dérivée, une intégrale, l’intégration par parties, et la phrase « une fonction convexe est au-dessus de ses tangentes ».</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-cv-carte" class="quarto-xref">figure&nbsp;<span>1.1</span></a> donne le plan.</p>
+<div id="fig-cv-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cv-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/84c933be66.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cv-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: Carte du chapitre. Des gâteaux de Yamina aux réserves de l’Algérie.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1696</span> <span class="lieu">Groningue</span>
+</div>
+<p>Jean Bernoulli lance un défi à toute l’Europe : quelle est la glissade la <strong>plus rapide</strong> entre deux points ? Ce n’est pas la ligne droite <span class="citation" data-cites="SussmannWillems1997">(<a href="../references.html#ref-SussmannWillems1997" role="doc-biblioref">Sussmann et Willems, 1997</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1744</span> <span class="lieu">Berlin</span>
+</div>
+<p>Leonhard Euler publie une méthode générale pour ce genre de question, à partir de dessins <span class="citation" data-cites="Fraser1994">(<a href="../references.html#ref-Fraser1994" role="doc-biblioref">Fraser, 1994</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1755</span> <span class="lieu">Turin</span>
+</div>
+<p>Joseph-Louis Lagrange, dix-neuf ans, écrit à Euler. Il fait la même chose sans aucun dessin <span class="citation" data-cites="MacTutorLagrange">(<a href="../references.html#ref-MacTutorLagrange" role="doc-biblioref">MacTutor, 2026a</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1924</span> <span class="lieu">Houston</span>
+</div>
+<p>Griffith Evans demande quel chemin de prix doit suivre un vendeur seul sur son marché. C’est l’un des premiers emplois en économie <span class="citation" data-cites="Evans1924">(<a href="../references.html#ref-Evans1924" role="doc-biblioref">Evans, 1924</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1931</span> <span class="lieu">Stanford</span>
+</div>
+<p>Harold Hotelling demande à quelle vitesse vider une mine <span class="citation" data-cites="Hotelling1931">(<a href="../references.html#ref-Hotelling1931" role="doc-biblioref">Hotelling, 1931</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-cv-jours" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-cv-jours"><span class="header-section-number">1.1</span> Trois jours, trois nombres</h2>
+<section id="déplacer-un-gâteau" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="déplacer-un-gâteau"><span class="header-section-number">1.1.1</span> Déplacer un gâteau</h3>
+<p>Yamina fait <span class="math inline">\(u_1\)</span> gâteaux le premier jour, <span class="math inline">\(u_2\)</span> le deuxième, <span class="math inline">\(u_3\)</span> le troisième. Les gâteaux du premier jour attendent deux nuits, ceux du deuxième une nuit. Elle paie <span class="math display">\[u_1^2 + u_2^2 + u_3^2 + 20 \times (2 u_1 + u_2) , \qquad \text{avec} \quad u_1 + u_2 + u_3 = 90 .\]</span></p>
+<p>Voici l’idée de tout le livre. On prend un plan, et l’on déplace <strong>un</strong> gâteau, du premier jour vers le deuxième. Le premier jour, on évite une fatigue de <span class="math inline">\(2 u_1\)</span>. On évite aussi une nuit de garde, <span class="math inline">\(20\)</span>. Le deuxième jour, on ajoute une fatigue de <span class="math inline">\(2 u_2\)</span>. Si le plan est le meilleur, on ne gagne rien, dans aucun sens : <span class="math display">\[2 u_2 = 2 u_1 + 20 .\]</span> Donc <span class="math inline">\(u_2 = u_1 + 10\)</span>. De même, <span class="math inline">\(u_3 = u_2 + 10\)</span>. Chaque jour, dix gâteaux de plus que la veille.</p>
+<div id="prp-cv-jours" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.1 (Un peu plus chaque jour)</strong></span> Il faut livrer <span class="math inline">\(B\)</span> après <span class="math inline">\(n\)</span> jours. Faire <span class="math inline">\(u\)</span> coûte <span class="math inline">\(a u^2\)</span>, avec <span class="math inline">\(a &gt; 0\)</span>. Garder un gâteau une nuit coûte <span class="math inline">\(b \geq 0\)</span>. Alors un seul plan coûte le moins : <span class="math display">\[u_k = \frac{B}{n} + \frac{b}{2a} \left( k - \frac{n + 1}{2} \right) , \qquad k = 1, \dots, n .\]</span> Il a un sens si <span class="math inline">\(u_1 \geq 0\)</span>, donc si <span class="math inline">\(\dfrac{b\,(n - 1)}{4a} \leq \dfrac{B}{n}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Un gâteau du jour <span class="math inline">\(k\)</span> attend <span class="math inline">\(n - k\)</span> nuits. Le plan coûte <span class="math inline">\(C(u) = \sum a u_k^2 + b \sum (n - k)\,u_k\)</span>. Prenons un <strong>autre</strong> plan, <span class="math inline">\(u + v\)</span>. Comme il livre aussi <span class="math inline">\(B\)</span>, on a <span class="math inline">\(\sum v_k = 0\)</span>. Alors <span class="math display">\[C(u + v) - C(u) = \sum_k \bigl[ 2a u_k + b\,(n - k) \bigr] v_k + a \sum_k v_k^2 .\]</span> Avec la formule, <span class="math inline">\(u_{k+1} - u_k = b/2a\)</span> : le crochet a la <strong>même</strong> valeur tous les jours. Sa somme avec les <span class="math inline">\(v_k\)</span> est donc nulle. Il reste <span class="math inline">\(a \sum v_k^2\)</span>, qui est positif dès que le plan change. Enfin, la somme des <span class="math inline">\(u_k\)</span> vaut <span class="math inline">\(B\)</span>, car les <span class="math inline">\(k - \frac{n+1}{2}\)</span> s’annulent deux par deux.</p>
+</div>
+<div id="exm-cv-jours" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.1 (Trois conseils)</strong></span> (Le fil rouge.) Comparer trois plans : celui du neveu, <span class="math inline">\(30\)</span> par jour ; celui de Karim, tout le dernier jour ; celui de la proposition.</p>
+</div>
+<p><strong>Résolution.</strong> Le neveu : <span class="math inline">\(3 \times 900 + 20 \times (60 + 30) = 4\,500\)</span>. Karim : <span class="math inline">\(90^2 = 8\,100\)</span>. La proposition : <span class="math inline">\(b/2a = 10\)</span>, donc <span class="math inline">\(20\)</span>, <span class="math inline">\(30\)</span> et <span class="math inline">\(40\)</span>. Coût : <span class="math inline">\(400 + 900 + 1\,600 + 20 \times (40 + 30) = 4\,300\)</span>.</p>
+<p><strong>Résultat.</strong> Ni égal, ni au dernier moment : un peu plus <strong>chaque jour</strong>. La différence avec le neveu est petite, <span class="math inline">\(200\)</span> dinars. C’est le <span class="math inline">\(a \sum v_k^2\)</span> de la preuve : <span class="math inline">\(10^2 + 0 + 10^2\)</span>. Près du meilleur plan, une erreur coûte peu. Loin de lui, elle coûte cher : Karim perd <span class="math inline">\(3\,800\)</span>.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Le même poids partout.</strong> Au meilleur plan, un gâteau de plus coûte autant le premier jour, le deuxième ou le troisième, tout compris. S’il coûtait moins un jour, on y déplacerait du travail. C’est la seule idée. Le reste du chapitre la dit avec des dérivées.</p>
+</div>
+</section>
+</section>
+<section id="sec-cv-euler" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-cv-euler"><span class="header-section-number">1.2</span> Toute une ligne</h2>
+<section id="pousser-un-chemin" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="pousser-un-chemin"><span class="header-section-number">1.2.1</span> Pousser un chemin</h3>
+<p>Coupons le jour en heures, puis en minutes. À la limite, le plan devient une fonction : <span class="math inline">\(x(t)\)</span>, le nombre de gâteaux déjà faits au temps <span class="math inline">\(t\)</span>. Sa vitesse, <span class="math inline">\(x'(t)\)</span>, est le travail du moment. Yamina paie, à chaque instant, <span class="math inline">\(x'(t)^2\)</span> de fatigue et <span class="math inline">\(20\,x(t)\)</span> de garde. En tout : <span class="math display">\[J(x) = \int_0^3 \bigl( x'(t)^2 + 20\,x(t) \bigr)\,dt , \qquad x(0) = 0 , \quad x(3) = 90 .\]</span> À <strong>chaque chemin</strong>, <span class="math inline">\(J\)</span> donne <strong>un nombre</strong>. On appelle cela une <strong>fonctionnelle</strong>.</p>
+<p>On ne peut pas dériver « par rapport à un chemin ». Mais on peut tricher. On choisit une petite bosse <span class="math inline">\(h(t)\)</span>, nulle au départ et à l’arrivée. On pousse le chemin : <span class="math inline">\(x + \varepsilon h\)</span>. Tout dépend maintenant d’un seul nombre, <span class="math inline">\(\varepsilon\)</span>. Et cela, on sait le dériver.</p>
+<div id="thm-cv-euler" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 1.1 (L’équation d’Euler)</strong></span> Soit <span class="math inline">\(F(t, x, v)\)</span> une fonction deux fois dérivable, de dérivées continues. On cherche la fonction <span class="math inline">\(x\)</span> qui rend <span class="math display">\[J(x) = \int_0^T F\bigl(t, x(t), x'(t)\bigr)\,dt\]</span> la plus petite, avec <span class="math inline">\(x(0)\)</span> et <span class="math inline">\(x(T)\)</span> donnés. Si <span class="math inline">\(x\)</span> est la meilleure, et si elle est deux fois dérivable, à dérivées continues, alors à chaque instant <span class="math display">\[\frac{\partial F}{\partial x} \;=\; \frac{d}{dt}\,\frac{\partial F}{\partial v} .\]</span> La même équation vaut pour la plus grande.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On écrit <span class="math inline">\(F_x\)</span> et <span class="math inline">\(F_v\)</span> pour les deux dérivées, prises le long du chemin.</p>
+<p><strong>La poussée.</strong> Soit <span class="math inline">\(h\)</span> une bosse, avec <span class="math inline">\(h(0) = h(T) = 0\)</span>. La fonction <span class="math inline">\(\varphi(\varepsilon) = J(x + \varepsilon h)\)</span> est la plus petite en <span class="math inline">\(\varepsilon = 0\)</span>, donc <span class="math inline">\(\varphi'(0) = 0\)</span>. On dérive sous l’intégrale : <span class="math display">\[\int_0^T \bigl( F_x\,h + F_v\,h' \bigr)\,dt = 0 .\]</span></p>
+<p><strong>Par parties.</strong> Le second terme vaut <span class="math inline">\(\bigl[ F_v\,h \bigr]_0^T - \int_0^T \frac{d}{dt}(F_v)\,h\,dt\)</span>. Le crochet est nul, car <span class="math inline">\(h\)</span> est nulle aux deux bouts. Donc <span class="math display">\[\int_0^T \Bigl( F_x - \frac{d}{dt} F_v \Bigr)\,h\,dt = 0 \qquad \text{pour toute bosse } h .\]</span></p>
+<p><strong>La bosse bien placée.</strong> Appelons <span class="math inline">\(G(t)\)</span> la parenthèse. Si <span class="math inline">\(G(t_0) &gt; 0\)</span> quelque part, alors <span class="math inline">\(G &gt; 0\)</span> autour de <span class="math inline">\(t_0\)</span>, car elle est continue. On choisit une bosse positive là, et nulle ailleurs. L’intégrale serait positive. C’est impossible. De même si <span class="math inline">\(G(t_0) &lt; 0\)</span>. Donc <span class="math inline">\(G = 0\)</span> partout.</p>
+</div>
+<div id="exm-cv-euler" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.2 (La ligne de Yamina)</strong></span> (Le fil rouge.) Écrire l’équation d’Euler pour <span class="math inline">\(F = x'^2 + 20\,x\)</span>. La résoudre. Combien de gâteaux après un jour ? deux jours ? À quelle vitesse travaille-t-elle au début, et à la fin ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(F_x = 20\)</span> et <span class="math inline">\(F_v = 2x'\)</span>. L’équation dit <span class="math inline">\(20 = 2x''\)</span>, donc <span class="math inline">\(x'' = 10\)</span>. On intègre deux fois : <span class="math inline">\(x(t) = 5t^2 + kt\)</span>. L’arrivée donne <span class="math inline">\(45 + 3k = 90\)</span>, donc <span class="math inline">\(k = 15\)</span> : <span class="math display">\[x(t) = 5t^2 + 15\,t , \qquad x'(t) = 15 + 10\,t .\]</span> Après un jour : <span class="math inline">\(20\)</span>. Après deux : <span class="math inline">\(20 + 30 = 50\)</span>. Vitesse : <span class="math inline">\(15\)</span> au début, <span class="math inline">\(45\)</span> à la fin.</p>
+<p><strong>Résultat.</strong> On retrouve exactement <span class="math inline">\(20\)</span>, <span class="math inline">\(30\)</span> et <span class="math inline">\(40\)</span>. La ligne passe par les trois points trouvés à la main. L’équation d’Euler n’est donc pas une idée nouvelle. C’est « déplacer un gâteau d’un jour au suivant », quand le suivant est <strong>tout de suite après</strong>. Le terme <span class="math inline">\(F_x\)</span> est ce que coûte d’attendre un instant de plus. Le terme <span class="math inline">\(\frac{d}{dt} F_v\)</span> est de combien l’effort devient plus dur en un instant. Au meilleur chemin, les deux se compensent.</p>
+<div id="fig-cv-chemins" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cv-chemins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/dd625b0c85.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cv-chemins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: Trois chemins du même point au même point. En pointillé : le meilleur chemin, un peu poussé.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-cv-convexe" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-cv-convexe"><span class="header-section-number">1.3</span> Quand croire l’équation</h2>
+<section id="une-équation-peut-mentir" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="une-équation-peut-mentir"><span class="header-section-number">1.3.1</span> Une équation peut mentir</h3>
+<p>L’équation d’Euler est une condition <strong>nécessaire</strong> : le meilleur chemin la vérifie. Mais un mauvais chemin peut la vérifier aussi. En haut d’une colline, la pente est nulle, comme au fond d’une vallée.</p>
+<p>Pour une fonction ordinaire, on connaît la parade : si elle est <strong>convexe</strong>, en forme de bol, la pente nulle ne peut être qu’au fond. C’est vrai ici aussi.</p>
+<div id="thm-cv-convexe" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 1.2 (Le bol)</strong></span> On suppose que, pour chaque <span class="math inline">\(t\)</span>, la fonction <span class="math inline">\(F(t, x, v)\)</span> est convexe en <span class="math inline">\((x, v)\)</span>. Alors tout chemin qui vérifie l’équation d’Euler, et qui relie les deux points donnés, est le <strong>meilleur</strong> de tous. Si de plus <span class="math inline">\(F\)</span> est strictement convexe en <span class="math inline">\((x, v)\)</span>, ou si <span class="math inline">\(F(t, x, v) = f(t, v) + g(t, x)\)</span> avec <span class="math inline">\(f\)</span> strictement convexe en <span class="math inline">\(v\)</span> et <span class="math inline">\(g\)</span> convexe en <span class="math inline">\(x\)</span>, il n’y en a qu’un.</p>
+<p>Pour un <strong>plus grand</strong>, on remplace convexe par concave.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Soit <span class="math inline">\(x\)</span> un chemin qui vérifie l’équation, et <span class="math inline">\(y\)</span> un autre chemin entre les mêmes points. On pose <span class="math inline">\(h = y - x\)</span>, nul aux deux bouts. Une fonction convexe est au-dessus de ses tangentes : <span class="math display">\[F(t, y, y') \;\geq\; F(t, x, x') + F_x\,h + F_v\,h' .\]</span> On intègre. Par parties, comme avant, <span class="math inline">\(\int (F_x h + F_v h') = \int \bigl( F_x - \frac{d}{dt} F_v \bigr) h = 0\)</span>. Il reste <span class="math inline">\(J(y) \geq J(x)\)</span>. Dans les deux cas stricts, l’inégalité est stricte dès que <span class="math inline">\(y' \neq x'\)</span> quelque part. Or si <span class="math inline">\(y' = x'\)</span> partout, alors <span class="math inline">\(y = x\)</span>, car ils partent du même point.</p>
+</div>
+<div id="exm-cv-ecart" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.3 (Le prix d’une erreur)</strong></span> (Le fil rouge.) <span class="math inline">\(F = x'^2 + 20\,x\)</span> est-elle convexe ? De combien le chemin du neveu, <span class="math inline">\(30\,t\)</span>, est-il plus cher que celui de Yamina ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(x'^2\)</span> est strictement convexe, et <span class="math inline">\(20\,x\)</span> est une droite. Le chemin de Yamina est donc le meilleur, et le seul. L’écart est <span class="math inline">\(h = 30t - 5t^2 - 15t = 15t - 5t^2\)</span>. Le terme <span class="math inline">\(20 x\)</span> étant une droite, tout le surcoût vient du carré : <span class="math display">\[J(x + h) - J(x) = \int_0^3 h'^2\,dt = \int_0^3 (15 - 10t)^2\,dt = 675 - 1\,350 + 900 = 225 .\]</span></p>
+<p><strong>Résultat.</strong> Le meilleur chemin coûte <span class="math inline">\(5\,175\)</span>, le neveu <span class="math inline">\(5\,400\)</span>. L’erreur coûte <span class="math inline">\(4\,\%\)</span>. Comme avec les trois nombres, elle dépend du <strong>carré</strong> de l’écart : deux fois plus loin, quatre fois plus cher.</p>
+<div id="exm-cv-musique" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.4 (La musique du mariage)</strong></span> Le musicien de Sofiane choisit le volume <span class="math inline">\(x(t)\)</span> pendant <span class="math inline">\(T\)</span> heures, de <span class="math inline">\(0\)</span> au début à <span class="math inline">\(0\)</span> à la fin. Changer de volume le fatigue : <span class="math inline">\(x'^2\)</span>. Mais plus c’est fort, plus on lui donne : <span class="math inline">\(x^2\)</span>. Il rend petit <span class="math inline">\(J = \int_0^T (x'^2 - x^2)\,dt\)</span>. Vérifier que le silence, <span class="math inline">\(x = 0\)</span>, suit l’équation d’Euler. Est-ce le meilleur choix si <span class="math inline">\(T = 4\)</span> ? On essaiera <span class="math inline">\(h(t) = \sin (\pi t/T)\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(F_x = -2x\)</span> et <span class="math inline">\(F_v = 2x'\)</span>, donc <span class="math inline">\(x'' = -x\)</span>. Le silence convient. Avec la bosse : <span class="math inline">\(\int_0^T h'^2 = \frac{\pi^2}{T^2} \cdot \frac{T}{2}\)</span> et <span class="math inline">\(\int_0^T h^2 = \frac{T}{2}\)</span>. Donc <span class="math display">\[J(h) = \frac{T}{2} \left( \frac{\pi^2}{T^2} - 1 \right) = 2 \times (0{,}617 - 1) = -0{,}77 .\]</span></p>
+<p><strong>Résultat.</strong> Le silence donne <span class="math inline">\(0\)</span>. La bosse donne <strong>moins</strong>. Et une bosse dix fois plus haute donne <span class="math inline">\(-77\)</span>. Il n’y a pas de meilleur chemin du tout, et l’équation n’a rien dit. Ici, <span class="math inline">\(-x^2\)</span> n’est pas un bol : c’est une colline. Pour une soirée courte, <span class="math inline">\(T &lt; \pi\)</span>, le silence gagne contre cette bosse. Au-delà, il perd.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+LE
+</div>
+<div class="p-nom">
+Leonhard Euler
+</div>
+<div class="p-dates">
+1707–1783
+</div>
+<div class="p-lieux">
+Bâle, Saint-Pétersbourg, Berlin
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Le fils du pasteur.</strong> Son père veut en faire un pasteur. Jean Bernoulli, celui du défi de 1696, lui conseille des livres et répond à ses questions. Puis il convainc le père.</p>
+<p><strong>Trois villes.</strong> Euler part pour Saint-Pétersbourg à vingt ans. Il passe vingt-cinq ans à Berlin, puis retourne en Russie en 1766. Il a treize enfants. Cinq seulement survivent à la petite enfance.</p>
+<p><strong>Les yeux.</strong> Il perd un œil vers trente ans. Peu après son retour en Russie, il ne voit presque plus. Il continue. Il calcule de tête, et il dicte. Près de la moitié de son œuvre date de ces années-là.</p>
+<p><strong>La lettre.</strong> En 1755, un inconnu de dix-neuf ans lui écrit de Turin. Lagrange a trouvé plus simple que lui. Euler lui répond aussitôt, impressionné. C’est lui qui donnera à la méthode du jeune homme le nom de <strong>calcul des variations</strong>.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="MacTutorEuler">MacTutor (<a href="../references.html#ref-MacTutorEuler" role="doc-biblioref">2026b</a>)</span>, <span class="citation" data-cites="MacTutorLagrange">MacTutor (<a href="../references.html#ref-MacTutorLagrange" role="doc-biblioref">2026a</a>)</span> et <span class="citation" data-cites="Fraser1994">Fraser (<a href="../references.html#ref-Fraser1994" role="doc-biblioref">1994</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-cv-fin" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-cv-fin"><span class="header-section-number">1.4</span> Quand la fin est libre</h2>
+<section id="le-prix-du-dernier-gâteau" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="le-prix-du-dernier-gâteau"><span class="header-section-number">1.4.1</span> Le prix du dernier gâteau</h3>
+<p>Sofiane change d’avis. « Fais-en autant que tu veux. J’en achète chacun à un prix fixe. » Le point d’arrivée n’est plus donné. Yamina le choisit.</p>
+<p>Il manque alors une équation. L’équation d’Euler dit comment avancer, mais le chemin a deux constantes, et l’on n’a plus que le départ. Il faut une condition à la <strong>fin</strong>.</p>
+<div id="prp-cv-fin" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.2 (La condition du dernier jour)</strong></span> On garde les hypothèses du <a href="#thm-cv-euler" class="quarto-xref">théorème&nbsp;<span>1.1</span></a>.</p>
+<ol type="1">
+<li>Le départ <span class="math inline">\(x(0)\)</span> est donné, l’arrivée est libre, et arriver en <span class="math inline">\(x(T)\)</span> rapporte <span class="math inline">\(\psi\bigl(x(T)\bigr)\)</span>. Le meilleur chemin pour <span class="math inline">\(J(x) - \psi\bigl(x(T)\bigr)\)</span> vérifie l’équation d’Euler, et de plus <span class="math display">\[F_v \;=\; \psi'\bigl(x(T)\bigr) \qquad \text{en}\;\; t = T .\]</span></li>
+<li>L’arrivée <span class="math inline">\(B\)</span> est imposée. Soit <span class="math inline">\(V(B)\)</span> le coût du meilleur chemin. S’il dépend de <span class="math inline">\(B\)</span> de façon dérivable, alors <span class="math display">\[V'(B) = F_v \qquad \text{en}\;\; t = T .\]</span></li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Le premier point.</strong> On pousse le chemin avec un <span class="math inline">\(h\)</span> nul au départ, mais libre à la fin. La dérivée de <span class="math inline">\(J(x + \varepsilon h) - \psi\bigl(x(T) + \varepsilon h(T)\bigr)\)</span> est nulle en <span class="math inline">\(\varepsilon = 0\)</span>. Après l’intégration par parties, il reste cette fois le bout du crochet : <span class="math display">\[\int_0^T \Bigl( F_x - \frac{d}{dt} F_v \Bigr) h\,dt + \Bigl[ F_v - \psi'\bigl(x(T)\bigr) \Bigr]\,h(T) = 0 .\]</span> Les poussées avec <span class="math inline">\(h(T) = 0\)</span> donnent l’équation d’Euler. L’intégrale est donc nulle. On prend ensuite <span class="math inline">\(h(T) = 1\)</span> : le second crochet est nul.</p>
+<p><strong>Le second point.</strong> Quand <span class="math inline">\(B\)</span> change, le meilleur chemin change de <span class="math inline">\(h = \partial x/\partial B\)</span>, avec <span class="math inline">\(h(0) = 0\)</span> et <span class="math inline">\(h(T) = 1\)</span>. Le même calcul donne <span class="math inline">\(V'(B) = 0 + F_v \times 1\)</span>.</p>
+</div>
+<div id="exm-cv-fin" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.5 (Cent dinars pièce)</strong></span> (Le fil rouge.) Pour la commande de <span class="math inline">\(90\)</span>, combien coûte le dernier gâteau ? Si Sofiane paie <span class="math inline">\(100\)</span> dinars pièce, combien Yamina en fera-t-elle ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(F_v = 2x'(3) = 2 \times 45 = 90\)</span> dinars. À <span class="math inline">\(100\)</span> dinars : <span class="math inline">\(2x'(3) = 100\)</span>, donc <span class="math inline">\(x'(3) = 50\)</span>. Comme <span class="math inline">\(x' = 10t + k\)</span>, on a <span class="math inline">\(k = 20\)</span>, et <span class="math inline">\(x(3) = 45 + 60 = 105\)</span>.</p>
+<p><strong>Résultat.</strong> Le dernier gâteau coûte <span class="math inline">\(90\)</span> dinars. À <span class="math inline">\(100\)</span>, elle en fait <span class="math inline">\(15\)</span> de plus, jusqu’à ce que le dernier coûte <strong>exactement</strong> <span class="math inline">\(100\)</span>. On peut vérifier la formule autrement. Le coût du meilleur chemin est <span class="math inline">\(V(B) = \frac{B^2}{3} + 30 B - 225\)</span>, donc <span class="math inline">\(V'(90) = 60 + 30 = 90\)</span>. Le nombre <span class="math inline">\(F_v\)</span> est donc un <strong>prix</strong> : ce que vaut une unité de plus, à cet instant. Au chapitre 2, ce prix deviendra le personnage principal.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Et si le reste ne vaut rien ?</strong> Si <span class="math inline">\(\psi = 0\)</span>, la condition est <span class="math inline">\(F_v = 0\)</span> : à la fin, une unité de plus ne doit plus rien valoir ni rien coûter. Celui qui ferme sa boutique ce soir ne laisse pas sur l’étagère un pain qu’il aurait pu manger avec plaisir. Cela paraît évident quand il y a une fin. Quand il n’y en a <strong>pas</strong>, c’est beaucoup plus délicat. Ce sera le chapitre 3.</p>
+</div>
+</section>
+</section>
+<section id="sec-cv-impatience" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-cv-impatience"><span class="header-section-number">1.5</span> Manger un trésor</h2>
+<section id="le-champ-de-da-arezki" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="le-champ-de-da-arezki"><span class="header-section-number">1.5.1</span> Le champ de Da Arezki</h3>
+<p>Da Arezki a vendu son champ. Il en a tiré <span class="math inline">\(600\)</span> milliers de dinars. Il veut les dépenser en dix ans. L’argent dort dans une boîte : il ne rapporte rien. Combien dépenser la première année ?</p>
+<p>« Soixante », dit Lila. Peut-être. Mais il est vieux, et pressé.</p>
+<p>On note <span class="math inline">\(c(t)\)</span> ce qu’il dépense, et <span class="math inline">\(u(c)\)</span> le plaisir qu’il en tire. Un plaisir lointain compte moins : il le réduit de <span class="math inline">\(\rho\)</span> (rhô) par an. C’est son <strong>impatience</strong>. On note <span class="math inline">\(r\)</span> ce que rapporte l’argent. Enfin, <span class="math inline">\(\theta\)</span> (thêta) dit combien il déteste les écarts : si <span class="math inline">\(c\)</span> monte de <span class="math inline">\(1\,\%\)</span>, le plaisir du dernier dinar baisse de <span class="math inline">\(\theta\,\%\)</span>.</p>
+<div id="prp-cv-impatience" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.3 (La pente de l’impatience)</strong></span> On choisit <span class="math inline">\(c(t) &gt; 0\)</span> pour rendre <span class="math inline">\(\int_0^T e^{-\rho t} u\bigl(c(t)\bigr) dt\)</span> la plus grande, avec <span class="math inline">\(W' = rW - c\)</span>, un départ <span class="math inline">\(W(0) = W_0\)</span> et une fin <span class="math inline">\(W(T) = W_T\)</span>. On suppose <span class="math inline">\(u' &gt; 0\)</span> et <span class="math inline">\(u'' &lt; 0\)</span>. Alors le meilleur chemin est celui qui vérifie <span class="math display">\[\frac{c'(t)}{c(t)} = \frac{r - \rho}{\theta} , \qquad \text{où} \quad \theta = -\frac{c\,u''(c)}{u'(c)} .\]</span> Si <span class="math inline">\(\theta\)</span> est constant, la dépense change au rythme <span class="math inline">\(g = (r - \rho)/\theta\)</span>, et elle commence, si <span class="math inline">\(m = r - g \neq 0\)</span>, à <span class="math display">\[c(0) = \bigl( W_0 - e^{-rT} W_T \bigr)\,\frac{m}{1 - e^{-mT}} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Une seule inconnue.</strong> On remplace <span class="math inline">\(c\)</span> par <span class="math inline">\(rW - W'\)</span>. On cherche le chemin <span class="math inline">\(W\)</span>, avec <span class="math inline">\(F(t, W, v) = e^{-\rho t}\,u(rW - v)\)</span>. Cette fonction est concave en <span class="math inline">\((W, v)\)</span>, car <span class="math inline">\(u\)</span> l’est et <span class="math inline">\(rW - v\)</span> est une droite. Par le <a href="#thm-cv-convexe" class="quarto-xref">théorème&nbsp;<span>1.2</span></a>, il <strong>suffit</strong> de suivre l’équation d’Euler.</p>
+<p><strong>L’équation.</strong> <span class="math inline">\(F_W = r\,e^{-\rho t} u'(c)\)</span> et <span class="math inline">\(F_v = -e^{-\rho t} u'(c)\)</span>. L’équation <span class="math inline">\(F_W = \frac{d}{dt} F_v\)</span> s’écrit <span class="math display">\[r\,u'(c) = \rho\,u'(c) - u''(c)\,c' , \qquad \text{donc} \qquad -\frac{u''(c)}{u'(c)}\,c' = r - \rho .\]</span> On divise par <span class="math inline">\(\theta = -c\,u''/u'\)</span> : c’est la formule.</p>
+<p><strong>Le départ.</strong> Tout ce qui est dépensé, compté en dinars d’aujourd’hui, vaut <span class="math inline">\(W_0 - e^{-rT} W_T\)</span>. Or <span class="math inline">\(\int_0^T e^{-rt} c(0)\,e^{gt}\,dt = c(0)\,\frac{1 - e^{-mT}}{m}\)</span>.</p>
+</div>
+<div id="exm-cv-arezki" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.6 (Trois vieux messieurs)</strong></span> <span class="math inline">\(W_0 = 600\)</span>, <span class="math inline">\(W_T = 0\)</span>, <span class="math inline">\(T = 10\)</span> et <span class="math inline">\(r = 0\)</span>. Que dépense Da Arezki au début, et à la fin, s’il est patient (<span class="math inline">\(\rho = 0\)</span>) ? S’il est pressé (<span class="math inline">\(\rho = 10\,\%\)</span>, <span class="math inline">\(\theta = 1\)</span>) ? S’il est pressé, mais qu’il a connu la faim (<span class="math inline">\(\rho = 10\,\%\)</span>, <span class="math inline">\(\theta = 2\)</span>) ?</p>
+</div>
+<p><strong>Résolution.</strong> Patient : <span class="math inline">\(g = 0\)</span>, donc <span class="math inline">\(60\)</span> par an, du début à la fin. Pressé : <span class="math inline">\(g = -10\,\%\)</span> et <span class="math inline">\(m = 0{,}1\)</span>. <span class="math inline">\(c(0) = 600 \times 0{,}1/(1 - e^{-1}) = 60/0{,}632 = 94{,}9\)</span>. Dix ans plus tard : <span class="math inline">\(94{,}9 \times e^{-1} = 34{,}9\)</span>. Avec <span class="math inline">\(\theta = 2\)</span> : <span class="math inline">\(g = -5\,\%\)</span>, <span class="math inline">\(c(0) = 30/0{,}393 = 76{,}2\)</span>, puis <span class="math inline">\(46{,}2\)</span>.</p>
+<p><strong>Résultat.</strong> L’impatience donne la <strong>pente</strong>. La somme disponible donne le <strong>niveau</strong>. Et la peur de manquer, <span class="math inline">\(\theta\)</span>, aplatit le chemin. Le troisième monsieur est aussi pressé que le deuxième. Mais il sait ce que c’est qu’une mauvaise année, et il s’en garde plus.</p>
+<p>Avec un intérêt <span class="math inline">\(r\)</span> égal à l’impatience <span class="math inline">\(\rho\)</span>, la dépense ne bouge plus. L’intérêt pousse à attendre. L’impatience pousse à finir. L’équation d’Euler est leur match.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Celui qui fait le plan n’est pas celui qui le suit
+</div>
+<p><strong>Le doute.</strong> La formule suppose que Da Arezki fait son plan le premier jour, puis obéit pendant dix ans. Robert Strotz pose la question en 1955 : et s’il change d’avis <span class="citation" data-cites="Strotz1955">(<a href="../references.html#ref-Strotz1955" role="doc-biblioref">Strotz, 1955</a>)</span> ?</p>
+<p><strong>Un calcul.</strong> Il a <span class="math inline">\(600\)</span> pour trois ans, avec <span class="math inline">\(u = \ln c\)</span>. Aujourd’hui compte <span class="math inline">\(1\)</span>, et chaque année future compte <span class="math inline">\(\frac12\)</span>. Son plan suit ces poids : <span class="math inline">\(300\)</span>, puis <span class="math inline">\(150\)</span>, puis <span class="math inline">\(150\)</span>. Un an passe. Il lui reste <span class="math inline">\(300\)</span>. Mais « aujourd’hui » s’est déplacé : il compte de nouveau <span class="math inline">\(1\)</span>, et l’année suivante <span class="math inline">\(\frac12\)</span>. Il refait son plan, et dépense <span class="math inline">\(200\)</span>. Il ne reste que <span class="math inline">\(100\)</span>.</p>
+<p><strong>Ce que cela dit.</strong> Il n’est pas bête. À chaque date, il choisit au mieux. Et pourtant, il ne suit jamais son plan. Seule une impatience <strong>régulière</strong>, le <span class="math inline">\(e^{-\rho t}\)</span> de la proposition, évite ce piège.</p>
+<p><strong>Le remède.</strong> S’attacher les mains : une boîte que l’on n’ouvre qu’une fois par an. <em>Budget et dette publique</em> en parle au chapitre 5, pour les États.</p>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Un chemin pour la planète
+</div>
+<p><strong>La question.</strong> Combien de carbone brûler, chaque année, jusqu’au siècle prochain ? C’est un chemin à choisir. William Nordhaus travaille dessus depuis les années 1970. Son modèle est celui de Da Arezki, avec des usines et un climat. En 2024, il en publie une nouvelle version avec Lint Barrage <span class="citation" data-cites="BarrageNordhaus2024">(<a href="../references.html#ref-BarrageNordhaus2024" role="doc-biblioref">Barrage et Nordhaus, 2024</a>)</span>.</p>
+<p><strong>Deux chemins.</strong> Si l’on continue comme aujourd’hui, le modèle prévoit <span class="math inline">\(3{,}6\)</span> degrés de plus en 2100. Sur son meilleur chemin, <span class="math inline">\(2{,}6\)</span>.</p>
+<p><strong>Le nombre qui commande tout.</strong> Ce que coûte une tonne de carbone émise en 2020 dépend du poids que l’on donne au futur. Avec un taux de <span class="math inline">\(5\,\%\)</span>, les auteurs trouvent <span class="math inline">\(32\)</span> dollars. Avec <span class="math inline">\(2\,\%\)</span> : <span class="math inline">\(176\)</span>. Avec <span class="math inline">\(1\,\%\)</span> : <span class="math inline">\(485\)</span>. Même climat, mêmes usines. Seule l’<strong>impatience</strong> a changé.</p>
+<p><strong>Ce qui n’est pas réglé.</strong> Aucun calcul ne dit combien vaut un enfant qui n’est pas né. L’équation d’Euler donne le chemin <strong>une fois</strong> ce choix fait. Elle ne le fait pas pour nous.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="BarrageNordhaus2024">Barrage et Nordhaus (<a href="../references.html#ref-BarrageNordhaus2024" role="doc-biblioref">2024</a>)</span>.</p>
+</div>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Trois erreurs à éviter
+</div>
+<p><strong>« Le même travail chaque jour, c’est toujours le mieux. »</strong> Seulement si attendre ne coûte rien et ne rapporte rien.</p>
+<p><strong>« L’équation d’Euler est vérifiée, donc c’est le meilleur chemin. »</strong> Il faut encore le bol : la convexité.</p>
+<p><strong>« Sa dépense baisse, donc il est impatient. »</strong> Ou bien il a eu une mauvaise surprise. L’équation suppose que l’on connaît la suite.</p>
+</div>
+</section>
+</section>
+<section id="sec-cv-algerie" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="sec-cv-algerie"><span class="header-section-number">1.6</span> Application : huit ans de dollars</h2>
+<section id="le-chemin-que-lalgérie-a-suivi" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="le-chemin-que-lalgérie-a-suivi"><span class="header-section-number">1.6.1</span> Le chemin que l’Algérie a suivi</h3>
+<p>À la fin de 2013, l’Algérie a <span class="math inline">\(194{,}7\)</span> milliards de dollars de réserves. En 2014, le pétrole tombe. À la fin de 2021, il en reste <span class="math inline">\(46{,}1\)</span>. Le pays a donc puisé <span class="math inline">\(148{,}7\)</span> milliards dans son trésor, en huit ans. C’est Da Arezki, en grand.</p>
+<p>Avec une différence : le pays <strong>gagne</strong> aussi des dollars, en vendant du pétrole et du gaz. Ce qu’il dépense dehors chaque année est la somme des deux : ce qu’il gagne, et ce qu’il puise.</p>
+<div id="tbl-cv-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,9,9,9,9,9,9,9,9]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cv-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.1: Les dollars de l’Algérie, dépensés au net des autres entrées et sorties. Ventes : exportations de biens, douanes <span class="citation" data-cites="BPME2017 BPME2022">(<a href="../references.html#ref-BPME2017" role="doc-biblioref">Ministère chargé de la PME, 2017</a>, <a href="../references.html#ref-BPME2022" role="doc-biblioref">2023</a>)</span>. Réserves hors or : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span>. Calculs de l’auteur
+</figcaption>
+<div aria-describedby="tbl-cv-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Milliards de dollars</th>
+<th style="text-align: right;">2014</th>
+<th style="text-align: right;">2015</th>
+<th style="text-align: right;">2016</th>
+<th style="text-align: right;">2017</th>
+<th style="text-align: right;">2018</th>
+<th style="text-align: right;">2019</th>
+<th style="text-align: right;">2020</th>
+<th style="text-align: right;">2021</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ventes à l’étranger</td>
+<td style="text-align: right;"><span class="math inline">\(62{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(41{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(35{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(23{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(39{,}3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Puisé dans les réserves</td>
+<td style="text-align: right;"><span class="math inline">\(15{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(17{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(14{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}8\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Dépensé</strong></td>
+<td style="text-align: right;"><span class="math inline">\(78{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(69{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(51{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(59{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(52{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(42{,}1\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="exm-cv-plat" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.7 (Le chemin plat)</strong></span> Supposons que le pays ait su, en 2014, tout ce qui allait venir. Il n’est pas pressé, et l’argent ne rapporte rien. Que dit la <a href="#prp-cv-impatience" class="quarto-xref">proposition&nbsp;<span>1.3</span></a> ? Combien aurait-il dépensé par an, avec le même trésor à la fin ? De combien fallait-il se serrer la ceinture dès 2014 ?</p>
+</div>
+<p><strong>Résolution.</strong> Avec <span class="math inline">\(r = \rho\)</span>, la dépense ne bouge pas. En tout, le pays a dépensé <span class="math inline">\(303{,}0 + 148{,}7 = 451{,}7\)</span> milliards. Par an : <span class="math inline">\(451{,}7/8 = 56{,}5\)</span>. En 2014, il a dépensé <span class="math inline">\(78{,}0\)</span>. Il fallait donc <span class="math inline">\(56{,}5/78{,}0 - 1 = -28\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Le chemin plat demande une coupe de plus d’un quart, <strong>tout de suite</strong>, quand le coffre est plein. Aucun ministre ne fait cela sans une très bonne raison. En échange, il n’y a plus de coupe ensuite : <span class="math inline">\(56{,}5\)</span> en 2020, au lieu de <span class="math inline">\(38{,}2\)</span>. À la fin de 2015, il serait resté <span class="math inline">\(179\)</span> milliards, et non <span class="math inline">\(145\)</span>.</p>
+<div id="fig-cv-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cv-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/08f18b2d22.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cv-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: Ce que l’Algérie a dépensé en dollars, et deux chemins de même somme. Bas de la barre : les ventes. Haut : ce qui vient des réserves. D’après le <a href="#tbl-cv-algerie" class="quarto-xref">tableau&nbsp;<span>1.1</span></a>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="pressé-ou-surpris" class="level3" data-number="1.6.2">
+<h3 data-number="1.6.2" class="anchored" data-anchor-id="pressé-ou-surpris"><span class="header-section-number">1.6.2</span> Pressé, ou surpris ?</h3>
+<div id="exm-cv-rho" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.8 (Lire une impatience)</strong></span> De 2014 à 2021, la dépense suit à peu près une pente de <span class="math inline">\(-9\,\%\)</span> par an. Si l’argent rapporte <span class="math inline">\(r = 2\,\%\)</span>, quelle impatience <span class="math inline">\(\rho\)</span> explique cette pente, pour <span class="math inline">\(\theta = 1\)</span> ? pour <span class="math inline">\(\theta = 2\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(g = (r - \rho)/\theta\)</span>, donc <span class="math inline">\(\rho = r - \theta g\)</span>. Avec <span class="math inline">\(\theta = 1\)</span> : <span class="math inline">\(2 + 9 = 11\,\%\)</span>. Avec <span class="math inline">\(\theta = 2\)</span> : <span class="math inline">\(2 + 18 = 20\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> Pour un pays, vingt pour cent est un nombre fou. Il voudrait dire qu’un repas dans quatre ans compte moins de la moitié d’un repas d’aujourd’hui. Il y a une autre lecture, plus simple. En 2014, personne ne savait que le pétrole resterait bas. Chaque année, on pouvait espérer qu’il remonte. Chaque année, il fallait couper un peu plus. Un pays <strong>patient</strong> mais <strong>surpris</strong> suit la même pente qu’un pays pressé. Avec nos huit nombres, on ne peut pas séparer les deux. Le hasard entrera au chapitre 7.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Combien a coûté le mauvais chemin ?
+</div>
+<p><strong>La mesure.</strong> Quelle dépense <strong>constante</strong> donnerait le même plaisir que les huit années réelles ? On compare avec <span class="math inline">\(56{,}5\)</span>.</p>
+<p><strong>Si les écarts font peu souffrir</strong> (<span class="math inline">\(\theta = 1\)</span>) : <span class="math inline">\(55{,}1\)</span>. La perte est de <span class="math inline">\(2\,\%\)</span>.</p>
+<p><strong>S’ils font souffrir</strong> (<span class="math inline">\(\theta = 5\)</span>) : <span class="math inline">\(50{,}0\)</span>. La perte est de <span class="math inline">\(12\,\%\)</span>, près de sept milliards par an.</p>
+<p><strong>La lecture.</strong> La perte dépend du carré des écarts, comme chez Yamina. Pour un pays qui importe des voitures, un chemin en pente est un petit ennui. Pour un pays qui importe son blé et ses médicaments, c’est grave. Tout dépend de ce que l’on coupe.</p>
+</div>
+<div id="exm-cv-reste" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 1.9 (Et maintenant ?)</strong></span> Il reste <span class="math inline">\(42{,}2\)</span> milliards en juillet 2026, contre <span class="math inline">\(52{,}5\)</span> à la fin de 2025 <span class="citation" data-cites="MaghrebBerkouk2026 WDI2026">(<a href="../references.html#ref-WDI2026" role="doc-biblioref">Banque mondiale, 2026</a>; <a href="../references.html#ref-MaghrebBerkouk2026" role="doc-biblioref">Maghreb Émergent, 2026</a>)</span>. On ne veut pas descendre sous <span class="math inline">\(20\)</span>. À ce rythme, combien de mois ? Et combien puiser par an pour tenir cinq ans ?</p>
+</div>
+<p><strong>Résolution.</strong> On a puisé <span class="math inline">\(10{,}3\)</span> en sept mois, soit <span class="math inline">\(1{,}46\)</span> par mois. Il reste <span class="math inline">\(22{,}2\)</span> à prendre : <span class="math inline">\(22{,}2/1{,}46 = 15\)</span> mois. Pour cinq ans : <span class="math inline">\(22{,}2/5 = 4{,}4\)</span> par an, au lieu de <span class="math inline">\(17{,}6\)</span>.</p>
+<p><strong>Résultat.</strong> Le chemin d’aujourd’hui s’arrête à l’automne 2027, si rien ne change. Le chemin plat demande de puiser quatre fois moins vite. Aucun des deux n’est une prévision. Le premier dit ce qui se passe si l’on continue tout droit. Le second dit combien il faudrait tourner.</p>
+<p><strong>Prudence.</strong> La valeur des réserves bouge aussi quand l’euro change de prix, sans que personne ne dépense rien : en 2015, une partie de la baisse vient de là. Le mot « dépensé » cache les services, les revenus partis à l’étranger, et l’argent envoyé par les familles. Le seuil de <span class="math inline">\(20\)</span> milliards est notre choix, pour l’exemple. Et notre règle, « le chemin plat », suppose que l’on connaît l’avenir. Elle ne juge pas ceux qui ont décidé sans le connaître.</p>
+</section>
+</section>
+<section id="sec-cv-code" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="sec-cv-code"><span class="header-section-number">1.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code essaie <strong>tous</strong> les plans de Yamina en trois jours, puis coupe les trois jours en trois mille morceaux. Il n’emploie jamais l’équation d’Euler. Le second relit les dollars de l’Algérie.</p>
+<section id="en-r" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">1.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># tous les plans en trois jours, sans aucune formule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">u1 =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">90</span>, <span class="at">u2 =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">90</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>P<span class="sc">$</span>u3 <span class="ot">&lt;-</span> <span class="dv">90</span> <span class="sc">-</span> P<span class="sc">$</span>u1 <span class="sc">-</span> P<span class="sc">$</span>u2</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> P[P<span class="sc">$</span>u3 <span class="sc">&gt;=</span> <span class="dv">0</span>, ]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>P<span class="sc">$</span>cout <span class="ot">&lt;-</span> <span class="fu">with</span>(P, u1<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> u2<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> u3<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">20</span> <span class="sc">*</span> (<span class="dv">2</span> <span class="sc">*</span> u1 <span class="sc">+</span> u2))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(P)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>P[<span class="fu">which.min</span>(P<span class="sc">$</span>cout), ]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4186
+     u1 u2 u3 cout
+2751 20 30 40 4300</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># la ligne : 3 000 petits pas, et l'on descend la pente du coût</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">3000</span>; d <span class="ot">&lt;-</span> <span class="dv">3</span> <span class="sc">/</span> n; t <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">:</span>n) <span class="sc">*</span> d</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>cout <span class="ot">&lt;-</span> <span class="cf">function</span>(v) <span class="fu">sum</span>(v<span class="sc">^</span><span class="dv">2</span>) <span class="sc">*</span> d <span class="sc">+</span> <span class="dv">20</span> <span class="sc">*</span> <span class="fu">sum</span>(<span class="fu">cumsum</span>(v) <span class="sc">*</span> d) <span class="sc">*</span> d</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">30</span>, n)                          <span class="co"># on part du plan du neveu</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">200</span>) {</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  pente <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> v <span class="sc">+</span> <span class="dv">20</span> <span class="sc">*</span> <span class="fu">rev</span>(<span class="fu">cumsum</span>(<span class="fu">rep</span>(d, n)))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> v <span class="sc">-</span> <span class="fl">0.1</span> <span class="sc">*</span> (pente <span class="sc">-</span> <span class="fu">mean</span>(pente))   <span class="co"># la somme reste 90</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(v) <span class="sc">*</span> d</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">jour1 =</span> x[<span class="dv">1000</span>], <span class="at">jour2 =</span> x[<span class="dv">2000</span>], <span class="at">jour3 =</span> x[<span class="dv">3000</span>]), <span class="dv">1</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">neveu =</span> <span class="fu">cout</span>(<span class="fu">rep</span>(<span class="dv">30</span>, n)), <span class="at">meilleur =</span> <span class="fu">cout</span>(v)))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>jour1 jour2 jour3 
+   20    50    90 
+   neveu meilleur 
+    5401     5176 </code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">1.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> exp, log</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>lire <span class="op">=</span> <span class="kw">lambda</span> f: {<span class="bu">int</span>(r[<span class="st">"annee"</span>]): r <span class="cf">for</span> r <span class="kw">in</span> csv.DictReader(<span class="bu">open</span>(f))}</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> lire(<span class="st">"../code/algerie_dollars_2013_2025.csv"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ans <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2014</span>, <span class="dv">2022</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> <span class="kw">lambda</span> t: <span class="bu">float</span>(A[t][<span class="st">"reserves"</span>])</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>dep <span class="op">=</span> [<span class="bu">float</span>(A[t][<span class="st">"exportations"</span>]) <span class="op">+</span> res(t<span class="op">-</span><span class="dv">1</span>) <span class="op">-</span> res(t) <span class="cf">for</span> t <span class="kw">in</span> ans]</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="bu">round</span>(x, <span class="dv">1</span>) <span class="cf">for</span> x <span class="kw">in</span> dep])</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>plat <span class="op">=</span> <span class="bu">sum</span>(dep) <span class="op">/</span> <span class="dv">8</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"plat"</span>, <span class="bu">round</span>(plat, <span class="dv">1</span>), <span class="st">" coupe"</span>, <span class="bu">round</span>(<span class="dv">100</span><span class="op">*</span>(plat<span class="op">/</span>dep[<span class="dv">0</span>]<span class="op">-</span><span class="dv">1</span>)), <span class="st">"%"</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># le chemin plat laisse-t-il le même trésor à la fin ?</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> res(<span class="dv">2013</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> ans:</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    R <span class="op">+=</span> <span class="bu">float</span>(A[t][<span class="st">"exportations"</span>]) <span class="op">-</span> plat</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> t <span class="kw">in</span> (<span class="dv">2015</span>, <span class="dv">2021</span>): <span class="bu">print</span>(t, <span class="bu">round</span>(R, <span class="dv">1</span>), <span class="st">"au lieu de"</span>, res(t))</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co"># la pente, par les moindres carrés sur le logarithme</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> [i <span class="op">-</span> <span class="fl">3.5</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>)]</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> <span class="bu">sum</span>(a <span class="op">*</span> log(x) <span class="cf">for</span> a, x <span class="kw">in</span> <span class="bu">zip</span>(k, dep)) <span class="op">/</span> <span class="bu">sum</span>(a<span class="op">*</span>a <span class="cf">for</span> a <span class="kw">in</span> k)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pente"</span>, <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> g, <span class="dv">1</span>), <span class="st">"% par an"</span>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="co"># la dépense constante qui ferait le même plaisir</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> egal(th):</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> th <span class="op">==</span> <span class="dv">1</span>: <span class="cf">return</span> exp(<span class="bu">sum</span>(<span class="bu">map</span>(log, dep)) <span class="op">/</span> <span class="dv">8</span>)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="bu">sum</span>(x <span class="op">**</span> (<span class="dv">1</span> <span class="op">-</span> th) <span class="cf">for</span> x <span class="kw">in</span> dep) <span class="op">/</span> <span class="dv">8</span>) <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> th))</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="bu">round</span>(egal(th), <span class="dv">1</span>) <span class="cf">for</span> th <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">5</span>)])</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[78.0, 69.6, 60.3, 51.5, 59.2, 52.8, 38.2, 42.1]
+plat 56.5  coupe -28 %
+2015 179.3 au lieu de 144.677
+2021 46.1 au lieu de 46.055
+pente -9.0 % par an
+[55.1, 50.0]</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Da Arezki : dix ans en 10 000 pas, le niveau par essais</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> debut(rho, th, W<span class="op">=</span><span class="dv">600</span>, N<span class="op">=</span><span class="dv">10000</span>):</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    a, b <span class="op">=</span> <span class="dv">0</span>, <span class="dv">600</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> b <span class="op">-</span> a <span class="op">&gt;</span> <span class="fl">1e-6</span>:</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        c0 <span class="op">=</span> (a <span class="op">+</span> b) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        s <span class="op">=</span> <span class="bu">sum</span>(c0 <span class="op">*</span> exp(<span class="op">-</span>rho<span class="op">/</span>th <span class="op">*</span> (i<span class="op">+</span><span class="fl">.5</span>)<span class="op">*</span><span class="dv">10</span><span class="op">/</span>N) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(N))<span class="op">*</span><span class="dv">10</span><span class="op">/</span>N</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        a, b <span class="op">=</span> (c0, b) <span class="cf">if</span> s <span class="op">&lt;</span> W <span class="cf">else</span> (a, c0)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">round</span>(c0, <span class="dv">1</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(debut(<span class="dv">0</span>, <span class="dv">1</span>), debut(<span class="fl">.1</span>, <span class="dv">1</span>), debut(<span class="fl">.1</span>, <span class="dv">2</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>60.0 94.9 76.2</code></pre>
+</div>
+</div>
+<p><strong>Lecture.</strong> Parmi <span class="math inline">\(4\,186\)</span> plans, R trouve <span class="math inline">\(20\)</span>, <span class="math inline">\(30\)</span>, <span class="math inline">\(40\)</span>. Puis, en descendant la pente, il retrouve la ligne de Yamina : <span class="math inline">\(20\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(90\)</span>. Il part du plan du neveu et finit sur celui d’Euler, à un dinar près à cause du découpage, sans avoir jamais lu Euler. Python confirme les nombres de l’Algérie, et les trois débuts de Da Arezki.</p>
+</section>
+</section>
+<section id="sec-cv-synthese" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="sec-cv-synthese"><span class="header-section-number">1.8</span> Synthèse</h2>
+<div id="tbl-cv-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,31,26,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cv-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.2: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-cv-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 31%">
+<col style="width: 26%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Combien chaque jour ?</td>
+<td style="text-align: left;"><span class="math inline">\(b/2a\)</span> de plus que la veille</td>
+<td style="text-align: left;">fatigue au carré</td>
+<td style="text-align: left;"><a href="#prp-cv-jours" class="quarto-xref">proposition&nbsp;<span>1.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Comment avancer ?</td>
+<td style="text-align: left;"><span class="math inline">\(F_x = \frac{d}{dt} F_v\)</span></td>
+<td style="text-align: left;">chemin lisse</td>
+<td style="text-align: left;"><a href="#thm-cv-euler" class="quarto-xref">théorème&nbsp;<span>1.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Est-ce le meilleur ?</td>
+<td style="text-align: left;">oui</td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span> convexe en <span class="math inline">\((x, v)\)</span></td>
+<td style="text-align: left;"><a href="#thm-cv-convexe" class="quarto-xref">théorème&nbsp;<span>1.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Où s’arrêter ?</td>
+<td style="text-align: left;"><span class="math inline">\(F_v = \psi'\)</span></td>
+<td style="text-align: left;">fin libre</td>
+<td style="text-align: left;"><a href="#prp-cv-fin" class="quarto-xref">proposition&nbsp;<span>1.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">À quelle vitesse dépenser ?</td>
+<td style="text-align: left;"><span class="math inline">\(c'/c = (r - \rho)/\theta\)</span></td>
+<td style="text-align: left;">avenir connu</td>
+<td style="text-align: left;"><a href="#prp-cv-impatience" class="quarto-xref">proposition&nbsp;<span>1.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Pour choisir un chemin, on le pousse un peu. Au meilleur, aucune petite poussée ne rapporte.</li>
+<li>L’équation d’Euler compare un instant au suivant. Elle dit comment avancer, pas où commencer ni où finir.</li>
+<li>Elle ne suffit que si le problème a la forme d’un bol.</li>
+<li>À la fin, <span class="math inline">\(F_v\)</span> est le prix d’une unité de plus.</li>
+<li>L’Algérie a dépensé ses dollars sur une pente de <span class="math inline">\(-9\,\%\)</span> par an. Impatience ou surprise : huit nombres ne suffisent pas à le dire.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Yamina a fait vingt gâteaux le premier jour, trente le deuxième, quarante le troisième.</p>
+<p>Le soir du mariage, le neveu les compte. « Quatre-vingt-dix. Comme avec mon plan. »</p>
+<p>« Oui, dit Yamina. Mais moi, je danse. »</p>
+<p>Lila regarde la ligne, sur son cahier. Elle monte doucement, puis plus vite.</p>
+<p>« Et si tu avais eu une semaine ? »</p>
+<p>Yamina réfléchit. « J’aurais commencé plus tard. »</p>
+<p>Lila refait le calcul. La formule dit de <strong>défaire</strong> des gâteaux les premiers jours. Elle fronce les sourcils. Une équation ne sait pas qu’on ne peut pas défaire un gâteau.</p>
+<p>C’est là que commence le chapitre 2.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Ce chapitre suppose des chemins lisses. Le meilleur peut avoir des coins, et l’on n’a pas montré qu’un meilleur chemin <strong>existe</strong> : la musique du mariage prouve qu’il peut manquer. Il suppose que l’on peut toujours pousser dans les deux sens. Et il suppose que l’on connaît l’avenir. Les chapitres 2, 6 et 7 lèvent ces trois limites, une par une.</p>
+</section>
+<section id="sec-cv-questions" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="sec-cv-questions"><span class="header-section-number">1.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Dire l’équation d’Euler sans aucun symbole, avec des gâteaux.</li>
+<li>Pourquoi la bosse <span class="math inline">\(h\)</span> doit-elle être nulle au départ et à l’arrivée ?</li>
+<li>Pourquoi une petite erreur près du meilleur chemin coûte-t-elle si peu ?</li>
+<li>L’équation d’Euler suffit-elle pour trouver un chemin ? Que manque-t-il ?</li>
+<li>Deux personnes ont la même impatience. L’une dépense beaucoup au début, l’autre peu. Pourquoi ?</li>
+<li>La dépense d’un pays baisse chaque année. Donner deux explications.</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Un gâteau de plus maintenant coûte autant qu’un gâteau de plus un instant plus tard, l’attente comprise.</li>
+<li>Le départ et l’arrivée sont donnés : tous les chemins comparés doivent y passer.</li>
+<li>Au meilleur chemin, la première dérivée est nulle. Il ne reste que le carré de l’erreur.</li>
+<li>Non : il manque deux points d’appui, le départ et l’arrivée, ou une condition à la fin.</li>
+<li>L’une est plus riche, ou l’autre craint davantage les écarts.</li>
+<li>Il est pressé, ou il apprend chaque année une mauvaise nouvelle.</li>
+</ol>
+</section>
+<section id="sec-cv-exercices" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="sec-cv-exercices"><span class="header-section-number">1.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="1.10.1">
+<h3 data-number="1.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">1.10.1</span> Démontrer</h3>
+<div id="exr-cv-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.1 (La ligne droite)</strong></span> Montrer que le plus court chemin entre deux points est la ligne droite. La longueur d’une courbe <span class="math inline">\(x(t)\)</span> est <span class="math inline">\(\int_0^T \sqrt{1 + x'^2}\,dt\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(F_x = 0\)</span>, donc <span class="math inline">\(F_v = \dfrac{x'}{\sqrt{1 + x'^2}}\)</span> est constante. Cette fonction de <span class="math inline">\(x'\)</span> est croissante : <span class="math inline">\(x'\)</span> est donc constante. Et <span class="math inline">\(\sqrt{1 + v^2}\)</span> est strictement convexe, car sa dérivée seconde, <span class="math inline">\((1 + v^2)^{-3/2}\)</span>, est positive. Le <a href="#thm-cv-convexe" class="quarto-xref">théorème&nbsp;<span>1.2</span></a> conclut.</p>
+<div id="exr-cv-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.2 (Un nombre qui ne bouge pas)</strong></span> On suppose que <span class="math inline">\(F\)</span> ne dépend pas de <span class="math inline">\(t\)</span>. Montrer que <span class="math inline">\(F - x' F_v\)</span> est constant le long d’un chemin qui suit l’équation d’Euler. Vérifier sur la ligne de Yamina.</p>
+</div>
+<p><strong>Solution.</strong> La dérivée est <span class="math inline">\(F_x x' + F_v x'' - x'' F_v - x' \frac{d}{dt} F_v = x' \bigl( F_x - \frac{d}{dt} F_v \bigr) = 0\)</span>. Pour Yamina : <span class="math inline">\(x'^2 + 20x - 2x'^2 = 20x - x'^2\)</span>. Au début : <span class="math inline">\(-225\)</span>. À la fin : <span class="math inline">\(1\,800 - 2\,025 = -225\)</span>.</p>
+<div id="exr-cv-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.3 (Commencer plus tard)</strong></span> La fatigue est <span class="math inline">\(a x'^2\)</span>, la garde <span class="math inline">\(b x\)</span>, et l’on doit livrer <span class="math inline">\(B\)</span> après <span class="math inline">\(T\)</span>. Montrer que la solution d’Euler défait des gâteaux au début si <span class="math inline">\(T &gt; \tau = 2 \sqrt{aB/b}\)</span>. Que faire alors ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(x = \frac{b}{4a} t^2 + kt\)</span>, avec <span class="math inline">\(k = \frac{B}{T} - \frac{bT}{4a}\)</span>. La vitesse au départ est <span class="math inline">\(k\)</span>. Elle est négative si <span class="math inline">\(T^2 &gt; 4aB/b\)</span>. Le bon sens dit d’attendre, puis de commencer <span class="math inline">\(\tau\)</span> jours avant la fin, à la vitesse <span class="math inline">\(0\)</span>. Le chapitre 2 le démontrera.</p>
+<div id="exr-cv-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.4 (Une équation sans chemin)</strong></span> On suppose <span class="math inline">\(F = A(t, x) + B(t, x)\,x'\)</span>. Montrer que l’équation d’Euler ne contient plus <span class="math inline">\(x'\)</span>. Que devient-elle si Yamina ne se fatigue jamais, <span class="math inline">\(F = 20\,x\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(F_x = A_x + B_x x'\)</span> et <span class="math inline">\(\frac{d}{dt} F_v = B_t + B_x x'\)</span>. Il reste <span class="math inline">\(A_x = B_t\)</span>. Avec <span class="math inline">\(F = 20 x\)</span> : <span class="math inline">\(20 = 0\)</span>. Aucun chemin ne convient. Le mieux est de tout faire au dernier instant, et ce n’est pas un chemin lisse.</p>
+<div id="exr-cv-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.5 (Remettre à demain)</strong></span> Yamina ne garde rien, mais une fatigue lointaine la gêne moins : elle rend petite <span class="math inline">\(\int_0^T e^{-\rho t} x'^2\,dt\)</span>. Montrer que sa vitesse grandit au rythme <span class="math inline">\(\rho\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(F_x = 0\)</span>, donc <span class="math inline">\(2 e^{-\rho t} x'\)</span> est constante : <span class="math inline">\(x'(t) = x'(0)\,e^{\rho t}\)</span>. L’impatient remet le travail à plus tard, et avance le plaisir.</p>
+<div id="exr-cv-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.6 (Une rente)</strong></span> On suppose <span class="math inline">\(r = \rho &gt; 0\)</span> et <span class="math inline">\(W_T = 0\)</span>. Trouver la dépense. Que devient-elle si <span class="math inline">\(T\)</span> est immense ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(g = 0\)</span> et <span class="math inline">\(m = r\)</span> : <span class="math inline">\(c = \dfrac{r W_0}{1 - e^{-rT}}\)</span> chaque année. Si <span class="math inline">\(T\)</span> est immense, <span class="math inline">\(c\)</span> tend vers <span class="math inline">\(r W_0\)</span> : on ne mange que l’intérêt.</p>
+<div id="exr-cv-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.7 (La peur des écarts)</strong></span> Montrer que si <span class="math inline">\(\theta\)</span> est très grand, le chemin est presque plat, quelle que soit l’impatience.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(g = (r - \rho)/\theta\)</span> tend vers <span class="math inline">\(0\)</span>. À la limite, on ne regarde plus que la pire année. Le mieux est qu’elles soient toutes égales.</p>
+<div id="exr-cv-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.8 (Des jours de plus en plus courts)</strong></span> On coupe le temps en pas de longueur <span class="math inline">\(\delta\)</span>. Pendant un pas, la vitesse est <span class="math inline">\(v_k\)</span>. Le coût est <span class="math inline">\(\sum \bigl( a v_k^2 + b x_k \bigr)\,\delta\)</span>, où <span class="math inline">\(x_k\)</span> est le nombre de gâteaux à la fin du pas <span class="math inline">\(k\)</span>. Retrouver l’équation d’Euler quand <span class="math inline">\(\delta\)</span> tend vers <span class="math inline">\(0\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> On déplace un gâteau d’un pas au suivant. On gagne <span class="math inline">\(2a v_k + b \delta\)</span> et l’on perd <span class="math inline">\(2a v_{k+1}\)</span>. Donc <span class="math inline">\(\dfrac{v_{k+1} - v_k}{\delta} = \dfrac{b}{2a}\)</span>. À la limite, <span class="math inline">\(x'' = b/2a\)</span>.</p>
+<div id="exr-cv-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.9 (Le milieu de deux chemins)</strong></span> On suppose <span class="math inline">\(F\)</span> strictement convexe en <span class="math inline">\((x, v)\)</span>. Sans l’équation d’Euler, montrer que deux chemins différents ne peuvent pas être tous les deux les meilleurs.</p>
+</div>
+<p><strong>Solution.</strong> Soit <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> deux chemins de coût <span class="math inline">\(J^{*}\)</span>. Leur milieu, <span class="math inline">\(z = (x + y)/2\)</span>, relie aussi les deux points. La convexité stricte donne <span class="math inline">\(J(z) &lt; \frac12 J(x) + \frac12 J(y) = J^{*}\)</span>. C’est impossible.</p>
+</section>
+<section id="calculer" class="level3" data-number="1.10.2">
+<h3 data-number="1.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">1.10.2</span> Calculer</h3>
+<div id="exr-cv-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.10 (Une petite commande)</strong></span> <span class="math inline">\(60\)</span> gâteaux en trois jours, avec les coûts du fil rouge. Le plan ? Son coût ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(10\)</span>, <span class="math inline">\(20\)</span>, <span class="math inline">\(30\)</span>. Coût : <span class="math inline">\(100 + 400 + 900 + 20 \times (20 + 20) = 2\,200\)</span>.</p>
+<div id="exr-cv-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.11 (Une boulangère plus vite fatiguée)</strong></span> La fatigue est <span class="math inline">\(2u^2\)</span>. Quel plan pour <span class="math inline">\(90\)</span> gâteaux en trois jours ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(b/2a = 5\)</span> : <span class="math inline">\(25\)</span>, <span class="math inline">\(30\)</span> et <span class="math inline">\(35\)</span>. Plus la fatigue compte, plus on égalise.</p>
+<div id="exr-cv-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.12 (Quatre jours)</strong></span> <span class="math inline">\(B = 100\)</span>, <span class="math inline">\(n = 4\)</span>, <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 10\)</span>. Le plan ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(25\)</span> en moyenne, et <span class="math inline">\(5\)</span> de plus chaque jour : <span class="math inline">\(17{,}5\)</span>, <span class="math inline">\(22{,}5\)</span>, <span class="math inline">\(27{,}5\)</span>, <span class="math inline">\(32{,}5\)</span>.</p>
+<div id="exr-cv-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.13 (Le prix du soixantième)</strong></span> En temps continu, avec <span class="math inline">\(B = 60\)</span>. Le chemin ? Que coûte le dernier gâteau ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(45 + 3k = 60\)</span>, donc <span class="math inline">\(x = 5t^2 + 5t\)</span>. <span class="math inline">\(x'(3) = 35\)</span> : le dernier coûte <span class="math inline">\(70\)</span> dinars.</p>
+<div id="exr-cv-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.14 (Quatre-vingts dinars pièce)</strong></span> L’arrivée est libre, et chaque gâteau est payé <span class="math inline">\(80\)</span>. Combien en faire ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(x'(3) = 40\)</span>, donc <span class="math inline">\(k = 10\)</span> et <span class="math inline">\(x(3) = 45 + 30 = 75\)</span>.</p>
+<div id="exr-cv-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.15 (Un livret qui rapporte)</strong></span> <span class="math inline">\(W_0 = 600\)</span>, <span class="math inline">\(T = 10\)</span>, <span class="math inline">\(r = \rho = 5\,\%\)</span>. Quelle dépense par an ? Comparer avec la boîte.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(30/(1 - e^{-0{,}5}) = 30/0{,}393 = 76{,}2\)</span>, chaque année, au lieu de <span class="math inline">\(60\)</span>.</p>
+<div id="exr-cv-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.16 (Très prudent)</strong></span> <span class="math inline">\(W_0 = 600\)</span>, <span class="math inline">\(T = 10\)</span>, <span class="math inline">\(r = 0\)</span>, <span class="math inline">\(\rho = 10\,\%\)</span>, <span class="math inline">\(\theta = 4\)</span>. La première dépense ? La dernière ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(g = -2{,}5\,\%\)</span> : <span class="math inline">\(15/(1 - e^{-0{,}25}) = 15/0{,}221 = 67{,}8\)</span>. Puis <span class="math inline">\(67{,}8 \times e^{-0{,}25} = 52{,}8\)</span>.</p>
+<div id="exr-cv-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.17 (L’année 2015)</strong></span> D’après le <a href="#tbl-cv-algerie" class="quarto-xref">tableau&nbsp;<span>1.1</span></a>, quelle part des dollars dépensés en 2015 vient des réserves ? Et en 2021 ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(34{,}9/69{,}6 = 50\,\%\)</span>. Puis <span class="math inline">\(2{,}8/42{,}1 = 7\,\%\)</span>.</p>
+<div id="exr-cv-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.18 (Lire une impatience)</strong></span> La dépense d’une famille passe de <span class="math inline">\(100\)</span> à <span class="math inline">\(74\)</span> en trois ans, sans surprise. <span class="math inline">\(r = 2\,\%\)</span> et <span class="math inline">\(\theta = 2\)</span>. Son impatience ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(g = \ln 0{,}74/3 = -10\,\%\)</span>. <span class="math inline">\(\rho = 2 + 2 \times 10 = 22\,\%\)</span>.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="1.10.3">
+<h3 data-number="1.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">1.10.3</span> Sujets d’examen</h3>
+<div id="exr-cv-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.19 (Sujet A : la route)</strong></span> Une entreprise doit livrer <span class="math inline">\(120\)</span> km de route en <span class="math inline">\(4\)</span> mois. Aller à la vitesse <span class="math inline">\(x'\)</span> coûte <span class="math inline">\(x'^2\)</span> par mois. Chaque kilomètre fini, mais pas encore ouvert, coûte <span class="math inline">\(10\)</span> par mois d’entretien.</p>
+<ol type="1">
+<li>Écrire l’équation d’Euler, et la résoudre.</li>
+<li>Est-ce le meilleur chemin ? Pourquoi ?</li>
+<li>De combien le plan « <span class="math inline">\(30\)</span> km par mois » est-il plus cher ?</li>
+<li>L’État paie finalement <span class="math inline">\(70\)</span> par kilomètre, sans fixer la longueur. Combien de kilomètres ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) <span class="math inline">\(2x'' = 10\)</span>, donc <span class="math inline">\(x = 2{,}5\,t^2 + kt\)</span>. <span class="math inline">\(40 + 4k = 120\)</span> : <span class="math inline">\(k = 20\)</span>. La vitesse passe de <span class="math inline">\(20\)</span> à <span class="math inline">\(40\)</span>. (2) Oui : <span class="math inline">\(x'^2\)</span> est strictement convexe, et <span class="math inline">\(10x\)</span> est une droite. (3) <span class="math inline">\(h = 10t - 2{,}5\,t^2\)</span> et <span class="math inline">\(h' = 10 - 5t\)</span>. <span class="math inline">\(\int_0^4 h'^2 = 400 - 800 + 533 = 133\)</span>. (4) <span class="math inline">\(2x'(4) = 70\)</span>, donc <span class="math inline">\(x'(4) = 35\)</span>, <span class="math inline">\(k = 15\)</span>, et <span class="math inline">\(x(4) = 40 + 60 = 100\)</span> km.</p>
+<div id="exr-cv-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 1.20 (Sujet B : commenter quatre phrases)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>« Un bon plan est un plan régulier. »</li>
+<li>« La dérivée est nulle, donc c’est le minimum. »</li>
+<li>« Entre 2014 et 2021, l’Algérie a dépensé trop, trop tôt. »</li>
+<li>« Les générations futures doivent compter autant que nous : c’est l’économie qui le dit. »</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) Régulier, oui, mais pas égal : la règle est stable, pas le nombre. (2) Ce peut être un sommet. Il faut la convexité. (3) Par rapport à quelqu’un qui aurait connu l’avenir, oui : le chemin plat était à <span class="math inline">\(56{,}5\)</span>. Par rapport à ce que l’on savait en 2014, nos nombres ne permettent pas de juger. (4) L’économie dit ce que coûte chaque valeur de <span class="math inline">\(\rho\)</span>. Le choix de <span class="math inline">\(\rho\)</span> est moral. Il appartient à tous.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-BarrageNordhaus2024" class="csl-entry" role="listitem">
+Barrage, L., et Nordhaus, W. (2024). <span>Policies, Projections, and the Social Cost of Carbon: Results from the DICE-2023 Model</span>. <em>Proceedings of the National Academy of Sciences</em>, <em>121</em>(13), e2312030121. <a href="https://doi.org/10.1073/pnas.2312030121">https://doi.org/10.1073/pnas.2312030121</a>
+</div>
+<div id="ref-Evans1924" class="csl-entry" role="listitem">
+Evans, G. C. (1924). <span>The Dynamics of Monopoly</span>. <em>The American Mathematical Monthly</em>, <em>31</em>(2), 77‑83. <a href="https://doi.org/10.1080/00029890.1924.11986301">https://doi.org/10.1080/00029890.1924.11986301</a>
+</div>
+<div id="ref-Fraser1994" class="csl-entry" role="listitem">
+Fraser, C. G. (1994). <span>The Origins of Euler’s Variational Calculus</span>. <em>Archive for History of Exact Sciences</em>, <em>47</em>(2), 103‑141. <a href="https://doi.org/10.1007/BF00394799">https://doi.org/10.1007/BF00394799</a>
+</div>
+<div id="ref-Hotelling1931" class="csl-entry" role="listitem">
+Hotelling, H. (1931). <span>The Economics of Exhaustible Resources</span>. <em>Journal of Political Economy</em>, <em>39</em>(2), 137‑175. <a href="https://doi.org/10.1086/254195">https://doi.org/10.1086/254195</a>
+</div>
+<div id="ref-MacTutorLagrange" class="csl-entry" role="listitem">
+MacTutor. (2026a). <em><span>Joseph-Louis Lagrange</span></em>. Université de St Andrews, consulté en décembre 2026. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Lagrange/">https://mathshistory.st-andrews.ac.uk/Biographies/Lagrange/</a>
+</div>
+<div id="ref-MacTutorEuler" class="csl-entry" role="listitem">
+MacTutor. (2026b). <em><span>Leonhard Euler</span></em>. Université de St Andrews, consulté en décembre 2026. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Euler/">https://mathshistory.st-andrews.ac.uk/Biographies/Euler/</a>
+</div>
+<div id="ref-MaghrebBerkouk2026" class="csl-entry" role="listitem">
+Maghreb Émergent. (2026). <em><span>Dette publique en Algérie : quand l’inflation fait payer les épargnants et les banques</span></em>. 28 novembre 2026 ; la part des banques est citée d’après l’économiste Abdelrahmi Bessaha. <a href="https://maghrebemergent.news/fr/algerie-inflation-dette-publique-epargnants-banques-berkouk/">https://maghrebemergent.news/fr/algerie-inflation-dette-publique-epargnants-banques-berkouk/</a>
+</div>
+<div id="ref-BPME2017" class="csl-entry" role="listitem">
+Ministère chargé de la PME. (2017). <em><span>Bulletin d’information statistique de la PME n° 31, premier semestre 2017</span></em>. Alger.
+</div>
+<div id="ref-BPME2022" class="csl-entry" role="listitem">
+Ministère chargé de la PME. (2023). <em><span>Bulletin d’information statistique de la PME n° 42, données de 2022</span></em>. Alger, avril.
+</div>
+<div id="ref-Strotz1955" class="csl-entry" role="listitem">
+Strotz, R. H. (1955). <span>Myopia and Inconsistency in Dynamic Utility Maximization</span>. <em>The Review of Economic Studies</em>, <em>23</em>(3), 165‑180. <a href="https://doi.org/10.2307/2295722">https://doi.org/10.2307/2295722</a>
+</div>
+<div id="ref-SussmannWillems1997" class="csl-entry" role="listitem">
+Sussmann, H. J., et Willems, J. C. (1997). <span>300 Years of Optimal Control: From the Brachystochrone to the Maximum Principle</span>. <em>IEEE Control Systems</em>, <em>17</em>(3), 32‑44. <a href="https://doi.org/10.1109/37.588098">https://doi.org/10.1109/37.588098</a>
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Avant-propos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Avant-propos</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapitres/ch02-maximum.html" class="pagination-link" aria-label="Le principe du maximum">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Le principe du maximum</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
