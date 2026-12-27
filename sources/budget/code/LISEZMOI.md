@@ -13,3 +13,5 @@
 `python3 verif_ch03.py` refait les nombres du chapitre 3.
 
 `python3 verif_ch04.py` refait les nombres du chapitre 4 (les multiplicateurs de l'Algérie viennent d'Elkhdari, Souissi et Jewell, 2018, tableaux 4 et 6 ; ils sont écrits dans le code).
+
+`python3 verif_ch05.py` refait les nombres du chapitre 5. Il lit le baril dans `algerie_soldes_brent_2000_2025.csv` et le fonds dans `algerie_budget_dette_fonds_1999_2025.csv`.
