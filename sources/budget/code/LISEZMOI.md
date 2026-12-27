@@ -19,3 +19,7 @@
 - `algerie_service_dette_1980_2024.csv` : service de la dette extérieure, en % des exportations de biens, de services et des revenus reçus (Banque mondiale, DT.TDS.DECT.EX.ZS). Vide de 1992 à 2004.
 
 `python3 verif_ch06.py` refait les nombres du chapitre 6.
+
+- `algerie_base_credit_etat.csv` : base monétaire et crédits nets de la Banque d'Algérie à l'État, fin d'année, en milliards de dinars (Banque d'Algérie, bulletin hors série de 2022 ; rapport annuel 2024 à partir de 2021).
+
+`python3 verif_ch07.py` refait les nombres du chapitre 7.

@@ -1,0 +1,888 @@
+# Budget et monnaie ensemble {#sec-bm}
+
+::: {.epigraphe}
+« L'un signe, l'autre cuit. Le pain dit la vérité. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : les bons de Yamina {#ouverture-bm .unnumbered}
+
+Yamina veut un nouveau four. Elle n'a pas d'argent. Alors elle imprime des **bons** : « Bon pour un pain ».
+
+Le maçon accepte. Tout le monde connaît le pain de Yamina. Karim accepte aussi ses bons, comme des billets.
+
+Le neveu trouve cela merveilleux. Il prend le tampon. Il signe cinquante bons pour un vélo. Puis trente pour un repas.
+
+« Et la farine ? » demande Yamina.
+
+« Quelle farine ? »
+
+Un matin, une cliente tend un bon à Karim. Il hésite. « Pour ce bon, je vous donne un **demi**-pain. »
+
+Yamina cache le tampon. Mais le vélo est déjà payé.
+
+Lila tient un bon devant la lampe. « Combien il vaut ? Ce qui est écrit dessus ? Ou ce que Yamina va **cuire** ? »
+
+> **Qui commande la valeur de la monnaie : celui qui dépense, ou celui qui imprime ?**
+
+La réponse courte : cela dépend de qui cède. Si l'État paie toujours ses dettes avec des impôts, la banque centrale commande, et les prix sont calmes. S'il ne le fait pas, elle peut résister un temps, mais la facture grandit. À la fin, c'est le budget qui fixe les prix. En Algérie, de 2017 à 2020, la banque centrale a payé **presque tous** les déficits. Les prix n'ont presque pas bougé, et il faut comprendre pourquoi.
+
+::: {.enonce titre="Le fil rouge"}
+**Le pays têtu.** L'État doit $50\,\%$ du revenu, à un intérêt réel de $4\,\%$. Chaque année, il dépense $1$ de plus que ses impôts, sans compter l'intérêt. Les gens gardent en monnaie $25\,\%$ du revenu.
+
+**Le cadeau.** Un jour, l'État donne $2\,\%$ du revenu, sans dire qui paiera.
+
+**La réponse de la banque.** Quand les prix montent de $1$, elle monte l'intérêt de $\phi$.
+
+Ces nombres sont **fictifs**. La @sec-bm-algerie emploie les vrais.
+:::
+
+**Ce que l'on sait déjà.** *Monnaie, banque et inflation*, au chapitre 5, a montré ce que rapporte la monnaie créée, et qu'il y a un sommet. Il a aussi ouvert le bilan de la Banque d'Algérie. Le chapitre 1 de ce livre a compté quatre robinets ; la monnaie en est un. Il restait une question : que se passe-t-il quand le ministre et le banquier **ne sont pas d'accord** ?
+
+**Les moyens du chapitre.** Une suite, une somme sans fin, deux équations à la fois.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-bm-carte donne le plan.
+
+::: {#fig-bm-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-bm-attendre} Résister}\\ aujourd'hui, et\\ payer demain};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faTag\\[2pt]
+        \textbf{\ref*{sec-bm-prix} Le prix}\\ qui sort\\ du budget};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-bm-chefs} Deux chefs}\\ et quatre\\ histoires};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faExchange*\\[2pt]
+        \textbf{\ref*{sec-bm-poche} La poche}\\ gauche et\\ la droite};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faLock\\[2pt]
+        \textbf{\ref*{sec-bm-plafond} Le plafond}\\ un taux et\\ une durée};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-bm-algerie} L'Algérie}\\ de 2017\\ à 2027};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-bm-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faBook\\[2pt]
+        \textbf{\ref*{sec-bm-livre} Fermer}\\ le livre};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Des bons de Yamina à la Banque d'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1716" lieu="Paris"}
+John Law ouvre une banque qui imprime, et bientôt elle prend toute la dette du roi [@Murphy1997].
+:::
+
+::: {.jalon an="1981" lieu="Minneapolis"}
+Thomas Sargent et Neil Wallace : une banque centrale sévère peut finir avec plus d'inflation [@SargentWallace1981].
+:::
+
+::: {.jalon an="1991" lieu="Washington"}
+Eric Leeper classe les pays selon qui commande et qui obéit [@Leeper1991].
+:::
+
+::: {.jalon an="2017" lieu="Alger"}
+Une loi permet à la Banque d'Algérie de prêter directement au Trésor [@BAFNC2019].
+:::
+
+::: {.jalon an="2023" lieu="Cambridge"}
+Robert Barro et Francesco Bianchi cherchent le budget derrière l'inflation d'après la pandémie [@BarroBianchi2023].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Résister aujourd'hui, payer demain {#sec-bm-attendre}
+
+### Celui qui dit non trop tôt
+
+L'État dépense plus que ses impôts, et ne changera pas. La banque centrale est sévère : elle crée très peu de monnaie. L'État emprunte donc le reste. La dette monte, et ses intérêts avec elle. Un jour, plus personne ne veut prêter. Ce jour-là, il ne reste que la monnaie. Combien en faudra-t-il ?
+
+::: {#thm-bm-attendre}
+## Le prix du refus
+
+Tout est compté en part du revenu, qui ne change pas. L'État doit $d_0$. L'intérêt réel est $r > 0$, et le déficit sans l'intérêt est $p$, pour toujours. Chaque année, la banque centrale lui donne $s$ en monnaie. Après $T$ années, elle doit donner ce qu'il faut pour que la dette ne monte plus. On note $s^{*} = p + r d_0$. Alors :
+
+1. la monnaie qu'il faudra donner chaque année, pour toujours, est
+$$s_T = s^{*} + \left[ (1 + r)^T - 1 \right] (s^{*} - s) ;$$
+2. si la banque donne moins que $s^{*}$ aujourd'hui, elle devra donner **plus** que $s^{*}$ demain, et d'autant plus qu'elle attend ;
+3. si $s_T$ dépasse le plus que la monnaie peut rapporter, elle ne le peut pas : l'État devra changer, ou ne pas payer.
+:::
+
+::: {.proof}
+La dette suit $d_{t+1} = (1 + r)\,d_t + p - s$. Pour qu'elle ne monte plus à la date $T$, il faut $s_T = p + r d_T$. On pose $e_t = p + r d_t - s$, ce qui manque chaque année. Alors $d_{t+1} - d_t = e_t$, donc $e_{t+1} = e_t + r\,e_t = (1 + r)\,e_t$. Donc $e_T = (1 + r)^T (s^{*} - s)$, et $s_T = s + e_T$. On ajoute et l'on retire $s^{*}$. Les deux autres points se lisent sur la formule.
+:::
+
+::: {#exm-bm-attendre}
+## Le pays têtu
+
+(Le fil rouge.) $d_0 = 50$, $r = 4\,\%$ et $p = 1$. Combien de monnaie faut-il pour arrêter la dette tout de suite ? La banque ne donne que $s = 1$. Combien faudra-t-il après dix ans ? après vingt ? Quelle hausse des prix cela fait-il, si les gens gardent $25$ en monnaie ?
+:::
+
+**Résolution.** $s^{*} = 1 + 2 = 3$. Dix ans : $1{,}04^{10} - 1 = 0{,}48$, donc $s_{10} = 3 + 0{,}48 \times 2 = 3{,}96$. Vingt ans : $1{,}19$, donc $5{,}38$. La monnaie rapporte $\dfrac{\pi}{1 + \pi} \times 25$ (c'est la part amère de *Monnaie, banque et inflation*). Pour $1$, $3$, $3{,}96$ et $5{,}38$, il faut $\pi = 4{,}2\,\%$, $13{,}6\,\%$, $18{,}8\,\%$ et $27{,}4\,\%$.
+
+::: {#fig-bm-attendre fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.33cm, y=0.125cm, font=\small]
+  \draw[axe] (0,0) -- (33,0) node[below, xshift=-6mm, yshift=-4mm] {années}; \draw[axe] (0,0) -- (0,33) node[right, xshift=1mm] {hausse des prix, en \%}; \foreach \y in {10,20,30} {\draw[grisA!30] (0,\y) -- (31,\y); \node[left] at (0,\y) {$\y$};} \foreach \x in {10,20,30} \node[below] at (\x,0) {$\x$};
+  \draw[vertA, line width=1.8pt] (0,13.6) -- (31,13.6); \draw[orangeA, line width=1.8pt] (0,4.2) -- (10,4.2) -- (10,18.8) -- (31,18.8); \draw[rougeA, line width=1.8pt] (0,3.7) -- (20,3.7) -- (20,27.4) -- (31,27.4);
+  \node[vertA!80!black, above] at (4.9,13.8) {on cède tout de suite}; \node[orangeA!85!black, above] at (15,18.9) {on résiste dix ans}; \node[rougeA!85!black, below] at (25.6,27.1) {on résiste vingt ans};
+\end{tikzpicture}
+```
+
+Trois banques, le même État têtu. La plus sévère finit avec les prix les plus rapides.
+
+:::
+
+**Résultat.** La banque a eu raison pendant vingt ans, et tort pour toujours. Sargent et Wallace appellent cela une arithmétique **désagréable** [@SargentWallace1981]. Ce n'est pas la faute du banquier. Il ne peut pas créer des impôts. Il peut seulement choisir **quand** la facture arrive.
+
+Et si les gens devinent ? Ils savent que les prix monteront fort dans vingt ans. Ils gardent moins de monnaie dès maintenant, et les prix montent déjà. Une promesse sévère, que le budget contredit, ne calme personne.
+
+::: {.portrait nom="John Law" dates="1671–1729" lieux="Édimbourg, Paris, Venise" initiales="JL" image="images/portraits/law.jpg" index="Law, John"}
+**Un joueur.** Fils d'un orfèvre et banquier d'Édimbourg, il est fort en calcul et aime les cartes. En 1694, à Londres, il tue un homme en duel. On le condamne à mort. Il s'enfuit.
+
+**Une idée.** Un pays manque de monnaie comme une terre manque d'eau, pense-t-il. Une banque qui imprime ferait tout pousser. L'Écosse dit non. La France, ruinée par les guerres du vieux roi, dit oui.
+
+**Un système.** En 1716, il ouvre sa banque. Trois ans plus tard, sa compagnie tient le commerce des colonies, les impôts, et **toute** la dette de l'État. Le budget et la monnaie sont dans la même main. Tout Paris achète.
+
+**Une chute.** Pour soutenir les actions, la banque imprime. Les prix s'envolent. En 1720, chacun veut de l'or. Law quitte la France en décembre. Il meurt pauvre à Venise, sûr d'avoir eu raison.
+
+::: {.plusloin}
+Voir @Murphy1997.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le prix qui sort du budget {#sec-bm-prix}
+
+### Ce que Yamina va cuire
+
+Un bon ne vaut pas ce qui est écrit. Il vaut une part du pain que Yamina cuira. S'il y a plus de bons et pas plus de farine, chaque bon vaut moins. Et la dette de l'État ? Elle promet des **dinars**. Ce que vaut un dinar dépend peut-être de ce que l'État va encaisser.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#prp-bm-prix}
+## Le prix, comme une part de pain
+
+L'État doit $B$ dinars. On note $V$ la valeur, en biens et aujourd'hui, de tout ce que ses recettes dépasseront ses dépenses, monnaie créée comprise. L'État ne fait jamais défaut, et la condition du chapitre 1 tient : personne ne garde une dette qui grandit sans fin. Alors le niveau des prix est
+$$P = \frac{B}{V} .$$
+
+1. Si $V$ baisse de la part $z$, les prix sont multipliés par $\dfrac{1}{1 - z}$.
+2. Si l'État donne $X$ dinars de plus **sans** rien promettre, ils sont multipliés par $1 + \dfrac{X}{B}$.
+3. S'il promet d'encaisser autant de plus, les prix ne bougent pas.
+:::
+
+::: {.proof}
+Le chapitre 1 a montré que ce que l'État doit, compté en biens, est égal à $V$. Ce qu'il doit en biens est $B/P$. Donc $P = B/V$. **Le premier point.** On remplace $V$ par $(1 - z) V$. **Le deuxième.** On remplace $B$ par $B + X$. **Le troisième.** Au prix $P$, il faut que $V$ monte de $X/P$. Alors $\dfrac{B + X}{V + X/P} = P$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bm-prix}
+## Le même cadeau, deux phrases
+
+$B = 50$. L'État encaissera $2$ de plus que ses dépenses, chaque année, pour toujours, à partir de l'an prochain, et $r = 4\,\%$. Trouver $V$ et $P$. Il donne $5$ sans rien dire. Puis il donne $5$ et dit : « Nous encaisserons $0{,}2$ de plus chaque année. » Et si, sans rien donner, il n'encaisse plus que $1{,}6$ ?
+:::
+
+**Résolution.** $V = 2/0{,}04 = 50$, donc $P = 1$. Sans rien dire : $P = 55/50 = 1{,}10$. Avec la promesse : $V = 2{,}2/0{,}04 = 55$, donc $P = 1$. Avec $1{,}6$ : $V = 40$, et $P = 1{,}25$.
+
+**Résultat.** Le même cadeau fait monter les prix de $10\,\%$, ou de rien. Tout est dans la **phrase**, et dans le fait que l'on y croie. Dans le dernier cas, on n'a rien donné et rien imprimé : une promesse d'impôt a disparu, et les prix ont monté d'un quart. Voilà l'idée la plus étrange de ce livre. On l'appelle la **théorie budgétaire du niveau des prix**.
+
+::: {.critique titre="Est-ce une théorie, ou une erreur ?"}
+**L'attaque.** Pour Willem Buiter, on confond tout. L'égalité $B/P = V$ est une **contrainte** : l'État doit la respecter quel que soit le prix. S'il encaisse trop peu, il fera défaut. Le prix n'a pas à le sauver [@Buiter2002].
+
+**La défense.** Une dette en dinars ne promet que des dinars. Un État peut toujours les fournir. L'égalité n'est donc pas une contrainte, répond John Cochrane, mais un **prix** : celui d'une action, qui vaut ce que l'entreprise gagnera [@Cochrane2023].
+
+**Ce que l'on peut garder.** Les deux camps acceptent ceci : si la dette dépasse ce que l'État encaissera, il se passera quelque chose. Un impôt, un défaut, ou des prix. Le débat porte sur **lequel**. Le chapitre 6 a étudié le deuxième. Celui-ci étudie le troisième.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Deux chefs {#sec-bm-chefs}
+
+### Qui cède ?
+
+Il y a deux bureaux. Dans l'un, le banquier regarde les prix et fixe l'intérêt. Dans l'autre, le ministre regarde la dette et fixe l'impôt. Chacun peut être **ferme**, ou **souple**.
+
+On regarde de petits écarts à une situation calme. L'État doit $d$. Un jour, il fait un cadeau de $x$, sans rien promettre.
+
+- **La banque** fixe l'intérêt à $\phi\,\pi_t$ quand les prix montent de $\pi_t$. L'intérêt réel ne change pas : il faut donc que l'on attende $\pi_{t+1} = \phi\,\pi_t$.
+- **Le ministre** lève $\gamma$ d'impôt de plus par dinar de dette en trop. Cette dette suit donc $b_{t+1} = (1 + r - \gamma)\,b_t$, avec $0 \leq \gamma \leq 1$.
+- **Le premier jour**, si les prix sautent de $\pi_0$ par surprise, la vieille dette fond de $d\,\pi_0$. Il reste $b_0 = x - d\,\pi_0$.
+
+On cherche les histoires où ni les prix ni la dette ne s'emballent.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-bm-chefs}
+## Quatre histoires
+
+On suppose $\phi \geq 0$, $\phi \neq 1$, $\gamma \neq r$ et $x \neq 0$.
+
+1. **La banque est ferme** ($\phi > 1$), **le ministre suit** ($\gamma > r$). Une seule histoire : les prix ne bougent pas, et l'impôt rend le cadeau peu à peu.
+2. **La banque est souple** ($\phi < 1$), **le ministre ne suit pas** ($\gamma < r$). Une seule histoire : les prix sautent de $\pi_0 = \dfrac{x}{d}$, puis $\pi_t = \phi^t\,\pi_0$. En tout, ils montent de $\dfrac{x}{d\,(1 - \phi)}$.
+3. **Personne ne cède** ($\phi > 1$ et $\gamma < r$). Aucune histoire ne tient.
+4. **Personne ne commande** ($\phi < 1$ et $\gamma > r$). Une infinité d'histoires tiennent, une pour chaque $\pi_0$.
+:::
+
+::: {.proof}
+On a $\pi_t = \phi^t \pi_0$ et $b_t = (1 + r - \gamma)^t\,b_0$. Si $\phi > 1$, les prix ne s'emballent pas seulement si $\pi_0 = 0$. Si $\phi < 1$, ils se calment toujours. Si $\gamma < r$, le nombre $1 + r - \gamma$ dépasse $1$, et la dette ne s'emballe pas seulement si $b_0 = 0$, donc si $\pi_0 = x/d$. Si $\gamma > r$, il est entre $0$ et $1$, et elle se calme toujours. On croise les conditions. **Premier cas** : $\pi_0 = 0$, et $b_0 = x$ s'efface. **Deuxième** : $\pi_0 = x/d$, et la somme est $\pi_0/(1 - \phi)$. **Troisième** : il faudrait $\pi_0 = 0$ et $\pi_0 = x/d \neq 0$. **Quatrième** : aucune condition.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bm-chefs}
+## Un cadeau de deux
+
+(Le fil rouge.) $d = 50$, $x = 2$, $r = 4\,\%$. Que deviennent les prix si $\phi = 1{,}5$ et $\gamma = 0{,}1$ ? si $\phi = 0{,}5$ et $\gamma = 0$ ? si $\phi = 0{,}8$ et $\gamma = 0$ ?
+:::
+
+**Résolution.** Premier cas : rien ne bouge. La dette en trop suit $2$, $1{,}88$, $1{,}77$... Deuxième : $\pi_0 = 2/50 = 4\,\%$, puis $2$, $1$, $0{,}5$. En tout : $4/0{,}5 = 8\,\%$. Troisième : $4$, puis $3{,}2$, $2{,}56$... En tout : $4/0{,}2 = 20\,\%$.
+
+::: {#fig-bm-chefs fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+  \fill[vertA!18] (5,2.2) rectangle (10,4.4); \fill[orA!25] (0,2.2) rectangle (5,4.4); \fill[orangeA!20] (0,0) rectangle (5,2.2); \fill[rougeA!18] (5,0) rectangle (10,2.2);
+  \draw[axe] (0,0) -- (10.5,0) node[below, xshift=-12mm, yshift=-4.5mm] {fermeté de la banque, $\phi$}; \draw[axe] (0,0) -- (0,4.9) node[right, xshift=1mm] {effort du ministre, $\gamma$}; \node[below] at (5,0) {$1$}; \node[left] at (0,2.2) {$r$}; \draw[grisA, dashed] (5,0) -- (5,4.4); \draw[grisA, dashed] (0,2.2) -- (10,2.2);
+  \node[align=center] at (7.5,3.3) {\textbf{La banque commande}\\ prix calmes}; \node[align=center] at (2.5,3.3) {\textbf{Personne ne commande}\\ tout peut arriver}; \node[align=center] at (2.5,1.1) {\textbf{Le budget commande}\\ les prix paient le cadeau}; \node[align=center] at (7.5,1.1) {\textbf{Personne ne cède}\\ rien ne tient};
+\end{tikzpicture}
+```
+
+Quatre pays possibles. On ne choisit sa case qu'à deux.
+
+:::
+
+**Résultat.** Regardez les deux derniers nombres. La banque qui répond **plus** fort ($0{,}8$ au lieu de $0{,}5$) obtient **plus** d'inflation : $20$ au lieu de $8$. Elle n'est pas assez ferme pour gagner, et elle fait durer la montée. Une banque centrale ne lutte pas seule. Sa fermeté marche si, dans l'autre bureau, quelqu'un suit.
+
+C'est le classement de Leeper [@Leeper1991]. La première case est celle dont rêvent les manuels. Elle demande **deux** promesses. On ne parle que de la première, celle de la banque. On oublie la seconde, celle du ministre, parce qu'elle ne fait pas de bruit quand elle est tenue.
+
+::: {.vivante titre="Trente-sept pays après la pandémie"}
+**La question.** En 2020, tous les pays riches dépensent beaucoup. Ensuite, les prix montent, mais pas partout autant. Pourquoi ?
+
+**L'idée.** Robert Barro et Francesco Bianchi prennent la théorie au mot. Si le cadeau n'est pas promis à l'impôt, la hausse des prix doit être $x/d$, corrigée de la durée de la dette. Ils calculent ce nombre pour trente-sept pays, de 2020 à 2022.
+
+**Le résultat.** Le lien est net. Selon eux, l'inflation surprise a payé environ $40$ à $50\,\%$ de ces dépenses, en rongeant la vieille dette. Le reste relève des moyens ordinaires : des impôts, ou des dépenses en moins [@BarroBianchi2023].
+
+**Le doute.** La même période a vu l'énergie flamber et les bateaux manquer. La zone euro ne compte que pour un seul point : il en reste vingt et un, sur trois ans. C'est peu. Mais la question est posée avec des nombres, et c'est nouveau.
+
+::: {.plusloin}
+Voir @BarroBianchi2023.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## La poche gauche et la poche droite {#sec-bm-poche}
+
+### « On n'a qu'à effacer »
+
+La banque centrale tient une partie de la dette de l'État. Or elle **appartient** à l'État. Le neveu a une idée : « Effaçons cette partie ! » Qu'y gagne-t-on ?
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#prp-bm-poche}
+## Ce que coûte une dette gardée à la maison
+
+L'État doit $D$, à l'intérêt $i$. La banque centrale en tient la part $H$. Pour l'acheter, elle a créé $H$ de monnaie, sur laquelle elle paie l'intérêt $j \leq i$. Elle rend tout son bénéfice à l'État.
+
+1. À eux deux, ils paient chaque année $\;i\,(D - H) + j\,H$. Ils économisent donc $(i - j)\,H$.
+2. **Effacer** $H$ ne change rien à ce total.
+3. Si, pour calmer les prix, la banque doit reprendre la part $w$ de cette monnaie en l'empruntant à l'intérêt $i$, l'économie n'est plus que $(1 - w)(i - j)\,H$.
+:::
+
+::: {.proof}
+**Le premier point.** L'État paie $i D$. La banque reçoit $i H$, paie $j H$, et rend $(i - j) H$. La différence est $i D - (i - j) H$. **Le deuxième.** Sans $H$, l'État paie $i (D - H)$. La banque ne reçoit plus rien, mais elle doit encore $j H$ sur la monnaie qu'elle a créée. C'est l'État qui paie ce trou. Le total est le même. **Le troisième.** La banque paie $i$ sur $w H$ et $j$ sur le reste. Elle rend $(1 - w)(i - j) H$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bm-poche}
+## Vingt dans l'autre poche
+
+$D = 50$, $H = 20$, $i = 4\,\%$, $j = 0$. Combien paient-ils à eux deux ? Combien si l'on efface $H$ ? Et si la banque a dû reprendre $90\,\%$ de la monnaie créée ?
+:::
+
+**Résolution.** $0{,}04 \times 30 = 1{,}2$, au lieu de $2$ : ils économisent $0{,}8$. Si l'on efface : $1{,}2$ aussi. Avec $w = 0{,}9$ : l'économie est $0{,}1 \times 0{,}8 = 0{,}08$.
+
+**Résultat.** Effacer, c'est passer un billet de la poche gauche à la poche droite. L'économie vient d'ailleurs : de la monnaie que les gens veulent bien garder **sans intérêt**. Si on leur en donne plus qu'ils n'en veulent, ils la dépensent, et les prix montent. Si on la leur reprend, il faut payer. Il n'y a pas de troisième porte. Robert Hall et Ricardo Reis ajoutent une prudence : une banque centrale peut aussi **perdre** de l'argent, et avoir un jour besoin de l'État [@HallReis2015].
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un plafond, et une durée {#sec-bm-plafond}
+
+### « Pas plus de dix pour cent »
+
+Beaucoup de pays écrivent une limite : la banque centrale ne prêtera pas plus d'une part des recettes de l'État. On débat du pourcentage. On oublie l'autre nombre : **combien de temps** a-t-on pour rendre ?
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#prp-bm-plafond}
+## Le stock caché derrière la limite
+
+Chaque année, la banque prête à l'État la part $\alpha$ de ses recettes $R$, et chaque prêt est rendu après $n$ années. Les recettes montent de $g > 0$ par an. Après au moins $n$ années, ce que l'État lui doit est
+$$A = \alpha\,R\;\frac{1 - q^{\,n}}{1 - q} , \qquad \text{avec } q = \frac{1}{1 + g} .$$
+
+1. Si $g$ est presque nul, $A \approx n\,\alpha\,R$ : la durée compte **autant** que le taux.
+2. La monnaie créée cette année est $\alpha\,(R - R_{-n})$, où $R_{-n}$ est la recette d'il y a $n$ ans. Une fois le plafond atteint, la limite ne finance presque plus rien.
+:::
+
+::: {.proof}
+Les prêts non rendus sont ceux des $n$ dernières années : $\alpha R + \alpha R q + \dots + \alpha R q^{n-1}$. C'est une somme géométrique. Si $q$ tend vers $1$, elle tend vers $n \alpha R$. **Le second point.** On prête $\alpha R$ et l'on reçoit ce que l'on avait prêté il y a $n$ ans.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bm-plafond}
+## Doubler le taux, ou multiplier la durée
+
+$R = 100$ et $g = 5\,\%$. Que doit l'État si $\alpha = 10\,\%$ et $n = 1$ ? si $\alpha = 20\,\%$ et $n = 1$ ? si $\alpha = 20\,\%$ et $n = 5$ ? Dans ce dernier cas, combien crée-t-on de monnaie chaque année, une fois le plafond atteint ?
+:::
+
+**Résolution.** $10$, puis $20$. Pour $n = 5$ : $q = 0{,}952$ et $q^5 = 0{,}784$, donc $A = 20 \times 0{,}216/0{,}0476 = 90{,}9$. Création : $0{,}2 \times (100 - 78{,}4) = 4{,}3$.
+
+**Résultat.** Du premier au dernier cas, le pourcentage a doublé et la dette a été multipliée par **neuf**. Et regardez la fin : une fois le plafond atteint, on crée $4{,}3$, pas $20$. Un État qui comptait sur $20$ chaque année devra donc relever la limite. C'est ainsi que les limites montent. Le chapitre 5 l'a dit d'une autre façon : on change la corde le jour où elle serre.
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« La banque centrale est indépendante, donc les prix sont protégés. »** Elle peut choisir l'intérêt. Elle ne peut pas choisir le budget.
+
+**« Imprimer fait toujours monter les prix. »** Pas si les gens gardent cette monnaie, si elle paie des importations, ou si une promesse d'impôt la suit.
+
+**« Imprimer ne fait jamais monter les prix, on l'a bien vu. »** On a vu quelques années. Regardez ce qui a payé pendant ce temps.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : dix ans entre deux bureaux {#sec-bm-algerie}
+
+### 2017–2020 : qui a payé ?
+
+En octobre 2017, une loi permet à la Banque d'Algérie de prêter directement au Trésor. En quinze mois, elle avance $6\,556$ milliards de dinars [@BAFNC2019]. *Monnaie, banque et inflation* a suivi cet argent dans le bilan de la banque. Ici, on le regarde depuis l'autre bureau : quelle part du **déficit** a-t-il payée ?
+
+On compare le déficit de l'État [@FMI2026WEO] et ce dont grandit sa dette nette envers la Banque d'Algérie [@BARetro2022; @BA2024].
+
+| Milliards de dinars | 2017 | 2018 | 2019 | 2020 | 2021–2023 | 2024 |
+|:------------------------------|------:|------:|------:|------:|------:|------:|
+| Déficit | $1\,580$ | $1\,406$ | $1\,963$ | $2\,195$ | $4\,398$ | $5\,054$ |
+| La Banque d'Algérie prête | $2\,837$ | $1\,890$ | $925$ | $1\,698$ | $-2\,615$ | $2\,254$ |
+| Hausse des prix, % par an | $5{,}6$ | $4{,}3$ | $2{,}0$ | $2{,}4$ | $8{,}6$ | $4{,}0$ |
+
+: Le ministre et le banquier. Un nombre négatif : l'État rend, ou met de côté. Prix : moyenne de l'année. Sources : @FMI2026WEO, @BARetro2022, @BA2024 et @WDI2026 ; calculs de l'auteur {#tbl-bm-algerie tbl-colwidths="[34,11,11,11,11,11,11]"}
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bm-qui}
+## Quatre ans, un seul payeur
+
+Additionner les déficits de 2017 à 2020, puis ce qu'a prêté la Banque d'Algérie. Quelle part a-t-elle payée ? Et en 2024 ?
+:::
+
+**Résolution.** Déficits : $1\,580 + 1\,406 + 1\,963 + 2\,195 = 7\,144$. Prêts : $2\,837 + 1\,890 + 925 + 1\,698 = 7\,350$. La part est de $103\,\%$. Mais en 2017, $784$ milliards étaient l'épargne du fonds de régulation, déposée à la banque et reprise (chapitre 5). Sans elle : $6\,566/7\,144 = 92\,\%$. En 2024 : $2\,254/5\,054 = 45\,\%$.
+
+**Résultat.** Pendant quatre ans, la banque centrale a payé plus de **neuf dixièmes** des déficits. Tout se passe comme si personne d'autre, ou presque, n'avait prêté. L'État avait deux bureaux, et un seul portefeuille. Une partie de l'argent a servi à d'autres dettes, celles de Sonatrach, de Sonelgaz, des retraites : certaines années, on dépasse donc $100$.
+
+**Et les prix ?** Ils montent à peine. La @prp-bm-poche et le chapitre 5 de *Monnaie* l'expliquent en partie. La Banque d'Algérie dit elle-même qu'au début de 2019, moins de la moitié de cet argent, $3\,114$ milliards, circulait vraiment : le reste dormait dans des comptes, ou avait été repris aux banques [@BAFNC2019]. Et ce qui circulait a beaucoup acheté **ailleurs** : les réserves en devises ont fondu en même temps. Le pays n'a pas payé avec des prix. Il a payé avec des **dollars**.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### La théorie, mise à l'épreuve
+
+::: {#exm-bm-epreuve}
+## Ce que la théorie prévoit, et ce que l'on voit
+
+En 2024, la Banque d'Algérie prête $2\,254$ milliards à l'État. Le PIB est de $36\,104$ milliards, et la dette, un an plus tôt, de $47{,}7\,\%$ du PIB. Supposons que personne ne croie que des impôts suivront. Que prévoit le deuxième cas du @thm-bm-chefs, le premier jour ? Comparer.
+:::
+
+**Résolution.** $x = 2\,254/36\,104 = 6{,}2\,\%$ du PIB. $\pi_0 = 6{,}2/47{,}7 = 13\,\%$.
+
+**Résultat.** On a vu $4\,\%$ en 2024 et $1{,}4\,\%$ en 2025. La théorie s'est **trompée**. Puis, en 2026, les prix repartent : $9{,}6\,\%$ sur un an en septembre, $7{,}6\,\%$ en octobre [@Twala2026; @Mediterranee2026]. S'est-elle trompée, ou seulement trompée de **date** ? Un seul pays et trois années ne peuvent pas répondre. Mais on peut dire ce qu'elle oublie.
+
+- **Les réserves.** Le pays est ouvert. Une partie de l'argent sort acheter des machines et du blé. Les réserves passent de $68{,}4$ milliards de dollars en 2024 à $42{,}2$ en juillet 2026 [@MaghrebBerkouk2026].
+- **Les prix tenus.** Le pain, le lait, l'électricité ont un prix fixé. Le reste de la facture est dans le budget.
+- **Les prêteurs forcés.** Les banques publiques gardent la dette, parce qu'elles sont à l'État. À la fin de 2024, elle ferait $34\,\%$ de ce qu'elles possèdent, contre moins de $10\,\%$ en 2020 [@MaghrebBerkouk2026].
+- **La promesse.** Peut-être croit-on encore que le pétrole remontera, et qu'il paiera.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Qui commande ?
+
+La @fig-bm-chefs demande deux nombres : $\phi$, la fermeté de la banque, et $\gamma$, l'effort du ministre.
+
+| | 2022 | 2023 | 2024 | 2025 | Sept. 2026 |
+|:------------------------------|-------:|-------:|-------:|-------:|-------:|
+| Hausse des prix, % | $9{,}3$ | $9{,}3$ | $4{,}0$ | $1{,}4$ | $9{,}6$ |
+| Taux directeur, à la fin, % | $3$ | $3$ | $3$ | $2{,}75$ | $2{,}5$ |
+
+: Les prix bougent. Le taux, presque pas. Sources : @WDI2026, @Twala2026 et @MaghrebBerkouk2026 {#tbl-bm-taux tbl-colwidths="[35,13,13,13,13,13]"}
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bm-phi}
+## Mesurer une fermeté
+
+De 2022 à 2025, de combien l'inflation change-t-elle ? Et le taux ? Que vaut leur rapport ? Même question de 2025 à septembre 2026.
+:::
+
+**Résolution.** De 2022 à 2025 : l'inflation baisse de $7{,}9$, le taux de $0{,}25$. Le rapport est de $0{,}03$. Ensuite, l'inflation monte de $8{,}2$, et le taux **baisse** de $0{,}25$.
+
+**Résultat.** La fermeté est presque nulle. La Banque d'Algérie n'est donc pas dans les cases de droite de la figure. Du côté du ministre, on ne voit pas non plus d'effort : la dette monte de $48{,}1$ à $52{,}1\,\%$ du PIB entre 2024 et 2025, et le déficit reste à $10{,}5\,\%$ [@FMI2026WEO]. Tout indique la case en bas à gauche : **le budget commande**. Il faut le dire avec soin. Deux variations ne mesurent pas une règle. Et une banque centrale peut agir sans changer son taux, par les réserves qu'elle impose aux banques.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### La limite qui double
+
+La loi de 2023 limite les avances de la Banque d'Algérie au Trésor à $10\,\%$ des recettes ordinaires de l'année d'avant, à rendre en $240$ jours au plus [@LoiMB2023]. La loi de finances pour 2026 double la limite, et allonge la durée [@MaghrebLF2027]. Nous n'avons pas trouvé cette nouvelle durée dans un texte officiel.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-bm-plafond-dz}
+## Vingt pour cent, pendant combien de temps ?
+
+Pour 2027, l'État attend $9\,251$ milliards de recettes, et un déficit de $8\,632$ [@LF2027]. Combien la Banque d'Algérie peut-elle avancer ? Quelle part du déficit est-ce ? Que devient le stock si les avances sont rendues après un an ? trois ans ? cinq ans ? (On suppose des recettes presque constantes.)
+:::
+
+**Résolution.** $0{,}2 \times 9\,251 = 1\,850$, soit $21\,\%$ du déficit. Stock : $1\,850$, puis $5\,551$, puis $9\,251$ milliards.
+
+**Résultat.** Dans le dernier cas, la limite de « vingt pour cent » permet une avance d'une **année entière** de recettes, soit un quart du PIB de 2025. C'est plus que les $6\,556$ milliards de 2017–2019. La @prp-bm-plafond dit donc quoi chercher dans la loi : non pas le pourcentage, mais la durée.
+
+::: {.interpretation}
+**Ce que vaut un dinar.** Les bons de Yamina valaient le pain qu'elle allait cuire. Un dinar algérien vaut, en partie, le pétrole que le pays vendra, les impôts qu'il lèvera, et les dollars qui lui restent. Quand ces trois choses baissent en même temps, aucun banquier ne peut tenir la valeur seul. Quand elles montent, tous les banquiers ont l'air habiles.
+:::
+
+**Prudence.** Les chiffres de 2026 viennent de la presse, qui cite l'Office national des statistiques et la Banque mondiale. Le rapport de 2025 de la Banque d'Algérie manque ici. La dette « nette » mélange ce que l'État emprunte et ce qu'il dépose : quand le fonds de régulation se vide, elle monte aussi. Reconstruire ce tableau **mois par mois**, avec les situations publiées au *Journal officiel*, serait un très beau mémoire.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-bm-code}
+
+Le premier code laisse vivre le pays têtu, puis essaie tous les sauts de prix et garde ceux qui ne s'emballent pas. Le second relit les comptes de l'Algérie.
+
+### En R
+
+```{r}
+#| label: bm-tetu-r
+# le pays têtu, année par année ; aucune formule
+tetu <- function(annees, s = 1, d = 50, r = 0.04, p = 1) {
+  for (t in seq_len(annees)) d <- (1 + r) * d + p - s
+  il_faut <- p + r * d
+  part <- il_faut / 25                    # la monnaie gardée : 25
+  round(c(monnaie = il_faut, prix = 100 * part / (1 - part)), 1) }
+sapply(c(0, 10, 20), tetu)
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: bm-chefs-r
+# deux chefs : on essaie tous les sauts de prix, de 0 à 8 %
+histoires <- function(phi, gamma, d = 50, x = 2, r = 0.04) {
+  sauts <- seq(0, 0.08, by = 0.01)
+  tient <- sapply(sauts, function(saut) {
+    prix <- saut; dette <- x - d * saut
+    for (t in 1:3000) {
+      prix <- phi * prix; dette <- (1 + r - gamma) * dette }
+    abs(prix) < 1e-6 && abs(dette) < 1e-6 })
+  if (any(tient)) paste(100 * sauts[tient], collapse = " ")
+  else "aucune" }
+cat("banque ferme, ministre suit :", histoires(1.5, 0.1), "\n")
+cat("banque souple, il ne suit pas :", histoires(0.5, 0), "\n")
+cat("personne ne cède :", histoires(1.5, 0), "\n")
+cat("personne ne commande :", histoires(0.5, 0.1), "\n")
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: bm-algerie-python
+import csv
+lire = lambda f: {int(r["annee"]): r for r in csv.DictReader(open(f))}
+E = lire("../code/algerie_budget_dette_fonds_1999_2025.csv")
+C = lire("../code/algerie_base_credit_etat.csv")
+
+deficit = lambda t: -float(E[t]["solde"]) / 100 * float(E[t]["pib"])
+prete = lambda t: (float(C[t]["credit_etat"])
+                   - float(C[t-1]["credit_etat"]))
+for a, b in ((2017, 2020), (2021, 2023), (2024, 2024)):
+    D = sum(deficit(t) for t in range(a, b + 1))
+    M = sum(prete(t) for t in range(a, b + 1))
+    print(a, b, " déficit", round(D), " banque", round(M),
+          " part", round(100 * M / D), "%")
+
+# le plafond : on prête chaque année, on rend n ans plus tard
+def stock(alpha, n, R=100.0, g=0.05, annees=40):
+    prets = [alpha * R * (1 + g) ** (t - annees) for t in range(annees+1)]
+    return sum(prets[-n:])
+print([round(stock(*c), 1) for c in ((.1, 1), (.2, 1), (.2, 5))])
+
+# la poche gauche et la poche droite
+D, H, i, j = 50, 20, .04, 0
+etat = lambda w: i*D - (i*H - w*i*H - (1-w)*j*H)
+print("sans rien reprendre", round(etat(0), 2),
+      "; en reprenant 90 %", round(etat(.9), 2))
+```
+
+**Lecture.** R retrouve $13{,}6$, $18{,}8$ et $27{,}4\,\%$ en laissant passer les années. Il trouve une seule histoire dans les deux premiers cas, aucune dans le troisième, et toutes dans le quatrième. Python confirme que la Banque d'Algérie a fourni $103\,\%$ des déficits de 2017 à 2020, l'épargne du fonds comprise.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-bm-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:-------------------------|:-----------------------------|:--------------------|:---------------|
+| Que coûte un refus ? | $(1 + r)^T - 1$ de plus, à vie | l'État ne change pas | @thm-bm-attendre |
+| D'où vient le prix ? | $P = B/V$ | ni défaut ni promesse | @prp-bm-prix |
+| Qui commande ? | celui que l'autre suit | $\phi$ et $\gamma$ | @thm-bm-chefs |
+| Et effacer ? | rien ne change | deux poches, un État | @prp-bm-poche |
+| Et une limite ? | la durée compte autant | $g$ petit | @prp-bm-plafond |
+
+: Les résultats du chapitre et leurs conditions {#tbl-bm-synthese tbl-colwidths="[25,31,26,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Une banque centrale sévère, face à un État qui ne change pas, repousse l'inflation et l'agrandit.
+- La monnaie vaut ce que l'on croit que l'État encaissera.
+- Pour des prix calmes, il faut deux promesses : celle du banquier et celle du ministre.
+- Effacer la dette tenue par la banque centrale ne rapporte rien.
+- De 2017 à 2020, la Banque d'Algérie a payé presque tous les déficits. Le pays a payé en dollars plus qu'en prix.
+:::
+
+**Retour au problème.** Yamina a retrouvé trente bons dans la ville. Elle en compte cent dix. Elle peut cuire cent pains.
+
+« Annule les vieux », dit le neveu.
+
+« Et demain, qui prendra les neufs ? »
+
+Elle réfléchit. Puis elle se lève une heure plus tôt, et elle cuit **cent dix** pains.
+
+Karim reprend ses bons à un pain. Le neveu pousse la brouette de farine.
+
+« Donc c'est toi qui commandes », dit Lila.
+
+« Non, dit Yamina. C'est la farine. »
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+## Fermer le livre {#sec-bm-livre}
+
+### Sept questions, sept réponses
+
+Le livre a commencé avec le cahier de Mourad, qui rembourse avec l'argent qu'on lui prête. « Est-ce que Mourad est un voleur, demandait Lila, ou est-ce que Mourad est un État ? » On peut maintenant répondre.
+
+| Chapitre | La réponse courte | Et en Algérie |
+|:-----------------|:----------------------------------------|:----------------------------------|
+| 1. Contrainte | Quatre robinets, et une condition sur demain | Le fonds a payé avant les prêteurs |
+| 2. Arithmétique | Quatre mains poussent la dette | En 2022, ce sont les prix |
+| 3. Ricardo | Certains épargnent la facture, d'autres non | Sans le pétrole, un dinar sur deux |
+| 4. Multiplicateurs | Couper détruit plus que dépenser ne crée | $0{,}3$ en montant, $0{,}6$ en coupant |
+| 5. Règles | Un plafond, une porte, un gardien | La limite de $740$ a été effacée |
+| 6. Défaut | On paie ce que l'on perdrait à ne pas payer | 1993 en dollars, aujourd'hui en dinars |
+| 7. Monnaie | Deux promesses, ou des prix | La banque a presque tout payé, de 2017 à 2020 |
+
+: Le livre en sept lignes {#tbl-bm-livre tbl-colwidths="[20,42,38]"}
+
+### Mourad est-il un État ?
+
+Presque. Comme lui, un État emprunte pour rembourser, et ce n'est pas une fraude. Mais trois choses les séparent. Un État ne meurt pas : il peut étaler la facture sur des enfants qui ne sont pas nés. Un État change le revenu du quartier quand il dépense ou quand il coupe. Et un État peut fabriquer le papier avec lequel il paie.
+
+Ces trois pouvoirs sont aussi trois tentations. Ce livre n'a pas dit combien un pays doit dépenser, ni pour qui. C'est une question pour les citoyens. Il a seulement montré que la facture arrive toujours, sous **un** de ces quatre noms : un impôt, une coupe, un défaut, ou des prix. Choisir son nom, c'est faire de la politique. Croire qu'elle n'arrivera pas, c'est faire une erreur de calcul.
+
+**Ce qui n'est pas établi.** On ne sait pas mesurer, pour un pays comme l'Algérie, la limite au-delà de laquelle on cesse de croire. On ne sait pas bien combien de prix sont tenus, ni ce qu'ils deviendraient. On ne sait pas si l'inflation de 2026 est un accident ou une facture. Ce sont trois sujets de thèse. Ils attendent quelqu'un.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-bm-questions}
+
+1. Une banque centrale annonce qu'elle ne financera plus jamais l'État. L'État ne change rien. Que se passe-t-il ?
+2. Pourquoi une dette en dollars ne peut-elle pas être payée par des prix ?
+3. Deux pays font le même cadeau. Les prix montent dans un seul. Qu'est-ce qui a pu les séparer ?
+4. « Effaçons la dette que tient la banque centrale, et construisons des hôpitaux. » Que répondre ?
+5. Une limite de $10\,\%$, rendue chaque année, est-elle plus sévère qu'une limite de $5\,\%$, rendue après trois ans ?
+6. Si le budget commande, à quoi sert une banque centrale ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. La dette monte, et la facture avec elle. Un jour, elle cède, ou l'État ne paie plus.
+2. Le pays ne fabrique pas de dollars. Il faut en gagner.
+3. La promesse d'un impôt, et le fait que l'on y croie.
+4. On ne libère rien : l'État perd une dette et les bénéfices qui allaient avec.
+5. Oui : le stock est de $10$ contre $15$.
+6. À choisir **quand** les prix montent, à éviter les paniques, et à dire au ministre ce que coûtera son refus.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-bm-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le livre.
+
+### Démontrer
+
+::: {#exr-bm-t1}
+## Un intérêt nul
+
+Que devient le @thm-bm-attendre si $r$ est presque nul ? Que veut dire ce résultat ?
+:::
+
+**Solution.** $(1 + r)^T - 1$ tend vers $0$, donc $s_T$ tend vers $s^{*} = p$. Attendre ne coûte rien, car la dette ne coûte rien. C'est l'intérêt qui fait payer le refus.
+
+::: {#exr-bm-t2}
+## La facture ne change pas
+
+Montrer que la valeur d'aujourd'hui de toute la monnaie donnée, $s$ pendant $T$ années puis $s_T$ pour toujours, est la même quel que soit $s$. On compte le premier versement dans un an.
+:::
+
+**Solution.** On pose $v = 1/(1 + r)$. La valeur est $\dfrac{s\,(1 - v^T) + v^T s_T}{r}$. Or $s_T = s + (1 + r)^T (s^{*} - s)$, donc $v^T s_T = v^T s + s^{*} - s$. Il reste $s^{*}/r$. La banque choisit la **date** de la facture, pas son montant.
+
+::: {#exr-bm-t3}
+## Un pays qui grandit plus vite
+
+Le revenu grandit, et l'intérêt moins la croissance vaut $c < 0$, avec $1 + c > 0$. On remplace $r$ par $c$ dans le théorème. Montrer qu'attendre fait alors **baisser** la monnaie nécessaire.
+:::
+
+**Solution.** $(1 + c)^T - 1$ est négatif : $s_T = s^{*} - (\dots)(s^{*} - s) < s^{*}$ si $s < s^{*}$. Le temps travaille pour la banque. Le chapitre 1 a dit pourquoi ce cadeau n'est pas sans limite.
+
+::: {#exr-bm-t4}
+## Une part en dollars
+
+L'État doit $B$ dinars, et aussi $F$ en biens, qu'aucun prix ne peut faire fondre. Montrer que $P = \dfrac{B}{V - F}$, et que les prix sont plus fragiles que dans la @prp-bm-prix.
+:::
+
+**Solution.** $B/P + F = V$. Si $V$ baisse de $z V$, le bas de la fraction baisse de la part $\dfrac{z V}{V - F} > z$. Moins il y a de dette à ronger, plus il faut la ronger fort.
+
+::: {#exr-bm-t5}
+## La banque la plus sage
+
+Dans le deuxième cas du @thm-bm-chefs, quelle valeur de $\phi$ donne la plus petite hausse totale des prix ? Pourquoi une banque choisirait-elle autre chose ?
+:::
+
+**Solution.** $\dfrac{x}{d\,(1 - \phi)}$ grandit avec $\phi$ : la plus petite est à $\phi = 0$. Mais une banque ne sait pas toujours dans quelle case elle est. Si le ministre finit par suivre, avoir été ferme était le bon choix.
+
+::: {#exr-bm-t6}
+## La moitié du chemin
+
+Dans le premier cas, combien d'années faut-il pour rendre la moitié du cadeau ?
+:::
+
+**Solution.** $(1 + r - \gamma)^t = 1/2$, donc $t = \dfrac{\ln 2}{-\ln (1 + r - \gamma)}$. Avec $r = 4\,\%$ et $\gamma = 10\,\%$ : $0{,}693/0{,}0619 = 11$ ans.
+
+::: {#exr-bm-t7}
+## Une promesse à moitié
+
+Le ministre promet d'encaisser la part $m$ du cadeau, et on le croit. Pour le reste, rien. Montrer que dans le deuxième cas, les prix sautent de $\dfrac{(1 - m)\,x}{d}$. Que vaut $m$ d'après Barro et Bianchi ?
+:::
+
+**Solution.** La part $m x$ est couverte par des impôts : elle ne compte pas dans $b_0$. Il reste $(1 - m) x - d \pi_0 = 0$. Ils trouvent que les prix ont payé de $40$ à $50\,\%$ : $m$ serait entre $0{,}5$ et $0{,}6$.
+
+::: {#exr-bm-t8}
+## Des avances que l'on ne rend jamais
+
+Dans la @prp-bm-plafond, que devient le stock si $n$ est immense ? Est-il fini ?
+:::
+
+**Solution.** $q^n$ tend vers $0$, donc $A = \dfrac{\alpha R}{1 - q} = \alpha R\,\dfrac{1 + g}{g}$. Avec $\alpha = 0{,}2$ et $g = 5\,\%$ : $4{,}2$ années de recettes. Il est fini, mais énorme.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-bm-t9}
+## Une banque qui perd
+
+La banque centrale tient $H$ à l'intérêt fixe $i$. Plus tard, elle doit payer $j > i$ sur la monnaie qu'elle a créée. Montrer qu'elle perd $(j - i) H$ par an. L'État a-t-il gagné à lui vendre sa dette ?
+:::
+
+**Solution.** Elle reçoit $i H$ et paie $j H$. À eux deux, ils paient $i (D - H) + j H$, plus que $i D$. L'État avait un intérêt fixe et bas ; il l'a échangé contre un intérêt qui bouge. Il a parié, et perdu.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-bm-n1}
+## Un autre pays têtu
+
+$d_0 = 40$, $r = 5\,\%$, $p = 2$, $s = 2$. Combien faudra-t-il après dix ans ?
+:::
+
+**Solution.** $s^{*} = 4$ et $1{,}05^{10} - 1 = 0{,}629$ : $4 + 1{,}26 = 5{,}26$.
+
+::: {#exr-bm-n2}
+## Quelle hausse des prix ?
+
+Les gens gardent $20\,\%$ du revenu en monnaie. L'État veut en tirer $4\,\%$. Quelle hausse des prix ?
+:::
+
+**Solution.** $\pi/(1 + \pi) = 0{,}2$, donc $\pi = 25\,\%$.
+
+::: {#exr-bm-n3}
+## Une promesse qui rétrécit
+
+$B = 60$, $r = 5\,\%$. L'État devait encaisser $3$ par an. Il n'encaissera que $2{,}4$. Que deviennent les prix ?
+:::
+
+**Solution.** $V$ passe de $60$ à $48$ : $P$ passe de $1$ à $1{,}25$.
+
+::: {#exr-bm-n4}
+## Un cadeau de trois
+
+$d = 40$, $x = 3$, $\phi = 0{,}6$, $\gamma = 0$. Le saut ? La hausse totale ?
+:::
+
+**Solution.** $7{,}5\,\%$, puis $7{,}5/0{,}4 = 18{,}75\,\%$ en tout.
+
+::: {#exr-bm-n5}
+## Dans quelle case ?
+
+$r = 4\,\%$. Classer : $\phi = 1{,}2$ et $\gamma = 0{,}02$ ; puis $\phi = 0{,}9$ et $\gamma = 0{,}06$.
+:::
+
+**Solution.** Personne ne cède. Puis personne ne commande.
+
+::: {#exr-bm-n6}
+## Deux poches
+
+$D = 80$, $H = 30$, $i = 5\,\%$, $j = 1\,\%$. Que paient l'État et sa banque ?
+:::
+
+**Solution.** $2{,}5 + 0{,}3 = 2{,}8$, au lieu de $4$.
+
+::: {#exr-bm-n7}
+## Une limite de quinze pour cent
+
+$\alpha = 15\,\%$, $R = 200$, $n = 3$, des recettes constantes. Quel stock ?
+:::
+
+**Solution.** $3 \times 30 = 90$.
+
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-bm-n8}
+## L'année 2018
+
+D'après le @tbl-bm-algerie, quelle part du déficit de 2018 la Banque d'Algérie a-t-elle payée ? Comment peut-on dépasser $100$ ?
+:::
+
+**Solution.** $1\,890/1\,406 = 134\,\%$. L'argent a aussi payé d'autres dettes, ou est resté en dépôt.
+
+::: {#exr-bm-n9}
+## Celui qui a prêté cent dinars
+
+Une banque prête $100$ dinars à l'État à $2{,}5\,\%$. Les prix montent de $9{,}6\,\%$. Que peut-elle acheter un an plus tard ?
+:::
+
+**Solution.** $102{,}5/109{,}6 = 93{,}5$. Elle a perdu $6{,}5$, sans aucun défaut.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-bm-s1}
+## Sujet A : le conseil au gouverneur
+
+Un pays doit $60\,\%$ de son revenu, à l'intérêt réel $r = 5\,\%$. Son déficit sans l'intérêt est $p = 1$. La banque centrale donne $s = 1$ par an. La monnaie ne peut pas rapporter plus de $6$.
+
+1. Que vaut $s^{*}$ ?
+2. Combien faudra-t-il donner si l'on attend quinze ans ? Est-ce possible ?
+3. Le ministre réduit aujourd'hui son déficit de $1$. Refaire le calcul.
+4. Écrire trois phrases pour le gouverneur.
+:::
+
+**Solution.** (1) $1 + 3 = 4$. (2) $1{,}05^{15} - 1 = 1{,}08$, donc $4 + 1{,}08 \times 3 = 7{,}24$. C'est plus que $6$ : impossible. (3) $p = 0$ et $s^{*} = 3$ : $3 + 1{,}08 \times 2 = 5{,}16$. C'est possible, tout juste. (4) « Votre fermeté ne suffit pas. Un point de déficit en moins aujourd'hui en évite deux dans quinze ans. Allez voir le ministre avant le marché. »
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#exr-bm-s2}
+## Sujet B : commenter quatre phrases
+
+1. « L'inflation est toujours la faute de la banque centrale. »
+2. « En 2017, l'Algérie a imprimé, et les prix n'ont pas explosé. Donc on peut recommencer. »
+3. « La dette tenue par la Banque d'Algérie n'est pas une vraie dette. »
+4. « Il suffit de rendre la banque centrale indépendante. »
+:::
+
+**Solution.** (1) Si le budget commande, elle ne choisit que la date. (2) L'argent a dormi, ou il est sorti en dollars. Il reste moins de dollars : la même action n'aurait pas la même suite. (3) Pour l'État et sa banque ensemble, c'est vrai. Mais la monnaie créée en échange, elle, est bien là, et quelqu'un la tient. (4) Il faut deux promesses. Une banque indépendante face à un État qui ne suit pas, c'est la case où rien ne tient.
