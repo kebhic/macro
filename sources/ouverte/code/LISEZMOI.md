@@ -13,4 +13,4 @@
 - `algerie_euro_rue_banque_2017_2024.csv` : prix de l'euro en dinars, moyenne de l'année. `rue` : Square Algérie (médianes de prix publiés sur un forum, https://squarealgerie.com/historique). `banque` : Banque mondiale (dollar officiel et euro en dollars).
 - `algerie_euro_rue_2025_2026.csv` : relevés de presse du prix de vente de l'euro au square Port-Saïd, avec la source de chaque ligne.
 
-`python3 verif_ch04.py` refait les nombres du chapitre 4.
+`python3 verif_ch04.py` refait les nombres du chapitre 4, `python3 verif_ch05.py` ceux du chapitre 5 (il emploie `algerie_monnaie_coffre_2002_2025.csv`).

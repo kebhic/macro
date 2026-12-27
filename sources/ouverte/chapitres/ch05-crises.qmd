@@ -1,0 +1,879 @@
+# Crises de change {#sec-cr}
+
+::: {.epigraphe}
+« Personne ne veut courir. Mais personne ne veut arriver le dernier. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : les bidons d'huile {#ouverture-cr .unnumbered}
+
+Karim vend l'huile à $600$ dinars le bidon. Il a promis de garder ce prix tant qu'il lui en reste. Chaque semaine, il en reçoit un peu moins qu'il n'en vend. La pile baisse. Tout le quartier le voit.
+
+Tout le monde sait aussi une autre chose. Quand la pile sera finie, l'huile coûtera plus cher.
+
+Jeudi soir, il reste $80$ bidons. « Deux semaines encore », pense Karim.
+
+Vendredi, à neuf heures, il n'y a plus rien.
+
+Nadia arrive à neuf heures dix. « Mais il en restait pour deux semaines ! »
+
+« Oui, dit Karim. Tout le monde le savait. C'est pour cela qu'ils sont venus. »
+
+Hocine referme son journal. « Pareil à Londres, en 1992. Sauf que c'était des milliards. »
+
+> **Comment un pays perd-il sa monnaie en un week-end ? Est-ce une panique, ou un calcul ?**
+
+La réponse courte : les deux existent. Une banque centrale qui promet un prix vend des dollars, comme Karim vend de l'huile. Si la pile baisse toujours, l'attaque est un **calcul** : elle arrive **avant** la fin, à une date que l'on peut trouver. Mais parfois la pile ne baisse pas. Alors tout dépend de ce que chacun croit des autres, et la crise peut venir, ou ne pas venir. Ce chapitre démontre les deux. Puis il passe une journée à Londres. Enfin, il pose une question à l'Algérie : son coffre a perdu les trois quarts de ses dollars en sept ans. Pourquoi personne ne l'a-t-il attaqué ?
+
+::: {.enonce titre="Le fil rouge"}
+**La promesse.** Un dollar vaut $100$ dinars. La banque centrale le vend et l'achète à ce prix.
+
+**La monnaie.** Il y a $1\,000$ milliards de dinars. Derrière, on trouve $400$ milliards de dinars de dollars (le coffre) et $600$ milliards de crédit à l'État.
+
+**La fuite.** Chaque année, la banque prête $100$ milliards de plus à l'État.
+
+**Les gens.** Si le dollar doit monter d'un dinar dans l'année, ils rendent $20$ milliards de monnaie.
+
+Ces nombres sont **fictifs**. La @sec-cr-algerie emploie ceux de l'Algérie, de 2013 à 2025.
+:::
+
+**Ce que l'on sait déjà.** Le chapitre 2 a montré que, pour tenir un prix, il faut un coffre. Le chapitre 3 a montré que, porte ouverte et change fixe, la banque centrale ne choisit plus sa monnaie. Le chapitre 4 a montré qu'une nouvelle attendue ne fait pas bouger le prix le jour où elle arrive. On va se servir des trois.
+
+**Les moyens du chapitre.** Une droite qui descend, un petit jeu, une probabilité.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-cr-carte donne le plan.
+
+::: {#fig-cr-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faTint\\[2pt]
+        \textbf{\ref*{sec-cr-coffre} La fuite}\\ le coffre\\ se vide};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faClock\\[2pt]
+        \textbf{\ref*{sec-cr-heure} L'heure}\\ courir avant\\ la fin};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-cr-deux} Les autres}\\ panique\\ ou calcul ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faPercent\\[2pt]
+        \textbf{\ref*{sec-cr-taux} Le taux}\\ une défense\\ qui coûte};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faLandmark\\[2pt]
+        \textbf{\ref*{sec-cr-londres} Londres}\\ un mercredi\\ de 1992};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-cr-algerie} L'Algérie}\\ la porte fermée};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-cr-code} Vérifier}\\ R, puis Python};
+  \node[boite=vertA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-cr-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. De la pile de Karim au coffre d'Alger.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1978" lieu="Washington"}
+Stephen Salant et Dale Henderson étudient les ventes d'or des États. Un stock vendu à prix fixe finit par une ruée [@SalantHenderson1978].
+:::
+
+::: {.jalon an="1979" lieu="États-Unis"}
+Paul Krugman remplace l'or par les dollars d'une banque centrale [@Krugman1979].
+:::
+
+::: {.jalon an="1992" lieu="Londres"}
+En un jour, la livre sort du système européen [@Naef2022]. L'ancien modèle ne suffit plus.
+:::
+
+::: {.jalon an="1996" lieu="Berkeley"}
+Maurice Obstfeld montre qu'une crise peut arriver parce qu'on y croit [@Obstfeld1996].
+:::
+
+::: {.jalon an="1998" lieu="Yale, Oxford"}
+Stephen Morris et Hyun Song Shin ajoutent un peu de brouillard. Une seule fin reste possible [@MorrisShin1998].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le coffre fuit {#sec-cr-coffre}
+
+### Prêter à l'État, et perdre des dollars
+
+Les gens gardent la monnaie dont ils ont besoin, pas plus. Si la banque centrale en crée davantage, ils apportent le surplus au guichet, et demandent des dollars. Avec un prix fixe, elle doit les donner.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#prp-cr-fuite}
+## Le crédit vide le coffre
+
+Le prix du dollar est fixe, et les gens gardent toujours la même quantité de monnaie. La banque centrale prête $\mu$ de plus chaque année. Alors le coffre perd $\mu$ par an. S'il contient $R_0$, il est vide après
+$$\frac{R_0}{\mu} \quad \text{années.}$$
+:::
+
+::: {.proof}
+La monnaie a deux sources : le coffre $R$ et le crédit $D$. Donc $M = R + D$. Si $M$ ne change pas et si $D$ monte de $\mu$, alors $R$ baisse de $\mu$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-fuite}
+## Quatre ans devant soi
+
+(Le fil rouge.) Le coffre vaut $400$, et la fuite est de $100$ par an. Quand sera-t-il vide, si personne ne court ?
+:::
+
+**Résolution.** $400/100 = 4$ ans.
+
+**Résultat.** Le ministre se dit : « J'ai quatre ans. » C'est ce que pensait Karim, jeudi soir. Il oublie que tout le monde sait compter.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## L'heure de l'attaque {#sec-cr-heure}
+
+### Le prix dans l'ombre
+
+Imaginons que le coffre soit vide **aujourd'hui**. Le dollar serait libre. Combien vaudrait-il ? Appelons ce nombre le **prix dans l'ombre**. Personne ne le voit au guichet. Mais tout le monde peut le calculer.
+
+Au début, il est **sous** $100$. Acheter un dollar à $100$ serait une mauvaise affaire. Chaque année, le crédit monte, et l'ombre monte aussi. Le jour où elle atteint $100$, il faut être au guichet. Un jour plus tard, il est trop tard.
+
+On écrit la monnaie que les gens gardent : $M = \beta s - \alpha \dot s$. Ici, $s$ est le prix du dollar, et $\dot s$ sa hausse en un an. Quand le dollar vaut plus, les prix suivent, et il faut plus de monnaie. Quand il **va** monter, on préfère les dollars.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-cr-heure}
+## L'heure de Krugman
+
+Le dollar est fixé à $\bar s$. Le crédit monte de $\mu$ par an, pour toujours, et tout le monde le sait. Le coffre contient $R_0 > \alpha\mu/\beta$. Alors l'attaque a lieu après
+$$T = \frac{R_0}{\mu} - \frac{\alpha}{\beta} \quad \text{années,}$$
+donc **avant** la fin naturelle. Ce jour-là, le coffre perd d'un coup $\alpha\mu/\beta$, et tombe à zéro. Ensuite, le dollar monte de $\mu/\beta$ par an, en partant de $\bar s$, **sans saut**.
+:::
+
+::: {.proof}
+**L'ombre.** Coffre vide, la monnaie est le crédit : $\beta s - \alpha \dot s = D$. Comme $D$ monte de $\mu$ par an, essayons un prix qui monte de $\mu/\beta$ par an :
+$$s = \frac{D}{\beta} + \frac{\alpha \mu}{\beta^2} .$$
+On remplace : $\beta s - \alpha \dot s = D + \alpha\mu/\beta - \alpha\mu/\beta = D$. C'est juste. (On écarte les prix qui s'envolent sans raison.)
+
+**Le jour.** Si l'ombre dépassait $\bar s$ le jour de l'attaque, on gagnerait à coup sûr en achetant la veille. Tout le monde serait donc venu plus tôt. Si elle était sous $\bar s$, les acheteurs perdraient, et personne ne viendrait. Elle vaut donc **exactement** $\bar s$ : le crédit est alors $D_T = \beta\bar s - \alpha\mu/\beta$.
+
+**La date.** Au départ, $\beta \bar s = D_0 + R_0$. Et $D_T = D_0 + \mu T$. On trouve $\mu T = R_0 - \alpha\mu/\beta$. Le coffre contient à cet instant $\beta \bar s - D_T = \alpha\mu/\beta$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-heure}
+## Deux ans trop tôt
+
+(Le fil rouge.) $\beta = 10$, $\alpha = 20$, $\mu = 100$ et $R_0 = 400$. Quand l'attaque a-t-elle lieu ? Combien le coffre perd-il ce jour-là ? Que fait ensuite le dollar ?
+:::
+
+**Résolution.** $T = 400/100 - 20/10 = 2$ ans. Perte : $20 \times 100/10 = 200$. Ensuite, $100/10 = 10$ dinars par an.
+
+**Résultat.** L'attaque arrive **deux ans avant** la fin. Le coffre est encore à moitié plein. Il se vide en une matinée (@fig-cr-heure). Le ministre dira : « Nous avions des réserves, les spéculateurs nous ont trahis. » Mais la date était écrite depuis le premier jour.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-cr-heure fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.92cm, y=0.0085cm, font=\small]
+  \draw[axe] (0,0) -- (5.6,0) node[below, xshift=-2mm, yshift=-3.4mm] {année}; \draw[axe] (0,0) -- (0,460) node[above] {le coffre}; \foreach \v in {200,400} {\node[left] at (0,\v) {$\v$}; \draw[grisA!25] (0,\v) -- (5.4,\v);} \foreach \x in {0,1,...,5} \node[below] at (\x,0) {$\x$};
+  \draw[grisA, dashed, line width=1.1pt] (2,200) -- (4,0) node[midway, right, xshift=1mm] {si personne ne courait}; \draw[bleuA, line width=1.8pt] (0,400) -- (2,200) -- (2,0) -- (5.2,0); \node[rougeA, left, align=right, font=\footnotesize] at (1.95,95) {l'attaque};
+  \begin{scope}[xshift=7.6cm]
+  \draw[axe] (0,0) -- (5.6,0) node[below, xshift=-2mm, yshift=-3.4mm] {année}; \draw[axe] (0,0) -- (0,460) node[above] {le dollar}; \foreach \v/\t in {100/80,200/100,300/120,400/140} {\node[left] at (0,\v) {$\t$}; \draw[grisA!25] (0,\v) -- (5.4,\v);} \foreach \x in {0,1,...,5} \node[below] at (\x,0) {$\x$};
+  \draw[grisA, dashed, line width=1.1pt] (0,100) -- (2,200) node[midway, below, sloped, font=\footnotesize] {l'ombre}; \draw[orangeA, line width=1.8pt] (0,200) -- (2,200) -- (5.2,360);
+  \end{scope}
+\end{tikzpicture}
+```
+
+À gauche, le coffre baisse, puis tombe d'un coup à zéro. À droite, le prix dans l'ombre rejoint $100$ après deux ans. À partir de là, le dollar est libre, et il monte.
+
+:::
+
+::: {.interpretation}
+**Personne ne panique.** Chacun fait un calcul simple. Au guichet, un dollar coûte encore $100$. Demain, il en vaudra plus. Ce qui ressemble à une folie est une **bonne lecture** du bilan.
+
+**L'avance vient de nous.** Elle vaut $\alpha/\beta$. Plus les gens quittent vite une monnaie qui baisse, plus l'attaque vient tôt.
+
+**Un emprunt achète du temps, rien d'autre.** Avec $100$ de plus dans le coffre, on gagne un an. La fuite, elle, est toujours là. Seule une fuite plus petite change l'histoire.
+:::
+
+::: {.portrait nom="Paul Krugman" dates="né en 1953" lieux="Albany, New York" initiales="PK" image="images/portraits/krugman.jpg" index="Krugman, Paul"}
+**Un élève de Dornbusch.** Il naît à Albany, dans l'État de New York. Il étudie à Yale, puis au Massachusetts Institute of Technology, où il finit sa thèse en 1977. Le professeur aux petits déjeuners de huit heures est son directeur.
+
+**Une idée venue de l'or.** Étudiant, il passe par la banque centrale américaine. Salant et Henderson y écrivent un article sur l'or : un État qui vend son stock à prix fixe le perd d'un coup. Krugman voit que les dollars d'une banque centrale sont ce stock.
+
+**Un autre prix.** En 2008, il reçoit le prix d'économie en mémoire d'Alfred Nobel. Ce n'est pas pour les crises : c'est pour ses travaux sur le commerce et les villes.
+
+**Un homme public.** Longtemps, il a aussi écrit dans un grand journal. On a beaucoup discuté ses chroniques. Le modèle de 1979, lui, est dans tous les cours.
+
+::: {.plusloin}
+Voir @Krugman1979 et @FloodGarber1984, qui donne la version simple employée ici.
+:::
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Panique, ou calcul ? {#sec-cr-deux}
+
+### Regarder les autres
+
+Changeons l'histoire. La pile ne baisse plus. Karim reçoit autant qu'il vend. Il n'y a donc aucune raison de courir. Mais si **les autres** courent ? Alors la pile sera vide demain, et il faut courir aussi.
+
+Prenons quelques gros clients. Chacun peut acheter $w$ de dollars à la banque centrale. Venir coûte $c$ : des frais, un taux à payer. Si la promesse casse, chacun de ceux qui sont venus gagne $G$. Elle casse si l'on demande au moins tout le coffre.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-cr-zones}
+## Les trois zones du coffre
+
+Il y a $n$ clients, chacun peut demander $w$, et $0 < c < G$. Chacun choisit seul, en même temps que les autres. Alors :
+
+1. si $R \leq w$, la promesse **casse** toujours ;
+2. si $R > n w$, elle **tient** toujours ;
+3. si $w < R \leq n w$, **deux** fins sont possibles : personne ne vient et elle tient, ou tout le monde vient et elle casse.
+:::
+
+::: {.proof}
+**Petit coffre.** Un client seul suffit. S'il vient, il gagne $G - c > 0$, quoi que fassent les autres. Donc tous viennent.
+
+**Grand coffre.** Même tous ensemble, ils échouent. Venir coûte $c$ et ne rapporte rien. Donc personne ne vient.
+
+**Au milieu.** Si personne ne vient, un client seul échoue, et perd $c$ : il reste chez lui. Si tous viennent, la promesse casse, et chacun gagne $G - c > 0$ : celui qui resterait chez lui ne gagnerait rien. Dans les deux cas, personne n'a envie de changer.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-zones}
+## Quatre grandes banques
+
+Quatre banques peuvent demander chacune $50$ milliards. Venir coûte $1$, et la chute rapporte $4$. Que se passe-t-il si le coffre contient $40$ ? $120$ ? $250$ ?
+:::
+
+**Résolution.** Les bornes sont $50$ et $200$. Avec $40$, la promesse casse. Avec $250$, elle tient. Avec $120$, on ne sait pas.
+
+**Résultat.** Deux pays peuvent avoir le même coffre, le même budget et la même banque centrale. L'un vit tranquille. L'autre s'effondre un mardi. La différence n'est pas dans le pays. Elle est dans ce que chacun **croit des autres** (@fig-cr-zones).
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#fig-cr-zones fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.046cm, y=1cm, font=\small]
+  \fill[rougeA!22] (0,0) rectangle (50,.9); \fill[orA!22] (50,0) rectangle (200,.9); \fill[vertA!22] (200,0) rectangle (290,.9);
+  \draw[axe] (0,0) -- (297,0); \node[font=\footnotesize] at (252,1.22) {le coffre, en milliards}; \foreach \x in {0,50,100,150,200,250} {\draw (\x,.06) -- (\x,-.06); \node[below] at (\x,-.06) {$\x$};}
+  \node[align=center] at (25,.45) {casse}; \node[align=center] at (100,.45) {on ne sait pas}; \node[align=center] at (245,.45) {tient};
+  \draw[bleuA, line width=1.6pt] (150,-.05) -- (150,1.15) node[above, bleuA] {avec du brouillard : $150$};
+\end{tikzpicture}
+```
+
+Les trois zones, pour quatre banques de $50$. Le trait bleu est la réponse de la proposition suivante.
+
+:::
+
+### Un peu de brouillard
+
+Dans la zone du milieu, le théorème ne choisit pas. C'est gênant : une théorie qui dit « peut-être » n'aide pas beaucoup le ministre. Morris et Shin ont trouvé une issue. Personne ne connaît **exactement** le coffre. Chacun en a une idée, un peu fausse. Et chacun sait que les autres sont dans le même cas.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-cr-brouillard}
+## Le brouillard choisit
+
+Il y a un très grand nombre de petits clients. Ensemble, ils peuvent demander $S$. Chacun voit le coffre avec une petite erreur, au hasard autour de la vraie valeur, et vient si ce qu'il voit est sous un seuil, le même pour tous. Le coffre est loin des deux bouts. Alors la promesse casse si, et seulement si,
+$$R \leq \left(1 - \frac{c}{G}\right) S .$$
+:::
+
+::: {.proof}
+Soit $x^{*}$ le seuil. Ce que chacun voit est réparti également sur une largeur $2\varepsilon$ autour du vrai coffre $R$. La part de ceux qui viennent, $\ell(R) = \dfrac{x^{*} - R + \varepsilon}{2 \varepsilon}$, baisse quand $R$ monte. Il y a donc une valeur $R^{*}$ juste au bord de la chute : $\ell(R^{*})\, S = R^{*}$.
+
+Regardons le client qui voit exactement $x^{*}$. Il hésite. Pour lui, le vrai coffre est réparti également entre $x^{*} - \varepsilon$ et $x^{*} + \varepsilon$. La chute a lieu si $R \leq R^{*}$, donc avec la probabilité $\dfrac{R^{*} - x^{*} + \varepsilon}{2 \varepsilon} = 1 - \ell(R^{*})$. Hésiter veut dire : $G\,(1 - \ell(R^{*})) = c$. Donc $\ell(R^{*}) = 1 - c/G$, et $R^{*} = (1 - c/G)\,S$. L'erreur $\varepsilon$ a disparu.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-brouillard}
+## Une seule réponse
+
+Les clients peuvent demander $200$ ensemble, avec $c = 1$ et $G = 4$. Quel coffre faut-il ? Et si la banque centrale double le coût, avec $c = 2$ ?
+:::
+
+**Résolution.** $(1 - 1/4) \times 200 = 150$. Puis $(1 - 2/4) \times 200 = 100$.
+
+**Résultat.** Un coffre de $120$ casse dans le premier cas, et tient dans le second. La banque centrale n'a pas un dollar de plus. Elle a seulement rendu l'attaque plus **chère**. On a démontré le résultat pour une règle simple, « venir sous un seuil ». Morris et Shin montrent davantage : dans leur modèle, aucune autre règle ne survit [@MorrisShin1998].
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Défendre par le taux {#sec-cr-taux}
+
+### Payer les gens pour qu'ils restent
+
+Pour rendre l'attaque chère, une banque centrale monte son taux. Celui qui veut acheter des dollars avec de l'argent emprunté doit alors payer beaucoup. Mais combien faut-il ? La réponse surprend toujours.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#prp-cr-taux}
+## Le prix d'une semaine
+
+Les gens pensent que la monnaie peut perdre $\delta$ pour cent dans la semaine, avec la probabilité $\pi$. Ils n'ont pas peur du risque. Pour qu'ils restent, le taux **annuel** doit dépasser celui du monde de
+$$52\, \pi\, \delta \quad \text{points.}$$
+:::
+
+::: {.proof}
+En une semaine, la perte moyenne est $\pi \delta$. Il faut donc un intérêt plus haut de $\pi \delta$ pour cette semaine. Un taux annuel est, en intérêts simples, $52$ fois celui d'une semaine.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-taux}
+## Cinq points ne servent à rien
+
+On craint une chute de $15\,\%$, avec une chance sur deux. Quel taux faut-il ? Et contre quelle probabilité cinq points de plus suffisent-ils ?
+:::
+
+**Résolution.** $52 \times 0{,}5 \times 15 = 390$ points. Et $\pi = \dfrac{5}{52 \times 15} = 0{,}6\,\%$.
+
+**Résultat.** Cinq points de taux font mal à tous ceux qui ont un crédit, pendant des mois. Contre une vraie peur, ils ne pèsent **rien**. Voilà pourquoi une défense par le taux est soit inutile, soit terrible. En 1992, la Suède est allée jusqu'au bout : $500\,\%$, le $16$ septembre [@Riksbank1992]. Elle a tenu deux mois. Puis la couronne a flotté.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Londres, un mercredi {#sec-cr-londres}
+
+### Une journée
+
+La livre est attachée au mark. En Allemagne, les taux sont hauts. Au Royaume-Uni, c'est la récession, et l'on voudrait des taux bas. Le mardi soir, un mot du président de la Bundesbank circule : il aurait fallu, dit-il en substance, changer davantage de prix. Alain Naef a retrouvé dans les archives ce qui s'est passé ensuite [@Naef2022].
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+| Le 16 septembre 1992 | Ce que fait la Banque d'Angleterre |
+|:----------------------|:----------------------------------------------|
+| Dans la nuit | la livre est déjà passée sous son plancher |
+| Avant $9$ heures | elle a dépensé plus de $1{,}8$ milliard de dollars |
+| $11$ heures | elle monte son taux de $10$ à $12\,\%$ |
+| $14$ h $15$ | elle annonce $15\,\%$ |
+| $16$ heures | elle prévient les autres banques centrales : la livre sort |
+| $19$ h $30$ | le ministre l'annonce au pays |
+
+: Une journée à Londres. Source : @Naef2022 {#tbl-cr-londres tbl-colwidths="[28,72]"}
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-londres}
+## Combien, et à quelle vitesse ?
+
+La crise coûte environ $22$ milliards de dollars au coffre, presque tous en quelques heures. En 2015, le coffre algérien a perdu $34{,}9$ milliards en un an. Combien de mois l'Algérie a-t-elle mis à perdre autant que Londres ?
+:::
+
+**Résolution.** $22/34{,}9 \times 12 = 7{,}6$ mois.
+
+**Résultat.** Quelques **heures** d'un côté, près de huit **mois** de l'autre. La taille n'explique pas la différence. La porte, si : à Londres, n'importe qui pouvait vendre des livres.
+
+::: {.critique titre="Trois histoires pour un seul mercredi"}
+**La première histoire.** « Le pays imprimait trop, et son coffre fuyait. » C'est le @thm-cr-heure. Mais ce n'était pas le cas du Royaume-Uni en 1992.
+
+**La deuxième.** « Tout le monde a cru que les autres allaient vendre. » C'est le @thm-cr-zones. Obstfeld pense à ces cas : un gouvernement qui souffre du taux élevé finit par lâcher, et tout le monde le sait [@Obstfeld1996].
+
+**La troisième.** « C'est la faute du dollar. » Il baissait, l'argent allait vers le mark, et la corde européenne se tendait. Eichengreen et Naef le voient dans des données de chaque jour [@EichengreenNaef2022].
+
+**Le danger.** Avec trois histoires, on explique toujours tout, **après**. Aucune n'avait donné la date avant.
+:::
+
+::: {.vivante titre="Peut-on voir venir une crise ?"}
+**Les signaux.** En 1998, Graciela Kaminsky, Saúl Lizondo et Carmen Reinhart cherchent ce qui bouge avant les crises de change. Le coffre baisse, les exportations aussi, et la monnaie est trop chère [@KaminskyLizondoReinhart1998].
+
+**Les machines.** En 2023, une équipe menée par Kristina Bluwstein, à la Banque d'Angleterre, apprend à des algorithmes à prévoir les crises **financières**. Ils font mieux que la régression logistique. Deux signes ressortent : le crédit qui monte vite, et des taux longs trop proches des taux courts [@BluwsteinEtAl2023].
+
+**Dans un laboratoire.** Des joueurs doivent attaquer, ou non. Ils suivent un seuil, avec ou sans brouillard [@HeinemannNagelOckenfels2004].
+
+**Ce qui résiste.** Une alarme parfaite se détruirait elle-même. Si elle sonnait pour mardi, l'attaque aurait lieu lundi.
+
+::: {.plusloin}
+Voir @BluwsteinEtAl2023 et @HeinemannNagelOckenfels2004.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Il reste des réserves, donc on est tranquille. »** L'attaque vient quand il en reste.
+
+**« C'est la faute des spéculateurs. »** Ils choisissent l'heure. Ils ne font pas la fuite.
+
+**« Si personne n'avait paniqué, rien ne serait arrivé. »** Vrai dans la zone du milieu. Faux quand le coffre fuit.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : le coffre que personne n'a attaqué {#sec-cr-algerie}
+
+### Sept ans de fuite
+
+En 2014, le prix du pétrole tombe. L'Algérie gagne moins de dollars, et continue d'en dépenser. Le coffre se vide.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+| Fin d'année | 2013 | 2016 | 2020 | 2022 | 2025 |
+|:--------------------------------|---:|---:|---:|---:|---:|
+| Le coffre, en milliards de dollars | $194{,}7$ | $114{,}4$ | $48{,}9$ | $61{,}7$ | $52{,}5$ |
+| Le dollar, en dinars | $79$ | $109$ | $127$ | $142$ | $132$ |
+| Part de la monnaie qu'il rachète, en % | $129$ | $91$ | $35$ | $38$ | $24$ |
+
+: Le coffre algérien, hors or ; dollar officiel, moyenne de l'année. Source : @WDI2026 ; calculs de l'auteur {#tbl-cr-coffre tbl-colwidths="[45,11,11,11,11,11]"}
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-algerie}
+## L'heure qui n'a pas sonné
+
+À la fin de 2016, le coffre vaut $114{,}4$ milliards. Il en a perdu $30{,}3$ dans l'année. Si la fuite continue, quand sera-t-il vide ? Avec une avance de deux ans, comme dans notre pays fictif, quand l'attaque aurait-elle lieu ?
+:::
+
+**Résolution.** $114{,}4/30{,}3 = 3{,}8$ ans : à la fin de 2020. Moins deux ans : à la fin de 2018.
+
+**Résultat.** Rien de tel n'est arrivé. À la fin de 2020, il restait $48{,}9$ milliards (@fig-cr-algerie). Le coffre a perdu les **trois quarts** de ses dollars en sept ans, sans un seul jour comme celui de Londres. Pourquoi ?
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-cr-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.44cm, y=0.0205cm, font=\small]
+  \draw[axe] (0,0) -- (24.4,0); \draw[axe] (0,0) -- (0,222) node[right, xshift=1mm] {milliards de dollars}; \foreach \v in {50,100,150,200} {\node[left] at (0,\v) {$\v$}; \draw[grisA!25] (0,\v) -- (23.4,\v);} \foreach \x/\t in {1/2003,5/2007,9/2011,13/2015,17/2019,21/2023} {\draw (\x,2.5) -- (\x,-2.5); \node[below] at (\x,-2) {$\t$};}
+  \draw[bleuA, line width=1.8pt] plot coordinates {(0,23.2) (1,33.1) (2,43.2) (3,56.3) (4,77.9) (5,110.3) (6,143.2) (7,149.0) (8,162.6) (9,182.8) (10,191.3) (11,194.7) (12,179.6) (13,144.7) (14,114.4) (15,97.6) (16,80.2) (17,63.3) (18,48.9) (19,46.1) (20,61.7) (21,69.7) (22,68.4) (23,52.5)};
+  \draw[rougeA, dashed, line width=1.2pt] (14,114.4) -- (17.78,0); \node[rougeA, left, align=right, font=\footnotesize] at (15.2,45) {si la fuite de 2016\\avait continué}; \fill[bleuA] (18,48.9) circle (2pt); \node[bleuA, above right, font=\footnotesize] at (17.4,78) {fin 2020 : $48{,}9$};
+\end{tikzpicture}
+```
+
+Le coffre algérien, hors or, à la fin de chaque année, de 2002 à 2025. Source : @WDI2026.
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Qui aurait pu courir ?
+
+::: {.interpretation}
+**La porte est fermée.** Pour attaquer, il faut pouvoir **acheter**. À Alger, on n'entre pas à la banque avec un sac de dinars pour demander des dollars. Il faut une facture d'importation, un dossier d'études, ou un billet d'avion. Un voyageur a droit à $750$ euros par an [@APS2025]. Dans le @thm-cr-heure, $\alpha$ compte seulement les gens qui peuvent sortir.
+
+**La fuite a ralenti.** Moins d'importations, par des interdits et des licences. De 2017 à 2020, le coffre perd entre $14$ et $17$ milliards par an, contre $30$ et $35$ juste avant.
+
+**Le prix a bougé.** De 2013 à 2020, le dollar officiel passe de $79$ à $127$ dinars. Ce n'est pas une promesse fixe que l'on casse. C'est un prix que l'on glisse.
+
+**L'attaque est allée ailleurs.** Ceux qui voulaient fuir le dinar sont allés au square. Là-bas, le prix ne tient pas : en 2024, l'euro y vaut $81\,\%$ de plus qu'à la banque. La prime est peut-être la trace d'une attaque qui n'a pas pu entrer.
+
+Cette dernière phrase est une **hypothèse**. Le chapitre 1 en a donné d'autres : la fraude sur les factures, les voyages, l'épargne.
+:::
+
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Et si l'on ouvrait demain ?
+
+::: {#exm-cr-porte}
+## Douze points de peur
+
+À la fin de 2025, le coffre peut racheter $24{,}3\,\%$ de la monnaie. Supposons la porte ouverte, et des gens qui rendent $2\,\%$ de leur monnaie pour chaque point de baisse attendue. Quelle baisse attendue suffirait à vider le coffre ? Et en 2013 ?
+:::
+
+**Résolution.** $24{,}3/2 = 12$ points. En 2013 : $129/2 = 65$ points.
+
+**Résultat.** En 2013, il aurait fallu croire que le dinar allait perdre les deux tiers de sa valeur. Aujourd'hui, **douze points** suffiraient. Le nombre $2$ est une supposition : personne ne l'a mesuré avec la porte ouverte, puisqu'elle est fermée. Mais le rapport, de $65$ à $12$, ne dépend pas de lui.
+
+::: {.donnees titre="Ce que ces nombres ne disent pas"}
+**Une fuite n'est pas un crédit.** Dans notre modèle, le coffre fuit parce que la banque prête à l'État. En Algérie, il a surtout suivi le prix du pétrole. En 2022, le pétrole remonte, et le coffre aussi.
+
+**Sans l'or.** Ces chiffres ne comptent pas l'or. Et une partie des variations vient du prix des monnaies où le coffre est placé, et non de ventes.
+
+**Fermer a un prix.** Des usines sans pièces, des médicaments rares, une prime au square. Le coffre a tenu. Le pays a payé autrement. Ce chapitre ne sait pas dire combien.
+
+**Fermée n'est pas sûre.** En 2025, le coffre perd encore $16$ milliards. À ce rythme, et sans attaque, la règle de la @prp-cr-fuite donne un peu plus de trois ans. C'est une division, non une prévision.
+:::
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-cr-code}
+
+Le premier code cherche l'heure de l'attaque. Le second lit le coffre algérien.
+
+### En R
+
+```{r}
+#| label: cr-heure-r
+beta <- 10; alpha <- 20; mu <- 100; R0 <- 400; D0 <- 600
+c(heure = R0 / mu - alpha / beta, perte = alpha * mu / beta)
+# sans formule : on calcule l'ombre en partant de très loin
+dt <- 0.001; t <- seq(0, 30, dt); D <- D0 + mu * t
+s <- numeric(length(t)); s[length(t)] <- D[length(t)] / beta
+for (k in length(t):2)
+  s[k - 1] <- s[k] - dt * (beta * s[k] - D[k]) / alpha
+quand <- which(s >= 100)[1]
+round(c(ombre = s[1], heure = t[quand], coffre = 1000 - D[quand]))
+# le jeu : qui vient, si le coffre contient R ?
+casse <- function(R, viennent, w = 50) viennent * w >= R
+sapply(c(40, 120, 250), function(R)
+  c(un_seul = casse(R, 1), tous = casse(R, 4)))
+round(c(moitie = 52 * 0.5 * 15, cinq_points = 100 * 5 / (52 * 15)), 1)
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: cr-coffre-python
+import csv
+
+lire = lambda f: {int(r["annee"]): r for r in
+                  csv.DictReader(open("../code/" + f))}
+V = lire("algerie_monnaie_coffre_2002_2025.csv")
+R = {a: float(V[a]["reserves"]) for a in V}
+part = {a: 100 * R[a] * float(V[a]["dollar"])
+        / float(V[a]["monnaie"]) for a in V}
+for a in range(2013, 2026):
+    print(a, f"coffre {R[a]:6.1f}   perte {R[a-1] - R[a]:6.1f}",
+          f"  part {part[a]:4.0f} %")
+print("fin 2016, vide dans", round(R[2016] / (R[2015] - R[2016]), 1), "ans")
+print("fin 2025, vide dans", round(R[2025] / (R[2024] - R[2025]), 1), "ans")
+print("points de peur :", [round(part[a] / 2) for a in (2013, 2025)])
+print("mois pour perdre 22 :", round(22 / (R[2014] - R[2015]) * 12, 1))
+```
+
+**Lecture.** R part de très loin et remonte le temps. Il trouve l'ombre à $80$ aujourd'hui, à $100$ dans deux ans, et un coffre encore à $200$ ce jour-là. Python redonne le tableau de l'Algérie et les quatre calculs du chapitre.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-cr-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:------------------------|:----------------------------|:---------------------|:---------------|
+| Quand le coffre est-il vide ? | $R_0/\mu$ | personne ne court | @prp-cr-fuite |
+| Quand l'attaque ? | $R_0/\mu - \alpha/\beta$ | la fuite continue | @thm-cr-heure |
+| Panique ou calcul ? | trois zones | chacun regarde les autres | @thm-cr-zones |
+| Une seule réponse ? | casse si $R \leq (1 - c/G)\,S$ | un peu de brouillard | @prp-cr-brouillard |
+| Quel taux pour tenir ? | $52\,\pi\,\delta$ points | une semaine | @prp-cr-taux |
+
+: Les résultats du chapitre et leurs conditions {#tbl-cr-synthese tbl-colwidths="[27,30,25,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Quand le coffre fuit, l'attaque vient avant la fin. C'est un calcul.
+- Quand il ne fuit pas, tout dépend de ce que chacun croit des autres.
+- Monter le taux coûte très cher, ou ne sert à rien.
+- Le 16 septembre 1992, Londres a perdu 22 milliards, presque tous en quelques heures.
+- L'Algérie en a perdu 146 en sept ans, sans attaque : la porte était fermée.
+:::
+
+**Retour au problème.** Le vendredi suivant, Karim a reçu ses bidons. Il a changé l'étiquette : $700$ dinars.
+
+« C'est plus cher, dit Nadia. »
+
+« Oui. Mais regarde. »
+
+Il est midi. La pile est toujours là. Personne ne court.
+
+« Et ceux de vendredi dernier, demande Lila, ils étaient méchants ? »
+
+Da Arezki réfléchit. « Non. Le premier avait compris. Le dernier a eu peur. Ils ont porté le même bidon. »
+
+**Ce qui n'est pas établi.** Tout ce chapitre vient d'une promesse : un prix entre **deux** monnaies. Certains pays ont trouvé une réponse radicale. Ils n'ont plus de prix à tenir, parce qu'ils n'ont plus de monnaie à eux. Ils la partagent. Plus d'attaque sur le change. Mais que perdent-ils ? C'est le chapitre 6.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-cr-questions}
+
+1. Pourquoi l'attaque n'a-t-elle pas lieu le dernier jour du coffre ?
+2. Le dollar ne saute pas le jour de l'attaque. Pourquoi ?
+3. Un pays emprunte dix milliards de dollars pour remplir son coffre. Est-il sauvé ?
+4. Deux pays ont le même coffre. L'un est attaqué, l'autre non. Est-ce possible ?
+5. Pourquoi un ministre dit-il toujours « nous ne dévaluerons jamais », même la veille ?
+6. L'Algérie n'a pas connu de journée comme celle de Londres. Est-ce une bonne nouvelle ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Ce jour-là, le dollar libre vaudrait déjà plus que le prix promis. On gagnerait à venir plus tôt.
+2. Un saut prévu serait un gain sûr. Tout le monde l'aurait pris la veille, et il n'y aurait plus de saut.
+3. Il a gagné du temps. Si la fuite continue, l'attaque est seulement repoussée.
+4. Oui, si le coffre est dans la zone du milieu. Tout dépend de ce que l'on croit.
+5. S'il disait autre chose, chacun courrait tout de suite. Sa phrase n'apprend donc rien à personne.
+6. En partie. Le coffre n'a pas été vidé en un jour. Mais fermer la porte a un prix, et la prime du square le montre.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-cr-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-cr-t1}
+## Un coffre trop petit
+
+Dans le @thm-cr-heure, que se passe-t-il si $R_0 \leq \alpha\mu/\beta$ ?
+:::
+
+**Solution.** L'ombre est déjà à $\bar s$, ou au-dessus. L'attaque a lieu **tout de suite**.
+
+::: {#exr-cr-t2}
+## Acheter du temps
+
+On ajoute $X$ au coffre. Montrer que l'attaque recule de $X/\mu$ années, et qu'elle prend toujours la même somme.
+:::
+
+**Solution.** $T$ augmente de $X/\mu$. La perte $\alpha\mu/\beta$ ne contient pas $R_0$.
+
+::: {#exr-cr-t3}
+## Une fuite deux fois plus grande
+
+Avec $\mu$ doublé, montrer que l'attaque avance de $R_0/(2\mu)$ années. Que devient l'avance sur la fin naturelle ?
+:::
+
+**Solution.** $R_0/\mu$ devient $R_0/(2\mu)$. L'avance, $\alpha/\beta$, ne change pas.
+
+::: {#exr-cr-t4}
+## Où va l'argent de l'attaque ?
+
+Montrer que, le jour de l'attaque, la monnaie baisse d'autant que le coffre.
+:::
+
+**Solution.** $M = R + D$, et $D$ ne saute pas. Les gens rendent des dinars contre des dollars, car le dollar va maintenant monter de $\mu/\beta$ par an. Ils rendent $\alpha \times \mu/\beta$.
+
+::: {#exr-cr-t5}
+## Le dollar, plus tard
+
+Donner le prix du dollar $k$ années après l'attaque.
+:::
+
+**Solution.** $\bar s + k\mu/\beta$.
+
+::: {#exr-cr-t6}
+## Combien faut-il être ?
+
+Dans la zone du milieu du @thm-cr-zones, combien de clients faut-il au moins pour casser la promesse ? Montrer que ce nombre exact n'est pas une fin possible, s'il est plus petit que $n$.
+:::
+
+**Solution.** Le plus petit entier $k \geq R/w$. À ce nombre, la promesse casse, et ceux qui viennent gagnent $G - c$. Un client resté chez lui gagnerait donc à venir aussi.
+
+::: {#exr-cr-t7}
+## Aux deux bouts du brouillard
+
+Dans la @prp-cr-brouillard, que devient le seuil quand $c$ est presque nul ? quand $c$ est presque égal à $G$ ?
+:::
+
+**Solution.** Il tend vers $S$ : attaquer est gratuit, et il faut tout avoir. Puis vers $0$ : attaquer ne rapporte rien, et presque rien ne suffit.
+
+::: {#exr-cr-t8}
+## Une peur plus longue
+
+La chute est crainte pour les $h$ prochaines semaines, avec une probabilité totale $\pi$. Quel écart de taux faut-il pendant ces semaines ?
+:::
+
+**Solution.** $52\,\pi\,\delta/h$. Une peur diffuse coûte moins cher qu'une peur de lundi.
+
+::: {#exr-cr-t9}
+## Le taux et la fuite
+
+Un pays monte son taux, et les gens gardent plus de monnaie : $M$ augmente une fois de $m$. Montrer que l'attaque recule de $m/\mu$ années.
+:::
+
+**Solution.** À crédit égal, le coffre reçoit $m$. C'est l'exercice 2. Une hausse du taux achète du temps, comme un emprunt.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-cr-n1}
+## Six ans, moins deux
+
+$R_0 = 900$, $\mu = 150$, $\alpha/\beta = 2$. Trouver la fin naturelle, l'heure de l'attaque et la perte de ce jour.
+:::
+
+**Solution.** $6$ ans. $4$ ans. $2 \times 150 = 300$.
+
+::: {#exr-cr-n2}
+## Un prêt de deux cents
+
+Dans le fil rouge, le pays emprunte $200$ pour son coffre. Quelle est la nouvelle date ?
+:::
+
+**Solution.** $600/100 - 2 = 4$ ans, au lieu de $2$.
+
+::: {#exr-cr-n3}
+## Boucher la moitié du trou
+
+Dans le fil rouge, la fuite passe à $50$. Quelle est la date ? Quelle est la perte ce jour-là ?
+:::
+
+**Solution.** $400/50 - 2 = 6$ ans. $2 \times 50 = 100$. C'est mieux que le prêt, et cela ne se rembourse pas.
+
+::: {#exr-cr-n4}
+## Cinq clients
+
+Cinq clients peuvent demander chacun $30$. Que se passe-t-il pour un coffre de $25$ ? $100$ ? $160$ ?
+:::
+
+**Solution.** Bornes : $30$ et $150$. Il casse. On ne sait pas. Il tient.
+
+::: {#exr-cr-n5}
+## Rendre l'attaque chère
+
+$S = 300$ et $G = 5$. Quel coffre faut-il si $c = 1$ ? si $c = 2$ ?
+:::
+
+**Solution.** $0{,}8 \times 300 = 240$. Puis $0{,}6 \times 300 = 180$.
+
+::: {#exr-cr-n6}
+## Une chance sur cinq
+
+On craint une baisse de $10\,\%$ dans la semaine, avec une chance sur cinq. Quel écart de taux faut-il ?
+:::
+
+**Solution.** $52 \times 0{,}2 \times 10 = 104$ points.
+
+::: {#exr-cr-n7}
+## Cinq cents pour cent
+
+Contre une chute de $15\,\%$, quelle probabilité un écart de $490$ points couvre-t-il ?
+:::
+
+**Solution.** $490/(52 \times 15) = 63\,\%$.
+
+::: {#exr-cr-n8}
+## L'Algérie, fin 2015
+
+Le coffre vaut $144{,}7$ milliards, et il en a perdu $34{,}9$ dans l'année. Quelle est la fin naturelle ?
+:::
+
+**Solution.** $144{,}7/34{,}9 = 4{,}1$ ans : au début de 2020.
+
+::: {#exr-cr-n9}
+## Les points de peur de 2022
+
+À la fin de 2022, le coffre rachète $38{,}2\,\%$ de la monnaie. Avec la règle de l'@exm-cr-porte, combien de points suffiraient ?
+:::
+
+**Solution.** $38{,}2/2 = 19$ points.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-cr-s1}
+## Sujet A : le ministre a cinq ans, ou huit ?
+
+(Nombres fictifs.) Le dollar est fixé à $100$ dinars. Le coffre vaut $600$, le crédit $900$, et il monte de $75$ par an. On a $\beta = 15$ et $\alpha = 45$.
+
+1. Vérifier que $\beta \bar s$ est bien égal à la monnaie. Quand le coffre serait-il vide, si personne ne courait ?
+2. Quand l'attaque a-t-elle lieu ? Combien le coffre perd-il ce jour-là ?
+3. Combien vaut le dollar à la date de la fin naturelle ?
+4. Un pays ami prête $150$. Que change-t-il ?
+5. Démontrer le théorème « L'heure de Krugman ».
+:::
+
+**Solution.**
+
+1. $15 \times 100 = 1\,500 = 600 + 900$. $600/75 = 8$ ans.
+2. $8 - 45/15 = 5$ ans. Perte : $3 \times 75 = 225$.
+3. Trois ans après l'attaque, à $75/15 = 5$ dinars par an : $115$.
+4. L'attaque recule de $2$ ans. La perte ne change pas.
+5. C'est la preuve du @thm-cr-heure.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#exr-cr-s2}
+## Sujet B : commenter quatre phrases
+
+Quatre phrases, notées de a à d. Phrase a : « Les spéculateurs ont ruiné la Banque d'Angleterre. » Phrase b : « Avec un gros coffre, on est à l'abri. » Phrase c : « Il suffit de monter le taux. » Phrase d : « L'Algérie n'a pas été attaquée, donc son dinar est solide. »
+
+1. Discuter la phrase a avec les deux théorèmes du chapitre.
+2. Quand la phrase b est-elle vraie ? Quand est-elle fausse ?
+3. Répondre à la phrase c avec la @prp-cr-taux.
+4. Que penser de la phrase d ? Utiliser le @tbl-cr-coffre.
+5. Démontrer la proposition « Le brouillard choisit ».
+:::
+
+**Solution.**
+
+1. Si le coffre fuit, ils choisissent seulement l'heure. S'il ne fuit pas, leur nombre peut suffire. En 1992, le pays n'imprimait pas trop : le second théorème convient mieux.
+2. Vraie si le coffre dépasse tout ce que l'on peut demander, et s'il ne fuit pas. Fausse s'il fuit : la date recule, c'est tout.
+3. Pour une chute de $15\,\%$ et une chance sur deux, il faut $390$ points. Aucun pays ne le supporte longtemps.
+4. Elle confond deux choses. La porte est fermée, donc personne ne peut attaquer. Mais le coffre ne rachète plus que $24\,\%$ de la monnaie, et la rue paie déjà beaucoup plus cher.
+5. C'est la preuve de la @prp-cr-brouillard.
