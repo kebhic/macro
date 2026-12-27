@@ -1,0 +1,815 @@
+# Les multiplicateurs budgétaires {#sec-mb}
+
+::: {.epigraphe}
+« Un dinar public n'a pas une valeur. Il a un chemin. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le chantier devant la boutique {#ouverture-mb .unnumbered}
+
+L'État refait la route du quartier. Coût : $100$ millions de dinars. Le chantier s'installe devant la boutique de Karim.
+
+Les premiers jours, Karim est furieux. Il y a de la poussière sur ses tomates. Puis midi arrive. Vingt ouvriers entrent.
+
+« Le pain, le fromage, la limonade ! crie-t-il à Nadia. Vite ! »
+
+Le soir, il compte. Il commande plus de pain à Yamina. Yamina embauche son neveu. Le neveu achète un téléphone.
+
+« Un dinar en fait deux, dit Hocine. C'est le **multiplicateur**. Tout le monde sait cela. »
+
+Lila regarde la grande machine jaune. « Elle vient d'où ? »
+
+« D'Allemagne. »
+
+« Et le goudron ? »
+
+« … »
+
+« Et le téléphone du neveu ? »
+
+Hocine replie son journal. « Bon. Un dinar en fait peut-être **un**. »
+
+> **Un dinar de dépense publique fait-il plus, ou moins, qu'un dinar de revenu ? De quoi cela dépend-il ? Et comment le savoir ?**
+
+La réponse courte : il n'y a pas **un** multiplicateur. Il y en a autant que de chemins. Il dépend de ce que l'on achète, de qui reçoit l'argent, de la banque centrale, et du moment. On peut le calculer dans chaque cas. On peut aussi le mesurer, si l'on se méfie. Pour l'Algérie, des économistes du Fonds monétaire l'ont fait. Leur réponse est petite quand on dépense, et bien plus grande quand on **coupe**.
+
+::: {.enonce titre="Le fil rouge"}
+**Les familles.** Une part $\lambda = 0{,}4$ de chaque dinar gagné va à des gens contre le mur : ils dépensent tout. Les autres étalent, et ne changent presque rien.
+
+**Les fuites.** L'impôt prend $\tau = 0{,}25$ d'un dinar gagné. Sur un dinar dépensé par une famille, $m = 0{,}2$ part en importations. Pour un chantier, c'est $a = 0{,}4$.
+
+Ces nombres sont **fictifs**. La @sec-mb-algerie emploie ceux que l'on a estimés pour l'Algérie.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 1*, au chapitre 7, a démontré le multiplicateur simple et ses fuites. *Économie ouverte* a montré ce qu'en fait le change. Le chapitre 3 a compté les gens contre le mur. Ici, on réunit tout, on ajoute la banque centrale, et l'on revient à la question laissée ouverte au chapitre 2 : couper alourdit-il la dette ?
+
+**Les moyens du chapitre.** Une équation du premier degré, un petit système à trois lignes, une régression.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-mb-carte donne le plan.
+
+::: {#fig-mb-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faRoad\\[2pt]
+        \textbf{\ref*{sec-mb-route} Le chemin}\\ une route,\\ ou une aide};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faUniversity\\[2pt]
+        \textbf{\ref*{sec-mb-banque} La banque}\\ centrale : un,\\ moins, ou plus};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faCompress\\[2pt]
+        \textbf{\ref*{sec-mb-plafond} Le plafond}\\ monter n'est pas\\ descendre};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faSearch\\[2pt]
+        \textbf{\ref*{sec-mb-mesure} La mesure}\\ qui a poussé\\ qui ?};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faCut\\[2pt]
+        \textbf{\ref*{sec-mb-coupe} La coupe}\\ quand elle\\ finit par payer};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-mb-algerie} L'Algérie}\\ $0{,}3$, puis $0{,}6$};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-mb-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-mb-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Du chantier devant la boutique aux multiplicateurs de l'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1931" lieu="Cambridge"}
+Richard Kahn suit l'argent d'un chantier, de main en main [@Kahn1931].
+:::
+
+::: {.jalon an="1936" lieu="Cambridge"}
+John Maynard Keynes en fait le cœur de sa théorie [@Keynes1936].
+:::
+
+::: {.jalon an="2002" lieu="États-Unis"}
+Olivier Blanchard et Roberto Perotti séparent la décision de l'État et la réponse de l'économie [@BlanchardPerotti2002].
+:::
+
+::: {.jalon an="2011" lieu="New York"}
+Michael Woodford montre que tout dépend de la banque centrale [@Woodford2011].
+:::
+
+::: {.jalon an="2018" lieu="Washington"}
+Maria Elkhdari, Moez Souissi et Andrew Jewell mesurent le multiplicateur de l'Algérie [@ElkhdariEtAl2018].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Une route, ou une aide {#sec-mb-route}
+
+### Suivre le dinar
+
+L'État peut acheter une route. Il peut aussi donner l'argent aux familles. Dans les deux cas, on suit chaque dinar et l'on demande deux choses. Sort-il du pays ? Tombe-t-il dans la main de quelqu'un qui va le dépenser ?
+
+::: {#thm-mb-route}
+## La route ou l'aide
+
+Les prix et l'intérêt ne bougent pas, et il y a des bras libres. Sur un dinar de revenu en plus, l'impôt prend $\tau$, et la part $\lambda$ du reste va à des gens qui dépensent tout. Les autres ne changent pas leur consommation. Une famille achète à l'étranger la part $m$ de ce qu'elle dépense. On note $\Delta = 1 - \lambda (1 - \tau)(1 - m) > 0$.
+
+1. Un dinar d'**achats** publics, dont la part $a$ est importée, crée le revenu $\;k_G = \dfrac{1 - a}{\Delta}$.
+2. Un dinar d'**aide**, dont la part $s$ va à des gens contre le mur, crée $\;k_A = \dfrac{s\,(1 - m)}{\Delta}$.
+3. L'aide fait mieux que la route si, et seulement si, $s\,(1 - m) > 1 - a$.
+:::
+
+::: {.proof}
+Le revenu du pays monte de $\Delta Y$. Les gens contre le mur en reçoivent $\lambda (1 - \tau)\,\Delta Y$ et le dépensent. La part $1 - m$ reste dans le pays. Pour la route, le premier achat dans le pays est $1 - a$. Donc $\Delta Y = (1 - a) + \lambda (1 - \tau)(1 - m)\,\Delta Y$. Pour l'aide, la première dépense dans le pays est $s\,(1 - m)$, et la suite est la même. On isole $\Delta Y$. Les deux ont le même dénominateur : on compare les numérateurs.
+:::
+
+::: {#exm-mb-route}
+## Trois façons de dépenser cent
+
+(Le fil rouge.) L'État dépense $100$ millions. Combien de revenu crée une route ? Une aide à tous, dont $s = 0{,}4$ arrive aux gens contre le mur ? Une aide donnée **seulement** à eux ?
+:::
+
+**Résolution.** $\Delta = 1 - 0{,}4 \times 0{,}75 \times 0{,}8 = 0{,}76$. Route : $0{,}6/0{,}76 = 0{,}79$, soit $79$ millions. Aide à tous : $0{,}4 \times 0{,}8/0{,}76 = 0{,}42$, soit $42$. Aide ciblée : $0{,}8/0{,}76 = 1{,}05$, soit $105$.
+
+**Résultat.** La même somme fait $42$, $79$ ou $105$. La route perd à cause des machines venues d'ailleurs. L'aide à tous perd à cause de ceux qui n'en ont pas besoin. Hocine cherchait **le** multiplicateur. Il fallait demander : pour acheter quoi, et pour donner à qui ?
+
+Attention : ce calcul ne compte que le revenu de **l'année**. Une route sert encore dans vingt ans. Une aide, non.
+
+::: {.portrait nom="John Maynard Keynes" dates="1883–1946" lieux="Cambridge, Londres" initiales="JMK" image="images/portraits/keynes.jpg" index="Keynes, John Maynard"}
+**Un homme de tout.** Il enseigne à Cambridge, conseille le Trésor, fonde un théâtre, achète des tableaux, et gère l'argent de son collège. Il épouse une danseuse russe, Lydia Lopokova.
+
+**Une démission.** En 1919, il quitte la conférence de Versailles. On demande à l'Allemagne plus qu'elle ne peut payer, dit-il. Il écrit un livre en quelques mois. C'est déjà une question de dette.
+
+**« On ne peut pas se le permettre. »** En 1929, un parti anglais propose de grands travaux contre le chômage. Le Trésor répond que cet argent manquera ailleurs. Keynes prend sa plume : un chômeur qui travaille n'enlève rien à personne. Il lui manque un nombre pour le prouver.
+
+**Le nombre.** Son élève Richard Kahn le lui donne en 1931. C'est le multiplicateur. Cinq ans plus tard, il est au centre de la *Théorie générale*.
+
+::: {.plusloin}
+Voir @Keynes1936, chapitre 10.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Ce que fait la banque centrale {#sec-mb-banque}
+
+### Un, moins d'un, ou plus d'un
+
+Jusqu'ici, l'intérêt ne bougeait pas. Mais la banque centrale regarde. Si la dépense fait monter les prix, elle peut monter l'intérêt. Alors les familles qui ont le choix, les Da Arezki, repoussent leurs achats. Le chantier de l'un chasse l'achat de l'autre.
+
+On prend maintenant **seulement** des familles qui ont le choix. Trois lignes suffisent. Tout est compté en écart à la normale. La dépense publique $g$ dure : chaque période, elle continue avec la chance $p$, sinon tout redevient normal.
+
+- Les biens : $y = c + g$.
+- Les familles : $c = p\,c - (i - p\,\pi)$. On consomme moins si le vrai intérêt monte, et l'on regarde demain.
+- Les prix : $\pi = \beta p\,\pi + \kappa\,y$. Les prix montent quand on produit plus.
+
+La banque centrale fixe $i = \phi\,\pi$.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-mb-banque}
+## Un, moins d'un, plus d'un
+
+On pose $D = (1 - p)(1 - \beta p)$, et l'on suppose $D + (\phi - p)\,\kappa > 0$. Alors
+$$k = \frac{y}{g} = \frac{1}{1 + \dfrac{(\phi - p)\,\kappa}{D}} .$$
+
+1. Si la banque centrale répond fort, $\phi > p$ : le multiplicateur est **plus petit** que $1$.
+2. Si elle garde le vrai intérêt immobile, $\phi = p$ : il vaut exactement $1$.
+3. Si elle ne bouge pas l'intérêt, $\phi = 0$ : il est **plus grand** que $1$.
+:::
+
+::: {.proof}
+Les prix donnent $\pi = \dfrac{\kappa\,y}{1 - \beta p}$. Les familles donnent $(1 - p)\,c = -(\phi - p)\,\pi$. Donc $c = -\dfrac{(\phi - p)\,\kappa}{D}\,y$. On remplace dans $y = c + g$, et l'on isole $y$. Le signe de $\phi - p$ dit si la fraction est au-dessus ou au-dessous de $1$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-mb-banque}
+## La même dépense, trois banques
+
+$\beta = 1$, $\kappa = 0{,}02$, et la dépense dure cinq périodes en moyenne : $p = 0{,}8$. Trouver $k$ si $\phi = 1{,}5$, si $\phi = 0{,}8$, et si $\phi = 0$. Et si la dépense ne dure que deux périodes ($p = 0{,}5$), avec $\phi = 0$ ?
+:::
+
+**Résolution.** $D = 0{,}2 \times 0{,}2 = 0{,}04$. $\phi = 1{,}5$ : $0{,}7 \times 0{,}02/0{,}04 = 0{,}35$, donc $k = 1/1{,}35 = 0{,}74$. $\phi = 0{,}8$ : $k = 1$. $\phi = 0$ : $-0{,}4$, donc $k = 1/0{,}6 = 1{,}67$. Pour $p = 0{,}5$ : $D = 0{,}25$, et $k = 1/0{,}96 = 1{,}04$.
+
+::: {#fig-mb-banque fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=4.6cm, y=2.5cm, font=\small]
+  \draw[axe] (0,0) -- (2.25,0) node[below, xshift=-22mm, yshift=-4mm] {force de la réponse de la banque centrale, $\phi$}; \draw[axe] (0,0) -- (0,1.95) node[right, xshift=1mm] {multiplicateur}; \foreach \x/\t in {.5/{0{,}5},1/1,1.5/{1{,}5},2/2} {\draw (\x,.02) -- (\x,-.02); \node[below] at (\x,0) {$\t$};} \foreach \y/\t in {.5/{0{,}5},1/1,1.5/{1{,}5}} {\draw[grisA!30] (0,\y) -- (2.15,\y); \node[left] at (0,\y) {$\t$};}
+  \draw[bleuA, line width=1.8pt, domain=0:2.1, samples=50] plot (\x,{1/(1+(\x-.8)*.5)}); \fill[rougeA] (0,1.667) circle (2.4pt); \fill[vertA] (.8,1) circle (2.4pt); \fill[orangeA] (1.5,.741) circle (2.4pt);
+  \node[rougeA!85!black, right] at (.04,1.72) {intérêt immobile : $1{,}67$}; \node[vertA!80!black, above right] at (.8,1) {vrai intérêt immobile : $1$}; \node[orangeA!85!black, below] at (1.5,.7) {réponse forte : $0{,}74$};
+\end{tikzpicture}
+```
+
+Le multiplicateur dépend de la banque centrale. La dépense dure cinq périodes en moyenne.
+
+:::
+
+**Résultat.** Le même chantier crée $0{,}74$, $1$ ou $1{,}67$. Rien n'a changé dans la rue. Tout s'est joué dans un bureau. C'est pourquoi les grands multiplicateurs se trouvent quand l'intérêt est déjà à zéro et n'en bouge plus. Woodford le dit simplement : avant de demander ce que fait la dépense, demandez ce que fera la banque centrale [@Woodford2011].
+
+Cela marche aussi à l'envers. Dans une union monétaire, une région ne décide pas de l'intérêt. Emi Nakamura et Jón Steinsson comparent des États américains : celui qui reçoit plus de commandes militaires gagne environ $1{,}5$ par dollar [@NakamuraSteinsson2014].
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Monter n'est pas descendre {#sec-mb-plafond}
+
+### Quand tous les bras sont pris
+
+Le @thm-mb-route suppose des bras libres. S'il n'y en a plus ? L'État paie plus cher les mêmes maçons. Un chantier privé s'arrête. Le revenu du pays ne monte pas.
+
+Mais quand l'État **coupe**, il n'y a pas de plafond. Un maçon renvoyé est un maçon renvoyé.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-mb-plafond}
+## Le plafond
+
+Le pays peut produire au plus $\bar Y$. Il produit $Y_0 = \bar Y - e$, où $e \geq 0$ est la place libre. Sans plafond, le multiplicateur serait $k$. Pour une dépense $x > 0$ :
+
+1. dépenser $x$ de plus ajoute $\min(k x,\; e)$ ;
+2. couper $x$ enlève $k x$, toujours.
+
+Le multiplicateur de la hausse est donc plus petit que celui de la baisse, dès que $e < k x$.
+:::
+
+::: {.proof}
+Le revenu est $\min(Y_0 + k\,\Delta G,\; \bar Y)$. Avec $\Delta G = x$, il monte de $\min(k x, e)$. Avec $\Delta G = -x$, on s'éloigne du plafond, et il baisse de $k x$. On divise par $x$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-mb-plafond}
+## Dix de plus, dix de moins
+
+$k = 0{,}8$. Il reste une place libre de $3$. L'État dépense $10$ de plus. Quel est le multiplicateur ? Et s'il coupe $10$ ? Et s'il n'y avait aucune place ?
+:::
+
+**Résolution.** Hausse : $\min(8, 3) = 3$, soit $0{,}3$. Baisse : $8$, soit $0{,}8$. Sans place : $0$ et $0{,}8$.
+
+**Résultat.** Un gouvernement qui dépense quand tout va bien achète surtout des prix. Un gouvernement qui coupe paie plein tarif. Le bon moment pour dépenser est celui où il y a de la place. C'est aussi celui où les caisses sont vides. Voilà tout le drame des budgets.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Qui a poussé qui ? {#sec-mb-mesure}
+
+### Le problème de la preuve
+
+On veut mesurer $k$. L'idée simple : regarder les années où l'État dépense plus, et voir si le revenu monte plus. Mais l'État dépense plus **parce que** le revenu monte : les recettes arrivent. Ou parce qu'il baisse : il faut aider. La flèche va dans les deux sens.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#prp-mb-mesure}
+## La flèche double
+
+Le revenu est $Y = k\,G + u$ et la dépense $G = b\,Y + v$. Ici, $u$ est un choc sur l'économie, $v$ une décision de l'État, sans lien entre eux, et $b k < 1$.
+
+1. La droite de $Y$ sur $G$ a, dans un grand nombre d'années, la pente
+$$k + \frac{(1 - b k)\,b \operatorname{Var}(u)}{b^2 \operatorname{Var}(u) + \operatorname{Var}(v)} .$$
+Elle surestime $k$ si $b > 0$, et le sous-estime si $b < 0$.
+2. Si l'on observe un **morceau** $z$ de la décision, sans lien avec $u$, alors $\dfrac{\operatorname{Cov}(Y, z)}{\operatorname{Cov}(G, z)} = k$.
+:::
+
+::: {.proof}
+On remplace : $G = \dfrac{b\,u + v}{1 - b k}$. **Le premier point.** La pente est $k + \operatorname{Cov}(G, u)/\operatorname{Var}(G)$. Or $\operatorname{Cov}(G, u) = \dfrac{b \operatorname{Var}(u)}{1 - b k}$ et $\operatorname{Var}(G) = \dfrac{b^2 \operatorname{Var}(u) + \operatorname{Var}(v)}{(1 - b k)^2}$. On divise. **Le second point.** $\operatorname{Cov}(Y, z) = k \operatorname{Cov}(G, z) + \operatorname{Cov}(u, z)$, et le dernier terme est nul.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-mb-mesure}
+## Un pays qui suit ses recettes
+
+La vérité est $k = 0{,}5$. Les deux variances valent $1$. Que trouve la droite si l'État dépense quand le revenu monte ($b = 0{,}4$) ? S'il aide quand le revenu baisse ($b = -0{,}4$) ?
+:::
+
+**Résolution.** $b = 0{,}4$ : $0{,}5 + 0{,}8 \times 0{,}4/1{,}16 = 0{,}78$. $b = -0{,}4$ : $0{,}5 - 1{,}2 \times 0{,}4/1{,}16 = 0{,}09$.
+
+**Résultat.** La même vérité donne $0{,}78$ dans un pays pétrolier et $0{,}09$ dans un pays prudent. Il faut donc un **morceau de décision** pur. Blanchard et Perotti remarquent qu'un parlement met plus d'un trimestre à réagir : ce que l'État fait dans le trimestre ne répond pas à l'économie du trimestre [@BlanchardPerotti2002]. Aart Kraay regarde des projets de la Banque mondiale, décidés des années plus tôt : il trouve environ $0{,}5$, dans vingt-neuf pays pauvres [@Kraay2012].
+
+::: {.donnees titre="Ce que l'on a trouvé, dans le monde"}
+**En moyenne.** Valerie Ramey réunit dix ans de travaux. La plupart des multiplicateurs de la dépense sont entre $0{,}6$ et $1$ [@Ramey2019].
+
+**Selon le pays.** Ethan Ilzetzki, Enrique Mendoza et Carlos Végh comparent quarante-quatre pays. Le multiplicateur est plus grand dans les pays riches, à change fixe, et peu ouverts. Il est petit, ou nul, là où la dette est lourde [@IlzetzkiMendozaVegh2013].
+
+**Dans le Golfe.** Raphael Espinoza et Abdelhak Senhadji trouvent, à long terme, de $0{,}3$ à $0{,}7$ pour les dépenses courantes, et de $0{,}6$ à $1{,}1$ pour l'équipement [@EspinozaSenhadji2011].
+:::
+
+::: {.critique titre="Un nombre, ou une question ?"}
+**Le doute.** On cite « le » multiplicateur comme on cite la vitesse de la lumière. Mais les théorèmes de ce chapitre disent le contraire. Il change avec la banque centrale, le moment, l'objet acheté, et les gens.
+
+**Un nombre d'hier.** Une estimation raconte les années où elle a été faite. Si ces années avaient un plafond et une banque sévère, le nombre est petit. Il ne dit pas ce qui arriverait demain, dans une crise.
+
+**Le sens du mot.** Un petit multiplicateur ne condamne pas une dépense. Un hôpital ne sert pas à faire monter le revenu de l'année. Il sert à soigner.
+:::
+
+::: {.vivante titre="Le jour où le Fonds a mesuré son erreur"}
+**Le décor.** À partir de 2010, beaucoup de pays d'Europe coupent leurs dépenses en même temps. On prévoit une petite douleur. Elle est grande.
+
+**Le calcul.** Olivier Blanchard dirige alors les études du FMI. Avec Daniel Leigh, il regarde les **erreurs** de prévision. Là où l'on avait prévu les plus fortes coupes, la croissance a le plus déçu [@BlanchardLeigh2013].
+
+**La conclusion.** Les prévisions utilisaient un multiplicateur trop petit. Dans une crise, avec un intérêt à zéro, il était nettement plus grand.
+
+**Pourquoi c'est rare.** Une institution qui mesure sa propre erreur, et la publie, donne une leçon de méthode. L'erreur n'était pas au hasard : elle suivait les coupes. C'est ce qui l'a trahie.
+
+::: {.plusloin}
+Voir @BlanchardLeigh2013.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Quand la coupe finit par payer {#sec-mb-coupe}
+
+### La suite du chapitre 2
+
+Le chapitre 2 a montré qu'une coupe peut alourdir la dette la première année, si $k (d + \tau) > 1$, où $k$ est le multiplicateur de la coupe. Et l'année d'après ? L'État économise **encore**. Le revenu, lui, ne baisse pas une seconde fois.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-mb-coupe}
+## Le jour où la coupe paie
+
+La dette vaut $d$ fois le revenu. L'État coupe $c$ fois le revenu, chaque année, pour toujours. Le revenu baisse de la part $k c < 1$ dès la première année, et y reste. L'intérêt et la croissance s'annulent. Après $n$ années, la dette pèse moins que sans la coupe si, et seulement si,
+$$n > n^{*} = \frac{k\,d}{1 - \tau k} , \qquad \text{avec } \tau k < 1 .$$
+:::
+
+::: {.proof}
+Chaque année, l'État économise $c$ et perd l'impôt $\tau k c$. Après $n$ années, la dette a baissé de $n\,c\,(1 - \tau k)$. Le revenu est multiplié par $1 - k c$. La fraction est $\dfrac{d - n\,c\,(1 - \tau k)}{1 - k c}$. Elle est sous $d$ si $n\,(1 - \tau k) > k\,d$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-mb-coupe}
+## Un an, deux ans
+
+$d = 0{,}8$ et $\tau = 0{,}25$. En quelle année la coupe paie-t-elle, si $k = 0{,}5$ ? $k = 1$ ? $k = 1{,}5$ ?
+:::
+
+**Résolution.** $k = 0{,}5$ : $0{,}4/0{,}875 = 0{,}46$, donc la première année. $k = 1$ : $0{,}8/0{,}75 = 1{,}07$, donc la deuxième. $k = 1{,}5$ : $1{,}2/0{,}625 = 1{,}9$, donc la deuxième.
+
+**Résultat.** Même avec un grand multiplicateur, une coupe qui **dure** finit par alléger la dette, et assez vite. Le vrai prix n'est pas la dette : c'est le revenu perdu. Avec $k = 1{,}5$ et une coupe de $2\,\%$, le pays perd $3\,\%$ de son revenu, chaque année. La question n'est donc pas « est-ce que cela marche ? ». C'est « qui paie, et pouvait-on attendre qu'il y ait de la place ? ».
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Le multiplicateur vaut $2$. »** Lequel, où, quand, et avec quelle banque centrale ?
+
+**« Le revenu a monté l'année où l'on a dépensé, donc la dépense a marché. »** La flèche va peut-être dans l'autre sens.
+
+**« On a dépensé $10$ et gagné $3$. Coupons $10$, on perdra $3$. »** Descendre coûte plus cher que monter ne rapporte.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : le multiplicateur de l'Algérie {#sec-mb-algerie}
+
+### Trois économistes, plusieurs méthodes
+
+En 2018, Maria Elkhdari, Moez Souissi et Andrew Jewell publient une étude au Fonds monétaire [@ElkhdariEtAl2018]. Ils emploient la règle de Blanchard et Perotti, puis d'autres méthodes, sur les années 2000 à 2015. Ils ajoutent huit autres pays pétroliers de la région, car seize années d'un seul pays ne suffisent pas. Ils mesurent l'effet sur le revenu **hors pétrole** : une route ne fait pas sortir plus de gaz.
+
+| Revenu créé par dinar, cumulé | Après 1 an | Après 3 ans | Après 5 ans |
+|:-----------------------------------|----------:|----------:|----------:|
+| Toute la dépense | $0{,}3$ | $0{,}5$ | $0{,}6$ |
+| Dépenses courantes | $0{,}6$ | $0{,}8$ | $0{,}8$ |
+| Équipement | $0{,}3$ | $0{,}7$ | $1{,}2$ |
+| Quand la dépense **monte** | $0{,}2$ | $0{,}4$ | $0{,}5$ |
+| Quand la dépense **baisse** | $0{,}6$ | $1{,}2$ | $1{,}5$ |
+
+: Les multiplicateurs estimés, Algérie et pays pétroliers voisins. Source : @ElkhdariEtAl2018, tableaux 4 et 6. Plusieurs nombres à cinq ans, et les hausses, ne se distinguent pas nettement de zéro {#tbl-mb-algerie tbl-colwidths="[43,19,19,19]"}
+
+**Trois lectures.** Le premier dinar fait **peu** : trente centimes la première année. L'équipement commence lentement et finit mieux. Et la dernière ligne est trois fois plus haute que celle du dessus.
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#exm-mb-algerie}
+## Monter cent, descendre cent
+
+L'État dépense $100$ milliards de plus. L'année suivante, le pétrole baisse, et il coupe ces $100$ milliards. On emploie les nombres à un an. Que devient le revenu hors pétrole ? Que dit la @prp-mb-plafond ?
+:::
+
+**Résolution.** Hausse : $0{,}2 \times 100 = 20$. Baisse : $0{,}6 \times 100 = 60$. L'aller-retour coûte $40$ milliards.
+
+**Résultat.** L'État revient à son point de départ, et le pays n'y revient pas. Le plafond l'explique bien : quand le pétrole est cher, tous les maçons travaillent déjà, et l'argent de plus achète surtout des prix et des importations. Dans un pays qui dépense avec le baril, cet aller-retour recommence à chaque cycle. C'est le meilleur argument pour le Fonds de régulation du chapitre 1. Il ne sert pas à être riche. Il sert à ne pas faire **le yo-yo**.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Une dépense qui monte, une dépense qui baisse
+
+::: {#fig-mb-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1cm, y=2.5cm, font=\small]
+  \foreach \y/\t in {.5/{0{,}5},1/1,1.5/{1{,}5}} {\draw[grisA!30] (0,\y) -- (10.6,\y); \node[left] at (0,\y) {$\t$};} \draw[axe] (0,0) -- (0,1.8) node[right, xshift=1mm] {revenu par dinar}; \draw (0,0) -- (10.6,0);
+  \foreach \k/\n/\a/\b/\ta/\tb in {0/après 1 an/.2/.6/{0{,}2}/{0{,}6},1/après 3 ans/.4/1.2/{0{,}4}/{1{,}2},2/après 5 ans/.5/1.5/{0{,}5}/{1{,}5}} {\fill[bleuA!75] ({.8+3.3*\k},0) rectangle ++(1,\a); \fill[rougeA!80] ({1.95+3.3*\k},0) rectangle ++(1,\b); \node[below] at ({1.87+3.3*\k},0) {\n}; \node[above] at ({1.3+3.3*\k},\a) {$\ta$}; \node[above] at ({2.45+3.3*\k},\b) {$\tb$};}
+  \fill[bleuA!75] (2.2,-.42) rectangle ++(.35,.11); \node[right] at (2.6,-.365) {la dépense monte}; \fill[rougeA!80] (6,-.42) rectangle ++(.35,.11); \node[right] at (6.4,-.365) {la dépense baisse};
+\end{tikzpicture}
+```
+
+Ce que crée, ou détruit, un dinar public, en revenu hors pétrole. Source : @ElkhdariEtAl2018, tableau 6.
+
+:::
+
+**La question du chapitre 2.** Une coupe alourdirait-elle la dette de l'Algérie ? Il fallait un multiplicateur plus grand que $1{,}28$ la première année. L'étude trouve $0{,}6$ pour une baisse. La réponse est **non**. Avec $d = 0{,}521$, $\tau = 0{,}26$ et une coupe de $2$ points de PIB, la dette passe à $(52{,}1 - 2 \times 0{,}844)/0{,}988 = 51{,}0\,\%$ dès la première année. Même avec le nombre le plus haut du tableau, $1{,}5$, la @prp-mb-coupe donne $n^{*} = 1{,}3$ : la coupe paierait la deuxième année.
+
+Mais le revenu hors pétrole perdrait, la première année, $0{,}6 \times 2 = 1{,}2$ point de PIB. Et davantage ensuite. Voilà le prix.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.donnees titre="Pourquoi si petit ?"}
+**Les importations.** Le pays importe pour environ $20\,\%$ de son PIB [@WDI2026]. Avec le @thm-mb-route, $\tau = 0{,}26$, $m = 0{,}2$ et $\lambda = 0{,}4$, il faudrait $a = 0{,}77$ pour trouver $k = 0{,}3$ : plus des trois quarts de chaque dépense partiraient à l'étranger, d'un coup. C'est trop.
+
+**Il y a donc autre chose.** Le plafond, d'abord. Les retards, ensuite : un chantier payé cette année est parfois fini dans trois ans. L'équipement passe de $0{,}3$ à $1{,}2$, et c'est peut-être ce que l'on voit là.
+
+**La banque centrale ?** Moins qu'ailleurs. Le crédit et l'intérêt réagissent peu. Le @thm-mb-banque prévoirait alors un nombre proche de $1$ ou au-dessus. C'est le contraire de ce que l'on trouve, et une question ouverte.
+:::
+
+**Prudence.** Ces nombres datent d'avant 2016. La plupart viennent de neuf pays mis ensemble, et l'Algérie n'est pas le Qatar. Les auteurs ont dû reconstituer une partie des trimestres. Et leur propre texte montre que les résultats changent avec la méthode. Il faut les lire comme un ordre de grandeur : **petit**, et **pas le même dans les deux sens**. Refaire ce travail avec les années 2016 à 2025 serait un très beau mémoire : on y trouve une coupe, une pandémie, et une forte hausse.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-mb-code}
+
+Le premier code suit l'argent tour par tour, puis fait jouer la banque centrale. Le second fabrique un pays dont on connaît la vérité.
+
+### En R
+
+```{r}
+#| label: mb-chemin-r
+# l'argent passe de main en main ; aucune formule
+chemin <- function(premier, lambda = 0.4, tau = 0.25, m = 0.2) {
+  tour <- premier; total <- 0
+  for (i in 1:200) {
+    total <- total + tour
+    tour <- lambda * (1 - tau) * (1 - m) * tour }
+  total }
+round(c(route = chemin(100 * 0.6), tous = chemin(100 * 0.4 * 0.8),
+        ciblee = chemin(100 * 0.8)))
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: mb-banque-r
+# trois lignes, trois inconnues : y, c, prix
+banque <- function(phi, p = 0.8, kappa = 0.02, beta = 1) {
+  A <- rbind(c(1, -1, 0), c(0, 1 - p, phi - p),
+             c(-kappa, 0, 1 - beta * p))
+  solve(A, c(1, 0, 0))[1] }
+round(c(sapply(c(1.5, 0.8, 0), banque), banque(0, p = 0.5)), 2)
+
+# la coupe : on attend que la dette passe sous son niveau
+annee <- function(k, d = 0.8, tau = 0.25, c = 0.02) {
+  n <- 1
+  while ((d - n * c * (1 - tau * k)) / (1 - k * c) >= d) n <- n + 1
+  n }
+sapply(c(0.5, 1, 1.5), annee)
+c(annee(0.6, 0.521, 0.26), annee(1.5, 0.521, 0.26))
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: mb-mesure-python
+import numpy as np
+hasard = np.random.default_rng(1)
+n, k = 1_000_000, 0.5                       # la vérité : 0.5
+
+def pays(b):
+    u, w, z = hasard.standard_normal((3, n))
+    v = 0.6 * z + 0.8 * w                   # z : un morceau connu
+    G = (b * u + v) / (1 - b * k)
+    Y = k * G + u
+    droite = np.cov(Y, G)[0, 1] / np.var(G)
+    morceau = np.cov(Y, z)[0, 1] / np.cov(G, z)[0, 1]
+    return droite, morceau
+
+for nom, b in (("suit ses recettes", 0.4), ("aide en crise", -0.4),
+               ("ne regarde pas", 0.0)):
+    d, m = pays(b)
+    print(f"{nom:18} droite {d:5.2f}   morceau {m:5.2f}")
+
+monte, baisse = (0.2, 0.4, 0.5), (0.6, 1.2, 1.5)
+for an, x, y in zip((1, 3, 5), monte, baisse):
+    print("après", an, "an(s) : aller-retour de 100 =",
+          round(100 * (x - y)))
+print("part importée pour 0.3 :", round(1 - 0.3 * (1 - 0.4*0.74*0.8), 2))
+```
+
+**Lecture.** R retrouve $79$, $42$ et $105$ en suivant l'argent, et les quatre nombres de la banque centrale en résolvant le système. Python montre la flèche double : la droite dit $0{,}78$ ou $0{,}09$, et le morceau de décision dit toujours $0{,}5$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-mb-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:------------------------|:----------------------------|:---------------------|:---------------|
+| Route ou aide ? | aide si $s (1 - m) > 1 - a$ | des bras libres | @thm-mb-route |
+| Et la banque centrale ? | $k < 1$, $= 1$ ou $> 1$ | selon $\phi$ et $p$ | @thm-mb-banque |
+| Monter ou descendre ? | descendre compte plus | peu de place | @prp-mb-plafond |
+| Comment mesurer ? | un morceau de décision | sans lien avec la crise | @prp-mb-mesure |
+| Couper paie-t-il ? | après $k d/(1 - \tau k)$ années | la coupe dure | @prp-mb-coupe |
+
+: Les résultats du chapitre et leurs conditions {#tbl-mb-synthese tbl-colwidths="[25,31,26,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Il n'y a pas un multiplicateur. Il y a un chemin pour chaque dinar.
+- Une aide ciblée peut faire plus qu'une route pleine de machines importées.
+- Si la banque centrale répond fort, le multiplicateur passe sous un.
+- Couper détruit plus que dépenser ne crée.
+- En Algérie, on a mesuré $0{,}3$ la première année, et $0{,}6$ quand on coupe.
+:::
+
+**Retour au problème.** Le chantier est fini. La route est belle. Les ouvriers sont partis.
+
+Karim a commandé trop de pain. Yamina n'a plus besoin de son neveu.
+
+« Et maintenant ? » demande le neveu, avec son téléphone neuf.
+
+Hocine cherche dans son journal. « On va peut-être refaire le trottoir. »
+
+« Quand le pétrole remontera », dit Da Arezki.
+
+Lila marche sur la route. Elle ne fait plus un détour de vingt minutes pour aller à l'école. « Cela, dit-elle, vous l'avez compté où ? »
+
+**Ce qui n'est pas établi.** On sait maintenant que couper dans une crise coûte cher, et que dépenser dans le bon temps ne sert presque à rien. Tout le monde devrait donc épargner quand cela va bien. Presque personne ne le fait. Faut-il l'**écrire** dans une loi, et s'attacher les mains ? Et qui tiendra la corde ? C'est le chapitre 5.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-mb-questions}
+
+1. L'État achète des trains à l'étranger. Quel est le multiplicateur de l'année ? Est-ce une mauvaise dépense ?
+2. Pourquoi une aide à tous fait-elle moins qu'une aide à quelques-uns ?
+3. La banque centrale promet de ne pas monter l'intérêt pendant deux ans. Que devient le multiplicateur ?
+4. Un pays dépense dix milliards et gagne trois. Peut-il couper dix milliards et ne perdre que trois ?
+5. Pourquoi un pays pétrolier semble-t-il avoir un grand multiplicateur dans un simple graphique ?
+6. Une coupe paie la deuxième année. Faut-il la faire ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Presque zéro : $a$ est proche de $1$. Ce n'est pas une mauvaise dépense, si les trains roulent trente ans.
+2. Ceux qui n'ont pas besoin de l'argent l'étalent sur leur vie.
+3. Il grandit, et peut dépasser $1$.
+4. Pas s'il était près du plafond. Descendre compte plein.
+5. Le baril remplit les caisses et le revenu en même temps. La flèche est double.
+6. Le calcul ne le dit pas. Il dit que la dette baissera, et ce que le pays perdra.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-mb-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-mb-t1}
+## Plus de Karim, plus d'effet
+
+Montrer que $k_G$ grandit avec $\lambda$, et diminue avec $\tau$, $m$ et $a$.
+:::
+
+**Solution.** $\Delta = 1 - \lambda (1 - \tau)(1 - m)$ baisse quand $\lambda$ monte, et monte avec $\tau$ et $m$. Le haut, $1 - a$, baisse avec $a$.
+
+::: {#exr-mb-t2}
+## Une route payée par l'impôt
+
+L'État paie la route avec un impôt de la même somme, dont la part $z$ est prise à des gens contre le mur. Trouver le multiplicateur. Est-il toujours positif ?
+:::
+
+**Solution.** Le premier tour est $1 - a - z (1 - m)$, donc $k = \dfrac{1 - a - z\,(1 - m)}{\Delta}$. Il est négatif si $z\,(1 - m) > 1 - a$ : une route très importée, payée par les plus pauvres, **appauvrit** le pays cette année.
+
+::: {#exr-mb-t3}
+## Quand le modèle explose
+
+Dans le @thm-mb-banque, on prend $\phi = 0$. Montrer que $k$ devient immense quand $p\,\kappa$ approche $(1 - p)(1 - \beta p)$. Que faut-il en penser ?
+:::
+
+**Solution.** $k = \dfrac{D}{D - p\,\kappa}$, et le bas tend vers $0$. Une dépense qui dure très longtemps, avec un intérêt bloqué, ferait des miracles. C'est plutôt le signe que le modèle ne vaut plus : aucune banque centrale ne resterait immobile.
+
+::: {#exr-mb-t4}
+## Une dépense éclair
+
+Dans le même théorème, que vaut $k$ si la dépense ne dure qu'une période, $p = 0$ ?
+:::
+
+**Solution.** $D = 1$, donc $k = \dfrac{1}{1 + \phi\,\kappa}$. Il est sous $1$, et vaut $1$ si $\phi = 0$. Sans lendemain, l'attente des prix ne joue pas.
+
+::: {#exr-mb-t5}
+## Une place que l'on ne connaît pas
+
+La place libre $e$ est inconnue : elle peut prendre toute valeur entre $0$ et $S$, avec la même chance. On dépense $x$, avec $k x \leq S$. Montrer que l'on gagne en moyenne $k x - \dfrac{(k x)^2}{2 S}$.
+:::
+
+**Solution.** Avec $h = k x$ : $\dfrac{1}{S} \int_0^{h} e\,de + h\,\dfrac{S - h}{S} = \dfrac{h^2}{2 S} + h - \dfrac{h^2}{S}$. Plus la dépense est grande, plus son rendement moyen baisse.
+
+::: {#exr-mb-t6}
+## Le délai du parlement
+
+Dans la @prp-mb-mesure, montrer que la droite simple donne $k$ si l'État ne répond pas dans la période. C'est l'idée de Blanchard et Perotti.
+:::
+
+**Solution.** Avec $b = 0$, le terme en trop est nul. Il faut donc des périodes assez **courtes** pour que le parlement n'ait pas le temps de réagir.
+
+::: {#exr-mb-t7}
+## Un mauvais morceau
+
+On croit que $z$ est sans lien avec $u$, mais $\operatorname{Cov}(z, u) = \varepsilon$. Quelle erreur fait-on ? Quand est-elle grande ?
+:::
+
+**Solution.** On trouve $k + \varepsilon/\operatorname{Cov}(G, z)$. L'erreur est grande si le morceau explique **peu** la dépense : un petit défaut est alors divisé par un petit nombre.
+
+::: {#exr-mb-t8}
+## Le chapitre 2 retrouvé
+
+Montrer que la @prp-mb-coupe, avec $n = 1$, redonne la condition du chapitre 2.
+:::
+
+**Solution.** La dette est plus lourde après un an si $1 < \dfrac{k d}{1 - \tau k}$, soit $1 - \tau k < k d$, donc $k\,(d + \tau) > 1$.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-mb-t9}
+## Le même effort, moins de douleur
+
+Deux coupes rapportent la même économie **nette** par an, $E$. Leurs multiplicateurs sont $k_1 < k_2$. Montrer que la première coûte moins de revenu.
+:::
+
+**Solution.** Il faut $c_i = \dfrac{E}{1 - \tau k_i}$, et la perte est $k_i\,c_i = \dfrac{E\,k_i}{1 - \tau k_i}$. Elle grandit avec $k_i$. On coupe d'abord là où le multiplicateur est petit : les machines importées avant les salaires des plus pauvres.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-mb-n1}
+## Un autre quartier
+
+$\lambda = 0{,}5$, $\tau = 0{,}2$, $m = 0{,}25$, $a = 0{,}3$. Trouver $k_G$, puis $k_A$ pour $s = 0{,}5$ et $s = 1$.
+:::
+
+**Solution.** $\Delta = 1 - 0{,}3 = 0{,}7$. $k_G = 1$. $k_A = 0{,}375/0{,}7 = 0{,}54$, puis $0{,}75/0{,}7 = 1{,}07$.
+
+::: {#exr-mb-n2}
+## Payée par l'impôt
+
+Avec le fil rouge, la route est payée par un impôt dont $z = 0{,}4$ est pris aux gens contre le mur. Quel multiplicateur ?
+:::
+
+**Solution.** $(0{,}6 - 0{,}32)/0{,}76 = 0{,}37$.
+
+::: {#exr-mb-n3}
+## Une banque centrale
+
+$\beta = 1$, $\kappa = 0{,}03$, $p = 0{,}7$. Trouver $k$ pour $\phi = 1{,}5$ et pour $\phi = 0$.
+:::
+
+**Solution.** $D = 0{,}09$. $1/(1 + 0{,}024/0{,}09) = 0{,}79$. $1/(1 - 0{,}021/0{,}09) = 1{,}30$.
+
+::: {#exr-mb-n4}
+## Une petite place
+
+$k = 1{,}2$, $x = 10$, $e = 5$. Que gagne-t-on à dépenser ? Que perd-on à couper ?
+:::
+
+**Solution.** $5$, puis $12$.
+
+::: {#exr-mb-n5}
+## Un pays prudent
+
+$k = 0{,}8$, $b = -0{,}5$, variances égales à $1$. Que trouve la droite simple ?
+:::
+
+**Solution.** $0{,}8 - 1{,}4 \times 0{,}5/1{,}25 = 0{,}24$.
+
+::: {#exr-mb-n6}
+## Un pays très endetté
+
+$d = 1{,}2$, $\tau = 0{,}3$, $k = 1{,}2$. En quelle année la coupe paie-t-elle ?
+:::
+
+**Solution.** $1{,}44/0{,}64 = 2{,}25$ : la troisième.
+
+::: {#exr-mb-n7}
+## Cinq ans d'équipement
+
+L'État algérien dépense $100$ milliards en équipement. D'après le tableau, combien de revenu cumulé après un an ? après cinq ans ?
+:::
+
+**Solution.** $30$ milliards, puis $120$. Le second nombre est incertain.
+
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-mb-n8}
+## Trois ans après
+
+L'aller-retour de $100$ milliards, avec les nombres à trois ans, coûte combien ?
+:::
+
+**Solution.** $40 - 120 = -80$ milliards.
+
+::: {#exr-mb-n9}
+## Quelle part importée ?
+
+Avec $\lambda = 0{,}4$, $\tau = 0{,}26$, $m = 0{,}2$, quelle part importée $a$ donnerait $k = 0{,}6$ ?
+:::
+
+**Solution.** $\Delta = 0{,}763$, et $a = 1 - 0{,}6 \times 0{,}763 = 0{,}54$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-mb-s1}
+## Sujet A : cent milliards contre la crise
+
+Un pays est en crise. Il a $100$ milliards à dépenser. Il hésite entre des machines ($a = 0{,}8$), des écoles ($a = 0{,}2$), et une aide aux plus pauvres ($s = 1$). On prend $\lambda = 0{,}5$, $\tau = 0{,}2$ et $m = 0{,}2$.
+
+1. Calculer le revenu créé par chacune.
+2. Le pays n'a une place libre que de $90$ milliards. Que change-t-on ?
+3. La banque centrale craint les prix et répond fort. Quel théorème emploie-t-on, et que dit-il ?
+4. Un député dit : « Les machines serviront vingt ans, l'aide un mois. » A-t-il raison ?
+:::
+
+**Solution.** $\Delta = 1 - 0{,}5 \times 0{,}8 \times 0{,}8 = 0{,}68$. (1) Machines : $0{,}2/0{,}68 = 0{,}29$, soit $29$. Écoles : $0{,}8/0{,}68 = 1{,}18$, soit $118$. Aide : $0{,}8/0{,}68$, soit $118$ aussi. (2) Écoles et aide butent à $90$. Dépenser environ $77$ suffit pour remplir la place. (3) Le @thm-mb-banque : le multiplicateur passe sous $1$. (4) Oui. Le multiplicateur compte le revenu de l'année, pas ce que la dépense laisse. Mais une aide en crise peut sauver une entreprise, qui sert vingt ans aussi.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#exr-mb-s2}
+## Sujet B : commenter quatre phrases
+
+1. « En Algérie, le multiplicateur est de $0{,}3$. »
+2. « Le revenu et la dépense montent ensemble : la relance marche. »
+3. « Couper la dépense ne coûte rien, puisque la dépenser ne rapporte rien. »
+4. « L'austérité alourdit toujours la dette. »
+:::
+
+**Solution.** (1) Une étude le trouve, pour la première année, avant 2016, sur le revenu hors pétrole. Avec d'autres horizons et d'autres dépenses, on va de $0{,}2$ à $1{,}5$. (2) En pays pétrolier, le baril fait monter les deux. Il faut un morceau de décision pur. (3) Non. Près du plafond, monter ne rapporte rien, mais descendre coûte plein. Le tableau dit trois fois plus. (4) Parfois la première année, si $k (d + \tau) > 1$. Une coupe qui dure finit par payer. Mais le pays paie aussi.

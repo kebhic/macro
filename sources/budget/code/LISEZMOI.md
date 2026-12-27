@@ -11,3 +11,5 @@
 - `algerie_soldes_brent_2000_2025.csv` : solde de l'`etat` et du `pays` (solde courant) en % du PIB (Fonds monétaire international) ; `brent` : prix moyen annuel du baril en dollars (EIA ; 2023 à 2025 arrondis au dollar).
 
 `python3 verif_ch03.py` refait les nombres du chapitre 3.
+
+`python3 verif_ch04.py` refait les nombres du chapitre 4 (les multiplicateurs de l'Algérie viennent d'Elkhdari, Souissi et Jewell, 2018, tableaux 4 et 6 ; ils sont écrits dans le code).
