@@ -1,0 +1,834 @@
+# Le risque de défaut {#sec-df}
+
+::: {.epigraphe}
+« Un État ne fait pas faillite. Il change de trottoir. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le trottoir d'en face {#ouverture-df .unnumbered}
+
+Karim tient un carnet. Quand un client n'a pas d'argent, Karim écrit. À la fin du mois, le client paie.
+
+Mourad doit $40\,000$ dinars. Il n'a rien signé. Aucun gendarme ne court après un carnet d'épicier.
+
+Fin novembre, Mourad ne vient pas. En décembre, Nadia le voit passer. Il marche vite, sur le trottoir **d'en face**.
+
+« Il ne paiera pas », dit Hocine.
+
+« Il paiera, dit Karim. En janvier, il aura encore besoin de pain. »
+
+« Et s'il achète son pain ailleurs ? »
+
+Karim ne répond pas.
+
+Lila lève la tête de son cahier. « Et si c'est l'**État** qui change de trottoir ? »
+
+> **Quand un État cesse-t-il de payer ? Et qui le punit ?**
+
+La réponse courte : personne ne peut forcer un État. Il paie tant que payer vaut mieux que ne pas payer. Il a besoin d'emprunter encore, il craint l'intérêt que lui coûtera la peur, et il sait ce qu'un défaut abîme. Quand il ne paie plus, tout le monde peut gagner à effacer une part. Et si les prêteurs sont ses propres citoyens, le défaut est une blessure que le pays se fait à lui-même. L'Algérie a connu les deux dettes : celle des autres, en 1994, et la sienne, aujourd'hui.
+
+::: {.enonce titre="Le fil rouge"}
+**Un pays qui va et vient.** Une année, il gagne $1{,}2$. L'année d'après, $0{,}8$. Et cela recommence.
+
+**Une dette à renouveler.** Il doit $D = 50$. L'an prochain, il pourra payer entre $60$ et $100$ : toutes les valeurs ont la même chance.
+
+**Après la chute.** Un défaut coûte $\gamma = 5\,\%$ du revenu, chaque année où l'on ne prête plus au pays.
+
+Ces nombres sont **fictifs**. La @sec-df-algerie emploie les vrais.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 3*, au chapitre 6, a montré deux choses. Il y a une dette que l'on ne **peut** pas porter. Et la peur peut suffire à faire tomber un pays. Le chapitre 5 a montré ce que vaut une parole. Ici, on demande autre chose : un pays qui **peut** payer le **veut**-il ? On calcule le prix de la peur. Puis on regarde le lendemain du défaut.
+
+**Les moyens du chapitre.** Un logarithme, une équation du second degré, une somme sans fin.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-df-carte donne le plan.
+
+::: {#fig-df-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faHandshake\\[2pt]
+        \textbf{\ref*{sec-df-pourquoi} Payer}\\ alors que rien\\ n'oblige};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faBolt\\[2pt]
+        \textbf{\ref*{sec-df-peur} La peur}\\ deux prix pour\\ une dette};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faBan\\[2pt]
+        \textbf{\ref*{sec-df-limite} La limite}\\ ce qu'un défaut\\ coûte};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faCut\\[2pt]
+        \textbf{\ref*{sec-df-effacer} Effacer}\\ donner\\ pour recevoir};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faHome\\[2pt]
+        \textbf{\ref*{sec-df-maison} Chez soi}\\ se devoir\\ à soi-même};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartBar\\[2pt]
+        \textbf{\ref*{sec-df-algerie} L'Algérie}\\ 1994, 2006,\\ aujourd'hui};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-df-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-df-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Du carnet de Karim à la dette de l'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1902" lieu="Buenos Aires"}
+Luis María Drago écrit que l'on ne recouvre pas une dette publique avec des canons.
+:::
+
+::: {.jalon an="1981" lieu="Princeton"}
+Jonathan Eaton et Mark Gersovitz : un pays paie pour pouvoir emprunter encore [@EatonGersovitz1981].
+:::
+
+::: {.jalon an="1988" lieu="Cambridge"}
+Paul Krugman montre que les prêteurs peuvent gagner à effacer [@Krugman1988].
+:::
+
+::: {.jalon an="1994" lieu="Alger, Paris"}
+L'Algérie demande du temps au Club de Paris [@BM1994].
+:::
+
+::: {.jalon an="2024" lieu="Kiel, Cambridge"}
+Quatre chercheurs mesurent deux siècles de pertes des prêteurs [@LucknerEtAl2024].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Payer, alors que rien n'oblige {#sec-df-pourquoi}
+
+### Avoir encore faim en janvier
+
+Mourad paiera s'il a encore besoin de Karim. Un pays aussi. Ses bonnes et ses mauvaises années se suivent. Dans la bonne, il rend. Dans la mauvaise, on lui prête. S'il ne rend pas, on ne lui prête plus jamais.
+
+::: {#thm-df-pourquoi}
+## La faim de janvier
+
+Un pays gagne $1 + a$ une année, puis $1 - a$, puis $1 + a$, et ainsi de suite, avec $0 < a < 1$. Une année où il consomme $x$ vaut $\ln x$. Demain compte $\beta < 1$ fois aujourd'hui. Le contrat dit : le pays donne $a$ la bonne année, et reçoit $a$ la mauvaise. S'il ne donne pas, il vit seul pour toujours, sans rien pouvoir garder.
+
+1. Il paie si, et seulement si, $\;\beta \geq \beta^{*}(a) = \dfrac{\ln (1 + a)}{-\ln (1 - a)}$.
+2. $\beta^{*}(a)$ baisse quand $a$ monte : plus sa vie est agitée, plus il paie.
+3. S'il peut **garder** son argent ailleurs après avoir trahi, la menace ne vaut plus rien.
+:::
+
+::: {.proof}
+**Le premier point.** La tentation vient une bonne année. S'il tient le contrat, il consomme toujours $1$, et $\ln 1 = 0$. S'il trahit, il consomme $1 + a$, puis $1 - a$, et cela recommence tous les deux ans. Il gagne
+$$\ln (1 + a) + \beta \ln (1 - a) + \beta^2 \ln (1 + a) + \dots = \frac{\ln (1 + a) + \beta \ln (1 - a)}{1 - \beta^2} .$$
+Il tient si ce nombre est négatif ou nul. **Le deuxième.** On dérive $\beta^{*}$. Le signe est celui de $-(1 - a) \ln (1 - a) - (1 + a) \ln (1 + a)$. La fonction $x \ln x$ est convexe et nulle en $1$. La moyenne de ses valeurs en $1 - a$ et $1 + a$ dépasse donc $0$. Le signe est négatif. **Le troisième.** Il met $a$ de côté la bonne année et le reprend la mauvaise. Il consomme $1$ chaque année, sans aucun prêteur. Et s'il en garde un tout petit peu moins, il fait mieux que le contrat (exercice t2). Trahir gagne.
+:::
+
+::: {#exm-df-pourquoi}
+## Un pays agité, un pays calme
+
+(Le fil rouge.) $a = 0{,}2$. Le pays paie-t-il si $\beta = 0{,}9$ ? Et si $a = 0{,}05$ ?
+:::
+
+**Résolution.** $\ln 1{,}2 = 0{,}182$ et $-\ln 0{,}8 = 0{,}223$, donc $\beta^{*} = 0{,}82$. Comme $0{,}9 \geq 0{,}82$, il paie. Pour $a = 0{,}05$ : $0{,}0488/0{,}0513 = 0{,}95$. Il ne paie pas.
+
+**Résultat.** On croit qu'un pays calme est un meilleur client. Ici, c'est le contraire : celui qui n'a jamais faim n'a pas besoin de l'épicier. C'est l'idée d'Eaton et Gersovitz. Mais le troisième point la détruit presque. Jeremy Bulow et Kenneth Rogoff l'ont dit en 1989 : si Mourad a un livret d'épargne, il n'a plus peur de Karim [@BulowRogoff1989]. Il faut donc **d'autres** raisons de payer. On en verra trois : le prix de la peur, le coût de la chute, et le fait que l'on se doit souvent à soi-même.
+
+::: {.portrait nom="Luis María Drago" dates="1859–1921" lieux="Buenos Aires" initiales="LMD" image="images/portraits/drago.jpg" index="Drago, Luis María"}
+**Un juriste.** Il commence dans les journaux, puis devient docteur en droit, député et juge. En août 1902, on le nomme ministre des Affaires étrangères d'Argentine.
+
+**Des canons.** Quatre mois plus tard, l'Allemagne, l'Angleterre et l'Italie bloquent les ports du Venezuela. Le pays ne paie plus ses dettes. On vient les chercher avec des navires de guerre.
+
+**Une lettre.** Le 29 décembre, Drago écrit à Washington. Celui qui prête à un État sait à qui il prête, dit-il. Il a compté le risque dans son intérêt. Une dette publique ne donne pas le droit d'occuper une terre.
+
+**Ce qui reste.** Son idée devient une doctrine. En 1907, à La Haye, une partie en passe dans un traité. Depuis, on ne recouvre plus une dette avec des bateaux. Il a fallu trouver d'autres raisons de payer. C'est tout ce chapitre.
+
+::: {.plusloin}
+Voir @MitchenerWeidenmier2010, sur ce que faisaient les canonnières.
+:::
+:::
+
+::: {.donnees titre="Une dette de blé, Alger, 1827"}
+**Le blé.** Dans les années 1790, la France achète du blé d'Alger à crédit. Deux maisons de commerce, Bacri et Busnach, le livrent. Des millions de francs restent dus [@FlyWhisk].
+
+**La colère.** Trente ans plus tard, une partie n'est toujours pas réglée. En avril 1827, le dey Hussein demande au consul de France pourquoi on ne lui répond pas. Le ton monte. Il le frappe de son éventail.
+
+**La suite.** Trois ans après, une armée débarque.
+
+**La lecture.** Ici, c'est l'État qui **devait** qui avait les canons. Les historiens discutent encore des vraies causes de 1830, et la dette n'en est qu'une. Mais l'histoire du défaut, vue d'Alger, commence du côté du prêteur.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le prix de la peur {#sec-df-peur}
+
+### Une dette, deux prix
+
+*Macroéconomie 3* supposait un défaut certain, ou nul. En vrai, on hésite. L'an prochain, l'État pourra **peut-être** payer. Le prêteur demande alors un intérêt plus haut, pour couvrir le risque. Mais cet intérêt s'ajoute à la dette, et le risque grandit. Où cela s'arrête-t-il ?
+
+```{=latex}
+\needspace{28\baselineskip}
+```
+
+::: {#thm-df-peur}
+## Deux prix pour la même dette
+
+L'État doit renouveler $D$ aujourd'hui. Il promet de rendre $R$ dans un an. Il pourra payer au plus $T$, qui prend toute valeur entre $A$ et $B$ avec la même chance. Si $T < R$, il ne rend rien. Les prêteurs ne demandent rien de plus que de récupérer $D$ en moyenne. On suppose $A \geq B/2$.
+
+1. Si $D \leq A$, le prix **calme** est possible : $R = D$, sans intérêt et sans risque.
+2. Si $D < A$, un second prix est possible, celui de la **peur** :
+$$R^{+} = \frac{B + \sqrt{B^2 - 4\,(B - A)\,D}}{2} ,$$
+avec le risque de défaut $\;\pi = \dfrac{R^{+} - A}{B - A} > 0$.
+3. Si $D > A$, aucun prix ne convient : personne ne prête.
+:::
+
+::: {.proof}
+Ce que les prêteurs attendent vaut $W(R) = R$ si $R \leq A$. Au-delà, l'État paie avec la chance $\dfrac{B - R}{B - A}$, donc $W(R) = \dfrac{R\,(B - R)}{B - A}$. Il faut $W(R) = D$. Entre $A$ et $B$, la fonction $R (B - R)$ baisse, car $R \geq A \geq B/2$. Donc $W$ monte de $0$ à $A$, puis redescend jusqu'à $0$. **Le premier point** est sur la montée. **Le deuxième** est sur la descente : on résout $R^2 - B R + (B - A) D = 0$, et l'on garde la plus grande racine, car l'autre est sous $B/2$. **Le troisième.** $W$ ne dépasse jamais $A$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-df-peur}
+## Cinquante, au prix calme et au prix de la peur
+
+(Le fil rouge.) $D = 50$, $A = 60$ et $B = 100$. Quel intérêt demande-t-on si tout le monde est calme ? si tout le monde a peur ? Quel est alors le risque ?
+:::
+
+**Résolution.** Calme : $R = 50$, l'intérêt est nul. Peur : $R^{+} = \dfrac{100 + \sqrt{10\,000 - 8\,000}}{2} = 72{,}4$. L'intérêt est de $45\,\%$. Le risque est $12{,}4/40 = 31\,\%$. On vérifie : $72{,}4 \times 0{,}69 = 50$.
+
+::: {#fig-df-peur fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.095cm, y=0.062cm, font=\small]
+  \draw[axe] (0,0) -- (107,0) node[below, xshift=-14mm, yshift=-4mm] {ce que l'État promet, $R$}; \draw[axe] (0,0) -- (0,72) node[right, xshift=1mm] {ce que les prêteurs attendent}; \foreach \x in {50,60,100} {\draw (\x,1) -- (\x,-1); \node[below] at (\x,0) {$\x$};} \node[left] at (0,50) {$D = 50$}; \draw[grisA, dashed] (0,50) -- (104,50);
+  \draw[bleuA, line width=1.8pt] (0,0) -- (60,60); \draw[bleuA, line width=1.8pt, domain=60:100, samples=40] plot (\x,{\x*(100-\x)/40});
+  \fill[vertA] (50,50) circle (2.4pt); \fill[rougeA] (72.4,50) circle (2.4pt); \node[vertA!80!black, left] at (49,55.5) {calme}; \node[rougeA!85!black, above right] at (72.6,50) {peur : $72{,}4$};
+\end{tikzpicture}
+```
+
+La même dette a deux prix. Au sommet, $60$ : on ne peut pas emprunter davantage.
+
+:::
+
+**Résultat.** Le pays n'a pas changé. Selon l'humeur, il paie $0$ ou $45\,\%$. Et la peur se justifie elle-même : à $45\,\%$, il a vraiment une chance sur trois de tomber.
+
+Le prix de la peur est une **crête**. Si l'on croit le risque un peu plus petit que $31\,\%$, on demande moins, le risque baisse encore, et l'on glisse vers le calme. Si on le croit un peu plus grand, on demande plus, et tout s'emballe : bientôt, plus personne ne prête. Le code le montrera. C'est pourquoi une crise de dette commence lentement et finit en quelques jours. Deux protections existent : quelqu'un qui promet d'acheter au prix calme, et une dette **longue**, que l'on n'a pas à renouveler chaque lundi (exercice t4).
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Jusqu'où prête-t-on ? {#sec-df-limite}
+
+### Ce que coûte la chute
+
+On sait ce qu'un pays gagne à ne pas payer : sa dette. Que perd-il ? On ne lui prête plus, ses banques vacillent, son commerce s'abîme. Disons qu'il perd la part $\gamma$ de son revenu chaque année, tant que dure la punition.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-df-limite}
+## La dette que l'on croit
+
+Le revenu du pays est constant. Un défaut efface la dette $d$, comptée en part du revenu. Il coûte $\gamma$ cette année, puis chaque année où le pays reste puni. À la fin de chaque année, la punition cesse avec la chance $e$. Le pays compte un dinar de l'an prochain comme $\dfrac{1}{1 + \rho}$ dinar d'aujourd'hui, avec $\rho > 0$. Alors il paie si, et seulement si,
+$$d \leq \bar d = \frac{\gamma\,(1 + \rho)}{\rho + e} .$$
+Cette limite monte avec $\gamma$. Elle baisse avec $e$ et avec l'impatience $\rho$, si $e < 1$.
+:::
+
+::: {.proof}
+Le pays est encore puni après $j$ années avec la chance $(1 - e)^j$. Le coût total est
+$$\gamma \sum_{j \geq 0} \left( \frac{1 - e}{1 + \rho} \right)^{j} = \frac{\gamma}{1 - \dfrac{1 - e}{1 + \rho}} = \frac{\gamma\,(1 + \rho)}{\rho + e} .$$
+Il paie si la dette effacée ne dépasse pas ce coût. Pour l'impatience, la dérivée de $\dfrac{1 + \rho}{\rho + e}$ a le signe de $e - 1$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-df-limite}
+## Trois pays, trois limites
+
+(Le fil rouge.) $\gamma = 0{,}05$. Trouver la limite pour un pays patient ($\rho = 0{,}1$) puni dix ans en moyenne ($e = 0{,}1$). Pour le même pays, puni cinquante ans ($e = 0{,}02$). Et pour un pays pressé ($\rho = 0{,}3$, $e = 0{,}1$).
+:::
+
+**Résolution.** $0{,}055/0{,}2 = 27{,}5\,\%$. $0{,}055/0{,}12 = 45{,}8\,\%$. $0{,}065/0{,}4 = 16{,}25\,\%$ du revenu.
+
+**Résultat.** On s'étonne souvent que des pays tombent avec une dette de $30\,\%$, quand d'autres vivent avec $200\,\%$. La limite n'est pas dans la dette. Elle est dans ce que l'on perd à ne pas payer. Le pays pressé du chapitre 5, celui dont le gouvernement craint de partir, a la limite la plus basse. Et regardez la punition : si elle est courte, on emprunte **moins**. Un prêteur qui oublie vite n'est pas un ami.
+
+::: {.vivante titre="Deux siècles de pertes"}
+**La question.** Quand un État ne paie plus, combien perd le prêteur ? Et combien perd le pays ?
+
+**Les prêteurs.** Clemens Graf von Luckner, Josefin Meyer, Carmen Reinhart et Christoph Trebesch réunissent $327$ accords, depuis 1815. En moyenne, le prêteur perd environ $45\,\%$. Et cette moyenne a très peu bougé en deux cents ans [@LucknerEtAl2024].
+
+**Le pays.** Une étude sœur compte ce que perd le débiteur. Trois ans après un défaut, son revenu par habitant est plus bas de $8{,}5\,\%$ que celui des pays comparables. Dix ans après, l'écart approche $20\,\%$. La pauvreté suit [@FarahYacoubEtAl2024].
+
+**Le doute.** D'autres trouvent un coût faible, ou court [@BorenszteinPanizza2009]. Un pays tombe souvent **parce que** tout va déjà mal. Où finit la crise, où commence le défaut ? C'est la flèche double du chapitre 4.
+
+::: {.plusloin}
+Voir @LucknerEtAl2024.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Donner pour recevoir {#sec-df-effacer}
+
+### « Je préfère la moitié »
+
+Karim croise enfin Mourad. « Rends-moi la moitié, et je déchire la page. » Est-il généreux ? Pas forcément.
+
+Si Mourad doit plus qu'il ne gagnera jamais, chaque heure de travail en plus va à Karim. Alors pourquoi travailler ?
+
+```{=latex}
+\needspace{26\baselineskip}
+```
+
+::: {#prp-df-effacer}
+## La dette trop lourde
+
+Un pays doit $D$. Sans effort, il pourra payer $T$. Un effort lui coûte $c$ et lui permet de payer $G$ de plus, avec $G > c > 0$. On suppose $D \geq T + G$. Il fait l'effort s'il n'y perd pas.
+
+1. Si l'on n'efface rien, il ne fait pas l'effort, et les prêteurs reçoivent $T$.
+2. S'ils ramènent la dette à $D' = T + G - c - x$, avec $0 < x < G - c$, il fait l'effort. Ils reçoivent $D' > T$, et le pays gagne $x$. **Tout le monde** gagne.
+3. Mais s'il y a $N$ prêteurs égaux et si $\dfrac{D - D'}{N} \leq x$, celui qui refuse **seul** est payé en entier. Chacun préfère donc que les autres effacent.
+:::
+
+::: {.proof}
+**Le premier point.** Tout ce qu'il produit de plus va aux prêteurs. L'effort lui coûte $c$ et ne lui rapporte rien. **Le deuxième.** Avec l'effort, il garde $T + G - D' - c = x > 0$. Sans effort, il paie $T$ et garde $0$, car $D' > T$. **Le troisième.** Si un seul refuse, le pays doit $D' + \dfrac{D - D'}{N}$. Il garde $x - \dfrac{D - D'}{N} \geq 0$ : il fait encore l'effort, et tout est payé. Le refus rapporte $D/N$ au lieu de $D'/N$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-df-effacer}
+## Soixante, ou soixante-quinze
+
+$D = 100$, $T = 60$, $G = 30$, $c = 10$. Que reçoivent les prêteurs s'ils n'effacent rien ? s'ils laissent $x = 5$ au pays ? Avec dix prêteurs, que gagne celui qui refuse ? Et avec quatre ?
+:::
+
+**Résolution.** Rien : $60$. Avec $x = 5$ : $D' = 90 - 10 - 5 = 75$. Dix prêteurs : $25/10 = 2{,}5 \leq 5$. Celui qui refuse reçoit $10$ au lieu de $7{,}5$. Quatre prêteurs : $25/4 = 6{,}25 > 5$. Si un seul refuse, le pays ne fait plus l'effort, et tout le monde retombe.
+
+**Résultat.** Effacer un quart de la dette rapporte $15$ de plus. C'est l'idée de Krugman : au-delà d'un certain poids, un prêteur gagne à prêter l'oreille [@Krugman1988]. Mais personne ne veut être le seul à le faire. C'est la caisse commune du chapitre 5, à l'envers. Il faut donc une **table**, où tous s'assoient et signent ensemble. Elle a un nom : le Club de Paris pour les États, le Club de Londres pour les banques.
+
+::: {.critique titre="Rééchelonner, est-ce effacer ?"}
+**Deux façons d'aider.** Effacer, c'est réduire ce que l'on doit. Rééchelonner, c'est donner du temps : on doit autant, mais plus tard.
+
+**Le temps est aussi un cadeau.** Cent dinars rendus dans dix ans, à $4\,\%$, quand on aurait pu les placer à $8\,\%$, ne valent que $100 \times (1{,}04/1{,}08)^{10} = 69$. Le prêteur a perdu presque un tiers, et personne ne l'a dit.
+
+**Et si l'intérêt est celui du marché ?** Alors on n'a rien donné. On a seulement évité la chute. Si le pays manquait d'argent pour deux ans, c'est assez. S'il devait trop, on a repoussé le problème, et souvent agrandi la dette.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Quand on se doit à soi-même {#sec-df-maison}
+
+### Le prêteur est dans la rue
+
+Jusqu'ici, le prêteur habitait loin. Mais l'État emprunte aussi à la banque de Samia. Et la banque prête avec l'argent de Yamina. Si l'État ne paie pas, qui perd ?
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+::: {#prp-df-maison}
+## Le défaut chez soi
+
+L'État ne rend pas la part $\theta$ de sa dette $D$. La part $s$ de cette dette appartient à des gens du pays. Chaque dinar qu'ils perdent en détruit $\kappa \geq 0$ de plus, car leurs banques prêtent moins.
+
+1. Le pays entier y gagne $\;\theta D \left[ (1 - s) - \kappa s \right]$. C'est positif si, et seulement si, $\;s < \dfrac{1}{1 + \kappa}$.
+2. Une banque a mis la part $\omega$ de ce qu'elle possède dans cette dette. Son capital est la part $k$ de ce qu'elle possède. Le défaut la ruine si, et seulement si, $\;\theta\,\omega \geq k$.
+:::
+
+::: {.proof}
+**Le premier point.** L'État gagne $\theta D$. Les gens du pays perdent $s \theta D$, et cette perte en détruit $\kappa s \theta D$ de plus. La différence est $\theta D\,(1 - s - \kappa s)$. **Le second.** La banque perd la part $\theta \omega$ de ce qu'elle possède. Son capital disparaît si cette perte l'atteint.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-df-maison}
+## La même coupe, deux pays
+
+$D = 100$, $\theta = 0{,}45$ et $\kappa = 1{,}5$. Que gagne un pays dont les gens détiennent $20\,\%$ de la dette ? $100\,\%$ ? Une banque a $k = 10\,\%$ de capital et $\omega = 30\,\%$ de dette publique. Survit-elle ?
+:::
+
+**Résolution.** $s = 0{,}2$ : $45 \times (0{,}8 - 0{,}3) = 22{,}5$. $s = 1$ : $45 \times (-1{,}5) = -67{,}5$. Le seuil est $1/2{,}5 = 40\,\%$. La banque perd $0{,}45 \times 30 = 13{,}5$ pour un capital de $10$. Elle est ruinée.
+
+**Résultat.** Le défaut sur les autres est une tentation. Le défaut sur soi-même est une perte. Voilà la troisième raison de payer, et la plus solide : quand les banques du pays détiennent la dette, le pays s'attache les mains sans loi. Nicola Gennaioli, Alberto Martín et Stefano Rossi le montrent sur de nombreux pays : le crédit tombe plus fort là où les banques tenaient plus de dette publique [@GennaioliEtAl2014]. Mais ce nœud serre dans les deux sens. Si l'État tremble, la banque tremble.
+
+Cela n'arrive-t-il jamais ? Si. Carmen Reinhart et Kenneth Rogoff ont retrouvé une longue histoire **oubliée** de défauts sur la dette intérieure [@ReinhartRogoff2011]. Ils arrivent en général dans des moments terribles, avec une inflation très haute. Car il existe une autre façon de ne pas payer chez soi, plus discrète. On paie tout, avec une monnaie qui ne vaut plus grand-chose. C'est le chapitre 7.
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Un État ne peut pas faire défaut dans sa propre monnaie. »** Il peut. Souvent, il choisit l'inflation à la place.
+
+**« Rééchelonner, c'est effacer. »** Non. C'est donner du temps. Tout dépend de l'intérêt.
+
+**« Une dette intérieure est sans danger, puisqu'on se la doit. »** Elle ne menace pas le pays de l'extérieur. Elle menace ses banques, et ceux qui y ont leur argent.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : les deux dettes de l'Algérie {#sec-df-algerie}
+
+### 1993 : quand tout part à la dette
+
+On compte ce que le service de la dette extérieure, capital et intérêts, prend sur cent dollars d'exportations.
+
+::: {#fig-df-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.25cm, y=0.05cm, font=\small]
+  \draw[axe] (0,0) -- (46,0); \draw[axe] (0,0) -- (0,94) node[right, xshift=1mm] {pour $100$ dollars d'exportations}; \foreach \y in {20,40,60,80} {\draw[grisA!30] (0,\y) -- (45,\y); \node[left] at (0,\y) {$\y$};} \foreach \x/\a in {0/1980,10/1990,20/2000,30/2010,40/2020} {\draw (\x,1) -- (\x,-1); \node[below] at (\x,0) {\a};}
+  \draw[rougeA, line width=1.8pt] plot coordinates {(0,28.2) (1,28.6) (2,31.8) (3,34.7) (4,37.7) (5,36.4) (6,58.8) (7,56.2) (8,80.3) (9,69.1) (10,65.1) (11,71.7)}; \draw[rougeA, line width=1.8pt] plot coordinates {(25,11.9) (26,22.5) (27,2.0) (28,1.4) (29,2.0) (30,1.0) (31,0.8) (32,1.1) (33,0.7) (34,0.4) (35,1.7) (36,1.0) (37,0.6) (38,0.5) (39,0.5) (40,0.7) (41,0.5) (42,0.4) (43,0.8) (44,0.8)};
+  \fill[orangeA] (13,67.4) circle (2.2pt); \fill[orangeA] (14,49) circle (2.2pt); \fill[orangeA] (16,32) circle (2.2pt); \node[orangeA!85!black, right] at (13.3,68.5) {1993 : $67$}; \node[orangeA!85!black, right] at (14.3,49.5) {1994 : $49$}; \node[orangeA!85!black, right] at (16.3,32.5) {1996 : $32$}; \node[tealA!80!black, right] at (26.8,14) {2006 : on rend d'avance};
+\end{tikzpicture}
+```
+
+Le service de la dette extérieure de l'Algérie. Trait : @WDI2026 (rien de 1992 à 2004). Points : @BM1994 pour 1993, @State1996 pour 1994 et 1996. Les définitions diffèrent un peu : pour 1993, d'autres sources donnent environ $80$.
+
+:::
+
+**Comment en est-on arrivé là ?** Le baril s'effondre en 1986. L'Algérie emprunte pour tenir, et elle emprunte **court**. À la fin de 1993, sa dette doit être rendue en trois ans environ [@BM1994]. Pendant des années, elle refuse de demander un délai. Elle préfère couper dans ses achats.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#exm-df-1993}
+## Un pays qui ne peut plus acheter
+
+Fin 1993, la dette extérieure est de $25{,}8$ milliards de dollars, soit $218{,}7\,\%$ des exportations. Le service en prend $67{,}4\,\%$. Les importations, déjà très réduites, sont de $10$ milliards [@BM1994]. Combien valent les exportations ? Le service ? Combien manque-t-il pour payer la dette **et** les importations ?
+:::
+
+**Résolution.** Exportations : $25{,}8/2{,}187 = 11{,}8$. Service : $0{,}674 \times 11{,}8 = 8{,}0$. Il reste $3{,}8$ pour acheter $10$. Il manque $6{,}2$ milliards. On vérifie avec la durée : une dette rendue en trois ans demande chaque année un tiers de $25{,}8$, soit $8{,}6$. C'est proche.
+
+**Résultat.** La dette n'était pas énorme : la moitié du PIB. Elle était **pressée**. Il manquait six milliards chaque année, et chaque prêteur attendait de voir ce que feraient les autres. C'est le @thm-df-peur, sans la salle des marchés. Le pays n'a pas dit « je ne paierai pas ». Il a dit « pas maintenant ».
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### 1994 : du temps, contre un programme
+
+En avril 1994, l'Algérie signe avec le Fonds monétaire. En juin, le Club de Paris accepte. En juillet 1995, il recommence, pour environ $7$ milliards de dollars [@BM1995]. Les banques suivent, pour $3{,}2$ milliards [@State1996].
+
+**Ce que l'on a donné.** Quinze ans pour rendre, dont quatre sans rien rendre du capital. La Banque mondiale attend $3{,}5$ milliards d'économie dès 1994 : plus de la moitié du trou.
+
+**Ce que l'on n'a pas donné.** Rien n'est effacé. La dette **monte**, de $26{,}3$ milliards en 1993 à $33{,}7$ en 1996 [@WDI2026]. Ce n'est pas la @prp-df-effacer. C'est du temps, à un intérêt proche du marché.
+
+**Ce que l'on a demandé.** Un programme dur : la dévaluation, la fin de prix soutenus, des entreprises publiques fermées. C'était aussi le temps de la guerre intérieure. Séparer ce que le pays doit à la dette, au programme et à la violence est très difficile. Ce chapitre ne le fait pas.
+
+### 2006 : rendre alors que rien n'oblige
+
+Le baril remonte. En mai 2006, l'Algérie propose de rendre d'avance au Club de Paris ce qu'elle devait jusqu'en 2011 : $7{,}9$ milliards de dollars [@ClubParis2006]. En un an, sa dette extérieure tombe de $17{,}1$ à $5{,}9$ milliards.
+
+Relisez le troisième point du @thm-df-pourquoi. Un pays qui a un livret n'a plus besoin du prêteur : il peut trahir. En 2006, l'Algérie a un immense livret, ses réserves. Le théorème lui dit : ne paie pas. Elle paie **tout**, et avant l'heure. Pourquoi ? Une dette coûtait plus cher que ce que rapportait le livret. Et un pays qui a vécu 1993 ne veut plus dépendre d'un guichet. Cela n'est pas dans le modèle. C'est dans les mémoires.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Aujourd'hui : on se doit à soi-même
+
+La nouvelle dette ne ressemble pas à l'ancienne.
+
+| | Fin 1993 | Fin 2024 |
+|:----------------------------------|-----------:|-----------:|
+| Dette extérieure, en % du PIB | $53$ | $2{,}6$ |
+| Dette de l'État, en % du PIB | | $48{,}5$ |
+| dont due à l'étranger | | $1{,}1$ |
+| dont due à la banque centrale | | environ $20$ |
+
+: Deux dettes, à trente ans d'écart. Sources : @WDI2026 et @FMI2025. En 2024, la banque centrale détient environ $42\,\%$ de la dette de l'État {#tbl-df-algerie tbl-colwidths="[52,24,24]"}
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-df-maison-algerie}
+## Peut-on gagner à ne pas se payer ?
+
+En 2024, l'État doit $48{,}5\,\%$ du PIB, dont $1{,}1$ à l'étranger. Trouver $s$. Pour quelles valeurs de $\kappa$ un défaut ferait-il gagner le pays ? Les banques ont un capital de $22{,}8\,\%$ [@FMI2025]. Avec une perte de $\theta = 45\,\%$, quelle part de dette publique les ruinerait ?
+:::
+
+**Résolution.** $s = 1 - 1{,}1/48{,}5 = 97{,}7\,\%$. Il faut $\kappa < \dfrac{1 - s}{s} = 2{,}3\,\%$. Pour les banques : $\omega \geq 0{,}228/0{,}45 = 51\,\%$.
+
+**Résultat.** Un défaut ordinaire ne rapporterait rien au pays, dès qu'un dinar perdu en détruit trois centimes de plus. La peur de 1993 ne peut donc pas revenir sous la même forme : il n'y a presque pas de prêteur étranger, et la dette est en dinars. Voilà pourquoi une dette de $52\,\%$ ne provoque pas de panique.
+
+Mais le risque n'a pas disparu. Il a changé de **porte**. Le Fonds monétaire juge le risque « élevé » [@FMI2025]. Trois fils relient l'État et ses banques. Les banques prêtent à l'État. Elles prêtent aussi à ses entreprises ; et, tous clients réunis, un prêt sur cinq n'est pas remboursé comme prévu. Et la banque centrale tient déjà deux dinars de dette publique sur cinq. Que se passe-t-il si elle en prend davantage ? On ne parle plus de défaut. On parle de prix.
+
+::: {.interpretation}
+**Une dette étrangère se paie en dollars, une dette intérieure en dinars.** La première demande des exportations. La seconde demande des impôts, ou de la monnaie. C'est pourquoi 1993 fut une crise du **gaz**, et que la suivante, s'il y en a une, serait une crise de la **monnaie**. Le même pays, la même part du PIB, et deux histoires qui n'ont presque rien en commun.
+:::
+
+**Prudence.** Le capital de $22{,}8\,\%$ est compté sur des risques pondérés : ce n'est pas exactement le $k$ de la @prp-df-maison. Nous n'avons pas trouvé la part de dette publique dans les banques. Le $\theta$ de $45\,\%$ est une moyenne de défauts extérieurs. Ce calcul montre donc où regarder, pas ce qui arrivera. Reconstruire le tableau des prêteurs de l'État, banque par banque, serait un très beau mémoire.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-df-code}
+
+Le premier code laisse vivre deux pays, puis lance la peur un peu au-dessus et un peu au-dessous de la crête. Le second cherche ce que les prêteurs ont intérêt à effacer.
+
+### En R
+
+```{r}
+#| label: df-faim-r
+# deux vies : tenir (consommer 1), ou trahir (1+a, 1-a, 1+a, ...)
+trahir <- function(a, beta) {
+  t <- 0:3999
+  sum(beta^t * log(ifelse(t %% 2 == 0, 1 + a, 1 - a))) }
+for (a in c(0.2, 0.05))
+  cat("a =", a, " trahir rapporte", round(trahir(a, 0.9), 3),
+      if (trahir(a, 0.9) > 0) "-> il trahit\n" else "-> il paie\n")
+
+# le plus petit beta qui fait payer, cherché à l'aveugle
+seuil <- function(a) uniroot(function(b) trahir(a, b), c(0.01, 0.998))$root
+round(sapply(c(0.05, 0.2, 0.4), seuil), 2)
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: df-crete-r
+# la peur : on croit un risque, on fixe R, le risque se révèle, etc.
+risque <- function(R) min(1, max(0, (R - 60) / 40))
+suivre <- function(croyance, D = 50) {
+  chemin <- croyance
+  for (i in 1:12) {
+    if (croyance >= 1) return(c(chemin, "plus personne ne prête"))
+    croyance <- risque(D / (1 - croyance))
+    chemin <- c(chemin, round(croyance, 2)) }
+  c(chemin, "calme") }
+cat(suivre(0.30), "\n"); cat(suivre(0.32), "\n")
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: df-effacer-python
+import numpy as np
+
+# effacer : que reçoivent les prêteurs, selon la dette demandée ?
+T, G, c = 60, 30, 10
+def recu(D):
+    avec = max(T + G - D, 0) - c        # ce que garde le pays
+    sans = max(T - D, 0)
+    return min(D, T + G) if avec > sans else min(D, T)
+print("on demande 100 ->", recu(100), "; on demande 75 ->", recu(75))
+for N in (10, 4):
+    print(N, "prêteurs, un seul refuse : les autres ont droit à",
+          75 * (N-1) / N, "; total payé", recu(75 + 25 / N))
+
+# la limite : on additionne la punition, année après année
+def limite(gamma, rho, e):
+    j = np.arange(5000)
+    return (gamma * ((1 - e) / (1 + rho)) ** j).sum()
+for x in ((.05, .1, .1), (.05, .1, .02), (.05, .3, .1)):
+    print("limite :", round(100 * limite(*x), 2), "% du revenu")
+
+# l'Algérie de 1993, en milliards de dollars
+X = 25.8 / 2.187
+print("exportations", round(X, 1), " service", round(.674 * X, 1),
+      " il manque", round(.674 * X + 10 - X, 1))
+```
+
+**Lecture.** R montre la crête : avec un risque cru de $30\,\%$, tout se calme ; avec $32\,\%$, plus personne ne prête. Deux points d'écart, et deux destins. Python retrouve $60$ et $75$, et montre qu'avec quatre prêteurs un seul refus fait retomber le total à $60$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-df-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:-------------------------|:-----------------------------|:--------------------|:---------------|
+| Pourquoi payer ? | si $\beta \geq \beta^{*}(a)$ | pas de livret ailleurs | @thm-df-pourquoi |
+| Que coûte la peur ? | un second prix, $R^{+}$ | $D < A$ | @thm-df-peur |
+| Jusqu'où prêter ? | $\gamma (1 + \rho)/(\rho + e)$ | la chute coûte $\gamma$ | @prp-df-limite |
+| Faut-il effacer ? | oui, un peu, mais ensemble | $D \geq T + G$ | @prp-df-effacer |
+| Et chez soi ? | on perd si $s > 1/(1 + \kappa)$ | les banques prêtent moins | @prp-df-maison |
+
+: Les résultats du chapitre et leurs conditions {#tbl-df-synthese tbl-colwidths="[25,31,26,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Personne ne force un État. Il paie parce que ne pas payer coûte plus cher.
+- Une même dette peut avoir deux prix : un prix calme et un prix de la peur.
+- La limite d'une dette n'est pas un nombre. C'est ce que l'on perd à ne pas la rendre.
+- Au-delà d'un certain poids, les prêteurs gagnent à effacer, mais seulement ensemble.
+- L'Algérie de 1993 devait des dollars, et vite. Celle d'aujourd'hui se doit des dinars à elle-même.
+:::
+
+**Retour au problème.** Karim traverse la rue.
+
+« Mourad ! Rends-moi vingt-cinq mille. Pas demain. En cinq fois. Et on déchire la page. »
+
+Mourad regarde ses chaussures. « Et je pourrai revenir ? »
+
+« Le pain est chaud à sept heures. »
+
+Le soir, Nadia compte. « Tu as perdu quinze mille dinars. »
+
+« Non, dit Karim. J'en ai retrouvé vingt-cinq. »
+
+Lila referme son cahier. « Et l'État, quand il se doit de l'argent à **lui-même**, qui traverse la rue ? »
+
+**Ce qui n'est pas établi.** Un État qui doit des dinars peut toujours les trouver : sa banque centrale les fabrique. Alors, il ne tombera jamais ? Et qui commande, ce jour-là : celui qui dépense, ou celui qui imprime ? C'est le chapitre 7, le dernier.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-df-questions}
+
+1. Pourquoi un pays très calme peut-il être un mauvais payeur, dans notre premier modèle ?
+2. Deux pays ont la même dette. L'un paie $2\,\%$, l'autre $15\,\%$. Est-ce la preuve que le second est mal géré ?
+3. Un prêteur pardonne très vite. Est-ce une bonne nouvelle pour les pays qui empruntent ?
+4. Pourquoi les banques d'un club signent-elles **toutes**, ou aucune ?
+5. La dette d'un pays est détenue par ses banques. Est-ce rassurant ?
+6. Rééchelonner a-t-il réduit la dette de l'Algérie ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Il n'a pas besoin de crédit dans les mauvaises années : elles sont presque bonnes.
+2. Non. Le second paie peut-être le prix de la peur.
+3. Non. Si la punition est courte, on lui prêtera moins.
+4. Celui qui refuse seul est payé en entier, avec l'effort des autres.
+5. À moitié. Le pays a moins envie de ne pas payer. Mais si l'État tremble, les banques tremblent.
+6. Non. Elle a monté jusqu'en 1996. Mais il fallait rendre moins chaque année.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-df-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-df-t1}
+## Une vie presque plate
+
+Montrer que $\beta^{*}(a)$ tend vers $1$ quand $a$ tend vers $0$. Que veut dire ce résultat ?
+:::
+
+**Solution.** Pour $a$ petit, $\ln (1 + a) \approx a$ et $-\ln (1 - a) \approx a$. Le rapport tend vers $1$. Un pays sans mauvaises années ne paie que s'il est infiniment patient.
+
+::: {#exr-df-t2}
+## Le livret du traître
+
+Après avoir trahi, le pays garde $a - h$ la bonne année, et le reprend la mauvaise. Montrer que, pour $h$ petit et positif, il fait mieux que le contrat.
+:::
+
+**Solution.** Il consomme $1 + h$, puis $1 - h$. Tous les deux ans, cela vaut $\ln (1 + h) + \beta \ln (1 - h) \approx (1 - \beta)\,h > 0$. Le contrat valait $0$. Un pays un peu pressé préfère manger un peu plus la bonne année, et le livret le lui permet.
+
+::: {#exr-df-t3}
+## Le prix, pour un petit risque
+
+Dans le @thm-df-peur, montrer que $R^{+}$ **baisse** quand $D$ monte. Est-ce étrange ?
+:::
+
+**Solution.** $D$ est sous la racine avec un signe moins. Oui, c'est étrange : une dette plus grande, un prix de la peur plus bas. C'est la marque d'une crête. Le prix de la peur n'est pas un prix de marché ordinaire : c'est le point où la confiance bascule. Quand la dette monte, la crête se rapproche du calme, et il faut moins de peur pour tomber.
+
+::: {#exr-df-t4}
+## Emprunter pour longtemps
+
+L'État ne renouvelle que la part $m$ de sa dette $D$. Le reste, $(1 - m) D$, est dû plus tard, sans intérêt nouveau, et ne compte pas cette année. Montrer qu'il est loin de la zone où l'on ne prête plus si $m$ est petit, et trouver la plus grande dette renouvelable.
+:::
+
+**Solution.** Il faut $m D \leq A$, donc $D \leq A/m$. Avec $m = 1/3$, il peut porter trois fois plus. Une dette longue ne réduit pas ce que l'on doit. Elle réduit le nombre de lundis dangereux.
+
+::: {#exr-df-t5}
+## Punir pour toujours
+
+Dans la @prp-df-limite, montrer que si $e = 0$, la limite est $\gamma\,(1 + \rho)/\rho$, et qu'elle vaut $\gamma$ si la punition ne dure qu'un an.
+:::
+
+**Solution.** On remplace $e = 0$. Si $e = 1$, on trouve $\gamma (1 + \rho)/(\rho + 1) = \gamma$.
+
+::: {#exr-df-t6}
+## Le meilleur cadeau
+
+Dans la @prp-df-effacer, quel $x$ choisiraient les prêteurs ? Pourquoi en donnent-ils souvent plus ?
+:::
+
+**Solution.** Ils reçoivent $T + G - c - x$ : ils veulent $x$ presque nul. Mais ils ne connaissent ni $c$ ni $G$. S'ils donnent trop peu, l'effort ne vient pas, et ils perdent $G - c$. Un petit cadeau est une assurance.
+
+::: {#exr-df-t7}
+## Le prix du temps
+
+On doit $D$ aujourd'hui. On accorde $n$ ans, à l'intérêt $i$, payé à la fin. Le prêteur aurait pu gagner $r$. Montrer qu'il perd la part $1 - \left( \dfrac{1 + i}{1 + r} \right)^{n}$. Quand rééchelonner est-il gratuit ?
+:::
+
+**Solution.** Il reçoit $D (1 + i)^n$ dans $n$ ans, ce qui vaut $D (1 + i)^n/(1 + r)^n$ aujourd'hui. Il ne perd rien si $i = r$.
+
+::: {#exr-df-t8}
+## Le vote des citoyens
+
+Dans la @prp-df-maison, montrer que si un tiers des habitants détient toute la dette intérieure, une majorité peut **vouloir** un défaut qui appauvrit le pays. On prend $s = 1$, et l'on suppose que la perte $\kappa \theta D$ est partagée entre tous, comme l'économie d'impôt $\theta D$.
+:::
+
+**Solution.** Chaque habitant reçoit $\theta D (1 - \kappa)$, à diviser par le nombre d'habitants. Pour les deux tiers qui n'ont pas de dette, c'est un gain si $\kappa < 1$. Le pays entier perd $\kappa \theta D$. Un défaut chez soi est aussi une question de **qui** paie.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-df-t9}
+## La crête et l'emballement
+
+Dans le @thm-df-peur, si les prêteurs croient le risque $\pi$, ils fixent $R = D/(1 - \pi)$. Le vrai risque est alors $\dfrac{R - A}{B - A}$. Montrer qu'au prix $R^{+}$, un petit écart de croyance est multiplié par $\dfrac{R^{+}}{B - R^{+}}$, et que ce nombre dépasse $1$.
+:::
+
+**Solution.** La dérivée de $\dfrac{D/(1 - \pi) - A}{B - A}$ est $\dfrac{D}{(1 - \pi)^2 (B - A)}$. Au prix $R^{+}$, $1 - \pi = \dfrac{B - R}{B - A}$ et $D = R (1 - \pi)$. On trouve $\dfrac{R}{B - R}$. Comme $R^{+} > A \geq B/2$, il dépasse $1$ : l'écart grandit à chaque tour.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-df-n1}
+## Une vie très agitée
+
+$a = 0{,}4$. Le pays paie-t-il si $\beta = 0{,}7$ ? si $\beta = 0{,}6$ ?
+:::
+
+**Solution.** $\beta^{*} = 0{,}336/0{,}511 = 0{,}66$. Oui, puis non.
+
+::: {#exr-df-n2}
+## Un autre prix de la peur
+
+$A = 60$, $B = 100$, $D = 55$. Trouver $R^{+}$, l'intérêt et le risque.
+:::
+
+**Solution.** $\sqrt{10\,000 - 8\,800} = 34{,}6$, donc $R^{+} = 67{,}3$. L'intérêt est de $22\,\%$, et le risque de $18\,\%$.
+
+::: {#exr-df-n3}
+## La même, plus petite
+
+$A = 60$, $B = 100$, $D = 37{,}5$. Mêmes questions.
+:::
+
+**Solution.** $\sqrt{10\,000 - 6\,000} = 63{,}2$, donc $R^{+} = 81{,}6$. L'intérêt est de $118\,\%$, et le risque de $54\,\%$.
+
+::: {#exr-df-n4}
+## Une limite
+
+$\gamma = 0{,}08$, $\rho = 0{,}2$, $e = 0{,}2$. Trouver $\bar d$.
+:::
+
+**Solution.** $0{,}08 \times 1{,}2/0{,}4 = 24\,\%$ du revenu.
+
+::: {#exr-df-n5}
+## Effacer
+
+$D = 200$, $T = 90$, $G = 60$, $c = 20$, $x = 10$. Que reçoivent les prêteurs avec et sans l'accord ? Avec cinq prêteurs, l'un d'eux peut-il refuser et être payé ?
+:::
+
+**Solution.** $D' = 120$, au lieu de $90$. $(200 - 120)/5 = 16 > 10$ : non, son refus fait tout échouer.
+
+::: {#exr-df-n6}
+## Quinze ans
+
+Une dette de $100$ est rendue dans quinze ans, à $5\,\%$, alors que le marché donne $7\,\%$. Que perd le prêteur ?
+:::
+
+**Solution.** $(1{,}05/1{,}07)^{15} = 0{,}753$ : il perd $25\,\%$.
+
+::: {#exr-df-n7}
+## Le seuil
+
+$\kappa = 0{,}6$. À partir de quelle part détenue dans le pays un défaut l'appauvrit-il ?
+:::
+
+**Solution.** $1/1{,}6 = 62{,}5\,\%$.
+
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-df-n8}
+## Une banque
+
+Une banque a $12\,\%$ de capital et $40\,\%$ de dette publique. Quelle perte la ruine ?
+:::
+
+**Solution.** $\theta = 0{,}12/0{,}4 = 30\,\%$.
+
+::: {#exr-df-n9}
+## Après l'accord
+
+En 1993, avec une dette de $25{,}8$ milliards rendue en parts égales, combien rendrait-on de capital par an sur trois ans ? sur onze ans, après quatre ans d'attente ?
+:::
+
+**Solution.** $8{,}6$ milliards, puis $2{,}3$. (Dans la réalité, seule une partie de la dette a été rééchelonnée.)
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-df-s1}
+## Sujet A : un pays devant ses prêteurs
+
+Un pays doit renouveler $D = 48$. Il pourra payer entre $A = 50$ et $B = 90$, avec la même chance pour chaque valeur.
+
+1. Vérifier que $A \geq B/2$. Un prix calme existe-t-il ?
+2. Trouver le prix de la peur, l'intérêt et le risque.
+3. Une institution promet d'acheter la dette au prix calme. Doit-elle vraiment payer ?
+4. La dette monte à $52$. Que se passe-t-il ? Que faire ?
+:::
+
+**Solution.** (1) $50 \geq 45$, et $48 \leq 50$ : oui, $R = 48$. (2) $\sqrt{8\,100 - 4 \times 40 \times 48} = \sqrt{420} = 20{,}5$, donc $R^{+} = 55{,}2$. L'intérêt est de $15\,\%$ et le risque de $13\,\%$. (3) Si on la croit, non : personne ne demande plus que le prix calme. Sa promesse suffit. (4) $52 > 50$ : aucun prix ne convient. Ce n'est plus de la peur. Il faut du temps, ou effacer, ou gagner plus.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#exr-df-s2}
+## Sujet B : commenter quatre phrases
+
+1. « Un pays qui paie un intérêt élevé est un pays mal géré. »
+2. « En 1994, on a effacé la dette de l'Algérie. »
+3. « La dette de l'Algérie est intérieure, donc elle est sans risque. »
+4. « Les prêteurs qui effacent sont généreux. »
+:::
+
+**Solution.** (1) Pas toujours. Une même dette a deux prix, et le second se nourrit de la peur. (2) Non. On a donné du temps. La dette a monté jusqu'en 1996, et le pays l'a rendue en 2006, d'avance. (3) Elle est sans **prêteur étranger**. Mais elle lie l'État à ses banques, et une dette intérieure se perd aussi par les prix. (4) Pas forcément. Si la dette dépasse ce que le pays peut rendre, effacer leur rapporte davantage. Encore faut-il qu'ils signent tous.
