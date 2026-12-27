@@ -1,0 +1,882 @@
+# Unions monétaires {#sec-um}
+
+::: {.epigraphe}
+« Une seule chaudière coûte moins cher que dix. Mais elle n'a qu'un bouton. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : la chaudière commune {#ouverture-um .unnumbered}
+
+Dans l'immeuble de Lila, chaque famille avait son poêle. Chacun achetait son gaz, réparait son tuyau, et choisissait sa chaleur.
+
+L'an dernier, Hocine a proposé une chaudière commune. « Une seule machine, un seul contrat, un seul réparateur. On paiera moins. » Tout le monde a voté oui.
+
+En janvier, la facture a baissé. Hocine était fier. Mais il n'y a qu'un bouton, dans l'entrée. Il est réglé sur $19$ degrés.
+
+Au rez-de-chaussée, Yamina a ses fours. Elle ouvre les fenêtres. « On étouffe ! » Au quatrième, sous le toit, Ouardia met son manteau pour dîner. « On gèle ! »
+
+« Tournez le bouton », dit Lila. « De quel côté ? » demande Hocine.
+
+> **Que gagne-t-on, et que perd-on, à partager une monnaie ?**
+
+La réponse courte : on gagne à chaque échange, car il n'y a plus de monnaie à changer. On perd son bouton : le taux d'intérêt et le prix de la monnaie ne sont plus à nous. L'union vaut la peine quand on échange **beaucoup** avec ses voisins, et quand on a froid **en même temps** qu'eux. Ce chapitre démontre où passe la limite. Puis il regarde l'euro, de 2007 à aujourd'hui. Enfin, il pose la question au Maghreb, avec trente et un ans de chiffres.
+
+::: {.enonce titre="Le fil rouge"}
+**Deux pays.** Le Nord fait les trois quarts de l'union. Le Sud en fait un quart.
+
+**Deux besoins.** Cette année, le Nord voudrait un taux de $2\,\%$. Le Sud voudrait $6\,\%$.
+
+**Le mauvais taux.** Se tromper d'un point coûte $0{,}1\,\%$ du revenu. De deux points, $0{,}4\,\%$. De trois points, $0{,}9\,\%$.
+
+**Le change.** Changer de l'argent coûte $1\,\%$ de la somme. Les échanges du Sud avec le Nord valent $40\,\%$ de son revenu.
+
+Ces nombres sont **fictifs**. La @sec-um-algerie emploie ceux du Maghreb, de 1995 à 2025.
+:::
+
+**Ce que l'on sait déjà.** Le chapitre 1 a montré ce que coûte un change. Le chapitre 3 a montré qu'un pays attaché à un géant importe son taux. Le chapitre 5 a montré qu'une promesse de change peut être attaquée. Une union règle le premier problème, supprime le troisième, et rend le deuxième **définitif**.
+
+**Les moyens du chapitre.** Une moyenne, un carré, une corrélation.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-um-carte donne le plan.
+
+::: {#fig-um-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=vertA, text width=24mm] (a) {\faCoins\\[2pt]
+        \textbf{\ref*{sec-um-gain} Le gain}\\ plus rien\\ à changer};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faThermometerHalf\\[2pt]
+        \textbf{\ref*{sec-um-bouton} Le bouton}\\ un taux\\ pour tous};
+  \node[boite=violetA, text width=24mm, right=of b] (c) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-um-seuil} Le seuil}\\ quand s'unir ?};
+  \node[boite=rougeA, text width=24mm, right=of c] (d) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-um-apres} Après}\\ des prix lents,\\ une dette};
+  \node[boite=tealA, text width=24mm, below=of d] (e) {\faEuroSign\\[2pt]
+        \textbf{\ref*{sec-um-euro} L'euro}\\ Athènes\\ et Berlin};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-um-algerie} Le Maghreb}\\ froid ensemble ?};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-um-code} Vérifier}\\ R, puis Python};
+  \node[boite=bleuA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-um-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. De la chaudière de Hocine à une monnaie pour le Maghreb.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1961" lieu="Washington"}
+Robert Mundell demande : quelle est la bonne taille d'une monnaie ? Ce n'est pas toujours celle d'un pays [@Mundell1961].
+:::
+
+::: {.jalon an="1969" lieu="New York"}
+Peter Kenen répond avec deux idées : un pays qui produit de tout supporte mieux l'union, et il faut un budget commun [@Kenen1969].
+:::
+
+::: {.jalon an="1989" lieu="Marrakech"}
+Cinq pays créent l'Union du Maghreb arabe : l'Algérie, la Libye, le Maroc, la Mauritanie et la Tunisie [@FMIMaghreb2019].
+:::
+
+::: {.jalon an="1999" lieu="Francfort"}
+Onze pays d'Europe fixent pour toujours leurs changes. L'euro est né. Les billets viendront en 2002.
+:::
+
+::: {.jalon an="2012" lieu="Londres"}
+L'euro vacille. Mario Draghi dit une phrase, et les taux baissent [@Draghi2012].
+:::
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Plus rien à changer {#sec-um-gain}
+
+### Un pour cent, à chaque fois
+
+Karim achète des bougies au Nord. Il change ses dinars. La banque prend sa part. Il a peur que le prix bouge avant la livraison, et il achète une assurance. Rien de tout cela ne fait une bougie de plus.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-um-gain}
+## Le gain des échanges
+
+Changer coûte la part $c$ de chaque somme. Les échanges avec l'union valent la part $x$ du revenu. Entrer dans l'union fait gagner, chaque année,
+$$c\,x \quad \text{du revenu.}$$
+Si l'union fait grandir les échanges, de $x$ à $x'$, le gain sur les échanges **anciens** reste $c\,x$ : c'est donc un minimum.
+:::
+
+::: {.proof}
+Le coût total était $c$ fois les échanges, soit $c x$ du revenu. Il disparaît. Les échanges nouveaux n'avaient pas lieu quand il fallait payer $c$. S'ils ont lieu maintenant, c'est que chacun y gagne : leur part est positive ou nulle.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-um-gain}
+## Petit, mais tous les ans
+
+(Le fil rouge.) $c = 1\,\%$ et $x = 40\,\%$. Que gagne le Sud ? Et un pays qui n'échange que $2\,\%$ de son revenu avec l'union ?
+:::
+
+**Résolution.** $0{,}01 \times 0{,}40 = 0{,}4\,\%$ du revenu. Puis $0{,}01 \times 0{,}02 = 0{,}02\,\%$.
+
+**Résultat.** Le gain du Sud est petit, mais il revient chaque année. Pour celui qui n'échange presque pas, il n'y a presque rien à gagner. **On n'épouse pas quelqu'un que l'on ne voit jamais.**
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un seul bouton {#sec-um-bouton}
+
+### La moyenne ne plaît à personne
+
+La banque centrale de l'union veut bien faire. Elle pèse chaque pays selon sa taille, et cherche le taux qui fait le moins de mal en tout.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#thm-um-bouton}
+## Le thermostat commun
+
+Deux pays ont les poids $w$ et $1 - w$, et voudraient les taux $r_1$ et $r_2$. On note $d = r_2 - r_1$. Se tromper de $z$ points coûte $k z^2$. Alors :
+
+1. le taux qui coûte le moins à l'union est la **moyenne** : $r = w\,r_1 + (1 - w)\,r_2$ ;
+2. le premier pays perd $k (1 - w)^2 d^2$, et le second $k\,w^2 d^2$.
+
+Le plus **petit** des deux souffre le plus, et la perte croît comme le **carré** de l'écart.
+:::
+
+::: {.proof}
+On cherche le $r$ qui rend $w\,(r - r_1)^2 + (1 - w)(r - r_2)^2$ le plus petit. La dérivée est $2 w (r - r_1) + 2 (1 - w)(r - r_2)$. Elle est nulle pour $r = w r_1 + (1 - w) r_2$, et la fonction est une parabole tournée vers le haut. Ensuite, $r - r_1 = (1 - w) d$ et $r_2 - r = w d$. On met au carré.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-um-bouton}
+## Trois pour cent pour tous
+
+(Le fil rouge.) $w = 3/4$, $r_1 = 2$, $r_2 = 6$ et $k = 0{,}1$. Quel taux choisit la banque ? Que perd chaque pays ?
+:::
+
+**Résolution.** $r = 0{,}75 \times 2 + 0{,}25 \times 6 = 3\,\%$. Le Nord se trompe d'un point : il perd $0{,}1\,\%$. Le Sud se trompe de trois points : il perd $0{,}9\,\%$.
+
+**Résultat.** Le Sud perd **neuf fois** plus que le Nord (@fig-um-bouton). Et cette année, l'union lui coûte $0{,}9$ pour un gain de $0{,}4$. Personne ne lui veut de mal. Il est seulement petit, et différent.
+
+::: {#fig-um-bouton fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.45cm, y=2.3cm, font=\small]
+  \draw[axe] (0,0) -- (8,0) node[right] {taux, en \%}; \draw[axe] (0,0) -- (0,1.32) node[right, xshift=1mm] {perte, en \% du revenu}; \foreach \x in {1,...,7} {\draw (\x,.02) -- (\x,-.02); \node[below] at (\x,0) {$\x$};} \foreach \v/\t in {.5/{0{,}5},1/1} {\node[left] at (0,\v) {$\t$}; \draw[grisA!25] (0,\v) -- (7.8,\v);}
+  \draw[bleuA, line width=1.6pt, domain=0:5.35, samples=40] plot (\x,{.1*(\x-2)^2}); \draw[orangeA, line width=1.6pt, domain=2.65:7.8, samples=40] plot (\x,{.1*(\x-6)^2}); \draw[grisA, dashed] (3,0) -- (3,1.2) node[right, font=\footnotesize] {le taux commun};
+  \fill[bleuA] (3,.1) circle (2.2pt); \fill[orangeA] (3,.9) circle (2.2pt); \node[bleuA, right] at (4.75,.72) {le Nord}; \node[orangeA!85!black, right] at (7.0,.47) {le Sud}; \node[orangeA!85!black, left, font=\footnotesize] at (2.95,.9) {$0{,}9$}; \node[bleuA, left, font=\footnotesize] at (2.97,.19) {$0{,}1$};
+\end{tikzpicture}
+```
+
+Ce que coûte chaque taux, au Nord et au Sud. Le taux commun est près du plus gros.
+
+:::
+
+::: {.interpretation}
+**Qui a froid ?** Dans l'immeuble, Ouardia est seule sous le toit. Les autres sont sept familles au milieu. Le bouton est réglé pour les sept.
+
+**Ce n'est pas la faute du bouton.** La banque a choisi le meilleur taux possible. Le problème n'est pas qu'elle choisit mal. C'est qu'il n'y a qu'**un** taux.
+
+**Et si tout le monde avait les mêmes besoins ?** Alors $d = 0$, et la perte est nulle. Tout dépend donc d'une question : les pays ont-ils froid en même temps ?
+:::
+
+::: {.portrait nom="Peter Kenen" dates="1932–2012" lieux="Cleveland, Princeton" initiales="PK" image="images/portraits/kenen.jpg" index="Kenen, Peter"}
+**Un professeur de New York.** Il naît à Cleveland, étudie à Columbia, puis à Harvard. Il revient enseigner à Columbia, et traverse les années où les étudiants occupent l'université. En 1971, il part pour Princeton. Il y reste plus de trente ans.
+
+**Deux idées dans un chapitre.** Mundell avait demandé si les gens peuvent partir. Kenen demande ce que l'on **produit**. Un pays qui fait cent choses ne tombe pas quand l'une d'elles tombe. Un pays qui n'en fait qu'une a besoin de sa monnaie.
+
+**Un budget.** Il ajoute que l'union a besoin d'une caisse commune, pour aider celui qui a froid. L'Europe a fait la monnaie. Elle a presque oublié la caisse.
+
+**« Le gourou de l'union ».** C'était son surnom, et il l'aimait bien. Il meurt en décembre 2012, à la fin de l'année où l'euro a failli tomber.
+
+::: {.plusloin}
+Voir @Kenen1969 et @Mundell1961.
+:::
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Quand faut-il s'unir ? {#sec-um-seuil}
+
+### Avoir froid en même temps
+
+Certaines années, le Sud et le Nord ont les mêmes besoins. D'autres années, non. Ce qui compte, c'est l'habitude. On la mesure par la **corrélation** $\rho$ : elle vaut $1$ si les deux pays vont toujours ensemble, et $0$ s'ils n'ont rien à voir.
+
+Il y a aussi des secours. Quand le Sud va mal, des gens partent travailler au Nord. Un budget commun envoie de l'argent. Ces secours corrigent une part $m$ de l'écart.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+::: {#thm-um-seuil}
+## Le seuil de Mundell
+
+Un petit pays entre dans une grande union. Son besoin et celui de l'union changent chaque année, avec le même écart-type $\sigma$, la même moyenne, et la corrélation $\rho$. Les secours corrigent la part $m$ de l'écart. Alors l'union vaut la peine, en moyenne, si et seulement si
+$$\rho \;\geq\; 1 - \frac{c\,x}{2 k \sigma^2 (1 - m)^2} .$$
+:::
+
+::: {.proof}
+**La perte.** Le pays est petit : le taux commun est celui de l'union, et l'écart est $d$, le besoin du pays moins celui de l'union. Après les secours, il reste $(1 - m)\,d$. Le @thm-um-bouton, avec un poids presque nul pour le petit pays, donne une perte de $k (1 - m)^2 d^2$.
+
+**En moyenne.** Les deux besoins ont la même moyenne, donc la moyenne de $d^2$ est la variance d'une différence : $\sigma^2 + \sigma^2 - 2 \rho \sigma^2 = 2 \sigma^2 (1 - \rho)$.
+
+**La comparaison.** L'union vaut la peine si $c x \geq 2 k \sigma^2 (1 - m)^2 (1 - \rho)$. On isole $\rho$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-um-seuil}
+## Une chance sur deux d'avoir froid ensemble
+
+$c x = 0{,}4\,\%$, $k = 0{,}1$ et $\sigma = 2$ points. Quelle corrélation faut-il sans secours ? Et si les échanges ne sont que de $20\,\%$ du revenu ? Et si, avec $40\,\%$, les secours corrigent la moitié de l'écart ?
+:::
+
+**Résolution.** $2 k \sigma^2 = 0{,}8$. Sans secours : $1 - 0{,}4/0{,}8 = 0{,}5$. Avec $20\,\%$ : $1 - 0{,}2/0{,}8 = 0{,}75$. Avec des secours : $1 - 0{,}4/(0{,}8 \times 0{,}25) = -1$.
+
+**Résultat.** Trois choses rendent l'union bonne : échanger beaucoup, avoir froid ensemble, et s'aider (@fig-um-seuil). Avec la moitié de l'écart corrigée, l'union est bonne pour **toute** corrélation. Voilà pourquoi personne ne demande si Béjaïa et Oran doivent partager une monnaie. On y va en car, et le budget est le même.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#fig-um-seuil fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.098cm, y=3.7cm, font=\small]
+  \fill[vertA!14] (0,1) -- (80,0) -- (92,0) -- (92,1) -- cycle; \fill[rougeA!9] (0,0) -- (0,1) -- (80,0) -- cycle;
+  \draw[axe] (0,0) -- (96,0) node[right, align=left] {échanges,\\en \% du revenu}; \draw[axe] (0,0) -- (0,1.12) node[right, xshift=1mm] {corrélation}; \foreach \x in {20,40,60,80} {\draw (\x,.015) -- (\x,-.015); \node[below] at (\x,0) {$\x$};} \foreach \v/\t in {.25/{0{,}25},.5/{0{,}5},.75/{0{,}75},1/1} \node[left] at (0,\v) {$\t$};
+  \draw[bleuA, line width=1.8pt] (0,1) -- (80,0); \fill[bleuA] (40,.5) circle (2.2pt) (20,.75) circle (2.2pt); \node[align=center] at (67,.7) {s'unir\\vaut la peine}; \node[align=center] at (20,.25) {garder\\sa monnaie};
+\end{tikzpicture}
+```
+
+Le seuil de Mundell, sans secours, avec $c = 1\,\%$, $k = 0{,}1$ et $\sigma = 2$. Au-dessus de la ligne, l'union vaut la peine.
+
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Après l'union {#sec-um-apres}
+
+### Baisser les prix, un par un
+
+Le Sud a une monnaie commune. Ses prix sont trop hauts, et il ne vend plus rien. Seul, il aurait laissé tomber sa monnaie en un matin : c'est le chapitre 4. Maintenant, il faut baisser **chaque** prix, et **chaque** salaire.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+::: {#prp-um-interne}
+## La dévaluation lente
+
+Les prix d'un pays sont trop hauts de $q$ pour cent. Dans l'union, les prix montent de $\pi^{*}$ par an. Dans le pays, ils montent de $\pi < \pi^{*}$. Alors, en additionnant les petits pour cent :
+
+1. il faut $n = q/(\pi^{*} - \pi)$ années pour revenir ;
+2. si les prix **baissent** de $f$ par an, et si le revenu réel ne bouge pas, une dette sans nouvel emprunt pèse chaque année $1/(1 - f)$ fois plus lourd.
+:::
+
+::: {.proof}
+L'écart diminue de $\pi^{*} - \pi$ par an. Pour la dette, le montant est fixe, et le revenu en monnaie est multiplié par $1 - f$ chaque année. Le rapport est donc divisé par $1 - f$.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-um-interne}
+## Dix ans, ou cinq
+
+Les prix du Sud sont trop hauts de $20\,\%$. L'union a $2\,\%$ de hausse des prix. Combien d'années faut-il si les prix du Sud ne bougent pas ? S'ils baissent de $2\,\%$ par an ? Que devient alors une dette de $100\,\%$ du revenu ?
+:::
+
+**Résolution.** $20/2 = 10$ ans. Puis $20/4 = 5$ ans. La dette : $100/0{,}98^{5} = 111\,\%$.
+
+**Résultat.** Aller plus vite alourdit la dette. Aller lentement laisse des gens sans travail pendant dix ans. Stephanie Schmitt-Grohé et Martín Uribe ajoutent une raison : les salaires montent facilement, mais ils refusent de **baisser**. Avec un change fixe, c'est alors l'emploi qui baisse [@SchmittGroheUribe2016].
+
+### Une dette dans la monnaie des autres
+
+Le chapitre 5 l'a promis : plus de change, donc plus d'attaque sur le change. C'est vrai. Mais l'attaque n'a pas disparu. Elle a **changé de place**.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
+
+::: {#prp-um-dette}
+## L'attaque change de place
+
+Un État doit $b$ fois le revenu du pays. Le revenu monte de $g$ par an. L'État peut payer au plus la part $s$ du revenu chaque année. Un prêteur tranquille demande $r^{*} > g$. Un prêteur sûr de perdre la part $h$ demande $r^{*} + h$. L'État tient au taux $r$ si $(r - g)\,b \leq s$. Alors, si
+$$\frac{s}{r^{*} + h - g} \;<\; b \;\leq\; \frac{s}{r^{*} - g} ,$$
+**deux** fins sont possibles : on lui fait confiance et il tient, ou l'on a peur et il tombe. Si une banque centrale promet d'acheter sa dette au taux $r^{*}$, et si on la croit, seule la bonne fin reste.
+:::
+
+::: {.proof}
+Pour garder la dette au même poids, il faut payer $(r - g)\,b$ : l'intérêt, moins ce que la croissance efface. **Confiance** : le taux est $r^{*}$, et $(r^{*} - g) b \leq s$. L'État tient, et les prêteurs avaient raison. **Peur** : le taux est $r^{*} + h$, et $(r^{*} + h - g) b > s$. L'État tombe, et les prêteurs avaient raison aussi. Avec la promesse, le taux ne dépasse pas $r^{*}$. L'État tient, donc personne n'a de raison d'avoir peur.
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-um-dette}
+## Cent vingt pour cent
+
+$r^{*} = 4\,\%$, $g = 2\,\%$, $h = 6$ points et $s = 4\,\%$ du revenu. Entre quelles dettes la peur suffit-elle ? Que se passe-t-il pour $b = 120\,\%$ ?
+:::
+
+**Résolution.** $4/8 = 50\,\%$ et $4/2 = 200\,\%$. Pour $120\,\%$ : confiance, $2 \times 1{,}2 = 2{,}4 \leq 4$ ; peur, $8 \times 1{,}2 = 9{,}6 > 4$.
+
+**Résultat.** C'est exactement la zone du milieu du chapitre 5. Un pays qui a sa monnaie peut demander à sa banque centrale d'acheter. Il risque la hausse des prix, mais pas de manquer d'argent. Dans l'union, l'État emprunte une monnaie qu'il ne **crée** pas. C'est un peu comme devoir des dollars.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## L'euro, de 2007 à aujourd'hui {#sec-um-euro}
+
+### Un seul taux, deux hivers
+
+En 2007, l'Allemagne, l'Espagne et la Grèce ont presque le même chômage. Puis vient la crise.
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+| Chômage, en % | 2007 | 2010 | 2013 | 2019 | 2025 |
+|:----------------------|---:|---:|---:|---:|---:|
+| Allemagne | $8{,}7$ | $7{,}0$ | $5{,}3$ | $3{,}2$ | $3{,}7$ |
+| Espagne | $8{,}2$ | $19{,}9$ | $26{,}1$ | $14{,}1$ | $10{,}4$ |
+| Grèce | $8{,}4$ | $12{,}7$ | $27{,}7$ | $17{,}0$ | $8{,}5$ |
+
+: Trois pays, une monnaie. Source : @WDI2026 {#tbl-um-chomage tbl-colwidths="[35,13,13,13,13,13]"}
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-um-grece}
+## Six ans, un quart
+
+De 2008 à 2013, le revenu réel de la Grèce change chaque année de $+0{,}06$, $-4{,}12$, $-5{,}69$, $-9{,}88$, $-8{,}33$ et $-2{,}27\,\%$. Quelle est la perte en tout ? Combien d'années après 2007 le chômage grec revient-il à son niveau ?
+:::
+
+**Résolution.** $1{,}0006 \times 0{,}9588 \times 0{,}9431 \times 0{,}9012 \times 0{,}9167 \times 0{,}9773 = 0{,}73$ : une perte de $27\,\%$. Le chômage est de $8{,}5\,\%$ en 2025 : **dix-huit** ans.
+
+**Résultat.** En 2013, la même banque centrale devait choisir un taux pour $5{,}3\,\%$ de chômage à Berlin et $27{,}7\,\%$ à Athènes. Aucun bouton ne convient aux deux. La Grèce n'a pas subi que l'union : ses comptes étaient faux, et ses dettes lourdes. Mais dans l'union, elle ne pouvait ni laisser tomber sa monnaie, ni choisir son taux.
+
+### Une phrase à Londres
+
+En décembre 2009, l'État grec emprunte à dix ans à $5{,}5\,\%$. En février 2012, le marché demande $29{,}2\,\%$ [@OCDE2026]. L'Espagne et l'Italie commencent à trembler aussi. Leurs dettes n'ont pourtant pas changé en une semaine.
+
+Le 26 juillet 2012, à Londres, Mario Draghi, qui dirige la banque centrale de l'union, dit qu'elle fera tout ce qu'il faut pour garder l'euro. Il ajoute : « Croyez-moi, ce sera assez » [@Draghi2012]. Les taux de l'Espagne et de l'Italie baissent. C'est la dernière phrase de la @prp-um-dette. Une promesse que l'on croit n'a pas besoin d'être tenue.
+
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {.critique titre="Combien de commerce en plus ?"}
+**Un chiffre énorme.** En 2000, Andrew Rose compare des centaines de pays. Partager une monnaie multiplierait le commerce par **trois** [@Rose2000]. Tout le monde en parle.
+
+**Un chiffre plus petit.** En 2016, avec Reuven Glick, il refait le calcul, l'euro compris. Pour l'euro, il trouve environ **la moitié** en plus [@GlickRose2016].
+
+**Presque rien.** Trois ans plus tard, Mario Larch et ses coauteurs changent la méthode, pas la question. L'effet de l'euro devient petit, et on ne peut plus le distinguer de zéro [@LarchEtAl2019].
+
+**La leçon.** Le même fait donne trois réponses, selon la façon de compter. Notre @prp-um-gain ne dépend d'aucune : elle ne promet que ce que l'on paie déjà au guichet.
+:::
+
+::: {.vivante titre="La peur, ou les comptes ?"}
+**La question.** En 2010 et 2011, les taux montent dans le sud de l'Europe. Parce que les dettes sont trop lourdes ? Ou parce que l'on a peur ?
+
+**La comparaison.** Paul De Grauwe et Yuemei Ji prennent des pays **hors** de l'union, avec des dettes aussi lourdes. Là, les taux ne s'envolent pas. Dans l'union, une bonne part de la hausse ne suit pas les comptes [@DeGrauweJi2013].
+
+**Une autre question ouverte.** Avant de s'unir, on mesure si l'on a froid ensemble. Mais l'union change cela. Jeffrey Frankel et Andrew Rose observent que des pays qui échangent plus finissent par aller ensemble [@FrankelRose1998]. On pourrait donc mériter l'union **après** être entré. D'autres craignent l'inverse : chacun se spécialise, et les hivers s'éloignent.
+
+::: {.plusloin}
+Voir @DeGrauweJi2013 et @FrankelRose1998.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« L'union est bonne pour tous, ou mauvaise pour tous. »** Elle peut être bonne pour le grand et mauvaise pour le petit.
+
+**« Avec une monnaie commune, plus de crise. »** Plus de crise de **change**. Les autres restent.
+
+**« Une corrélation dit si l'on doit s'unir. »** Elle dépend des années choisies. La section suivante le montre.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : une monnaie pour le Maghreb ? {#sec-um-algerie}
+
+### Se voit-on souvent ?
+
+En 1989, cinq pays signent à Marrakech. On parle de tout mettre en commun, un jour. Où en est-on ?
+
+Le Fonds monétaire international a compté. Les échanges **entre** pays du Maghreb font moins de $5\,\%$ de leurs échanges. En Europe, c'est environ $70\,\%$ [@FMIMaghreb2019].
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-um-maghreb}
+## Deux pour cent
+
+En 2024, tous les échanges de l'Algérie valent $40\,\%$ de son revenu. Au plus $5\,\%$ de ces échanges se font avec le Maghreb. Combien l'Algérie gagnerait-elle, avec $c = 1\,\%$ ?
+:::
+
+**Résolution.** $0{,}05 \times 40 = 2\,\%$ du revenu. Le gain : $0{,}01 \times 2 = 0{,}02\,\%$.
+
+**Résultat.** Deux dinars sur dix mille. Autant dire rien. Et les gens ? Le même rapport compte les migrants de la région : $0{,}5\,\%$ des travailleurs. La frontière entre l'Algérie et le Maroc est fermée. Le secours $m$ est presque nul.
+
+### A-t-on froid en même temps ?
+
+Prenons la croissance de chaque année comme thermomètre. De 1995 à 2025, on a trente et un hivers.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+| Corrélation des croissances | 1995–2025 | sans 2020 et 2021 |
+|:-------------------------------|------:|------:|
+| Algérie et Tunisie | $0{,}59$ | $0{,}08$ |
+| Algérie et Maroc | $0{,}51$ | $0{,}17$ |
+| Allemagne et France | $0{,}79$ | $0{,}75$ |
+| Allemagne et Espagne | $0{,}63$ | $0{,}43$ |
+| Allemagne et Grèce | $0{,}30$ | $0{,}05$ |
+
+: Aller ensemble, ou non. Source : @WDI2026 ; calculs de l'auteur {#tbl-um-corr tbl-colwidths="[50,25,25]"}
+
+**La première colonne fait rêver.** L'Algérie et la Tunisie vont presque aussi bien ensemble que l'Allemagne et l'Espagne.
+
+**La seconde réveille.** On enlève deux années sur trente et une, celles de la pandémie. Il ne reste **rien** (@fig-um-nuage). Le monde entier a eu froid en 2020. Cela ne dit pas que l'on a froid ensemble d'habitude.
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-um-nuage fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.62cm, y=0.44cm, font=\small]
+  \draw[axe] (-10,-6) -- (8.6,-6) node[below, xshift=-14mm, yshift=-4.5mm] {croissance de la Tunisie, en \%}; \draw[axe] (-10,-6) -- (-10,8) node[right, xshift=1mm] {croissance de l'Algérie, en \%}; \foreach \x in {-8,-4,0,4,8} {\draw (\x,-5.85) -- (\x,-6.15); \node[below] at (\x,-6.1) {$\x$};} \foreach \v in {-4,0,4} {\node[left] at (-10,\v) {$\v$}; \draw[grisA!25] (-10,\v) -- (8.2,\v);}
+  \draw[grisA, dashed, line width=1pt] (-9.6,-1.84) -- (7.8,5.07); \draw[bleuA, line width=1.4pt] (-2.2,3.10) -- (7.4,3.63);
+  \foreach \p in {{(2.35,3.8)},{(7.15,4.1)},{(5.44,1.1)},{(4.78,5.1)},{(6.05,3.2)},{(4.71,3.8)},{(3.8,3)},{(1.32,5.4)},{(4.7,6.5)},{(6.24,4.5)},{(3.49,5.4)},{(5.24,2.9)},{(6.71,3.1)},{(4.24,2.5)},{(3.04,1.2)},{(2.97,4.8)},{(-2.05,3)},{(4.22,2.4)},{(2.43,2.6)},{(3.09,4.1)},{(0.97,3.2)},{(1.12,3.9)},{(2.25,1.5)},{(2.61,1.4)},{(1.55,0.9)},{(2.75,3.6)},{(0.18,4.1)},{(1.61,3.7)},{(2.49,3.82)}} \fill[bleuA] \p circle (1.9pt); \fill[orangeA] (-8.98,-5) circle (2.8pt) (4.74,3.8) circle (2.8pt); \node[orangeA!85!black, right] at (-8.7,-4.9) {2020}; \node[orangeA!85!black, above, font=\footnotesize] at (5.0,3.95) {2021};
+  \node[grisA, font=\footnotesize, rotate=16] at (-5.4,-1.7) {avec 2020 et 2021}; \node[bleuA, right, font=\footnotesize] at (5.0,2.35) {sans};
+\end{tikzpicture}
+```
+
+Chaque point est une année, de 1995 à 2025. Un seul point fait presque toute la pente. Source : @WDI2026.
+
+:::
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-um-besoin}
+## Combien faudrait-il échanger ?
+
+Avec les nombres supposés du @thm-um-seuil ($c = 1\,\%$, $k = 0{,}1$, $\sigma = 2$, sans secours), le seuil est $\rho = 1 - x/80$, avec $x$ en pour cent du revenu. Quelle corrélation faut-il pour $x = 2$ ? Et pour les corrélations de l'Algérie avec la Tunisie, quel $x$ faut-il ?
+:::
+
+**Résolution.** $1 - 2/80 = 0{,}975$. Avec $\rho = 0{,}59$ : $80 \times 0{,}41 = 33\,\%$. Avec $\rho = 0{,}08$ : $80 \times 0{,}92 = 74\,\%$.
+
+**Résultat.** On échange $2$. Il faudrait $33$, ou $74$. Les nombres $c$, $k$ et $\sigma$ sont supposés, et l'on peut les discuter. Mais l'écart est si grand qu'il faudrait les changer beaucoup pour renverser la réponse.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+### Pourquoi si différents ?
+
+::: {.interpretation}
+**Kenen avait la réponse.** L'Algérie vend surtout du pétrole et du gaz. La Tunisie et le Maroc en **achètent**. Quand le pétrole monte, Alger a chaud, et Tunis a froid. C'est presque l'inverse d'un immeuble.
+
+**Alors, jamais ?** Le théorème ne dit pas « jamais ». Il dit dans quel **ordre**. D'abord les routes, les douanes et les échanges. Ensuite, peut-être, le bouton. Selon le Fonds monétaire, plus d'intégration ajouterait environ un point de croissance par an, à long terme, à chaque pays [@FMIMaghreb2019]. Sans monnaie commune.
+
+**L'argument de l'œuf et de la poule.** On peut répondre avec Frankel et Rose : unissons-nous, et les échanges viendront. C'est possible. Mais la critique de ce chapitre a montré que l'effet mesuré va de « trois fois plus » à « presque rien ». C'est un pari, et le bouton ne se rend pas facilement.
+:::
+
+::: {.donnees titre="Ce que ces nombres ne disent pas"}
+**Une croissance n'est pas un besoin de taux.** On a pris la croissance comme thermomètre. Deux pays peuvent avoir la même croissance, et des prix très différents.
+
+**La Libye est à part.** La guerre fait passer sa croissance de $-50$ à $+87\,\%$. On ne peut rien en tirer, et on l'a laissée hors du tableau.
+
+**Des échanges non comptés.** Le carburant et les moutons passent aussi les frontières sans papiers. Personne ne sait combien. Les $5\,\%$ sont donc un nombre officiel, non une vérité.
+
+**Le rapport a sept ans.** Les $5\,\%$ datent de 2019. Rien, dans les sources lues, ne montre un grand changement.
+:::
+
+```{=latex}
+\needspace{32\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-um-code}
+
+Le premier code cherche le taux commun et le seuil. Le second lit trente et un ans de croissance.
+
+### En R
+
+```{r}
+#| label: um-seuil-r
+w <- 0.75; r1 <- 2; r2 <- 6; k <- 0.1
+cout <- function(r) w * k * (r - r1)^2 + (1 - w) * k * (r - r2)^2
+r <- optimize(cout, c(0, 10))$minimum
+round(c(taux = r, nord = k * (r - r1)^2, sud = k * (r - r2)^2), 2)
+
+# sans formule : cent mille années tirées au hasard
+set.seed(1)
+perte <- function(rho, m = 0, s = 2) {
+  a <- rnorm(1e5); b <- rho * a + sqrt(1 - rho^2) * rnorm(1e5)
+  mean(k * ((1 - m) * s * (a - b))^2) }
+round(sapply(c(0, 0.5, 0.75, 1), perte), 2)   # le gain est de 0.4
+round(perte(-1, m = 0.5), 2)
+
+b <- 1.2                                      # la dette
+c(confiance = (4 - 2) * b, peur = (4 + 6 - 2) * b)
+round(100 / 0.98^5)
+```
+
+```{=latex}
+\needspace{30\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: um-maghreb-python
+import csv
+from statistics import correlation
+
+def lire(f):
+    L = list(csv.DictReader(open("../code/" + f)))
+    return {c: {int(r["annee"]): float(r[c]) for r in L}
+            for c in L[0] if c != "annee"}
+M = lire("maghreb_croissance_1995_2025.csv")
+E = lire("euro_croissance_1995_2025.csv")
+
+def corr(a, b, sans=()):
+    A = [t for t in a if t not in sans]
+    return correlation([a[t] for t in A], [b[t] for t in A])
+
+paires = [(M, "algerie", "tunisie"), (M, "algerie", "maroc"),
+          (E, "allemagne", "france"), (E, "allemagne", "espagne"),
+          (E, "allemagne", "grece")]
+for D, a, b in paires:
+    r1, r2 = corr(D[a], D[b]), corr(D[a], D[b], (2020, 2021))
+    print(f"{a:10} {b:8} {r1:5.2f} {r2:5.2f}")
+niveau = 1
+for t in range(2008, 2014):
+    niveau *= 1 + E["grece"][t] / 100
+print("Grèce, 2008-2013 :", round(100 * (niveau - 1)), "%")
+```
+
+**Lecture.** R retrouve le taux de $3\,\%$ sans la moyenne, et la perte de $0{,}4$ pour une corrélation de $0{,}5$ : c'est le seuil. Python redonne les cinq lignes du tableau et la chute de la Grèce.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-um-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:------------------------|:----------------------------|:---------------------|:---------------|
+| Que gagne-t-on ? | $c\,x$ par an | on échange | @prp-um-gain |
+| Que perd-on ? | $k (1 - w)^2 d^2$ | les besoins diffèrent | @thm-um-bouton |
+| Quand s'unir ? | $\rho \geq 1 - \dfrac{c x}{2 k \sigma^2 (1 - m)^2}$ | un petit pays | @thm-um-seuil |
+| Et si les prix sont trop hauts ? | $q/(\pi^{*} - \pi)$ années | plus de change | @prp-um-interne |
+| Et les attaques ? | deux fins, sur la dette | sans banque centrale à soi | @prp-um-dette |
+
+: Les résultats du chapitre et leurs conditions {#tbl-um-synthese tbl-colwidths="[25,31,26,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- On gagne à chaque échange. On perd son taux et son change.
+- Le petit pays perd plus que le grand.
+- S'unir vaut la peine si l'on échange beaucoup, si l'on a froid ensemble, et si l'on s'aide.
+- Dans une union, l'attaque passe du change à la dette.
+- Au Maghreb, on échange trop peu. Il faut commencer par les routes.
+:::
+
+**Retour au problème.** Hocine a trouvé une solution. Il a gardé la chaudière. Il a mis un petit robinet sur chaque radiateur.
+
+« Et pour moi ? demande Ouardia. Le robinet est ouvert, et j'ai encore froid. »
+
+« Pour vous, dit Hocine, on a voté. L'argent que l'on gagne sur le gaz paiera l'isolation du toit. »
+
+Yamina ferme ses fenêtres. « C'est juste. Mes fours chauffent déjà votre plancher. »
+
+Lila compte sur ses doigts. « Une chaudière, des robinets, et une caisse. Il fallait commencer par la caisse, non ? »
+
+Da Arezki sourit. « Tous les immeubles disent cela. **Après** le premier hiver. »
+
+**Ce qui n'est pas établi.** Ce livre est parti d'un paquet de café. Un euro devrait valoir tant de dinars, et il en vaut un autre. On sait maintenant pourquoi il s'écarte, pourquoi il saute, et comment il casse. On ne sait toujours pas le **prévoir**. On ne sait pas non plus ce que vaudrait le dinar, porte ouverte. Ni si une monnaie fait un marché, ou si un marché fait une monnaie. Ces questions attendent ceux qui viennent de fermer ce livre.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-um-questions}
+
+1. Pourquoi personne ne propose-t-il une monnaie pour Béjaïa et une autre pour Oran ?
+2. La banque centrale choisit le meilleur taux pour l'union. Pourquoi un petit pays peut-il quand même beaucoup souffrir ?
+3. Un pays ne vend que du gaz. Ses voisins l'achètent. Doivent-ils partager une monnaie ?
+4. « Avec l'euro, la Grèce ne pouvait plus être attaquée. » Que répondre ?
+5. Pourquoi la promesse de 2012 a-t-elle suffi, presque sans dépenser ?
+6. En 2020, tous les pays du monde ont eu une mauvaise année. Faut-il une monnaie mondiale ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. On échange beaucoup, on déménage facilement, et le budget est commun. Les trois conditions sont là.
+2. Le meilleur taux pour l'union est surtout celui des grands. Le petit compte peu dans la moyenne.
+3. Plutôt non. Quand le gaz monte, l'un a chaud et les autres ont froid.
+4. Sa monnaie, non. Sa dette, oui : son taux est passé de $5{,}5$ à $29{,}2\,\%$.
+5. La peur se nourrissait de la peur. Quand on croit que la dette sera achetée, on n'a plus de raison de fuir.
+6. Non. Une seule année ne fait pas une habitude. C'est la leçon du nuage de points.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-um-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le livre.
+
+### Démontrer
+
+::: {#exr-um-t1}
+## Le rapport des peines
+
+Dans le @thm-um-bouton, montrer que le petit pays perd $\left(\dfrac{w}{1 - w}\right)^2$ fois plus que le grand, si le grand a le poids $w$.
+:::
+
+**Solution.** On divise $k w^2 d^2$ par $k (1 - w)^2 d^2$. Pour $w = 3/4$ : $3^2 = 9$.
+
+::: {#exr-um-t2}
+## La peine totale
+
+Montrer que la perte de l'union, en pesant les pays, vaut $k\,w (1 - w)\,d^2$. Pour quel $w$ est-elle la plus grande ?
+:::
+
+**Solution.** $w (1 - w)^2 k d^2 + (1 - w) w^2 k d^2 = k w (1 - w) d^2\,[(1 - w) + w]$. Elle est la plus grande pour $w = 1/2$ : deux moitiés qui ne s'entendent pas.
+
+::: {#exr-um-t3}
+## Trois pays
+
+Montrer que, pour $n$ pays de poids $w_i$, le meilleur taux est encore la moyenne, et que la perte totale est $k$ fois la variance pesée des besoins.
+:::
+
+**Solution.** La dérivée de $\sum w_i (r - r_i)^2$ est $2 (r - \sum w_i r_i)$. Elle est nulle à la moyenne. La valeur est alors, par définition, la variance.
+
+::: {#exr-um-t4}
+## Des hivers toujours identiques
+
+Que dit le @thm-um-seuil si $\rho = 1$ ? si $x = 0$ ?
+:::
+
+**Solution.** Si $\rho = 1$, l'union vaut toujours la peine : elle ne coûte rien. Si $x = 0$, il faut $\rho = 1$ : sans échange, on n'accepte aucune perte.
+
+::: {#exr-um-t5}
+## Combien de secours ?
+
+Trouver la part $m$ à partir de laquelle l'union vaut la peine pour **toute** corrélation.
+:::
+
+**Solution.** Il faut le seuil au plus à $-1$ : $c x \geq 4 k \sigma^2 (1 - m)^2$, donc $m \geq 1 - \sqrt{\dfrac{c x}{4 k \sigma^2}}$. Avec le fil rouge : $1 - \sqrt{0{,}4/1{,}6} = 0{,}5$.
+
+::: {#exr-um-t6}
+## Des besoins d'inégale force
+
+Le besoin du pays a l'écart-type $\sigma_1$, celui de l'union $\sigma_2$. Montrer que la moyenne de $d^2$ est $\sigma_1^2 + \sigma_2^2 - 2 \rho \sigma_1 \sigma_2$. Est-elle nulle quand $\rho = 1$ ?
+:::
+
+**Solution.** C'est la variance d'une différence. Pour $\rho = 1$, elle vaut $(\sigma_1 - \sigma_2)^2$. Aller dans le même sens ne suffit pas : il faut aussi avoir froid **autant**.
+
+::: {#exr-um-t7}
+## Un impôt pour l'isolation
+
+Le Nord gagne $a$ par an à l'union, et le Sud perd $p$. On compte en parts du revenu de l'union. Montrer qu'une caisse commune peut rendre les deux contents si, et seulement si, $a > p$.
+:::
+
+**Solution.** Le Nord accepte de verser $t < a$. Le Sud demande $t > p$. Un tel $t$ existe si $p < a$.
+
+::: {#exr-um-t8}
+## La croissance sauve la dette
+
+Dans la @prp-um-dette, montrer qu'une croissance plus forte élève les **deux** bornes. Que se passe-t-il quand $g$ approche $r^{*}$ ?
+:::
+
+**Solution.** Les deux dénominateurs diminuent. Quand $g$ approche $r^{*}$, la borne du haut devient immense : sans peur, toute dette tient.
+
+::: {#exr-um-t9}
+## Vite ou lentement
+
+Dans la @prp-um-interne, les prix baissent de $f$ par an et l'union a $\pi^{*} = 0$. Montrer que la dette, à la fin, pèse environ $e^{q}$ fois plus, quelle que soit la vitesse.
+:::
+
+**Solution.** Il faut $n = q/f$ années, et $(1 - f)^{-q/f}$ tend vers $e^{q}$ quand $f$ est petit. Avec $q = 0{,}2$ : $22\,\%$ de plus. Quand l'union n'a pas de hausse des prix, aller lentement ne protège plus la dette.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-um-n1}
+## Un pays très ouvert
+
+$c = 1{,}5\,\%$ et $x = 60\,\%$. Quel est le gain ?
+:::
+
+**Solution.** $0{,}9\,\%$ du revenu par an.
+
+::: {#exr-um-n2}
+## Deux tiers, un tiers
+
+$w = 2/3$, $r_1 = 1$, $r_2 = 7$, $k = 0{,}1$. Trouver le taux commun et les deux pertes.
+:::
+
+**Solution.** $3\,\%$. Pertes : $0{,}1 \times 4 = 0{,}4\,\%$ et $0{,}1 \times 16 = 1{,}6\,\%$.
+
+::: {#exr-um-n3}
+## Trois pays
+
+Poids $0{,}5$, $0{,}3$ et $0{,}2$ ; besoins $2$, $4$ et $7\,\%$. Quel est le taux commun ? Que perd le troisième, avec $k = 0{,}1$ ?
+:::
+
+**Solution.** $1 + 1{,}2 + 1{,}4 = 3{,}6\,\%$. $0{,}1 \times 3{,}4^2 = 1{,}16\,\%$.
+
+::: {#exr-um-n4}
+## Un seuil
+
+$c = 1\,\%$, $x = 30\,\%$, $k = 0{,}1$, $\sigma = 2$, sans secours. Quelle corrélation faut-il ?
+:::
+
+**Solution.** $1 - 0{,}3/0{,}8 = 0{,}625$.
+
+::: {#exr-um-n5}
+## Un peu de secours
+
+Reprendre l'exercice précédent avec $m = 0{,}3$.
+:::
+
+**Solution.** $0{,}8 \times 0{,}49 = 0{,}392$. $1 - 0{,}3/0{,}392 = 0{,}23$.
+
+::: {#exr-um-n6}
+## Quinze pour cent trop chers
+
+L'union a $2\,\%$ de hausse des prix, et le pays $0{,}5\,\%$. Combien d'années pour effacer $15\,\%$ ?
+:::
+
+**Solution.** $15/1{,}5 = 10$ ans.
+
+::: {#exr-um-n7}
+## La zone de la peur
+
+$s = 3\,\%$, $g = 1\,\%$, $r^{*} = 3\,\%$, $h = 4$ points. Donner les deux bornes. Une dette de $60\,\%$ est-elle en danger ?
+:::
+
+**Solution.** $3/6 = 50\,\%$ et $3/2 = 150\,\%$. Oui : elle est entre les deux.
+
+::: {#exr-um-n8}
+## Le taux grec
+
+Avec $g = 0$ et une dette de $150\,\%$ du revenu, que faut-il payer par an à $5{,}5\,\%$ ? à $29{,}2\,\%$ ?
+:::
+
+**Solution.** $8{,}3\,\%$ du revenu, puis $43{,}8\,\%$. Aucun État ne peut payer cela.
+
+::: {#exr-um-n9}
+## L'Algérie et le Maroc
+
+Avec le seuil $\rho = 1 - x/80$, quels échanges faudrait-il pour une corrélation de $0{,}51$ ? de $0{,}17$ ?
+:::
+
+**Solution.** $39\,\%$ du revenu. Puis $66\,\%$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-um-s1}
+## Sujet A : entrer, ou rester dehors ?
+
+(Nombres fictifs.) Un petit pays peut entrer dans une grande union. $c = 1\,\%$, $x = 50\,\%$, $k = 0{,}1$, $\sigma = 2{,}5$ points, et aucune aide.
+
+1. Quel est le gain chaque année ?
+2. Quelle corrélation faut-il ? La sienne est de $0{,}4$. Doit-il entrer ?
+3. L'union crée un budget qui corrige $40\,\%$ des écarts. Refaire la question 2.
+4. Ses prix sont trop hauts de $12\,\%$, l'union a $2\,\%$ de hausse des prix, et lui $0{,}5\,\%$. Combien d'années faut-il ?
+5. Démontrer le théorème « Le seuil de Mundell ».
+:::
+
+**Solution.**
+
+1. $0{,}5\,\%$ du revenu.
+2. $2 k \sigma^2 = 1{,}25$. Seuil : $1 - 0{,}5/1{,}25 = 0{,}6$. Non.
+3. $1{,}25 \times 0{,}36 = 0{,}45$. Seuil : $1 - 0{,}5/0{,}45 = -0{,}11$. Oui.
+4. $12/1{,}5 = 8$ ans.
+5. C'est la preuve du @thm-um-seuil.
+
+```{=latex}
+\needspace{34\baselineskip}
+```
+
+::: {#exr-um-s2}
+## Sujet B : commenter quatre phrases
+
+Quatre phrases, notées de a à d. Phrase a : « L'Algérie et la Tunisie vont ensemble : leur corrélation est de $0{,}59$. » Phrase b : « Avec une monnaie commune, le commerce triplerait. » Phrase c : « La Grèce a souffert à cause de l'euro. » Phrase d : « Il faut une monnaie maghrébine tout de suite. »
+
+1. Discuter la phrase a avec le @tbl-um-corr et la @fig-um-nuage.
+2. Que disent les études de la phrase b ?
+3. Que faut-il garder de la phrase c, et que faut-il ajouter ?
+4. Répondre à la phrase d avec le @thm-um-seuil.
+5. Démontrer la proposition « L'attaque change de place ».
+:::
+
+**Solution.**
+
+1. Sans 2020 et 2021, il reste $0{,}08$. Une seule mauvaise année mondiale fait presque toute la pente.
+2. Trois fois en 2000, la moitié en plus en 2016, presque rien en 2019. La méthode change la réponse.
+3. L'union lui a ôté son change et son taux, et l'a laissée devoir une monnaie qu'elle ne crée pas. Mais ses comptes étaient faux et sa dette lourde avant la crise.
+4. On échange $2\,\%$ du revenu, et l'on ne va pas ensemble. Le gain est presque nul, et la perte ne l'est pas. Il faut d'abord échanger.
+5. C'est la preuve de la @prp-um-dette.

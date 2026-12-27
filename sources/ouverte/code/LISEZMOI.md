@@ -14,3 +14,8 @@
 - `algerie_euro_rue_2025_2026.csv` : relevés de presse du prix de vente de l'euro au square Port-Saïd, avec la source de chaque ligne.
 
 `python3 verif_ch04.py` refait les nombres du chapitre 4, `python3 verif_ch05.py` ceux du chapitre 5 (il emploie `algerie_monnaie_coffre_2002_2025.csv`).
+
+- `maghreb_croissance_1995_2025.csv`, `euro_croissance_1995_2025.csv` : croissance du PIB réel, en % (NY.GDP.MKTP.KD.ZG). Banque mondiale.
+- `euro_chomage_1999_2025.csv` : chômage, en % de la population active, estimation de l'OIT (SL.UEM.TOTL.ZS). Banque mondiale.
+
+`python3 verif_ch06.py` refait les nombres du chapitre 6.
