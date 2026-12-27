@@ -1,0 +1,355 @@
+## {.plain}
+
+```{=latex}
+\couverture{.35}{Calcul des variations, exposé 1 sur 3}
+```
+
+## Un mariage dans trois jours
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Sofiane se marie dans trois jours. Il lui faut \cle{90 gâteaux}.
+
+
+\onslide<2->
+
+« Trente par jour, dit le neveu. C'est simple. »
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+« Trop tôt, dit Karim. Fais tout le dernier jour. »
+
+
+\onslide<4->
+
+« Quatre-vingt-dix en un jour ? Je serai \cle{morte} avant le mariage. »
+
+
+```{=latex}
+\resultat{Qui a \textbf{raison} ?}
+```
+
+:::
+::::
+
+## Deux ennuis
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+\cle{La fatigue.} Faire $u$ gâteaux dans la journée coûte $u^2$ dinars.
+
+
+\onslide<2->
+
+\cle{La garde.} Un gâteau déjà fait coûte 20 dinars par nuit.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Travailler vite fatigue. Travailler tôt encombre.
+
+
+\onslide<4->
+
+On cherche trois nombres : $u_1$, $u_2$, $u_3$. Leur somme est 90.
+
+
+```{=latex}
+\resultat{Trois nombres, pas \textbf{un}.}
+```
+
+:::
+::::
+
+## Déplacer un gâteau
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+On prend un plan. On déplace \cle{un} gâteau, du premier jour au deuxième.
+
+
+\onslide<2->
+
+On gagne la fatigue du premier jour, $2u_1$. On gagne aussi une nuit, 20.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+On perd la fatigue du deuxième jour, $2u_2$.
+
+
+\onslide<4->
+
+Au meilleur plan, on ne gagne rien :
+
+
+```{=latex}
+\formule{2u_2 = 2u_1 + 20}
+```
+
+
+
+```{=latex}
+\resultat{Donc dix gâteaux \textbf{de plus} chaque jour.}
+```
+
+:::
+::::
+
+## Trois conseils
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+\cle{Le neveu} : 30, 30, 30.
+
+
+```{=latex}
+\formule{2700 + 20 \times 90 = \dep{4500}}
+```
+
+
+
+\onslide<2->
+
+\cle{Karim} : 0, 0, 90.
+
+
+```{=latex}
+\formule{90^2 = \dep{8100}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+\cle{Le calcul} : 20, 30, 40.
+
+
+```{=latex}
+\formule{2900 + 20 \times 70 = \dep{4300}}
+```
+
+
+
+\onslide<4->
+
+Près du meilleur plan, une erreur coûte peu. Loin de lui, elle coûte cher.
+
+
+```{=latex}
+\resultat{Un peu plus \textbf{chaque jour}.}
+```
+
+:::
+::::
+
+## Des jours aux minutes
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Et si l'on compte les heures ? Il faut 72 nombres. Et les minutes ?
+
+
+\onslide<2->
+
+Alors on ne cherche plus des nombres. On cherche une \cle{ligne}, $x(t)$.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+$x(t)$ : les gâteaux déjà faits. Sa vitesse $x'(t)$ : le travail du moment.
+
+
+\onslide<4->
+
+Le coût du chemin :
+
+
+```{=latex}
+\formule{J = \int_0^3 \left( x'^2 + 20\,x \right) dt}
+```
+
+
+
+```{=latex}
+\resultat{À chaque chemin, \textbf{un} nombre.}
+```
+
+:::
+::::
+
+## Pousser un chemin
+
+```{=latex}
+\centering\vspace{0mm}
+\begin{tikzpicture}[x=30mm,y=.42mm]
+  \draw[encre] (0,0)--(3.3,0); \draw[encre] (0,0)--(0,96); \foreach \x in {1,2,3} \node[et,below] at (\x,0) {jour \x}; \foreach \y in {30,60,90} {\node[et,left] at (0,\y) {\y}; \draw[encre,opacity=.15] (0,\y)--(3.2,\y);}
+  \draw[encre,opacity=.55,line width=1.6pt] (0,0)--(3,90); \node[etg,left] at (1.45,48) {le neveu};
+  \draw[eau,line width=2.6pt,domain=0:3,samples=50] plot (\x,{5*\x*\x+15*\x}); \fill[eau] (1,20) circle (2.6pt) (2,50) circle (2.6pt) (3,90) circle (2.6pt); \node[etg,eau] at (1.16,7) {20}; \node[etg,eau] at (2.24,38) {50};
+  \onslide<2->{\draw[encre,dashed,line width=1.2pt,domain=0:3,samples=50] plot (\x,{5*\x*\x+15*\x-8*sin(60*\x)}); \node[etg,right] at (1.55,20) {un tout petit peu poussé};}
+\end{tikzpicture}\\[1mm]
+\legende{Les deux bouts ne bougent pas. Nombres fictifs.}
+```
+
+## L'équation d'Euler
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} On note $F(t, x, v)$ le coût d'un instant, où $v = x'$. Si le chemin $x$ est le meilleur, alors à chaque instant \[\dep{\frac{\partial F}{\partial x} = \frac{d}{dt}\,\frac{\partial F}{\partial v}}\]}
+```
+
+
+:::
+::: {.column width="48%"}
+
+\cle{La preuve.} Une bosse $h$, nulle aux deux bouts, ne rapporte rien :
+
+
+```{=latex}
+\formule{\int_0^T \left( F_x\,h + F_v\,h' \right) dt = 0}
+```
+
+
+
+\onslide<2->
+
+On intègre par parties :
+
+
+```{=latex}
+\formule{\int_0^T \left( F_x - \frac{d}{dt} F_v \right) h\,dt = 0}
+```
+
+
+
+\onslide<3->
+
+Pour \cle{toute} bosse. Donc la parenthèse est nulle. $\blacksquare$
+:::
+::::
+
+## La ligne de Yamina
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Ici, $F = x'^2 + 20\,x$. Donc
+
+
+```{=latex}
+\formule{20 = 2\,x''}
+```
+
+
+
+\onslide<2->
+
+On intègre deux fois :
+
+
+```{=latex}
+\formule{x(t) = 5t^2 + k\,t}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+L'arrivée donne $k$ : $45 + 3k = 90$, donc $k = 15$.
+
+
+\onslide<4->
+
+Après un jour : $5 + 15 = \mathbf{20}$. Après deux jours : $20 + 30 = \mathbf{50}$.
+
+
+```{=latex}
+\resultat{On retrouve 20, 30, 40. C'était la \textbf{même} idée.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+On essaie tous les plans, un par un.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+P <- expand.grid(a = 0:90, b = 0:90)
+P$c <- 90 - P$a - P$b
+P <- P[P$c >= 0, ]
+P$cout <- with(P, a^2 + b^2 + c^2 +
+               20 * (2*a + b))
+nrow(P)
+P[which.min(P$cout), ]
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+def cout(a, b):
+    c = 90 - a - b
+    return (a*a + b*b + c*c
+            + 20 * (2*a + b))
+P = [(cout(a, b), a, b, 90 - a - b)
+     for a in range(91)
+     for b in range(91 - a)]
+print(len(P), min(P))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{Parmi \textbf{4186} plans, le meilleur est \textbf{20, 30, 40}. Il coûte \textbf{4300}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Pour choisir un chemin, on le pousse un peu.
+- Au meilleur, aucune petite poussée ne rapporte.
+- L'équation d'Euler compare un instant au suivant.
+
+Mais peut-on toujours la croire ? C'est le deuxième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+60 gâteaux en trois jours, avec les mêmes coûts. Le plan ?
+\onslide<2->{\par\ruban{Réponse}
+20 en moyenne, et dix de plus chaque jour : \textbf{10, 20, 30}.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Commande optimale et programmation dynamique}, chapitre 1.}}
+```
+:::
+::::
