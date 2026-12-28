@@ -1,0 +1,927 @@
+# Le modèle de cycles réels {#sec-cr}
+
+::: {.epigraphe}
+« Le four est fermé ? Demandez d'abord s'il restait du blé. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le four est fermé {#ouverture-cr .unnumbered}
+
+Trois jours que le four de Yamina est éteint. Amine compte les pertes sur son téléphone.
+
+« Trois jours sans pain, trois jours sans recettes. Il faut que la mairie fasse quelque chose. Qu'elle t'oblige à ouvrir ! »
+
+« J'ouvrirai lundi, dit Yamina. Le blé arrive dimanche. »
+
+« Et en attendant ? »
+
+« En attendant, avec un sac sur quatre, je travaillerais dix heures pour vendre vingt pains. Lundi, dix heures feront deux cents pains. Alors je dors, et je répare le toit. »
+
+Hocine secoue la tête. « Quand tout le village s'arrête, cela s'appelle une **crise**. »
+
+« Ou un week-end », dit Yamina.
+
+> **Une mauvaise année peut-elle être une bonne décision ?**
+
+La réponse courte : **oui, dans un modèle**. Quand le travail rapporte peu aujourd'hui et plus demain, il est raisonnable de se reposer aujourd'hui. Finn Kydland et Edward Prescott ont construit là-dessus tout un pays, en 1982. Il monte et il descend, sans monnaie, sans erreur, sans chômage. Il ressemble un peu aux vrais pays. Pas assez. À la fin, on le compare à l'Algérie. Il se trompe presque partout, mais il nous apprend à chercher un **retard**.
+
+::: {.enonce titre="Le fil rouge"}
+**La semaine.** Yamina a un temps de $1$ par semaine. Elle travaille $n$, et se repose $1 - n$. Son plaisir est $\ln c + 2 \ln (1 - n)$.
+
+**Le blé.** Une bonne semaine, le travail paie $12$. Une mauvaise, $8$. Elle peut garder ou emprunter, sans intérêt.
+
+**Le pays.** Il produit $z\,k^{\alpha}\,n^{1 - \alpha}$. Le nombre $z$ change au hasard : la pluie, le blé, les idées, les pannes.
+
+Ces nombres sont **fictifs**. La @sec-cr-algerie emploie ceux de l'Algérie, de 2000 à 2019.
+:::
+
+**Ce que l'on sait déjà.** Le pays sans chef (chapitre 1), et le dé (chapitre 2). *Commande optimale*, au chapitre 7, a résolu un champ de blé sous la pluie.
+
+**Les moyens du chapitre.** Une dérivée, une équation du second degré, et la phrase « une courbe concave est sous ses tangentes ».
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-cr-carte donne le plan.
+
+::: {#fig-cr-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faBed\\[2pt]
+        \textbf{\ref*{sec-cr-travail} Travailler}\\ ou se\\ reposer};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-cr-bon} Un bon choix}\\ même en\\ récession};
+  \node[boite=vertA, text width=24mm, right=of b] (c) {\faPencilRuler\\[2pt]
+        \textbf{\ref*{sec-cr-main} À la main}\\ le cas où\\ tout se calcule};
+  \node[boite=violetA, text width=24mm, right=of c] (d) {\faRoute\\[2pt]
+        \textbf{\ref*{sec-cr-regle} La règle}\\ des machines\\ qui durent};
+  \node[boite=rougeA, text width=24mm, below=of d] (e) {\faSearch\\[2pt]
+        \textbf{\ref*{sec-cr-faits} Les faits}\\ réussis,\\ ratés};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-cr-algerie} L'Algérie}\\ deux ans\\ de retard};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-cr-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-cr-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'un four fermé aux chantiers d'un pays.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1933" lieu="Oslo"}
+Ragnar Frisch sépare deux choses : le **coup** que l'on reçoit, et la façon dont on se balance ensuite [@Frisch1933].
+:::
+
+::: {.jalon an="1969" lieu="Pittsburgh"}
+Robert Lucas et Leonard Rapping disent que l'on travaille quand cela paie, et que l'on se repose quand cela paie moins [@LucasRapping1969].
+:::
+
+::: {.jalon an="1982" lieu="Pittsburgh"}
+Finn Kydland et Edward Prescott construisent un pays entier sur cette idée, et demandent s'il ressemble au vrai [@KydlandPrescott1982].
+:::
+
+::: {.jalon an="1986" lieu="Minneapolis"}
+Prescott conclut que la théorie est « en avance » sur la mesure [@Prescott1986].
+:::
+
+::: {.jalon an="1999" lieu="New York"}
+Jordi Galí regarde ce que font les heures après une bonne idée. Elles **baissent** [@Gali1999].
+:::
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Travailler, ou se reposer {#sec-cr-travail}
+
+### Un salaire plus haut fait-il travailler plus ?
+
+On répond vite : oui. Une heure paie plus, donc on en donne plus. Mais on est aussi plus **riche**. Et quand on est plus riche, on aime se reposer.
+
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#prp-cr-travail}
+## Quand travaille-t-on ?
+
+On aime $\ln c + \psi \ln (1 - n)$, avec $\psi > 0$. Une heure paie $w$.
+
+1. À chaque date où l'on travaille, le meilleur choix vérifie $\dfrac{\psi\,c}{1 - n} = w$.
+2. Si l'on vit **seulement** de son travail du jour, $n = \dfrac{1}{1 + \psi}$, quel que soit $w$.
+3. Si l'on peut déplacer de l'argent d'une date à l'autre, au taux $R$, et si l'on travaille aux deux dates,
+$$\frac{1 - n_1}{1 - n_2} = \frac{1}{\beta R}\;\frac{w_2}{w_1} .$$
+:::
+
+::: {.proof}
+**Un petit geste.** On travaille $h$ de plus. On gagne $w h$, qui donne le plaisir $\frac{w h}{c}$. On perd le repos $\frac{\psi h}{1 - n}$. Au meilleur choix, les deux sont égaux.
+
+**Du jour au lendemain.** Avec $c = w n$, la première équation devient $\psi\,n = 1 - n$. Le salaire a disparu.
+
+**Deux dates.** La première équation dit $\psi c_1 = w_1 (1 - n_1)$, et $\psi c_2 = w_2 (1 - n_2)$. L'équation d'Euler dit $c_2 = \beta R\,c_1$. On divise.
+:::
+
+Voilà toute l'affaire. Un salaire plus haut **pour toujours** ne change rien : les deux effets s'annulent. Un salaire plus haut **aujourd'hui seulement** change beaucoup : on n'est pas vraiment plus riche, mais c'est le moment.
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-semaines}
+## Les deux semaines de Yamina
+
+La première semaine paie $8$, la seconde $12$. Rien ne rapporte, elle n'est pas pressée ($\beta R = 1$), et $\psi = 2$. Combien travaille-t-elle chaque semaine ? Et si les deux payaient $10$ ?
+:::
+
+**Résolution.** Elle mange pareil les deux semaines : $c$. Le repos vaut $\frac{2c}{8}$, puis $\frac{2c}{12}$. Elle dépense ce qu'elle gagne : $2c = 8 + 12 - 2c - 2c$. Donc $c = \frac{20}{6} = 3{,}33$. Le repos : $0{,}83$, puis $0{,}56$. Le travail : $0{,}17$, puis $0{,}44$. Avec $10$ et $10$ : $c = 3{,}33$ aussi, et le travail est de $\frac13$ chaque semaine.
+
+**Résultat.** La mauvaise semaine, elle travaille **deux fois moins** que d'habitude. La bonne, un tiers de plus. Et elle mange exactement pareil.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Une récession peut être un bon choix {#sec-cr-bon}
+
+### Et si on l'obligeait à ouvrir ?
+
+Amine veut une règle : un tiers de temps de travail, toutes les semaines, bon blé ou mauvais blé. Est-ce mieux ?
+
+Passons au pays entier. Chaque atelier produit $z\,F(k, n)$, avec des machines et des gens. Si l'on double les deux, on double tout. Un **chef** voit $z$, et décide tout : le travail, les repas, les machines. Les familles et les ateliers, eux, ne voient que $w$ et $r$.
+
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#thm-cr-bon}
+## Le pays sans chef choisit bien, même en récession
+
+$F$ est concave, et double quand tout double. Le plaisir est strictement concave. Le nombre $z$ change au hasard. Les prix sont ceux de la dernière heure et de la dernière machine : $w = z F_n(k, n)$ et $r + \delta = z F_k(k, n)$. S'il existe un équilibre, aucun chef, même tout-puissant, ne fait mieux. Obliger les gens à changer leur plan, les mauvaises années, leur fait du **tort**.
+:::
+
+::: {.proof}
+Soit un plan du chef : $\tilde c$, $\tilde n$, $\tilde k$, une promesse pour chaque suite de coups de dé. À chaque date, quel que soit le dé, la surface $F$ est sous son plan tangent au point $(k, n)$ de l'équilibre. Et comme tout double ensemble, ce plan tangent passe par zéro :
+$$z F(\tilde k, \tilde n) \leq w\,\tilde n + (r + \delta)\,\tilde k .$$
+Donc $\tilde c \leq w \tilde n + (1 + r)\,\tilde k - \tilde k'$, où $\tilde k'$ est le capital de demain. La famille **aurait pu se payer** ce plan, à ses prix, et sans dette. Elle en a choisi un autre. Il n'est donc pas meilleur pour elle. S'il était aussi bon, et différent, la moyenne des deux plans serait possible, et encore meilleure. Il est donc vraiment moins bon : le chef impose un plan qu'elle avait déjà refusé.
+:::
+
+C'est la phrase du chapitre 1. Le hasard et le travail n'y changent rien.
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-force}
+## Le prix de la règle d'Amine
+
+On oblige Yamina à travailler $\frac13$ de son temps chaque semaine, avec $8$ et $12$. Que mange-t-elle ? Que perd-elle ?
+:::
+
+**Résolution.** Elle gagne $\frac{8 + 12}{3} = 6{,}67$ : elle mange $3{,}33$ par semaine. La **même** chose. Mais le repos passe de $0{,}83$ et $0{,}56$ à $0{,}67$ et $0{,}67$. Le plaisir du repos passe de $2 \ln (0{,}833 \times 0{,}556) = -1{,}540$ à $2 \ln (0{,}667 \times 0{,}667) = -1{,}622$. La perte, $0{,}082$, vaut $4\,\%$ de ses repas.
+
+**Résultat.** La production bouge moins, et tout le monde est moins bien. Une courbe plus lisse n'est pas toujours une vie meilleure.
+
+::: {.interpretation}
+**Une phrase dangereuse.** Ce théorème dit que l'on ne doit pas combattre **cette** récession. Il ne dit pas que toutes les récessions sont de ce genre. Yamina ferme parce que le blé manque. Un ouvrier que l'on renvoie n'a pas choisi de dormir. Le modèle ne connaît que Yamina.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Tout à la main, une fois {#sec-cr-main}
+
+### Des machines qui ne durent qu'un an
+
+On veut résoudre le pays entier. En général, il faut un ordinateur. Il y a un cas où un crayon suffit : quand les machines s'usent **complètement** chaque année, comme des semences.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#thm-cr-main}
+## La solution exacte
+
+Le pays produit $y = z\,k^\alpha n^{1 - \alpha}$, et $k' = y - c$. On aime $\ln c + \psi \ln (1 - n)$, et $\alpha\beta < 1$. Le nombre $z > 0$ change au hasard, d'une façon quelconque. Le meilleur plan est
+$$k' = \alpha\beta\,y , \qquad c = (1 - \alpha\beta)\,y , \qquad n = \frac{1 - \alpha}{1 - \alpha + \psi\,(1 - \alpha\beta)} .$$
+Le travail ne bouge **jamais**.
+:::
+
+::: {.proof}
+**Euler.** Une machine de plus rapporte demain $\alpha y' / k'$. L'équation est $\frac1c = \beta\,\mathbb{E}\bigl[ \frac{\alpha y'}{k' c'} \bigr]$. Avec le plan, $\frac{y'}{c'} = \frac{1}{1 - \alpha\beta}$ : le hasard disparaît. Il reste $\frac{1}{(1 - \alpha\beta)\,y} = \frac{\alpha\beta}{(1 - \alpha\beta)\,k'}$, donc $k' = \alpha\beta\,y$. C'est vrai.
+
+**Le travail.** Le salaire est $(1 - \alpha)\,\frac{y}{n}$. La @prp-cr-travail demande $\frac{\psi (1 - \alpha\beta)\,y}{1 - n} = \frac{(1 - \alpha)\,y}{n}$. Le $y$ s'en va, et l'on trouve $n$.
+
+**Très loin.** $\beta^t\,k' / c$ vaut $\beta^t$ fois un nombre fixe : il tend vers zéro. Comme tout est concave, ces conditions suffisent, comme au @thm-rk-equilibre.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-main}
+## Une mauvaise année
+
+$\alpha = \frac13$, $\beta = 0{,}9$, $\psi = 2$. Calculer l'épargne et le travail. Puis $z$ baisse de $10\,\%$ pendant un an, et revient. Suivre la production.
+:::
+
+**Résolution.** $\alpha\beta = 0{,}3$. $n = \frac{0{,}667}{0{,}667 + 2 \times 0{,}7} = 0{,}32$. La production baisse de $10\,\%$. On plante $10\,\%$ de moins. L'an prochain, la production baisse encore de $\frac{10}{3} = 3{,}3\,\%$, puis de $1{,}1\,\%$.
+
+**Résultat.** Le coup dure un an, et la trace en dure trois. C'est l'idée de Frisch : un coup, puis un balancement. Mais **personne** ne s'arrête de travailler. Où est passée Yamina ?
+
+Elle a disparu à cause de l'hypothèse. Une mauvaise année, le travail paie peu, et l'on voudrait se reposer. Mais ici, l'épargne tombe aussi vite que la production, et la famille s'appauvrit autant que son salaire. Les deux effets s'annulent, comme pour un salaire qui baisse pour toujours. Pour retrouver Yamina, il faut des choses qui **durent** : de l'argent gardé, un toit, des machines.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Des machines qui durent {#sec-cr-regle}
+
+### Le point calme
+
+Une machine s'use de $\delta$ par période, avec $\delta < 1$. Cherchons d'abord le repos : $z = 1$, et rien ne bouge.
+
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#prp-cr-repos}
+## Trois nombres au repos
+
+Au repos,
+$$\frac{k}{y} = \frac{\alpha}{\frac1\beta - 1 + \delta} , \qquad \frac{i}{y} = \delta\,\frac{k}{y} , \qquad \frac{n}{1 - n} = \frac{1 - \alpha}{\psi\,(1 - i/y)} .$$
+:::
+
+::: {.proof}
+Euler, sans mouvement : $1 = \beta\,(1 + \alpha \frac{y}{k} - \delta)$. On isole $\frac{k}{y}$. L'investissement remplace l'usure : $i = \delta k$. Et $c = y - i$ : on le met dans $\frac{\psi c}{1 - n} = (1 - \alpha) \frac{y}{n}$.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-repos}
+## Le pays de tous les manuels
+
+Une période est un trimestre. $\alpha = \frac13$, $\beta = 0{,}99$, $\delta = 0{,}025$. On choisit $\psi$ pour que l'on travaille un tiers de son temps. Calculer.
+:::
+
+**Résolution.** $\frac1\beta - 1 + \delta = 0{,}0101 + 0{,}025 = 0{,}0351$. $\frac{k}{y} = \frac{0{,}333}{0{,}0351} = 9{,}5$ trimestres. $\frac{i}{y} = 0{,}025 \times 9{,}5 = 24\,\%$. $\psi = \frac{0{,}667}{0{,}5 \times 0{,}763} = 1{,}75$.
+
+**Résultat.** Un peu plus de deux ans de production en machines, et un quart de la production investi. Ce sont des nombres raisonnables. On les a **choisis** ainsi : Kydland et Prescott appellent cela *calibrer*. On prend les nombres ailleurs, puis on regarde ce que le modèle dit du reste.
+
+### Autour du point calme
+
+On compte maintenant tout en **écarts**, en pour cent du repos. On les note avec un chapeau : $\hat k = -1$ veut dire « un pour cent de machines en moins ». Près du repos, on remplace les courbes par des droites.
+
+On pose $\eta = \frac{n}{1 - n}$, $\kappa = \frac{y}{k}$, $s_c = \frac{c}{y}$, $\varphi = 1 - \beta (1 - \delta)$, et
+$$p = \frac{1 + \eta}{\alpha + \eta} , \quad q = \frac{1 - \alpha}{\alpha + \eta} , \quad A = 1 - \delta + \alpha\kappa p , \quad G = \kappa\,(q + s_c) .$$
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-cr-regle}
+## Un seul bon chemin, encore
+
+Sans nouveau coup, tout chemin proche du repos vérifie $\hat k_{t+2} (1 + \varphi q) - B\,\hat k_{t+1} + A\,\hat k_t = 0$, avec $B = (1 + \varphi q)\,A + 1 + \varphi \eta q G$. Cette équation a deux racines. Leur produit est $\frac1\beta$. L'une est entre $0$ et $1$, l'autre est plus grande que $1$. Le seul chemin qui revient au repos est donc $\hat k_{t+1} = \lambda\,\hat k_t$, où $\lambda$ est la **petite** racine.
+:::
+
+::: {.proof}
+**Produire.** Le travail vérifie $(1 + \eta)\,\hat n = \hat y - \hat c$, et la production $\hat y = \alpha \hat k + (1 - \alpha)\,\hat n$. Ensemble : $\hat y = \alpha p\,\hat k - q\,\hat c$.
+
+**Garder.** $\hat k' = (1 - \delta)\,\hat k + \kappa\,(\hat y - s_c \hat c) = A \hat k - G \hat c$.
+
+**Euler.** $\hat c' - \hat c = \varphi\,(\hat y' - \hat k')$. Or $\alpha p - 1 = - \eta q$. Donc $(1 + \varphi q)\,\hat c' = \hat c - \varphi \eta q\,\hat k'$.
+
+**Une seule équation.** On tire $\hat c$ de la deuxième ligne, et on le met dans la troisième. C'est l'équation annoncée.
+
+**Les racines.** Leur produit est $\frac{A}{1 + \varphi q}$. Comme $\varphi = \beta \alpha \kappa$ et $1 + q = p$, on a $\frac{1 + \varphi q}{\beta} = 1 - \delta + \alpha\kappa + \alpha\kappa q = A$. Le produit est donc $\frac1\beta$. Le polynôme vaut $A > 0$ en $0$. En $1$, il vaut $- \varphi q\,(A - 1 + \eta G)$. Or $\alpha\kappa > \delta$ et $p > 1$, donc $A > 1$, et ce nombre est négatif. Une racine est donc entre $0$ et $1$, et l'autre au-delà.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-regle}
+## Calculer la petite racine
+
+Avec les nombres de l'exemple 3.4 : $\eta = 0{,}5$, $\kappa = 0{,}1053$, $\varphi = 0{,}0348$. Trouver $\lambda$. En combien de temps la moitié d'un manque de machines disparaît-elle ?
+:::
+
+**Résolution.** $p = \frac{1{,}5}{0{,}833} = 1{,}8$ et $q = \frac{0{,}667}{0{,}833} = 0{,}8$. $A = 0{,}975 + 0{,}333 \times 0{,}1053 \times 1{,}8 = 1{,}0382$. $G = 0{,}1053 \times 1{,}5626 = 0{,}1645$. $1 + \varphi q = 1{,}0278$ et $B = 2{,}0693$. Alors
+$$\lambda = \frac{2{,}0693 - \sqrt{2{,}0693^2 - 4 \times 1{,}0278 \times 1{,}0382}}{2 \times 1{,}0278} = 0{,}949 .$$
+La moitié : $\frac{\ln 0{,}5}{\ln 0{,}949} = 13$ trimestres.
+
+**Résultat.** Il faut plus de trois ans pour refaire la moitié des machines perdues. La crise dure longtemps après le coup.
+
+### Une mauvaise nouvelle
+
+Il reste à mettre le hasard. On suppose que $\hat z$ s'éteint lentement : chaque trimestre, il en reste $95\,\%$. La règle gagne un morceau, $\hat k' = \lambda \hat k + \mu \hat z$. L'ordinateur trouve $\mu = 0{,}121$ de la même façon : il remplace, et il égalise.
+
+| Un coup de $-1\,\%$ sur $z$ | Tout de suite | Après $1$ an | $2{,}5$ ans | $5$ ans | $10$ ans |
+|:-------------------------------|-----:|-----:|-----:|-----:|-----:|
+| Production | $-1{,}5$ | $-1{,}3$ | $-1{,}0$ | $-0{,}7$ | $-0{,}3$ |
+| Consommation | $-0{,}4$ | $-0{,}6$ | $-0{,}7$ | $-0{,}6$ | $-0{,}4$ |
+| Investissement | $-4{,}9$ | $-3{,}5$ | $-2{,}1$ | $-0{,}8$ | $0{,}0$ |
+| Travail | $-0{,}7$ | $-0{,}5$ | $-0{,}2$ | $0{,}0$ | $+0{,}1$ |
+
+: Une mauvaise nouvelle, en pour cent du repos. Calculs de l'auteur {#tbl-cr-coup tbl-colwidths="[31,17,14,13,12,13]"}
+
+Yamina est revenue. Le travail baisse, puis remonte. La consommation bouge peu : on protège les repas. C'est l'**investissement** qui prend le coup.
+
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+::: {#fig-cr-coup fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.29cm, y=0.82cm, font=\small]
+  \foreach \y in {-5,-4,-3,-2,-1} {\draw[grisA!30] (0,\y) -- (40,\y); \node[left] at (0,\y) {$\y$};} \node[left] at (0,0) {$0$}; \draw[encre!70] (0,0) -- (40.5,0); \draw[axe] (0,-5.2) -- (0,0.7) node[right, xshift=1mm] {en \% du repos};
+  \foreach \x in {0,8,16,24,32,40} \node[below] at (\x,-5.2) {$\x$}; \node[below] at (20,-5.75) {trimestres};
+  \draw[orangeA, line width=1.8pt] plot[smooth] coordinates {(0,-4.86) (2,-4.15) (4,-3.53) (6,-2.99) (8,-2.53) (10,-2.12) (12,-1.77) (14,-1.47) (16,-1.22) (18,-0.99) (20,-0.80) (22,-0.64) (24,-0.50) (26,-0.39) (28,-0.29) (30,-0.20) (32,-0.13) (34,-0.08) (36,-0.03) (38,0.01) (40,0.04)}; \draw[bleuA, line width=1.8pt] plot[smooth] coordinates {(0,-1.47) (2,-1.36) (4,-1.27) (6,-1.17) (8,-1.09) (10,-1.01) (12,-0.93) (14,-0.86) (16,-0.80) (18,-0.74) (20,-0.68) (22,-0.63) (24,-0.58) (26,-0.53) (28,-0.49) (30,-0.45) (32,-0.42) (34,-0.38) (36,-0.35) (38,-0.32) (40,-0.30)}; \draw[vertA, line width=1.8pt] plot[smooth] coordinates {(0,-0.41) (2,-0.50) (4,-0.56) (6,-0.61) (8,-0.64) (10,-0.66) (12,-0.67) (14,-0.67) (16,-0.67) (18,-0.66) (20,-0.64) (22,-0.62) (24,-0.60) (26,-0.58) (28,-0.55) (30,-0.53) (32,-0.50) (34,-0.48) (36,-0.45) (38,-0.43) (40,-0.40)}; \draw[rougeA, line width=1.8pt, densely dashed] plot[smooth] coordinates {(0,-0.70) (2,-0.58) (4,-0.47) (6,-0.38) (8,-0.30) (10,-0.23) (12,-0.17) (14,-0.13) (16,-0.09) (18,-0.05) (20,-0.03) (22,-0.00) (24,0.02) (26,0.03) (28,0.04) (30,0.05) (32,0.06) (34,0.06) (36,0.07) (38,0.07) (40,0.07)};
+  \node[orangeA!85!black, anchor=west] at (9,-3.45) {investissement}; \node[bleuA, anchor=west] at (2.2,-1.9) {production}; \node[vertA!85!black, anchor=west] at (27,-1.35) {consommation}; \node[rougeA, anchor=south west] at (22,0.05) {travail};
+\end{tikzpicture}
+```
+
+Le même coup. L'investissement tombe cinq fois plus que $z$.
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Ce qu'il réussit, ce qu'il rate {#sec-cr-faits}
+
+### Comparer des vagues
+
+Un pays grandit. Pour voir ses vagues, on enlève d'abord une **courbe lisse**, qui suit la pente longue. Ce qui reste, ce sont les hauts et les bas. L'outil habituel s'appelle le filtre de Hodrick et Prescott. On mesure ensuite la taille des vagues, par l'écart type, et si elles vont ensemble, par la corrélation.
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-faits}
+## Un pays inventé, un pays vrai
+
+On laisse l'ordinateur tirer des coups au hasard, pendant cinquante ans, trois cents fois. On mesure les vagues du modèle : production $1{,}30$, consommation $0{,}42$, investissement $4{,}31$, travail $0{,}63$. Aux États-Unis, l'investissement bouge environ trois fois plus que la production, la consommation courante moins, le travail à peu près autant, et tout va ensemble [@Rebelo2005]. Comparer.
+:::
+
+**Résolution.** On divise par la production. Investissement : $\frac{4{,}31}{1{,}30} = 3{,}3$. Consommation : $0{,}32$. Travail : $0{,}48$. Les corrélations avec la production sont de $0{,}9$, $0{,}99$ et $0{,}98$.
+
+**Résultat.** L'investissement est juste. La consommation est dans le bon sens. Le travail bouge **deux fois trop peu**. Pour un pays sans monnaie, sans banque et sans gouvernement, c'était une surprise. On croyait qu'il fallait des erreurs et des paniques pour faire des vagues.
+
+::: {.portrait nom="Finn Kydland" dates="né en 1943" lieux="Gjesdal, Pittsburgh" initiales="FK" image="images/portraits/kydland.jpg" index="Kydland, Finn"}
+**La route du lait.** Il grandit dans le sud de la Norvège, l'aîné de six enfants. Son père a un camion, et ramasse le lait des fermes.
+
+**Le seul de la classe.** De son école primaire, il est le seul élève à continuer les études. Après le lycée, il enseigne un an à des enfants.
+
+**Des poissons.** Il tient les comptes d'un marchand de poissons tropicaux, qui finit par lui confier l'affaire.
+
+**La rencontre.** En 1971, à Pittsburgh, un professeur nommé Edward Prescott lui demande sur quoi il travaille. Ils travailleront ensemble pendant des années. Ils reçoivent ensemble le prix Nobel en 2004.
+
+::: {.plusloin}
+Voir @KydlandNobel et @KydlandPrescott1982.
+:::
+:::
+
+::: {.critique titre="D'où viennent les coups ?"}
+**Un pays oublie-t-il ses idées ?** Une récession, dans ce modèle, c'est $z$ qui baisse. La pluie, on comprend. Mais une usine moderne ne perd pas ses méthodes en six mois. Ce que l'on mesure comme une baisse de $z$ est souvent autre chose : des machines qui tournent moins, des gens que l'on garde sans travail [@Rebelo2005].
+
+**Les heures vont dans le mauvais sens.** Galí isole les vraies bonnes idées. Après elles, on travaille **moins**, pas plus [@Gali1999]. D'autres contestent sa mesure. Le débat dure.
+
+**Un chômeur n'est pas en vacances.** Ici, celui qui ne travaille pas l'a choisi, au salaire du jour. C'est l'hypothèse la plus critiquée du modèle. Le chapitre 4 en change une autre : les prix, qui ne bougent pas tout de suite.
+:::
+
+::: {.vivante titre="Et les pays qui ne sont pas riches ?"}
+**Un fait têtu.** Dans les pays émergents, la consommation bouge souvent **plus** que la production. Le modèle dit le contraire. Mark Aguiar et Gita Gopinath proposent une réponse en 2007 : là-bas, les coups touchent la **pente**, pas seulement le niveau. Si l'on croit que la mauvaise année durera toujours, on ne protège pas ses repas [@AguiarGopinath2007].
+
+**Une réponse à la réponse.** Javier García-Cicco, Roberto Pancrazi et Martín Uribe reprennent la question avec plus d'un siècle de données, en Argentine et au Mexique. Le modèle simple y échoue. Il lui faut des **banques** qui prêtent mal, ou trop cher, les mauvaises années [@GarciaCiccoEtAl2010].
+
+**Ce qu'il en reste.** Le modèle de 1982 n'est plus une réponse. C'est un **châssis**. On y ajoute des prix lents, des banques, des familles différentes. C'est ce que font les banques centrales aujourd'hui, et la suite de ce livre.
+
+::: {.plusloin}
+Voir @AguiarGopinath2007 et @Rebelo2005.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Le modèle dit que toutes les récessions sont bonnes. »** Il dit que **les siennes** le sont. Il n'en connaît qu'une sorte.
+
+**« Il reproduit les vagues, donc il est vrai. »** Une autre histoire peut donner les mêmes vagues.
+
+**« On travaille plus quand le salaire est haut. »** Seulement s'il est plus haut que demain.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : deux ans de retard {#sec-cr-algerie}
+
+### Les vagues de l'Algérie
+
+En Algérie, on sait d'où vient le coup : du **pétrole**. Mais il n'arrive pas là où le modèle l'attend.
+
+On prend quatre séries, de 2000 à 2019. La **production** en volume. La **consommation** des ménages. L'**investissement**. Et le **revenu** du pays : la production, comptée en paniers que les familles achètent, comme au chapitre 4 de *Macroéconomie 3*. Quand le baril monte, le pays ne produit pas plus, mais il est plus riche. La première série ne bouge pas ; la dernière, si. On enlève à chacune sa courbe lisse.
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-dz}
+## Lire les vagues
+
+Les vagues ont une taille de $1{,}38$ pour la production, $1{,}91$ pour la consommation et $3{,}53$ pour l'investissement. Calculer les rapports. Comparer avec le modèle.
+:::
+
+**Résolution.** Consommation : $\frac{1{,}91}{1{,}38} = 1{,}4$. Investissement : $\frac{3{,}53}{1{,}38} = 2{,}6$.
+
+| Les vagues | Le modèle | Algérie, 2000–2019 |
+|:------------------------------------------|:-----:|:-----:|
+| Investissement, par rapport à la production | $3{,}3$ | $2{,}6$ |
+| Consommation, par rapport à la production | $0{,}3$ | $1{,}4$ |
+| Lien entre production et consommation | $0{,}90$ | $-0{,}09$ |
+| Lien entre production et investissement | $0{,}99$ | $-0{,}13$ |
+| Lien entre consommation et investissement | $0{,}84$ | $+0{,}83$ |
+
+: Un modèle qui se trompe. PIB, investissement, consommation : @WDI2026. Baril : @EIABrent. Calculs de l'auteur {#tbl-cr-dz tbl-colwidths="[54,20,26]"}
+
+**Résultat.** Le modèle met la production au centre : quand elle monte, tout monte. En Algérie, la production n'a **aucun lien** avec le reste. La consommation et l'investissement montent ensemble, sans elle. Ils obéissent à quelqu'un d'autre.
+
+### Chercher le retard
+
+Est-ce le revenu ? Il suit bien le baril : leur corrélation est de $0{,}86$. Mais la même année, il n'a pas de lien avec l'investissement. Regardons **plus tard**.
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cr-retard}
+## Quand l'argent devient un chantier
+
+Voici la corrélation du revenu d'une année avec l'investissement et la consommation, $0$ à $5$ ans après. Où est le sommet ?
+:::
+
+| Des années après | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|:----------------------------|-----:|-----:|-----:|-----:|-----:|-----:|
+| Investissement | $-0{,}01$ | $0{,}35$ | $0{,}77$ | $0{,}65$ | $0{,}41$ | $-0{,}12$ |
+| Consommation | $0{,}18$ | $0{,}45$ | $0{,}61$ | $0{,}50$ | $0{,}37$ | $0{,}05$ |
+
+: Le revenu d'aujourd'hui, et la suite. Sources : celles du @tbl-cr-dz. Calculs de l'auteur {#tbl-cr-retard tbl-colwidths="[34,11,11,11,11,11,11]"}
+
+**Résolution.** Pour les deux, à **deux ans**.
+
+**Résultat.** L'argent du pétrole arrive. On vote un budget, on signe un contrat, on ouvre un chantier. Deux ans plus tard, on construit. L'article de Kydland et Prescott porte un titre que l'on oublie : *Time to Build*, « le temps de construire ». C'est la partie du modèle qui parle le mieux de l'Algérie.
+
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#fig-cr-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.56cm, y=0.2cm, font=\small]
+  \foreach \y in {-8,-4,4,8} {\draw[grisA!30] (0,\y) -- (19.4,\y); \node[left] at (0,\y) {$\y$};} \node[left] at (0,0) {$0$}; \draw[encre!70] (0,0) -- (19.4,0); \draw[axe] (0,-10.5) -- (0,13) node[right, xshift=1mm] {écart à la courbe lisse, en \%};
+  \foreach \x/\a in {0/2000,4/2004,8/2008,12/2012,16/2016,19/2019} \node[below] at (\x,-10.3) {\a};
+  \draw[orA!85!black, line width=1.5pt, densely dashed] plot coordinates {(0,2.9) (1,-3.4) (2,-8.2) (3,-5.0) (4,-3.7) (5,1.8) (6,4.8) (7,3.2) (8,8.2) (9,-9.6) (10,.6) (11,10.6) (12,9.0) (13,4.8) (14,4.4) (15,-3.7) (16,-5.0) (17,-5.6) (18,-2.8) (19,-3.3)};
+  \draw[bleuA, line width=2pt] plot coordinates {(0,2.2) (1,.4) (2,.6) (3,-2.6) (4,-2.3) (5,-2.9) (6,-4.4) (7,-3.0) (8,.4) (9,4.5) (10,4.5) (11,-.9) (12,.9) (13,2.9) (14,5.1) (15,4.7) (16,2.4) (17,-.8) (18,-3.2) (19,-8.3)};
+  \node[orA!70!black, anchor=west] at (12.3,9.6) {le revenu, avec le pétrole}; \node[bleuA, anchor=west] at (15.2,5.6) {l'investissement};
+\end{tikzpicture}
+```
+
+La ligne pleine suit la ligne pointillée, deux ans après. Sources : celles du @tbl-cr-dz.
+
+:::
+
+::: {.donnees titre="Ce qui tient, et ce qui ne tient pas"}
+**Ce qui tient.** Le retard de deux ans pour l'investissement. Avec une courbe plus souple, la corrélation la plus forte est encore à deux ans : $0{,}64$. Avec le prix du baril à la place du revenu, aussi.
+
+**Ce qui tient moins.** Le retard de la consommation : $0{,}61$, mais seulement $0{,}34$ avec la courbe souple. Et sa grande taille : avec la courbe souple, elle bouge un peu **moins** que la production ($0{,}84$).
+
+**Ce que l'on ne sait pas.** Vingt années, deux grandes vagues de pétrole : c'est très peu. Une corrélation décalée ne prouve pas une cause. Et la courbe lisse trompe aux deux bouts : méfions-nous de 2000 et de 2019.
+:::
+
+**Prudence.** Le modèle de ce chapitre est un pays **fermé**. L'Algérie vend du pétrole et achète des machines : il fallait s'attendre à un échec. L'échec est utile. Il dit quoi ajouter : un revenu qui vient du dehors, un État qui le garde ou le dépense, et le temps de construire.
+
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-cr-code}
+
+Le premier code cherche les deux semaines de Yamina sans la formule. Le deuxième calcule la petite racine et la suite d'un coup. Le troisième mesure les vagues de l'Algérie.
+
+### En R
+
+```{r}
+#| label: cr-semaines-r
+w <- c(8, 12)
+plaisir <- function(x) {                       # x : travail des deux semaines
+  c1 <- sum(w * x) / 2                         # on mange pareil
+  2 * log(c1) + 2 * sum(log(1 - x)) }
+x <- optim(c(.3, .3), plaisir, control = list(fnscale = -1,
+                                              reltol = 1e-12))$par
+round(c(travail = x, repas = sum(w * x) / 2), 2)
+round(100 * (exp((plaisir(x) - plaisir(c(1, 1) / 3)) / 2) - 1), 1)
+```
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: cr-racine-r
+a <- 1/3; b <- .99; d <- .025; e <- .5         # e : travail / repos
+K <- (1/b - 1 + d) / a; sc <- 1 - d / K; f <- 1 - b * (1 - d)
+p <- (1 + e) / (a + e); q <- (1 - a) / (a + e)
+A <- 1 - d + a * K * p; G <- K * (q + sc); u <- 1 + f * q
+r <- sort(Re(polyroot(c(A, -(u * A + 1 + f * e * q * G), u))))
+round(c(racines = r, produit = prod(r), moitie = log(.5) / log(r[1])), 3)
+```
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: cr-modele-python
+import csv
+import numpy as np
+a, b, d, e, rho = 1/3, .99, .025, .5, .95
+K = (1/b - 1 + d) / a; si = d / K; sc = 1 - si; f = 1 - b * (1 - d)
+p, q = (1 + e) / (a + e), (1 - a) / (a + e)
+A, D, G, u = 1 - d + a*K*p, K * p, K * (q + sc), 1 + f * q
+lam = min(np.roots([u, -(u*A + 1 + f*e*q*G), A]))
+g = (A - lam) / G; h = u * g + f * e * q        # c = g k + v z
+v = (f*p*rho - h*D) / (u*rho - 1 - G*h); mu = D - G * v
+print("règle :", round(lam, 3), round(mu, 3))
+def suite(z):                                   # z : la suite des coups
+    k, o = 0., []
+    for x in z:
+        c = g*k + v*x; y = p * (x + a*k) - q * c
+        o.append((y, c, (y - sc*c) / si, (y - c) / (1 + e)))
+        k = lam*k + mu*x
+    return np.array(o)
+print(suite(-rho ** np.arange(41))[[0, 4, 10, 20, 40]].round(1))
+```
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{python}
+#| label: cr-vagues-python
+def vagues(x, s):                               # moins la courbe lisse
+    n = len(x); F = np.diff(np.eye(n), 2, axis=0)
+    return x - np.linalg.solve(np.eye(n) + s * F.T @ F, x)
+R = csv.DictReader(open("../code/algerie_vagues_2000_2019.csv"))
+X = {c: [] for c in R.fieldnames}
+for r in R:
+    for c in X: X[c].append(float(r[c]))
+for s in (100, 6.25):
+    V = {c: 100 * vagues(np.log(X[c]), s) for c in X if c != "annee"}
+    print("lissage", s, *[f"{c[:5]}. {x.std(ddof=1):.2f}"
+                              for c, x in V.items()])
+    print("  liens", np.corrcoef([V[c] for c in
+          ("production", "consommation", "investissement")])[
+          [0, 0, 1], [1, 2, 2]].round(2))
+    for c in ("investissement", "consommation"):
+        print("  puis", c, *[round(float(np.corrcoef(
+              V["revenu"][:20 - j], V[c][j:])[0, 1]), 2) for j in range(6)])
+```
+
+**Lecture.** L'ordinateur retrouve les deux semaines, et les quatre pour cent de la règle d'Amine. Les racines sont $0{,}949$ et $1{,}064$ ; leur produit est $\frac{1}{0{,}99}$. La suite du coup est celle du @tbl-cr-coup. Pour l'Algérie, le sommet est à deux ans avec les deux courbes.
+
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-cr-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:-------------------------|:-----------------------------|:--------------------|:---------------|
+| Quand travaille-t-on ? | quand cela paie plus que demain | on peut garder de l'argent | @prp-cr-travail |
+| Faut-il empêcher la récession ? | non, pas **celle-ci** | prix vrais, familles pareilles | @thm-cr-bon |
+| Peut-on tout résoudre à la main ? | oui, et le travail ne bouge pas | machines usées en un an | @thm-cr-main |
+| Où est le repos ? | trois rapports | $z = 1$ | @prp-cr-repos |
+| Comment y revient-on ? | $\hat k' = \lambda \hat k$, petite racine | près du repos | @prp-cr-regle |
+
+: Les résultats du chapitre et leurs conditions {#tbl-cr-synthese tbl-colwidths="[28,31,24,17]"}
+
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Un salaire haut aujourd'hui fait travailler. Un salaire haut pour toujours, non.
+- Dans ce modèle, une récession est un bon choix. Il ne connaît pas le chômeur.
+- L'investissement prend le coup. La consommation est protégée.
+- Le modèle réussit l'investissement, et rate le travail.
+- En Algérie, la production en volume n'explique pas les vagues. Le revenu du pétrole, si, avec deux ans de retard.
+:::
+
+**Retour au problème.** Lundi, cinq heures du matin. Le blé est là. Le four chauffe.
+
+Yamina a travaillé trois jours sans s'arrêter. Le toit est réparé. Personne n'a parlé de crise.
+
+« Tu vois, dit Lila à Amine. Elle avait raison. »
+
+Amine ne répond pas tout de suite. « Et Mourad ? »
+
+Mourad conduisait le camion de l'usine. L'usine a fermé la même semaine. Lui n'avait pas de toit à réparer.
+
+« Il voulait travailler, dit Amine. Au même salaire. Même à moins. »
+
+Walid pose son crayon. « Alors ce n'est pas le même chapitre. »
+
+Yamina sort les premiers pains. Le blé a coûté deux fois plus cher. Elle n'a pas changé le prix.
+
+« Pourquoi ? » demande Lila.
+
+« Changer le prix du pain ? Tu veux que j'aie tout le village contre moi ? »
+
+**Ce qui n'est pas établi.** On n'a pas démontré que l'équilibre existe. Autour du repos, les droites remplacent les courbes : pour un grand coup, c'est faux. Il n'y a ni monnaie, ni prix qui attendent, ni chômeur. Le chapitre 4 commence avec le prix du pain.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-cr-questions}
+
+1. Pourquoi un salaire plus haut pour toujours ne fait-il pas travailler plus ?
+2. Yamina mange pareil les deux semaines, mais ne travaille pas pareil. Pourquoi ?
+3. Pourquoi le travail ne bouge-t-il pas dans le cas résolu à la main ?
+4. Pourquoi l'investissement bouge-t-il plus que la consommation ?
+5. Que veut dire « calibrer » ?
+6. Pourquoi le modèle échoue-t-il en Algérie ?
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. L'heure paie plus, mais on est plus riche, et l'on aime se reposer. Les deux s'annulent.
+2. Elle peut garder l'argent d'une semaine à l'autre. Elle ne peut pas garder les heures.
+3. L'épargne tombe autant que la production. On s'appauvrit autant que le salaire baisse.
+4. On protège ses repas. Ce qui reste, c'est l'investissement.
+5. Choisir les nombres avec d'autres faits que ceux que l'on veut expliquer.
+6. Le coup vient du prix du pétrole, pas de la production. Et il faut du temps pour construire.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-cr-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-cr-t1}
+## Un peu d'argent de côté
+
+Yamina reçoit $b > 0$ chaque jour, sans travailler. Elle vit au jour le jour : $c = w n + b$. Montrer que $n$ monte avec $w$.
+:::
+
+**Solution.** $\psi (w n + b) = w (1 - n)$ donne $n = \frac{1 - \psi b / w}{1 + \psi}$ (s'il est positif). Quand $w$ monte, $\psi b / w$ baisse, et $n$ monte. Le salaire ne fait plus toute sa richesse.
+
+::: {#exr-cr-t2}
+## Un taux qui fait travailler
+
+Dans la @prp-cr-travail, montrer qu'un taux $R$ plus haut fait travailler plus aujourd'hui, par rapport à demain.
+:::
+
+**Solution.** $\frac{1 - n_1}{1 - n_2} = \frac{w_2}{\beta R\,w_1}$ baisse quand $R$ monte : on se repose relativement moins aujourd'hui. L'argent gagné aujourd'hui grossira. Un taux d'intérêt agit donc aussi sur les heures.
+
+::: {#exr-cr-t3}
+## Des gens qui ne s'enrichissent jamais
+
+On aime $\ln \bigl( c - \frac{n^2}{2} \bigr)$. Montrer que le travail ne dépend que du salaire du jour.
+:::
+
+**Solution.** Travailler $h$ de plus rapporte $w h$ et coûte $n h$, dans la même parenthèse. Au mieux, $n = w$. Ni l'argent de côté, ni demain n'y changent rien. Avec ces goûts, même une baisse qui dure pour toujours fait travailler moins.
+
+::: {#exr-cr-t4}
+## Le plan tangent passe par zéro
+
+$F$ double quand tout double. Montrer que $F(k, n) = k F_k + n F_n$, puis que $F(\tilde k, \tilde n) \leq \tilde k F_k(k, n) + \tilde n F_n(k, n)$ si $F$ est concave.
+:::
+
+**Solution.** On dérive $F(t k, t n) = t F(k, n)$ par rapport à $t$, en $t = 1$. Ensuite, la concavité dit $F(\tilde k, \tilde n) \leq F(k, n) + (\tilde k - k) F_k + (\tilde n - n) F_n$, et les termes en $k$ et $n$ s'annulent avec $F(k, n)$.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-cr-t5}
+## La taille des vagues, à la main
+
+Dans le @thm-cr-main, $\ln z$ est tiré chaque année, sans mémoire, avec un écart type $\sigma$. Montrer qu'à la longue l'écart type de $\ln y$ est $\frac{\sigma}{\sqrt{1 - \alpha^2}}$.
+:::
+
+**Solution.** $\ln y' = \ln z' + \alpha \ln y$ plus un nombre fixe. Les variances vérifient $V = \sigma^2 + \alpha^2 V$. Pour $\alpha = \frac13$, on trouve $1{,}06\,\sigma$ : les machines ajoutent très peu de vagues. Presque tout vient du coup.
+
+::: {#exr-cr-t6}
+## Quand personne ne choisit ses heures
+
+Dans la @prp-cr-regle, on fait tendre $\eta$ vers l'infini. Que deviennent $p$, $q$ et $\eta q$ ? Interpréter.
+:::
+
+**Solution.** $p \to 1$, $q \to 0$, $\eta q \to 1 - \alpha$. Comme $(1 + \eta) \hat n = \hat y - \hat c$, le travail ne bouge plus : $\hat n \to 0$. On retrouve le modèle du chapitre 1.
+
+::: {#exr-cr-t7}
+## Le travail et l'investissement
+
+Près du repos, montrer que $(1 + \eta)\,\hat n = s_i\,(\hat\imath - \hat c)$, où $s_i = 1 - s_c$ est la part investie.
+:::
+
+**Solution.** $\hat y = s_c \hat c + s_i \hat\imath$, donc $\hat y - \hat c = s_i (\hat\imath - \hat c)$. Et $(1 + \eta) \hat n = \hat y - \hat c$. On travaille plus quand on construit plus que l'on ne mange.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-cr-t8}
+## L'autre racine
+
+Montrer que, si $\hat k_t$ suit la grande racine, $\beta^t\,\hat k_t$ ne tend pas vers zéro. Qu'en conclure ?
+:::
+
+**Solution.** La grande racine est $\frac{1}{\beta \lambda}$, avec $\lambda < 1$. Donc $\beta^t \bigl( \frac{1}{\beta\lambda} \bigr)^t = \lambda^{-t}$, qui explose. Ce chemin viole la condition de très loin, ou épuise les machines. Il faut l'écarter.
+
+::: {#exr-cr-t9}
+## Une courbe lisse
+
+La courbe lisse $g$ d'une série $x$ rend minimum $\sum (x_t - g_t)^2 + s \sum (g_{t+1} - 2 g_t + g_{t-1})^2$. Que devient-elle si $s = 0$ ? Si $s$ est immense ?
+:::
+
+**Solution.** Si $s = 0$, $g = x$ : il n'y a plus de vagues. Si $s$ est immense, tout changement de pente coûte trop cher : $g$ est une droite. Entre les deux, on **choisit**. C'est pourquoi nous avons essayé deux valeurs pour l'Algérie.
+
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-cr-n1}
+## Deux semaines presque pareilles
+
+Avec $\psi = 2$ et $\beta R = 1$, les deux semaines paient $9$ et $11$. Combien Yamina travaille-t-elle ?
+:::
+
+**Solution.** $c = \frac{20}{6} = 3{,}33$. Repos : $\frac{6{,}67}{9} = 0{,}74$ et $\frac{6{,}67}{11} = 0{,}61$. Travail : $0{,}26$ et $0{,}39$.
+
+::: {#exr-cr-n2}
+## Une semaine perdue
+
+Même question avec $6$ et $14$.
+:::
+
+**Solution.** La formule donnerait un repos de $\frac{6{,}67}{6} > 1$ : impossible. Elle ne travaille pas du tout la première semaine. La seconde : $2c = 14 n$ et $2c = 14 (1 - n)$, donc $n = 0{,}5$ et $c = 3{,}5$. Fermer complètement peut être le meilleur choix.
+
+::: {#exr-cr-n3}
+## Des machines plus fragiles
+
+$\alpha = \frac13$, $\beta = 0{,}99$, $\delta = 0{,}05$. Trouver $\frac{k}{y}$ et $\frac{i}{y}$ au repos.
+:::
+
+**Solution.** $\frac{0{,}333}{0{,}0601} = 5{,}5$ et $0{,}05 \times 5{,}5 = 28\,\%$. On a moins de machines, et pourtant on investit plus.
+
+::: {#exr-cr-n4}
+## Un autre pays à la main
+
+Machines usées en un an, $\alpha = 0{,}4$, $\beta = 0{,}95$, $\psi = 1{,}5$. Trouver l'épargne et le travail.
+:::
+
+**Solution.** $\alpha\beta = 0{,}38$. $n = \frac{0{,}6}{0{,}6 + 1{,}5 \times 0{,}62} = 0{,}39$.
+
+::: {#exr-cr-n5}
+## Une petite pluie
+
+Dans l'exemple 3.3, $z$ baisse de $6\,\%$ un an seulement. De combien baisse la production, cette année et les deux suivantes ?
+:::
+
+**Solution.** $6\,\%$, puis $2\,\%$, puis $0{,}7\,\%$.
+
+::: {#exr-cr-n6}
+## Deux fois plus fort
+
+Avec le @tbl-cr-coup, que donne un coup de $-2\,\%$ sur l'investissement, tout de suite et après deux ans et demi ?
+:::
+
+**Solution.** Tout est en droites : on double. $-9{,}8\,\%$ environ, puis $-4{,}2\,\%$.
+
+::: {#exr-cr-n7}
+## Les morceaux font le tout
+
+Vérifier, le premier trimestre, que $\hat y = s_c \hat c + s_i \hat\imath$, avec $s_i = 0{,}237$.
+:::
+
+**Solution.** $0{,}763 \times (-0{,}41) + 0{,}237 \times (-4{,}86) = -0{,}31 - 1{,}15 = -1{,}47$. C'est le bon compte.
+
+::: {#exr-cr-n8}
+## Une autre courbe
+
+Avec la courbe souple, les vagues de l'Algérie sont de $0{,}79$ pour la production, $0{,}66$ pour la consommation et $1{,}69$ pour l'investissement. Refaire les rapports. Qu'est-ce qui a changé ?
+:::
+
+**Solution.** $0{,}84$ et $2{,}1$. La consommation bouge maintenant **moins** que la production. Le fait « elle bouge plus » dépendait de la courbe. Il ne faut pas le citer sans le dire.
+
+
+```{=latex}
+\needspace{9\baselineskip}
+```
+
+::: {#exr-cr-n9}
+## La mémoire du coup
+
+Il reste $95\,\%$ de $\hat z$ chaque trimestre. En combien de temps le coup perd-il la moitié de sa force ? Comparer avec les machines.
+:::
+
+**Solution.** $\frac{\ln 0{,}5}{\ln 0{,}95} = 13{,}5$ trimestres. Les machines : $13{,}3$. Le modèle a deux mémoires, de même longueur. La première, on l'a **mise** dedans.
+
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-cr-s1}
+## Sujet A : le pêcheur
+
+Un pêcheur aime $\ln c + \ln (1 - n)$. Par mauvaise mer, sa journée paie $6$. Par beau temps, $10$. Demain, il fera beau ; aujourd'hui, la mer est mauvaise. Il peut garder ou emprunter, sans intérêt, et n'est pas pressé.
+
+1. Combien mange-t-il chaque jour ? Combien travaille-t-il ?
+2. Le maire l'oblige à travailler la moitié du temps chaque jour. Que mange-t-il ? Que perd-il, en pour cent de ses repas ?
+3. Le maire propose autre chose : toute journée paiera $8$, avec une taxe les jours de beau temps et une aide les autres. Que fait le pêcheur ? Est-il mieux ?
+4. Quelle hypothèse faudrait-il changer pour que le maire ait raison ?
+:::
+
+**Solution.** (1) $c = \frac{16}{4} = 4$. Repos : $\frac46$ et $\frac{4}{10}$. Travail : $0{,}33$ et $0{,}60$. (2) $\frac{6 + 10}{2} = 8$, donc $4$ par jour, pareil. Le repos passe de $\ln (0{,}667 \times 0{,}4) = -1{,}32$ à $\ln (0{,}5 \times 0{,}5) = -1{,}39$ : $0{,}065$, soit $3\,\%$ de ses repas. (3) Il travaille $0{,}5$ chaque jour : le résultat est celui de la question 2. Le prix ne dit plus la vérité sur la mer. (4) S'il ne pouvait ni garder ni emprunter, ou s'il n'avait pas choisi de rester à terre.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#exr-cr-s2}
+## Sujet B : commenter quatre phrases
+
+1. « Le chômage de 2009 était un choix. Le modèle le démontre. »
+2. « Le modèle fait bouger l'investissement comme en Amérique. Il a donc trouvé la cause des crises. »
+3. « En Algérie, l'investissement suit la production. »
+4. « Le baril a monté cette année, donc les chantiers ouvriront cette année. »
+:::
+
+**Solution.** (1) Le modèle le **suppose** : celui qui ne travaille pas l'a choisi, par hypothèse. Il ne démontre rien là-dessus. (2) Il a une cause possible. D'autres modèles font les mêmes vagues. Et il rate les heures. (3) Non : de 2000 à 2019, la corrélation des vagues est de $-0{,}13$. (4) Plutôt dans deux ans, si le passé se répète, et si l'État dépense l'argent. On n'a vu que deux grandes vagues.
+
