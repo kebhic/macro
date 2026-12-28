@@ -1,0 +1,911 @@
+# Ramsey-Cass-Koopmans {#sec-rk}
+
+::: {.epigraphe}
+« Personne n'a fixé le prix. C'est pour cela que tout le monde le regarde. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : deux épiceries, et personne ne commande {#ouverture-rk .unnumbered}
+
+En face de l'épicerie de Karim, Hocine a ouvert la sienne. Les deux cherchent quelqu'un pour la caisse. Les deux pensent à Amine.
+
+« Deux cents », dit Karim.
+
+« Deux cent dix », dit Hocine.
+
+Lila regarde les offres monter, puis s'arrêter. « Qui a décidé du salaire ? »
+
+« Pas moi, dit Karim. J'aurais mis moins. »
+
+« Pas moi non plus, dit Amine. J'aurais mis plus. »
+
+Samia prête de l'argent aux deux. Le taux non plus, personne ne l'a choisi.
+
+« Dans l'autre livre, dit Lila, j'étais seule. Je choisissais tout. Ici, chacun fait son petit calcul, et personne ne tient le tout. Ça ne peut pas bien finir. »
+
+Walid sourit. « On vérifie ? »
+
+> **Quand chacun décide pour soi, qui décide pour le pays ?**
+
+La réponse courte : **deux prix**, le salaire et le taux d'intérêt. Si les familles voient ce que rapporte vraiment une machine, le pays suit, sans chef, le chemin qu'un bon chef aurait choisi. C'est le premier grand résultat du livre. On verra ensuite que ce chemin est unique, à quelle vitesse on le suit, et ce qui arrive quand un impôt change le prix. À la fin, on compare deux nombres en Algérie : ce que rapporte une machine, et ce que rapporte un livret.
+
+::: {.enonce titre="Le fil rouge"}
+**Le pays.** Beaucoup de familles, toutes pareilles. Chacune a un travailleur et prête ses économies. Beaucoup d'ateliers louent les machines et paient les gens.
+
+**Produire.** Avec $k$ machines par travailleur, on produit $2 \sqrt k$ par an. Les machines s'usent de $6\,\%$ par an.
+
+**Aimer.** Le plaisir est $\ln c$. L'impatience est de $4\,\%$ par an.
+
+Ces nombres sont **fictifs**. La @sec-rk-algerie emploie ceux de l'Algérie, de 2000 à 2025.
+:::
+
+**Ce que l'on sait déjà.** *Macroéconomie 3* : le modèle de Solow, et une famille qui choisit. *Commande optimale* : l'équation d'Euler (chapitre 1), et ce qui se passe très loin (chapitre 3).
+
+**Les moyens du chapitre.** Une dérivée, une intégrale, et la phrase « une courbe concave est sous ses tangentes ».
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-rk-carte donne le plan.
+
+::: {#fig-rk-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faHandshake\\[2pt]
+        \textbf{\ref*{sec-rk-prix} Deux prix}\\ le salaire\\ et le taux};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faUsers\\[2pt]
+        \textbf{\ref*{sec-rk-equilibre} Sans chef}\\ aussi bien\\ qu'avec};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faRoute\\[2pt]
+        \textbf{\ref*{sec-rk-selle} Le chemin}\\ un seul\\ départ};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faSeedling\\[2pt]
+        \textbf{\ref*{sec-rk-solow} Solow}\\ retrouvé,\\ et la vitesse};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faPercentage\\[2pt]
+        \textbf{\ref*{sec-rk-impot} L'impôt}\\ qui paie,\\ et quand};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-rk-algerie} L'Algérie}\\ la machine\\ et le livret};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-rk-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-rk-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. De deux épiceries à un pays.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1928" lieu="Cambridge"}
+Frank Ramsey demande combien une nation doit épargner. Chez lui, la nation décide d'un bloc [@Ramsey1928].
+:::
+
+::: {.jalon an="1956" lieu="Cambridge (États-Unis)"}
+Robert Solow décrit un pays qui grandit avec ses machines. L'épargne y est un nombre donné [@Solow1956].
+:::
+
+::: {.jalon an="1963" lieu="Rome"}
+Tjalling Koopmans présente au Vatican un travail sur la meilleure croissance [@SpearYoung2014].
+:::
+
+::: {.jalon an="1965" lieu="Stanford"}
+David Cass publie sa version. Il racontera qu'il ne connaissait pas Ramsey, et que Koopmans le lui a fait lire [@Cass1965; @SpearYoung2014].
+:::
+
+::: {.jalon an="1985" lieu="Evanston"}
+Kenneth Judd, puis Christophe Chamley en 1986, demandent au modèle s'il faut taxer les machines [@Judd1985; @Chamley1986].
+:::
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Deux prix que personne ne fixe {#sec-rk-prix}
+
+### L'atelier
+
+Un atelier loue $K$ machines et paie $L$ personnes. On note $k = K / L$. Il produit $L\,f(k)$ : avec deux fois plus de tout, il produit deux fois plus. Il paie un salaire $w$ par personne. Pour chaque machine, il paie un intérêt $r$, et remplace l'usure $\delta$.
+
+Embaucher une personne de plus rapporte quelque chose, et coûte $w$. Tant que cela rapporte plus, tous les ateliers cherchent du monde, et le salaire monte. C'est l'histoire d'Amine. Elle s'arrête quand les deux sont égaux.
+
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#prp-rk-prix}
+## Le salaire et le taux
+
+La fonction $f$ est croissante et strictement concave. Il y a beaucoup d'ateliers, et aucun ne fixe les prix. Alors, si toutes les machines et tous les gens travaillent,
+$$r = f'(k) - \delta , \qquad w = f(k) - k\,f'(k) ,$$
+et il ne reste **rien** à l'atelier.
+:::
+
+::: {.proof}
+Avec $q$ machines par personne, l'atelier garde $\pi(q) = f(q) - (r + \delta)\,q - w$ par personne. Il choisit le $q$ le plus avantageux : $f'(q) = r + \delta$. Ce $q$ est unique, donc le même partout. Pour employer toutes les machines, il faut $q = k$. Si $\pi(k)$ était positif, chaque atelier voudrait embaucher sans fin. S'il était négatif, tous fermeraient. Donc $\pi(k) = 0$ : $w = f(k) - k\,f'(k)$.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rk-prix}
+## Un pays qui commence
+
+Le pays a $25$ machines par travailleur. Calculer la production, le salaire et le taux d'intérêt. Et avec $100$ machines ?
+:::
+
+**Résolution.** $f(k) = 2 \sqrt k$, donc $f'(k) = \frac{1}{\sqrt k}$. À $25$ : $f = 10$, $f' = 0{,}2$, $r = 14\,\%$, $w = 10 - 25 \times 0{,}2 = 5$. À $100$ : $f = 20$, $f' = 0{,}1$, $r = 4\,\%$, $w = 10$.
+
+**Résultat.** Quand les machines arrivent, le salaire monte et l'intérêt baisse. Une machine rare rapporte beaucoup. Un travailleur bien équipé aussi.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Sans chef, aussi bien qu'avec {#sec-rk-equilibre}
+
+### La famille, et le chef
+
+La **famille** reçoit $w$, et $r$ sur ses économies $a$. Elle consomme $c$ et garde le reste : $\dot a = w + r a - c$. Elle voit les prix, et n'y peut rien. Elle cherche le plus grand de $\int_0^\infty e^{-\rho t} u(c)\,dt$, où $\rho$ est l'impatience. On lui interdit une chose : mourir avec une dette. La valeur de $a$ très loin, comptée en dinars d'aujourd'hui, ne doit pas finir négative.
+
+Le **chef** ne voit pas de prix. Il a tout le pays : $\dot k = f(k) - \delta k - c$. Il cherche la même somme.
+
+Un **équilibre**, c'est quand chaque famille fait de son mieux avec les prix qu'elle voit, chaque atelier aussi, et que tout ce qui est épargné devient machine : $a = k$.
+
+On prend $u'(c) = c^{-\theta}$, avec $\theta > 0$. Pour $\theta = 1$, c'est $u = \ln c$. Plus $\theta$ est grand, moins on aime que la consommation change.
+
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+::: {#thm-rk-equilibre}
+## L'équilibre est le meilleur chemin
+
+La fonction $f$ est concave. Soit un chemin où $k$ et $c$ restent positifs, et qui vérifie
+$$\dot k = f(k) - \delta k - c , \qquad \frac{\dot c}{c} = \frac{f'(k) - \delta - \rho}{\theta} , \qquad e^{-\rho t}\,u'(c)\,k \to 0 .$$
+
+1. Avec les prix de la @prp-rk-prix, ce chemin est un **équilibre**.
+2. Aucun chef, même tout-puissant, ne fait mieux.
+3. C'est le **seul** équilibre.
+:::
+
+::: {.proof}
+**Un prix pour chaque date.** Posons $\lambda = e^{-\rho t} u'(c)$ : ce que vaut, aujourd'hui, un dinar reçu à la date $t$. La deuxième équation dit exactement $\dot\lambda = - r \lambda$.
+
+**La famille.** Prenons un autre plan $(\tilde a, \tilde c)$, avec le même départ. Comme $u$ est concave, $u(\tilde c) - u(c) \leq u'(c)\,(\tilde c - c)$. Son budget donne $\tilde c - c = r\,(\tilde a - k) - \frac{d}{dt} (\tilde a - k)$. Donc
+$$\int_0^T e^{-\rho t} \bigl( u(\tilde c) - u(c) \bigr) dt \leq \int_0^T \lambda\,(\tilde c - c)\,dt = - \bigl[ \lambda\,(\tilde a - k) \bigr]_0^T = \lambda(T)\,k(T) - \lambda(T)\,\tilde a(T) .$$
+Le premier terme tend vers $0$. Le second ne peut pas finir positif, car la famille ne meurt pas endettée. L'autre plan ne gagne rien.
+
+**Le chef.** Il prend un autre chemin $(\tilde k, \tilde c)$. La courbe $f$ est sous sa tangente en $k$ : $f(\tilde k) - \delta \tilde k \leq w + r \tilde k$. Donc $\tilde c \leq w + r \tilde k - \dot{\tilde k}$ : la famille **aurait pu se payer** ce chemin, et même un peu plus. Elle ne l'a pas voulu. Il n'est donc pas meilleur.
+
+**Un seul.** Le raisonnement sur le chef marche pour **tout** équilibre : tout équilibre est un meilleur chemin. S'il y en avait deux, avec des consommations différentes, on prendrait la moyenne des deux. Elle est possible, car $f$ est concave. Et elle donne plus de plaisir, car $u$ est strictement concave. C'est absurde.
+:::
+
+La phrase importante est au milieu : **la famille aurait pu se payer** le plan du chef. Les prix ne lui cachaient rien.
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rk-repos}
+## Là où tout s'arrête
+
+Trouver le point où ni $k$ ni $c$ ne bougent. Quelle part de la production y est épargnée ? Et si l'on voulait seulement consommer le plus possible, pour toujours ?
+:::
+
+**Résolution.** $\dot c = 0$ donne $f'(k) = \delta + \rho = 0{,}10$. Donc $\sqrt k = 10$ et $k^* = 100$. Alors $c^* = 20 - 6 = 14$. L'épargne remplace l'usure : $\frac{6}{20} = 30\,\%$. Pour consommer le plus possible, on veut $f'(k) = \delta = 0{,}06$ : $k = 278$ et $c = 16{,}7$.
+
+**Résultat.** Les familles s'arrêtent **avant** la règle d'or de Solow. Pourquoi ne pas aller jusqu'à $278$ ? Il faudrait se priver aujourd'hui, pour un gain lointain. À $k^*$, la machine suivante rapporte $4\,\%$, juste assez pour payer l'impatience. La suivante, moins.
+
+::: {.interpretation}
+**Le prix parle à la place du chef.** Le chef devrait tout savoir : les machines de chacun, les goûts, l'avenir. La famille ne sait que deux nombres, $w$ et $r$. Cela suffit, parce que $r$ dit **la vérité** sur les machines. Si quelque chose le fait mentir, un impôt, une loi, une banque qui paie trop peu, le théorème tombe. Gardons cette phrase pour l'Algérie.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un seul bon départ {#sec-rk-selle}
+
+### Lire la carte
+
+Traçons $k$ en bas, $c$ sur le côté. Deux lignes coupent la carte.
+
+**La courbe** $c = f(k) - \delta k$. Au-dessus, on mange trop : les machines disparaissent. En dessous, elles s'accumulent.
+
+**La droite** $k = k^*$. À gauche, une machine rapporte plus que l'impatience : on se prive, et la consommation monte. À droite, elle baisse.
+
+Le pays part de $k_0$. Les machines sont là : on ne les choisit pas. Mais $c_0$, si. À quelle hauteur commencer ?
+
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#thm-rk-selle}
+## Le chemin de la selle
+
+La fonction $f$ est strictement concave, $f(0) = 0$, et $f'$ descend de l'infini à zéro. Il existe un seul $k^*$ tel que $f'(k^*) = \delta + \rho$. Pour chaque départ $k_0 > 0$, il existe **un seul** $c_0$ qui mène à $(k^*, c^*)$. Si $k_0 < k^*$, les machines et la consommation montent tout du long. Ce chemin est l'équilibre. Tous les autres départs échouent.
+:::
+
+::: {.proof}
+$f'$ descend sans sauter de l'infini à zéro : elle passe une seule fois par $\delta + \rho$. Prenons $k_0 < k^*$ (l'autre côté est pareil). On note $g(k) = f(k) - \delta k$. Elle monte entre $k_0$ et $k^*$. Tant que $k < k^*$, $c$ monte.
+
+**Trop haut.** Appelons « hauts » les $c_0$ dont le chemin traverse la courbe avant $k^*$. Tous les $c_0 > g(k_0)$ en sont. Après, $k$ baisse et $c$ monte, sans retour.
+
+**Trop bas.** Appelons « bas » les $c_0$ dont le chemin atteint $k^*$ avec $c < c^*$. Les tout petits $c_0$ en sont : $c$ grandit à une vitesse bornée, donc il reste petit tant que $k$ n'est pas arrivé.
+
+**Entre les deux.** Chacun de ces ensembles est ouvert : le chemin traverse franchement, et un départ voisin traverse aussi. Ils n'ont aucun point commun. Or on ne coupe pas un intervalle en deux ouverts. Il reste donc un $c_0$ qui n'est ni haut, ni bas. Pour lui, $k$ monte sans dépasser $k^*$, et $c$ monte sans dépasser $g(k)$. Les deux se calment, et le seul point calme est $(k^*, c^*)$.
+
+**Un seul.** Sur ce chemin, $c$ et $k$ restent bornés, donc $e^{-\rho t} u'(c)\,k \to 0$. Par le @thm-rk-equilibre, c'est l'équilibre, et il n'y en a qu'un.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rk-depart}
+## Trois départs
+
+Le pays a $25$ machines. Il produit $10$. L'ordinateur essaie trois consommations de départ : $4{,}2$, puis $5{,}03$, puis $6{,}2$. Que se passe-t-il ?
+:::
+
+**Résolution.** (On lit la @fig-rk-selle.) Avec $6{,}2$, on mange $62\,\%$. Les machines montent à $31$, puis descendent. Après $11$ ans, il n'y a plus rien. Avec $4{,}2$, on se prive. Après $45$ ans, on a $447$ machines, et l'on consomme $2{,}4$. Avec $5{,}03$, on arrive à $100$ machines et $14$.
+
+**Résultat.** Le bon départ est de manger **la moitié**. Une petite erreur de départ ne reste pas petite. C'est le dessin d'une selle : une bille n'y descend au milieu que si on la pose exactement sur la bonne ligne.
+
+
+```{=latex}
+\needspace{19\baselineskip}
+```
+
+::: {#fig-rk-selle fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.062cm, y=0.36cm, font=\small]
+  \draw[axe] (0,0) -- (212,0) node[right] {$k$}; \draw[axe] (0,0) -- (0,20.5) node[right, xshift=1mm] {$c$};
+  \foreach \v in {25,100,150,200} \node[below] at (\v,0) {$\v$}; \foreach \v in {5,10,14} \node[left] at (0,\v) {$\v$};
+  \draw[orangeA, line width=1.3pt] plot[domain=0:14.3, samples=70] ({\x*\x},{2*\x-.06*\x*\x}); \node[orangeA!85!black, anchor=north west] at (150,15.2) {$\dot k = 0$};
+  \draw[tealA, line width=1.3pt] (100,0) -- (100,19.3) node[above] {$\dot c = 0$};
+  \draw[bleuA, line width=2pt] plot[smooth] coordinates {(20,4.29) (30.4,5.79) (40.3,7.11) (49.3,8.25) (57.3,9.22) (64.2,10.03) (75.1,11.29) (85.9,12.48) (93.5,13.31) (100,14) (109,14.95) (118.7,15.94) (134.8,17.57) (153.3,19.40)};
+  \draw[rougeA, line width=1.1pt, ->] plot[smooth] coordinates {(25,6.2) (28.9,7.46) (31,8.79) (30.6,10.3) (26.1,12.24) (14.6,15.53) (8,18)};
+  \draw[grisA!80!black, line width=1.1pt, ->] plot[smooth] coordinates {(25,4.2) (33.9,4.98) (43.5,5.63) (53.8,6.14) (64.8,6.52) (89.3,6.91) (118.1,6.87) (151.7,6.51) (190.2,5.93) (205,5.7)};
+  \draw[grisA!60, dashed] (25,0) -- (25,6.2); \foreach \y in {4.2,5.03,6.2} \fill (25,\y) circle (1.6pt); \fill[bleuA] (100,14) circle (2.6pt);
+  \node[rougeA, anchor=west] at (17,17.2) {trop haut}; \node[grisA!80!black, anchor=south] at (165,6.6) {trop bas}; \node[bleuA, anchor=west] at (62,8.9) {le bon chemin};
+\end{tikzpicture}
+```
+
+Un pays qui part de $25$ machines. Un seul départ mène au point bleu.
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Solow retrouvé {#sec-rk-solow}
+
+### Une famille qui a l'air de ne pas réfléchir
+
+Dans le modèle de Solow, le pays épargne toujours la même part. Il ne choisit rien. Ici, la famille choisit, chaque jour. Ses choix peuvent-ils **ressembler** à ceux de Solow ?
+
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#prp-rk-solow}
+## Quand Ramsey fait du Solow
+
+On prend $f(k) = A k^\alpha$, avec $0 < \alpha < 1$, et $\theta = \dfrac{\delta + \rho}{\alpha\,\delta}$. Alors, d'où que l'on parte, le meilleur chemin épargne toujours la même part de la production :
+$$s = \frac{1}{\theta} = \frac{\alpha\,\delta}{\delta + \rho} .$$
+:::
+
+::: {.proof}
+Essayons $c = (1 - s)\,f(k)$. Le taux de croissance de $c$ est $\alpha$ fois celui de $k$, et $\dot k / k = s f(k)/k - \delta$. Comme $\alpha f(k)/k = f'(k)$, on trouve $\dot c / c = s f'(k) - \alpha \delta$. L'équation d'Euler demande $\frac{1}{\theta} f'(k) - \frac{\delta + \rho}{\theta}$. Avec $s = \frac1\theta$ et $\frac{\delta + \rho}{\theta} = \alpha\delta$, c'est la **même** chose. Enfin, $k$ et $c$ suivent Solow : ils tendent vers un point fixe positif, et $e^{-\rho t} u'(c)\,k \to 0$. Le @thm-rk-equilibre conclut.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rk-solow}
+## Deux familles, un même pays
+
+Calculer $\theta$ et $s$ pour notre pays. Que consomme la famille au départ, avec $25$ machines ? Comparer avec $\theta = 1$.
+:::
+
+**Résolution.** $\alpha = \frac12$ : $\theta = \frac{0{,}10}{0{,}5 \times 0{,}06} = 3{,}33$, et $s = 30\,\%$. Elle consomme $0{,}7 \times 10 = 7$. Avec $\theta = 1$, elle consomme $5{,}03$ : elle épargne $50\,\%$ au début, puis de moins en moins, jusqu'à $30\,\%$.
+
+| Après… années | $0$ | $10$ | $20$ | $30$ | $50$ |
+|:-----------------------------------------|----:|----:|----:|----:|----:|
+| Machines, si $\theta = 1$ | $25$ | $56$ | $76$ | $87$ | $96$ |
+| Salaire, si $\theta = 1$ | $5{,}0$ | $7{,}5$ | $8{,}7$ | $9{,}3$ | $9{,}8$ |
+| Machines, si $\theta = 3{,}33$ | $25$ | $40$ | $53$ | $63$ | $79$ |
+| Salaire, si $\theta = 3{,}33$ | $5{,}0$ | $6{,}3$ | $7{,}3$ | $8{,}0$ | $8{,}9$ |
+
+: Deux familles, le même point d'arrivée, deux vitesses {#tbl-rk-vitesse tbl-colwidths="[45,11,11,11,11,11]"}
+
+**Résultat.** Elles vont au même endroit. La première accepte de se serrer la ceinture : la moitié de l'écart disparaît en dix ans environ, près de l'arrivée. La seconde n'aime pas le changement : il lui faut vingt-trois ans. L'exercice 1.4 donne la formule.
+
+Ce résultat a deux lectures. La bonne : Solow n'était pas si naïf. La mauvaise : en regardant l'épargne d'un pays, on ne sait pas s'il réfléchit.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Un impôt sur les machines {#sec-rk-impot}
+
+### Qui paie ?
+
+Le pays est au repos : $100$ machines, un salaire de $10$, un taux de $4\,\%$. Changeons une chose. Quelques familles, les **propriétaires**, ont toutes les machines. Les autres, les **salariés**, n'ont que leur salaire, et le dépensent.
+
+« Prenons un tiers des intérêts, dit Amine, et donnons tout aux salariés. »
+
+« Les riches paieront », dit Lila.
+
+« Le premier jour, oui », dit Walid.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-rk-impot}
+## L'impôt, au bout du chemin
+
+Les propriétaires vivent de leurs intérêts, et suivent l'équation d'Euler. L'État prend une part $\tau$ de l'intérêt $r$, avec $0 < \tau < 1$, et donne tout aux salariés. Au nouveau repos, $r = \dfrac{\rho}{1 - \tau}$. Le revenu d'un salarié, salaire **plus** argent reçu, y est **plus petit** qu'au repos sans impôt.
+:::
+
+::: {.proof}
+Au repos, la consommation des propriétaires ne bouge pas : ce qu'ils touchent, $(1 - \tau)\,r$, vaut $\rho$. L'État prend $r - \rho$ par machine, et le donne. Un salarié a donc
+$$w + (r - \rho)\,k = f(k) - k f'(k) + f'(k)\,k - \delta k - \rho k = f(k) - (\delta + \rho)\,k .$$
+Cette fonction de $k$ a un seul sommet, là où $f'(k) = \delta + \rho$. C'est $k^*$, le repos **sans** impôt. Avec un impôt, $f'(k) = \delta + \frac{\rho}{1 - \tau}$ est plus grand, donc $k < k^*$, et l'on est sous le sommet.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rk-impot}
+## Un tiers des intérêts
+
+On prend $\tau = \frac13$. Que gagne un salarié le premier jour ? Au bout du chemin ? Quand passe-t-il sous $10$ ?
+:::
+
+**Résolution.** Le premier jour, les $100$ machines sont encore là : $10 + \frac13 \times 0{,}04 \times 100 = 11{,}33$. Au bout : $r = \frac{0{,}04}{2/3} = 6\,\%$, $f' = 0{,}12$, $\sqrt k = 8{,}33$, $k = 69{,}4$. Le salaire tombe à $8{,}33$, et l'État donne $0{,}02 \times 69{,}4 = 1{,}39$. En tout, $9{,}72$. Entre les deux, des propriétaires qui aiment $\ln c$ mangent $\rho k$ (exercice 1.9), et l'ordinateur trouve : $10{,}8$ après dix ans, $10{,}2$ après trente ans, et moins de $10$ après **quarante-cinq** ans.
+
+**Résultat.** Les deux avaient raison, à des dates différentes. Le salarié d'aujourd'hui gagne. Son petit-fils perd. Si l'on compte l'avenir avec une impatience de $4\,\%$, la réforme vaut, pour les salariés, une hausse de $5\,\%$ pour toujours. La proposition ne dit donc pas « il ne faut pas taxer ». Elle dit : **regarde la date**.
+
+::: {.vivante titre="Trente-cinq ans d'une phrase"}
+**La phrase.** Judd en 1985 et Chamley en 1986 tirent de ce modèle une règle célèbre : à long terme, l'impôt sur le capital doit tomber à **zéro** [@Judd1985; @Chamley1986]. On l'a enseignée partout.
+
+**La surprise.** En 2020, Ludwig Straub et Iván Werning reprennent le modèle, ligne par ligne. Les anciens supposaient que le pays finit par s'arrêter à un bon point. Or cela ne va pas de soi. Quand les propriétaires n'aiment pas le changement ($\theta > 1$), le meilleur impôt reste **positif**, et important. Dans d'autres cas, il va vers zéro, mais après des siècles [@StraubWerning2020].
+
+**La leçon.** Notre exemple le montre en petit. Le point d'arrivée dit une chose. Le trajet en dit une autre. Une démonstration juste, avec une hypothèse passée trop vite, a tenu trente-cinq ans.
+
+::: {.plusloin}
+Voir @StraubWerning2020.
+:::
+:::
+
+::: {.critique titre="Toutes les familles sont pareilles ?"}
+**Une hypothèse énorme.** Dans le @thm-rk-equilibre, il n'y a qu'une sorte de famille. Tout le monde a le même salaire, les mêmes machines, la même patience. « Le meilleur chemin » veut dire : le meilleur pour elle.
+
+**Et si l'une est plus patiente ?** Ramsey pose déjà la question à la fin de son article. Au bout du chemin, la plus patiente a tout, et les autres n'ont plus que le strict nécessaire [@Ramsey1928]. L'exercice 1.6 le démontre.
+
+**Ce que le théorème ne dit pas.** Il ne dit pas que le partage est juste. Il dit qu'on ne peut pas donner plus à cette famille-là. Le chapitre 7 y revient.
+:::
+
+::: {.portrait nom="Tjalling Koopmans" dates="1910–1985" lieux="'s-Graveland, New Haven" initiales="TK" image="images/portraits/koopmans.jpg" index="Koopmans, Tjalling"}
+**Le village.** Il naît près d'un canal, aux Pays-Bas. Les bateaux doivent y couper leur moteur : les vagues abîmeraient les maisons.
+
+**La physique.** Il étudie les mathématiques, puis la physique des atomes. Puis il se tourne vers l'économie, auprès de Jan Tinbergen.
+
+**Les bateaux.** Pendant la guerre, il travaille pour la marine marchande alliée. Quel bateau envoyer où, pour perdre le moins de temps ? Son calcul donne des **prix** que personne n'a fixés. C'est déjà l'idée de ce chapitre.
+
+**Le prix.** Il reçoit le prix Nobel en 1975, avec Leonid Kantorovitch. Il est contrarié : George Dantzig, qui le méritait aussi, a été oublié.
+
+::: {.plusloin}
+Voir @KoopmansNobel et @InformsKoopmans.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Sans chef, c'est le désordre. »** Non, si les prix disent vrai. Et seulement si.
+
+**« L'équilibre est le meilleur, donc il est juste. »** Le théorème ne parle pas du partage.
+
+**« Au long terme, le salarié perd, donc il ne faut pas taxer. »** Le long terme arrive après quarante-cinq ans.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : la machine et le livret {#sec-rk-algerie}
+
+### Deux prix pour le même dinar
+
+Le théorème tient à un fil : la famille doit **voir** ce que rapporte une machine. Regardons l'Algérie.
+
+**Ce que rapporte une machine.** On reprend le capital du pays, construit au chapitre 6 de *Commande optimale* : trois ans de production en 1974, plus l'investissement de chaque année, moins une usure de $5\,\%$. Si la production est $K^\alpha$, une machine rapporte $\alpha\,\frac{Y}{K} - \delta$. On prend $\alpha = 0{,}4$.
+
+**Ce que rapporte un livret.** La Banque mondiale publie le taux moyen que les banques paient sur les dépôts. Depuis 2006, il est de $1{,}75\,\%$, sans bouger. On retire la hausse des prix.
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-rk-dz}
+## Le calcul pour 2019 et pour 2022
+
+En 2019, le pays a $4{,}45$ ans de production en capital, et les prix montent de $1{,}95\,\%$. En 2022, ils montent de $9{,}27\,\%$. Combien rapporte la machine de 2019 ? Et le livret, ces deux années ?
+:::
+
+**Résolution.** Machine : $\frac{0{,}4}{4{,}45} - 0{,}05 = 4{,}0\,\%$. Livret de 2019 : $\frac{1{,}0175}{1{,}0195} - 1 = -0{,}2\,\%$. Livret de 2022 : $\frac{1{,}0175}{1{,}0927} - 1 = -6{,}9\,\%$.
+
+**Résultat.** Quand le livret paie moins que les prix ne montent, l'argent fond. En 2022, un panier mis de côté en rend $0{,}93$.
+
+| En % par an, hausse des prix retirée | 2005 | 2008 | 2012 | 2016 | 2019 | Moyenne 2005–2019 |
+|:------------------------|-----:|-----:|-----:|-----:|-----:|-----:|
+| Une machine rapporte | $7{,}3$ | $7{,}1$ | $6{,}1$ | $5{,}1$ | $4{,}0$ | $6{,}0$ |
+| Un livret rapporte | $0{,}6$ | $-3{,}0$ | $-6{,}6$ | $-4{,}4$ | $-0{,}2$ | $-2{,}4$ |
+
+: Deux prix qui devraient être égaux. PIB, investissement, taux des dépôts et prix : @WDI2026. Calculs de l'auteur {#tbl-rk-dz tbl-colwidths="[31,10,10,10,10,10,19]"}
+
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-rk-dz fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.44cm, y=0.33cm, font=\small]
+  \draw[axe] (0,-8) -- (0,10) node[right, xshift=1mm] {en \% par an, hausse des prix retirée}; \foreach \y in {-6,-4,-2,2,4,6,8} {\draw[grisA!30] (0,\y) -- (25.6,\y); \node[left] at (0,\y) {$\y$};} \draw[encre!70] (0,0) -- (25.6,0); \node[left] at (0,0) {$0$};
+  \foreach \x/\a in {0/2000,5/2005,10/2010,15/2015,20/2020,25/2025} \node[below] at (\x,-7.7) {\a};
+  \draw[orangeA, line width=1.9pt] plot coordinates {(0,5.6) (1,5.8) (2,6.2) (3,6.7) (4,7.0) (5,7.3) (6,7.3) (7,7.3) (8,7.1) (9,6.8) (10,6.7) (11,6.4) (12,6.1) (13,5.8) (14,5.6) (15,5.3) (16,5.1) (17,4.7) (18,4.4) (19,4.0)};
+  \draw[bleuA, line width=1.9pt] plot coordinates {(0,7.1) (1,1.9) (2,3.9) (3,.9) (4,-.3) (5,.6) (6,-.5) (7,-1.9) (8,-3.0) (9,-3.8) (10,-2.1) (11,-2.7) (12,-6.6) (13,-1.5) (14,-1.1) (15,-2.9) (16,-4.4) (17,-3.6) (18,-2.4) (19,-.2) (20,-.7) (21,-5.1) (22,-6.9) (23,-6.9) (24,-2.2) (25,.3)};
+  \node[orangeA!85!black, anchor=west] at (13.2,6.9) {une machine}; \node[bleuA, anchor=west] at (6.6,-5.2) {un livret};
+\end{tikzpicture}
+```
+
+La machine et le livret, de 2000 à 2025. Le capital s'arrête en 2019. Sources : celles du @tbl-rk-dz.
+
+:::
+
+
+```{=latex}
+\needspace{17\baselineskip}
+```
+
+### Ce que la famille devrait faire, et ce qui arrive
+
+::: {#exm-rk-euler}
+## Deux avenirs
+
+On prend une impatience de $4\,\%$ et $\theta = 1$. De combien la consommation par habitant devrait-elle changer chaque année, de 2005 à 2019, si les familles voyaient le prix de la machine ? Si elles ne voyaient que le livret ?
+:::
+
+**Résolution.** Euler : $r - \rho$. Avec la machine : $6{,}0 - 4 = +2{,}0\,\%$ par an. Avec le livret : $-2{,}4 - 4 = -6{,}4\,\%$ par an. En vrai, la consommation par habitant est passée de $1\,309$ à $1\,908$ dollars de 2015 : $+2{,}7\,\%$ par an.
+
+**Résultat.** Le pays n'a pas du tout suivi le livret. Il a avancé à peu près comme si quelqu'un voyait le prix des machines. Ce quelqu'un n'est pas la famille. Celui qui investit beaucoup, et qui a l'argent du pétrole, c'est l'**État** : il tient ici le rôle du chef. (L'accord entre $2{,}0$ et $2{,}7$ dépend de $\rho$ et de $\theta$. C'est peut-être un hasard.)
+
+Le livret agit donc comme un impôt. Le prix que la famille voit est $(1 - \tau)\,r$. Avec $-2{,}4 = (1 - \tau) \times 6{,}0$, on trouve $\tau = 140\,\%$. On lui prend tout l'intérêt, et un morceau de l'épargne. La réponse de la famille est raisonnable : garder peu à la banque, et chercher ailleurs, un terrain, de l'or, des euros.
+
+::: {.donnees titre="Ce qui tient, et ce qui ne tient pas"}
+**Ce qui tient.** Le signe. Nous avons pris $\alpha = \frac13$, $0{,}4$ et $\frac12$, et une usure de $4$, $5$ et $6\,\%$. Dans les neuf cas, la machine rapporte plus que le livret, en moyenne, de 2005 à 2019.
+
+**Ce qui ne tient pas.** Le niveau. Selon le cas, la machine rapporte de $4{,}1$ à $9{,}4\,\%$. Et si une partie de l'investissement a été mal payée, ou mal placée, elle rapporte moins.
+
+**Ce qu'un livret a coûté.** Cent dinars déposés début 2005, à $1{,}75\,\%$ ou un peu plus au début, achètent à la fin de 2025 à peu près ce que $56$ dinars achetaient au départ.
+
+**Ce que l'on oublie.** Tous les livrets ne paient pas $1{,}75$. C'est un taux moyen publié. Beaucoup de familles n'ont pas de compte. Et une machine est risquée ; un livret, moins.
+:::
+
+**Prudence.** Ce chapitre ne dit pas qu'il faut monter le taux à $6\,\%$. L'État emprunte aussi à ces banques, et un taux plus haut lui coûterait cher. Il dit seulement ceci : si le prix que voient les familles ne dit rien des machines, le @thm-rk-equilibre ne s'applique plus. Quelqu'un d'autre doit choisir l'investissement, et il doit bien choisir.
+
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-rk-code}
+
+Le premier code cherche le bon départ, en coupant l'intervalle en deux, comme dans la preuve. Le deuxième suit l'impôt et le salarié. Le troisième refait les nombres de l'Algérie.
+
+### En R
+
+```{r}
+#| label: rk-selle-r
+# 0 : trop bas ; 1 : trop haut ; pas de temps : 0,01 an
+essai <- function(k, c, theta) {
+  for (i in 1:60000) {
+    dk <- 2 * sqrt(k) - 0.06 * k - c
+    if (dk < 0) return(1)                     # les machines baissent
+    if (k > 100) return(0)                    # arrivé trop pauvre
+    c <- c + 0.01 * c * (1 / sqrt(k) - 0.10) / theta
+    k <- k + 0.01 * dk }
+  0 }
+depart <- function(k0, theta) {
+  bas <- 0; haut <- 2 * sqrt(k0)
+  for (n in 1:40) {
+    m <- (bas + haut) / 2
+    if (essai(k0, m, theta) == 1) haut <- m else bas <- m }
+  m }
+round(c(depart(25, 1), depart(25, 10 / 3), depart(64, 10 / 3)), 2)
+```
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: rk-impot-r
+salarie <- function(tau, ans) {               # propriétaires en ln c
+  k <- 100; y <- numeric(ans * 100 + 1)
+  for (i in seq_along(y)) {
+    r <- 1 / sqrt(k) - 0.06
+    y[i] <- sqrt(k) + tau * r * k             # salaire, plus argent reçu
+    k <- k + 0.01 * k * ((1 - tau) * r - 0.04) }
+  y }
+y <- salarie(1 / 3, 300)
+round(y[c(0, 10, 30, 60, 300) * 100 + 1], 2)
+which(y < 10)[1] / 100                        # sous 10 : l'année
+gain <- sum(0.04 * exp(-0.04 * (seq_along(y) - 1) / 100) * log(y / 10)) / 100
+round(100 * (exp(gain) - 1), 1)               # hausse équivalente, en %
+```
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: rk-algerie-python
+import csv
+lire = lambda f: {int(r["annee"]): {k: float(v) for k, v in r.items() if v}
+                  for r in csv.DictReader(open("../code/" + f))}
+D = lire("algerie_pib_investissement_1974_2019.csv")
+F = lire("algerie_consommation_2000_2025.csv")
+
+def machine(alpha, usure):                    # rendement, en % par an
+    K, r = 3 * D[1974]["pib"], {}
+    for t in range(1974, 2020):
+        r[t] = 100 * (alpha * D[t]["pib"] / K - usure)
+        K = (1 - usure) * K + D[t]["investissement"]
+    return r
+livret = {t: 100 * ((1 + x["taux_depot"] / 100) / (1 + x["inflation"] / 100)
+                    - 1) for t, x in F.items()}
+moyenne = lambda r: sum(r[t] for t in range(2005, 2020)) / 15
+m = machine(0.4, 0.05)
+for t in (2005, 2008, 2012, 2016, 2019): print(t, round(m[t], 1),
+                                               round(livret[t], 1))
+print("moyennes", round(moyenne(m), 1), round(moyenne(livret), 1))
+print("neuf cas", [round(moyenne(machine(a, d)), 1)
+                   for a in (1/3, 0.4, 0.5) for d in (0.04, 0.05, 0.06)])
+h = {t: 1000 * x["consommation"] / x["population"] for t, x in F.items()}
+print("consommation", round(100 * ((h[2019] / h[2005]) ** (1/14) - 1), 1))
+v = 100
+for t in range(2005, 2026): v *= 1 + livret[t] / 100
+print("cent dinars deviennent", round(v))
+```
+
+**Lecture.** Le bon départ est $5{,}03$ pour $\theta = 1$. Il est de $7$, donc $70\,\%$ de la production, pour $\theta = 3{,}33$. Il est encore de $70\,\%$ avec $64$ machines : $11{,}2$ sur $16$. Personne n'a donné la règle de Solow à l'ordinateur. Le salarié passe sous $10$ après quarante-cinq ans, et la réforme vaut pourtant, pour lui, une hausse de $5\,\%$.
+
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-rk-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:-------------------------|:-----------------------------|:--------------------|:---------------|
+| Qui fixe les prix ? | la dernière machine, le dernier travailleur | beaucoup d'ateliers | @prp-rk-prix |
+| Sans chef, est-ce moins bien ? | non, c'est le meilleur chemin | les prix disent vrai, familles pareilles | @thm-rk-equilibre |
+| Combien de bons départs ? | un seul | $f'$ de l'infini à zéro | @thm-rk-selle |
+| Et Solow ? | un cas particulier | $\theta = \frac{\delta + \rho}{\alpha\delta}$ | @prp-rk-solow |
+| Qui paie l'impôt sur les machines ? | le salarié, **au bout du chemin** | propriétaires qui suivent Euler | @prp-rk-impot |
+
+: Les résultats du chapitre et leurs conditions {#tbl-rk-synthese tbl-colwidths="[26,30,27,17]"}
+
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Le salaire et le taux d'intérêt sortent des choix de tous. Personne ne les fixe.
+- Si les prix disent vrai, un pays sans chef suit le meilleur chemin, quand toutes les familles sont pareilles.
+- Il n'y a qu'un seul bon départ. Tous les autres finissent mal.
+- L'épargne fixe de Solow est un cas particulier.
+- Un impôt sur les machines aide le salarié d'aujourd'hui, et coûte à celui de demain.
+- En Algérie, le livret et la machine n'ont pas le même prix. Ce ne sont pas les familles qui choisissent l'investissement.
+:::
+
+**Retour au problème.** Amine travaille chez Hocine. Deux cent quinze.
+
+« C'est trop », dit Karim.
+
+« Si c'était trop, dit Walid, Hocine fermerait. Si ce n'était pas assez, tu aurais mis deux cent vingt. »
+
+Karim ne répond pas. Il a déjà fait ce calcul.
+
+Lila écrit : « Personne n'a décidé, et c'est quand même le bon chiffre. »
+
+« Le bon chiffre pour qui ? » demande Samia.
+
+Lila lève le crayon. Elle ajoute : « si tout le monde était pareil ».
+
+Dehors, il commence à pleuvoir. La récolte sera bonne, cette année. Ou peut-être pas.
+
+**Ce qui n'est pas établi.** Tout est connu d'avance : pas de pluie, pas de surprise. Personne ne naît, et les méthodes ne changent pas (l'exercice 1.7 ajoute le progrès). Toutes les familles sont pareilles, sauf avec l'impôt. On n'a pas démontré ce que serait le meilleur impôt. Le chapitre 2 remet le dé sur la table.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-rk-questions}
+
+1. Pourquoi le salaire monte-t-il quand les machines arrivent ?
+2. Pourquoi la famille « aurait-elle pu se payer » le plan du chef ?
+3. Pourquoi le pays s'arrête-t-il avant la règle d'or ?
+4. Que se passe-t-il si l'on part en mangeant un peu trop ?
+5. Le salarié reçoit tout l'impôt. Pourquoi finit-il par perdre ?
+6. En Algérie, pourquoi le premier théorème ne s'applique-t-il pas ?
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Chacun produit plus avec plus d'outils, et les ateliers se disputent les gens.
+2. À ses prix, une machine de plus rapporte au moins ce qu'elle rapporte vraiment : la courbe est sous sa tangente.
+3. Elle est impatiente : un gain lointain ne paie pas l'effort d'aujourd'hui.
+4. Les machines finissent par disparaître, et la consommation avec elles.
+5. Les propriétaires épargnent moins. Il reste moins de machines, et le salaire baisse plus que l'État ne donne.
+6. Le prix que voit la famille, le livret, n'est pas ce que rapporte une machine.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-rk-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-rk-t1}
+## Le partage
+
+$f(k) = A k^\alpha$. Montrer que le salaire est toujours la part $1 - \alpha$ de la production.
+:::
+
+**Solution.** $k f'(k) = \alpha A k^\alpha = \alpha f(k)$. Donc $w = f(k) - \alpha f(k) = (1 - \alpha)\,f(k)$.
+
+::: {#exr-rk-t2}
+## Toujours avant la règle d'or
+
+Montrer que $k^*$ est plus petit que le $k$ qui donne la plus grande consommation constante.
+:::
+
+**Solution.** La règle d'or demande $f'(k) = \delta$, et le repos $f'(k^*) = \delta + \rho$. Comme $f'$ descend et que $\rho > 0$, $k^*$ est plus petit.
+
+::: {#exr-rk-t3}
+## Un seul budget, pour toute la vie
+
+La famille est à l'équilibre du @thm-rk-equilibre. Soit $\lambda$, avec $\dot\lambda = -r\lambda$ et $\lambda(0) = \lambda_0$. Montrer que $\int_0^\infty \lambda c\,dt = \lambda_0\,k_0 + \int_0^\infty \lambda w\,dt$. Interpréter.
+:::
+
+**Solution.** $\frac{d}{dt} (\lambda k) = \lambda (\dot k - r k) = \lambda (w - c)$. On additionne de $0$ à $T$, puis $\lambda(T)\,k(T) \to 0$. Tout ce que l'on consommera vaut ce que l'on a, plus tous les salaires à venir.
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exr-rk-t4}
+## La vitesse
+
+Près du repos, on remplace les courbes par leurs tangentes. Montrer que l'écart $k - k^*$ fond au rythme
+$$\mu = \tfrac12 \Bigl( \sqrt{\rho^2 + 4\,c^*\,|f''(k^*)| / \theta} - \rho \Bigr) .$$
+Calculer pour $\theta = 1$ et $\theta = 3{,}33$.
+:::
+
+**Solution.** Avec $x = k - k^*$ et $z = c - c^*$ : $\dot x = \rho x - z$ et $\dot z = - \frac{c^* |f''|}{\theta}\,x$. On cherche $x = e^{-\mu t}$ : alors $z = (\rho + \mu)\,x$, et $\mu (\rho + \mu) = \frac{c^* |f''|}{\theta}$. La racine positive est la formule. Ici, $f'' = -\frac12 k^{-3/2} = -0{,}0005$ et $c^* |f''| = 0{,}007$. Pour $\theta = 1$ : $\mu = 0{,}066$, la moitié de l'écart en $10{,}5$ ans. Pour $\theta = 3{,}33$ : $\mu = 0{,}03$, en $23$ ans.
+
+::: {#exr-rk-t5}
+## La vitesse de Solow
+
+Vérifier que, pour $\theta = \frac{\delta + \rho}{\alpha \delta}$ et $f = A k^\alpha$, on a $\mu = (1 - \alpha)\,\delta$, comme dans le modèle de Solow.
+:::
+
+**Solution.** Au repos, $c^* = (1 - s) f$, et $|f''| = (1 - \alpha) \frac{f'}{k^*}$, avec $f' = \delta + \rho$ et $s f = \delta k^*$. Donc $\frac{c^* |f''|}{\theta} = s\,(1 - s)\,\frac{f}{k^*} (1 - \alpha)(\delta + \rho) = (1 - \alpha)\,\delta\,\bigl( \delta + \rho - \alpha\delta \bigr)$. Avec $\mu = (1 - \alpha)\,\delta$, $\mu(\rho + \mu)$ donne la même chose.
+
+::: {#exr-rk-t6}
+## La plus patiente a tout
+
+Deux familles ont des impatiences $\rho_1 < \rho_2$, et le même $\theta$. Le pays arrive à un repos, où l'intérêt est constant et la famille 1 consomme une quantité fixe positive. Que devient la famille 2 ?
+:::
+
+**Solution.** La consommation de la famille 1 ne bouge pas : $r = \rho_1$. Celle de la famille 2 change au rythme $\frac{\rho_1 - \rho_2}{\theta} < 0$ : elle tend vers zéro. À la fin, tout son salaire sert à rembourser ce qu'elle a emprunté. C'est la fin de l'article de Ramsey.
+
+::: {#exr-rk-t7}
+## Avec le progrès
+
+Les méthodes s'améliorent de $g$ par an, et au repos la consommation par personne grandit de $g$. Combien vaut l'intérêt ?
+:::
+
+**Solution.** Euler : $g = \frac{r - \rho}{\theta}$, donc $r = \rho + \theta g$. Celui qui sera plus riche demain n'épargne aujourd'hui que si on le paie davantage.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-rk-t8}
+## Un impôt qui ne change rien
+
+L'État taxe la consommation : un dinar de consommation coûte $1 + m$, avec $m$ constant. Il rend tout, à parts égales. Montrer que le chemin ne change pas.
+:::
+
+**Solution.** Aujourd'hui et demain sont renchéris de la même façon : dans $\frac{u'(c_t)}{1 + m}$, le $1 + m$ disparaît quand on compare deux dates. L'équation d'Euler est la même. L'argent est rendu : le budget du pays est le même. Le chemin aussi.
+
+::: {#exr-rk-t9}
+## Le propriétaire en logarithme
+
+Un propriétaire n'a pas de salaire. Son taux après impôt est $R(t)$ : $\dot a = R a - c$. Il aime $\ln c$. Montrer que $c = \rho a$ est son meilleur choix.
+:::
+
+**Solution.** Alors $\dot a / a = R - \rho$, donc $\dot c / c = R - \rho$ : c'est Euler avec $\theta = 1$. Et $e^{-\rho t} \frac{a}{c} = \frac{e^{-\rho t}}{\rho} \to 0$. La preuve du @thm-rk-equilibre, côté famille, s'applique.
+
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-rk-n1}
+## Soixante-quatre machines
+
+Le pays a $64$ machines par travailleur. Calculer la production, le salaire et l'intérêt. S'il consomme $10$, de combien grandit $k$ ?
+:::
+
+**Solution.** $f = 16$, $w = 8$, $r = 12{,}5 - 6 = 6{,}5\,\%$. $\dot k = 16 - 3{,}84 - 10 = 2{,}2$ par an.
+
+::: {#exr-rk-n2}
+## Un pays plus pressé
+
+L'impatience passe de $4$ à $6\,\%$. Trouver le nouveau repos.
+:::
+
+**Solution.** $f' = 0{,}12$ : $\sqrt k = 8{,}33$, $k = 69{,}4$, $f = 16{,}7$, $c = 16{,}7 - 4{,}2 = 12{,}5$. C'est le même $k$ qu'avec l'impôt d'un tiers : pour les machines, un impôt ressemble à de l'impatience.
+
+::: {#exr-rk-n3}
+## De meilleures méthodes
+
+On produit $3 \sqrt k$ au lieu de $2 \sqrt k$. Nouveau repos ? Que devient l'intérêt ?
+:::
+
+**Solution.** $\frac{1{,}5}{\sqrt k} = 0{,}10$ : $k = 225$, $f = 45$, $c = 45 - 13{,}5 = 31{,}5$, $w = 22{,}5$. L'intérêt est toujours de $4\,\%$ : à la longue, seule l'impatience le fixe.
+
+::: {#exr-rk-n4}
+## Après la tempête
+
+Le pays est au repos. Une tempête détruit $36\,\%$ des machines. Que deviennent le salaire et l'intérêt, le lendemain ?
+:::
+
+**Solution.** $k = 64$. Le salaire passe de $10$ à $8$, et l'intérêt de $4$ à $6{,}5\,\%$. Celui qui a encore ses machines gagne plus par machine.
+
+
+```{=latex}
+\needspace{9\baselineskip}
+```
+
+::: {#exr-rk-n5}
+## Presque arrivé
+
+Avec $\theta = 3{,}33$, il manque $10$ machines au pays. Combien en manque-t-il après $23$ ans ? Après $46$ ans ?
+:::
+
+**Solution.** La moitié tous les $23$ ans : $5$, puis $2{,}5$, environ.
+
+::: {#exr-rk-n6}
+## La moitié des intérêts
+
+Dans l'exemple de l'impôt, $\tau = \frac12$. Que gagne le salarié le premier jour, et au bout du chemin ?
+:::
+
+**Solution.** Premier jour : $10 + 0{,}5 \times 0{,}04 \times 100 = 12$. Au bout : $r = 8\,\%$, $f' = 0{,}14$, $k = 51$, $w = 7{,}14$, et l'État donne $0{,}04 \times 51 = 2{,}04$. En tout, $9{,}18$.
+
+::: {#exr-rk-n7}
+## Le prix du dernier effort
+
+Le pays est à $k^*$. Une famille propose d'ajouter une machine, et de la garder toujours. Que coûte-t-elle, que rapporte-t-elle ? Est-ce une bonne idée ?
+:::
+
+**Solution.** Elle coûte $1$ aujourd'hui, et rapporte $0{,}04$ par an, pour toujours. Avec une impatience de $4\,\%$, cela vaut $\frac{0{,}04}{0{,}04} = 1$. On ne gagne rien, on ne perd rien. C'est ce que veut dire « le repos ».
+
+::: {#exr-rk-n8}
+## Le livret de 2023
+
+Le livret paie $1{,}75\,\%$. Les prix montent de $9{,}32\,\%$. Combien rapporte-t-il ? À ce rythme, que vaut-il après dix ans ?
+:::
+
+**Solution.** $\frac{1{,}0175}{1{,}0932} - 1 = -6{,}9\,\%$. Après dix ans : $0{,}931^{10} = 0{,}49$. La moitié.
+
+::: {#exr-rk-n9}
+## Et si les machines comptent moins ?
+
+En 2019, le pays a $4{,}45$ ans de production en capital, et l'usure est de $5\,\%$. Combien rapporte une machine si $\alpha = \frac13$ ? Et si $\alpha = \frac12$ ?
+:::
+
+**Solution.** $\frac{0{,}333}{4{,}45} - 0{,}05 = 2{,}5\,\%$. Et $\frac{0{,}5}{4{,}45} - 0{,}05 = 6{,}2\,\%$. Dans les deux cas, plus que le livret, qui rapporte $-0{,}2\,\%$.
+
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-rk-s1}
+## Sujet A : une vallée et son impôt
+
+Une vallée produit $2 \sqrt k$ par travailleur. L'usure est de $5\,\%$, l'impatience de $5\,\%$. Des propriétaires ont les machines. Les salariés n'ont que leur salaire.
+
+1. Trouver le repos : $k$, la production, le salaire, l'intérêt.
+2. L'État prend la moitié des intérêts et la donne aux salariés. Que gagne un salarié le premier jour ?
+3. Trouver le nouveau repos, et le revenu du salarié.
+4. Un député dit : « L'impôt appauvrit les salariés. » Que répondre ?
+:::
+
+**Solution.** (1) $f' = 0{,}10$ : $k = 100$, $f = 20$, $w = 10$, $r = 5\,\%$. (2) $10 + 0{,}5 \times 0{,}05 \times 100 = 12{,}5$. (3) $r = 10\,\%$, $f' = 0{,}15$, $\sqrt k = 6{,}67$, $k = 44{,}4$. $w = 6{,}67$, et l'État donne $0{,}05 \times 44{,}4 = 2{,}22$ : en tout $8{,}89$. (4) Lesquels ? Ceux d'aujourd'hui gagnent un quart de plus. Ceux du bout du chemin perdent un neuvième. Il faut dire à quelle date on se place, et combien compte l'avenir.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#exr-rk-s2}
+## Sujet B : commenter quatre phrases
+
+1. « Le marché trouve le meilleur chemin, donc l'État est inutile. »
+2. « Ce pays épargne toujours $30\,\%$. Ses familles ne réfléchissent pas. »
+3. « L'intérêt est haut parce que les prêteurs sont gourmands. »
+4. « Un livret à $1{,}75\,\%$ protège les petits épargnants. »
+:::
+
+**Solution.** (1) Le théorème demande des prix qui disent vrai, et des familles pareilles. Il ne parle ni du partage, ni de ce que le marché ne paie pas. (2) Pas sûr : avec le bon $\theta$, une famille qui réfléchit fait exactement cela. (3) Dans ce modèle, il est haut quand les machines sont rares. Ils n'y sont pour rien. (4) Seulement si les prix montent de moins de $1{,}75\,\%$. De 2006 à 2024, ce n'est jamais arrivé.
+
