@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,52 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-cp" id="toc-ouverture-cp" class="nav-link active" data-scroll-target="#ouverture-cp">Le problème : le prix de l’épicerie</a></li>
+  <li><a href="#sec-cp-epicerie" id="toc-sec-cp-epicerie" class="nav-link" data-scroll-target="#sec-cp-epicerie"><span class="header-section-number">5.1</span> Deviner, puis corriger</a>
+  <ul class="collapse">
+  <li><a href="#rien-ou-cinq-cents" id="toc-rien-ou-cinq-cents" class="nav-link" data-scroll-target="#rien-ou-cinq-cents"><span class="header-section-number">5.1.1</span> Rien, ou cinq cents</a></li>
+  </ul></li>
+  <li><a href="#sec-cp-distance" id="toc-sec-cp-distance" class="nav-link" data-scroll-target="#sec-cp-distance"><span class="header-section-number">5.2</span> Une distance entre deux fonctions</a>
+  <ul class="collapse">
+  <li><a href="#quand-on-devine-une-table-entière" id="toc-quand-on-devine-une-table-entière" class="nav-link" data-scroll-target="#quand-on-devine-une-table-entière"><span class="header-section-number">5.2.1</span> Quand on devine une table entière</a></li>
+  </ul></li>
+  <li><a href="#sec-cp-banach" id="toc-sec-cp-banach" class="nav-link" data-scroll-target="#sec-cp-banach"><span class="header-section-number">5.3</span> Un seul point fixe</a>
+  <ul class="collapse">
+  <li><a href="#le-théorème-de-banach" id="toc-le-théorème-de-banach" class="nav-link" data-scroll-target="#le-théorème-de-banach"><span class="header-section-number">5.3.1</span> Le théorème de Banach</a></li>
+  </ul></li>
+  <li><a href="#sec-cp-blackwell" id="toc-sec-cp-blackwell" class="nav-link" data-scroll-target="#sec-cp-blackwell"><span class="header-section-number">5.4</span> Deux choses à vérifier</a>
+  <ul class="collapse">
+  <li><a href="#la-correction-de-bellman" id="toc-la-correction-de-bellman" class="nav-link" data-scroll-target="#la-correction-de-bellman"><span class="header-section-number">5.4.1</span> La correction de Bellman</a></li>
+  </ul></li>
+  <li><a href="#sec-cp-forme" id="toc-sec-cp-forme" class="nav-link" data-scroll-target="#sec-cp-forme"><span class="header-section-number">5.5</span> Connaître la forme sans calculer</a>
+  <ul class="collapse">
+  <li><a href="#ce-que-chaque-correction-garde" id="toc-ce-que-chaque-correction-garde" class="nav-link" data-scroll-target="#ce-que-chaque-correction-garde"><span class="header-section-number">5.5.1</span> Ce que chaque correction garde</a></li>
+  </ul></li>
+  <li><a href="#sec-cp-algerie" id="toc-sec-cp-algerie" class="nav-link" data-scroll-target="#sec-cp-algerie"><span class="header-section-number">5.6</span> Application : oublier un mauvais départ</a>
+  <ul class="collapse">
+  <li><a href="#deux-voisins-en-janvier-2000" id="toc-deux-voisins-en-janvier-2000" class="nav-link" data-scroll-target="#deux-voisins-en-janvier-2000"><span class="header-section-number">5.6.1</span> Deux voisins, en janvier 2000</a></li>
+  <li><a href="#une-tête-dure" id="toc-une-tête-dure" class="nav-link" data-scroll-target="#une-tête-dure"><span class="header-section-number">5.6.2</span> Une tête dure</a></li>
+  </ul></li>
+  <li><a href="#sec-cp-code" id="toc-sec-cp-code" class="nav-link" data-scroll-target="#sec-cp-code"><span class="header-section-number">5.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">5.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">5.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-cp-synthese" id="toc-sec-cp-synthese" class="nav-link" data-scroll-target="#sec-cp-synthese"><span class="header-section-number">5.8</span> Synthèse</a></li>
+  <li><a href="#sec-cp-questions" id="toc-sec-cp-questions" class="nav-link" data-scroll-target="#sec-cp-questions"><span class="header-section-number">5.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-cp-exercices" id="toc-sec-cp-exercices" class="nav-link" data-scroll-target="#sec-cp-exercices"><span class="header-section-number">5.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">5.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">5.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">5.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +311,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Contractions et point fixe</span></h1>
+<h1 class="title"><span id="sec-cp" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Contractions et point fixe</span></span></h1>
 </div>
 
 
@@ -200,10 +328,824 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Une devinette corrigée sans cesse finit-elle par être juste ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Se tromper n’est pas grave, si l’on se corrige toujours dans le bon sens. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-cp" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-cp">Le problème : le prix de l’épicerie</h2>
+<p>Samia passe à l’épicerie, avec un dossier de la banque. « Karim, combien vaut ton magasin ? »</p>
+<p>« Rien », dit Karim. « Cinq cents ! » crie le neveu.</p>
+<p>« Combien gagnes-tu par an ? » demande Samia. « Dix. Et ça ne finit jamais. »</p>
+<p>Lila écrit : « Il vaut dix, plus ce qu’il vaudra l’an prochain. » Elle s’arrête. « Mais ce qu’il vaudra l’an prochain, c’est ce que je cherche ! »</p>
+<p>« Alors écris n’importe quoi, dit Walid. Et corrige. »</p>
+<p>« Rien ? Cinq cents ? »</p>
+<p>« Les deux. Tu verras bien. »</p>
+<blockquote class="blockquote">
+<p><strong>Une devinette corrigée sans cesse finit-elle par être juste ?</strong></p>
+</blockquote>
+<p>La réponse courte : oui, si chaque correction <strong>rapproche</strong> les devinettes. Alors deux devinettes très différentes finissent par se rejoindre. Il n’y a qu’un seul endroit où elles peuvent aller. C’est le théorème de Banach. L’équation de Bellman a cette propriété, dès que demain compte un peu moins qu’aujourd’hui. À la fin, on regarde deux personnes qui se trompent sur les prix en Algérie, en 2000, et le temps qu’il leur faut pour oublier leur erreur.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>L’épicerie.</strong> Elle rapporte <span class="math inline">\(10\)</span> par an, pour toujours. Un dinar de l’an prochain compte pour <span class="math inline">\(0{,}9\)</span> dinar d’aujourd’hui.</p>
+<p><strong>Le camion.</strong> C’est celui de Mourad, au chapitre 4 : <span class="math inline">\(10\)</span>, <span class="math inline">\(20\)</span>, <span class="math inline">\(40\)</span>, <span class="math inline">\(80\)</span> de pannes, et <span class="math inline">\(60\)</span> pour un neuf.</p>
+<p>Tout est en milliers de dinars. Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-cp-algerie" class="quarto-xref"><span>section 5.6</span></a> emploie la hausse des prix en Algérie, de 2000 à 2025.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> Au chapitre 4, on <strong>devinait</strong> la fonction <span class="math inline">\(V\)</span>, puis on vérifiait. Ici, on devine mal, exprès.</p>
+<p><strong>Les moyens du chapitre.</strong> La valeur absolue, et la somme <span class="math inline">\(1 + \beta + \beta^2 + \cdots = \frac{1}{1 - \beta}\)</span>.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-cp-carte" class="quarto-xref">figure&nbsp;<span>5.1</span></a> donne le plan.</p>
+<div id="fig-cp-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cp-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/ccb5a0951f.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cp-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Carte du chapitre. De l’épicerie de Karim aux prix de l’Algérie.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1890</span> <span class="lieu">Paris</span>
+</div>
+<p>Émile Picard résout des équations en corrigeant une devinette, encore et encore.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1922</span> <span class="lieu">Lwów</span>
+</div>
+<p>Stefan Banach publie sa thèse. Il y démontre, en une page, pourquoi corriger marche <span class="citation" data-cites="Banach1922">(<a href="../references.html#ref-Banach1922" role="doc-biblioref">Banach, 1922</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1953</span> <span class="lieu">Princeton</span>
+</div>
+<p>Lloyd Shapley étudie des jeux qui se répètent. Il montre que leur valeur est un point fixe <span class="citation" data-cites="Shapley1953">(<a href="../references.html#ref-Shapley1953" role="doc-biblioref">Shapley, 1953</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1965</span> <span class="lieu">Berkeley</span>
+</div>
+<p>David Blackwell donne deux conditions très simples. L’équation de Bellman les vérifie <span class="citation" data-cites="Blackwell1965">(<a href="../references.html#ref-Blackwell1965" role="doc-biblioref">Blackwell, 1965</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1998</span> <span class="lieu">Stanford</span>
+</div>
+<p>Deux étudiants classent les pages du Web par corrections successives. Ils appellent leur moteur Google <span class="citation" data-cites="BrinPage1998">(<a href="../references.html#ref-BrinPage1998" role="doc-biblioref">Brin et Page, 1998</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-cp-epicerie" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-cp-epicerie"><span class="header-section-number">5.1</span> Deviner, puis corriger</h2>
+<section id="rien-ou-cinq-cents" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="rien-ou-cinq-cents"><span class="header-section-number">5.1.1</span> Rien, ou cinq cents</h3>
+<p>La valeur <span class="math inline">\(v\)</span> de l’épicerie vérifie <span class="math display">\[v = 10 + 0{,}9\,v .\]</span> On peut résoudre tout de suite : <span class="math inline">\(0{,}1\,v = 10\)</span>, donc <span class="math inline">\(v = 100\)</span>. Faisons semblant de ne pas savoir. On met une devinette <strong>à droite</strong>, et l’on lit la correction <strong>à gauche</strong>.</p>
+<div id="tbl-cp-epicerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[34,11,11,11,11,11,11]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cp-epicerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.1: Deux devinettes, corrigées cinq fois
+</figcaption>
+<div aria-describedby="tbl-cp-epicerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Correction</th>
+<th style="text-align: right;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Karim</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(19\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(27{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(34{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(41{,}0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Le neveu</td>
+<td style="text-align: right;"><span class="math inline">\(500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(460\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(424\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(391{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(362{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(336{,}2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Entre les deux</td>
+<td style="text-align: right;"><span class="math inline">\(500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(450\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(405\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(364{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(328{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(295{,}2\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Karim monte. Le neveu descend. Et la dernière ligne perd <strong>un dixième</strong> à chaque fois. Personne ne connaît la réponse, et pourtant ils y vont tous les deux.</p>
+<div id="prp-cp-droite" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.1 (Corriger avec une droite)</strong></span> Soit <span class="math inline">\(T(v) = a + b v\)</span>, avec <span class="math inline">\(-1 &lt; b &lt; 1\)</span>. On pose <span class="math inline">\(v^* = \frac{a}{1 - b}\)</span>. On part de n’importe quel <span class="math inline">\(v_0\)</span>, et l’on corrige : <span class="math inline">\(v_{n+1} = T(v_n)\)</span>. Alors <span class="math display">\[v_n - v^* = b^n\,(v_0 - v^*) ,\]</span> et <span class="math inline">\(v_n\)</span> tend vers <span class="math inline">\(v^*\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On vérifie que <span class="math inline">\(v^* = a + b v^*\)</span>. On retire cette ligne de <span class="math inline">\(v_{n+1} = a + b v_n\)</span> : il reste <span class="math inline">\(v_{n+1} - v^* = b\,(v_n - v^*)\)</span>. L’erreur est multipliée par <span class="math inline">\(b\)</span> à chaque pas. Comme <span class="math inline">\(b\)</span> est entre <span class="math inline">\(-1\)</span> et <span class="math inline">\(1\)</span>, <span class="math inline">\(b^n\)</span> tend vers zéro.</p>
+</div>
+<p>Un nombre que la correction ne change plus s’appelle un <strong>point fixe</strong>. <span class="math inline">\(T(v^*) = v^*\)</span> : on corrige, et rien ne bouge.</p>
+<div id="exm-cp-epicerie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.1 (Combien de corrections ?)</strong></span> (Le fil rouge.) Karim part de <span class="math inline">\(0\)</span>. Où en est-il après dix corrections ? Combien lui en faut-il pour se tromper de moins de <span class="math inline">\(10\)</span> ? De moins de <span class="math inline">\(1\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> L’erreur de départ est <span class="math inline">\(100\)</span>. Après dix corrections, elle est <span class="math inline">\(100 \times 0{,}9^{10} = 34{,}9\)</span> : il écrit <span class="math inline">\(65{,}1\)</span>. Elle passe sous <span class="math inline">\(10\)</span> quand <span class="math inline">\(0{,}9^n &lt; 0{,}1\)</span> : à la vingt-deuxième. Elle passe sous <span class="math inline">\(1\)</span> à la quarante-quatrième.</p>
+<p><strong>Résultat.</strong> Un chiffre juste de plus coûte vingt-deux corrections, à chaque fois. C’est sûr, et c’est lent. Le neveu, lui, part quatre fois plus loin. Il lui faut une quinzaine de corrections de plus, pas quatre fois plus.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Pourquoi l’erreur s’efface.</strong> Karim se trompe sur l’an prochain. Mais l’an prochain ne compte que pour neuf dixièmes. Son erreur entre donc dans la réponse, <strong>un peu plus petite</strong>. À la correction suivante, elle rentre encore, encore plus petite. L’impatience, au chapitre 1, ressemblait à un défaut. Ici, c’est elle qui sauve le calcul.</p>
+</div>
+</section>
+</section>
+<section id="sec-cp-distance" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-cp-distance"><span class="header-section-number">5.2</span> Une distance entre deux fonctions</h2>
+<section id="quand-on-devine-une-table-entière" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="quand-on-devine-une-table-entière"><span class="header-section-number">5.2.1</span> Quand on devine une table entière</h3>
+<p>Pour le camion de Mourad, on ne cherche pas un nombre. On en cherche quatre, un par âge. Une devinette est donc une <strong>fonction</strong> <span class="math inline">\(v(x)\)</span>. Quand dire que deux fonctions sont proches ?</p>
+<p>On prend le <strong>pire</strong> écart : <span class="math display">\[d(v, w) = \sup_x \; | v(x) - w(x) | .\]</span> Si <span class="math inline">\(d(v, w) = 3\)</span>, alors <span class="math inline">\(v\)</span> et <span class="math inline">\(w\)</span> ne se trompent <strong>nulle part</strong> de plus de <span class="math inline">\(3\)</span> l’une par rapport à l’autre. On note <span class="math inline">\(B\)</span> l’ensemble des fonctions bornées, celles qui ne partent pas à l’infini.</p>
+<p>Il faut une dernière chose. Des corrections de plus en plus petites doivent mener <strong>quelque part</strong>. Entre les fractions, il y a des trous : on peut s’approcher de <span class="math inline">\(\sqrt 2\)</span> sans jamais trouver de fraction au bout. Dans <span class="math inline">\(B\)</span>, il n’y a pas de trou.</p>
+<div id="prp-cp-complet" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.2 (Pas de trou)</strong></span> Soit <span class="math inline">\(v_0, v_1, v_2, \dots\)</span> des fonctions bornées, dont les écarts s’éteignent : pour tout <span class="math inline">\(\varepsilon &gt; 0\)</span>, il existe un rang <span class="math inline">\(N\)</span> après lequel <span class="math inline">\(d(v_n, v_m) \leq \varepsilon\)</span>. Alors il existe une fonction bornée <span class="math inline">\(v\)</span> telle que <span class="math inline">\(d(v_n, v)\)</span> tend vers zéro.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Un <span class="math inline">\(x\)</span> à la fois.</strong> Pour <span class="math inline">\(x\)</span> fixé, les nombres <span class="math inline">\(v_n(x)\)</span> se resserrent. Les nombres réels n’ont pas de trou : ils ont une limite. On l’appelle <span class="math inline">\(v(x)\)</span>.</p>
+<p><strong>Tous les <span class="math inline">\(x\)</span> ensemble.</strong> Après le rang <span class="math inline">\(N\)</span>, on a <span class="math inline">\(|v_n(x) - v_m(x)| \leq \varepsilon\)</span> pour <strong>tous</strong> les <span class="math inline">\(x\)</span>, avec le même <span class="math inline">\(N\)</span>. On fait grandir <span class="math inline">\(m\)</span> : <span class="math inline">\(|v_n(x) - v(x)| \leq \varepsilon\)</span>. Donc <span class="math inline">\(d(v_n, v) \leq \varepsilon\)</span>. Et <span class="math inline">\(v\)</span> est à distance finie d’une fonction bornée : elle est bornée.</p>
+</div>
+<p>Un ensemble sans trou, avec une distance, est dit <strong>complet</strong>. La droite des nombres réels est complète. <span class="math inline">\(B\)</span> aussi.</p>
+<div id="exm-cp-distance" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.2 (Le pire écart)</strong></span> Lila devine que la suite ne coûte rien à Mourad : <span class="math inline">\((0, 0, 0, 0)\)</span>. Le chapitre 4 a trouvé <span class="math inline">\((384{,}3 ;\ 415{,}9 ;\ 439{,}9 ;\ 444{,}3)\)</span>. À quelle distance est-elle ? Et si elle devine <span class="math inline">\(400\)</span> partout ?</p>
+</div>
+<p><strong>Résolution.</strong> Le pire écart est pour le camion de trois ans : <span class="math inline">\(444{,}3\)</span>. Avec <span class="math inline">\(400\)</span> partout, les écarts sont <span class="math inline">\(15{,}7\)</span>, <span class="math inline">\(15{,}9\)</span>, <span class="math inline">\(39{,}9\)</span> et <span class="math inline">\(44{,}3\)</span>. Le pire est <span class="math inline">\(44{,}3\)</span>.</p>
+<p><strong>Résultat.</strong> La seconde devinette est dix fois plus proche. Une bonne devinette fait gagner vingt-deux corrections. Une mauvaise ne fait jamais perdre la réponse.</p>
+</section>
+</section>
+<section id="sec-cp-banach" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-cp-banach"><span class="header-section-number">5.3</span> Un seul point fixe</h2>
+<section id="le-théorème-de-banach" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="le-théorème-de-banach"><span class="header-section-number">5.3.1</span> Le théorème de Banach</h3>
+<p>Une <strong>contraction</strong> est une correction qui rapproche toujours : deux devinettes à distance <span class="math inline">\(d\)</span> se retrouvent à distance <span class="math inline">\(\beta d\)</span>, au plus, avec un <span class="math inline">\(\beta &lt; 1\)</span> qui est le <strong>même</strong> pour toutes.</p>
+<div id="thm-cp-banach" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.1 (Le point fixe de Banach)</strong></span> Soit <span class="math inline">\(E\)</span> un ensemble complet, non vide, et <span class="math inline">\(T\)</span> une contraction de <span class="math inline">\(E\)</span> dans <span class="math inline">\(E\)</span> : <span class="math inline">\(d(Tv, Tw) \leq \beta\,d(v, w)\)</span>, avec <span class="math inline">\(\beta &lt; 1\)</span>. Alors</p>
+<ol type="1">
+<li><span class="math inline">\(T\)</span> a un point fixe <span class="math inline">\(v^*\)</span>, et un seul ;</li>
+<li>en partant de n’importe quel <span class="math inline">\(v_0\)</span>, <span class="math inline">\(d(v_n, v^*) \leq \beta^n\,d(v_0, v^*)\)</span> ;</li>
+<li>à chaque pas, <span class="math inline">\(d(v_n, v^*) \leq \dfrac{\beta}{1 - \beta}\,d(v_n, v_{n-1})\)</span>.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Pas deux.</strong> Si <span class="math inline">\(v\)</span> et <span class="math inline">\(w\)</span> sont fixes, <span class="math inline">\(d(v, w) = d(Tv, Tw) \leq \beta\,d(v, w)\)</span>. Comme <span class="math inline">\(\beta &lt; 1\)</span>, cette distance est nulle.</p>
+<p><strong>Au moins un.</strong> On part de <span class="math inline">\(v_0\)</span>, et l’on corrige. Le premier pas mesure <span class="math inline">\(d_1 = d(v_1, v_0)\)</span>. Le deuxième mesure au plus <span class="math inline">\(\beta d_1\)</span>, le troisième <span class="math inline">\(\beta^2 d_1\)</span>. Du rang <span class="math inline">\(n\)</span> à n’importe quel rang plus loin, on marche au plus <span class="math inline">\(d_1 (\beta^n + \beta^{n+1} + \cdots) = \frac{\beta^n d_1}{1 - \beta}\)</span>, qui tend vers zéro. L’ensemble n’a pas de trou : la suite a une limite <span class="math inline">\(v^*\)</span>. Et <span class="math inline">\(d(Tv^*, v_{n+1}) \leq \beta\,d(v^*, v_n)\)</span> tend vers zéro. Donc <span class="math inline">\(v_{n+1}\)</span> tend à la fois vers <span class="math inline">\(v^*\)</span> et vers <span class="math inline">\(Tv^*\)</span> : ils sont égaux.</p>
+<p><strong>À quelle vitesse.</strong> <span class="math inline">\(d(v_n, v^*) = d(Tv_{n-1}, Tv^*) \leq \beta\,d(v_{n-1}, v^*)\)</span>. On recommence <span class="math inline">\(n\)</span> fois : c’est le point 2.</p>
+<p><strong>Quand s’arrêter.</strong> Le détour par <span class="math inline">\(v_n\)</span> donne <span class="math inline">\(d(v_{n-1}, v^*) \leq d(v_{n-1}, v_n) + d(v_n, v^*)\)</span>. Donc <span class="math inline">\(d(v_n, v^*) \leq \beta\,d(v_{n-1}, v_n) + \beta\,d(v_n, v^*)\)</span>. On regroupe : c’est le point 3.</p>
+</div>
+<p>Le point 1 dit que la réponse existe, et qu’elle est seule. Le point 2 dit que l’on y arrive. Le point 3 est le plus utile : il mesure l’erreur <strong>sans connaître la réponse</strong>.</p>
+<div id="exm-cp-arret" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.3 (Quand poser le crayon ?)</strong></span> Karim, parti de <span class="math inline">\(0\)</span>, passe de <span class="math inline">\(61{,}3\)</span> à <span class="math inline">\(65{,}1\)</span> à la dixième correction. « Ça ne bouge presque plus, dit-il. Je m’arrête. » De combien peut-il se tromper ?</p>
+</div>
+<p><strong>Résolution.</strong> Le dernier pas mesure <span class="math inline">\(10 \times 0{,}9^9 = 3{,}9\)</span>. Avec <span class="math inline">\(\beta = 0{,}9\)</span>, on multiplie par <span class="math inline">\(\frac{0{,}9}{0{,}1} = 9\)</span> : l’erreur est au plus <span class="math inline">\(34{,}9\)</span>.</p>
+<p><strong>Résultat.</strong> Et elle vaut <strong>exactement</strong> <span class="math inline">\(34{,}9\)</span>. Un petit pas ne veut pas dire que l’on est arrivé. Il veut dire que l’on avance lentement. Avec <span class="math inline">\(\beta = 0{,}99\)</span>, il faudrait multiplier le dernier pas par <span class="math inline">\(99\)</span>.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>La carte par terre.</strong> Dépliez un plan de Béjaïa, et posez-le par terre, quelque part dans Béjaïa. Un point du plan, et un seul, est posé <strong>exactement</strong> sur l’endroit qu’il représente. Pourquoi ? Passer de la ville au plan divise toutes les distances par la même échelle : c’est une contraction. (On suppose que le plan est petit, et qu’il montre toute la ville.)</p>
+</div>
+</section>
+</section>
+<section id="sec-cp-blackwell" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-cp-blackwell"><span class="header-section-number">5.4</span> Deux choses à vérifier</h2>
+<section id="la-correction-de-bellman" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="la-correction-de-bellman"><span class="header-section-number">5.4.1</span> La correction de Bellman</h3>
+<p>Pour l’équation du chapitre 4, corriger veut dire : mettre la devinette <span class="math inline">\(v\)</span> à droite, et lire à gauche. <span class="math display">\[(Tv)(x) = \sup_{y \in \Gamma(x)} \bigl\{ F(x, y) + \beta\,v(y) \bigr\} .\]</span> Résoudre l’équation de Bellman, c’est trouver un point fixe de <span class="math inline">\(T\)</span>. Est-ce une contraction ? Blackwell remarque qu’il suffit de deux choses.</p>
+<div id="thm-cp-blackwell" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.2 (Les deux conditions de Blackwell)</strong></span> Soit <span class="math inline">\(T\)</span> une correction qui envoie <span class="math inline">\(B\)</span> dans <span class="math inline">\(B\)</span>. On suppose que</p>
+<ul>
+<li><strong>l’ordre reste</strong> : si <span class="math inline">\(v \leq w\)</span> partout, alors <span class="math inline">\(Tv \leq Tw\)</span> partout ;</li>
+<li><strong>un cadeau rétrécit</strong> : pour tout nombre <span class="math inline">\(c \geq 0\)</span>, <span class="math inline">\(T(v + c) \leq Tv + \beta c\)</span>, avec <span class="math inline">\(\beta &lt; 1\)</span>.</li>
+</ul>
+<p>Alors <span class="math inline">\(T\)</span> est une contraction. En particulier, si <span class="math inline">\(F\)</span> est bornée, l’équation de Bellman a <strong>une</strong> solution bornée, et <strong>une seule</strong>. C’est la valeur <span class="math inline">\(V\)</span> du chapitre 4.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>La contraction.</strong> Partout, <span class="math inline">\(v \leq w + d(v, w)\)</span>. L’ordre reste : <span class="math inline">\(Tv \leq T\bigl( w + d(v, w) \bigr)\)</span>. Le cadeau rétrécit : <span class="math inline">\(Tv \leq Tw + \beta\,d(v, w)\)</span>. On échange <span class="math inline">\(v\)</span> et <span class="math inline">\(w\)</span>. Les deux ensemble disent <span class="math inline">\(|Tv - Tw| \leq \beta\,d(v, w)\)</span> partout.</p>
+<p><strong>Bellman.</strong> Si <span class="math inline">\(v \leq w\)</span>, chaque choix rapporte moins avec <span class="math inline">\(v\)</span>, donc le meilleur aussi : l’ordre reste. Si l’on ajoute <span class="math inline">\(c\)</span> à <span class="math inline">\(v\)</span>, chaque choix rapporte <span class="math inline">\(\beta c\)</span> de plus, donc le meilleur aussi : le cadeau rétrécit. Et si <span class="math inline">\(|F| \leq M\)</span>, <span class="math inline">\(Tv\)</span> est bornée dès que <span class="math inline">\(v\)</span> l’est. Le <a href="#thm-cp-banach" class="quarto-xref">théorème&nbsp;<span>5.1</span></a> donne une solution bornée, et une seule.</p>
+<p><strong>C’est <span class="math inline">\(V\)</span>.</strong> Un plan gagne au plus <span class="math inline">\(M (1 + \beta + \beta^2 + \cdots) = \frac{M}{1 - \beta}\)</span> : <span class="math inline">\(V\)</span> est bornée. Et <span class="math inline">\(V\)</span> vérifie l’équation, d’après le <a href="ch04-bellman.html#thm-eb-principe" class="quarto-xref">théorème&nbsp;<span>4.1</span></a>.</p>
+</div>
+<div id="exm-cp-camion" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.4 (Mourad, sans deviner)</strong></span> (Le fil rouge.) À partir de trois ans, on change toujours. Corriger deux fois la devinette <span class="math inline">\((0, 0, 0, 0)\)</span>, puis deux fois <span class="math inline">\((1000, 1000, 1000, 1000)\)</span>. Mesurer la distance entre les deux.</p>
+</div>
+<p><strong>Résolution.</strong> Garder coûte la panne, plus <span class="math inline">\(0{,}9\)</span> fois la case d’après. Changer coûte <span class="math inline">\(70 + 0{,}9\,v(1)\)</span>. On prend le plus <strong>petit</strong>, car c’est un coût. Rien d’autre ne change.</p>
+<div id="tbl-cp-camion" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,16,16,16,16,16]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cp-camion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.2: Deux devinettes absurdes, corrigées en même temps
+</figcaption>
+<div aria-describedby="tbl-cp-camion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Correction</th>
+<th style="text-align: center;">Neuf</th>
+<th style="text-align: center;">Un an</th>
+<th style="text-align: center;">Deux ans</th>
+<th style="text-align: center;">Trois ans</th>
+<th style="text-align: center;">Distance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Départ</td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span> ; <span class="math inline">\(1000\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span> ; <span class="math inline">\(1000\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span> ; <span class="math inline">\(1000\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span> ; <span class="math inline">\(1000\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1000\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Première</td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span> ; <span class="math inline">\(910\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span> ; <span class="math inline">\(920\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(40\)</span> ; <span class="math inline">\(940\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(70\)</span> ; <span class="math inline">\(970\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(900\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Deuxième</td>
+<td style="text-align: center;"><span class="math inline">\(28\)</span> ; <span class="math inline">\(838\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(56\)</span> ; <span class="math inline">\(866\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(88\)</span> ; <span class="math inline">\(898\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(88\)</span> ; <span class="math inline">\(898\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(810\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vingtième</td>
+<td style="text-align: center;"><span class="math inline">\(331\)</span> ; <span class="math inline">\(452\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(362\)</span> ; <span class="math inline">\(483\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(387\)</span> ; <span class="math inline">\(509\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(391\)</span> ; <span class="math inline">\(512\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(122\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Soixantième</td>
+<td style="text-align: center;"><span class="math inline">\(383\)</span> ; <span class="math inline">\(385\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(415\)</span> ; <span class="math inline">\(417\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(439\)</span> ; <span class="math inline">\(441\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(443\)</span> ; <span class="math inline">\(445\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Les deux devinettes coincent la réponse entre elles : <span class="math inline">\(384{,}3\)</span>, <span class="math inline">\(415{,}9\)</span>, <span class="math inline">\(439{,}9\)</span> et <span class="math inline">\(444{,}3\)</span>, comme au chapitre 4. Personne n’a rien deviné. Et regardez la première ligne de corrections : avec <span class="math inline">\(0\)</span> partout, on garde à deux ans et l’on change à trois ans. La <strong>règle</strong> est déjà bonne, alors que les <strong>nombres</strong> sont encore faux.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Quand le théorème se tait
+</div>
+<p><strong>Sans impatience.</strong> Avec <span class="math inline">\(\beta = 1\)</span>, la correction de Karim devient <span class="math inline">\(v + 10\)</span>. Elle ne rapproche rien : <span class="math inline">\(0\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(20\)</span>… Il n’y a pas de point fixe. La somme est infinie, comme chez Ramsey au chapitre 3.</p>
+<p><strong>Sans borne.</strong> Le blé de Da Arezki, au chapitre 4, a un plaisir <span class="math inline">\(\ln c\)</span>. Près de zéro, il plonge vers <span class="math inline">\(-\infty\)</span>. Le théorème ne s’applique pas. Il a fallu deviner, puis vérifier très loin. On peut aussi l’aider : interdire les champs presque vides.</p>
+<p><strong>Presque une contraction.</strong> Il ne suffit pas que la distance baisse. Il faut qu’elle baisse d’une part <strong>fixe</strong>. Sinon, on peut avancer toujours, de moins en moins, et ne jamais arriver (exercice 5.4).</p>
+</div>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+DB
+</div>
+<div class="p-nom">
+David Blackwell
+</div>
+<div class="p-dates">
+1919–2010
+</div>
+<div class="p-lieux">
+Centralia, Washington, Berkeley
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Un fils de cheminot.</strong> Son père s’occupe des locomotives, dans une petite ville de l’Illinois. Il entre à l’université à seize ans. Il en sort docteur à vingt-deux.</p>
+<p><strong>Des portes fermées.</strong> Il est noir, dans l’Amérique des années 1940. À Princeton, sa venue fait scandale. À Berkeley, Neyman veut l’engager. D’autres s’y opposent. Il enseigne alors dans des universités noires, et surtout à Howard, à Washington.</p>
+<p><strong>La porte s’ouvre.</strong> Berkeley l’appelle enfin en 1954. En 1965, il est le premier Noir élu à l’Académie des sciences des États-Unis.</p>
+<p><strong>Un nom sur une puce.</strong> En 2024, Nvidia donne son nom aux puces qui font tourner les grandes intelligences artificielles.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="MacTutorBlackwell">MacTutor (<a href="../references.html#ref-MacTutorBlackwell" role="doc-biblioref">2026</a>)</span>, <span class="citation" data-cites="HPCwire2024">HPCwire (<a href="../references.html#ref-HPCwire2024" role="doc-biblioref">2024</a>)</span> et <span class="citation" data-cites="Blackwell1965">Blackwell (<a href="../references.html#ref-Blackwell1965" role="doc-biblioref">1965</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-cp-forme" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-cp-forme"><span class="header-section-number">5.5</span> Connaître la forme sans calculer</h2>
+<section id="ce-que-chaque-correction-garde" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="ce-que-chaque-correction-garde"><span class="header-section-number">5.5.1</span> Ce que chaque correction garde</h3>
+<p>On ne connaît pas <span class="math inline">\(V\)</span>. Peut-on quand même dire qu’elle monte, ou qu’elle descend ? Oui. Il suffit que la correction <strong>garde</strong> cette propriété.</p>
+<div id="prp-cp-forme" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.3 (La propriété passe à la limite)</strong></span> Soit <span class="math inline">\(T\)</span> une contraction de <span class="math inline">\(B\)</span> dans <span class="math inline">\(B\)</span>, de point fixe <span class="math inline">\(v^*\)</span>. On suppose que <span class="math inline">\(T\)</span> envoie toute fonction croissante sur une fonction croissante. Alors <span class="math inline">\(v^*\)</span> est croissante. C’est vrai aussi pour « décroissante » et pour « concave ».</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On part de <span class="math inline">\(v_0 = 0\)</span>, qui est croissante. Toutes ses corrections <span class="math inline">\(v_n\)</span> le sont. Soit <span class="math inline">\(x &lt; x'\)</span>. Pour tout <span class="math inline">\(n\)</span>, <span class="math inline">\(v_n(x) \leq v_n(x')\)</span>. On fait grandir <span class="math inline">\(n\)</span> : <span class="math inline">\(v^*(x) \leq v^*(x')\)</span>. Une inégalité <strong>large</strong> survit à la limite. Pour « concave », on fait la même chose avec trois points.</p>
+</div>
+<div id="exm-cp-forme" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.5 (Un vieux camion coûte plus cher)</strong></span> Sans calculer, montrer que la suite coûte plus cher à Mourad avec un vieux camion qu’avec un neuf.</p>
+</div>
+<p><strong>Résolution.</strong> Prenons une devinette <span class="math inline">\(v\)</span> qui monte avec l’âge. Garder coûte <span class="math inline">\(e(a) + 0{,}9\,v(a + 1)\)</span> : les deux morceaux montent avec l’âge <span class="math inline">\(a\)</span>. Changer coûte la même chose à tout âge. Le plus petit des deux monte donc, ou reste plat. La correction garde la propriété.</p>
+<p><strong>Résultat.</strong> <span class="math inline">\(V\)</span> monte avec l’âge : <span class="math inline">\(384{,}3\)</span>, <span class="math inline">\(415{,}9\)</span>, <span class="math inline">\(439{,}9\)</span>, <span class="math inline">\(444{,}3\)</span>. On en tire une règle, sans aucun calcul. Garder devient toujours plus cher, et changer ne bouge pas. Il y a donc <strong>un seul</strong> âge où l’on passe de l’un à l’autre.</p>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Le théorème derrière Google
+</div>
+<p><strong>Qui est important ?</strong> Une page du Web est importante si des pages importantes la citent. C’est un cercle. Pour connaître une note, il faut connaître les autres.</p>
+<p><strong>Écris n’importe quoi.</strong> En 1998, Brin et Page partent d’une note quelconque, et corrigent. Chaque page partage <span class="math inline">\(85\,\%\)</span> de sa note entre celles qu’elle cite. Le reste, <span class="math inline">\(15\,\%\)</span>, est distribué à tout le monde <span class="citation" data-cites="BrinPage1998">(<a href="../references.html#ref-BrinPage1998" role="doc-biblioref">Brin et Page, 1998</a>)</span>.</p>
+<p><strong>Pourquoi cela marche.</strong> Ce <span class="math inline">\(0{,}85\)</span> est le <span class="math inline">\(\beta\)</span> de Banach. Après cinquante corrections, l’erreur de départ est divisée par plus de trois mille. Peu importe qu’il y ait mille pages, ou des milliards.</p>
+<p><strong>Et aujourd’hui ?</strong> Quand <span class="math inline">\(\beta\)</span> est très proche de <span class="math inline">\(1\)</span>, corriger est trop lent. On cherche encore à aller plus vite : en 2024, puis en 2026, Chen, Li et Yannakakis donnent des méthodes nettement plus rapides <span class="citation" data-cites="ChenLiYannakakis2024 ChenLiYannakakis2026">(<a href="../references.html#ref-ChenLiYannakakis2024" role="doc-biblioref">Chen et al., 2024</a>, <a href="../references.html#ref-ChenLiYannakakis2026" role="doc-biblioref">2026</a>)</span>.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="BrinPage1998">Brin et Page (<a href="../references.html#ref-BrinPage1998" role="doc-biblioref">1998</a>)</span> et <span class="citation" data-cites="ChenLiYannakakis2024">Chen et al. (<a href="../references.html#ref-ChenLiYannakakis2024" role="doc-biblioref">2024</a>)</span>.</p>
+</div>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Trois erreurs à éviter
+</div>
+<p><strong>« Ça ne bouge presque plus, donc j’y suis. »</strong> Il faut multiplier le dernier pas par <span class="math inline">\(\frac{\beta}{1 - \beta}\)</span>.</p>
+<p><strong>« Il faut une bonne première devinette. »</strong> Non. Elle fait seulement gagner du temps.</p>
+<p><strong>« Toute correction finit par converger. »</strong> Non. Il faut une contraction.</p>
+</div>
+</section>
+</section>
+<section id="sec-cp-algerie" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-cp-algerie"><span class="header-section-number">5.6</span> Application : oublier un mauvais départ</h2>
+<section id="deux-voisins-en-janvier-2000" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="deux-voisins-en-janvier-2000"><span class="header-section-number">5.6.1</span> Deux voisins, en janvier 2000</h3>
+<p>Au début de 2000, Da Arezki se souvient de 1995 : les prix montaient de <span class="math inline">\(30\,\%\)</span> par an. Il attend encore <span class="math inline">\(30\,\%\)</span>. Le neveu, lui, croit que les prix ne montent plus. Il attend <span class="math inline">\(0\)</span>.</p>
+<p>Chaque année, tous les deux regardent la vraie hausse des prix, <span class="math inline">\(\pi_t\)</span>, et corrigent leur attente de <strong>la moitié</strong> de l’erreur : <span class="math display">\[m_{t+1} = m_t + 0{,}5\,(\pi_t - m_t) = 0{,}5\,m_t + 0{,}5\,\pi_t .\]</span> La cible bouge chaque année. Il n’y a donc <strong>pas</strong> de point fixe. Mais chaque correction reste une contraction, avec <span class="math inline">\(\beta = 0{,}5\)</span>.</p>
+<div id="exm-cp-voisins" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.6 (Quand sont-ils d’accord ?)</strong></span> En 2000, 2001, 2002 et 2003, les prix ont monté de <span class="math inline">\(0{,}3\,\%\)</span>, <span class="math inline">\(4{,}2\,\%\)</span>, <span class="math inline">\(1{,}4\,\%\)</span> et <span class="math inline">\(4{,}3\,\%\)</span>. Suivre les deux attentes. Quand l’écart passe-t-il sous un point ?</p>
+</div>
+<p><strong>Résolution.</strong> L’écart est divisé par deux chaque année, <strong>quels que soient les prix</strong> : le même <span class="math inline">\(\pi_t\)</span> entre dans les deux calculs, et disparaît quand on soustrait. <span class="math inline">\(30\)</span>, <span class="math inline">\(15\)</span>, <span class="math inline">\(7{,}5\)</span>, <span class="math inline">\(3{,}75\)</span>, <span class="math inline">\(1{,}9\)</span>, <span class="math inline">\(0{,}94\)</span> : cinq ans.</p>
+<div id="tbl-cp-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,10,10,10,10,10,10,10]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cp-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.3: Deux attentes de hausse des prix, en pour cent par an. Prix : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span>. Calculs de l’auteur
+</figcaption>
+<div aria-describedby="tbl-cp-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Au début de</th>
+<th style="text-align: right;">2000</th>
+<th style="text-align: right;">2001</th>
+<th style="text-align: right;">2002</th>
+<th style="text-align: right;">2003</th>
+<th style="text-align: right;">2004</th>
+<th style="text-align: right;">2005</th>
+<th style="text-align: right;">2010</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Da Arezki attend</td>
+<td style="text-align: right;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}9\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Le neveu attend</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}8\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Écart</td>
+<td style="text-align: right;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}03\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> En 2005, on ne sait presque plus qui est qui. En 2010, il reste trois centièmes de point. Leur désaccord n’a pas disparu parce qu’ils ont parlé. Il a disparu parce qu’ils ont regardé <strong>les mêmes prix</strong>, de la même façon.</p>
+<div id="fig-cp-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cp-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/1aefe9917a.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cp-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: Deux attentes qui se rejoignent. Sources : celles du <a href="#tbl-cp-algerie" class="quarto-xref">tableau&nbsp;<span>5.3</span></a>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="une-tête-dure" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="une-tête-dure"><span class="header-section-number">5.6.2</span> Une tête dure</h3>
+<p>Et si Da Arezki ne corrigeait que <strong>d’un dixième</strong> de l’erreur ? Alors <span class="math inline">\(\beta = 0{,}9\)</span>. En 2010, il attend encore <span class="math inline">\(12{,}8\,\%\)</span>, quand les prix montent de <span class="math inline">\(3{,}9\,\%\)</span>. Vingt-cinq ans après 1995, en 2020, il attend toujours le double du neveu têtu.</p>
+<div id="exm-cp-tetu" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.7 (Le prix d’un souvenir)</strong></span> Avec <span class="math inline">\(\beta = 0{,}5\)</span>, combien d’années faut-il pour diviser l’écart par dix ? Et avec <span class="math inline">\(\beta = 0{,}9\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\frac{\ln 10}{\ln 2} = 3{,}3\)</span> ans. Et <span class="math inline">\(\frac{\ln 10}{-\ln 0{,}9} = 21{,}9\)</span> ans.</p>
+<p><strong>Résultat.</strong> C’est une leçon possible des années 1990. Une forte hausse des prix ne finit pas tout à fait quand les prix se calment. Elle finit quand les gens l’ont <strong>oubliée</strong>. Un vendeur qui attend encore <span class="math inline">\(13\,\%\)</span> demande encore <span class="math inline">\(13\,\%\)</span>.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Se rejoindre n’est pas avoir raison
+</div>
+<p><strong>Ils sont d’accord.</strong> Depuis 2006, les deux voisins attendent la même chose, à un demi-point près.</p>
+<p><strong>Ils se trompent quand même.</strong> De 2006 à 2025, leur erreur typique est de <span class="math inline">\(2{,}7\)</span> points par an. Corriger de <span class="math inline">\(0{,}3\)</span>, de <span class="math inline">\(0{,}5\)</span> ou de tout ne change presque rien : entre <span class="math inline">\(2{,}6\)</span> et <span class="math inline">\(2{,}7\)</span>.</p>
+<p><strong>Un voisin paresseux fait mieux.</strong> Quelqu’un qui aurait dit « <span class="math inline">\(4{,}5\,\%\)</span> » chaque année, de 2001 à 2025, se serait trompé de <span class="math inline">\(2{,}3\)</span> points. Mais il fallait connaître la moyenne à l’avance.</p>
+<p><strong>Ce que dit le théorème, et rien de plus.</strong> La correction efface le <strong>point de départ</strong>. Elle ne donne pas le pouvoir de prévoir.</p>
+</div>
+<p><strong>Prudence.</strong> Les deux voisins sont inventés. Les prix sont vrais : c’est la hausse moyenne des prix à la consommation, publiée par la Banque mondiale. Personne n’a mesuré ici ce que les Algériens attendaient en 2000. La règle « corriger d’une part fixe » est la plus simple possible. Les gens lisent aussi le journal.</p>
+</section>
+</section>
+<section id="sec-cp-code" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-cp-code"><span class="header-section-number">5.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code corrige les deux devinettes de l’épicerie. Le deuxième fait la même chose avec la table de Mourad, et mesure la distance. Le troisième suit les deux voisins.</p>
+<section id="en-r" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">5.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>karim <span class="ot">&lt;-</span> <span class="dv">0</span>; neveu <span class="ot">&lt;-</span> <span class="dv">500</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">44</span>) {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  avant <span class="ot">&lt;-</span> karim</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  karim <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> <span class="fl">0.9</span> <span class="sc">*</span> karim; neveu <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> <span class="fl">0.9</span> <span class="sc">*</span> neveu</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (n <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">22</span>, <span class="dv">44</span>))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(n, <span class="fu">round</span>(<span class="fu">c</span>(karim, neveu, neveu <span class="sc">-</span> karim), <span class="dv">1</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">" borne :"</span>, <span class="fu">round</span>(<span class="dv">9</span> <span class="sc">*</span> (karim <span class="sc">-</span> avant), <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1 10 460 450  borne : 90 
+2 19 424 405  borne : 81 
+5 41 336.2 295.2  borne : 59 
+10 65.1 239.5 174.3  borne : 34.9 
+22 90.2 139.4 49.2  borne : 9.8 
+44 99 103.9 4.8  borne : 1 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>panne <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">40</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>corrige <span class="ot">&lt;-</span> <span class="cf">function</span>(v) {               <span class="co"># v : neuf, un an, deux ans, trois ans</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  changer <span class="ot">&lt;-</span> <span class="dv">70</span> <span class="sc">+</span> <span class="fl">0.9</span> <span class="sc">*</span> v[<span class="dv">2</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">pmin</span>(panne <span class="sc">+</span> <span class="fl">0.9</span> <span class="sc">*</span> v[<span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>], changer), changer) }</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">4</span>); w <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1000</span>, <span class="dv">4</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">60</span>) {</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> <span class="fu">corrige</span>(v); w <span class="ot">&lt;-</span> <span class="fu">corrige</span>(w)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (n <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">20</span>, <span class="dv">60</span>)) <span class="fu">print</span>(<span class="fu">round</span>(<span class="fu">c</span>(v, w, <span class="fu">max</span>(<span class="fu">abs</span>(v <span class="sc">-</span> w))), <span class="dv">1</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  10  20  40  70 910 920 940 970 900
+[1]  28  56  88  88 838 866 898 898 810
+[1] 330.8 361.9 387.0 390.8 452.4 483.4 508.6 512.4 121.6
+[1] 383.5 415.1 439.1 443.5 385.3 416.9 440.9 445.3   1.8</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">5.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> {<span class="bu">int</span>(r[<span class="st">"annee"</span>]): <span class="bu">float</span>(r[<span class="st">"prix"</span>]) <span class="cf">for</span> r <span class="kw">in</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>     csv.DictReader(<span class="bu">open</span>(<span class="st">"../code/algerie_prix_1970_2025.csv"</span>))}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ans <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2000</span>, <span class="dv">2026</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> attente(depart, part):              <span class="co"># attente au début de chaque année</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> [depart]</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> ans: m.append(m[<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> part <span class="op">*</span> (P[t] <span class="op">-</span> m[<span class="op">-</span><span class="dv">1</span>]))</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(m)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>arezki, neveu <span class="op">=</span> attente(<span class="dv">30</span>, <span class="fl">.5</span>), attente(<span class="dv">0</span>, <span class="fl">.5</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> (<span class="dv">2000</span>, <span class="dv">2001</span>, <span class="dv">2002</span>, <span class="dv">2003</span>, <span class="dv">2004</span>, <span class="dv">2005</span>, <span class="dv">2010</span>):</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> t <span class="op">-</span> <span class="dv">2000</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(t, <span class="bu">round</span>(arezki[i], <span class="dv">1</span>), <span class="bu">round</span>(neveu[i], <span class="dv">1</span>),</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>          <span class="bu">round</span>(arezki[i] <span class="op">-</span> neveu[i], <span class="dv">2</span>))</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"tête dure, 2010 et 2020 :"</span>, attente(<span class="dv">30</span>, <span class="fl">.1</span>)[[<span class="dv">10</span>, <span class="dv">20</span>]].<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="co"># l'erreur typique, de 2006 à 2025, selon la part que l'on corrige</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>vrai <span class="op">=</span> np.array([P[t] <span class="cf">for</span> t <span class="kw">in</span> ans])</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> part <span class="kw">in</span> (<span class="fl">.3</span>, <span class="fl">.5</span>, <span class="dv">1</span>):</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> attente(<span class="dv">30</span>, part)[<span class="dv">6</span>:<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> vrai[<span class="dv">6</span>:]</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(part, <span class="bu">round</span>(np.sqrt(np.mean(e <span class="op">**</span> <span class="dv">2</span>)), <span class="dv">2</span>))</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"moyenne :"</span>, <span class="bu">round</span>(vrai[<span class="dv">1</span>:].mean(), <span class="dv">1</span>), <span class="st">" écart :"</span>,</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>      <span class="bu">round</span>(vrai[<span class="dv">1</span>:].std(), <span class="dv">1</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2000 30.0 0.0 30.0
+2001 15.2 0.2 15.0
+2002 9.7 2.2 7.5
+2003 5.6 1.8 3.75
+2004 4.9 3.0 1.87
+2005 4.4 3.5 0.94
+2010 4.9 4.8 0.03
+tête dure, 2010 et 2020 : [12.8  7.4]
+0.3 2.64
+0.5 2.65
+1 2.61
+moyenne : 4.5  écart : 2.3</code></pre>
+</div>
+</div>
+<p><strong>Lecture.</strong> Dans le premier code, la borne du théorème égale l’erreur de Karim : <span class="math inline">\(90\)</span> à la première correction, puis <span class="math inline">\(34{,}9\)</span> à la dixième. Dans le deuxième, la distance baisse d’un dixième à chaque pas, et les deux tables se referment sur la réponse du chapitre 4. Dans le troisième, l’écart est divisé par deux chaque année, pour n’importe quels prix.</p>
+</section>
+</section>
+<section id="sec-cp-synthese" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-cp-synthese"><span class="header-section-number">5.8</span> Synthèse</h2>
+<div id="tbl-cp-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,31,26,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cp-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.4: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-cp-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 31%">
+<col style="width: 26%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Corriger un nombre ?</td>
+<td style="text-align: left;">l’erreur vaut <span class="math inline">\(b^n\)</span> fois la première</td>
+<td style="text-align: left;"><span class="math inline">\(-1 &lt; b &lt; 1\)</span></td>
+<td style="text-align: left;"><a href="#prp-cp-droite" class="quarto-xref">proposition&nbsp;<span>5.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Y a-t-il un bout ?</td>
+<td style="text-align: left;">oui, dans <span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">fonctions bornées</td>
+<td style="text-align: left;"><a href="#prp-cp-complet" class="quarto-xref">proposition&nbsp;<span>5.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Une seule réponse ?</td>
+<td style="text-align: left;">oui, et l’on y va</td>
+<td style="text-align: left;">une contraction</td>
+<td style="text-align: left;"><a href="#thm-cp-banach" class="quarto-xref">théorème&nbsp;<span>5.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Et Bellman ?</td>
+<td style="text-align: left;">une solution bornée, une seule</td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span> bornée, <span class="math inline">\(\beta &lt; 1\)</span></td>
+<td style="text-align: left;"><a href="#thm-cp-blackwell" class="quarto-xref">théorème&nbsp;<span>5.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quelle forme ?</td>
+<td style="text-align: left;">celle que <span class="math inline">\(T\)</span> garde</td>
+<td style="text-align: left;">inégalités larges</td>
+<td style="text-align: left;"><a href="#prp-cp-forme" class="quarto-xref">proposition&nbsp;<span>5.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Une contraction rapproche toutes les devinettes, d’une même part, à chaque correction.</li>
+<li>Alors il y a une réponse, une seule, et l’on y arrive en partant de n’importe où.</li>
+<li>L’erreur est au plus le dernier pas, multiplié par <span class="math inline">\(\frac{\beta}{1 - \beta}\)</span>.</li>
+<li>L’équation de Bellman est une contraction, parce que demain compte moins qu’aujourd’hui.</li>
+<li>Ce que chaque correction garde, la réponse le garde aussi.</li>
+<li>Deux personnes qui regardent les mêmes prix finissent d’accord. Elles n’ont pas forcément raison.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Samia referme son dossier. « Cent. La banque est d’accord. »</p>
+<p>« J’avais dit rien », dit Karim. « Et moi cinq cents », dit le neveu.</p>
+<p>« Vous aviez tort tous les deux, dit Lila. Et ça n’a rien changé. »</p>
+<p>Elle montre sa page. Quarante-quatre lignes, au crayon. Sa main lui fait mal.</p>
+<p>« C’était un seul nombre, dit-elle. Le camion en a quatre. Et si l’état, c’est le stock de Karim, ses dettes, et le prix de la farine ? »</p>
+<p>Walid regarde l’heure. « Alors tu ne corriges plus à la main. »</p>
+<p>« Et qui corrige ? »</p>
+<p>« Quelqu’un qui ne se fatigue pas. »</p>
+<p><strong>Ce qui n’est pas établi.</strong> On n’a pas dit comment ranger une fonction entière dans un ordinateur, ni ce que l’on perd en route. On n’a pas dit pourquoi la bonne règle arrive avant les bons nombres. Ce sera le chapitre 6. Et le cas des gains sans borne reste à traiter un par un : deviner, puis vérifier.</p>
+</section>
+<section id="sec-cp-questions" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="sec-cp-questions"><span class="header-section-number">5.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Qu’est-ce qu’un point fixe ?</li>
+<li>Pourquoi l’erreur de Karim rétrécit-elle ?</li>
+<li>Pourquoi prend-on le <strong>pire</strong> écart, et non l’écart moyen ?</li>
+<li>À quoi sert le troisième point du théorème de Banach ?</li>
+<li>Que dit la condition « un cadeau rétrécit » ?</li>
+<li>Les deux voisins finissent d’accord. Le théorème dit-il qu’ils prévoient bien ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Une devinette que la correction ne change plus.</li>
+<li>Elle entre dans le calcul multipliée par <span class="math inline">\(0{,}9\)</span>, à chaque fois.</li>
+<li>Pour être sûr de ne se tromper nulle part. Et c’est avec cette distance que Bellman est une contraction.</li>
+<li>À savoir quand s’arrêter, sans connaître la réponse.</li>
+<li>Un dinar de plus demain ne vaut, aujourd’hui, que <span class="math inline">\(\beta\)</span> dinar.</li>
+<li>Non. Il dit seulement que leur point de départ s’efface.</li>
+</ol>
+</section>
+<section id="sec-cp-exercices" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="sec-cp-exercices"><span class="header-section-number">5.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="5.10.1">
+<h3 data-number="5.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">5.10.1</span> Démontrer</h3>
+<div id="exr-cp-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.1 (Combien de corrections ?)</strong></span> <span class="math inline">\(T\)</span> est une contraction de rapport <span class="math inline">\(\beta\)</span>, avec <span class="math inline">\(0 &lt; \beta &lt; 1\)</span>. On part à distance <span class="math inline">\(D\)</span> de la réponse. Montrer que l’erreur est au plus <span class="math inline">\(\varepsilon\)</span> dès que <span class="math inline">\(n \geq \dfrac{\ln (D/\varepsilon)}{\ln (1/\beta)}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> On veut <span class="math inline">\(\beta^n D \leq \varepsilon\)</span>, c’est-à-dire <span class="math inline">\(n \ln \beta \leq \ln (\varepsilon/D)\)</span>. On divise par <span class="math inline">\(\ln \beta\)</span>, qui est négatif : le sens change.</p>
+<div id="exr-cp-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.2 (Le lemme du pire écart)</strong></span> Montrer que <span class="math inline">\(|\sup f - \sup g| \leq \sup |f - g|\)</span>. En déduire, sans Blackwell, que la correction de Bellman est une contraction.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(f \leq g + \sup |f - g|\)</span>, donc <span class="math inline">\(\sup f \leq \sup g + \sup |f - g|\)</span>. On échange <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span>. Pour Bellman, <span class="math inline">\(f = F + \beta v\)</span> et <span class="math inline">\(g = F + \beta w\)</span> : la différence est <span class="math inline">\(\beta (v - w)\)</span>, au plus <span class="math inline">\(\beta\,d(v, w)\)</span>.</p>
+<div id="exr-cp-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.3 (Une correction sur deux)</strong></span> <span class="math inline">\(T\)</span> n’est pas une contraction, mais <span class="math inline">\(T^2\)</span> (corriger deux fois) en est une. Montrer que <span class="math inline">\(T\)</span> a un point fixe, et un seul.</p>
+</div>
+<p><strong>Solution.</strong> Soit <span class="math inline">\(v^*\)</span> le point fixe de <span class="math inline">\(T^2\)</span>. Alors <span class="math inline">\(T^2 (Tv^*) = T (T^2 v^*) = Tv^*\)</span> : <span class="math inline">\(Tv^*\)</span> est aussi fixe pour <span class="math inline">\(T^2\)</span>. Il est seul, donc <span class="math inline">\(Tv^* = v^*\)</span>. Et tout point fixe de <span class="math inline">\(T\)</span> est fixe pour <span class="math inline">\(T^2\)</span> : il n’y en a pas d’autre.</p>
+<div id="exr-cp-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.4 (Avancer sans jamais arriver)</strong></span> Sur <span class="math inline">\([1, \infty)\)</span>, on prend <span class="math inline">\(T(x) = x + \frac1x\)</span>. Montrer que <span class="math inline">\(|T(x) - T(y)| &lt; |x - y|\)</span> si <span class="math inline">\(x \neq y\)</span>, et que <span class="math inline">\(T\)</span> n’a pas de point fixe.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(T(x) - T(y) = (x - y)\bigl( 1 - \frac{1}{xy} \bigr)\)</span>, et <span class="math inline">\(0 \leq 1 - \frac{1}{xy} &lt; 1\)</span>. Mais <span class="math inline">\(T(x) = x\)</span> demande <span class="math inline">\(\frac1x = 0\)</span>. Le rapport s’approche de <span class="math inline">\(1\)</span> : aucun <span class="math inline">\(\beta &lt; 1\)</span> ne convient partout.</p>
+<div id="exr-cp-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.5 (Monter vers la réponse)</strong></span> <span class="math inline">\(T\)</span> garde l’ordre, et c’est une contraction. On part de <span class="math inline">\(v_0 \leq Tv_0\)</span>. Montrer que les corrections montent, et restent sous <span class="math inline">\(v^*\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(v_0 \leq v_1\)</span>. On applique <span class="math inline">\(T\)</span> : <span class="math inline">\(v_1 \leq v_2\)</span>, et ainsi de suite. La suite monte vers sa limite <span class="math inline">\(v^*\)</span>, donc elle reste dessous.</p>
+<div id="exr-cp-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.6 (Une cible qui bouge)</strong></span> Deux personnes corrigent : <span class="math inline">\(m_{t+1} = (1 - \lambda)\,m_t + \lambda\,\pi_t\)</span>, avec le même <span class="math inline">\(\pi_t\)</span> et <span class="math inline">\(0 &lt; \lambda \leq 1\)</span>. Montrer que leur écart après <span class="math inline">\(n\)</span> ans est <span class="math inline">\((1 - \lambda)^n\)</span> fois le premier.</p>
+</div>
+<p><strong>Solution.</strong> On soustrait les deux lignes : <span class="math inline">\(\lambda \pi_t\)</span> disparaît. L’écart est multiplié par <span class="math inline">\(1 - \lambda\)</span> chaque année.</p>
+<div id="exr-cp-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.7 (Un modèle un peu faux)</strong></span> <span class="math inline">\(T\)</span> et <span class="math inline">\(S\)</span> sont deux contractions de rapport <span class="math inline">\(\beta\)</span>, et <span class="math inline">\(d(Tv, Sv) \leq \varepsilon\)</span> pour tout <span class="math inline">\(v\)</span>. Montrer que leurs points fixes <span class="math inline">\(v^*\)</span> et <span class="math inline">\(w^*\)</span> sont à distance au plus <span class="math inline">\(\dfrac{\varepsilon}{1 - \beta}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(d(v^*, w^*) = d(Tv^*, Sw^*) \leq d(Tv^*, Tw^*) + d(Tw^*, Sw^*) \leq \beta\,d(v^*, w^*) + \varepsilon\)</span>. On regroupe.</p>
+<div id="exr-cp-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.8 (Les tours de Leontief)</strong></span> Pour produire, les branches s’achètent des biens : <span class="math inline">\(x = Ax + f\)</span>, où <span class="math inline">\(A\)</span> a des coefficients positifs ou nuls, et où la somme de chaque colonne est au plus <span class="math inline">\(a &lt; 1\)</span>. Montrer que <span class="math inline">\(T(x) = Ax + f\)</span> est une contraction, pour la distance <span class="math inline">\(\sum_i |x_i - y_i|\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\sum_i \bigl| \sum_j A_{ij} (x_j - y_j) \bigr| \leq \sum_j \bigl( \sum_i A_{ij} \bigr) |x_j - y_j| \leq a \sum_j |x_j - y_j|\)</span>. En partant de <span class="math inline">\(0\)</span>, on trouve <span class="math inline">\(f\)</span>, puis <span class="math inline">\(f + Af\)</span>, puis <span class="math inline">\(f + Af + A^2 f\)</span> : ce sont les tours de commandes.</p>
+<div id="exr-cp-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.9 (Deux solutions, dont une folle)</strong></span> <span class="math inline">\(F = 0\)</span>, <span class="math inline">\(\Gamma(x) = \{ x/\beta \}\)</span> et <span class="math inline">\(x &gt; 0\)</span>. L’exercice 4.9 a trouvé deux solutions de l’équation de Bellman : <span class="math inline">\(0\)</span> et <span class="math inline">\(v(x) = x\)</span>. Est-ce contraire au <a href="#thm-cp-blackwell" class="quarto-xref">théorème&nbsp;<span>5.2</span></a> ?</p>
+</div>
+<p><strong>Solution.</strong> Non. Le théorème promet une seule solution <strong>bornée</strong>. La seconde ne l’est pas.</p>
+</section>
+<section id="calculer" class="level3" data-number="5.10.2">
+<h3 data-number="5.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">5.10.2</span> Calculer</h3>
+<div id="exr-cp-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.10 (Le kiosque)</strong></span> Un kiosque rapporte <span class="math inline">\(15\)</span> par an, pour toujours. <span class="math inline">\(\beta = 0{,}8\)</span>. Combien vaut-il ? Corriger trois fois la devinette <span class="math inline">\(0\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(15/0{,}2 = 75\)</span>. Les corrections : <span class="math inline">\(15\)</span>, <span class="math inline">\(27\)</span>, <span class="math inline">\(36{,}6\)</span>.</p>
+<div id="exr-cp-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.11 (Attendre plus longtemps)</strong></span> On part avec une erreur de <span class="math inline">\(100\)</span>. Combien de corrections pour descendre à <span class="math inline">\(1\)</span>, avec <span class="math inline">\(\beta = 0{,}9\)</span> ? Et avec <span class="math inline">\(\beta = 0{,}99\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{\ln 100}{-\ln 0{,}9} = 43{,}7\)</span> : quarante-quatre. <span class="math inline">\(\frac{\ln 100}{-\ln 0{,}99} = 458{,}2\)</span> : quatre cent cinquante-neuf.</p>
+<div id="exr-cp-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.12 (Quand s’arrêter)</strong></span> <span class="math inline">\(\beta = 0{,}95\)</span>, et le dernier pas mesure <span class="math inline">\(2\)</span>. De combien peut-on se tromper ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{0{,}95}{0{,}05} \times 2 = 38\)</span>.</p>
+<div id="exr-cp-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.13 (La racine de deux)</strong></span> Corriger trois fois <span class="math inline">\(x_0 = 1\)</span> avec <span class="math inline">\(T(x) = \frac12 \bigl( x + \frac2x \bigr)\)</span>. Quel est le point fixe ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1{,}5\)</span>, puis <span class="math inline">\(1{,}4167\)</span>, puis <span class="math inline">\(1{,}41422\)</span>. <span class="math inline">\(x = \frac12 (x + \frac2x)\)</span> donne <span class="math inline">\(x^2 = 2\)</span>. Ici, l’erreur baisse bien plus vite que d’une part fixe.</p>
+<div id="exr-cp-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.14 (Cent partout)</strong></span> Corriger une fois la devinette <span class="math inline">\((100, 100, 100, 100)\)</span> pour le camion de Mourad.</p>
+</div>
+<p><strong>Solution.</strong> Garder : <span class="math inline">\(10 + 90 = 100\)</span>, <span class="math inline">\(20 + 90 = 110\)</span>, <span class="math inline">\(40 + 90 = 130\)</span>. Changer : <span class="math inline">\(70 + 90 = 160\)</span>. On trouve <span class="math inline">\((100, 110, 130, 160)\)</span>.</p>
+<div id="exr-cp-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.15 (Les prix de 2022 à 2024)</strong></span> Au début de 2022, le neveu attend <span class="math inline">\(5{,}1\,\%\)</span>. Les prix montent de <span class="math inline">\(9{,}3\,\%\)</span>, <span class="math inline">\(9{,}3\,\%\)</span>, puis <span class="math inline">\(4{,}0\,\%\)</span>. Il corrige de moitié. Qu’attend-il au début de 2025 ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(7{,}2\)</span>, puis <span class="math inline">\(8{,}25\)</span>, puis <span class="math inline">\(6{,}1\,\%\)</span>. Au début de 2024, il attend plus de <span class="math inline">\(8\,\%\)</span>, et les prix ne montent que de <span class="math inline">\(4\,\%\)</span>.</p>
+<div id="exr-cp-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.16 (Entre les deux)</strong></span> Les voisins partent de <span class="math inline">\(30\)</span> et de <span class="math inline">\(0\)</span>, et corrigent de <span class="math inline">\(20\,\%\)</span>. Quel est leur écart dix ans plus tard ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(30 \times 0{,}8^{10} = 3{,}2\)</span> points.</p>
+<div id="exr-cp-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.17 (Trois pages)</strong></span> La page <span class="math inline">\(A\)</span> cite <span class="math inline">\(B\)</span>. <span class="math inline">\(B\)</span> cite <span class="math inline">\(A\)</span> et <span class="math inline">\(C\)</span>. <span class="math inline">\(C\)</span> cite <span class="math inline">\(A\)</span>. Chaque page reçoit <span class="math inline">\(0{,}5\)</span>, plus la moitié de ce que les autres lui donnent. <span class="math inline">\(B\)</span> partage en deux. Trouver les trois notes.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(A = 0{,}5 + 0{,}5 \bigl( \frac B2 + C \bigr)\)</span>, <span class="math inline">\(B = 0{,}5 + 0{,}5\,A\)</span>, <span class="math inline">\(C = 0{,}5 + 0{,}5 \times \frac B2\)</span>. On trouve <span class="math inline">\(A = 1{,}15\)</span>, <span class="math inline">\(B = 1{,}08\)</span>, <span class="math inline">\(C = 0{,}77\)</span>. Leur somme est <span class="math inline">\(3\)</span>.</p>
+<div id="exr-cp-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.18 (Les tours d’une commande)</strong></span> Pour faire un dinar de pain, il faut acheter <span class="math inline">\(0{,}4\)</span> dinar à d’autres, qui achètent aussi <span class="math inline">\(0{,}4\)</span>, et ainsi de suite. Que produit-on en tout ? Et après trois tours d’achats ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{1}{0{,}6} = 1{,}67\)</span> dinar. Après trois tours : <span class="math inline">\(1 + 0{,}4 + 0{,}16 + 0{,}064 = 1{,}624\)</span>.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="5.10.3">
+<h3 data-number="5.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">5.10.3</span> Sujets d’examen</h3>
+<div id="exr-cp-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.19 (Sujet A : le four de Yamina)</strong></span> Un four est <strong>bon</strong> ou <strong>usé</strong>. Un bon four rapporte <span class="math inline">\(10\)</span>, et il est usé l’an prochain. Un four usé peut continuer : il rapporte <span class="math inline">\(4\)</span>, et reste usé. Ou l’on ferme un an pour le réparer : il rapporte <span class="math inline">\(0\)</span>, et l’an prochain il est bon. <span class="math inline">\(\beta = 0{,}5\)</span>.</p>
+<ol type="1">
+<li>Écrire la correction <span class="math inline">\(T(b, u)\)</span>. Vérifier les deux conditions de Blackwell.</li>
+<li>Corriger trois fois la devinette <span class="math inline">\((0, 0)\)</span>.</li>
+<li>Trouver le point fixe. Que fait Yamina quand le four est usé ?</li>
+<li>Comparer l’erreur de la troisième correction avec la borne du théorème de Banach.</li>
+<li><span class="math inline">\(\beta = 0{,}9\)</span>. Que fait-elle maintenant ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) <span class="math inline">\(T(b, u) = \bigl( 10 + 0{,}5 u,\ \max \{ 4 + 0{,}5 u,\ 0{,}5 b \} \bigr)\)</span>. Tout monte avec <span class="math inline">\(b\)</span> et <span class="math inline">\(u\)</span>. Un cadeau <span class="math inline">\(c\)</span> ajoute <span class="math inline">\(0{,}5 c\)</span>. (2) <span class="math inline">\((10, 4)\)</span>, <span class="math inline">\((12, 6)\)</span>, <span class="math inline">\((13, 7)\)</span>. (3) <span class="math inline">\(u = 4 + 0{,}5 u = 8\)</span> et <span class="math inline">\(b = 14\)</span>. Réparer donnerait <span class="math inline">\(7\)</span> : elle continue. (4) L’erreur est <span class="math inline">\(1\)</span>. Le dernier pas mesure <span class="math inline">\(1\)</span>, et <span class="math inline">\(\frac{0{,}5}{0{,}5} = 1\)</span> : la borne est <span class="math inline">\(1\)</span>. (5) Si elle répare, <span class="math inline">\(b = 10 + 0{,}81\,b\)</span>, donc <span class="math inline">\(b = 52{,}6\)</span> et <span class="math inline">\(u = 47{,}4\)</span>. Continuer un an donnerait <span class="math inline">\(4 + 42{,}6 = 46{,}6\)</span>. Elle <strong>répare</strong> : plus patiente, elle change de règle.</p>
+<div id="exr-cp-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.20 (Sujet B : commenter quatre phrases)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>« La dernière correction n’a presque rien changé : j’ai trouvé. »</li>
+<li>« Le théorème de Banach montre que les marchés trouvent toujours le bon prix. »</li>
+<li>« Deux experts partis de très loin sont maintenant d’accord. Ils ont donc raison. »</li>
+<li>« Un calcul qui part d’un nombre absurde ne peut pas donner un résultat sérieux. »</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) Il faut multiplier par <span class="math inline">\(\frac{\beta}{1 - \beta}\)</span>. Avec <span class="math inline">\(\beta = 0{,}99\)</span>, un pas de <span class="math inline">\(1\)</span> peut cacher une erreur de <span class="math inline">\(99\)</span>. (2) Il parle de corrections qui rapprochent. Rien ne dit qu’un marché en est une : au chapitre 1 de <em>Mathématiques du temps</em>, une correction trop forte éloigne. (3) Ils ont corrigé de la même façon, avec les mêmes données. Leur règle peut être mauvaise. (4) Si, quand la correction est une contraction.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-Banach1922" class="csl-entry" role="listitem">
+Banach, S. (1922). <span>Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales</span>. <em>Fundamenta Mathematicae</em>, <em>3</em>, 133‑181.
+</div>
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-Blackwell1965" class="csl-entry" role="listitem">
+Blackwell, D. (1965). <span>Discounted Dynamic Programming</span>. <em>Annals of Mathematical Statistics</em>, <em>36</em>(1), 226‑235. <a href="https://doi.org/10.1214/aoms/1177700285">https://doi.org/10.1214/aoms/1177700285</a>
+</div>
+<div id="ref-BrinPage1998" class="csl-entry" role="listitem">
+Brin, S., et Page, L. (1998). <span>The Anatomy of a Large-Scale Hypertextual Web Search Engine</span>. <em>Computer Networks and ISDN Systems</em>, <em>30</em>, 107‑117. <a href="https://research.google/pubs/pub334/">https://research.google/pubs/pub334/</a>
+</div>
+<div id="ref-ChenLiYannakakis2024" class="csl-entry" role="listitem">
+Chen, X., Li, Y., et Yannakakis, M. (2024). <em><span>Computing a Fixed Point of Contraction Maps in Polynomial Queries</span></em>. Congrès STOC 2024, Vancouver. <a href="https://eccc.weizmann.ac.il/report/2024/057/">https://eccc.weizmann.ac.il/report/2024/057/</a>
+</div>
+<div id="ref-ChenLiYannakakis2026" class="csl-entry" role="listitem">
+Chen, X., Li, Y., et Yannakakis, M. (2026). <em><span>Quadratic Speedup for Computing Contraction Fixed Points</span></em>. arXiv 2602.10296, février 2026. <a href="https://arxiv.org/abs/2602.10296">https://arxiv.org/abs/2602.10296</a>
+</div>
+<div id="ref-HPCwire2024" class="csl-entry" role="listitem">
+HPCwire. (2024). <em><span>Who is David Blackwell?</span></em> 19 mars 2024. <a href="https://www.hpcwire.com/aiwire/2024/03/19/who-is-david-blackwell/">https://www.hpcwire.com/aiwire/2024/03/19/who-is-david-blackwell/</a>
+</div>
+<div id="ref-MacTutorBlackwell" class="csl-entry" role="listitem">
+MacTutor. (2026). <em><span>David Harold Blackwell</span></em>. Université de St Andrews ; consulté en décembre 2026. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Blackwell/">https://mathshistory.st-andrews.ac.uk/Biographies/Blackwell/</a>
+</div>
+<div id="ref-Shapley1953" class="csl-entry" role="listitem">
+Shapley, L. S. (1953). <span>Stochastic Games</span>. <em>Proceedings of the National Academy of Sciences</em>, <em>39</em>(10), 1095‑1100. <a href="https://doi.org/10.1073/pnas.39.10.1095">https://doi.org/10.1073/pnas.39.10.1095</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

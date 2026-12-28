@@ -14,3 +14,7 @@
 `python3 verif_ch03.py` refait les nombres du chapitre 3 (demande numpy).
 
 `python3 verif_ch04.py` refait les nombres du chapitre 4 (demande numpy).
+
+- `algerie_prix_1970_2025.csv` : `prix`, hausse moyenne des prix à la consommation en Algérie, en % par an, 1970 à 2025 (Banque mondiale, FP.CPI.TOTL.ZG, reprise par agentdatahub.de).
+
+`python3 verif_ch05.py` refait les nombres du chapitre 5 (demande numpy).
