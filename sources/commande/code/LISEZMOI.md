@@ -7,3 +7,8 @@
 - `algerie_petrole_1998_2024.csv` : `production` de pétrole brut, condensats et liquides de gaz, en milliers de barils par jour (Statista, d'après l'Energy Institute) ; `brent` : prix moyen annuel du baril en dollars (EIA ; 2023 et 2024 arrondis au dollar).
 
 `python3 verif_ch02.py` refait les nombres du chapitre 2 (demande numpy).
+
+- `algerie_tresors_1998_2024.csv` : `production` et `brent` comme ci-dessus ; `reserves` de change hors or, fin d'année, en milliards de dollars, à partir de 2002 (Banque mondiale).
+- `algerie_epargne_ajustee_2005_2019.csv` : `epargne`, épargne nette ajustée, dégâts des poussières compris, en milliards de dollars (Banque mondiale, reprise par IndexMundi).
+
+`python3 verif_ch03.py` refait les nombres du chapitre 3 (demande numpy).
