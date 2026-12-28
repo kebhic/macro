@@ -3,3 +3,7 @@
 - `algerie_dollars_2013_2025.csv` : `exportations` de biens en milliards de dollars, douanes, reprises des bulletins de la PME (2017 provisoire ; vide après 2022) ; `reserves` de change hors or, fin d'année, en milliards de dollars (Banque mondiale, FI.RES.XGLD.CD).
 
 `python3 verif_ch01.py` refait les nombres du chapitre 1 (demande numpy).
+
+- `algerie_petrole_1998_2024.csv` : `production` de pétrole brut, condensats et liquides de gaz, en milliers de barils par jour (Statista, d'après l'Energy Institute) ; `brent` : prix moyen annuel du baril en dollars (EIA ; 2023 et 2024 arrondis au dollar).
+
+`python3 verif_ch02.py` refait les nombres du chapitre 2 (demande numpy).

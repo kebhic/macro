@@ -1,0 +1,909 @@
+# Le principe du maximum {#sec-pm}
+
+::: {.epigraphe}
+« Attendre n'est pas ne rien faire. C'est faire zéro, et savoir pourquoi. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : une semaine d'avance {#ouverture-pm .unnumbered}
+
+Cette fois, c'est la sœur de Sofiane qui se marie. Elle est organisée. Elle commande **sept** jours avant.
+
+« Quatre-vingt-dix gâteaux, comme pour ton frère, dit Yamina. Sept jours, c'est le luxe. »
+
+Lila sort son cahier. Elle a la formule. Elle calcule, puis elle s'arrête.
+
+« Elle dit de commencer par faire **moins vingt-deux** gâteaux par jour. Il faut en défaire, pendant deux jours. Et après, on les refait. »
+
+Le neveu rit. « Je veux bien les manger, si on m'en donne. »
+
+« On ne m'en donne pas, dit Yamina. J'en ai zéro. »
+
+Walid relit le calcul. Il est juste. Lila cherche l'erreur, et ne la trouve pas. « L'équation ne se trompe pas, dit-elle. Elle ne **sait** pas. Personne ne lui a dit qu'on ne peut pas descendre sous zéro. »
+
+> **Comment choisir un chemin quand il y a des murs ?**
+
+La réponse courte : on ne regarde plus la pente. On cherche, à chaque instant, le **meilleur geste permis**. Pour cela, il faut savoir ce que vaut un gâteau, à cet instant. Ce prix change chaque jour, et l'on peut le calculer. C'est le principe du maximum. Souvent, il dit de faire tout, ou de ne rien faire. À la fin, on regarde le robinet de pétrole de l'Algérie pendant vingt-sept ans, et l'on demande quand il aurait fallu le fermer.
+
+::: {.enonce titre="Le fil rouge"}
+**La commande.** $90$ gâteaux, à livrer dans $7$ jours. Yamina en a $0$.
+
+**Les coûts.** Comme au chapitre 1. Travailler à la vitesse $u$ coûte $u^2$ dinars par jour. Un gâteau déjà fait coûte $20$ dinars par jour d'attente.
+
+**Le mur.** $u \geq 0$. On ne défait pas un gâteau.
+
+Ces nombres sont **fictifs**. La @sec-pm-algerie emploie ceux de l'Algérie, de 1998 à 2024.
+:::
+
+**Ce que l'on sait déjà.** Le chapitre 1 a démontré l'équation d'Euler. Elle suppose que l'on peut pousser le chemin dans les **deux** sens. Contre un mur, on ne peut pousser que d'un côté.
+
+**Les moyens du chapitre.** Une dérivée, une intégrale, une équation différentielle simple, et le plus grand de plusieurs nombres.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-pm-carte donne le plan.
+
+::: {#fig-pm-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faCalendar\\[2pt]
+        \textbf{\ref*{sec-pm-semaine} La semaine}\\ attendre,\\ puis partir};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faTag\\[2pt]
+        \textbf{\ref*{sec-pm-prix} Le prix}\\ le meilleur\\ geste};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-pm-arrow} La preuve}\\ quand croire\\ le principe};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faEgg\\[2pt]
+        \textbf{\ref*{sec-pm-poules} Les poules}\\ tout,\\ puis rien};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faFaucet\\[2pt]
+        \textbf{\ref*{sec-pm-robinet} Le robinet}\\ quand ouvrir\\ une citerne};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-pm-algerie} L'Algérie}\\ le pétrole,\\ 1998–2024};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-pm-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-pm-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Des gâteaux de Yamina aux barils de l'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1950" lieu="Santa Monica"}
+Magnus Hestenes cherche comment un avion peut monter le plus vite possible. Il écrit presque tout le principe, dans un rapport que peu de gens lisent [@PeschPlail2012].
+:::
+
+::: {.jalon an="1956" lieu="Moscou"}
+Lev Pontriaguine, Vladimir Boltianski et Revaz Gamkrelidze l'énoncent, puis le démontrent. Ils ne connaissent pas le rapport américain [@PeschPlail2012].
+:::
+
+::: {.jalon an="1966" lieu="États-Unis"}
+Olvi Mangasarian dit quand le principe suffit : quand le problème est un bol [@Mangasarian1966].
+:::
+
+::: {.jalon an="1969" lieu="Harvard"}
+Robert Dorfman l'explique aux économistes sans presque aucune mathématique : tout est une histoire de **prix** [@Dorfman1969].
+:::
+
+::: {.jalon an="2018" lieu="Texas"}
+Trois économistes montrent qu'un puits de pétrole n'écoute pas le prix. Le mur, c'est la pression [@AndersonEtAl2018].
+:::
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Une semaine de trop {#sec-pm-semaine}
+
+### Contre le mur
+
+La formule du chapitre 1 donne $x(t) = 5t^2 + kt$, avec $245 + 7k = 90$. Donc $k = -22$. La vitesse est négative pendant plus de deux jours, et $x$ descend sous zéro. C'est interdit.
+
+Alors, que faire ? Le bon sens répond : **attendre**. Un gâteau du premier jour coûterait six nuits de garde. Mieux vaut commencer plus tard. Mais quand ? Et comment être sûr ?
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#prp-pm-attendre}
+## Attendre, puis accélérer
+
+Il faut livrer $B$ après $T$ jours. Travailler à la vitesse $u \geq 0$ coûte $a u^2$, et garder coûte $b$ par unité et par jour, avec $a, b > 0$. On pose
+$$\tau = 2 \sqrt{\frac{aB}{b}} .$$
+Si $T \geq \tau$, le meilleur plan est de ne rien faire jusqu'à $t_0 = T - \tau$, puis d'aller à la vitesse
+$$u(t) = \frac{b}{2a}\,(t - t_0) .$$
+Aucun autre plan ne fait aussi bien.
+:::
+
+::: {.proof}
+Le plan livre bien $B$ : $\frac{b}{4a} \tau^2 = B$. Soit $w \geq 0$ un **autre** plan qui livre $B$, et $v = w - u$. Alors $\int_0^T v = 0$. Une unité faite à l'instant $t$ attend $T - t$ jours : la garde coûte $\int b\,(T - t)\,u\,dt$. Donc
+$$C(w) - C(u) = \int_0^T \bigl[ 2a u + b\,(T - t) \bigr]\,v\,dt + a \int_0^T v^2\,dt .$$
+Le crochet dit ce que coûte **une unité de plus**, faite à l'instant $t$.
+
+**Après $t_0$**, il vaut $b\,(t - t_0) + b\,(T - t) = b\,\tau$ : le même nombre partout.
+
+**Avant $t_0$**, $u = 0$, et il vaut $b\,(T - t)$, qui est **plus grand** que $b\,\tau$. Mais là, $v = w \geq 0$.
+
+On retire $b \tau \int v = 0$. Il reste $\int_0^{t_0} b\,(t_0 - t)\,w\,dt + a \int v^2$, qui est positif dès que $v \neq 0$.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-pm-semaine}
+## Deux jours et dix-huit heures
+
+(Le fil rouge.) Quand Yamina commence-t-elle ? À quelle vitesse finit-elle ? Combien paie-t-elle ? Et avec le plan du neveu, le même travail chaque jour ?
+:::
+
+**Résolution.** $\tau = 2 \sqrt{90/20} = 4{,}24$ jours, donc $t_0 = 2{,}76$. Elle finit à $10 \times 4{,}24 = 42{,}4$ gâteaux par jour. Si $s$ compte les jours depuis $t_0$, elle paie $(10s)^2 + 20 \times 5s^2 = 200\,s^2$ par jour, donc $\frac{200}{3} \times 4{,}24^3 = 5\,091$ dinars. Le neveu : $12{,}9$ par jour, soit $1\,157$ de fatigue et $6\,300$ de garde. En tout, $7\,457$.
+
+**Résultat.** Elle dort près de trois jours, et paie un tiers de moins que lui. Avec trois jours, elle payait $5\,175$. Quatre jours de plus ne lui font gagner que $84$ dinars : au-delà de $\tau$, du temps en plus ne sert à **rien**.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-pm-semaine fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.45cm, y=0.042cm, font=\small]
+  \draw[axe] (0,0) -- (7.7,0) node[below, xshift=-1mm, yshift=-4mm] {jours}; \draw[axe] (0,-39) -- (0,101) node[right, xshift=1mm] {gâteaux déjà faits}; \foreach \y in {30,60,90} {\node[left] at (0,\y) {$\y$}; \draw[grisA!30] (0,\y) -- (7.2,\y);}
+  \fill[rougeA!10] (0,0) rectangle (7.2,-39); \node[rougeA!85!black] at (6.0,-26) {impossible}; \foreach \x in {1,...,7} {\draw (\x,1.2) -- (\x,-1.2); \node[below] at (\x,0) {$\x$};}
+  \draw[orangeA, line width=1.2pt] (0,0) -- (7,90); \draw[rougeA, dashed, line width=1.2pt, domain=0:7, samples=60] plot (\x,{5*\x*\x-22.143*\x});
+  \draw[bleuA, line width=2pt] (0,0) -- (2.757,0); \draw[bleuA, line width=2pt, domain=2.757:7, samples=50] plot (\x,{5*(\x-2.757)^2}); \fill[bleuA] (2.757,0) circle (2.6pt); \fill[bleuA] (7,90) circle (2.6pt);
+  \node[orangeA!85!black, anchor=south east] at (3.6,47) {le neveu}; \node[rougeA!85!black] at (2.4,-32) {Euler, sans le mur}; \node[bleuA, anchor=east] at (5.6,47) {Yamina};
+\end{tikzpicture}
+```
+
+Une semaine, trois chemins. L'équation d'Euler passe sous le sol. Le meilleur chemin longe le mur, puis le quitte.
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le prix d'un gâteau {#sec-pm-prix}
+
+### Un prix pour chaque instant
+
+Dans la preuve, tout tenait dans un nombre : ce que coûte **une unité de plus** à l'instant $t$. Donnons-lui un nom, et retournons la question. Combien Yamina paierait-elle, à l'instant $t$, pour recevoir un gâteau **déjà fait** ? C'est $p(t)$, le prix du stock.
+
+Avec ce prix, chaque instant devient une petite boutique. Le geste $u$ coûte quelque chose tout de suite. Mais il change le stock, et cela vaut $p$ par unité. On additionne les deux :
+$$H = \underbrace{\text{ce que je gagne maintenant}}_{L} \;+\; \underbrace{p \times \text{ce que j'ajoute au stock}}_{p\,f} .$$
+Ce nombre s'appelle le **hamiltonien**. Le principe dit : à chaque instant, choisis le geste qui rend $H$ le plus grand. Le **plus grand**, et non « là où la pente est nulle ». C'est toute la différence. Contre un mur, la pente n'est pas nulle.
+
+On écrit le problème ainsi. Le stock change selon $x' = f(t, x, u)$. Le geste $u(t)$ est choisi dans un ensemble $U$. On gagne $L(t, x, u)$ par unité de temps, et $\psi\bigl(x(T)\bigr)$ à la fin. (Un coût est un gain négatif.)
+
+::: {#thm-pm-principe}
+## Le principe du maximum
+
+On suppose que $L$, $f$ et leurs dérivées en $x$ sont continues, et que $\psi$ est dérivable. Le départ $x(0)$ est donné, l'arrivée est libre. Soit $u$ le meilleur choix, continu par morceaux, et $x$ son chemin. On pose
+$$H(t, x, u, p) = L(t, x, u) + p\,f(t, x, u) .$$
+Soit $p$ la solution de
+$$p'(t) = -\frac{\partial H}{\partial x} , \qquad p(T) = \psi'\bigl(x(T)\bigr) .$$
+Alors, à chaque instant où $u$ est continu, $u(t)$ rend $H$ le plus grand possible parmi **tous** les gestes de $U$.
+:::
+
+::: {.proof}
+**Une piqûre.** On ne pousse plus tout le chemin. On change le geste pendant un instant très court, de $\tau - \varepsilon$ à $\tau$, et l'on y met un geste $w$ de $U$. Il peut être très différent de $u$. Ailleurs, on ne touche à rien.
+
+**Tout de suite.** Le gain change de $\varepsilon\,\bigl[ L(w) - L(u) \bigr]$, et le stock de $\varepsilon\,y(\tau)$, avec $y(\tau) = f(w) - f(u)$. Tout est pris en $\tau$, à des termes plus petits que $\varepsilon$ près.
+
+**Ensuite.** L'écart de stock voyage. Comme $x' = f$, il suit $y' = f_x\,y$. Il change le gain de $\varepsilon\,\bigl[ \int_\tau^T L_x\,y\,dt + \psi'\bigl(x(T)\bigr)\,y(T) \bigr]$.
+
+**Le prix résume tout.** Avec $p' = -L_x - p f_x$, on a $(p\,y)' = p' y + p f_x y = -L_x\,y$. Donc
+$$p(T)\,y(T) - p(\tau)\,y(\tau) = -\int_\tau^T L_x\,y\,dt .$$
+Comme $p(T) = \psi'\bigl(x(T)\bigr)$, le crochet précédent vaut exactement $p(\tau)\,y(\tau)$.
+
+**Le compte.** En tout, le gain change de
+$$\varepsilon\,\bigl[ L(w) - L(u) + p\,f(w) - p\,f(u) \bigr] = \varepsilon\,\bigl[ H(w) - H(u) \bigr] ,$$
+à des termes plus petits près. Si $u$ est le meilleur, ce nombre n'est jamais positif : $H(w) \leq H(u)$.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-pm-libre}
+## Cent dinars pièce, et tout son temps
+
+La sœur de Sofiane paie $100$ dinars par gâteau, sans fixer le nombre. Yamina a sept jours. Écrire $H$. Trouver le prix $p(t)$, puis le meilleur geste. Quand commence-t-elle ? Combien de gâteaux ?
+:::
+
+**Résolution.** Elle gagne $L = -u^2 - 20\,x$, et $x' = u$. Donc $H = -u^2 - 20\,x + p\,u$. Le prix : $p' = 20$ et $p(7) = 100$, donc $p(t) = 100 - 20\,(7 - t)$. Le geste : $-u^2 + p u$ est le plus grand en $u = p/2$ si $p > 0$, et en $u = 0$ si $p \leq 0$. Le prix devient positif en $t = 2$. Ensuite, $u = 10\,(t - 2)$, et $x(7) = 5 \times 5^2 = 125$.
+
+**Résultat.** Pendant deux jours, $p$ est **négatif**. Un gâteau offert ce jour-là est un cadeau empoisonné : il faudra le garder plus cher qu'il ne vaut. Le meilleur geste est donc zéro. Et là, la dérivée de $H$ n'est pas nulle : elle vaut $p < 0$. On aimerait aller plus bas. Le mur l'interdit. L'équation d'Euler ne savait pas dire cela. Le mot « le plus grand » le dit tout seul.
+
+::: {.interpretation}
+**Trois phrases pour le principe.** Le **présent** : je choisis le geste qui rapporte le plus, en comptant ce qu'il laisse au stock. Le **futur** : tout ce que demain a besoin de savoir d'aujourd'hui tient dans un prix. Le **prix** : il baisse de ce que le stock rapporte pendant l'instant. Si garder coûte, il monte.
+
+Dorfman ajoute une image. Un chef d'entreprise n'a pas besoin de prévoir dix ans. Il lui suffit d'un bon prix pour ce qu'il laisse derrière lui, chaque soir. Trouver ce prix, voilà la difficulté.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Quand croire le principe {#sec-pm-arrow}
+
+### Encore le bol
+
+Le principe est, lui aussi, une condition **nécessaire**. Et il ne parle pas d'une arrivée imposée. Le résultat qui suit règle les deux questions d'un coup. On note $M(t, x)$ le plus grand $H$ possible, avec le prix du moment :
+$$M(t, x) = \max_{w \in U} H\bigl(t, x, w, p(t)\bigr) .$$
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#thm-pm-arrow}
+## Quand il suffit
+
+Soit $u$ un choix, $x$ son chemin, et $p$ un prix, tels que $u$ rend $H$ le plus grand à chaque instant, et $p' = -\partial H/\partial x$. On suppose que $M(t, x)$ est **concave** en $x$, pour chaque $t$. Alors $u$ est le meilleur choix :
+
+1. parmi tous ceux qui arrivent au même point $x(T)$ ;
+2. parmi **tous**, si de plus $p(T) = \psi'\bigl(x(T)\bigr)$ et si $\psi$ est concave.
+:::
+
+::: {.proof}
+**Une tangente.** À la date $t$, la fonction $M(t, \cdot)$ est concave. Elle a donc, au point $x$, une droite au-dessus d'elle, de pente $q$. Or $H(t, \cdot, u, p) \leq M(t, \cdot)$, avec égalité au point $x$. La même droite passe donc au-dessus de $H(t, \cdot, u, p)$, et la touche en $x$. Comme $H$ est dérivable, $q = \partial H/\partial x = -p'$.
+
+**Un autre choix.** Soit $w$ un autre choix, et $y$ son chemin. À chaque instant,
+$$L(y, w) + p\,y' \;\leq\; M(t, y) \;\leq\; M(t, x) - p'\,(y - x) = L(x, u) + p\,x' - p'\,(y - x) .$$
+On range : $L(y, w) - L(x, u) \leq -p\,(y' - x') - p'\,(y - x) = -\dfrac{d}{dt} \bigl[ p\,(y - x) \bigr]$.
+
+**On additionne.** De $0$ à $T$, avec le même départ, le gain de $w$ dépasse celui de $u$ d'au plus $-p(T)\,\bigl( y(T) - x(T) \bigr)$. Si l'arrivée est la même, c'est zéro. Si elle est libre, on ajoute $\psi\bigl(y(T)\bigr) - \psi\bigl(x(T)\bigr) \leq \psi'\bigl(x(T)\bigr)\,\bigl( y(T) - x(T) \bigr)$, et tout s'annule.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-pm-arrow}
+## Le prix d'un gâteau, jour après jour
+
+(Le fil rouge.) L'arrivée est imposée : $90$. Trouver le prix $p(t)$ qui va avec le plan de Yamina. Que vaut-il le premier matin ? le dernier soir ? Le @thm-pm-arrow s'applique-t-il ?
+:::
+
+**Résolution.** $p' = 20$, et l'on veut $p = 0$ quand elle commence : $p(t) = 20\,(t - 2{,}76)$. Au départ : $-55$. À la fin : $+85$. Le meilleur geste est $u = p/2 = 10\,(t - t_0)$ ensuite, et $0$ avant : c'est bien son plan. Enfin, $M = -20\,x + \frac14 \max(p, 0)^2$ est une droite en $x$, donc concave.
+
+**Résultat.** Le premier matin, on devrait **payer** Yamina $55$ dinars pour qu'elle accepte un gâteau tout fait. Le dernier soir, elle en donnerait $85$. Le mur, l'arrivée imposée et l'attente sont entrés dans un seul nombre. Et la preuve n'a demandé aucun calcul de pente.
+
+::: {.portrait nom="Lev Pontriaguine" dates="1908–1988" lieux="Moscou" initiales="LP" image="images/portraits/pontriaguine.jpg" index="Pontriaguine, Lev"}
+**Un accident.** Il a quatorze ans quand une explosion le rend aveugle. La famille est pauvre. Son père est employé, sa mère fait de la couture.
+
+**Sa mère.** Tatiana Andreïevna devient sa secrétaire. Elle lui lit les livres de mathématiques à voix haute. Elle apprend des langues étrangères pour lui lire les articles. Elle écrit les formules dans ses manuscrits.
+
+**Les formes, puis les avions.** Il entre à l'université de Moscou à dix-sept ans. Il devient l'un des grands de la topologie, la science des formes. En 1952, il change de sujet. Avec ses élèves, il cherche comment conduire au mieux ce qui bouge.
+
+**Le livre.** L'ouvrage de 1961, écrit à quatre, reçoit le prix Lénine en 1962. Le monde entier le lit en anglais la même année. Le nom de Hestenes, lui, restera longtemps dans un tiroir.
+
+::: {.plusloin}
+Voir @MacTutorPontryagin, @PontryaginEtAl1962 et @PeschPlail2012.
+:::
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Tout, puis rien {#sec-pm-poules}
+
+### Les œufs de Hocine
+
+Hocine a dix poules. Chaque mois, il choisit : **manger** les œufs, ou les laisser **couver**. Un œuf couvé devient une poule, qui pondra à son tour. Dans six mois, il part s'installer en ville. Il ne pourra pas emmener les poules.
+
+On compte la récolte en paniers. Une poule donne un panier par mois. Un panier mis à couver donne une demi-poule de plus. Soit $u$ la part mise à couver. Hocine veut manger le plus possible, en tout :
+$$\int_0^T (1 - u)\,x\,dt , \qquad x' = k\,u\,x , \qquad 0 \leq u \leq 1 .$$
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#prp-pm-poules}
+## Le jour où l'on change
+
+On part de $x_0 > 0$, et $k > 0$.
+
+1. Si $kT > 1$, le meilleur choix est de tout mettre à couver jusqu'à $T - \dfrac1k$, puis de tout manger. On mange en tout $\dfrac{x_0}{k}\,e^{kT - 1}$.
+2. Si $kT \leq 1$, on mange tout, dès le premier jour.
+:::
+
+::: {.proof}
+$H = (1 - u)\,x + p\,k\,u\,x = x\,\bigl[ 1 + u\,(pk - 1) \bigr]$. C'est une **droite** en $u$ : le plus grand est à un bout. On couve si $pk > 1$, on mange si $pk < 1$. Rien ne vaut plus rien après le départ : $p(T) = 0$.
+
+**À la fin.** On mange, $u = 0$, et $p' = -\partial H/\partial x = -1$ : $p(t) = T - t$. C'est cohérent tant que $k\,(T - t) \leq 1$, donc après $T - 1/k$.
+
+**Avant.** On couve, $u = 1$, et $p' = -k p$ : le prix était plus haut. On a donc $pk > 1$, et couver était le bon geste.
+
+**C'est le meilleur.** $M(t, x) = x \max(1, pk)$ est une droite en $x$ : le @thm-pm-arrow conclut. Le compte : $x_0\,e^{k (T - 1/k)}$ poules, qui donnent chacune un panier par mois pendant $1/k$ mois.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-pm-poules}
+## Quatre mois de faim
+
+Hocine : $x_0 = 10$, $k = 0{,}5$ et $T = 6$. Quand change-t-il ? Combien mange-t-il ? Et s'il mangeait tout, tout de suite ? Et s'il coupait chaque mois la poire en deux, $u = 0{,}5$ ?
+:::
+
+**Résolution.** Il change en $6 - 2 = 4$. Il a alors $10\,e^2 = 73{,}9$ poules, et mange $147{,}8$ paniers. Tout de suite : $10 \times 6 = 60$. Moitié-moitié : $x = 10\,e^{t/4}$, et $\int_0^6 \frac12 x\,dt = 20\,(e^{1{,}5} - 1) = 69{,}6$.
+
+**Résultat.** Le plan en deux morceaux donne **deux fois** plus que le compromis. Dans un problème « en droite », le milieu est presque toujours mauvais. Le prix décide : le premier jour, une poule vaut $p = 2\,e^2 = 14{,}8$ paniers. Le dernier, presque rien. On construit tant que construire vaut plus que manger.
+
+::: {.critique titre="Qui peut jeûner quatre mois ?"}
+**Le doute.** Personne ne vit ainsi. Hocine a faim **chaque** mois. Notre compte additionne les paniers comme si dix en un jour valaient un par jour pendant dix jours.
+
+**Le remède.** Si le plaisir de manger s'use, $u(c)$ est courbe, et non droit. Le hamiltonien n'est plus une droite, et le meilleur geste est au milieu. C'est la @prp-cv-impatience du chapitre 1. **Tout ou rien** vient des droites. La **douceur** vient des courbes.
+
+**Mais la nature ose.** Une colonie de guêpes ne vit qu'une saison. En 1976, Stephen Macevicz et George Oster font notre calcul pour elle : d'abord des ouvrières, seulement des ouvrières, puis d'un coup des reines [@MaceviczOster1976]. Plusieurs espèces font presque cela. D'autres mélangent les deux, et l'on cherche encore pourquoi.
+
+**Un pays.** « Se serrer la ceinture vingt ans pour bâtir l'industrie », puis en profiter : beaucoup de plans des années 1970 ressemblent à celui de Hocine. Le modèle dit ce que cela rapporte, si tout marche. Il ne dit pas qui a faim en attendant.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le robinet et la citerne {#sec-pm-robinet}
+
+### Quand ouvrir ?
+
+En été, Mourad vend l'eau de sa citerne. Le prix change chaque jour de marché. Il a une quantité donnée, et un tuyau étroit : il ne peut pas tout vendre le meilleur jour. Quels jours ouvrir le robinet ?
+
+::: {#prp-pm-robinet}
+## La règle du seuil
+
+On a un stock $S$. On vend $q(t)$, avec $0 \leq q \leq m$, au prix $\pi(t)$, et l'on doit vendre $S$ en tout, avec $S < mT$. Un plan qui, pour un certain nombre $\lambda$,
+
+- ouvre à fond quand $\pi(t) > \lambda$,
+- ferme quand $\pi(t) < \lambda$,
+
+est le meilleur de tous.
+:::
+
+::: {.proof}
+Soit $q$ ce plan, et $w$ un autre qui vend aussi $S$. Alors
+$$\int \pi\,(q - w)\,dt = \int (\pi - \lambda)\,(q - w)\,dt ,$$
+car $\int (q - w) = 0$. Si $\pi > \lambda$, alors $q = m \geq w$. Si $\pi < \lambda$, alors $q = 0 \leq w$. Le produit n'est jamais négatif.
+
+C'est aussi le principe du maximum : $H = \pi q - \lambda q$, où $\lambda$ est le prix de l'eau **dans** la citerne. Le stock ne rapporte rien et ne coûte rien. Son prix ne bouge donc pas.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-pm-robinet}
+## Dix jours de marché
+
+Le tuyau de Mourad laisse passer $10$ mètres cubes par jour. La citerne en contient $55$. Les prix, du premier au dixième jour : $4$, $7$, $3$, $9$, $6$, $5$, $8$, $2$, $6{,}5$, $10$. Quels jours vendre ? Que vaut $\lambda$ ? Comparer avec $5{,}5$ mètres cubes chaque jour.
+:::
+
+**Résolution.** On range les prix, du plus haut au plus bas : $10$, $9$, $8$, $7$, $6{,}5$, puis $6$. Cinq jours à fond font $50$. Il reste $5$ pour le jour à $6$. Donc $\lambda = 6$. Recette : $10 \times 40{,}5 + 5 \times 6 = 435$. Chaque jour la même quantité : $5{,}5 \times 60{,}5 = 333$.
+
+**Résultat.** Trente pour cent de plus, sans une goutte de plus. Et $\lambda = 6$ dit autre chose : un mètre cube de plus dans la citerne vaudrait $6$. Ni le prix du jour, ni le meilleur prix : celui du jour où l'on **hésite**.
+
+Si l'argent rapporte $r$, on remplace $\pi(t)$ par sa valeur d'aujourd'hui, $\pi(t)\,e^{-rt}$. La règle devient : ouvrir quand $\pi(t) > \lambda\,e^{rt}$. Le seuil **monte** au rythme de l'intérêt. Garder un baril sous terre est un placement. Il doit rapporter autant que la banque. C'est l'idée de Hotelling, en 1931.
+
+::: {.vivante titre="Un puits n'est pas un robinet"}
+**La question.** Si le pétrole vaut deux fois plus demain, un producteur devrait fermer aujourd'hui. Le fait-il ? Soren Anderson, Ryan Kellogg et Stephen Salant regardent les puits du Texas, de 1990 à 2007 [@AndersonEtAl2018].
+
+**Le constat.** Les puits qui existent déjà **n'écoutent pas** le prix. Ils coulent, et ils faiblissent, quoi qu'il arrive. Même en 1998, quand le baril ne valait presque rien.
+
+**Ce qui écoute.** Le **forage**. Quand le prix monte, on perce plus de puits, et louer une foreuse coûte plus cher.
+
+**Pourquoi.** Dans le sol, la pression pousse le pétrole. Elle fixe un maximum, et ce maximum baisse à mesure que l'on vide. Le producteur est presque toujours **contre le mur**. Comparez avec un tonneau : on choisit quand le percer, pas à quelle vitesse il coule.
+
+**La leçon.** Les auteurs n'ont pas jeté Hotelling. Ils ont changé le geste et le mur : on choisit combien de puits ouvrir, sous la limite de la pression. Le principe du maximum fait le reste.
+
+::: {.plusloin}
+Voir @AndersonEtAl2018.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Au maximum, la dérivée est nulle. »** Pas contre un mur. On cherche le plus grand, pas la pente nulle.
+
+**« Un prix est toujours positif. »** Le premier jour, un gâteau de plus vaut moins que rien.
+
+**« Le compromis est plus sage. »** Dans un problème en droite, il est presque toujours mauvais.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : vingt-sept ans de pétrole {#sec-pm-algerie}
+
+### Le robinet de l'Algérie
+
+De 1998 à 2024, l'Algérie a tiré du sol environ seize milliards de barils [@Statista2025]. Le prix a été de $13$ dollars, puis de $112$, puis de $42$. Le pays avait un stock, un tuyau, et des prix qui changent. C'est la citerne de Mourad, en grand.
+
+Posons la question naïvement. **Si l'on avait su les prix**, quand aurait-il fallu ouvrir, et quand fermer ? On garde le même total. On garde le même tuyau : le plus fort débit jamais atteint, $1\,992$ milliers de barils par jour en 2007. L'argent rapporte $5\,\%$. Et l'on vend tout au prix du Brent [@EIABrent].
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-pm-seuil}
+## Le prix d'un baril sous terre
+
+En vingt-sept ans, le pays a produit l'équivalent de $21{,}96$ années à fond. On range les prix, ramenés en dollars de 1998. Les plus bas sont ceux de $1998$ ($12{,}8$), $2020$ ($14{,}3$), $1999$ ($17{,}0$), $2016$ ($18{,}1$), $2002$ ($20{,}6$), puis $2001$ ($21{,}1$). Quelles années fermer ? Que vaut $\lambda$ ?
+:::
+
+**Résolution.** Il faut fermer $27 - 21{,}96 = 5{,}04$ années. On ferme les cinq premières : $1998$, $2020$, $1999$, $2016$ et $2002$. En 2001, on ferme deux semaines. On hésite donc en 2001, et $\lambda = 21{,}1$ dollars de 1998.
+
+**Résultat.** Un baril sous terre valait $21{,}1$ dollars en 1998. À $5\,\%$ par an, il fallait en demander $34{,}4$ en 2008, $50{,}9$ en 2016, et $75{,}1$ en 2024. Au-dessous, mieux valait attendre.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-pm-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.42cm, y=0.047cm, font=\small]
+  \foreach \t in {0,1,4,18,22} \fill[rougeA!14] ({\t-.5},0) rectangle ({\t+.5},118);
+  \draw[axe] (-.7,0) -- (27.4,0); \draw[axe] (-.7,0) -- (-.7,125) node[right, xshift=1mm] {dollars par baril}; \foreach \y in {25,50,75,100} {\draw[grisA!30] (-.7,\y) -- (26.8,\y); \node[left] at (-.7,\y) {$\y$};} \foreach \x/\a in {2/2000,7/2005,12/2010,17/2015,22/2020,26/2024} {\draw (\x,1) -- (\x,-1); \node[below] at (\x,0) {\a};}
+  \draw[orangeA, line width=1.8pt, domain=0:26, samples=50] plot (\x,{21.129*exp(.04879*\x)});
+  \draw[bleuA, line width=1.6pt] plot coordinates {(0,12.8) (1,17.9) (2,28.7) (3,24.5) (4,25.0) (5,28.9) (6,38.3) (7,54.6) (8,65.2) (9,72.4) (10,96.9) (11,61.7) (12,79.6) (13,111.3) (14,111.6) (15,108.6) (16,99.0) (17,52.3) (18,43.6) (19,54.1) (20,71.3) (21,64.3) (22,42.0) (23,70.9) (24,100.9) (25,82.0) (26,81.0)};
+  \node[bleuA, anchor=south] at (14,113) {le Brent}; \node[orangeA!85!black, anchor=north west] at (9.6,20) {le seuil : $+5\,\%$ par an}; \node[rougeA!85!black, anchor=south] at (4,60) {fermer};
+\end{tikzpicture}
+```
+
+Le prix du baril et le seuil, de 1998 à 2024. Bandes rouges : les années où il fallait fermer. Sources : @EIABrent ; calculs de l'auteur.
+
+:::
+
+```{=latex}
+\needspace{16\baselineskip}
+```
+
+### Et le vrai robinet ?
+
+| | 1998 | 2002 | 2008 | 2012 | 2016 | 2020 | 2022 |
+|:---------------------------|-----:|-----:|-----:|-----:|-----:|-----:|-----:|
+| Prix du baril, dollars | $12{,}8$ | $25{,}0$ | $96{,}9$ | $111{,}6$ | $43{,}6$ | $42{,}0$ | $100{,}9$ |
+| Seuil, dollars | $21{,}1$ | $25{,}7$ | $34{,}4$ | $41{,}8$ | $50{,}9$ | $61{,}8$ | $68{,}1$ |
+| La règle dit | fermer | fermer | ouvrir | ouvrir | fermer | fermer | ouvrir |
+| Produit, milliers par jour | $1\,461$ | $1\,653$ | $1\,951$ | $1\,537$ | $1\,577$ | $1\,332$ | $1\,443$ |
+
+: La règle et la réalité. Pétrole brut, condensats et liquides de gaz. Sources : @EIABrent, @Statista2025 et calculs de l'auteur {#tbl-pm-algerie tbl-colwidths="[30,10,10,10,10,10,10,10]"}
+
+Regardons 2012 et 2016. Le baril perd plus de la moitié de sa valeur. Et l'Algérie en produit un peu **plus**. Sur les vingt-sept années, la corrélation entre le prix et la quantité est de $-0{,}02$. Le robinet n'a pas suivi le prix. Pas du tout.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-pm-perte}
+## Combien cela a-t-il coûté ?
+
+En dollars de 1998, le pays a vendu pour $521$ milliards. Le plan qui connaît tous les prix rapporte $564$. Quelle est la perte ? Et si l'on ne peut jamais descendre sous $1\,000$ milliers de barils par jour, parce que le pays roule aussi, on trouve $553$. Quelle est la perte ?
+:::
+
+**Résolution.** $564/521 = 1{,}08$ : $8\,\%$. Puis $553/521 = 1{,}06$ : $6\,\%$.
+
+**Résultat.** C'est beaucoup d'argent, et ce n'est pas énorme. Pour un plan qui **devine** vingt-sept prix à l'avance, gagner $6$ à $8\,\%$ est peu. Un robinet presque aveugle a fait presque aussi bien. Pourquoi ? Parce que le seuil monte. Attendre un meilleur prix coûte $5\,\%$ par an, et les bonnes années viennent rarement assez vite.
+
+::: {.donnees titre="Pourquoi le robinet n'a pas suivi"}
+**La pression.** C'est la leçon du Texas. Un puits que l'on ferme ne se rouvre pas toujours aussi bien.
+
+**L'accord.** L'Algérie est membre de l'OPEP. Une partie de son débit se décide à Vienne, avec les autres.
+
+**Le budget.** Quand le baril tombe, l'État a **plus** besoin de vendre, et non moins. Fermer en 2016 aurait vidé le coffre du chapitre 1 encore plus vite.
+
+**Le brouillard.** En 2002, personne ne savait que le baril vaudrait $97$ dollars en 2008. La règle du seuil demande $\lambda$, et $\lambda$ dépend de **tout** l'avenir.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-pm-garder}
+## Faut-il garder un baril ?
+
+En 2024, le baril vaut $81$ dollars. L'argent rapporte $5\,\%$. À quel prix faudrait-il le vendre en 2034 pour ne pas regretter d'avoir attendu ? Et si l'argent rapporte $2\,\%$ ?
+:::
+
+**Résolution.** $81 \times 1{,}05^{10} = 132$ dollars. Avec $2\,\%$ : $81 \times 1{,}02^{10} = 99$ dollars.
+
+**Résultat.** Celui qui pense que le baril dépassera $132$ dollars en 2034 doit fermer le robinet. Celui qui pense que le monde aura moins besoin de pétrole doit l'ouvrir en grand, tout de suite. Le même calcul donne deux conseils opposés. Tout est dans la prévision, et dans l'intérêt.
+
+**Prudence.** Le total et le débit maximal sont ceux que l'on a observés : un autre chemin aurait changé les deux. Le débit de 2007 ne pouvait sans doute pas durer vingt-deux ans. La série compte aussi les condensats et les liquides de gaz, que l'on ne vend pas exactement au prix du Brent. Elle vient d'un site qui reprend l'Energy Institute. Les coûts sont oubliés. Ce calcul ne dit pas ce que l'Algérie **aurait dû** faire. Il mesure ce que valait l'information qu'elle n'avait pas.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-pm-code}
+
+Le premier code part du plan du neveu et déplace un demi-gâteau à la fois, tant que l'on y gagne. Le deuxième laisse Hocine choisir, mois après mois, en partant de la fin. Le troisième range les années de pétrole. Aucun n'emploie de formule.
+
+### En R
+
+```{r}
+#| label: pm-semaine-r
+# sept jours ; on déplace un demi-gâteau tant que l'on y gagne
+nuits <- 6:0
+cout <- function(u) sum(u^2) + 20 * sum(nuits * u)
+u <- c(rep(13, 6), 12)
+repeat {
+  mieux <- NULL; c0 <- cout(u)
+  for (i in 1:7) for (j in 1:7) if (i != j && u[i] >= 0.5) {
+    v <- u; v[i] <- v[i] - 0.5; v[j] <- v[j] + 0.5
+    if (cout(v) < c0 - 1e-9) { c0 <- cout(v); mieux <- v }
+  }
+  if (is.null(mieux)) break
+  u <- mieux
+}
+u
+c(neveu = cout(rep(90 / 7, 7)), meilleur = cout(u))
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: pm-poules-r
+# Hocine : 6 mois en 6 000 pas. Une poule vaut V ; on part de la fin.
+k <- 0.5; d <- 0.001; V <- 0; choix <- numeric(6000)
+parts <- c(0, 0.25, 0.5, 0.75, 1)          # ce que l'on met à couver
+for (t in 6000:1) {
+  gain <- (1 - parts) * d + (1 + k * parts * d) * V
+  choix[t] <- parts[which.max(gain)]; V <- max(gain)
+}
+table(choix)                               # jamais de compromis
+c(change = sum(choix) * d, mange = round(10 * V, 1))
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: pm-algerie-python
+import csv
+A = {int(r["annee"]): r for r in
+     csv.DictReader(open("../code/algerie_petrole_1998_2024.csv"))}
+prix = {t: float(A[t]["brent"]) for t in A}
+q = {t: float(A[t]["production"]) for t in A}
+
+def plan(r=0.05, bas=0):
+    v = {t: prix[t] / (1 + r) ** (t - 1998) for t in A}
+    haut = max(q.values())
+    reste = sum(q.values()) - bas * len(A)
+    x = {t: bas for t in A}
+    for t in sorted(A, key=lambda t: -v[t]):   # le meilleur prix d'abord
+        x[t] += min(haut - bas, reste)
+        reste -= x[t] - bas
+        if reste <= 0: break
+    gagne = lambda z: sum(v[t] * z[t] for t in A) * 0.365 / 1000
+    return v[t], x, gagne(q), gagne(x)
+
+lam, x, reel, mieux = plan()
+print("seuil de 1998", round(lam, 1),
+      "; fermer :", [t for t in A if x[t] == 0])
+for t in (2002, 2008, 2016, 2024):
+    print("seuil", t, round(lam * 1.05 ** (t - 1998), 1))
+print("milliards :", round(reel), round(mieux), round(plan(bas=1000)[3]))
+
+# le robinet suit-il le prix ?
+n = len(A); mp = sum(prix.values()) / n; mq = sum(q.values()) / n
+c = sum((prix[t] - mp) * (q[t] - mq) for t in A)
+s = (sum((prix[t] - mp) ** 2 for t in A)
+     * sum((q[t] - mq) ** 2 for t in A)) ** 0.5
+print("corrélation", round(c / s, 2))
+```
+
+**Lecture.** En jours entiers, R trouve $0$, $0$, $0$, puis $7{,}5$, $17{,}5$, $27{,}5$ et $37{,}5$. Yamina attend trois jours, puis fait dix gâteaux de plus chaque jour, comme au chapitre 1. Hocine ne choisit **jamais** un compromis : quatre mois à tout couver, deux mois à tout manger. Python ferme le robinet cinq années, et confirme que le vrai n'a pas suivi le prix.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-pm-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:-------------------------|:-----------------------------|:--------------------|:---------------|
+| Quand commencer ? | $2\sqrt{aB/b}$ jours avant la fin | du temps devant soi | @prp-pm-attendre |
+| Quel geste ? | celui qui rend $H$ le plus grand | $p' = -H_x$ | @thm-pm-principe |
+| Est-ce le meilleur ? | oui | $M$ concave en $x$ | @thm-pm-arrow |
+| Bâtir ou manger ? | tout bâtir, puis tout manger | plaisir en droite | @prp-pm-poules |
+| Quand vendre ? | quand le prix dépasse $\lambda$ | avenir connu | @prp-pm-robinet |
+
+: Les résultats du chapitre et leurs conditions {#tbl-pm-synthese tbl-colwidths="[24,32,26,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Contre un mur, la pente n'est pas nulle. On cherche le plus grand, pas la pente nulle.
+- Tout l'avenir tient dans un prix, $p$. Le geste d'aujourd'hui se choisit avec lui.
+- Un prix peut être négatif : il y a des cadeaux qui coûtent.
+- Dans un problème en droite, c'est tout ou rien. La douceur vient des courbes.
+- Le robinet de l'Algérie n'a pas suivi le prix du baril. Deviner tous les prix n'aurait rapporté que $6$ à $8\,\%$ de plus.
+:::
+
+**Retour au problème.** Le premier matin, le neveu passe la tête par la porte. Le four est froid.
+
+« Tu ne fais rien ? »
+
+« Je fais zéro, dit Yamina. Ce n'est pas pareil. »
+
+Le deuxième matin aussi. Le troisième jour, dans l'après-midi, elle met son tablier.
+
+« Pourquoi maintenant ? »
+
+« Parce que maintenant, si on m'offrait un gâteau, je dirais merci. »
+
+Le soir du mariage, il y en a quatre-vingt-dix. Hocine arrive avec un panier vide, et maigre. « J'ai soixante-quatorze poules », dit-il, très fier.
+
+« Et quand est-ce que tu pars ? » demande Lila.
+
+« Je ne pars plus. »
+
+Lila ouvre son cahier. Sans dernier jour, elle ne sait plus par où commencer.
+
+**Ce qui n'est pas établi.** Le @thm-pm-principe suppose qu'un meilleur choix existe, et que l'arrivée est libre. Le principe reste vrai quand elle est imposée, mais la preuve est plus longue ; nous avons pris l'autre porte, le @thm-pm-arrow. Il y a aussi des murs que l'on n'a pas touchés : ceux qui portent sur le **stock**, comme une citerne qui déborde. Et tout ce chapitre a un dernier jour. Que devient $p(T) = 0$ quand il n'y a pas de $T$ ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-pm-questions}
+
+1. Pourquoi l'équation d'Euler dit-elle à Yamina de défaire des gâteaux ?
+2. Que mesure $p(t)$ ? Pourquoi est-il négatif le premier jour ?
+3. Pourquoi une « piqûre » marche-t-elle là où une petite poussée échoue ?
+4. Dans quels problèmes le meilleur geste est-il « tout ou rien » ?
+5. Pourquoi le seuil du pétrole monte-t-il avec le temps ?
+6. Un ministre dit : « Le baril est bas, vendons plus pour compenser. » Que dit la règle ? Que dit la vie ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Elle suppose que l'on peut pousser dans les deux sens. Elle ne voit pas le mur.
+2. Ce que vaut une unité de plus dans le stock. Le premier jour, la garde coûterait plus que le gâteau.
+3. La piqûre essaie n'importe quel geste permis, même loin. La poussée n'essaie que les voisins.
+4. Quand le gain et le stock changent en ligne droite avec le geste.
+5. Un baril gardé doit rapporter autant que l'argent placé.
+6. La règle dit d'attendre. La vie dit que les salaires tombent chaque mois.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-pm-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-pm-t1}
+## Le prix est bien un prix
+
+Soit $V(t, x)$ le plus grand gain possible à partir de la date $t$ et du stock $x$. On le suppose dérivable en $x$. Montrer que $V_x = p(t)$ le long du meilleur chemin.
+:::
+
+**Solution.** On ajoute $\delta$ au stock, et l'on garde les mêmes gestes. D'après la preuve du @thm-pm-principe, le gain change de $p(t)\,\delta$, à des termes plus petits près. Le meilleur choix fait au moins aussi bien : $V(t, x + \delta) \geq V(t, x) + p\,\delta + \dots$ C'est vrai pour $\delta > 0$ et pour $\delta < 0$. Les deux ensemble donnent $V_x = p$.
+
+::: {#exr-pm-t2}
+## Un nombre qui ne bouge pas
+
+On suppose que $L$ et $f$ ne dépendent pas de $t$. Montrer que $H$ est constant tant que $u$ est à l'intérieur de $U$, ou immobile. Vérifier sur la semaine de Yamina.
+:::
+
+**Solution.** $\frac{dH}{dt} = H_x x' + H_p p' + H_u u' = H_x f - f H_x + H_u u'$. À l'intérieur, $H_u = 0$. Immobile, $u' = 0$. Pour Yamina, avant $t_0$ : $H = 0$. Après, avec $s = t - t_0$ : $-100 s^2 - 100 s^2 + 200 s^2 = 0$. On retrouve l'exercice 1.2.
+
+::: {#exr-pm-t3}
+## Retrouver Euler
+
+On prend $x' = u$, sans aucun mur, et $L = -F(t, x, u)$. Montrer que le principe redonne l'équation d'Euler.
+:::
+
+**Solution.** $H = -F + p u$. Le plus grand est là où $p = F_u$. Et $p' = -H_x = F_x$. Donc $F_x = \frac{d}{dt} F_u$.
+
+::: {#exr-pm-t4}
+## Le prix du dernier gâteau
+
+Dans la @prp-pm-attendre, montrer que le meilleur plan coûte $C(B) = \frac43 \sqrt{ab}\,B^{3/2}$. Vérifier que $C'(B) = p(T)$.
+:::
+
+**Solution.** Avec $s = t - t_0$, on paie $a \bigl( \frac{b s}{2a} \bigr)^2 + b\,\frac{b s^2}{4a} = \frac{b^2 s^2}{2a}$ par jour, donc $C = \frac{b^2 \tau^3}{6a} = \frac43 \sqrt{ab}\,B^{3/2}$. $C'(B) = 2 \sqrt{abB}$, et $p(T) = b\,\tau = 2 \sqrt{abB}$.
+
+::: {#exr-pm-t5}
+## Des poules qui meurent
+
+Une part $\delta < k$ des poules meurt chaque mois : $x' = (k u - \delta)\,x$. Montrer que Hocine change quand il reste $-\dfrac{\ln (1 - \delta/k)}{\delta}$ mois.
+:::
+
+**Solution.** À la fin, $u = 0$ et $p' = -1 + \delta p$, avec $p(T) = 0$ : $p = \dfrac{1 - e^{-\delta (T - t)}}{\delta}$. On change quand $p = 1/k$. Si $\delta$ est petit, on retrouve $1/k$. Des poules fragiles : on arrête de bâtir **plus tôt**.
+
+::: {#exr-pm-t6}
+## Un prix qui monte vite
+
+Le prix du pétrole monte au rythme $g$, et l'argent rapporte $r$. Le tuyau est limité. Que faire si $g < r$ ? si $g > r$ ?
+:::
+
+**Solution.** En dollars d'aujourd'hui, le prix suit $e^{(g - r)t}$. Si $g < r$, il baisse : on vend au plus vite, à fond, dès le début. Si $g > r$, il monte : on attend, et l'on vend à fond à la fin.
+
+::: {#exr-pm-t7}
+## Un four trop petit
+
+Le four de Yamina ne peut pas dépasser $\bar{u}$ gâteaux par jour. Montrer que le meilleur plan est $u = \min \bigl( \frac{b}{2a} (t - t_1),\ \bar{u} \bigr)$, avec un départ $t_1$ plus tôt que $t_0$, s'il reste assez de temps.
+:::
+
+**Solution.** $H = -a u^2 - b x + p u$ et $p = b\,(t - t_1)$. Le plus grand sur $[0, \bar{u}]$ est $p/2a$, coupé à $\bar{u}$. $M$ est encore une droite en $x$ : le plan est le meilleur. Coupé, il livre moins que $\frac{b}{4a} (T - t_1)^2$ : il faut donc partir avant $t_0$.
+
+::: {#exr-pm-t8}
+## Un hamiltonien qui n'est pas un bol
+
+Montrer que le $H$ de Hocine n'est pas concave en $(x, u)$ ensemble, mais que $M$ l'est en $x$. Que nous apprend cet exemple ?
+:::
+
+**Solution.** $H = x + (pk - 1)\,u x$. Le produit $u x$ monte dans une direction et descend dans l'autre : ce n'est pas un bol, dès que $pk \neq 1$. Mais $M = x \max(1, pk)$ est une droite. Regarder le problème **après** avoir choisi le geste demande moins. C'est l'idée d'Arrow.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-pm-t9}
+## Le seuil est unique
+
+Dans la @prp-pm-robinet, on suppose que le prix prend des valeurs toutes différentes, un nombre fini de jours. Montrer qu'un seul plan est le meilleur.
+:::
+
+**Solution.** Si un autre plan $w$ rapporte autant, $\sum (\pi - \lambda)(q - w) = 0$, avec des termes tous positifs ou nuls. Donc $w = q$ chaque jour où $\pi \neq \lambda$. Il reste au plus un jour, et le total $S$ le fixe.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-pm-n1}
+## Cinq jours
+
+$90$ gâteaux en cinq jours, avec les coûts du fil rouge. Quand commencer ?
+:::
+
+**Solution.** $\tau = 4{,}24$ ne change pas : on commence après $0{,}76$ jour.
+
+::: {#exr-pm-n2}
+## Quarante gâteaux
+
+$B = 40$ et $T = 7$. Quand commencer ? À quelle vitesse finir ? Quel coût ?
+:::
+
+**Solution.** $\tau = 2 \sqrt{2} = 2{,}83$, donc $t_0 = 4{,}17$. On finit à $28{,}3$ par jour. Coût : $\frac43 \sqrt{20} \times 40^{1{,}5} = 1\,508$.
+
+::: {#exr-pm-n3}
+## Soixante dinars pièce
+
+L'arrivée est libre, le prix est de $60$, et $T = 7$. Combien de gâteaux ?
+:::
+
+**Solution.** $p = 60 - 20\,(7 - t)$ devient positif en $t = 4$. $x(7) = 5 \times 3^2 = 45$.
+
+::: {#exr-pm-n4}
+## Des poules plus lentes
+
+$x_0 = 5$, $k = 0{,}4$, $T = 10$. Quand changer ? Combien mange-t-on ?
+:::
+
+**Solution.** En $10 - 2{,}5 = 7{,}5$. Puis $\frac{5}{0{,}4}\,e^3 = 251$ paniers, contre $50$ en mangeant tout.
+
+::: {#exr-pm-n5}
+## Trop tard pour bâtir
+
+$k = 0{,}1$ et $T = 8$. Que faire ?
+:::
+
+**Solution.** $kT = 0{,}8 < 1$ : tout manger dès le premier jour, soit $8 x_0$.
+
+::: {#exr-pm-n6}
+## Cinq jours de marché
+
+Prix : $5$, $9$, $4$, $7$, $6$. Tuyau de $10$, stock de $25$. Quel plan ? Quelle recette ?
+:::
+
+**Solution.** À fond aux prix $9$ et $7$, puis $5$ au prix $6$ : $90 + 70 + 30 = 190$. Et $\lambda = 6$.
+
+::: {#exr-pm-n7}
+## Une citerne un peu plus grande
+
+Même question avec $33$ mètres cubes. Que devient $\lambda$ ?
+:::
+
+**Solution.** $9$, $7$ et $6$ à fond, puis $3$ au prix $5$ : $90 + 70 + 60 + 15 = 235$. $\lambda = 5$ : plus on en a, moins le dernier vaut.
+
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-pm-n8}
+## L'année 2010
+
+Le Brent est à $79{,}6$ dollars. Calculer le seuil, à partir de $21{,}1$ en 1998 et de $5\,\%$ par an. Ouvrir ou fermer ?
+:::
+
+**Solution.** $21{,}1 \times 1{,}05^{12} = 38$ dollars. Il faut ouvrir.
+
+::: {#exr-pm-n9}
+## Un baril de 2025
+
+Le baril vaut $69$ dollars en 2025. À quel prix faut-il le vendre en 2035 pour ne rien perdre, si l'argent rapporte $5\,\%$ ?
+:::
+
+**Solution.** $69 \times 1{,}63 = 112$ dollars.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-pm-s1}
+## Sujet A : bâtir ou consommer
+
+Un pays a un capital $x_0 = 100$. Chaque unité produit $1$ par an. La part $u$ de la production va aux machines, et $x' = 0{,}25\,u\,x$. Le reste est consommé. Le plan dure $10$ ans, et l'on additionne la consommation.
+
+1. Écrire $H$, puis l'équation du prix et sa valeur à la fin.
+2. Quand le pays arrête-t-il de bâtir ? Combien consomme-t-il en tout ?
+3. Comparer avec un pays qui consomme tout dès le début.
+4. Et si le plan ne dure que $3$ ans ?
+5. Pourquoi aucun pays ne suit-il ce plan ?
+:::
+
+**Solution.** (1) $H = x\,[1 + u\,(0{,}25\,p - 1)]$, $p' = -[1 + u\,(0{,}25\,p - 1)]$, $p(10) = 0$. (2) En $10 - 4 = 6$. $400 \times e^{1{,}5} = 1\,793$. (3) $1\,000$. (4) $0{,}25 \times 3 < 1$ : tout consommer. (5) On ne vit pas six ans sans rien consommer. Le plaisir s'use : il est courbe. Et après dix ans, le monde continue.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#exr-pm-s2}
+## Sujet B : commenter quatre phrases
+
+1. « Au maximum, la dérivée est nulle. »
+2. « L'Algérie a eu tort de vendre en 2016. »
+3. « Un stock a toujours de la valeur. »
+4. « Il faut garder du pétrole pour nos enfants. »
+:::
+
+**Solution.** (1) Seulement loin des murs. (2) La règle du seuil dit de fermer, mais avec des prix que personne ne connaissait. Et l'État avait besoin d'argent. (3) Le premier jour, un gâteau de plus coûte $55$ dinars à Yamina. (4) Un baril gardé est un placement. Il aide nos enfants si son prix monte plus vite que ce que rapporterait l'argent bien placé. Si l'argent est mal placé, ou mangé, le baril gagne.
