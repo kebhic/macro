@@ -12,3 +12,8 @@
 - `algerie_vagues_2000_2019.csv` : `production` (PIB), `consommation` des ménages et `investissement` (FBCF), en milliards de dollars constants de 2015 (NY.GDP.MKTP.KD, NE.CON.PRVT.KD, NE.GDI.FTOT.KD) ; `revenu`, consommation divisée par sa part dans le PIB (NE.CON.PRVT.ZS), c'est-à-dire le PIB au prix de la consommation ; `baril`, prix moyen du Brent en dollars (EIA).
 
 `python3 verif_ch03.py` refait les nombres du chapitre 3 (demande numpy).
+
+- `algerie_prix_alger_2015_2024.csv` : indices des prix d'Alger, moyennes annuelles, base 100 en 2001 : `ensemble`, produits agricoles `frais`, produits alimentaires `industriels`, biens `manufactures`, `services`, et quatre postes, `pain` (pain et céréales), `electricite` (et gaz), `transports`, `postes` (et télécommunications). ONS, Collections statistiques n° 242, 2025, repris par twala.info.
+- `algerie_ipc_mensuel_2015_2024.csv` : indices nationaux par mois, huit groupes et l'ensemble, base 100 en 2001. Même source.
+
+`python3 verif_ch04.py` refait les nombres du chapitre 4 (demande numpy).

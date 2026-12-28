@@ -47,6 +47,15 @@ for _ in range(300):
     V = H @ suite(z)[100:]; S.append(np.r_[V.std(0, ddof=1), np.corrcoef(V.T)[0, 1:], np.corrcoef(V.T)[1, 2]])
 S = np.mean(S, 0); print("modèle :", S.round(2))
 for x, y, d in zip(S, (1.30, .42, 4.31, .63, .90, .99, .98, .84), (.05, .02, .15, .02, .01, .01, .01, .02)): assert abs(x - y) <= d, (x, y)
+# le modèle, compté en années, vingt ans à la fois
+g = np.random.default_rng(1); S = []
+for _ in range(1000):
+    z = np.zeros(180); e = g.normal(0, .7, 180)
+    for t in range(1, 180): z[t] = .95 * z[t - 1] + e[t]
+    a = suite(z)[100:].reshape(20, 4, 4).mean(1); V = np.column_stack([vagues(a[:, j], 100) for j in range(3)])
+    r = np.corrcoef(V.T); d = V.std(0); S.append((d[2] / d[0], d[1] / d[0], r[0, 1], r[0, 2], r[1, 2]))
+S = np.array(S); print("en années :", S.mean(0).round(2), "; un sur dix sous", np.percentile(S[:, 2], 10).round(2))
+for x, y, d in zip(S.mean(0), (3.2, .4, .84, .97, .69), (.05, .05, .01, .01, .01)): assert abs(x - y) <= d + .005, (x, y)
 # Algérie
 R = list(csv.DictReader(open("algerie_vagues_2000_2019.csv"))); X = {c: np.array([float(r[c]) for r in R]) for c in R[0]}
 P = {s: {c: 100 * vagues(np.log(x), s) for c, x in X.items() if c != "annee"} for s in (100, 6.25)}
