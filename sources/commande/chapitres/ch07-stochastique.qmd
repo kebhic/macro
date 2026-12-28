@@ -1,0 +1,856 @@
+# Cas stochastique {#sec-cs}
+
+::: {.epigraphe}
+« On ne choisit pas le dé. On choisit ce que l'on fait quand il est tombé. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : et s'il ne pleut pas ? {#ouverture-cs .unnumbered}
+
+La pièce tourne encore sur la table. Da Arezki la regarde.
+
+« Pile, il pleut, dit Walid. Avec quatre sacs, tu récoltes trente. Face, il ne pleut pas. Tu récoltes dix. »
+
+« En moyenne, vingt, dit Amine. C'est ce que mon ordinateur avait mis. »
+
+« On ne mange pas une moyenne », répond le vieux.
+
+Lila relit son cahier. Le camion, l'épicerie, le blé. « Partout, dit-elle, j'ai écrit : la valeur de demain. Mais demain, il y en a **deux**. »
+
+« Alors écris les deux », dit Walid.
+
+> **Comment décider quand demain est un coup de dé ?**
+
+La réponse courte : on remplace la valeur de demain par sa **moyenne**, et l'on décide après avoir vu le dé. Presque tout le livre survit : l'équation, la contraction, la règle. Trois choses sont nouvelles. On garde un peu plus, par peur. On attend parfois, pour en savoir plus. Et l'on dépend d'un dé que l'on connaît mal. À la fin, on donne à un ministre algérien trente-cinq ans de prix du pétrole, et on lui demande combien dépenser.
+
+::: {.enonce titre="Le fil rouge"}
+**Le champ.** Avec $k$ sacs semés, on récolte $z \times 10 \sqrt k$. S'il pleut, $z = 1{,}5$. Sinon, $z = 0{,}5$. Une chance sur deux, chaque année. Le plaisir est $\ln c$, et $\beta = 0{,}9$.
+
+**Le magasin.** Karim peut ouvrir un second magasin, pour $90$.
+
+Ces nombres sont **fictifs**. La @sec-cs-algerie emploie les prix du pétrole, de 1990 à 2024.
+:::
+
+**Ce que l'on sait déjà.** Les chapitres 4 à 6 : l'équation de Bellman, la contraction, la règle.
+
+**Les moyens du chapitre.** La moyenne, notée $\mathbb{E}$, et le dessin d'une courbe qui se creuse.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-cs-carte donne le plan.
+
+::: {#fig-cs-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faDice\\[2pt]
+        \textbf{\ref*{sec-cs-de} Le dé}\\ Bellman,\\ en moyenne};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faCloudRain\\[2pt]
+        \textbf{\ref*{sec-cs-pluie} La pluie}\\ la règle\\ qui résiste};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faUmbrella\\[2pt]
+        \textbf{\ref*{sec-cs-peur} La peur}\\ garder\\ un peu plus};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faHourglassHalf\\[2pt]
+        \textbf{\ref*{sec-cs-attendre} Attendre}\\ ce que vaut\\ une année};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faRandom\\[2pt]
+        \textbf{\ref*{sec-cs-hasard} Le hasard}\\ Euler,\\ en moyenne};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-cs-algerie} L'Algérie}\\ le ministre\\ qui a peur};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-cs-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-cs-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. D'une pièce qui tourne au prix du pétrole.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1913" lieu="Saint-Pétersbourg"}
+Andreï Markov compte les voyelles d'*Eugène Onéguine*. Il montre comment un hasard peut dépendre du précédent [@Hayes2013].
+:::
+
+::: {.jalon an="1968" lieu="Berkeley"}
+Hayne Leland explique pourquoi l'on épargne davantage quand l'avenir est risqué [@Leland1968].
+:::
+
+::: {.jalon an="1972" lieu="Rochester"}
+William Brock et Leonard Mirman mettent le hasard dans la croissance. Notre champ de blé vient de là [@BrockMirman1972].
+:::
+
+::: {.jalon an="1974" lieu="Paris"}
+Claude Henry étudie les gestes que l'on ne peut pas défaire. Attendre a un prix, et une valeur [@Henry1974].
+:::
+
+::: {.jalon an="1978" lieu="Stanford"}
+Robert Hall en tire une idée étrange : une bonne consommation change au hasard [@Hall1978].
+:::
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Quand demain est un dé {#sec-cs-de}
+
+### Le hasard qui se souvient
+
+On ajoute un second état : le **temps qu'il fait**, noté $z$. Il prend un petit nombre de valeurs. On le voit **avant** de choisir. Puis on choisit $y$. Puis le dé tombe, et donne $z'$.
+
+La chance de passer de $z$ à $z'$ s'écrit $P(z, z')$. Elle peut dépendre de $z$ : après un mois de pluie, il pleut plus souvent. On appelle cela une **chaîne de Markov**. Pour choisir, il suffit de connaître aujourd'hui. Le reste du passé n'apprend rien de plus.
+
+Un **plan** est maintenant une promesse : « si le dé donne ceci, je ferai cela ». Sa valeur est la moyenne de la somme $F + \beta F + \beta^2 F + \cdots$ On note $V(x, z)$ la plus grande valeur possible.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#thm-cs-bellman}
+## L'équation de Bellman, en moyenne
+
+On suppose que $z$ prend un nombre fini de valeurs, et que $F$ est bornée. Alors $V$ est la seule fonction bornée qui vérifie
+$$V(x, z) = \sup_{y \in \Gamma(x, z)} \Bigl\{ F(x, y, z) + \beta \sum_{z'} P(z, z')\,V(y, z') \Bigr\} .$$
+:::
+
+::: {.proof}
+**Une seule solution.** On vérifie les deux conditions de Blackwell. Si l'on remplace $V$ par plus grand, la moyenne monte : l'ordre reste. Si l'on ajoute $c$ partout, la moyenne monte de $c$, et la droite de $\beta c$ : le cadeau rétrécit. C'est une contraction. Elle a un point fixe borné $v$, et un seul.
+
+**Personne ne fait mieux que $v$.** Prenons un plan. L'équation dit que $v(x_0, z_0)$ vaut au moins le gain du jour, plus $\beta$ fois la moyenne de $v(x_1, z_1)$. On remplace dans la moyenne, encore et encore. Une moyenne de moyennes est une moyenne : après $T$ pas, $v(x_0, z_0) \geq \mathbb{E} \bigl[ \sum_{t < T} \beta^t F_t \bigr] + \beta^T\,\mathbb{E}\,v(x_T, z_T)$. Le dernier terme tend vers zéro, car $v$ est bornée. Donc $v(x_0, z_0)$ est au moins la valeur du plan.
+
+**On s'en approche autant que l'on veut.** À chaque pas, on choisit un $y$ qui atteint le $\sup$ à $\varepsilon$ près. On perd au plus $\varepsilon (1 + \beta + \beta^2 + \cdots) = \frac{\varepsilon}{1 - \beta}$. Donc $v = V$.
+:::
+
+Tout le chapitre 6 reste vrai aussi. L'état est simplement un couple $(x, z)$. On corrige, on juge, on améliore.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cs-four}
+## Le four qui s'use par hasard
+
+Le four de Yamina est bon ou usé. Bon, il rapporte $10$. L'an prochain, il est encore bon une fois sur deux. Usé, il rapporte $4$ et reste usé. Ou l'on ferme un an pour le réparer : il rapporte $0$, et il sera bon. $\beta = 0{,}9$. Que faire quand il est usé ?
+:::
+
+**Résolution.** On devine : réparer. Alors $u = 0{,}9\,b$, et $b = 10 + 0{,}9 \bigl( \frac12 b + \frac12 u \bigr) = 10 + 0{,}855\,b$. Donc $b = 69{,}0$ et $u = 62{,}1$. On vérifie l'autre geste : continuer un an, puis réparer, donne $4 + 0{,}9 \times 62{,}1 = 59{,}9$. C'est moins.
+
+**Résultat.** Elle répare. Rien n'a changé dans la méthode : deviner, puis tester l'autre geste. Le dé n'a ajouté qu'une **moyenne**.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## La règle qui résiste à la pluie {#sec-cs-pluie}
+
+### Faut-il semer plus quand on a peur ?
+
+Da Arezki hésite. « S'il risque de ne pas pleuvoir, je sème plus, pour être sûr d'avoir à manger. » Le neveu répond : « Tu es fou. S'il ne pleut pas, tout ce que tu sèmes est perdu. Sème moins ! »
+
+Qui a raison ?
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#prp-cs-semence}
+## La même part, qu'il pleuve ou non
+
+La récolte est $r = z A k^\alpha$, avec $0 < \alpha < 1$. Le dé $z$ est tiré chaque année, au hasard, sans mémoire, parmi un nombre fini de valeurs positives. Le plaisir est $\ln c$. Alors la meilleure règle est de semer
+$$k' = \alpha \beta\;r .$$
+La part $\alpha \beta$ est celle du chapitre 4. Elle ne dépend **pas** du dé.
+:::
+
+::: {.proof}
+**On devine.** $V(r) = D \ln r + b$, avec $D = \frac{1}{1 - \alpha\beta}$. Si l'on sème $k'$, la moyenne de demain est $D \bigl( \alpha \ln k' + \mathbb{E} \ln (zA) \bigr) + b$. Le hasard est dans un terme **à part**, qui ne dépend pas de $k'$.
+
+**On choisit.** On cherche le plus grand de $\ln (r - k') + \beta D \alpha \ln k'$. La dérivée est nulle quand $k' = \frac{\beta D \alpha}{1 + \beta D \alpha}\,r$, et cette part vaut $\alpha\beta$. Le terme en $\ln r$ vaut $1 + \beta D \alpha = D$ : l'équation est vérifiée, et le reste fixe $b$.
+
+**Très loin.** On compare les plans comme dans la preuve précédente. Avec la règle, la moyenne de $\ln r_T$ reste bornée, et $\beta^T\,\mathbb{E}\,V(r_T)$ tend vers zéro. Pour un autre plan, $c_T \leq r_T$. Si $\beta^T\,\mathbb{E} \ln r_T$ restait sous un nombre négatif, $\beta^T\,\mathbb{E} \ln c_T$ aussi, et la somme vaudrait $-\infty$.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cs-ble}
+## Trente, ou dix
+
+Da Arezki a $4$ sacs en terre. Combien sème-t-il s'il pleut ? S'il ne pleut pas ? Que mange-t-il ? À la longue, que lui coûte le hasard ?
+:::
+
+**Résolution.** S'il pleut, il récolte $30$ : il sème $13{,}5$ et mange $16{,}5$. Sinon, il récolte $10$ : il sème $4{,}5$ et mange $5{,}5$. À la longue, on suit le logarithme. Sans hasard, $k = 20{,}25$. Avec le dé, un champ typique est multiplié par $1{,}5 \times 0{,}5 = 0{,}75$ : il a $15{,}2$ sacs, et un repas typique vaut $24{,}75 \times 0{,}75 = 18{,}6$.
+
+**Résultat.** Les deux avaient raison, et les deux forces s'annulent **exactement**. C'est un hasard du logarithme. Mais le dé n'est pas gratuit. La récolte moyenne par sac n'a pas changé, et un repas typique perd un quart.
+
+::: {.interpretation}
+**Une règle n'est pas un repas.** La règle est la même : quarante-cinq pour cent. Les repas, eux, sautent d'une année à l'autre. Quand on observe un pays qui change sans cesse, on croit souvent qu'il change de politique. Il suit peut-être la même règle, sous un ciel différent.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Garder par peur {#sec-cs-peur}
+
+### Un revenu qui peut manquer
+
+Avec la pluie, le risque touchait **ce que l'on garde**. Prenons un autre risque : celui de ce que l'on **reçoit**. Karim gagne $100$ cette année. L'an prochain, il gagnera $50$ ou $150$, une chance sur deux. En moyenne, $100$. Doit-il épargner ?
+
+Si l'avenir était sûr, non : $100$ aujourd'hui, $100$ demain, tout est égal. Mais il a peur de l'année à $50$.
+
+Le plaisir d'un dinar de plus s'écrit $u'(c)$. Il baisse quand on mange plus. Pour presque tout le monde, il baisse **de moins en moins vite** : la courbe se creuse. Un dinar de plus change la vie de celui qui a faim, et presque rien pour celui qui a bien mangé.
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#prp-cs-peur}
+## L'épargne de précaution
+
+On vit deux années. On a $w$ aujourd'hui, et l'on recevra $Y$ demain, de moyenne $m$. On épargne $s$, qui revient tel quel. On cherche le plus grand de $u(w - s) + \beta\,\mathbb{E}\,u(Y + s)$. On suppose que $u$ est strictement concave, et que $u'$ est strictement **creuse** (convexe). Si $Y$ est vraiment incertain, on épargne plus que si l'on recevait $m$ à coup sûr.
+:::
+
+::: {.proof}
+Soit $s$ le bon choix sans risque : $u'(w - s) = \beta\,u'(m + s)$. Comme $u'$ est creuse, la moyenne de ses valeurs est au-dessus de sa valeur au milieu : $\mathbb{E}\,u'(Y + s) > u'(m + s)$. Avec le risque, un dinar épargné de plus rapporte donc $\beta\,\mathbb{E}\,u'(Y + s)$, et coûte seulement $u'(w - s)$. Il faut épargner davantage. Et comme $u$ est concave, le bon choix est seul, et il est plus loin.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cs-peur}
+## Onze dinars de peur
+
+(Karim.) $u = \ln c$, $\beta = 1$, $100$ aujourd'hui, et $50$ ou $150$ demain. Combien épargne-t-il ? Et si demain valait $80$ ou $120$ ?
+:::
+
+**Résolution.** On écrit $\frac{1}{100 - s} = \frac12 \bigl( \frac{1}{50 + s} + \frac{1}{150 + s} \bigr)$. On réduit : $s^2 + 100 s - 1250 = 0$, donc $s = 11{,}2$. Avec $80$ et $120$ : $s^2 + 100 s - 200 = 0$, donc $s = 2{,}0$.
+
+**Résultat.** Sans risque, il n'épargnerait rien. Ces $11{,}2$ ne servent qu'à avoir moins peur. Et la peur grandit vite : un risque deux fois et demie plus grand demande presque six fois plus d'épargne.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Ce que vaut une année d'attente {#sec-cs-attendre}
+
+### Un geste que l'on ne défait pas
+
+Karim veut ouvrir un second magasin. Il coûte $90$, et on ne le revendra pas. Il rapporte $10$ cette année. L'an prochain, une nouvelle route passera devant, ou non. Il rapportera alors $15$ par an, ou $5$ par an, pour toujours. Une chance sur deux.
+
+« Fais le compte », dit Samia. En moyenne, $10$ par an, pour toujours. À $\beta = 0{,}9$, cela vaut $100$. Le magasin coûte $90$. « Tu gagnes $10$. Signe ! »
+
+Lila lève la main. « Et s'il attendait un an ? »
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#prp-cs-attendre}
+## Plus de hasard, plus de raisons d'attendre
+
+Ouvrir coûte $I$. Demain, on saura que le magasin vaut $m + e$ ou $m - e$, une chance sur deux, avec $e \geq 0$. Celui qui attend n'ouvrira que s'il y gagne. Attendre vaut donc
+$$A(e) = \frac{\beta}{2} \Bigl( \max \{ m + e - I,\ 0 \} + \max \{ m - e - I,\ 0 \} \Bigr) .$$
+Alors $A(e)$ ne baisse jamais quand $e$ grandit. Ouvrir tout de suite, lui, ne dépend que de la moyenne $m$.
+:::
+
+::: {.proof}
+La fonction $A$ est une somme de fonctions creuses (convexes) de $e$, donc elle est creuse. Et $A(-e) = A(e)$ : on a seulement échangé les deux termes. Une fonction creuse et symétrique est la plus basse en zéro, puis elle ne baisse plus. Ouvrir tout de suite rapporte le gain de l'année, plus $\beta m$, moins $I$ : $e$ n'y est pas.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cs-magasin}
+## Ouvrir, ou attendre ?
+
+(Karim.) Que vaut le second magasin s'il l'ouvre maintenant ? S'il attend un an ? À partir de quel écart faut-il attendre ?
+:::
+
+**Résolution.** Demain, le magasin vaudra $\frac{15}{0{,}1} = 150$ ou $\frac{5}{0{,}1} = 50$ : $m = 100$ et $e = 50$. **Maintenant** : $10 + 0{,}9 \times 100 - 90 = 10$. **Attendre** : si la route passe, il ouvre et gagne $60$. Sinon, il n'ouvre pas. $0{,}9 \times \frac12 \times 60 = 27$. Avec un petit écart, attendre vaut $0{,}45 \times (10 + e)$ dès que $e \geq 10$. On trouve $10$ pour $e = 12{,}2$.
+
+**Résultat.** Le magasin est rentable, et il ne faut **pas** l'ouvrir. Pas encore. En signant aujourd'hui, Karim perd un droit : celui de dire non demain. Ce droit vaut $17$. Aucun compte en moyenne ne le montre.
+
+::: {.vivante titre="La fin de la malédiction ?"}
+**Trop d'états.** Au chapitre 4, Bellman butait sur le nombre de cases. Avec le hasard, c'est pire. Il faut compter les prix, les taux, les revenus, et les gens, qui n'ont pas tous la même chose en poche.
+
+**Une autre idée.** Au lieu de remplir une table, on demande à un réseau de neurones de **deviner** la règle. On tire des situations au hasard. On regarde de combien l'équation de Bellman, ou celle d'Euler, est fausse. On corrige le réseau. Lilia Maliar, Serguei Maliar et Pablo Winant ont montré en 2021 que cela marche pour des modèles de grande taille [@MaliarEtAl2021].
+
+**Où en est-on ?** En 2026, Jesús Fernández-Villaverde fait le point dans une grande revue. Ces outils résolvent des problèmes que l'on croyait hors d'atteinte [@FernandezVillaverde2026].
+
+**Ce qui manque.** La preuve. Le théorème de Banach promettait une arrivée, et une erreur connue. Un réseau ne promet rien. On vérifie après coup, comme au chapitre 4 : deviner, puis vérifier.
+
+::: {.plusloin}
+Voir @MaliarEtAl2021 et @FernandezVillaverde2026.
+:::
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le hasard dans l'équation d'Euler {#sec-cs-hasard}
+
+### Une bonne consommation ne prévient pas
+
+Il reste à retrouver l'équation du chapitre 1. On la cherche sans Bellman, avec un petit geste : garder un peu plus aujourd'hui, manger un peu plus demain.
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#thm-cs-euler}
+## Euler, en moyenne
+
+Un dinar épargné rapporte $R$ dinars demain, à coup sûr. On suit le meilleur plan, et l'on peut, à chaque date, garder un peu plus ou un peu moins. Alors
+$$u'(c_t) = \beta R\;\mathbb{E}_t\,u'(c_{t+1}) ,$$
+où $\mathbb{E}_t$ est la moyenne calculée avec ce que l'on sait à la date $t$. Si $\beta R = 1$ et si $u'$ est une droite qui descend, alors $\mathbb{E}_t\,c_{t+1} = c_t$ : personne ne peut prévoir de combien, ni dans quel sens, la consommation changera.
+:::
+
+::: {.proof}
+**Un petit geste.** On garde $h$ de plus aujourd'hui. Demain, **quel que soit le dé**, on mange $R h$ de plus, et l'on reprend le plan. Le gain change de $h \bigl( -u'(c_t) + \beta R\,\mathbb{E}_t\,u'(c_{t+1}) \bigr)$, plus un reste bien plus petit que $h$. Si la parenthèse était positive, un petit $h > 0$ ferait mieux. Si elle était négative, un petit $h < 0$ ferait mieux. Elle est donc nulle.
+
+**La droite.** Si $u'(c) = a - d c$, avec $d > 0$, la moyenne passe à travers : $a - d c_t = a - d\,\mathbb{E}_t\,c_{t+1}$.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cs-hall}
+## Dix dinars trouvés par terre
+
+Karim vit encore cinq ans. Rien ne rapporte, il n'est pas pressé, et $u'$ est une droite. Il apprend qu'il recevra $10$ de plus, une seule fois. De combien change sa consommation ? Et s'il le savait depuis longtemps ?
+:::
+
+**Résolution.** Il partage : $\frac{10}{5} = 2$ de plus, chaque année, tout de suite. S'il le savait déjà, il avait déjà partagé : $0$.
+
+**Résultat.** Seule une **surprise** fait bouger la consommation. C'est l'idée de Hall. Elle se teste, et elle est souvent rejetée : beaucoup de gens dépensent leur prime le jour où ils la reçoivent, même annoncée. Ils n'ont pas tort. Ils n'ont pas d'épargne.
+
+::: {.critique titre="Et si l'on ne connaît pas le dé ?"}
+**L'hypothèse cachée.** Partout, on a écrit « une chance sur deux ». Da Arezki connaît sa pluie : il a soixante récoltes derrière lui. Mais qui connaît les chances d'une guerre, d'une épidémie, ou d'un baril à $30$ dollars ?
+
+**Deux mots.** Dès 1921, Frank Knight sépare le **risque**, dont on connaît les chances, et l'**incertitude**, dont on ne les connaît pas. Ce chapitre ne parle que du premier.
+
+**Ce que l'on fait en vrai.** On compte le passé, et l'on appelle cela des chances. C'est ce que nous ferons pour le pétrole. On verra que le résultat dépend beaucoup de l'année où l'on s'arrête de compter.
+:::
+
+::: {.portrait nom="Andreï Markov" dates="1856–1922" lieux="Riazan, Saint-Pétersbourg" initiales="AM" image="images/portraits/markov.jpg" index="Markov, Andreï"}
+**Des béquilles.** Enfant, il est malade. Il marche avec des béquilles jusque vers dix ans.
+
+**Un élève de Tchebychev.** Il étudie à Saint-Pétersbourg, puis y enseigne. Il cherche si les lois du hasard tiennent encore quand un tirage dépend du précédent.
+
+**Un roman en vers.** En 1913, il prend les vingt mille premières lettres d'*Eugène Onéguine*, de Pouchkine. Il compte à la main : voyelle, consonne, voyelle. Une voyelle est rarement suivie d'une autre. Le hasard a une mémoire courte.
+
+**Un mauvais caractère.** Il refuse les honneurs du tsar. La même année 1913, le pays fête trois siècles de Romanov. Lui organise une autre fête : les deux cents ans de la loi des grands nombres.
+
+::: {.plusloin}
+Voir @MacTutorMarkov et @Hayes2013.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« En moyenne, cela revient au même. »** Pour une moyenne, oui. Pour quelqu'un qui a peur, ou qui peut attendre, non.
+
+**« Le résultat est mauvais, donc la décision l'était. »** On juge une décision avec ce que l'on savait **avant** le dé.
+
+**« C'est rentable, donc il faut le faire maintenant. »** Il faut encore battre l'attente.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : le ministre qui a peur {#sec-cs-algerie}
+
+### Trois temps pour un baril
+
+Au chapitre 4, un ministre connaissait l'avenir. Un autre n'en savait rien, et croyait que tout durerait. Voici le troisième. Il ne connaît pas l'avenir, mais il connaît le **dé**.
+
+Prenons le prix du baril de 1990 à 2024, en dollars de 2024. On range les années en trois temps : **bas** sous $60$ dollars, **moyen** de $60$ à $100$, **haut** au-dessus. Puis on compte les passages d'une année à la suivante.
+
+| Cette année | L'an prochain : bas | moyen | haut | Ventes du pays, en moyenne |
+|:----------------|:--------:|:--------:|:--------:|:--------:|
+| Bas ($16$ fois) | $13$ | $3$ | $0$ | $26$ milliards |
+| Moyen ($9$ fois) | $2$ | $4$ | $3$ | $39$ milliards |
+| Haut ($9$ fois) | $0$ | $3$ | $6$ | $65$ milliards |
+
+: Trente-quatre passages, de 1990 à 2024. Prix : @EIABrent. Ventes de biens de 2003 à 2022 : @BPME2017 et @BPME2022. Calculs de l'auteur {#tbl-cs-de tbl-colwidths="[24,19,17,17,23]"}
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cs-deux}
+## Et dans deux ans ?
+
+Le prix est haut. Quelle est la chance qu'il soit encore haut dans deux ans ? Et combien le pays vendra-t-il en moyenne l'an prochain ?
+:::
+
+**Résolution.** Deux chemins mènent à « haut » : haut puis haut, $\frac69 \times \frac69 = 0{,}444$ ; moyen puis haut, $\frac39 \times \frac39 = 0{,}111$. En tout, $0{,}56$. L'an prochain : $\frac69 \times 65 + \frac39 \times 39 = 56$ milliards.
+
+**Résultat.** Quand le prix est haut, on doit s'attendre à vendre **moins** l'an prochain. Personne ne sait quand la chute viendra. Mais elle est dans le dé.
+
+### La règle
+
+L'état est l'argent en main, réserves plus ventes de l'année, et le temps du baril. Chaque dépense $c$ donne un plaisir $-\frac1c$. (C'est la forme du chapitre 1, avec $\theta = 2$.) On prend $\beta = 0{,}95$, une réserve qui ne descend jamais sous $20$ milliards, et des dollars qui ne rapportent rien. L'ordinateur résout l'équation de Bellman, avec $1\,600$ cases et trois temps. On applique la règle, chaque année, au **vrai** niveau des réserves.
+
+| Milliards de dollars | 2005 | 2008 | 2010 | 2013 | 2014 | 2015 | 2016 | 2018 | 2020 |
+|:------------------------|----:|----:|----:|----:|----:|----:|----:|----:|----:|
+| La règle dit | $44$ | $58$ | $59$ | $63$ | $63$ | $56$ | $48$ | $50$ | $38$ |
+| Le pays a dépensé | $33$ | $46$ | $43$ | $62$ | $78$ | $70$ | $60$ | $59$ | $38$ |
+
+: Une règle qui connaît le dé, mais pas l'avenir. Réserves : @WDI2026. Calculs de l'auteur {#tbl-cs-ministre tbl-colwidths="[28,8,8,8,8,8,8,8,8,8]"}
+
+De 2005 à 2011, le pays est **plus prudent** que le ministre qui a peur. En 2012 et 2013, il fait comme lui. De 2014 à 2019, il dépense plus que lui, chaque année, alors que le prix est tombé. En 2020, les deux se rejoignent.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-cs-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.62cm, y=0.055cm, font=\small]
+  \draw[axe] (0,0) -- (18.8,0); \draw[axe] (0,0) -- (0,92) node[right, xshift=1mm] {milliards de dollars par an}; \foreach \y in {20,40,60,80} {\draw[grisA!30] (0,\y) -- (18.2,\y); \node[left] at (0,\y) {$\y$};} \foreach \x/\a in {0/2005,3/2008,5/2010,9/2014,13/2018,17/2022} \node[below] at (\x+.5,0) {\a};
+  \foreach \x/\y in {0/32.9,1/33.0,2/27.8,3/46.4,4/39.4,5/43.5,6/53.3,7/63.4,8/61.6,9/78.0,10/69.6,11/60.3,12/51.5,13/59.2,14/52.8,15/38.2,16/42.1,17/44.7} \fill[orangeA!40] (\x+.18,0) rectangle (\x+.82,\y);
+  \draw[bleuA, line width=1.9pt] plot coordinates {(.5,43.8) (1.5,50.9) (2.5,53.5) (3.5,57.8) (4.5,54.5) (5.5,59.0) (6.5,61.2) (7.5,62.5) (8.5,62.5) (9.5,62.8) (10.5,56.5) (11.5,48.5) (12.5,50.8) (13.5,49.9) (14.5,47.2) (15.5,38.0) (16.5,43.8) (17.5,50.5)}; \foreach \x/\y in {.5/43.8,1.5/50.9,2.5/53.5,3.5/57.8,4.5/54.5,5.5/59.0,6.5/61.2,7.5/62.5,8.5/62.5,9.5/62.8,10.5/56.5,11.5/48.5,12.5/50.8,13.5/49.9,14.5/47.2,15.5/38.0,16.5/43.8,17.5/50.5} \fill[bleuA] (\x,\y) circle (1.8pt);
+  \node[bleuA, anchor=south west] at (0,63) {le ministre qui a peur}; \node[orangeA!85!black, anchor=west] at (10.6,79) {ce que le pays a dépensé};
+\end{tikzpicture}
+```
+
+Prudent pendant l'abondance, en retard pendant la chute. Sources : celles du @tbl-cs-ministre.
+
+:::
+
+### Le dé de 2013
+
+La règle triche encore un peu. Son dé contient les années 2014 à 2024. En janvier 2014, un vrai ministre ne les avait pas vues. Refaisons le compte avec les seules années 1990 à 2013.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-cs-2013}
+## Une chute que personne n'avait vue
+
+De 1990 à 2013, on compte ces passages. Bas : $13$ fois bas, $1$ fois moyen. Moyen : $1$ fois moyen, $2$ fois haut. Haut : $1$ fois moyen, $5$ fois haut. Que manque-t-il ? Avec ce dé-là, la règle dit de dépenser $82$ milliards en 2014. Comparer.
+:::
+
+**Résolution.** De « moyen », on n'est **jamais** redescendu à « bas ». Le pays en a dépensé $78$.
+
+**Résultat.** Avec le dé de 2013, le ministre qui a peur dépense **plus** que le pays ne l'a fait. Il n'est pas devenu fou. Il n'avait jamais vu la chute. En 2014, le problème n'était peut-être pas l'imprudence. C'était le dé.
+
+::: {.donnees titre="Ce qui tient, et ce qui ne tient pas"}
+**Ce qui tient.** Nous avons refait le calcul avec $\beta = 0{,}95$ ou $0{,}97$, et une peur faible, moyenne ou forte ($\theta = 1$, $2$, $4$). Dans les six cas, le pays dépense moins que la règle de 2005 à 2007, en 2009 et en 2010. Et il dépense plus en 2014, 2015, 2016 et 2018. Une fois la chute vue, il faut couper tout de suite.
+
+**Ce qui ne tient pas.** Le niveau. Pour 2014, les six règles vont de $49$ à $77$ milliards.
+
+**Ce que coûte le retard.** Celui qui suit la règle de base à partir de 2014 garde $76$ milliards à la fin de 2021. Le pays en a gardé $46$.
+
+**Ce que la règle oublie.** Couper vite arrête des chantiers et des usines. Le gaz, les autres dettes, les intérêts des réserves, et la hausse des prix mondiaux n'y sont pas.
+:::
+
+**Prudence.** Trois temps, et trente-quatre passages : c'est très peu pour connaître un dé. Les limites de $60$ et $100$ dollars sont nos choix. « Dépensé » veut dire, comme au chapitre 4 : ventes de biens, plus baisse des réserves. Ce chapitre ne juge personne. Il montre ce qu'une règle aurait dit, avec un dé donné.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-cs-code}
+
+Le premier code vérifie la part de semence sous la pluie, sans la formule. Le deuxième calcule la peur de Karim et son magasin. Le troisième donne la règle du ministre, avec les deux dés.
+
+### En R
+
+```{r}
+#| label: cs-ble-r
+# une grille de récoltes ; deux temps : 0,5 ou 1,5 ; l'itération sur la valeur
+r <- exp(seq(log(1), log(90), length.out = 400))
+parts <- seq(0.01, 0.99, by = 0.01)
+V <- log(r)
+for (n in 1:200) {
+  Q <- sapply(parts, function(p) {
+    k <- p * r                                       # ce que l'on sème
+    demain <- 0.5 * approx(log(r), V, log(5 * sqrt(k)), rule = 2)$y +
+              0.5 * approx(log(r), V, log(15 * sqrt(k)), rule = 2)$y
+    log(r - k) + 0.9 * demain })
+  V <- apply(Q, 1, max) }
+sapply(c(10, 30, 45), function(x)
+  parts[which.max(Q[which.min(abs(r - x)), ])])
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: cs-karim-r
+peur <- function(bas, haut) optimize(function(s)
+  log(100 - s) + 0.5 * log(bas + s) + 0.5 * log(haut + s),
+  c(0, 90), maximum = TRUE, tol = 1e-8)$maximum
+round(c(peur(100, 100), peur(80, 120), peur(50, 150)), 1)
+attendre <- function(e) 0.45 * (max(100 + e - 90, 0) + max(100 - e - 90, 0))
+sapply(c(0, 10, 12.2, 20, 50), attendre)             # ouvrir : 10
+```
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: cs-algerie-python
+import csv
+import numpy as np
+D = {int(r["annee"]): r for r in
+     csv.DictReader(open("../code/algerie_prix_ventes_1990_2024.csv"))}
+prix = {t: float(D[t]["brent"]) * float(D[2024]["prix_usa"])
+        / float(D[t]["prix_usa"]) for t in D}        # en dollars de 2024
+temps = {t: int(prix[t] >= 60) + int(prix[t] >= 100) for t in D}
+X = {t: float(D[t]["exportations"]) for t in range(2003, 2023)}
+S = {t: float(D[t]["reserves"]) for t in range(2002, 2023)}
+
+def de(fin):                                         # les passages, comptés
+    N = np.zeros((3, 3))
+    for t in range(1990, fin): N[temps[t], temps[t + 1]] += 1
+    return N
+def regle(P, beta=0.95, theta=2, plancher=20, pas=0.25):
+    G = np.arange(0, 400 + pas, pas); n = len(G)
+    c = G[:, None] - G                               # en main, moins gardé
+    c1 = np.maximum(c, 1e-9)
+    u = np.log(c1) if theta == 1 else c1 ** (1 - theta) / (1 - theta)
+    U = np.where(c > 0, u, -1e12)
+    V = np.zeros((3, n)); g = None
+    def demain(V):
+        w = [np.interp(np.minimum(G + y, 400), G, V[j])
+             for j, y in enumerate((26, 39, 65))]      # ventes moyennes
+        return P @ np.array(w)
+    while True:
+        h = np.array([(U + beta * w).argmax(1) for w in demain(V)])
+        if g is not None and (h == g).all(): break
+        g = h                                        # améliorer, puis juger
+        for _ in range(60):
+            W = demain(V)
+            V = np.array([U[np.arange(n), g[i]] + beta * W[i][g[i]]
+                          for i in range(3)])
+    return lambda m, i: np.interp(m - plancher, G, G - G[g[i]])
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{python}
+#| label: cs-ministre-python
+print(de(2024).astype(int).tolist(), de(2013).astype(int).tolist())
+tout, avant = [regle(N / N.sum(1, keepdims=True))
+               for N in (de(2024), de(2013))]
+for t in (2005, 2008, 2010, 2013, 2014, 2015, 2016, 2018, 2020):
+    print(t, "vrai", round(X[t] + S[t-1] - S[t]),
+          "| règle", round(tout(S[t-1] + X[t], temps[t])))
+print("2014, avec le dé de 2013 :", round(avant(S[2013] + X[2014], 2)))
+s = S[2013]
+for t in range(2014, 2022): s += X[t] - tout(s + X[t], temps[t])
+print("réserves fin 2021 :", round(s), "au lieu de", round(S[2021]))
+```
+
+**Lecture.** La part de semence sort à $0{,}45$, pour une petite et pour une grande récolte. La peur de Karim vaut $0$, puis $2$, puis $11{,}2$. Attendre devient meilleur qu'ouvrir quand l'écart dépasse $12{,}2$. Et le même programme, avec deux dés, donne deux ministres : l'un dépense $63$ en 2014, l'autre $82$.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-cs-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:-------------------------|:-----------------------------|:--------------------|:---------------|
+| Bellman tient-il encore ? | oui, en moyenne | $F$ bornée, dé connu | @thm-cs-bellman |
+| La pluie change-t-elle la règle ? | non : la part $\alpha\beta$ | plaisir en $\ln$ | @prp-cs-semence |
+| Garde-t-on plus par peur ? | oui | $u'$ creuse | @prp-cs-peur |
+| Faut-il attendre ? | plus l'écart est grand, plus oui | geste sans retour | @prp-cs-attendre |
+| Et Euler ? | $u'(c_t) = \beta R\,\mathbb{E}_t u'(c_{t+1})$ | on peut épargner et reprendre | @thm-cs-euler |
+
+: Les résultats du chapitre et leurs conditions {#tbl-cs-synthese tbl-colwidths="[27,31,25,17]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- Le hasard entre dans l'équation par une moyenne. La méthode ne change pas.
+- La règle peut rester la même sous la pluie. Les repas, eux, changent.
+- On garde plus par peur, quand un dinar compte beaucoup les mauvaises années.
+- Un projet rentable peut attendre. Le droit de dire non a une valeur.
+- Seule une surprise devrait changer la consommation.
+- En Algérie, la prudence a duré jusqu'en 2013. La coupe est venue trop tard. Et le dé de 2013 ne montrait pas la chute.
+:::
+
+**Retour au problème.** La pièce est tombée. Face.
+
+« Pas de pluie », dit Amine.
+
+Da Arezki hausse les épaules. Dix sacs. Il en pousse quatre et demi vers la droite. « Ça, c'est pour la terre. » Le reste, vers la gauche. « Ça, c'est pour nous. »
+
+« Et si c'était pile ? » demande Lila.
+
+« La même chose. En plus grand. »
+
+Elle ferme son cahier. Elle y a écrit sept mots, un par chapitre : un chemin, un prix, une fin, une règle, une correction, une machine, un dé.
+
+« C'est fini ? » demande-t-elle.
+
+« Non, dit Walid. Jusqu'ici, tu décidais **seule**. »
+
+Dehors, Karim ouvre son épicerie. En face, quelqu'un en ouvre une autre.
+
+**Ce qui n'est pas établi.** On n'a pas traité les gains sans borne en général, ni les dés qui ont une infinité de faces. On n'a pas dit comment apprendre un dé que l'on ne connaît pas. Et dans tout ce livre, une seule personne décide. Quand les autres décident aussi, et devinent ce que l'on va faire, il faut une autre théorie : celle des jeux, et de l'équilibre.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-cs-questions}
+
+1. Pourquoi un plan devient-il une promesse, avec le hasard ?
+2. Que veut dire « le hasard a une mémoire courte » ?
+3. Pourquoi Da Arezki sème-t-il la même part, qu'il pleuve ou non ?
+4. Pourquoi Karim épargne-t-il, alors que son revenu moyen ne baisse pas ?
+5. Un magasin rapporte en moyenne plus qu'il ne coûte. Pourquoi attendre ?
+6. Pourquoi le dé de 2013 trompe-t-il le ministre ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. On choisit après avoir vu le dé. Il faut donc dire quoi faire dans chaque cas.
+2. Pour connaître les chances de demain, il suffit de connaître aujourd'hui.
+3. La peur pousse à semer plus, le risque de tout perdre à semer moins. Avec un logarithme, les deux s'annulent.
+4. Un dinar compte plus les mauvaises années.
+5. L'an prochain, on saura. En ouvrant, on perd le droit de renoncer.
+6. Il ne contient aucune descente de « moyen » à « bas ».
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-cs-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-cs-t1}
+## Dans deux ans
+
+$P$ est la table des chances d'une chaîne de Markov. Montrer que les chances dans deux ans sont $P^2$, le produit de la table par elle-même.
+:::
+
+**Solution.** Pour aller de $i$ à $j$ en deux ans, on passe par un $k$ : $P(i, k)\,P(k, j)$. On additionne sur $k$. C'est la règle du produit de deux tables.
+
+::: {#exr-cs-t2}
+## Un placement risqué
+
+On a $w$, on épargne $s$, et l'on recevra $\tilde R s$ demain, où $\tilde R > 0$ est au hasard. Pas d'autre revenu. $u = \ln c$. Montrer que $s = \frac{\beta}{1 + \beta} w$, quel que soit le hasard.
+:::
+
+**Solution.** $\mathbb{E} \ln (\tilde R s) = \ln s + \mathbb{E} \ln \tilde R$. Le hasard est à part. Il reste $\ln (w - s) + \beta \ln s$, dont la dérivée est nulle quand $s = \beta (w - s)$.
+
+::: {#exr-cs-t3}
+## Sans courbure, sans peur
+
+Dans la @prp-cs-peur, on suppose que $u'$ est une droite. Montrer que le risque ne change pas l'épargne.
+:::
+
+**Solution.** Si $u'$ est une droite, $\mathbb{E}\,u'(Y + s) = u'(m + s)$. L'équation est la même que sans risque.
+
+::: {#exr-cs-t4}
+## Plus de risque, plus d'épargne
+
+$Y$ vaut $m + e$ ou $m - e$, une chance sur deux, et $u'$ est strictement creuse. Montrer que l'épargne grandit avec $e$.
+:::
+
+**Solution.** $\frac12 \bigl( u'(m + e + s) + u'(m - e + s) \bigr)$ est une fonction de $e$ creuse et symétrique, comme dans la @prp-cs-attendre. Elle monte avec $e$. Un dinar épargné rapporte donc plus.
+
+::: {#exr-cs-t5}
+## Le prix de la pluie
+
+Montrer que $\mathbb{E} \ln z < \ln \mathbb{E} z$ dès que $z$ est vraiment au hasard.
+:::
+
+**Solution.** Le logarithme est strictement concave : il est sous sa tangente au point $\mathbb{E} z$. $\ln z \leq \ln \mathbb{E} z + \frac{z - \mathbb{E} z}{\mathbb{E} z}$, avec une inégalité stricte si $z \neq \mathbb{E} z$. On prend la moyenne : le second terme disparaît.
+
+::: {#exr-cs-t6}
+## Sans surprise, pas d'attente
+
+Dans la @prp-cs-attendre, $e = 0$, et ouvrir maintenant rapporte $\pi + \beta m - I$, avec $\pi > (1 - \beta) I$ et $m \geq I$. Montrer qu'il faut ouvrir tout de suite.
+:::
+
+**Solution.** Attendre vaut $\beta (m - I)$. La différence est $\pi + \beta m - I - \beta m + \beta I = \pi - (1 - \beta) I > 0$.
+
+::: {#exr-cs-t7}
+## Rien à apprendre du passé
+
+$\mathbb{E}_t c_{t+1} = c_t$. Soit $h$ un nombre connu à la date $t$. Montrer que $\mathbb{E}_t \bigl[ h\,(c_{t+1} - c_t) \bigr] = 0$. Quel test cela suggère-t-il ?
+:::
+
+**Solution.** $h$ est connu : il sort de la moyenne. Aucune information d'hier ne doit donc aider à prévoir le changement de la consommation. On fait une régression, et l'on regarde si les coefficients sont nuls.
+
+::: {#exr-cs-t8}
+## Savoir ne nuit pas
+
+Montrer que $\mathbb{E} \max \{ v, 0 \} \geq \max \{ \mathbb{E} v, 0 \}$. Interpréter.
+:::
+
+**Solution.** $\max \{ v, 0 \} \geq v$ et $\max \{ v, 0 \} \geq 0$. On prend les moyennes. Celui qui choisit après avoir vu fait au moins aussi bien que celui qui choisit avant.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-cs-t9}
+## Howard, avec un dé
+
+Le nombre d'états et de gestes est fini. Montrer que la valeur d'une règle $g$ vérifie des équations ordinaires, une par couple $(x, z)$, et qu'elles ont une seule solution.
+:::
+
+**Solution.** $V_g(x, z) = F(x, g(x, z), z) + \beta \sum_{z'} P(z, z')\,V_g(g(x, z), z')$. Deux devinettes à distance $d$ ont des moyennes à distance au plus $d$. C'est une contraction, de rapport $\beta$.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-cs-n1}
+## Pluie, puis soleil
+
+Da Arezki a $9$ sacs en terre. Il pleut cette année, et pas l'an prochain. Combien sème-t-il chaque fois ?
+:::
+
+**Solution.** Récolte : $15 \times 3 = 45$. Il sème $20{,}25$. Puis $5 \times 4{,}5 = 22{,}5$. Il sème $10{,}1$.
+
+::: {#exr-cs-n2}
+## Un prix bas qui dure
+
+Le prix est bas. Quelle est la chance qu'il soit encore bas dans deux ans ?
+:::
+
+**Solution.** $\frac{13}{16} \times \frac{13}{16} + \frac{3}{16} \times \frac29 = 0{,}660 + 0{,}042 = 0{,}70$.
+
+::: {#exr-cs-n3}
+## Une petite peur
+
+Karim gagne $100$ aujourd'hui, et $90$ ou $110$ demain. $u = \ln c$ et $\beta = 1$. Combien épargne-t-il ?
+:::
+
+**Solution.** $(90 + s)(110 + s) = (100 - s)(100 + s)$ donne $s^2 + 100 s - 50 = 0$, donc $s = 0{,}50$.
+
+::: {#exr-cs-n4}
+## Juger le four
+
+Dans l'exemple 7.1, juger la règle « toujours continuer ». L'améliorer.
+:::
+
+**Solution.** $u = \frac{4}{0{,}1} = 40$. $b = 10 + 0{,}45\,b + 0{,}45 \times 40$, donc $b = 50{,}9$. Réparer donne $0{,}9 \times 50{,}9 = 45{,}8$, plus que $40$. On répare.
+
+::: {#exr-cs-n5}
+## Une petite route
+
+L'an prochain, le magasin de Karim rapportera $11$ ou $9$ par an. Ouvrir, ou attendre ?
+:::
+
+**Solution.** Demain, il vaudra $110$ ou $90$. Attendre : $0{,}9 \times \frac12 \times 20 = 9$. Ouvrir : $10$. Il ouvre.
+
+::: {#exr-cs-n6}
+## Un prix pour savoir
+
+Quelqu'un sait déjà si la route passera, et vend l'information à Karim **aujourd'hui**. Combien vaut-elle au plus, s'il peut ouvrir tout de suite ?
+:::
+
+**Solution.** Si elle passe : $10 + 135 - 90 = 55$. Sinon : $10 + 45 - 90 < 0$, il n'ouvre pas. En moyenne, $27{,}5$. Sans l'information, le mieux est $27$. Elle vaut $0{,}5$ : il apprendrait la même chose gratuitement, un an plus tard.
+
+::: {#exr-cs-n7}
+## Le temps moyen
+
+Le prix est moyen. Combien le pays vendra-t-il l'an prochain, en moyenne ?
+:::
+
+**Solution.** $\frac29 \times 26 + \frac49 \times 39 + \frac39 \times 65 = 45$ milliards.
+
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-cs-n8}
+## Une bonne nouvelle
+
+Un ménage vit encore vingt ans. $u'$ est une droite, rien ne rapporte. Il apprend qu'il gagnera $3$ de plus **chaque** année, jusqu'à la fin. De combien change sa consommation ? Comparer avec un gain de $3$, une seule fois.
+:::
+
+**Solution.** De $3$. Avec un gain unique : $0{,}15$. Une surprise qui dure change la vie. Une surprise qui passe s'épargne.
+
+::: {#exr-cs-n9}
+## Compter les cases
+
+Le ministre a $1\,601$ niveaux de dollars et trois temps. Combien d'états ? Et si l'on ajoute la dette, avec $100$ niveaux ?
+:::
+
+**Solution.** $4\,803$. Puis $480\,300$, et autant de fois plus de travail à chaque correction. C'est la malédiction du chapitre 4.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-cs-s1}
+## Sujet A : le forage
+
+Un village peut forer un puits, pour $60$. Cette année, il rapporterait $5$. L'an prochain, on saura si la nappe est grande : il rapportera alors $10$ par an, pour toujours. Ou petite : $2$ par an. Une chance sur deux. $\beta = 0{,}9$.
+
+1. Calculer la valeur moyenne du puits, l'an prochain.
+2. Que rapporte le forage immédiat ?
+3. Que rapporte l'attente ?
+4. Le prix tombe à $40$. Que faire ?
+5. Et à $10$ ?
+:::
+
+**Solution.** (1) $100$ ou $20$ : $60$ en moyenne. (2) $5 + 54 - 60 = -1$. (3) $0{,}9 \times \frac12 \times 40 = 18$. (4) Forer : $19$. Attendre : $0{,}45 \times 60 = 27$. On attend encore. (5) Forer : $49$. Attendre : $0{,}45 \times (90 + 10) = 45$. On fore : même une petite nappe vaut le prix.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#exr-cs-s2}
+## Sujet B : commenter quatre phrases
+
+1. « Le ministre a gardé des dollars, et le prix n'est pas tombé. Il a eu tort. »
+2. « La règle ne dépend pas de la pluie, donc la pluie ne coûte rien. »
+3. « Le projet est rentable. Le retarder d'un an est une faute. »
+4. « Nous avons trente-cinq ans de données : nous connaissons le risque. »
+:::
+
+**Solution.** (1) On juge avec ce qu'il savait avant. Une assurance n'est pas inutile parce que la maison n'a pas brûlé. (2) La règle est la même, mais un repas typique perd un quart. (3) Pas si l'on apprend quelque chose en attendant, et si l'on ne peut pas revenir en arrière. (4) Avec vingt-trois passages, on n'avait jamais vu une descente de « moyen » à « bas ». Trente-quatre ne suffisent peut-être pas non plus.

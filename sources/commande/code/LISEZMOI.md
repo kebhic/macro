@@ -22,3 +22,7 @@
 - `algerie_pib_investissement_1974_2019.csv` : `pib` et `investissement` en milliards de dollars constants de 2015, 1974 à 2019 (Banque mondiale, NY.GDP.MKTP.KD et NE.GDI.FTOT.KD).
 
 `python3 verif_ch06.py` refait les nombres du chapitre 6 (demande numpy).
+
+- `algerie_prix_ventes_1990_2024.csv` : `brent`, prix moyen annuel du baril en dollars (EIA) ; `prix_usa`, indice des prix à la consommation des États-Unis, 2010 = 100 (Banque mondiale, FP.CPI.TOTL) ; `exportations` de biens de l'Algérie, en milliards de dollars, 2003 à 2022 (douanes, bulletins de la PME) ; `reserves` de change hors or, fin d'année, en milliards de dollars, à partir de 2002 (Banque mondiale).
+
+`python3 verif_ch07.py` refait les nombres du chapitre 7 (demande numpy).

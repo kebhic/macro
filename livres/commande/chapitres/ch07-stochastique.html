@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,53 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-cs" id="toc-ouverture-cs" class="nav-link active" data-scroll-target="#ouverture-cs">Le problème : et s’il ne pleut pas ?</a></li>
+  <li><a href="#sec-cs-de" id="toc-sec-cs-de" class="nav-link" data-scroll-target="#sec-cs-de"><span class="header-section-number">7.1</span> Quand demain est un dé</a>
+  <ul class="collapse">
+  <li><a href="#le-hasard-qui-se-souvient" id="toc-le-hasard-qui-se-souvient" class="nav-link" data-scroll-target="#le-hasard-qui-se-souvient"><span class="header-section-number">7.1.1</span> Le hasard qui se souvient</a></li>
+  </ul></li>
+  <li><a href="#sec-cs-pluie" id="toc-sec-cs-pluie" class="nav-link" data-scroll-target="#sec-cs-pluie"><span class="header-section-number">7.2</span> La règle qui résiste à la pluie</a>
+  <ul class="collapse">
+  <li><a href="#faut-il-semer-plus-quand-on-a-peur" id="toc-faut-il-semer-plus-quand-on-a-peur" class="nav-link" data-scroll-target="#faut-il-semer-plus-quand-on-a-peur"><span class="header-section-number">7.2.1</span> Faut-il semer plus quand on a peur ?</a></li>
+  </ul></li>
+  <li><a href="#sec-cs-peur" id="toc-sec-cs-peur" class="nav-link" data-scroll-target="#sec-cs-peur"><span class="header-section-number">7.3</span> Garder par peur</a>
+  <ul class="collapse">
+  <li><a href="#un-revenu-qui-peut-manquer" id="toc-un-revenu-qui-peut-manquer" class="nav-link" data-scroll-target="#un-revenu-qui-peut-manquer"><span class="header-section-number">7.3.1</span> Un revenu qui peut manquer</a></li>
+  </ul></li>
+  <li><a href="#sec-cs-attendre" id="toc-sec-cs-attendre" class="nav-link" data-scroll-target="#sec-cs-attendre"><span class="header-section-number">7.4</span> Ce que vaut une année d’attente</a>
+  <ul class="collapse">
+  <li><a href="#un-geste-que-lon-ne-défait-pas" id="toc-un-geste-que-lon-ne-défait-pas" class="nav-link" data-scroll-target="#un-geste-que-lon-ne-défait-pas"><span class="header-section-number">7.4.1</span> Un geste que l’on ne défait pas</a></li>
+  </ul></li>
+  <li><a href="#sec-cs-hasard" id="toc-sec-cs-hasard" class="nav-link" data-scroll-target="#sec-cs-hasard"><span class="header-section-number">7.5</span> Le hasard dans l’équation d’Euler</a>
+  <ul class="collapse">
+  <li><a href="#une-bonne-consommation-ne-prévient-pas" id="toc-une-bonne-consommation-ne-prévient-pas" class="nav-link" data-scroll-target="#une-bonne-consommation-ne-prévient-pas"><span class="header-section-number">7.5.1</span> Une bonne consommation ne prévient pas</a></li>
+  </ul></li>
+  <li><a href="#sec-cs-algerie" id="toc-sec-cs-algerie" class="nav-link" data-scroll-target="#sec-cs-algerie"><span class="header-section-number">7.6</span> Application : le ministre qui a peur</a>
+  <ul class="collapse">
+  <li><a href="#trois-temps-pour-un-baril" id="toc-trois-temps-pour-un-baril" class="nav-link" data-scroll-target="#trois-temps-pour-un-baril"><span class="header-section-number">7.6.1</span> Trois temps pour un baril</a></li>
+  <li><a href="#la-règle" id="toc-la-règle" class="nav-link" data-scroll-target="#la-règle"><span class="header-section-number">7.6.2</span> La règle</a></li>
+  <li><a href="#le-dé-de-2013" id="toc-le-dé-de-2013" class="nav-link" data-scroll-target="#le-dé-de-2013"><span class="header-section-number">7.6.3</span> Le dé de 2013</a></li>
+  </ul></li>
+  <li><a href="#sec-cs-code" id="toc-sec-cs-code" class="nav-link" data-scroll-target="#sec-cs-code"><span class="header-section-number">7.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">7.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">7.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-cs-synthese" id="toc-sec-cs-synthese" class="nav-link" data-scroll-target="#sec-cs-synthese"><span class="header-section-number">7.8</span> Synthèse</a></li>
+  <li><a href="#sec-cs-questions" id="toc-sec-cs-questions" class="nav-link" data-scroll-target="#sec-cs-questions"><span class="header-section-number">7.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-cs-exercices" id="toc-sec-cs-exercices" class="nav-link" data-scroll-target="#sec-cs-exercices"><span class="header-section-number">7.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">7.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">7.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">7.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +312,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cas stochastique</span></h1>
+<h1 class="title"><span id="sec-cs" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cas stochastique</span></span></h1>
 </div>
 
 
@@ -200,10 +329,756 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Comment décider quand demain est un coup de dé ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« On ne choisit pas le dé. On choisit ce que l’on fait quand il est tombé. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-cs" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-cs">Le problème : et s’il ne pleut pas ?</h2>
+<p>La pièce tourne encore sur la table. Da Arezki la regarde.</p>
+<p>« Pile, il pleut, dit Walid. Avec quatre sacs, tu récoltes trente. Face, il ne pleut pas. Tu récoltes dix. »</p>
+<p>« En moyenne, vingt, dit Amine. C’est ce que mon ordinateur avait mis. »</p>
+<p>« On ne mange pas une moyenne », répond le vieux.</p>
+<p>Lila relit son cahier. Le camion, l’épicerie, le blé. « Partout, dit-elle, j’ai écrit : la valeur de demain. Mais demain, il y en a <strong>deux</strong>. »</p>
+<p>« Alors écris les deux », dit Walid.</p>
+<blockquote class="blockquote">
+<p><strong>Comment décider quand demain est un coup de dé ?</strong></p>
+</blockquote>
+<p>La réponse courte : on remplace la valeur de demain par sa <strong>moyenne</strong>, et l’on décide après avoir vu le dé. Presque tout le livre survit : l’équation, la contraction, la règle. Trois choses sont nouvelles. On garde un peu plus, par peur. On attend parfois, pour en savoir plus. Et l’on dépend d’un dé que l’on connaît mal. À la fin, on donne à un ministre algérien trente-cinq ans de prix du pétrole, et on lui demande combien dépenser.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le champ.</strong> Avec <span class="math inline">\(k\)</span> sacs semés, on récolte <span class="math inline">\(z \times 10 \sqrt k\)</span>. S’il pleut, <span class="math inline">\(z = 1{,}5\)</span>. Sinon, <span class="math inline">\(z = 0{,}5\)</span>. Une chance sur deux, chaque année. Le plaisir est <span class="math inline">\(\ln c\)</span>, et <span class="math inline">\(\beta = 0{,}9\)</span>.</p>
+<p><strong>Le magasin.</strong> Karim peut ouvrir un second magasin, pour <span class="math inline">\(90\)</span>.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-cs-algerie" class="quarto-xref"><span>section 7.6</span></a> emploie les prix du pétrole, de 1990 à 2024.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> Les chapitres 4 à 6 : l’équation de Bellman, la contraction, la règle.</p>
+<p><strong>Les moyens du chapitre.</strong> La moyenne, notée <span class="math inline">\(\mathbb{E}\)</span>, et le dessin d’une courbe qui se creuse.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-cs-carte" class="quarto-xref">figure&nbsp;<span>7.1</span></a> donne le plan.</p>
+<div id="fig-cs-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cs-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/e5f8672dce.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cs-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Carte du chapitre. D’une pièce qui tourne au prix du pétrole.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1913</span> <span class="lieu">Saint-Pétersbourg</span>
+</div>
+<p>Andreï Markov compte les voyelles d’<em>Eugène Onéguine</em>. Il montre comment un hasard peut dépendre du précédent <span class="citation" data-cites="Hayes2013">(<a href="../references.html#ref-Hayes2013" role="doc-biblioref">Hayes, 2013</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1968</span> <span class="lieu">Berkeley</span>
+</div>
+<p>Hayne Leland explique pourquoi l’on épargne davantage quand l’avenir est risqué <span class="citation" data-cites="Leland1968">(<a href="../references.html#ref-Leland1968" role="doc-biblioref">Leland, 1968</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1972</span> <span class="lieu">Rochester</span>
+</div>
+<p>William Brock et Leonard Mirman mettent le hasard dans la croissance. Notre champ de blé vient de là <span class="citation" data-cites="BrockMirman1972">(<a href="../references.html#ref-BrockMirman1972" role="doc-biblioref">Brock et Mirman, 1972</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1974</span> <span class="lieu">Paris</span>
+</div>
+<p>Claude Henry étudie les gestes que l’on ne peut pas défaire. Attendre a un prix, et une valeur <span class="citation" data-cites="Henry1974">(<a href="../references.html#ref-Henry1974" role="doc-biblioref">Henry, 1974</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1978</span> <span class="lieu">Stanford</span>
+</div>
+<p>Robert Hall en tire une idée étrange : une bonne consommation change au hasard <span class="citation" data-cites="Hall1978">(<a href="../references.html#ref-Hall1978" role="doc-biblioref">Hall, 1978</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-cs-de" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-cs-de"><span class="header-section-number">7.1</span> Quand demain est un dé</h2>
+<section id="le-hasard-qui-se-souvient" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="le-hasard-qui-se-souvient"><span class="header-section-number">7.1.1</span> Le hasard qui se souvient</h3>
+<p>On ajoute un second état : le <strong>temps qu’il fait</strong>, noté <span class="math inline">\(z\)</span>. Il prend un petit nombre de valeurs. On le voit <strong>avant</strong> de choisir. Puis on choisit <span class="math inline">\(y\)</span>. Puis le dé tombe, et donne <span class="math inline">\(z'\)</span>.</p>
+<p>La chance de passer de <span class="math inline">\(z\)</span> à <span class="math inline">\(z'\)</span> s’écrit <span class="math inline">\(P(z, z')\)</span>. Elle peut dépendre de <span class="math inline">\(z\)</span> : après un mois de pluie, il pleut plus souvent. On appelle cela une <strong>chaîne de Markov</strong>. Pour choisir, il suffit de connaître aujourd’hui. Le reste du passé n’apprend rien de plus.</p>
+<p>Un <strong>plan</strong> est maintenant une promesse : « si le dé donne ceci, je ferai cela ». Sa valeur est la moyenne de la somme <span class="math inline">\(F + \beta F + \beta^2 F + \cdots\)</span> On note <span class="math inline">\(V(x, z)\)</span> la plus grande valeur possible.</p>
+<div id="thm-cs-bellman" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 7.1 (L’équation de Bellman, en moyenne)</strong></span> On suppose que <span class="math inline">\(z\)</span> prend un nombre fini de valeurs, et que <span class="math inline">\(F\)</span> est bornée. Alors <span class="math inline">\(V\)</span> est la seule fonction bornée qui vérifie <span class="math display">\[V(x, z) = \sup_{y \in \Gamma(x, z)} \Bigl\{ F(x, y, z) + \beta \sum_{z'} P(z, z')\,V(y, z') \Bigr\} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Une seule solution.</strong> On vérifie les deux conditions de Blackwell. Si l’on remplace <span class="math inline">\(V\)</span> par plus grand, la moyenne monte : l’ordre reste. Si l’on ajoute <span class="math inline">\(c\)</span> partout, la moyenne monte de <span class="math inline">\(c\)</span>, et la droite de <span class="math inline">\(\beta c\)</span> : le cadeau rétrécit. C’est une contraction. Elle a un point fixe borné <span class="math inline">\(v\)</span>, et un seul.</p>
+<p><strong>Personne ne fait mieux que <span class="math inline">\(v\)</span>.</strong> Prenons un plan. L’équation dit que <span class="math inline">\(v(x_0, z_0)\)</span> vaut au moins le gain du jour, plus <span class="math inline">\(\beta\)</span> fois la moyenne de <span class="math inline">\(v(x_1, z_1)\)</span>. On remplace dans la moyenne, encore et encore. Une moyenne de moyennes est une moyenne : après <span class="math inline">\(T\)</span> pas, <span class="math inline">\(v(x_0, z_0) \geq \mathbb{E} \bigl[ \sum_{t &lt; T} \beta^t F_t \bigr] + \beta^T\,\mathbb{E}\,v(x_T, z_T)\)</span>. Le dernier terme tend vers zéro, car <span class="math inline">\(v\)</span> est bornée. Donc <span class="math inline">\(v(x_0, z_0)\)</span> est au moins la valeur du plan.</p>
+<p><strong>On s’en approche autant que l’on veut.</strong> À chaque pas, on choisit un <span class="math inline">\(y\)</span> qui atteint le <span class="math inline">\(\sup\)</span> à <span class="math inline">\(\varepsilon\)</span> près. On perd au plus <span class="math inline">\(\varepsilon (1 + \beta + \beta^2 + \cdots) = \frac{\varepsilon}{1 - \beta}\)</span>. Donc <span class="math inline">\(v = V\)</span>.</p>
+</div>
+<p>Tout le chapitre 6 reste vrai aussi. L’état est simplement un couple <span class="math inline">\((x, z)\)</span>. On corrige, on juge, on améliore.</p>
+<div id="exm-cs-four" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.1 (Le four qui s’use par hasard)</strong></span> Le four de Yamina est bon ou usé. Bon, il rapporte <span class="math inline">\(10\)</span>. L’an prochain, il est encore bon une fois sur deux. Usé, il rapporte <span class="math inline">\(4\)</span> et reste usé. Ou l’on ferme un an pour le réparer : il rapporte <span class="math inline">\(0\)</span>, et il sera bon. <span class="math inline">\(\beta = 0{,}9\)</span>. Que faire quand il est usé ?</p>
+</div>
+<p><strong>Résolution.</strong> On devine : réparer. Alors <span class="math inline">\(u = 0{,}9\,b\)</span>, et <span class="math inline">\(b = 10 + 0{,}9 \bigl( \frac12 b + \frac12 u \bigr) = 10 + 0{,}855\,b\)</span>. Donc <span class="math inline">\(b = 69{,}0\)</span> et <span class="math inline">\(u = 62{,}1\)</span>. On vérifie l’autre geste : continuer un an, puis réparer, donne <span class="math inline">\(4 + 0{,}9 \times 62{,}1 = 59{,}9\)</span>. C’est moins.</p>
+<p><strong>Résultat.</strong> Elle répare. Rien n’a changé dans la méthode : deviner, puis tester l’autre geste. Le dé n’a ajouté qu’une <strong>moyenne</strong>.</p>
+</section>
+</section>
+<section id="sec-cs-pluie" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-cs-pluie"><span class="header-section-number">7.2</span> La règle qui résiste à la pluie</h2>
+<section id="faut-il-semer-plus-quand-on-a-peur" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="faut-il-semer-plus-quand-on-a-peur"><span class="header-section-number">7.2.1</span> Faut-il semer plus quand on a peur ?</h3>
+<p>Da Arezki hésite. « S’il risque de ne pas pleuvoir, je sème plus, pour être sûr d’avoir à manger. » Le neveu répond : « Tu es fou. S’il ne pleut pas, tout ce que tu sèmes est perdu. Sème moins ! »</p>
+<p>Qui a raison ?</p>
+<div id="prp-cs-semence" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 7.1 (La même part, qu’il pleuve ou non)</strong></span> La récolte est <span class="math inline">\(r = z A k^\alpha\)</span>, avec <span class="math inline">\(0 &lt; \alpha &lt; 1\)</span>. Le dé <span class="math inline">\(z\)</span> est tiré chaque année, au hasard, sans mémoire, parmi un nombre fini de valeurs positives. Le plaisir est <span class="math inline">\(\ln c\)</span>. Alors la meilleure règle est de semer <span class="math display">\[k' = \alpha \beta\;r .\]</span> La part <span class="math inline">\(\alpha \beta\)</span> est celle du chapitre 4. Elle ne dépend <strong>pas</strong> du dé.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>On devine.</strong> <span class="math inline">\(V(r) = D \ln r + b\)</span>, avec <span class="math inline">\(D = \frac{1}{1 - \alpha\beta}\)</span>. Si l’on sème <span class="math inline">\(k'\)</span>, la moyenne de demain est <span class="math inline">\(D \bigl( \alpha \ln k' + \mathbb{E} \ln (zA) \bigr) + b\)</span>. Le hasard est dans un terme <strong>à part</strong>, qui ne dépend pas de <span class="math inline">\(k'\)</span>.</p>
+<p><strong>On choisit.</strong> On cherche le plus grand de <span class="math inline">\(\ln (r - k') + \beta D \alpha \ln k'\)</span>. La dérivée est nulle quand <span class="math inline">\(k' = \frac{\beta D \alpha}{1 + \beta D \alpha}\,r\)</span>, et cette part vaut <span class="math inline">\(\alpha\beta\)</span>. Le terme en <span class="math inline">\(\ln r\)</span> vaut <span class="math inline">\(1 + \beta D \alpha = D\)</span> : l’équation est vérifiée, et le reste fixe <span class="math inline">\(b\)</span>.</p>
+<p><strong>Très loin.</strong> On compare les plans comme dans la preuve précédente. Avec la règle, la moyenne de <span class="math inline">\(\ln r_T\)</span> reste bornée, et <span class="math inline">\(\beta^T\,\mathbb{E}\,V(r_T)\)</span> tend vers zéro. Pour un autre plan, <span class="math inline">\(c_T \leq r_T\)</span>. Si <span class="math inline">\(\beta^T\,\mathbb{E} \ln r_T\)</span> restait sous un nombre négatif, <span class="math inline">\(\beta^T\,\mathbb{E} \ln c_T\)</span> aussi, et la somme vaudrait <span class="math inline">\(-\infty\)</span>.</p>
+</div>
+<div id="exm-cs-ble" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.2 (Trente, ou dix)</strong></span> Da Arezki a <span class="math inline">\(4\)</span> sacs en terre. Combien sème-t-il s’il pleut ? S’il ne pleut pas ? Que mange-t-il ? À la longue, que lui coûte le hasard ?</p>
+</div>
+<p><strong>Résolution.</strong> S’il pleut, il récolte <span class="math inline">\(30\)</span> : il sème <span class="math inline">\(13{,}5\)</span> et mange <span class="math inline">\(16{,}5\)</span>. Sinon, il récolte <span class="math inline">\(10\)</span> : il sème <span class="math inline">\(4{,}5\)</span> et mange <span class="math inline">\(5{,}5\)</span>. À la longue, on suit le logarithme. Sans hasard, <span class="math inline">\(k = 20{,}25\)</span>. Avec le dé, un champ typique est multiplié par <span class="math inline">\(1{,}5 \times 0{,}5 = 0{,}75\)</span> : il a <span class="math inline">\(15{,}2\)</span> sacs, et un repas typique vaut <span class="math inline">\(24{,}75 \times 0{,}75 = 18{,}6\)</span>.</p>
+<p><strong>Résultat.</strong> Les deux avaient raison, et les deux forces s’annulent <strong>exactement</strong>. C’est un hasard du logarithme. Mais le dé n’est pas gratuit. La récolte moyenne par sac n’a pas changé, et un repas typique perd un quart.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Une règle n’est pas un repas.</strong> La règle est la même : quarante-cinq pour cent. Les repas, eux, sautent d’une année à l’autre. Quand on observe un pays qui change sans cesse, on croit souvent qu’il change de politique. Il suit peut-être la même règle, sous un ciel différent.</p>
+</div>
+</section>
+</section>
+<section id="sec-cs-peur" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-cs-peur"><span class="header-section-number">7.3</span> Garder par peur</h2>
+<section id="un-revenu-qui-peut-manquer" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="un-revenu-qui-peut-manquer"><span class="header-section-number">7.3.1</span> Un revenu qui peut manquer</h3>
+<p>Avec la pluie, le risque touchait <strong>ce que l’on garde</strong>. Prenons un autre risque : celui de ce que l’on <strong>reçoit</strong>. Karim gagne <span class="math inline">\(100\)</span> cette année. L’an prochain, il gagnera <span class="math inline">\(50\)</span> ou <span class="math inline">\(150\)</span>, une chance sur deux. En moyenne, <span class="math inline">\(100\)</span>. Doit-il épargner ?</p>
+<p>Si l’avenir était sûr, non : <span class="math inline">\(100\)</span> aujourd’hui, <span class="math inline">\(100\)</span> demain, tout est égal. Mais il a peur de l’année à <span class="math inline">\(50\)</span>.</p>
+<p>Le plaisir d’un dinar de plus s’écrit <span class="math inline">\(u'(c)\)</span>. Il baisse quand on mange plus. Pour presque tout le monde, il baisse <strong>de moins en moins vite</strong> : la courbe se creuse. Un dinar de plus change la vie de celui qui a faim, et presque rien pour celui qui a bien mangé.</p>
+<div id="prp-cs-peur" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 7.2 (L’épargne de précaution)</strong></span> On vit deux années. On a <span class="math inline">\(w\)</span> aujourd’hui, et l’on recevra <span class="math inline">\(Y\)</span> demain, de moyenne <span class="math inline">\(m\)</span>. On épargne <span class="math inline">\(s\)</span>, qui revient tel quel. On cherche le plus grand de <span class="math inline">\(u(w - s) + \beta\,\mathbb{E}\,u(Y + s)\)</span>. On suppose que <span class="math inline">\(u\)</span> est strictement concave, et que <span class="math inline">\(u'\)</span> est strictement <strong>creuse</strong> (convexe). Si <span class="math inline">\(Y\)</span> est vraiment incertain, on épargne plus que si l’on recevait <span class="math inline">\(m\)</span> à coup sûr.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Soit <span class="math inline">\(s\)</span> le bon choix sans risque : <span class="math inline">\(u'(w - s) = \beta\,u'(m + s)\)</span>. Comme <span class="math inline">\(u'\)</span> est creuse, la moyenne de ses valeurs est au-dessus de sa valeur au milieu : <span class="math inline">\(\mathbb{E}\,u'(Y + s) &gt; u'(m + s)\)</span>. Avec le risque, un dinar épargné de plus rapporte donc <span class="math inline">\(\beta\,\mathbb{E}\,u'(Y + s)\)</span>, et coûte seulement <span class="math inline">\(u'(w - s)\)</span>. Il faut épargner davantage. Et comme <span class="math inline">\(u\)</span> est concave, le bon choix est seul, et il est plus loin.</p>
+</div>
+<div id="exm-cs-peur" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.3 (Onze dinars de peur)</strong></span> (Karim.) <span class="math inline">\(u = \ln c\)</span>, <span class="math inline">\(\beta = 1\)</span>, <span class="math inline">\(100\)</span> aujourd’hui, et <span class="math inline">\(50\)</span> ou <span class="math inline">\(150\)</span> demain. Combien épargne-t-il ? Et si demain valait <span class="math inline">\(80\)</span> ou <span class="math inline">\(120\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> On écrit <span class="math inline">\(\frac{1}{100 - s} = \frac12 \bigl( \frac{1}{50 + s} + \frac{1}{150 + s} \bigr)\)</span>. On réduit : <span class="math inline">\(s^2 + 100 s - 1250 = 0\)</span>, donc <span class="math inline">\(s = 11{,}2\)</span>. Avec <span class="math inline">\(80\)</span> et <span class="math inline">\(120\)</span> : <span class="math inline">\(s^2 + 100 s - 200 = 0\)</span>, donc <span class="math inline">\(s = 2{,}0\)</span>.</p>
+<p><strong>Résultat.</strong> Sans risque, il n’épargnerait rien. Ces <span class="math inline">\(11{,}2\)</span> ne servent qu’à avoir moins peur. Et la peur grandit vite : un risque deux fois et demie plus grand demande presque six fois plus d’épargne.</p>
+</section>
+</section>
+<section id="sec-cs-attendre" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-cs-attendre"><span class="header-section-number">7.4</span> Ce que vaut une année d’attente</h2>
+<section id="un-geste-que-lon-ne-défait-pas" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="un-geste-que-lon-ne-défait-pas"><span class="header-section-number">7.4.1</span> Un geste que l’on ne défait pas</h3>
+<p>Karim veut ouvrir un second magasin. Il coûte <span class="math inline">\(90\)</span>, et on ne le revendra pas. Il rapporte <span class="math inline">\(10\)</span> cette année. L’an prochain, une nouvelle route passera devant, ou non. Il rapportera alors <span class="math inline">\(15\)</span> par an, ou <span class="math inline">\(5\)</span> par an, pour toujours. Une chance sur deux.</p>
+<p>« Fais le compte », dit Samia. En moyenne, <span class="math inline">\(10\)</span> par an, pour toujours. À <span class="math inline">\(\beta = 0{,}9\)</span>, cela vaut <span class="math inline">\(100\)</span>. Le magasin coûte <span class="math inline">\(90\)</span>. « Tu gagnes <span class="math inline">\(10\)</span>. Signe ! »</p>
+<p>Lila lève la main. « Et s’il attendait un an ? »</p>
+<div id="prp-cs-attendre" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 7.3 (Plus de hasard, plus de raisons d’attendre)</strong></span> Ouvrir coûte <span class="math inline">\(I\)</span>. Demain, on saura que le magasin vaut <span class="math inline">\(m + e\)</span> ou <span class="math inline">\(m - e\)</span>, une chance sur deux, avec <span class="math inline">\(e \geq 0\)</span>. Celui qui attend n’ouvrira que s’il y gagne. Attendre vaut donc <span class="math display">\[A(e) = \frac{\beta}{2} \Bigl( \max \{ m + e - I,\ 0 \} + \max \{ m - e - I,\ 0 \} \Bigr) .\]</span> Alors <span class="math inline">\(A(e)\)</span> ne baisse jamais quand <span class="math inline">\(e\)</span> grandit. Ouvrir tout de suite, lui, ne dépend que de la moyenne <span class="math inline">\(m\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>La fonction <span class="math inline">\(A\)</span> est une somme de fonctions creuses (convexes) de <span class="math inline">\(e\)</span>, donc elle est creuse. Et <span class="math inline">\(A(-e) = A(e)\)</span> : on a seulement échangé les deux termes. Une fonction creuse et symétrique est la plus basse en zéro, puis elle ne baisse plus. Ouvrir tout de suite rapporte le gain de l’année, plus <span class="math inline">\(\beta m\)</span>, moins <span class="math inline">\(I\)</span> : <span class="math inline">\(e\)</span> n’y est pas.</p>
+</div>
+<div id="exm-cs-magasin" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.4 (Ouvrir, ou attendre ?)</strong></span> (Karim.) Que vaut le second magasin s’il l’ouvre maintenant ? S’il attend un an ? À partir de quel écart faut-il attendre ?</p>
+</div>
+<p><strong>Résolution.</strong> Demain, le magasin vaudra <span class="math inline">\(\frac{15}{0{,}1} = 150\)</span> ou <span class="math inline">\(\frac{5}{0{,}1} = 50\)</span> : <span class="math inline">\(m = 100\)</span> et <span class="math inline">\(e = 50\)</span>. <strong>Maintenant</strong> : <span class="math inline">\(10 + 0{,}9 \times 100 - 90 = 10\)</span>. <strong>Attendre</strong> : si la route passe, il ouvre et gagne <span class="math inline">\(60\)</span>. Sinon, il n’ouvre pas. <span class="math inline">\(0{,}9 \times \frac12 \times 60 = 27\)</span>. Avec un petit écart, attendre vaut <span class="math inline">\(0{,}45 \times (10 + e)\)</span> dès que <span class="math inline">\(e \geq 10\)</span>. On trouve <span class="math inline">\(10\)</span> pour <span class="math inline">\(e = 12{,}2\)</span>.</p>
+<p><strong>Résultat.</strong> Le magasin est rentable, et il ne faut <strong>pas</strong> l’ouvrir. Pas encore. En signant aujourd’hui, Karim perd un droit : celui de dire non demain. Ce droit vaut <span class="math inline">\(17\)</span>. Aucun compte en moyenne ne le montre.</p>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+La fin de la malédiction ?
+</div>
+<p><strong>Trop d’états.</strong> Au chapitre 4, Bellman butait sur le nombre de cases. Avec le hasard, c’est pire. Il faut compter les prix, les taux, les revenus, et les gens, qui n’ont pas tous la même chose en poche.</p>
+<p><strong>Une autre idée.</strong> Au lieu de remplir une table, on demande à un réseau de neurones de <strong>deviner</strong> la règle. On tire des situations au hasard. On regarde de combien l’équation de Bellman, ou celle d’Euler, est fausse. On corrige le réseau. Lilia Maliar, Serguei Maliar et Pablo Winant ont montré en 2021 que cela marche pour des modèles de grande taille <span class="citation" data-cites="MaliarEtAl2021">(<a href="../references.html#ref-MaliarEtAl2021" role="doc-biblioref">Maliar et al., 2021</a>)</span>.</p>
+<p><strong>Où en est-on ?</strong> En 2026, Jesús Fernández-Villaverde fait le point dans une grande revue. Ces outils résolvent des problèmes que l’on croyait hors d’atteinte <span class="citation" data-cites="FernandezVillaverde2026">(<a href="../references.html#ref-FernandezVillaverde2026" role="doc-biblioref">Fernández-Villaverde, 2026</a>)</span>.</p>
+<p><strong>Ce qui manque.</strong> La preuve. Le théorème de Banach promettait une arrivée, et une erreur connue. Un réseau ne promet rien. On vérifie après coup, comme au chapitre 4 : deviner, puis vérifier.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="MaliarEtAl2021">Maliar et al. (<a href="../references.html#ref-MaliarEtAl2021" role="doc-biblioref">2021</a>)</span> et <span class="citation" data-cites="FernandezVillaverde2026">Fernández-Villaverde (<a href="../references.html#ref-FernandezVillaverde2026" role="doc-biblioref">2026</a>)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-cs-hasard" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-cs-hasard"><span class="header-section-number">7.5</span> Le hasard dans l’équation d’Euler</h2>
+<section id="une-bonne-consommation-ne-prévient-pas" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="une-bonne-consommation-ne-prévient-pas"><span class="header-section-number">7.5.1</span> Une bonne consommation ne prévient pas</h3>
+<p>Il reste à retrouver l’équation du chapitre 1. On la cherche sans Bellman, avec un petit geste : garder un peu plus aujourd’hui, manger un peu plus demain.</p>
+<div id="thm-cs-euler" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 7.2 (Euler, en moyenne)</strong></span> Un dinar épargné rapporte <span class="math inline">\(R\)</span> dinars demain, à coup sûr. On suit le meilleur plan, et l’on peut, à chaque date, garder un peu plus ou un peu moins. Alors <span class="math display">\[u'(c_t) = \beta R\;\mathbb{E}_t\,u'(c_{t+1}) ,\]</span> où <span class="math inline">\(\mathbb{E}_t\)</span> est la moyenne calculée avec ce que l’on sait à la date <span class="math inline">\(t\)</span>. Si <span class="math inline">\(\beta R = 1\)</span> et si <span class="math inline">\(u'\)</span> est une droite qui descend, alors <span class="math inline">\(\mathbb{E}_t\,c_{t+1} = c_t\)</span> : personne ne peut prévoir de combien, ni dans quel sens, la consommation changera.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Un petit geste.</strong> On garde <span class="math inline">\(h\)</span> de plus aujourd’hui. Demain, <strong>quel que soit le dé</strong>, on mange <span class="math inline">\(R h\)</span> de plus, et l’on reprend le plan. Le gain change de <span class="math inline">\(h \bigl( -u'(c_t) + \beta R\,\mathbb{E}_t\,u'(c_{t+1}) \bigr)\)</span>, plus un reste bien plus petit que <span class="math inline">\(h\)</span>. Si la parenthèse était positive, un petit <span class="math inline">\(h &gt; 0\)</span> ferait mieux. Si elle était négative, un petit <span class="math inline">\(h &lt; 0\)</span> ferait mieux. Elle est donc nulle.</p>
+<p><strong>La droite.</strong> Si <span class="math inline">\(u'(c) = a - d c\)</span>, avec <span class="math inline">\(d &gt; 0\)</span>, la moyenne passe à travers : <span class="math inline">\(a - d c_t = a - d\,\mathbb{E}_t\,c_{t+1}\)</span>.</p>
+</div>
+<div id="exm-cs-hall" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.5 (Dix dinars trouvés par terre)</strong></span> Karim vit encore cinq ans. Rien ne rapporte, il n’est pas pressé, et <span class="math inline">\(u'\)</span> est une droite. Il apprend qu’il recevra <span class="math inline">\(10\)</span> de plus, une seule fois. De combien change sa consommation ? Et s’il le savait depuis longtemps ?</p>
+</div>
+<p><strong>Résolution.</strong> Il partage : <span class="math inline">\(\frac{10}{5} = 2\)</span> de plus, chaque année, tout de suite. S’il le savait déjà, il avait déjà partagé : <span class="math inline">\(0\)</span>.</p>
+<p><strong>Résultat.</strong> Seule une <strong>surprise</strong> fait bouger la consommation. C’est l’idée de Hall. Elle se teste, et elle est souvent rejetée : beaucoup de gens dépensent leur prime le jour où ils la reçoivent, même annoncée. Ils n’ont pas tort. Ils n’ont pas d’épargne.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Et si l’on ne connaît pas le dé ?
+</div>
+<p><strong>L’hypothèse cachée.</strong> Partout, on a écrit « une chance sur deux ». Da Arezki connaît sa pluie : il a soixante récoltes derrière lui. Mais qui connaît les chances d’une guerre, d’une épidémie, ou d’un baril à <span class="math inline">\(30\)</span> dollars ?</p>
+<p><strong>Deux mots.</strong> Dès 1921, Frank Knight sépare le <strong>risque</strong>, dont on connaît les chances, et l’<strong>incertitude</strong>, dont on ne les connaît pas. Ce chapitre ne parle que du premier.</p>
+<p><strong>Ce que l’on fait en vrai.</strong> On compte le passé, et l’on appelle cela des chances. C’est ce que nous ferons pour le pétrole. On verra que le résultat dépend beaucoup de l’année où l’on s’arrête de compter.</p>
+</div>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+AM
+</div>
+<div class="p-nom">
+Andreï Markov
+</div>
+<div class="p-dates">
+1856–1922
+</div>
+<div class="p-lieux">
+Riazan, Saint-Pétersbourg
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Des béquilles.</strong> Enfant, il est malade. Il marche avec des béquilles jusque vers dix ans.</p>
+<p><strong>Un élève de Tchebychev.</strong> Il étudie à Saint-Pétersbourg, puis y enseigne. Il cherche si les lois du hasard tiennent encore quand un tirage dépend du précédent.</p>
+<p><strong>Un roman en vers.</strong> En 1913, il prend les vingt mille premières lettres d’<em>Eugène Onéguine</em>, de Pouchkine. Il compte à la main : voyelle, consonne, voyelle. Une voyelle est rarement suivie d’une autre. Le hasard a une mémoire courte.</p>
+<p><strong>Un mauvais caractère.</strong> Il refuse les honneurs du tsar. La même année 1913, le pays fête trois siècles de Romanov. Lui organise une autre fête : les deux cents ans de la loi des grands nombres.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="MacTutorMarkov">MacTutor (<a href="../references.html#ref-MacTutorMarkov" role="doc-biblioref">2026</a>)</span> et <span class="citation" data-cites="Hayes2013">Hayes (<a href="../references.html#ref-Hayes2013" role="doc-biblioref">2013</a>)</span>.</p>
+</div>
+</div>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Trois erreurs à éviter
+</div>
+<p><strong>« En moyenne, cela revient au même. »</strong> Pour une moyenne, oui. Pour quelqu’un qui a peur, ou qui peut attendre, non.</p>
+<p><strong>« Le résultat est mauvais, donc la décision l’était. »</strong> On juge une décision avec ce que l’on savait <strong>avant</strong> le dé.</p>
+<p><strong>« C’est rentable, donc il faut le faire maintenant. »</strong> Il faut encore battre l’attente.</p>
+</div>
+</section>
+</section>
+<section id="sec-cs-algerie" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-cs-algerie"><span class="header-section-number">7.6</span> Application : le ministre qui a peur</h2>
+<section id="trois-temps-pour-un-baril" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="trois-temps-pour-un-baril"><span class="header-section-number">7.6.1</span> Trois temps pour un baril</h3>
+<p>Au chapitre 4, un ministre connaissait l’avenir. Un autre n’en savait rien, et croyait que tout durerait. Voici le troisième. Il ne connaît pas l’avenir, mais il connaît le <strong>dé</strong>.</p>
+<p>Prenons le prix du baril de 1990 à 2024, en dollars de 2024. On range les années en trois temps : <strong>bas</strong> sous <span class="math inline">\(60\)</span> dollars, <strong>moyen</strong> de <span class="math inline">\(60\)</span> à <span class="math inline">\(100\)</span>, <strong>haut</strong> au-dessus. Puis on compte les passages d’une année à la suivante.</p>
+<div id="tbl-cs-de" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,19,17,17,23]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cs-de-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;7.1: Trente-quatre passages, de 1990 à 2024. Prix : <span class="citation" data-cites="EIABrent">U.S. Energy Information Administration (<a href="../references.html#ref-EIABrent" role="doc-biblioref">2026</a>)</span>. Ventes de biens de 2003 à 2022 : <span class="citation" data-cites="BPME2017">Ministère chargé de la PME (<a href="../references.html#ref-BPME2017" role="doc-biblioref">2017</a>)</span> et <span class="citation" data-cites="BPME2022">Ministère chargé de la PME (<a href="../references.html#ref-BPME2022" role="doc-biblioref">2023</a>)</span>. Calculs de l’auteur
+</figcaption>
+<div aria-describedby="tbl-cs-de-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 19%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cette année</th>
+<th style="text-align: center;">L’an prochain : bas</th>
+<th style="text-align: center;">moyen</th>
+<th style="text-align: center;">haut</th>
+<th style="text-align: center;">Ventes du pays, en moyenne</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bas (<span class="math inline">\(16\)</span> fois)</td>
+<td style="text-align: center;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(26\)</span> milliards</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Moyen (<span class="math inline">\(9\)</span> fois)</td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(39\)</span> milliards</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Haut (<span class="math inline">\(9\)</span> fois)</td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(65\)</span> milliards</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="exm-cs-deux" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.6 (Et dans deux ans ?)</strong></span> Le prix est haut. Quelle est la chance qu’il soit encore haut dans deux ans ? Et combien le pays vendra-t-il en moyenne l’an prochain ?</p>
+</div>
+<p><strong>Résolution.</strong> Deux chemins mènent à « haut » : haut puis haut, <span class="math inline">\(\frac69 \times \frac69 = 0{,}444\)</span> ; moyen puis haut, <span class="math inline">\(\frac39 \times \frac39 = 0{,}111\)</span>. En tout, <span class="math inline">\(0{,}56\)</span>. L’an prochain : <span class="math inline">\(\frac69 \times 65 + \frac39 \times 39 = 56\)</span> milliards.</p>
+<p><strong>Résultat.</strong> Quand le prix est haut, on doit s’attendre à vendre <strong>moins</strong> l’an prochain. Personne ne sait quand la chute viendra. Mais elle est dans le dé.</p>
+</section>
+<section id="la-règle" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="la-règle"><span class="header-section-number">7.6.2</span> La règle</h3>
+<p>L’état est l’argent en main, réserves plus ventes de l’année, et le temps du baril. Chaque dépense <span class="math inline">\(c\)</span> donne un plaisir <span class="math inline">\(-\frac1c\)</span>. (C’est la forme du chapitre 1, avec <span class="math inline">\(\theta = 2\)</span>.) On prend <span class="math inline">\(\beta = 0{,}95\)</span>, une réserve qui ne descend jamais sous <span class="math inline">\(20\)</span> milliards, et des dollars qui ne rapportent rien. L’ordinateur résout l’équation de Bellman, avec <span class="math inline">\(1\,600\)</span> cases et trois temps. On applique la règle, chaque année, au <strong>vrai</strong> niveau des réserves.</p>
+<div id="tbl-cs-ministre" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,8,8,8,8,8,8,8,8,8]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cs-ministre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;7.2: Une règle qui connaît le dé, mais pas l’avenir. Réserves : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span>. Calculs de l’auteur
+</figcaption>
+<div aria-describedby="tbl-cs-ministre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Milliards de dollars</th>
+<th style="text-align: right;">2005</th>
+<th style="text-align: right;">2008</th>
+<th style="text-align: right;">2010</th>
+<th style="text-align: right;">2013</th>
+<th style="text-align: right;">2014</th>
+<th style="text-align: right;">2015</th>
+<th style="text-align: right;">2016</th>
+<th style="text-align: right;">2018</th>
+<th style="text-align: right;">2020</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">La règle dit</td>
+<td style="text-align: right;"><span class="math inline">\(44\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(58\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(59\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(56\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(48\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Le pays a dépensé</td>
+<td style="text-align: right;"><span class="math inline">\(33\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(46\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(43\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(62\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(78\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(70\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(59\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>De 2005 à 2011, le pays est <strong>plus prudent</strong> que le ministre qui a peur. En 2012 et 2013, il fait comme lui. De 2014 à 2019, il dépense plus que lui, chaque année, alors que le prix est tombé. En 2020, les deux se rejoignent.</p>
+<div id="fig-cs-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cs-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/2bf47eca82.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cs-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: Prudent pendant l’abondance, en retard pendant la chute. Sources : celles du <a href="#tbl-cs-ministre" class="quarto-xref">tableau&nbsp;<span>7.2</span></a>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="le-dé-de-2013" class="level3" data-number="7.6.3">
+<h3 data-number="7.6.3" class="anchored" data-anchor-id="le-dé-de-2013"><span class="header-section-number">7.6.3</span> Le dé de 2013</h3>
+<p>La règle triche encore un peu. Son dé contient les années 2014 à 2024. En janvier 2014, un vrai ministre ne les avait pas vues. Refaisons le compte avec les seules années 1990 à 2013.</p>
+<div id="exm-cs-2013" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 7.7 (Une chute que personne n’avait vue)</strong></span> De 1990 à 2013, on compte ces passages. Bas : <span class="math inline">\(13\)</span> fois bas, <span class="math inline">\(1\)</span> fois moyen. Moyen : <span class="math inline">\(1\)</span> fois moyen, <span class="math inline">\(2\)</span> fois haut. Haut : <span class="math inline">\(1\)</span> fois moyen, <span class="math inline">\(5\)</span> fois haut. Que manque-t-il ? Avec ce dé-là, la règle dit de dépenser <span class="math inline">\(82\)</span> milliards en 2014. Comparer.</p>
+</div>
+<p><strong>Résolution.</strong> De « moyen », on n’est <strong>jamais</strong> redescendu à « bas ». Le pays en a dépensé <span class="math inline">\(78\)</span>.</p>
+<p><strong>Résultat.</strong> Avec le dé de 2013, le ministre qui a peur dépense <strong>plus</strong> que le pays ne l’a fait. Il n’est pas devenu fou. Il n’avait jamais vu la chute. En 2014, le problème n’était peut-être pas l’imprudence. C’était le dé.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Ce qui tient, et ce qui ne tient pas
+</div>
+<p><strong>Ce qui tient.</strong> Nous avons refait le calcul avec <span class="math inline">\(\beta = 0{,}95\)</span> ou <span class="math inline">\(0{,}97\)</span>, et une peur faible, moyenne ou forte (<span class="math inline">\(\theta = 1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(4\)</span>). Dans les six cas, le pays dépense moins que la règle de 2005 à 2007, en 2009 et en 2010. Et il dépense plus en 2014, 2015, 2016 et 2018. Une fois la chute vue, il faut couper tout de suite.</p>
+<p><strong>Ce qui ne tient pas.</strong> Le niveau. Pour 2014, les six règles vont de <span class="math inline">\(49\)</span> à <span class="math inline">\(77\)</span> milliards.</p>
+<p><strong>Ce que coûte le retard.</strong> Celui qui suit la règle de base à partir de 2014 garde <span class="math inline">\(76\)</span> milliards à la fin de 2021. Le pays en a gardé <span class="math inline">\(46\)</span>.</p>
+<p><strong>Ce que la règle oublie.</strong> Couper vite arrête des chantiers et des usines. Le gaz, les autres dettes, les intérêts des réserves, et la hausse des prix mondiaux n’y sont pas.</p>
+</div>
+<p><strong>Prudence.</strong> Trois temps, et trente-quatre passages : c’est très peu pour connaître un dé. Les limites de <span class="math inline">\(60\)</span> et <span class="math inline">\(100\)</span> dollars sont nos choix. « Dépensé » veut dire, comme au chapitre 4 : ventes de biens, plus baisse des réserves. Ce chapitre ne juge personne. Il montre ce qu’une règle aurait dit, avec un dé donné.</p>
+</section>
+</section>
+<section id="sec-cs-code" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="sec-cs-code"><span class="header-section-number">7.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code vérifie la part de semence sous la pluie, sans la formule. Le deuxième calcule la peur de Karim et son magasin. Le troisième donne la règle du ministre, avec les deux dés.</p>
+<section id="en-r" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">7.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># une grille de récoltes ; deux temps : 0,5 ou 1,5 ; l'itération sur la valeur</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">seq</span>(<span class="fu">log</span>(<span class="dv">1</span>), <span class="fu">log</span>(<span class="dv">90</span>), <span class="at">length.out =</span> <span class="dv">400</span>))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>parts <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="fl">0.99</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>V <span class="ot">&lt;-</span> <span class="fu">log</span>(r)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">200</span>) {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  Q <span class="ot">&lt;-</span> <span class="fu">sapply</span>(parts, <span class="cf">function</span>(p) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    k <span class="ot">&lt;-</span> p <span class="sc">*</span> r                                       <span class="co"># ce que l'on sème</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    demain <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">approx</span>(<span class="fu">log</span>(r), V, <span class="fu">log</span>(<span class="dv">5</span> <span class="sc">*</span> <span class="fu">sqrt</span>(k)), <span class="at">rule =</span> <span class="dv">2</span>)<span class="sc">$</span>y <span class="sc">+</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>              <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">approx</span>(<span class="fu">log</span>(r), V, <span class="fu">log</span>(<span class="dv">15</span> <span class="sc">*</span> <span class="fu">sqrt</span>(k)), <span class="at">rule =</span> <span class="dv">2</span>)<span class="sc">$</span>y</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">log</span>(r <span class="sc">-</span> k) <span class="sc">+</span> <span class="fl">0.9</span> <span class="sc">*</span> demain })</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  V <span class="ot">&lt;-</span> <span class="fu">apply</span>(Q, <span class="dv">1</span>, max) }</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">45</span>), <span class="cf">function</span>(x)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  parts[<span class="fu">which.max</span>(Q[<span class="fu">which.min</span>(<span class="fu">abs</span>(r <span class="sc">-</span> x)), ])])</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.45 0.45 0.45</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>peur <span class="ot">&lt;-</span> <span class="cf">function</span>(bas, haut) <span class="fu">optimize</span>(<span class="cf">function</span>(s)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">log</span>(<span class="dv">100</span> <span class="sc">-</span> s) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(bas <span class="sc">+</span> s) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(haut <span class="sc">+</span> s),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">90</span>), <span class="at">maximum =</span> <span class="cn">TRUE</span>, <span class="at">tol =</span> <span class="fl">1e-8</span>)<span class="sc">$</span>maximum</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">peur</span>(<span class="dv">100</span>, <span class="dv">100</span>), <span class="fu">peur</span>(<span class="dv">80</span>, <span class="dv">120</span>), <span class="fu">peur</span>(<span class="dv">50</span>, <span class="dv">150</span>)), <span class="dv">1</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>attendre <span class="ot">&lt;-</span> <span class="cf">function</span>(e) <span class="fl">0.45</span> <span class="sc">*</span> (<span class="fu">max</span>(<span class="dv">100</span> <span class="sc">+</span> e <span class="sc">-</span> <span class="dv">90</span>, <span class="dv">0</span>) <span class="sc">+</span> <span class="fu">max</span>(<span class="dv">100</span> <span class="sc">-</span> e <span class="sc">-</span> <span class="dv">90</span>, <span class="dv">0</span>))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">10</span>, <span class="fl">12.2</span>, <span class="dv">20</span>, <span class="dv">50</span>), attendre)             <span class="co"># ouvrir : 10</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  0.0  2.0 11.2
+[1]  9.00  9.00  9.99 13.50 27.00</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="7.7.2">
+<h3 data-number="7.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">7.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> {<span class="bu">int</span>(r[<span class="st">"annee"</span>]): r <span class="cf">for</span> r <span class="kw">in</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>     csv.DictReader(<span class="bu">open</span>(<span class="st">"../code/algerie_prix_ventes_1990_2024.csv"</span>))}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>prix <span class="op">=</span> {t: <span class="bu">float</span>(D[t][<span class="st">"brent"</span>]) <span class="op">*</span> <span class="bu">float</span>(D[<span class="dv">2024</span>][<span class="st">"prix_usa"</span>])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">/</span> <span class="bu">float</span>(D[t][<span class="st">"prix_usa"</span>]) <span class="cf">for</span> t <span class="kw">in</span> D}        <span class="co"># en dollars de 2024</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>temps <span class="op">=</span> {t: <span class="bu">int</span>(prix[t] <span class="op">&gt;=</span> <span class="dv">60</span>) <span class="op">+</span> <span class="bu">int</span>(prix[t] <span class="op">&gt;=</span> <span class="dv">100</span>) <span class="cf">for</span> t <span class="kw">in</span> D}</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> {t: <span class="bu">float</span>(D[t][<span class="st">"exportations"</span>]) <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2003</span>, <span class="dv">2023</span>)}</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> {t: <span class="bu">float</span>(D[t][<span class="st">"reserves"</span>]) <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2002</span>, <span class="dv">2023</span>)}</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> de(fin):                                         <span class="co"># les passages, comptés</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> np.zeros((<span class="dv">3</span>, <span class="dv">3</span>))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1990</span>, fin): N[temps[t], temps[t <span class="op">+</span> <span class="dv">1</span>]] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> N</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> regle(P, beta<span class="op">=</span><span class="fl">0.95</span>, theta<span class="op">=</span><span class="dv">2</span>, plancher<span class="op">=</span><span class="dv">20</span>, pas<span class="op">=</span><span class="fl">0.25</span>):</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    G <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">400</span> <span class="op">+</span> pas, pas)<span class="op">;</span> n <span class="op">=</span> <span class="bu">len</span>(G)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> G[:, <span class="va">None</span>] <span class="op">-</span> G                               <span class="co"># en main, moins gardé</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    c1 <span class="op">=</span> np.maximum(c, <span class="fl">1e-9</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    u <span class="op">=</span> np.log(c1) <span class="cf">if</span> theta <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> c1 <span class="op">**</span> (<span class="dv">1</span> <span class="op">-</span> theta) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> theta)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    U <span class="op">=</span> np.where(c <span class="op">&gt;</span> <span class="dv">0</span>, u, <span class="op">-</span><span class="fl">1e12</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> np.zeros((<span class="dv">3</span>, n))<span class="op">;</span> g <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> demain(V):</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>        w <span class="op">=</span> [np.interp(np.minimum(G <span class="op">+</span> y, <span class="dv">400</span>), G, V[j])</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>             <span class="cf">for</span> j, y <span class="kw">in</span> <span class="bu">enumerate</span>((<span class="dv">26</span>, <span class="dv">39</span>, <span class="dv">65</span>))]      <span class="co"># ventes moyennes</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> P <span class="op">@</span> np.array(w)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        h <span class="op">=</span> np.array([(U <span class="op">+</span> beta <span class="op">*</span> w).argmax(<span class="dv">1</span>) <span class="cf">for</span> w <span class="kw">in</span> demain(V)])</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> g <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> (h <span class="op">==</span> g).<span class="bu">all</span>(): <span class="cf">break</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>        g <span class="op">=</span> h                                        <span class="co"># améliorer, puis juger</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">60</span>):</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>            W <span class="op">=</span> demain(V)</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>            V <span class="op">=</span> np.array([U[np.arange(n), g[i]] <span class="op">+</span> beta <span class="op">*</span> W[i][g[i]]</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>                          <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>)])</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">lambda</span> m, i: np.interp(m <span class="op">-</span> plancher, G, G <span class="op">-</span> G[g[i]])</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(de(<span class="dv">2024</span>).astype(<span class="bu">int</span>).tolist(), de(<span class="dv">2013</span>).astype(<span class="bu">int</span>).tolist())</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>tout, avant <span class="op">=</span> [regle(N <span class="op">/</span> N.<span class="bu">sum</span>(<span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>               <span class="cf">for</span> N <span class="kw">in</span> (de(<span class="dv">2024</span>), de(<span class="dv">2013</span>))]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> (<span class="dv">2005</span>, <span class="dv">2008</span>, <span class="dv">2010</span>, <span class="dv">2013</span>, <span class="dv">2014</span>, <span class="dv">2015</span>, <span class="dv">2016</span>, <span class="dv">2018</span>, <span class="dv">2020</span>):</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(t, <span class="st">"vrai"</span>, <span class="bu">round</span>(X[t] <span class="op">+</span> S[t<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> S[t]),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>          <span class="st">"| règle"</span>, <span class="bu">round</span>(tout(S[t<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> X[t], temps[t])))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"2014, avec le dé de 2013 :"</span>, <span class="bu">round</span>(avant(S[<span class="dv">2013</span>] <span class="op">+</span> X[<span class="dv">2014</span>], <span class="dv">2</span>)))</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> S[<span class="dv">2013</span>]</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2014</span>, <span class="dv">2022</span>): s <span class="op">+=</span> X[t] <span class="op">-</span> tout(s <span class="op">+</span> X[t], temps[t])</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"réserves fin 2021 :"</span>, <span class="bu">round</span>(s), <span class="st">"au lieu de"</span>, <span class="bu">round</span>(S[<span class="dv">2021</span>]))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[13, 3, 0], [2, 4, 3], [0, 3, 6]] [[13, 1, 0], [0, 1, 2], [0, 1, 5]]
+2005 vrai 33 | règle 44
+2008 vrai 46 | règle 58
+2010 vrai 43 | règle 59
+2013 vrai 62 | règle 63
+2014 vrai 78 | règle 63
+2015 vrai 70 | règle 56
+2016 vrai 60 | règle 48
+2018 vrai 59 | règle 50
+2020 vrai 38 | règle 38
+2014, avec le dé de 2013 : 82
+réserves fin 2021 : 76 au lieu de 46</code></pre>
+</div>
+</div>
+<p><strong>Lecture.</strong> La part de semence sort à <span class="math inline">\(0{,}45\)</span>, pour une petite et pour une grande récolte. La peur de Karim vaut <span class="math inline">\(0\)</span>, puis <span class="math inline">\(2\)</span>, puis <span class="math inline">\(11{,}2\)</span>. Attendre devient meilleur qu’ouvrir quand l’écart dépasse <span class="math inline">\(12{,}2\)</span>. Et le même programme, avec deux dés, donne deux ministres : l’un dépense <span class="math inline">\(63\)</span> en 2014, l’autre <span class="math inline">\(82\)</span>.</p>
+</section>
+</section>
+<section id="sec-cs-synthese" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="sec-cs-synthese"><span class="header-section-number">7.8</span> Synthèse</h2>
+<div id="tbl-cs-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[27,31,25,17]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cs-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;7.3: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-cs-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 31%">
+<col style="width: 25%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bellman tient-il encore ?</td>
+<td style="text-align: left;">oui, en moyenne</td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span> bornée, dé connu</td>
+<td style="text-align: left;"><a href="#thm-cs-bellman" class="quarto-xref">théorème&nbsp;<span>7.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">La pluie change-t-elle la règle ?</td>
+<td style="text-align: left;">non : la part <span class="math inline">\(\alpha\beta\)</span></td>
+<td style="text-align: left;">plaisir en <span class="math inline">\(\ln\)</span></td>
+<td style="text-align: left;"><a href="#prp-cs-semence" class="quarto-xref">proposition&nbsp;<span>7.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Garde-t-on plus par peur ?</td>
+<td style="text-align: left;">oui</td>
+<td style="text-align: left;"><span class="math inline">\(u'\)</span> creuse</td>
+<td style="text-align: left;"><a href="#prp-cs-peur" class="quarto-xref">proposition&nbsp;<span>7.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Faut-il attendre ?</td>
+<td style="text-align: left;">plus l’écart est grand, plus oui</td>
+<td style="text-align: left;">geste sans retour</td>
+<td style="text-align: left;"><a href="#prp-cs-attendre" class="quarto-xref">proposition&nbsp;<span>7.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Et Euler ?</td>
+<td style="text-align: left;"><span class="math inline">\(u'(c_t) = \beta R\,\mathbb{E}_t u'(c_{t+1})\)</span></td>
+<td style="text-align: left;">on peut épargner et reprendre</td>
+<td style="text-align: left;"><a href="#thm-cs-euler" class="quarto-xref">théorème&nbsp;<span>7.2</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Le hasard entre dans l’équation par une moyenne. La méthode ne change pas.</li>
+<li>La règle peut rester la même sous la pluie. Les repas, eux, changent.</li>
+<li>On garde plus par peur, quand un dinar compte beaucoup les mauvaises années.</li>
+<li>Un projet rentable peut attendre. Le droit de dire non a une valeur.</li>
+<li>Seule une surprise devrait changer la consommation.</li>
+<li>En Algérie, la prudence a duré jusqu’en 2013. La coupe est venue trop tard. Et le dé de 2013 ne montrait pas la chute.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> La pièce est tombée. Face.</p>
+<p>« Pas de pluie », dit Amine.</p>
+<p>Da Arezki hausse les épaules. Dix sacs. Il en pousse quatre et demi vers la droite. « Ça, c’est pour la terre. » Le reste, vers la gauche. « Ça, c’est pour nous. »</p>
+<p>« Et si c’était pile ? » demande Lila.</p>
+<p>« La même chose. En plus grand. »</p>
+<p>Elle ferme son cahier. Elle y a écrit sept mots, un par chapitre : un chemin, un prix, une fin, une règle, une correction, une machine, un dé.</p>
+<p>« C’est fini ? » demande-t-elle.</p>
+<p>« Non, dit Walid. Jusqu’ici, tu décidais <strong>seule</strong>. »</p>
+<p>Dehors, Karim ouvre son épicerie. En face, quelqu’un en ouvre une autre.</p>
+<p><strong>Ce qui n’est pas établi.</strong> On n’a pas traité les gains sans borne en général, ni les dés qui ont une infinité de faces. On n’a pas dit comment apprendre un dé que l’on ne connaît pas. Et dans tout ce livre, une seule personne décide. Quand les autres décident aussi, et devinent ce que l’on va faire, il faut une autre théorie : celle des jeux, et de l’équilibre.</p>
+</section>
+<section id="sec-cs-questions" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="sec-cs-questions"><span class="header-section-number">7.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Pourquoi un plan devient-il une promesse, avec le hasard ?</li>
+<li>Que veut dire « le hasard a une mémoire courte » ?</li>
+<li>Pourquoi Da Arezki sème-t-il la même part, qu’il pleuve ou non ?</li>
+<li>Pourquoi Karim épargne-t-il, alors que son revenu moyen ne baisse pas ?</li>
+<li>Un magasin rapporte en moyenne plus qu’il ne coûte. Pourquoi attendre ?</li>
+<li>Pourquoi le dé de 2013 trompe-t-il le ministre ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>On choisit après avoir vu le dé. Il faut donc dire quoi faire dans chaque cas.</li>
+<li>Pour connaître les chances de demain, il suffit de connaître aujourd’hui.</li>
+<li>La peur pousse à semer plus, le risque de tout perdre à semer moins. Avec un logarithme, les deux s’annulent.</li>
+<li>Un dinar compte plus les mauvaises années.</li>
+<li>L’an prochain, on saura. En ouvrant, on perd le droit de renoncer.</li>
+<li>Il ne contient aucune descente de « moyen » à « bas ».</li>
+</ol>
+</section>
+<section id="sec-cs-exercices" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="sec-cs-exercices"><span class="header-section-number">7.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="7.10.1">
+<h3 data-number="7.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">7.10.1</span> Démontrer</h3>
+<div id="exr-cs-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.1 (Dans deux ans)</strong></span> <span class="math inline">\(P\)</span> est la table des chances d’une chaîne de Markov. Montrer que les chances dans deux ans sont <span class="math inline">\(P^2\)</span>, le produit de la table par elle-même.</p>
+</div>
+<p><strong>Solution.</strong> Pour aller de <span class="math inline">\(i\)</span> à <span class="math inline">\(j\)</span> en deux ans, on passe par un <span class="math inline">\(k\)</span> : <span class="math inline">\(P(i, k)\,P(k, j)\)</span>. On additionne sur <span class="math inline">\(k\)</span>. C’est la règle du produit de deux tables.</p>
+<div id="exr-cs-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.2 (Un placement risqué)</strong></span> On a <span class="math inline">\(w\)</span>, on épargne <span class="math inline">\(s\)</span>, et l’on recevra <span class="math inline">\(\tilde R s\)</span> demain, où <span class="math inline">\(\tilde R &gt; 0\)</span> est au hasard. Pas d’autre revenu. <span class="math inline">\(u = \ln c\)</span>. Montrer que <span class="math inline">\(s = \frac{\beta}{1 + \beta} w\)</span>, quel que soit le hasard.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\mathbb{E} \ln (\tilde R s) = \ln s + \mathbb{E} \ln \tilde R\)</span>. Le hasard est à part. Il reste <span class="math inline">\(\ln (w - s) + \beta \ln s\)</span>, dont la dérivée est nulle quand <span class="math inline">\(s = \beta (w - s)\)</span>.</p>
+<div id="exr-cs-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.3 (Sans courbure, sans peur)</strong></span> Dans la <a href="#prp-cs-peur" class="quarto-xref">proposition&nbsp;<span>7.2</span></a>, on suppose que <span class="math inline">\(u'\)</span> est une droite. Montrer que le risque ne change pas l’épargne.</p>
+</div>
+<p><strong>Solution.</strong> Si <span class="math inline">\(u'\)</span> est une droite, <span class="math inline">\(\mathbb{E}\,u'(Y + s) = u'(m + s)\)</span>. L’équation est la même que sans risque.</p>
+<div id="exr-cs-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.4 (Plus de risque, plus d’épargne)</strong></span> <span class="math inline">\(Y\)</span> vaut <span class="math inline">\(m + e\)</span> ou <span class="math inline">\(m - e\)</span>, une chance sur deux, et <span class="math inline">\(u'\)</span> est strictement creuse. Montrer que l’épargne grandit avec <span class="math inline">\(e\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac12 \bigl( u'(m + e + s) + u'(m - e + s) \bigr)\)</span> est une fonction de <span class="math inline">\(e\)</span> creuse et symétrique, comme dans la <a href="#prp-cs-attendre" class="quarto-xref">proposition&nbsp;<span>7.3</span></a>. Elle monte avec <span class="math inline">\(e\)</span>. Un dinar épargné rapporte donc plus.</p>
+<div id="exr-cs-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.5 (Le prix de la pluie)</strong></span> Montrer que <span class="math inline">\(\mathbb{E} \ln z &lt; \ln \mathbb{E} z\)</span> dès que <span class="math inline">\(z\)</span> est vraiment au hasard.</p>
+</div>
+<p><strong>Solution.</strong> Le logarithme est strictement concave : il est sous sa tangente au point <span class="math inline">\(\mathbb{E} z\)</span>. <span class="math inline">\(\ln z \leq \ln \mathbb{E} z + \frac{z - \mathbb{E} z}{\mathbb{E} z}\)</span>, avec une inégalité stricte si <span class="math inline">\(z \neq \mathbb{E} z\)</span>. On prend la moyenne : le second terme disparaît.</p>
+<div id="exr-cs-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.6 (Sans surprise, pas d’attente)</strong></span> Dans la <a href="#prp-cs-attendre" class="quarto-xref">proposition&nbsp;<span>7.3</span></a>, <span class="math inline">\(e = 0\)</span>, et ouvrir maintenant rapporte <span class="math inline">\(\pi + \beta m - I\)</span>, avec <span class="math inline">\(\pi &gt; (1 - \beta) I\)</span> et <span class="math inline">\(m \geq I\)</span>. Montrer qu’il faut ouvrir tout de suite.</p>
+</div>
+<p><strong>Solution.</strong> Attendre vaut <span class="math inline">\(\beta (m - I)\)</span>. La différence est <span class="math inline">\(\pi + \beta m - I - \beta m + \beta I = \pi - (1 - \beta) I &gt; 0\)</span>.</p>
+<div id="exr-cs-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.7 (Rien à apprendre du passé)</strong></span> <span class="math inline">\(\mathbb{E}_t c_{t+1} = c_t\)</span>. Soit <span class="math inline">\(h\)</span> un nombre connu à la date <span class="math inline">\(t\)</span>. Montrer que <span class="math inline">\(\mathbb{E}_t \bigl[ h\,(c_{t+1} - c_t) \bigr] = 0\)</span>. Quel test cela suggère-t-il ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(h\)</span> est connu : il sort de la moyenne. Aucune information d’hier ne doit donc aider à prévoir le changement de la consommation. On fait une régression, et l’on regarde si les coefficients sont nuls.</p>
+<div id="exr-cs-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.8 (Savoir ne nuit pas)</strong></span> Montrer que <span class="math inline">\(\mathbb{E} \max \{ v, 0 \} \geq \max \{ \mathbb{E} v, 0 \}\)</span>. Interpréter.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\max \{ v, 0 \} \geq v\)</span> et <span class="math inline">\(\max \{ v, 0 \} \geq 0\)</span>. On prend les moyennes. Celui qui choisit après avoir vu fait au moins aussi bien que celui qui choisit avant.</p>
+<div id="exr-cs-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.9 (Howard, avec un dé)</strong></span> Le nombre d’états et de gestes est fini. Montrer que la valeur d’une règle <span class="math inline">\(g\)</span> vérifie des équations ordinaires, une par couple <span class="math inline">\((x, z)\)</span>, et qu’elles ont une seule solution.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(V_g(x, z) = F(x, g(x, z), z) + \beta \sum_{z'} P(z, z')\,V_g(g(x, z), z')\)</span>. Deux devinettes à distance <span class="math inline">\(d\)</span> ont des moyennes à distance au plus <span class="math inline">\(d\)</span>. C’est une contraction, de rapport <span class="math inline">\(\beta\)</span>.</p>
+</section>
+<section id="calculer" class="level3" data-number="7.10.2">
+<h3 data-number="7.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">7.10.2</span> Calculer</h3>
+<div id="exr-cs-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.10 (Pluie, puis soleil)</strong></span> Da Arezki a <span class="math inline">\(9\)</span> sacs en terre. Il pleut cette année, et pas l’an prochain. Combien sème-t-il chaque fois ?</p>
+</div>
+<p><strong>Solution.</strong> Récolte : <span class="math inline">\(15 \times 3 = 45\)</span>. Il sème <span class="math inline">\(20{,}25\)</span>. Puis <span class="math inline">\(5 \times 4{,}5 = 22{,}5\)</span>. Il sème <span class="math inline">\(10{,}1\)</span>.</p>
+<div id="exr-cs-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.11 (Un prix bas qui dure)</strong></span> Le prix est bas. Quelle est la chance qu’il soit encore bas dans deux ans ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{13}{16} \times \frac{13}{16} + \frac{3}{16} \times \frac29 = 0{,}660 + 0{,}042 = 0{,}70\)</span>.</p>
+<div id="exr-cs-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.12 (Une petite peur)</strong></span> Karim gagne <span class="math inline">\(100\)</span> aujourd’hui, et <span class="math inline">\(90\)</span> ou <span class="math inline">\(110\)</span> demain. <span class="math inline">\(u = \ln c\)</span> et <span class="math inline">\(\beta = 1\)</span>. Combien épargne-t-il ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\((90 + s)(110 + s) = (100 - s)(100 + s)\)</span> donne <span class="math inline">\(s^2 + 100 s - 50 = 0\)</span>, donc <span class="math inline">\(s = 0{,}50\)</span>.</p>
+<div id="exr-cs-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.13 (Juger le four)</strong></span> Dans l’exemple 7.1, juger la règle « toujours continuer ». L’améliorer.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(u = \frac{4}{0{,}1} = 40\)</span>. <span class="math inline">\(b = 10 + 0{,}45\,b + 0{,}45 \times 40\)</span>, donc <span class="math inline">\(b = 50{,}9\)</span>. Réparer donne <span class="math inline">\(0{,}9 \times 50{,}9 = 45{,}8\)</span>, plus que <span class="math inline">\(40\)</span>. On répare.</p>
+<div id="exr-cs-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.14 (Une petite route)</strong></span> L’an prochain, le magasin de Karim rapportera <span class="math inline">\(11\)</span> ou <span class="math inline">\(9\)</span> par an. Ouvrir, ou attendre ?</p>
+</div>
+<p><strong>Solution.</strong> Demain, il vaudra <span class="math inline">\(110\)</span> ou <span class="math inline">\(90\)</span>. Attendre : <span class="math inline">\(0{,}9 \times \frac12 \times 20 = 9\)</span>. Ouvrir : <span class="math inline">\(10\)</span>. Il ouvre.</p>
+<div id="exr-cs-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.15 (Un prix pour savoir)</strong></span> Quelqu’un sait déjà si la route passera, et vend l’information à Karim <strong>aujourd’hui</strong>. Combien vaut-elle au plus, s’il peut ouvrir tout de suite ?</p>
+</div>
+<p><strong>Solution.</strong> Si elle passe : <span class="math inline">\(10 + 135 - 90 = 55\)</span>. Sinon : <span class="math inline">\(10 + 45 - 90 &lt; 0\)</span>, il n’ouvre pas. En moyenne, <span class="math inline">\(27{,}5\)</span>. Sans l’information, le mieux est <span class="math inline">\(27\)</span>. Elle vaut <span class="math inline">\(0{,}5\)</span> : il apprendrait la même chose gratuitement, un an plus tard.</p>
+<div id="exr-cs-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.16 (Le temps moyen)</strong></span> Le prix est moyen. Combien le pays vendra-t-il l’an prochain, en moyenne ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac29 \times 26 + \frac49 \times 39 + \frac39 \times 65 = 45\)</span> milliards.</p>
+<div id="exr-cs-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.17 (Une bonne nouvelle)</strong></span> Un ménage vit encore vingt ans. <span class="math inline">\(u'\)</span> est une droite, rien ne rapporte. Il apprend qu’il gagnera <span class="math inline">\(3\)</span> de plus <strong>chaque</strong> année, jusqu’à la fin. De combien change sa consommation ? Comparer avec un gain de <span class="math inline">\(3\)</span>, une seule fois.</p>
+</div>
+<p><strong>Solution.</strong> De <span class="math inline">\(3\)</span>. Avec un gain unique : <span class="math inline">\(0{,}15\)</span>. Une surprise qui dure change la vie. Une surprise qui passe s’épargne.</p>
+<div id="exr-cs-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.18 (Compter les cases)</strong></span> Le ministre a <span class="math inline">\(1\,601\)</span> niveaux de dollars et trois temps. Combien d’états ? Et si l’on ajoute la dette, avec <span class="math inline">\(100\)</span> niveaux ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(4\,803\)</span>. Puis <span class="math inline">\(480\,300\)</span>, et autant de fois plus de travail à chaque correction. C’est la malédiction du chapitre 4.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="7.10.3">
+<h3 data-number="7.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">7.10.3</span> Sujets d’examen</h3>
+<div id="exr-cs-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.19 (Sujet A : le forage)</strong></span> Un village peut forer un puits, pour <span class="math inline">\(60\)</span>. Cette année, il rapporterait <span class="math inline">\(5\)</span>. L’an prochain, on saura si la nappe est grande : il rapportera alors <span class="math inline">\(10\)</span> par an, pour toujours. Ou petite : <span class="math inline">\(2\)</span> par an. Une chance sur deux. <span class="math inline">\(\beta = 0{,}9\)</span>.</p>
+<ol type="1">
+<li>Calculer la valeur moyenne du puits, l’an prochain.</li>
+<li>Que rapporte le forage immédiat ?</li>
+<li>Que rapporte l’attente ?</li>
+<li>Le prix tombe à <span class="math inline">\(40\)</span>. Que faire ?</li>
+<li>Et à <span class="math inline">\(10\)</span> ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) <span class="math inline">\(100\)</span> ou <span class="math inline">\(20\)</span> : <span class="math inline">\(60\)</span> en moyenne. (2) <span class="math inline">\(5 + 54 - 60 = -1\)</span>. (3) <span class="math inline">\(0{,}9 \times \frac12 \times 40 = 18\)</span>. (4) Forer : <span class="math inline">\(19\)</span>. Attendre : <span class="math inline">\(0{,}45 \times 60 = 27\)</span>. On attend encore. (5) Forer : <span class="math inline">\(49\)</span>. Attendre : <span class="math inline">\(0{,}45 \times (90 + 10) = 45\)</span>. On fore : même une petite nappe vaut le prix.</p>
+<div id="exr-cs-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 7.20 (Sujet B : commenter quatre phrases)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>« Le ministre a gardé des dollars, et le prix n’est pas tombé. Il a eu tort. »</li>
+<li>« La règle ne dépend pas de la pluie, donc la pluie ne coûte rien. »</li>
+<li>« Le projet est rentable. Le retarder d’un an est une faute. »</li>
+<li>« Nous avons trente-cinq ans de données : nous connaissons le risque. »</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) On juge avec ce qu’il savait avant. Une assurance n’est pas inutile parce que la maison n’a pas brûlé. (2) La règle est la même, mais un repas typique perd un quart. (3) Pas si l’on apprend quelque chose en attendant, et si l’on ne peut pas revenir en arrière. (4) Avec vingt-trois passages, on n’avait jamais vu une descente de « moyen » à « bas ». Trente-quatre ne suffisent peut-être pas non plus.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-BrockMirman1972" class="csl-entry" role="listitem">
+Brock, W. A., et Mirman, L. J. (1972). <span>Optimal Economic Growth and Uncertainty: The Discounted Case</span>. <em>Journal of Economic Theory</em>, <em>4</em>(3), 479‑513. <a href="https://doi.org/10.1016/0022-0531(72)90135-4">https://doi.org/10.1016/0022-0531(72)90135-4</a>
+</div>
+<div id="ref-FernandezVillaverde2026" class="csl-entry" role="listitem">
+Fernández-Villaverde, J. (2026). <span>Deep Learning for Solving Economic Models</span>. <em>Journal of Economic Literature</em>, <em>64</em>(3), 829‑875. <a href="https://doi.org/10.1257/jel.20261794">https://doi.org/10.1257/jel.20261794</a>
+</div>
+<div id="ref-Hall1978" class="csl-entry" role="listitem">
+Hall, R. E. (1978). <span>Stochastic Implications of the Life Cycle-Permanent Income Hypothesis: Theory and Evidence</span>. <em>Journal of Political Economy</em>, <em>86</em>(6), 971‑987.
+</div>
+<div id="ref-Hayes2013" class="csl-entry" role="listitem">
+Hayes, B. (2013). <span>First Links in the Markov Chain</span>. <em>American Scientist</em>, <em>101</em>(2), 92‑97. <a href="https://www.americanscientist.org/article/first-links-in-the-markov-chain">https://www.americanscientist.org/article/first-links-in-the-markov-chain</a>
+</div>
+<div id="ref-Henry1974" class="csl-entry" role="listitem">
+Henry, C. (1974). <span>Investment Decisions Under Uncertainty: The <span>«&nbsp;Irreversibility Effect&nbsp;»</span></span>. <em>American Economic Review</em>, <em>64</em>(6), 1006‑1012.
+</div>
+<div id="ref-Leland1968" class="csl-entry" role="listitem">
+Leland, H. E. (1968). <span>Saving and Uncertainty: The Precautionary Demand for Saving</span>. <em>Quarterly Journal of Economics</em>, <em>82</em>(3), 465‑473.
+</div>
+<div id="ref-MacTutorMarkov" class="csl-entry" role="listitem">
+MacTutor. (2026). <em><span>Andrei Andreyevich Markov</span></em>. Université de St Andrews ; consulté en décembre 2026. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Markov/">https://mathshistory.st-andrews.ac.uk/Biographies/Markov/</a>
+</div>
+<div id="ref-MaliarEtAl2021" class="csl-entry" role="listitem">
+Maliar, L., Maliar, S., et Winant, P. (2021). <span>Deep Learning for Solving Dynamic Economic Models</span>. <em>Journal of Monetary Economics</em>, <em>122</em>, 76‑101. <a href="https://doi.org/10.1016/j.jmoneco.2021.07.004">https://doi.org/10.1016/j.jmoneco.2021.07.004</a>
+</div>
+<div id="ref-BPME2017" class="csl-entry" role="listitem">
+Ministère chargé de la PME. (2017). <em><span>Bulletin d’information statistique de la PME n° 31, premier semestre 2017</span></em>. Alger.
+</div>
+<div id="ref-BPME2022" class="csl-entry" role="listitem">
+Ministère chargé de la PME. (2023). <em><span>Bulletin d’information statistique de la PME n° 42, données de 2022</span></em>. Alger, avril.
+</div>
+<div id="ref-EIABrent" class="csl-entry" role="listitem">
+U.S. Energy Information Administration. (2026). <em><span>Europe Brent Spot Price FOB, moyennes annuelles</span></em>. Série RBRTE, consultée en décembre 2026. <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&amp;s=rbrte&amp;f=a">https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&amp;s=rbrte&amp;f=a</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
