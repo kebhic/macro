@@ -1,0 +1,354 @@
+## {.plain}
+
+```{=latex}
+\couverture{.7}{Le principe du maximum, exposé 3 sur 3}
+```
+
+## La citerne de Mourad
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+En été, Mourad vend l'eau de sa citerne. Il a \cle{55} mètres cubes.
+
+
+\onslide<2->
+
+Son tuyau est étroit : \cle{10} mètres cubes par jour, pas plus.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Le prix change chaque jour de marché. Il y a dix jours.
+
+
+\onslide<4->
+
+Il ne peut pas tout vendre le meilleur jour.
+
+
+```{=latex}
+\resultat{Quels jours \textbf{ouvrir} ?}
+```
+
+:::
+::::
+
+## La règle du seuil
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} On doit vendre un stock $S$, au prix $\pi(t)$, avec un débit limité. Le meilleur plan a un \cle{seuil} $\lambda$ (lambda) : on ouvre à fond si $\pi > \lambda$, on ferme si $\pi < \lambda$.}
+```
+
+
+:::
+::: {.column width="48%"}
+
+\cle{La preuve.} Soit $q$ ce plan, et $w$ un autre. Ils vendent autant :
+
+
+```{=latex}
+\formule{\int \pi\,(q - w) = \int (\pi - \lambda)\,(q - w)}
+```
+
+
+
+\onslide<2->
+
+Si $\pi > \lambda$, alors $q$ est au maximum : $q \geq w$.
+
+
+\onslide<3->
+
+Si $\pi < \lambda$, alors $q = 0 \leq w$.
+
+
+\onslide<4->
+
+Le produit n'est \cle{jamais} négatif. $\blacksquare$
+:::
+::::
+
+## Dix jours de marché
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Les prix : 4, 7, 3, 9, 6, 5, 8, 2, 6,5 et 10.
+
+
+\onslide<2->
+
+On les range : 10, 9, 8, 7, 6,5. Cinq jours à fond font 50.
+
+
+\onslide<3->
+
+Il reste 5 mètres cubes, au prix 6. Donc $\lambda = \dep{6}$.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<4->
+
+
+```{=latex}
+\formule{10 \times 40{,}5 + 5 \times 6 = \dep{435}}
+```
+
+
+
+\onslide<5->
+
+La même quantité chaque jour donnerait 333.
+
+
+```{=latex}
+\resultat{Trente pour cent de plus, sans une goutte de \textbf{plus}.}
+```
+
+:::
+::::
+
+## Le seuil monte
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Si l'argent rapporte 5 \% par an, attendre doit rapporter \cle{autant}.
+
+
+\onslide<2->
+
+Le seuil monte donc de 5 \% par an.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Un baril gardé sous terre est un \cle{placement}.
+
+```{=latex}
+\onslide<3->{\legende{Harold Hotelling, 1931.}}
+```
+
+
+```{=latex}
+\resultat{Le pétrole de l'Algérie, c'est la citerne de Mourad. En \textbf{grand}.}
+```
+
+:::
+::::
+
+## Si l’on avait su
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+De 1998 à 2024, l'Algérie produit environ \cle{16 milliards} de barils.
+
+
+\onslide<2->
+
+On garde ce total. On garde le plus fort débit : 1992 milliers de barils par jour, en 2007.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Cela fait \cle{22 années} à fond, sur 27. Il faut donc en fermer cinq.
+
+
+\onslide<4->
+
+On range les prix, avec 5 \% d'intérêt. Le seuil de 1998 est de 21,1 dollars.
+
+
+```{=latex}
+\resultat{Lesquelles \textbf{fermer} ?}
+```
+
+:::
+::::
+
+## Cinq années à fermer
+
+```{=latex}
+\centering\vspace{0mm}
+\begin{tikzpicture}[x=3.75mm,y=.4mm]
+  \onslide<2->{\foreach \t in {0,1,4,18,22} \fill[encre,opacity=.13] ({\t-.5},0) rectangle ({\t+.5},116);}
+  \draw[encre] (-.7,0)--(27,0); \foreach \y in {25,50,75,100} {\draw[encre,opacity=.15] (-.7,\y)--(26.8,\y); \node[et,left] at (-.7,\y) {\y};} \foreach \x/\a in {2/2000,7/2005,12/2010,17/2015,22/2020} \node[et,below] at (\x,0) {\a};
+  \draw[eau,line width=2.2pt] plot coordinates {(0,12.8) (1,17.9) (2,28.7) (3,24.5) (4,25.0) (5,28.9) (6,38.3) (7,54.6) (8,65.2) (9,72.4) (10,96.9) (11,61.7) (12,79.6) (13,111.3) (14,111.6) (15,108.6) (16,99.0) (17,52.3) (18,43.6) (19,54.1) (20,71.3) (21,64.3) (22,42.0) (23,70.9) (24,100.9) (25,82.0) (26,81.0)};
+  \draw[encre,line width=1.8pt,dashed,domain=0:26,samples=50] plot (\x,{21.129*exp(.04879*\x)});
+  \node[etg,eau,left] at (9.4,88) {le baril}; \node[etg,right] at (9.2,14) {le seuil, 5~\% de plus par an};
+\end{tikzpicture}\\[1mm]
+\legende{Dollars par baril. Bandes : 1998, 1999, 2002, 2016, 2020. EIA ; calculs de l'auteur.}
+```
+
+## Et le vrai robinet ?
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{18}\selectfont\begin{tabular}{@{}l@{\hskip 9mm}r@{\hskip 9mm}r@{\hskip 9mm}r@{\hskip 9mm}r@{}}\toprule
+ & 2008 & 2012 & 2016 & 2020\\ \midrule
+Prix du baril, dollars & 96,9 & 111,6 & 43,6 & 42,0\\
+La règle dit & ouvrir & ouvrir & fermer & fermer\\
+Milliers de barils par jour & 1951 & 1537 & 1577 & 1332\\ \bottomrule
+\end{tabular}\par}
+\legende{EIA ; Statista, d'après l'Energy Institute, 2025.}
+```
+
+
+\onslide<2->
+
+De 2012 à 2016, le baril perd plus de la moitié de sa valeur. Le pays en produit un peu \cle{plus}.
+
+
+\onslide<3->
+
+Corrélation entre le prix et la quantité : $-0{,}02$. Le robinet n'a \cle{pas} suivi le prix.
+
+## Pourquoi ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+\cle{La pression.} Au Texas, les puits déjà ouverts n'écoutent pas le prix.
+
+```{=latex}
+{\legende{Anderson, Kellogg et Salant, 2018.}}
+```
+
+
+\onslide<2->
+
+\cle{L'accord.} L'OPEP décide d'une partie du débit.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+\cle{Le budget.} Quand le baril tombe, l'État a plus besoin de vendre.
+
+
+\onslide<4->
+
+\cle{Le brouillard.} En 2002, personne ne connaît le prix de 2008.
+
+
+```{=latex}
+\resultat{La première raison est mesurée. Les autres sont notre \textbf{lecture}.}
+```
+
+:::
+::::
+
+## Combien a-t-on perdu ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le vrai robinet a rapporté 521 milliards de dollars de 1998.
+
+
+\onslide<2->
+
+Le plan qui connaît tous les prix : 564.
+
+
+```{=latex}
+\formule{\frac{564}{521} = \dep{1{,}08}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Seulement 8 \% de plus, en \cle{devinant} vingt-sept prix.
+
+
+\onslide<4->
+
+Un robinet presque aveugle a fait presque aussi bien.
+
+
+```{=latex}
+\resultat{Ce calcul ne juge personne. Il dit le prix d'une \textbf{information}.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+On range les années, de la meilleure à la pire.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+A <- read.csv(
+  "algerie_petrole_1998_2024.csv")
+q <- A$production
+v <- A$brent / 1.05^(A$annee - 1998)
+o <- order(-v); m <- max(q)
+x <- pmin(m, pmax(0, sum(q) - m*0:26))
+A$annee[o][x == 0]
+sum(v[o] * x) / sum(v * q)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+def vend(P, m, S):
+    r = 0
+    for p in sorted(P, reverse=True):
+        q = min(m, S); S -= q
+        r += p*q
+        if S <= 0: return r, p
+P = [4, 7, 3, 9, 6, 5, 8, 2, 6.5, 10]
+print(vend(P, 10, 55), 5.5 * sum(P))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{\textbf{Cinq} années fermées, \textbf{8~\%} de plus. Mourad : \textbf{435}, contre \textbf{333}. Seuil : \textbf{6}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Un stock et un tuyau étroit : on ouvre au-dessus d'un seuil.
+- Ce seuil monte comme l'intérêt.
+- Le robinet de l'Algérie n'a pas suivi le prix du baril.
+
+Et si Hocine ne part plus ? Sans dernier jour, où commence-t-on ? C'est le chapitre 3.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Cinq jours, aux prix 5, 9, 4, 7 et 6. Un tuyau de 10, un stock de 25. La recette ? Le seuil ?
+\onslide<2->{\par\ruban{Réponse}
+$90 + 70 + 5 \times 6 = \textbf{190}$, et le seuil est \textbf{6}.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Commande optimale et programmation dynamique}, chapitre 2.}}
+```
+:::
+::::
