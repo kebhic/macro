@@ -1,0 +1,363 @@
+## {.plain}
+
+```{=latex}
+\couverture{.45}{Cas stochastique, exposé 1 sur 3}
+```
+
+## Et s’il ne pleut pas ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Walid fait tourner une \cle{pièce} sur la table.
+
+
+\onslide<2->
+
+Pile, il pleut. Avec 4 sacs, Da Arezki récolte 30.
+
+
+\onslide<3->
+
+Face, il ne pleut pas. Il récolte 10.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<4->
+
+« En moyenne, 20 », dit Amine.
+
+
+\onslide<5->
+
+« On ne mange pas une \cle{moyenne} », répond le vieux.
+
+
+```{=latex}
+\resultat{Comment décider quand demain est un \textbf{coup de dé} ?}
+```
+
+:::
+::::
+
+## Une promesse
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+On voit le temps qu'il fait. Puis on choisit. Puis le dé \cle{tombe}.
+
+
+\onslide<2->
+
+Un plan devient une promesse : « Si le dé donne ceci, je ferai cela. »
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Les chances de demain peuvent dépendre d'aujourd'hui.
+
+
+\onslide<4->
+
+C'est une \cle{chaîne de Markov} : un hasard qui a une mémoire courte.
+
+
+```{=latex}
+\resultat{Aujourd'hui suffit. Le reste du passé n'apprend \textbf{rien}.}
+```
+
+:::
+::::
+
+## Bellman, en moyenne
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} Le temps $z$ prend un nombre fini de valeurs, et les gains sont bornés. Alors $V$ est la seule fonction bornée telle que \[\dep{V(x, z) = \sup_y \left\{ F + \beta\,\mathbb{E}\,V(y, z') \right\}}\] où $\mathbb{E}$ est la moyenne, vue de $z$.}
+```
+
+
+:::
+::: {.column width="48%"}
+
+\cle{Une seule solution.} Une moyenne garde l'ordre. Un cadeau $c$ devient $\beta c$. C'est Blackwell.
+
+
+\onslide<2->
+
+\cle{Personne ne fait mieux.} On remplace $V$ pas à pas. Une moyenne de moyennes est une moyenne. Le reste, $\beta^T\,\mathbb{E}\,V$, tend vers zéro.
+
+
+\onslide<3->
+
+\cle{On s'en approche.} Un choix presque parfait, à chaque pas, perd au plus $\frac{\varepsilon}{1 - \beta}$. $\blacksquare$
+
+
+\onslide<4->
+
+Le dé n'ajoute qu'une \cle{moyenne}.
+:::
+::::
+
+## Le four de Yamina
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Bon, il rapporte 10. L'an prochain, il est encore bon \cle{une fois sur deux}.
+
+
+\onslide<2->
+
+Usé, il rapporte 4. Ou l'on ferme un an pour le réparer.
+
+
+\onslide<3->
+
+On devine : \cle{réparer}. Avec $\beta = 0{,}9$ :
+
+
+```{=latex}
+\formule{b = 10 + 0{,}855\,b = \dep{69{,}0}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<4->
+
+Usé, le four vaut $0{,}9 \times 69 = 62{,}1$.
+
+
+\onslide<5->
+
+On teste l'autre geste, continuer :
+
+
+```{=latex}
+\formule{4 + 0{,}9 \times 62{,}1 = \dep{59{,}9}}
+```
+
+
+
+\onslide<6->
+
+C'est moins.
+
+
+```{=latex}
+\resultat{Deviner, puis vérifier. Comme \textbf{avant}.}
+```
+
+:::
+::::
+
+## Semer plus, ou semer moins ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Da Arezki : « S'il risque de ne pas pleuvoir, je sème \cle{plus}. Il faut bien manger. »
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+Le neveu : « S'il ne pleut pas, tout est perdu. Sème \cle{moins} ! »
+
+
+\onslide<3->
+
+Deux forces, dans deux sens.
+
+
+```{=latex}
+\resultat{Qui a \textbf{raison} ?}
+```
+
+:::
+::::
+
+## La même part
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} La récolte est $r = z A k^\alpha$, et $z$ est tiré au hasard. Le plaisir est $\ln c$. La meilleure règle est \[\dep{k' = \alpha\beta\;r}\] Elle ne dépend pas du dé.}
+```
+
+
+:::
+::: {.column width="48%"}
+
+\cle{La preuve.} On devine $V = D \ln r + b$. La moyenne de demain est
+
+
+```{=latex}
+\formule{D\,(\alpha \ln k' + \mathbb{E} \ln(zA)) + b}
+```
+
+
+
+\onslide<2->
+
+Le hasard est \cle{à part}. Il ne touche pas $k'$.
+
+
+\onslide<3->
+
+On cherche le plus grand de $\ln(r - k') + \beta D \alpha \ln k'$. C'est le calcul du chapitre 4, et la même part. $\blacksquare$
+:::
+::::
+
+## Trente, ou dix
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La part est de 45 \%.
+
+
+\onslide<2->
+
+\cle{Il pleut.} Il récolte 30. Il sème 13,5 et mange 16,5.
+
+
+\onslide<3->
+
+\cle{Il ne pleut pas.} Il récolte 10. Il sème 4,5 et mange 5,5.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<4->
+
+Les deux avaient raison. Les deux forces s'\cle{annulent}.
+
+
+\onslide<5->
+
+C'est un hasard du logarithme. Avec un autre plaisir, l'une des deux gagne.
+
+
+```{=latex}
+\resultat{Même règle. Repas très \textbf{différents}.}
+```
+
+:::
+::::
+
+## Le prix de la pluie
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Sans hasard, un repas vaut 24,75, à la longue.
+
+
+\onslide<2->
+
+Avec la pièce, un repas typique vaut
+
+
+```{=latex}
+\formule{24{,}75 \times 0{,}75 = \dep{18{,}6}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+La récolte moyenne par sac n'a pas changé. Et pourtant, il perd un \cle{quart}.
+
+
+\onslide<4->
+
+Un pays change chaque année ? Il suit peut-être la même règle.
+
+
+```{=latex}
+\resultat{Le ciel change. La \textbf{règle}, non.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+```{=latex}
+\vspace*{-3.5mm}
+```
+
+R corrige la valeur du four. Python joue la pièce deux cent mille fois.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+b <- 0; u <- 0
+for (n in 1:500) {
+  b2 <- 10 + .9 * (b + u) / 2
+  u <- max(4 + .9 * u, .9 * b)
+  b <- b2 }
+round(c(bon = b, use = u,
+        continuer = 4 + .9 * u), 1)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+from random import choice, seed
+from math import log, exp
+seed(1); k = 4; s = 0; N = 200000
+for t in range(N):
+    r = choice((5, 15)) * k**.5
+    k = .45 * r
+    s += log(.55 * r)
+print(round(exp(s / N), 1))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{R : \textbf{69,0}, \textbf{62,1} et \textbf{59,9}. Python : \textbf{18,5} par tirage, pour \textbf{18,6} par la formule.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Le hasard entre par une moyenne.
+- Bellman, Blackwell et Howard tiennent encore.
+- La règle peut rester la même, et les repas changer.
+
+Et quand on a peur ? C'est le deuxième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Da Arezki a 9 sacs en terre. Il pleut. Combien sème-t-il ? Et l'an prochain, s'il ne pleut pas ?
+\onslide<2->{\par\ruban{Réponse}
+Il récolte 45 et sème \textbf{20,25}. Puis il récolte 22,5 et sème \textbf{10,1}.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Commande optimale et programmation dynamique}, chapitre 7.}}
+```
+:::
+::::

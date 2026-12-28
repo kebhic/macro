@@ -1,0 +1,327 @@
+## {.plain}
+
+```{=latex}
+\couverture{.8}{Cas stochastique, exposé 3 sur 3}
+```
+
+## Vingt mille lettres
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+En 1913, à Saint-Pétersbourg, Andreï \cle{Markov} prend un roman en vers de Pouchkine.
+
+
+\onslide<2->
+
+Il compte à la main vingt mille lettres. Voyelle, consonne, voyelle...
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Une voyelle est rarement suivie d'une autre.
+
+
+\onslide<4->
+
+Le hasard a donc une \cle{mémoire courte}.
+
+```{=latex}
+\onslide<3->{\legende{Hayes, 2013.}}
+```
+
+
+```{=latex}
+\resultat{Et le prix du \textbf{pétrole} ?}
+```
+
+:::
+::::
+
+## Trois temps pour un baril
+
+```{=latex}
+\vspace*{-3.5mm}
+```
+
+Prix de 1990 à 2024, en dollars de 2024. \cle{Bas} : moins de 60. \cle{Moyen} : de 60 à 100. \cle{Haut} : au-dessus.
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{18}\selectfont\begin{tabular}{@{}lcccc@{}}\toprule
+\textbf{Cette année} & \textbf{Puis bas} & \textbf{Puis moyen} & \textbf{Puis haut} & \textbf{Ventes du pays}\\ \midrule
+Bas & 13 fois & 3 fois & 0 & 26 milliards\\
+Moyen & 2 fois & 4 fois & 3 fois & 39 milliards\\
+Haut & 0 & 3 fois & \dep{6 fois} & 65 milliards\\ \bottomrule
+\end{tabular}\par}
+```
+
+
+```{=latex}
+\legende{EIA ; bulletins de la PME ; calculs de l'auteur. Ventes de biens, en dollars.}
+```
+
+
+\onslide<2->
+
+
+```{=latex}
+\resultat{Quand le prix est haut, il baisse \textbf{une fois sur trois}.}
+```
+
+
+## L’an prochain, en moyenne
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le prix est haut. Le pays vend 65 milliards. Et l'an prochain ?
+
+
+```{=latex}
+\formule{\frac{6}{9} \times 65 + \frac{3}{9} \times 39 = \dep{56}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+Il faut s'attendre à vendre \cle{moins}.
+
+
+\onslide<3->
+
+Et dans deux ans ? La chance que le prix soit encore haut :
+
+
+```{=latex}
+\formule{\frac{6}{9} \times \frac{6}{9} + \frac{3}{9} \times \frac{3}{9} = \dep{0{,}56}}
+```
+
+
+
+```{=latex}
+\resultat{Personne ne connaît la date de la chute. Mais elle est \textbf{dans le dé}.}
+```
+
+:::
+::::
+
+## Le ministre qui a peur
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Il ne connaît pas l'avenir. Il connaît le \cle{dé}.
+
+
+\onslide<2->
+
+Il voit l'argent en main, et le prix du jour. Il choisit combien dépenser.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Il ne descend jamais sous 20 milliards de réserves.
+
+
+\onslide<4->
+
+L'ordinateur résout l'équation de Bellman, avec \cle{1600 cases} et trois temps.
+
+
+```{=latex}
+\resultat{On applique sa règle, chaque année, aux \textbf{vraies} réserves.}
+```
+
+:::
+::::
+
+## Prudent, puis en retard
+
+```{=latex}
+\centering\vspace{0mm}
+\begin{tikzpicture}[x=5.1mm,y=.48mm]
+  \foreach \y in {20,40,60,80} {\draw[encre,opacity=.15] (0,\y)--(18.2,\y); \node[et,left] at (0,\y) {\y};} \draw[encre] (0,0)--(18.2,0);
+  \foreach \x/\a in {0/2005,5/2010,9/2014,13/2018,17/2022} \node[et,below] at (\x+.5,0) {\a};
+  \foreach \x/\y in {0/32.9,1/33.0,2/27.8,3/46.4,4/39.4,5/43.5,6/53.3,7/63.4,8/61.6,9/78.0,10/69.6,11/60.3,12/51.5,13/59.2,14/52.8,15/38.2,16/42.1,17/44.7} \fill[encre,opacity=.28] (\x+.18,0) rectangle (\x+.82,\y);
+  \node[etg,right] at (10.2,74.5) {ce que le pays a dépensé};
+  \onslide<2->{\draw[eau,line width=2.8pt] plot coordinates {(.5,43.8) (1.5,50.9) (2.5,53.5) (3.5,57.8) (4.5,54.5) (5.5,59.0) (6.5,61.2) (7.5,62.5) (8.5,62.5) (9.5,62.8) (10.5,56.5) (11.5,48.5) (12.5,50.8) (13.5,49.9) (14.5,47.2) (15.5,38.0) (16.5,43.8) (17.5,50.5)}; \node[etg,eau,right] at (0,68) {ce que dit la règle};}
+\end{tikzpicture}\\[1mm]
+\legende{Milliards de dollars par an. Banque mondiale, 2026 ; bulletins de la PME ; calculs de l'auteur.}
+```
+
+## Sept ans, puis six ans
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+\cle{De 2005 à 2011}, le pays dépense moins que le ministre qui a peur.
+
+
+\onslide<2->
+
+\cle{De 2014 à 2019}, il dépense plus. Chaque année.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Celui qui suit la règle à partir de 2014 garde \cle{76} milliards à la fin de 2021.
+
+
+\onslide<4->
+
+Le pays en a gardé \cle{46}.
+
+
+```{=latex}
+\resultat{Selon cette règle, l'erreur n'est pas l'abondance. C'est la \textbf{coupe}, venue tard.}
+```
+
+:::
+::::
+
+## Le dé de 2013
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La règle triche un peu. Son dé contient les années 2014 à 2024.
+
+
+\onslide<2->
+
+Avec les seules années 1990 à 2013, on n'était \cle{jamais} redescendu de « moyen » à « bas ».
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Avec ce dé-là, la règle dit, pour 2014 :
+
+
+```{=latex}
+\formule{\dep{82} \text{ milliards}}
+```
+
+
+
+\onslide<4->
+
+Le pays en a dépensé 78.
+
+
+```{=latex}
+\resultat{Ce n'était peut-être pas l'imprudence. C'était le \textbf{dé}.}
+```
+
+:::
+::::
+
+## Ce que l’on ne sait pas
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Trente-quatre passages, c'est \cle{peu} pour connaître un dé.
+
+
+\onslide<2->
+
+On a refait le calcul six fois. Pour 2014, la règle va de 49 à 77 milliards.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Mais les six sont d'accord sur le sens, en 2014, 2015, 2016 et 2018 : le pays dépense plus que la règle.
+
+
+\onslide<4->
+
+« Dépensé » veut dire : ventes de biens, plus baisse des réserves.
+
+
+```{=latex}
+\resultat{On juge une décision avec ce que l'on savait \textbf{avant} le dé.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+```{=latex}
+\vspace*{-3.5mm}
+```
+
+R compte les passages, avec les deux dés. Python regarde plus loin.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+A <- read.csv(
+  "algerie_petrole_ventes.csv")
+p <- A$brent * A$prix_usa[35] /
+  A$prix_usa
+z <- cut(p, c(0, 60, 100, 999),
+  c("bas", "moyen", "haut"))
+table(z[-35], z[-1])
+table(z[1:23], z[2:24])
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+from numpy import array
+N = array([[13, 3, 0],
+           [2, 4, 3],
+           [0, 3, 6]])
+P = N / N.sum(1, keepdims=True)
+print((P @ P).round(2))
+print((P @ [26, 39, 65]).round())
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{R retrouve les deux dés. Python : \textbf{0,56}, puis \textbf{28}, \textbf{45} ou \textbf{56} milliards l'an prochain.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- On compte le passé, et l'on appelle cela des chances.
+- Une fois la chute vue, il faut couper tout de suite.
+- Un dé mal connu trompe même un ministre prudent.
+
+« C'est fini ? » demande Lila. « Non, dit Walid. Jusqu'ici, tu décidais \textbf{seule}. »
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Le prix est bas. Quelle est la chance qu'il soit encore bas dans deux ans ?
+\onslide<2->{\par\ruban{Réponse}
+$\frac{13}{16} \times \frac{13}{16} + \frac{3}{16} \times \frac{2}{9} = 0{,}66 + 0{,}04 = \textbf{0,70}$.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Commande optimale et programmation dynamique}, chapitre 7.}}
+```
+:::
+::::
