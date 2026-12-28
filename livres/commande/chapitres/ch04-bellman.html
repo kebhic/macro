@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,52 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-eb" id="toc-ouverture-eb" class="nav-link active" data-scroll-target="#ouverture-eb">Le problème : le camion de Mourad</a></li>
+  <li><a href="#sec-eb-camion" id="toc-sec-eb-camion" class="nav-link" data-scroll-target="#sec-eb-camion"><span class="header-section-number">4.1</span> Partir de la fin</a>
+  <ul class="collapse">
+  <li><a href="#la-dernière-année" id="toc-la-dernière-année" class="nav-link" data-scroll-target="#la-dernière-année"><span class="header-section-number">4.1.1</span> La dernière année</a></li>
+  </ul></li>
+  <li><a href="#sec-eb-principe" id="toc-sec-eb-principe" class="nav-link" data-scroll-target="#sec-eb-principe"><span class="header-section-number">4.2</span> L’équation</a>
+  <ul class="collapse">
+  <li><a href="#quand-il-ny-a-pas-de-fin" id="toc-quand-il-ny-a-pas-de-fin" class="nav-link" data-scroll-target="#quand-il-ny-a-pas-de-fin"><span class="header-section-number">4.2.1</span> Quand il n’y a pas de fin</a></li>
+  </ul></li>
+  <li><a href="#sec-eb-verifier" id="toc-sec-eb-verifier" class="nav-link" data-scroll-target="#sec-eb-verifier"><span class="header-section-number">4.3</span> Deviner, puis vérifier</a>
+  <ul class="collapse">
+  <li><a href="#une-solution-est-ce-la-bonne" id="toc-une-solution-est-ce-la-bonne" class="nav-link" data-scroll-target="#une-solution-est-ce-la-bonne"><span class="header-section-number">4.3.1</span> Une solution, est-ce la bonne ?</a></li>
+  </ul></li>
+  <li><a href="#sec-eb-semence" id="toc-sec-eb-semence" class="nav-link" data-scroll-target="#sec-eb-semence"><span class="header-section-number">4.4</span> Combien garder pour semer ?</a>
+  <ul class="collapse">
+  <li><a href="#le-blé-de-da-arezki" id="toc-le-blé-de-da-arezki" class="nav-link" data-scroll-target="#le-blé-de-da-arezki"><span class="header-section-number">4.4.1</span> Le blé de Da Arezki</a></li>
+  </ul></li>
+  <li><a href="#sec-eb-prix" id="toc-sec-eb-prix" class="nav-link" data-scroll-target="#sec-eb-prix"><span class="header-section-number">4.5</span> Le prix, encore</a>
+  <ul class="collapse">
+  <li><a href="#un-air-de-famille" id="toc-un-air-de-famille" class="nav-link" data-scroll-target="#un-air-de-famille"><span class="header-section-number">4.5.1</span> Un air de famille</a></li>
+  </ul></li>
+  <li><a href="#sec-eb-algerie" id="toc-sec-eb-algerie" class="nav-link" data-scroll-target="#sec-eb-algerie"><span class="header-section-number">4.6</span> Application : une règle pour les dollars</a>
+  <ul class="collapse">
+  <li><a href="#chaque-année-tout-recommence" id="toc-chaque-année-tout-recommence" class="nav-link" data-scroll-target="#chaque-année-tout-recommence"><span class="header-section-number">4.6.1</span> Chaque année, tout recommence</a></li>
+  <li><a href="#le-ministre-qui-ne-sait-rien" id="toc-le-ministre-qui-ne-sait-rien" class="nav-link" data-scroll-target="#le-ministre-qui-ne-sait-rien"><span class="header-section-number">4.6.2</span> Le ministre qui ne sait rien</a></li>
+  </ul></li>
+  <li><a href="#sec-eb-code" id="toc-sec-eb-code" class="nav-link" data-scroll-target="#sec-eb-code"><span class="header-section-number">4.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">4.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">4.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-eb-synthese" id="toc-sec-eb-synthese" class="nav-link" data-scroll-target="#sec-eb-synthese"><span class="header-section-number">4.8</span> Synthèse</a></li>
+  <li><a href="#sec-eb-questions" id="toc-sec-eb-questions" class="nav-link" data-scroll-target="#sec-eb-questions"><span class="header-section-number">4.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-eb-exercices" id="toc-sec-eb-exercices" class="nav-link" data-scroll-target="#sec-eb-exercices"><span class="header-section-number">4.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">4.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">4.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">4.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +311,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">L’équation de Bellman</span></h1>
+<h1 class="title"><span id="sec-eb" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">L’équation de Bellman</span></span></h1>
 </div>
 
 
@@ -200,10 +328,796 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Peut-on choisir seulement aujourd’hui, et laisser demain choisir demain ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Pour bien choisir aujourd’hui, il suffit de savoir ce que vaudra demain. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-eb" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-eb">Le problème : le camion de Mourad</h2>
+<p>Mourad a un vieux camion. Il s’arrête dans cinq ans, et le camion s’arrêtera avec lui.</p>
+<p>« Change-le tout de suite, dit le neveu. Un neuf, chaque année. Pas de panne. » « Garde-le jusqu’au bout, dit Karim. Un camion neuf, c’est cher. »</p>
+<p>Lila compte. Chaque année, Mourad peut dire « je garde » ou « je change ». Cinq années, deux choix. « Ça fait trente-deux plans. Je peux les essayer tous. »</p>
+<p>« Et si je travaille encore vingt ans ? » demande Mourad.</p>
+<p>Lila recompte. Un million de plans. Elle pose son crayon.</p>
+<p>« Tu veux tout choisir d’un coup, dit Walid. Et si tu choisissais seulement <strong>aujourd’hui</strong> ? »</p>
+<p>« Mais aujourd’hui dépend de demain ! »</p>
+<p>« Alors commence par demain. »</p>
+<blockquote class="blockquote">
+<p><strong>Peut-on choisir seulement aujourd’hui, et laisser demain choisir demain ?</strong></p>
+</blockquote>
+<p>La réponse courte : oui, si l’on sait ce que <strong>vaut</strong> demain. On part de la dernière année, qui est facile. On écrit combien elle coûte, pour chaque état du camion. Puis on recule d’un an, et l’on recommence. Un million de plans devient une petite table. C’est l’équation de Bellman. À la fin, on l’emploie pour demander, chaque année de 2014 à 2021, combien de dollars l’Algérie pouvait encore dépenser.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le camion.</strong> Il a deux ans. Mourad travaille encore cinq ans. À la fin, il ne vaut plus rien.</p>
+<p><strong>Les pannes.</strong> Rouler un an coûte <span class="math inline">\(10\)</span> avec un camion neuf, <span class="math inline">\(20\)</span> s’il a un an, <span class="math inline">\(40\)</span> s’il a deux ans, <span class="math inline">\(80\)</span> s’il a trois ans, puis <span class="math inline">\(40\)</span> de plus par an.</p>
+<p><strong>Le neuf.</strong> Changer de camion coûte <span class="math inline">\(60\)</span>, en début d’année.</p>
+<p>Tout est en milliers de dinars. Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-eb-algerie" class="quarto-xref"><span>section 4.6</span></a> emploie ceux de l’Algérie, de 2014 à 2021.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> Les chapitres 1 à 3 choisissent <strong>tout un chemin</strong> à la fois. Ils demandent des courbes lisses. Ici, « garder ou changer » n’est pas lisse du tout.</p>
+<p><strong>Les moyens du chapitre.</strong> Le plus petit et le plus grand de plusieurs nombres, une somme qui n’en finit pas, et la dérivée d’un logarithme.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-eb-carte" class="quarto-xref">figure&nbsp;<span>4.1</span></a> donne le plan.</p>
+<div id="fig-eb-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-eb-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/0166598398.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-eb-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: Carte du chapitre. Du camion de Mourad aux dollars de l’Algérie.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1944</span> <span class="lieu">Paris</span>
+</div>
+<p>Pierre Massé cherche quand lâcher l’eau d’un barrage. Il raisonne d’une date à la suivante, bien avant que l’idée ait un nom <span class="citation" data-cites="Masse1944">(<a href="../references.html#ref-Masse1944" role="doc-biblioref">Massé, 1944</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1957</span> <span class="lieu">Santa Monica</span>
+</div>
+<p>Richard Bellman publie le livre qui donne à l’idée son nom et son équation <span class="citation" data-cites="Bellman1957">(<a href="../references.html#ref-Bellman1957" role="doc-biblioref">Bellman, 1957</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1965</span> <span class="lieu">Berkeley</span>
+</div>
+<p>David Blackwell démontre pourquoi l’équation a une solution, et une seule. Ce sera le chapitre 5 <span class="citation" data-cites="Blackwell1965">(<a href="../references.html#ref-Blackwell1965" role="doc-biblioref">Blackwell, 1965</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1987</span> <span class="lieu">Madison</span>
+</div>
+<p>John Rust observe un chef de garage qui remplace des moteurs de bus. Il retrouve l’équation dans ses décisions <span class="citation" data-cites="Rust1987">(<a href="../references.html#ref-Rust1987" role="doc-biblioref">Rust, 1987</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2016</span> <span class="lieu">Séoul</span>
+</div>
+<p>Un programme bat l’un des plus forts joueurs de go. Au cœur du programme, il y a une valeur de demain, <strong>apprise</strong> <span class="citation" data-cites="Igami2020">(<a href="../references.html#ref-Igami2020" role="doc-biblioref">Igami, 2020</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-eb-camion" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-eb-camion"><span class="header-section-number">4.1</span> Partir de la fin</h2>
+<section id="la-dernière-année" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="la-dernière-année"><span class="header-section-number">4.1.1</span> La dernière année</h3>
+<p>Commençons par la cinquième année. Il n’y a pas de demain. Mourad compare deux nombres : la panne, ou un neuf à <span class="math inline">\(60\)</span>, plus <span class="math inline">\(10\)</span> pour rouler.</p>
+<p>Camion neuf : <span class="math inline">\(10\)</span>. Un an : <span class="math inline">\(20\)</span>. Deux ans : <span class="math inline">\(40\)</span>. Dans ces trois cas, il <strong>garde</strong>. Trois ans : <span class="math inline">\(80\)</span> contre <span class="math inline">\(70\)</span>. Il <strong>change</strong>.</p>
+<p>Passons à la quatrième année, avec un camion de deux ans. S’il garde, il paie <span class="math inline">\(40\)</span>, et l’an prochain le camion aura trois ans : <span class="math inline">\(70\)</span>. En tout <span class="math inline">\(110\)</span>. S’il change, il paie <span class="math inline">\(70\)</span>, et l’an prochain le camion aura un an : <span class="math inline">\(20\)</span>. En tout <span class="math inline">\(90\)</span>. Il <strong>change</strong>.</p>
+<p>Remarquez ce que l’on n’a <strong>pas</strong> fait. On n’a pas regardé comment le camion est arrivé à deux ans. On n’a pas regardé tous les plans. On a seulement lu, dans la ligne d’après, ce que vaut demain.</p>
+<div id="prp-eb-fin" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.1 (Reculer pas à pas)</strong></span> L’état passe de <span class="math inline">\(x_t\)</span> à <span class="math inline">\(x_{t+1} = y\)</span>, choisi dans un ensemble <span class="math inline">\(\Gamma_t(x_t)\)</span>. On gagne <span class="math inline">\(F_t(x_t, y)\)</span> à chaque date <span class="math inline">\(t = 1, \dots, N\)</span>, et <span class="math inline">\(\psi(x_{N+1})\)</span> à la fin. On pose <span class="math inline">\(V_{N+1} = \psi\)</span>, puis, en reculant, <span class="math display">\[V_t(x) = \max_{y \in \Gamma_t(x)} \bigl\{ F_t(x, y) + V_{t+1}(y) \bigr\} .\]</span> On suppose que ce maximum est atteint à chaque pas. Alors <span class="math inline">\(V_t(x)\)</span> est le plus grand gain possible à partir de <span class="math inline">\(x\)</span> à la date <span class="math inline">\(t\)</span>, et le meilleur plan consiste à choisir, chaque fois, un <span class="math inline">\(y\)</span> qui atteint le maximum.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>C’est vrai en <span class="math inline">\(N + 1\)</span> : il ne reste que <span class="math inline">\(\psi\)</span>. Supposons-le vrai en <span class="math inline">\(t + 1\)</span>. Un plan qui part de <span class="math inline">\(x\)</span> en <span class="math inline">\(t\)</span> choisit un <span class="math inline">\(y\)</span>, puis continue. Il gagne <span class="math inline">\(F_t(x, y)\)</span>, plus ce que donne la suite, qui est <strong>au plus</strong> <span class="math inline">\(V_{t+1}(y)\)</span>. Donc il gagne au plus <span class="math inline">\(V_t(x)\)</span>. Et l’on gagne exactement <span class="math inline">\(V_t(x)\)</span> en prenant le meilleur <span class="math inline">\(y\)</span>, puis la meilleure suite.</p>
+</div>
+<p>(Un coût est un gain négatif : le plus grand devient le plus petit.)</p>
+<div id="exm-eb-camion" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.1 (La table de Mourad)</strong></span> (Le fil rouge.) Remplir la table, de la cinquième année à la première. Combien paiera Mourad ? Que fera-t-il ? Comparer avec le neveu et avec Karim.</p>
+</div>
+<p><strong>Résolution.</strong> Chaque case est le plus petit de deux nombres : garder (la panne, plus la case suivante, un an plus vieux), ou changer (<span class="math inline">\(70\)</span>, plus la case « un an » de la ligne suivante).</p>
+<div id="tbl-eb-camion" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,20,20,20,20]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eb-camion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.1: Ce que coûte la suite, selon l’âge du camion
+</figcaption>
+<div aria-describedby="tbl-eb-camion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Il reste</th>
+<th style="text-align: center;">Neuf</th>
+<th style="text-align: center;">Un an</th>
+<th style="text-align: center;">Deux ans</th>
+<th style="text-align: center;">Trois ans</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1 année</td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(40\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(70\)</span>, changer</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2 années</td>
+<td style="text-align: center;"><span class="math inline">\(30\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(60\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(90\)</span>, changer</td>
+<td style="text-align: center;"><span class="math inline">\(90\)</span>, changer</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3 années</td>
+<td style="text-align: center;"><span class="math inline">\(70\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(110\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(130\)</span>, égalité</td>
+<td style="text-align: center;"><span class="math inline">\(130\)</span>, changer</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4 années</td>
+<td style="text-align: center;"><span class="math inline">\(120\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(150\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(170\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(180\)</span>, changer</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5 années</td>
+<td style="text-align: center;"><span class="math inline">\(160\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(190\)</span>, garder</td>
+<td style="text-align: center;"><span class="math inline">\(220\)</span>, égalité</td>
+<td style="text-align: center;"><span class="math inline">\(220\)</span>, changer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Mourad est dans la case « 5 années, deux ans » : <span class="math inline">\(220\)</span>. Le neveu change tous les ans : <span class="math inline">\(5 \times 70 = 350\)</span>. Karim garde toujours : <span class="math inline">\(40 + 80 + 120 + 160 + 200 = 600\)</span>.</p>
+<p><strong>Résultat.</strong> Il peut changer tout de suite, garder deux ans, changer, garder jusqu’au bout. Deux autres plans font aussi bien. Il a fallu vingt cases, et non trente-deux plans. Avec vingt ans, il en faudrait quatre-vingts, et non un million. Et la table dit plus qu’un plan. Si le camion brûle demain, Mourad n’a rien à recalculer : il lit une <strong>autre case</strong>.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Un plan, ou une règle ?</strong> Les chapitres 1 à 3 donnaient un <strong>plan</strong> : une liste de gestes, écrite le premier jour. Bellman donne une <strong>règle</strong> : pour chaque situation, le bon geste. Un plan est perdu à la première surprise. Une règle ne l’est jamais. C’est pour cela que la macroéconomie moderne écrit presque tout avec des règles.</p>
+</div>
+</section>
+</section>
+<section id="sec-eb-principe" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-eb-principe"><span class="header-section-number">4.2</span> L’équation</h2>
+<section id="quand-il-ny-a-pas-de-fin" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="quand-il-ny-a-pas-de-fin"><span class="header-section-number">4.2.1</span> Quand il n’y a pas de fin</h3>
+<p>Mourad change d’avis : il ne s’arrête plus. Il n’y a plus de dernière année, et l’on ne sait plus par où commencer. Mais on gagne autre chose. Avec cent ans devant soi ou quatre-vingt-dix-neuf, la situation est <strong>la même</strong>. La valeur ne dépend donc plus de la date. Elle ne dépend que de l’état.</p>
+<p>On compte un gain de l’an prochain pour <span class="math inline">\(\beta\)</span> (bêta), entre <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span>. L’état passe de <span class="math inline">\(x\)</span> à <span class="math inline">\(y\)</span>, choisi dans <span class="math inline">\(\Gamma(x)\)</span>, et l’on gagne <span class="math inline">\(F(x, y)\)</span>. On note <span class="math inline">\(V(x)\)</span> le plus grand gain possible en partant de <span class="math inline">\(x\)</span> : <span class="math display">\[V(x_0) = \sup \; \sum_{t=0}^{\infty} \beta^t F(x_t, x_{t+1}) , \qquad x_{t+1} \in \Gamma(x_t) .\]</span></p>
+<div id="thm-eb-principe" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.1 (Le principe de Bellman)</strong></span> On suppose que toutes ces sommes ont une limite, et que <span class="math inline">\(V(x)\)</span> est fini pour chaque <span class="math inline">\(x\)</span>. Alors <span class="math display">\[V(x) = \sup_{y \in \Gamma(x)} \bigl\{ F(x, y) + \beta\,V(y) \bigr\} .\]</span> De plus, si un plan <span class="math inline">\(x_0, x_1, x_2, \dots\)</span> est le meilleur en partant de <span class="math inline">\(x_0\)</span>, alors sa suite <span class="math inline">\(x_1, x_2, \dots\)</span> est le meilleur plan en partant de <span class="math inline">\(x_1\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Une coupe.</strong> La somme d’un plan se coupe après le premier pas : <span class="math inline">\(F(x_0, x_1) + \beta \times (\text{la somme du plan qui part de } x_1)\)</span>.</p>
+<p><strong>Pas plus.</strong> Le second morceau est au plus <span class="math inline">\(V(x_1)\)</span>. Tout plan gagne donc au plus <span class="math inline">\(F(x_0, x_1) + \beta V(x_1)\)</span>, qui est au plus le membre de droite. Donc <span class="math inline">\(V(x_0)\)</span> aussi.</p>
+<p><strong>Pas moins.</strong> Soit <span class="math inline">\(y\)</span> dans <span class="math inline">\(\Gamma(x_0)\)</span>, et <span class="math inline">\(\varepsilon &gt; 0\)</span>. Il existe un plan qui part de <span class="math inline">\(y\)</span> et gagne au moins <span class="math inline">\(V(y) - \varepsilon\)</span>. Aller en <span class="math inline">\(y\)</span>, puis suivre ce plan, gagne au moins <span class="math inline">\(F(x_0, y) + \beta V(y) - \beta \varepsilon\)</span>. Donc <span class="math inline">\(V(x_0)\)</span> aussi. C’est vrai pour tout <span class="math inline">\(\varepsilon\)</span> et tout <span class="math inline">\(y\)</span>.</p>
+<p><strong>La suite.</strong> Si la suite du meilleur plan n’était pas la meilleure en partant de <span class="math inline">\(x_1\)</span>, on la remplacerait par une meilleure. Le premier pas ne change pas, et le total monterait. C’est impossible.</p>
+</div>
+<p>Bellman disait la seconde partie avec des mots, à peu près ceux-ci : <strong>quel que soit le premier geste, les gestes suivants doivent former un bon plan pour la situation où il nous met.</strong></p>
+<p>L’équation est étrange. La même fonction <span class="math inline">\(V\)</span> est des <strong>deux</strong> côtés. On ne la calcule pas : on la <strong>cherche</strong>, comme on cherche un nombre dans <span class="math inline">\(x = 1 + x/2\)</span>.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Quand le principe est faux
+</div>
+<p><strong>Il faut une somme.</strong> Au chapitre 1, avec Strotz <span class="citation" data-cites="Strotz1955">(<a href="../references.html#ref-Strotz1955" role="doc-biblioref">Strotz, 1955</a>)</span>, Da Arezki compte <span class="math inline">\(1\)</span> pour aujourd’hui, et <span class="math inline">\(\frac12\)</span> pour <strong>chacune</strong> des années suivantes. Avec <span class="math inline">\(600\)</span> pour trois ans, il prévoit <span class="math inline">\(300\)</span>, <span class="math inline">\(150\)</span> et <span class="math inline">\(150\)</span>. Un an plus tard, avec <span class="math inline">\(300\)</span>, il refait son calcul : <span class="math inline">\(200\)</span>, puis <span class="math inline">\(100\)</span>.</p>
+<p><strong>La suite n’est plus la meilleure.</strong> Le bon plan d’aujourd’hui, coupé après un an, n’est pas le bon plan de demain. Le principe de Bellman échoue.</p>
+<p><strong>Pourquoi.</strong> Notre preuve coupe la somme en deux, et sort un <span class="math inline">\(\beta\)</span> <strong>identique</strong> à chaque pas. Avec les poids <span class="math inline">\(1, \frac12, \frac12\)</span>, cela ne marche pas. Le principe n’est pas une loi de la raison. C’est une propriété des problèmes où l’on compte le temps <strong>régulièrement</strong>.</p>
+</div>
+</section>
+</section>
+<section id="sec-eb-verifier" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-eb-verifier"><span class="header-section-number">4.3</span> Deviner, puis vérifier</h2>
+<section id="une-solution-est-ce-la-bonne" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="une-solution-est-ce-la-bonne"><span class="header-section-number">4.3.1</span> Une solution, est-ce la bonne ?</h3>
+<p>Supposons qu’un ami nous donne une fonction <span class="math inline">\(v\)</span> qui vérifie l’équation. Est-ce bien <span class="math inline">\(V\)</span> ? Presque toujours. Mais il faut regarder très loin, comme au chapitre 3.</p>
+<div id="thm-eb-verifier" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 4.2 (Vérifier suffit)</strong></span> Soit <span class="math inline">\(v\)</span> une fonction qui vérifie l’équation de Bellman, avec un maximum atteint en <span class="math inline">\(y = g(x)\)</span> pour chaque <span class="math inline">\(x\)</span>. Soit <span class="math inline">\(x_{t+1} = g(x_t)\)</span> le plan qui suit cette règle. On suppose que</p>
+<ol type="1">
+<li>pour ce plan, <span class="math inline">\(\beta^T v(x_T)\)</span> tend vers zéro ;</li>
+<li>pour tout autre plan de somme finie, <span class="math inline">\(\limsup \beta^T v(x_T) \geq 0\)</span>.</li>
+</ol>
+<p>Alors <span class="math inline">\(v(x_0) = V(x_0)\)</span>, et la règle <span class="math inline">\(g\)</span> donne le meilleur plan.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Un plan quelconque.</strong> L’équation dit <span class="math inline">\(v(x_t) \geq F(x_t, x_{t+1}) + \beta\,v(x_{t+1})\)</span>. On remplace <span class="math inline">\(v(x_1)\)</span>, puis <span class="math inline">\(v(x_2)\)</span>, et ainsi de suite : <span class="math display">\[v(x_0) \;\geq\; \sum_{t=0}^{T-1} \beta^t F(x_t, x_{t+1}) + \beta^T v(x_T) .\]</span> Quand <span class="math inline">\(T\)</span> grandit, la somme tend vers le gain du plan. D’après la seconde hypothèse, ce gain est au plus <span class="math inline">\(v(x_0)\)</span>. (Un plan dont la somme vaut <span class="math inline">\(-\infty\)</span> ne gêne personne.)</p>
+<p><strong>Le plan de la règle.</strong> Cette fois, il y a égalité à chaque pas. Le dernier terme tend vers zéro. Le gain est donc <strong>exactement</strong> <span class="math inline">\(v(x_0)\)</span>. Personne ne peut faire mieux.</p>
+</div>
+<p>Si <span class="math inline">\(v\)</span> est <strong>bornée</strong>, les deux hypothèses sont vraies toutes seules, car <span class="math inline">\(\beta^T\)</span> tend vers zéro. C’est le cas d’un camion.</p>
+<div id="exm-eb-toujours" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.2 (Mourad ne s’arrête plus)</strong></span> Une dépense de l’an prochain compte pour <span class="math inline">\(\beta = 0{,}9\)</span>. Un ami propose : « Garde trois ans, puis change. » Calculer ce que coûte cette règle, pour chaque âge. Vérifier que c’est la meilleure.</p>
+</div>
+<p><strong>Résolution.</strong> Soit <span class="math inline">\(c\)</span> le coût juste avant de changer. Un cycle coûte <span class="math inline">\(60 + 10 + 0{,}9 \times 20 + 0{,}81 \times 40 = 120{,}4\)</span>, puis tout recommence, trois ans plus tard : <span class="math inline">\(c = 120{,}4 + 0{,}729\,c\)</span>. Donc <span class="math inline">\(c = 444{,}3\)</span>. On recule : deux ans, <span class="math inline">\(40 + 0{,}9 \times 444{,}3 = 439{,}9\)</span>. Un an, <span class="math inline">\(20 + 0{,}9 \times 439{,}9 = 415{,}9\)</span>. Neuf, <span class="math inline">\(384{,}3\)</span>.</p>
+<p><strong>Vérification.</strong> Dans chaque case, on compare avec l’<strong>autre</strong> geste. Changer à deux ans : <span class="math inline">\(444{,}3\)</span>, plus que <span class="math inline">\(439{,}9\)</span>. Garder à trois ans : <span class="math inline">\(80 + 0{,}9 \times (\text{au moins } 444{,}3) = 480\)</span> au moins, plus que <span class="math inline">\(444{,}3\)</span>. L’équation de Bellman est vérifiée partout, et <span class="math inline">\(v\)</span> est bornée. Le <a href="#thm-eb-verifier" class="quarto-xref">théorème&nbsp;<span>4.2</span></a> conclut.</p>
+<p><strong>Résultat.</strong> Quatre nombres suffisent, pour un problème sans fin. Changer tous les deux ans coûterait <span class="math inline">\(463\)</span>. Tous les ans, <span class="math inline">\(700\)</span>. Et l’on n’a comparé <strong>aucun</strong> plan infini : seulement un geste, une fois, dans chaque case.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+RB
+</div>
+<div class="p-nom">
+Richard Bellman
+</div>
+<div class="p-dates">
+1920–1984
+</div>
+<div class="p-lieux">
+New York, Los Angeles
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Brooklyn.</strong> Son père est ruiné par la crise de 1929. Le fils étudie sur place, dans les écoles publiques de la ville.</p>
+<p><strong>La guerre.</strong> Il enseigne l’électronique aux soldats. Puis on l’envoie à Los Alamos. Il passe ensuite sa thèse à Princeton.</p>
+<p><strong>Un nom pour se cacher.</strong> À partir de 1949, il travaille à la RAND, en Californie. Il a raconté plus tard qu’un ministre détestait le mot « recherche ». Il a donc cherché un nom que personne ne pourrait critiquer. Il a choisi <strong>programmation dynamique</strong>. « Dynamique », disait-il, ne peut pas être une insulte.</p>
+<p><strong>Dix ans de plus.</strong> En 1973, on lui trouve une tumeur au cerveau. L’opération réussit, mais le laisse très handicapé. Il écrit encore une centaine d’articles. En tout, il laisse plus de six cents articles et une quarantaine de livres.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="MacTutorBellman">MacTutor (<a href="../references.html#ref-MacTutorBellman" role="doc-biblioref">2026</a>)</span>, <span class="citation" data-cites="Dreyfus2002">Dreyfus (<a href="../references.html#ref-Dreyfus2002" role="doc-biblioref">2002</a>)</span> et <span class="citation" data-cites="Bellman1957">Bellman (<a href="../references.html#ref-Bellman1957" role="doc-biblioref">1957</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-eb-semence" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-eb-semence"><span class="header-section-number">4.4</span> Combien garder pour semer ?</h2>
+<section id="le-blé-de-da-arezki" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="le-blé-de-da-arezki"><span class="header-section-number">4.4.1</span> Le blé de Da Arezki</h3>
+<p>Chaque automne, Da Arezki partage sa récolte. Une part va au moulin, et on la mange. L’autre va en terre. Avec <span class="math inline">\(k\)</span> sacs semés, il récolte <span class="math inline">\(10 \sqrt{k}\)</span> sacs l’année d’après. Il a <span class="math inline">\(4\)</span> sacs en terre. Combien garder, chaque année, sans fin ?</p>
+<p>Il faut chercher une <strong>fonction</strong> <span class="math inline">\(V(k)\)</span>. On ne sait pas par où commencer. Alors on <strong>devine</strong>. Le plaisir de manger est un logarithme. La récolte est une puissance. Le logarithme d’une puissance est encore un logarithme. Essayons <span class="math inline">\(v(k) = a \ln k + b\)</span>.</p>
+<div id="prp-eb-semence" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.2 (Une part fixe)</strong></span> On récolte <span class="math inline">\(A k^\alpha\)</span>, avec <span class="math inline">\(A &gt; 0\)</span> et <span class="math inline">\(0 &lt; \alpha &lt; 1\)</span>. On sème <span class="math inline">\(k'\)</span>, on mange <span class="math inline">\(c = A k^\alpha - k'\)</span>, et le plaisir est <span class="math inline">\(\ln c\)</span>, compté avec <span class="math inline">\(\beta &lt; 1\)</span>. Alors <span class="math display">\[V(k) = a \ln k + b , \qquad a = \frac{\alpha}{1 - \alpha \beta} ,\]</span> et la meilleure règle est de semer une part <strong>fixe</strong> de la récolte : <span class="math display">\[k' = \alpha \beta\;A k^\alpha .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Le meilleur geste.</strong> On cherche le plus grand de <span class="math inline">\(\ln (A k^\alpha - y) + \beta a \ln y + \beta b\)</span>. C’est une fonction concave de <span class="math inline">\(y\)</span>. Sa dérivée est nulle quand <span class="math inline">\(\frac{1}{A k^\alpha - y} = \frac{\beta a}{y}\)</span>, donc <span class="math inline">\(y = \frac{\beta a}{1 + \beta a}\,A k^\alpha\)</span>. Avec <span class="math inline">\(a = \frac{\alpha}{1 - \alpha\beta}\)</span>, on a <span class="math inline">\(1 + \beta a = \frac{1}{1 - \alpha\beta}\)</span>, et la part vaut <span class="math inline">\(\alpha\beta\)</span>.</p>
+<p><strong>L’équation.</strong> On remplace. Le terme en <span class="math inline">\(\ln k\)</span> vaut <span class="math inline">\(\alpha\,(1 + \beta a) \ln k = a \ln k\)</span> : c’est bien notre <span class="math inline">\(a\)</span>. Le reste ne dépend pas de <span class="math inline">\(k\)</span>, et il fixe <span class="math inline">\(b\)</span> : <span class="math inline">\((1 - \beta)\,b = \ln \bigl( (1 - \alpha\beta) A \bigr) + \beta a \ln (\alpha\beta A)\)</span>.</p>
+<p><strong>Très loin.</strong> Avec cette règle, <span class="math inline">\(k\)</span> tend vers un nombre positif : <span class="math inline">\(\beta^T v(k_T)\)</span> tend vers zéro. Prenons un autre plan. Si <span class="math inline">\(\limsup \beta^T \ln k_T &lt; 0\)</span>, alors <span class="math inline">\(\beta^T \ln c_T \leq \beta^T (\ln A + \alpha \ln k_T)\)</span> reste sous un nombre négatif, et la somme vaut <span class="math inline">\(-\infty\)</span>. Les deux hypothèses du <a href="#thm-eb-verifier" class="quarto-xref">théorème&nbsp;<span>4.2</span></a> sont donc vraies.</p>
+</div>
+<div id="exm-eb-semence" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.3 (Quarante-cinq pour cent)</strong></span> <span class="math inline">\(A = 10\)</span>, <span class="math inline">\(\alpha = 0{,}5\)</span>, <span class="math inline">\(\beta = 0{,}9\)</span>, et <span class="math inline">\(4\)</span> sacs en terre. Combien Da Arezki sème-t-il les trois premières années ? Vers quoi va son champ ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\alpha\beta = 0{,}45\)</span>. Première récolte : <span class="math inline">\(10 \sqrt{4} = 20\)</span>. Il sème <span class="math inline">\(9\)</span>, et mange <span class="math inline">\(11\)</span>. Deuxième : <span class="math inline">\(10 \sqrt 9 = 30\)</span>. Il sème <span class="math inline">\(13{,}5\)</span>, et mange <span class="math inline">\(16{,}5\)</span>. Troisième : <span class="math inline">\(36{,}7\)</span>. Il sème <span class="math inline">\(16{,}5\)</span>, et mange <span class="math inline">\(20{,}2\)</span>. Très loin, <span class="math inline">\(k = 4{,}5 \sqrt{k}\)</span>, donc <span class="math inline">\(k = 4{,}5^2 = 20{,}25\)</span>. La récolte est de <span class="math inline">\(45\)</span>, et il mange <span class="math inline">\(24{,}75\)</span>.</p>
+<p><strong>Résultat.</strong> La règle tient en un mot : quarante-cinq pour cent. Année grasse ou année maigre, la part est la même. Et elle ne demande de connaître ni le mois prochain, ni la fin du monde. Tout l’avenir est déjà dans le nombre <span class="math inline">\(a\)</span>.</p>
+<p><strong>Et sans impatience ?</strong> Le champ qui nourrit le mieux, pour toujours, est celui qui rend <span class="math inline">\(10 \sqrt k - k\)</span> le plus grand : <span class="math inline">\(k = 25\)</span>, et l’on mange <span class="math inline">\(25\)</span>. Avec <span class="math inline">\(\beta = 0{,}9\)</span>, il s’arrête à <span class="math inline">\(20{,}25\)</span>, et mange <span class="math inline">\(24{,}75\)</span>. Son impatience lui coûte un quart de sac par an.</p>
+</section>
+</section>
+<section id="sec-eb-prix" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-eb-prix"><span class="header-section-number">4.5</span> Le prix, encore</h2>
+<section id="un-air-de-famille" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="un-air-de-famille"><span class="header-section-number">4.5.1</span> Un air de famille</h3>
+<p>Les chapitres 1 à 3 avaient une équation d’Euler et un prix <span class="math inline">\(p\)</span>. Bellman a une fonction <span class="math inline">\(V\)</span>. Est-ce la même histoire ? Oui. Le prix est la <strong>pente</strong> de <span class="math inline">\(V\)</span>. Benveniste et Scheinkman l’ont démontré dans un cadre large <span class="citation" data-cites="BenvenisteScheinkman1979">(<a href="../references.html#ref-BenvenisteScheinkman1979" role="doc-biblioref">Benveniste et Scheinkman, 1979</a>)</span>.</p>
+<div id="prp-eb-enveloppe" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.3 (La pente de la valeur)</strong></span> On suppose que <span class="math inline">\(V\)</span> est concave, que <span class="math inline">\(F\)</span> est dérivable en <span class="math inline">\(x\)</span>, et que le meilleur choix <span class="math inline">\(g(x_0)\)</span> reste permis pour tout <span class="math inline">\(x\)</span> proche de <span class="math inline">\(x_0\)</span>. Alors <span class="math inline">\(V\)</span> est dérivable en <span class="math inline">\(x_0\)</span>, et <span class="math display">\[V'(x_0) = \frac{\partial F}{\partial x} \bigl( x_0, g(x_0) \bigr) .\]</span> Si, de plus, <span class="math inline">\(F\)</span> est dérivable en <span class="math inline">\(y\)</span> et si les choix sont à l’intérieur de <span class="math inline">\(\Gamma\)</span>, le meilleur plan vérifie, à chaque date, <span class="math display">\[\frac{\partial F}{\partial y}(x_t, x_{t+1}) + \beta\,\frac{\partial F}{\partial x}(x_{t+1}, x_{t+2}) = 0 .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Ne changer que l’état.</strong> On garde le choix <span class="math inline">\(y = g(x_0)\)</span>, et l’on bouge un peu <span class="math inline">\(x\)</span>. On gagne <span class="math inline">\(W(x) = F(x, y) + \beta V(y)\)</span>. Ce n’est peut-être pas le meilleur choix en <span class="math inline">\(x\)</span>, donc <span class="math inline">\(W(x) \leq V(x)\)</span>, avec égalité en <span class="math inline">\(x_0\)</span>.</p>
+<p><strong>Une tangente pour deux.</strong> <span class="math inline">\(V\)</span> est concave : en <span class="math inline">\(x_0\)</span>, une droite de pente <span class="math inline">\(q\)</span> passe au-dessus. Elle passe aussi au-dessus de <span class="math inline">\(W\)</span>, et touche <span class="math inline">\(W\)</span> en <span class="math inline">\(x_0\)</span>. Comme <span class="math inline">\(W\)</span> est dérivable, <span class="math inline">\(q = W'(x_0) = F_x(x_0, y)\)</span>. Une seule pente est possible : <span class="math inline">\(V\)</span> est dérivable, et c’est sa dérivée.</p>
+<p><strong>Euler.</strong> Le meilleur <span class="math inline">\(y\)</span> annule la dérivée de <span class="math inline">\(F(x, y) + \beta V(y)\)</span> : <span class="math inline">\(F_y(x_t, x_{t+1}) + \beta V'(x_{t+1}) = 0\)</span>. On remplace <span class="math inline">\(V'(x_{t+1})\)</span> par la formule, une date plus loin.</p>
+</div>
+<div id="exm-eb-prix" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.4 (Un sac de plus)</strong></span> (Da Arezki.) Que vaut un sac de plus en terre, avec <span class="math inline">\(k = 4\)</span> ? Vérifier avec <span class="math inline">\(V'(k) = a/k\)</span>. Puis vérifier Euler entre les deux premières années.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(F(k, y) = \ln (10 \sqrt k - y)\)</span>. Sa dérivée en <span class="math inline">\(k\)</span> est <span class="math inline">\(\frac{5/\sqrt k}{c} = \frac{2{,}5}{11} = 0{,}227\)</span>. Et <span class="math inline">\(a = \frac{0{,}5}{0{,}55} = 0{,}909\)</span>, donc <span class="math inline">\(a/4 = 0{,}227\)</span>. Euler : <span class="math inline">\(\frac{1}{c_1} = \beta\,\frac{5/\sqrt{k_2}}{c_2}\)</span>, soit <span class="math inline">\(\frac{1}{11} = 0{,}9 \times \frac{5/3}{16{,}5}\)</span>. Les deux font <span class="math inline">\(0{,}0909\)</span>.</p>
+<p><strong>Résultat.</strong> Un sac de plus vaut <span class="math inline">\(0{,}227\)</span>, en plaisir. C’est le <span class="math inline">\(p(0)\)</span> du chapitre 2. À la date <span class="math inline">\(t\)</span>, vu d’aujourd’hui, le prix est <span class="math inline">\(p_t = \beta^t V'(x_t)\)</span>. Et la condition du chapitre 3, « le reste ne vaut plus rien », devient la première hypothèse du <a href="#thm-eb-verifier" class="quarto-xref">théorème&nbsp;<span>4.2</span></a>, ou presque. Trois chapitres, un seul nombre.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+La malédiction de la dimension
+</div>
+<p><strong>Le doute.</strong> Une table suffit pour l’âge d’un camion. Mais si l’état a <strong>plusieurs</strong> nombres ?</p>
+<p><strong>Un calcul.</strong> Karim vend dix produits. De chacun, il peut avoir de <span class="math inline">\(0\)</span> à <span class="math inline">\(99\)</span> boîtes. Le nombre d’états est <span class="math inline">\(100^{10}\)</span> : un <span class="math inline">\(1\)</span>, et vingt zéros. Avec un milliard de cases par seconde, il faut plus de trois mille ans, pour <strong>une</strong> ligne de la table.</p>
+<p><strong>Le nom.</strong> Bellman lui-même a appelé cela la malédiction de la dimension. Sa méthode est générale, et elle s’étouffe très vite. Les chapitres 1 à 3, eux, ne remplissent aucune table.</p>
+<p><strong>Le remède.</strong> Ne plus remplir toutes les cases. <strong>Deviner</strong> la forme de <span class="math inline">\(V\)</span>, à partir de quelques-unes.</p>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Du garage au jeu de go
+</div>
+<p><strong>Le chef de garage.</strong> Harold Zurcher s’occupe des bus de Madison. Quand changer un moteur ? John Rust <strong>regarde</strong> : dix ans de données, mois par mois, sur cent quatre bus. Puis il cherche les coûts qui rendraient ces décisions bonnes, au sens de Bellman. Il en trouve <span class="citation" data-cites="Rust1987">(<a href="../references.html#ref-Rust1987" role="doc-biblioref">Rust, 1987</a>)</span>.</p>
+<p><strong>Le go.</strong> Un jeu de go a bien trop de positions pour une table. AlphaGo apprend donc deux choses, à partir de millions de parties : quel coup jouer, et <strong>ce que vaut</strong> une position. C’est <span class="math inline">\(g\)</span>, et c’est <span class="math inline">\(V\)</span>.</p>
+<p><strong>Le même geste.</strong> Mitsuru Igami montre que ces programmes refont, sans le dire, ce que les économistes faisaient avec les bus de Madison : estimer une valeur de demain à partir de décisions <span class="citation" data-cites="Igami2020">(<a href="../references.html#ref-Igami2020" role="doc-biblioref">Igami, 2020</a>)</span>. Pour l’un des jeux qu’il étudie, le shogi, il reconnaît la méthode de Rust elle-même.</p>
+<p><strong>La différence.</strong> Rust voulait <strong>comprendre</strong> : combien coûte une panne, aux yeux de Zurcher ? Un programme de go veut <strong>gagner</strong>. Il ne sait pas dire pourquoi un coup est bon.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Igami2020">Igami (<a href="../references.html#ref-Igami2020" role="doc-biblioref">2020</a>)</span>.</p>
+</div>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Trois erreurs à éviter
+</div>
+<p><strong>« Il faut comparer tous les plans. »</strong> Non. Il faut comparer les gestes d’aujourd’hui, une fois que l’on sait ce que vaut demain.</p>
+<p><strong>« Choisir seulement aujourd’hui, c’est ne pas penser à demain. »</strong> C’est le contraire : tout l’avenir est dans <span class="math inline">\(V\)</span>.</p>
+<p><strong>« Le passé compte. »</strong> Seul l’<strong>état</strong> compte. Peu importe comment le camion a vieilli.</p>
+</div>
+</section>
+</section>
+<section id="sec-eb-algerie" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-eb-algerie"><span class="header-section-number">4.6</span> Application : une règle pour les dollars</h2>
+<section id="chaque-année-tout-recommence" class="level3" data-number="4.6.1">
+<h3 data-number="4.6.1" class="anchored" data-anchor-id="chaque-année-tout-recommence"><span class="header-section-number">4.6.1</span> Chaque année, tout recommence</h3>
+<p>Au chapitre 1, nous avons calculé un plan pour l’Algérie : dépenser <span class="math inline">\(56{,}5\)</span> milliards de dollars par an, de 2014 à 2021. Le pays ne l’a pas suivi. Un plan manqué ne sert plus à rien. Une <strong>règle</strong>, si.</p>
+<p>L’état est le nombre de dollars en réserve, <span class="math inline">\(R\)</span>. On veut finir 2021 avec <span class="math inline">\(46{,}1\)</span> milliards, comme dans la réalité. Chaque dépense donne un plaisir <span class="math inline">\(\ln c\)</span>, et l’on n’est pas pressé. Bellman donne alors une règle très simple (exercice 4.2) : <span class="math display">\[\text{dépense de l'année} = \frac{(R - 46{,}1) + \text{ventes qui restent à venir}}{\text{nombre d'années qui restent}} .\]</span> On l’applique, chaque année, au <strong>vrai</strong> niveau des réserves.</p>
+<div id="exm-eb-2016" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.5 (L’année 2016)</strong></span> À la fin de 2015, les réserves sont de <span class="math inline">\(144{,}7\)</span> milliards. De 2016 à 2021, le pays vendra pour <span class="math inline">\(205{,}5\)</span> milliards. Que dit la règle ? Combien le pays a-t-il dépensé ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\dfrac{144{,}7 - 46{,}1 + 205{,}5}{6} = \dfrac{304{,}1}{6} = 50{,}7\)</span> milliards. Le pays en a dépensé <span class="math inline">\(60{,}3\)</span>.</p>
+<p><strong>Résultat.</strong> En 2014, la règle disait <span class="math inline">\(56{,}5\)</span>. En 2016, elle dit <span class="math inline">\(50{,}7\)</span>. Les prix n’y sont pour rien : elle les connaissait déjà. Ce sont les <strong>deux premières années</strong> qui ont coûté. Un milliard dépensé en trop en 2014 retire un septième de milliard à <strong>chacune</strong> des sept années suivantes.</p>
+<div id="tbl-eb-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,9,9,9,9,9,9,9,9]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eb-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.2: La règle, appliquée chaque année au vrai niveau des réserves. Réserves : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span>. Ventes : <span class="citation" data-cites="BPME2017">Ministère chargé de la PME (<a href="../references.html#ref-BPME2017" role="doc-biblioref">2017</a>)</span> et <span class="citation" data-cites="BPME2022">Ministère chargé de la PME (<a href="../references.html#ref-BPME2022" role="doc-biblioref">2023</a>)</span>. Calculs de l’auteur
+</figcaption>
+<div aria-describedby="tbl-eb-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Milliards de dollars</th>
+<th style="text-align: right;">2014</th>
+<th style="text-align: right;">2015</th>
+<th style="text-align: right;">2016</th>
+<th style="text-align: right;">2017</th>
+<th style="text-align: right;">2018</th>
+<th style="text-align: right;">2019</th>
+<th style="text-align: right;">2020</th>
+<th style="text-align: right;">2021</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Réserves, en janvier</td>
+<td style="text-align: right;"><span class="math inline">\(194{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(179{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(144{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(114{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(97{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(80{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(63{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(48{,}9\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">La règle dit</td>
+<td style="text-align: right;"><span class="math inline">\(56{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(53{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(50{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(48{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(48{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(44{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(42{,}1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Le pays a dépensé</td>
+<td style="text-align: right;"><span class="math inline">\(78{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(69{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(60{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(51{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(59{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(52{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(38{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(42{,}1\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Six années de suite, le pays dépense plus que ne le dit la règle. Et six années de suite, la règle baisse. En 2020, le pays passe enfin <strong>dessous</strong>. C’est l’année où il n’a plus le choix.</p>
+<div id="fig-eb-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-eb-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/747703f710.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-eb-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: Ce que le pays a dépensé (barres), ce que dit la règle, et ce qu’aurait fait un ministre qui ne connaît pas l’avenir. Sources : celles du <a href="#tbl-eb-algerie" class="quarto-xref">tableau&nbsp;<span>4.2</span></a>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="le-ministre-qui-ne-sait-rien" class="level3" data-number="4.6.2">
+<h3 data-number="4.6.2" class="anchored" data-anchor-id="le-ministre-qui-ne-sait-rien"><span class="header-section-number">4.6.2</span> Le ministre qui ne sait rien</h3>
+<p>La règle triche : elle connaît les ventes de 2020 dès 2014. Prenons un ministre honnête. Il croit que les ventes de l’année dureront. Chaque 1ᵉʳ janvier, il refait son calcul : <span class="math display">\[\text{dépense} = \text{ventes de l'année} + \frac{R - 46{,}1}{\text{nombre d'années qui restent}} .\]</span></p>
+<div id="exm-eb-ministre" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.6 (Presque aussi bien, sans rien savoir)</strong></span> Que dépense ce ministre en 2014 ? S’il suit sa règle jusqu’en 2021, ses dépenses sont <span class="math inline">\(81{,}5\)</span>, <span class="math inline">\(53{,}3\)</span>, <span class="math inline">\(48{,}6\)</span>, <span class="math inline">\(53{,}3\)</span>, <span class="math inline">\(60{,}4\)</span>, <span class="math inline">\(54{,}4\)</span>, <span class="math inline">\(42{,}4\)</span> et <span class="math inline">\(57{,}9\)</span>. Comparer avec la réalité.</p>
+</div>
+<p><strong>Résolution.</strong> En 2014 : <span class="math inline">\(62{,}9 + 148{,}7/8 = 81{,}5\)</span>. La réalité est <span class="math inline">\(78{,}0\)</span>. Pour comparer deux chemins, on cherche la dépense constante qui ferait le même plaisir. Si les écarts font souffrir (<span class="math inline">\(\theta = 5\)</span>), le chemin réel vaut <span class="math inline">\(50{,}0\)</span>. Celui du ministre vaut <span class="math inline">\(52{,}7\)</span>. Le chemin plat valait <span class="math inline">\(56{,}5\)</span>.</p>
+<p><strong>Résultat.</strong> En 2014, le ministre qui ne sait rien se trompe encore plus que le pays. La différence vient <strong>après</strong>. En 2015, il voit les ventes tomber, et il coupe d’un tiers. Le pays, lui, coupe d’un dixième. Il n’arrive au niveau du ministre de 2015 qu’en 2017.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Ce que la règle mesure, et ce qu’elle oublie
+</div>
+<p><strong>Elle mesure un retard.</strong> De 2015 à 2019, le pays dépense chaque année de <span class="math inline">\(3\)</span> à <span class="math inline">\(16\)</span> milliards de plus que la règle. C’est la somme de ces retards qui a vidé le coffre.</p>
+<p><strong>Elle oublie le prix d’une coupe.</strong> Réduire les achats d’un tiers en un an, ce sont des chantiers arrêtés et des usines sans pièces. Le chapitre 1 a fait ce calcul.</p>
+<p><strong>Elle oublie les surprises.</strong> En 2014, l’arrivée à <span class="math inline">\(46{,}1\)</span> milliards n’était l’objectif de personne. Nous l’avons lue dans l’avenir.</p>
+<p><strong>Ce qu’il faut garder.</strong> Une règle se refait <strong>chaque année</strong>, à partir de l’état réel. Une loi de finances le peut, si elle regarde l’état.</p>
+</div>
+<div id="exm-eb-2026" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 4.7 (La règle, à la fin de 2026)</strong></span> Il reste <span class="math inline">\(42{,}2\)</span> milliards en juillet 2026 <span class="citation" data-cites="MaghrebBerkouk2026">(<a href="../references.html#ref-MaghrebBerkouk2026" role="doc-biblioref">Maghreb Émergent, 2026</a>)</span>. Un ministre veut en garder <span class="math inline">\(20\)</span> à la fin de 2031. Combien peut-il puiser en 2027, si rien ne bouge d’ici là ? Et s’il puise <span class="math inline">\(10\)</span> en 2027, que dira la règle en 2028 ?</p>
+</div>
+<p><strong>Résolution.</strong> En 2027, il reste cinq ans : <span class="math inline">\(\frac{42{,}2 - 20}{5} = 4{,}4\)</span> milliards. S’il puise <span class="math inline">\(10\)</span>, il reste <span class="math inline">\(12{,}2\)</span> pour quatre ans : <span class="math inline">\(3{,}05\)</span>.</p>
+<p><strong>Résultat.</strong> La règle pardonne. Elle ne dit jamais « trop tard ». Elle dit : « voilà ce qui reste ». Mais elle baisse un peu plus chaque fois.</p>
+<p><strong>Prudence.</strong> « Dépensé » veut dire ici : ventes de biens, plus baisse des réserves. Les services, les revenus et les transferts sont cachés dedans. La valeur des réserves bouge aussi avec l’euro. Les seuils de <span class="math inline">\(46{,}1\)</span> et de <span class="math inline">\(20\)</span> milliards sont des choix pour le calcul. Et le ministre qui croit que tout durera est une <strong>caricature</strong> : personne ne pense ainsi, mais il est plus facile à comparer qu’un vrai.</p>
+</section>
+</section>
+<section id="sec-eb-code" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="sec-eb-code"><span class="header-section-number">4.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code remplit la table de Mourad, puis essaie les trente-deux plans pour la contrôler. Le deuxième cherche la part de semence de Da Arezki sans la formule. Le troisième donne la règle de l’Algérie, en remplissant une grande table.</p>
+<section id="en-r" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">4.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>panne <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">40</span>, <span class="dv">80</span>, <span class="dv">120</span>, <span class="dv">160</span>, <span class="dv">200</span>, <span class="dv">240</span>)   <span class="co"># âge 0, 1, 2...</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>V <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">8</span>)                 <span class="co"># ligne 6 : après la fin</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">5</span><span class="sc">:</span><span class="dv">1</span>) <span class="cf">for</span> (a <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">7</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  V[t, a] <span class="ot">&lt;-</span> <span class="fu">min</span>(panne[a] <span class="sc">+</span> V[t <span class="sc">+</span> <span class="dv">1</span>, a <span class="sc">+</span> <span class="dv">1</span>], <span class="dv">60</span> <span class="sc">+</span> panne[<span class="dv">1</span>] <span class="sc">+</span> V[t <span class="sc">+</span> <span class="dv">1</span>, <span class="dv">2</span>])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>V[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># le contrôle : les 32 plans, un par un, avec un camion de deux ans</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>plans <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="fu">rep</span>(<span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"garder"</span>, <span class="st">"changer"</span>)), <span class="dv">5</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>cout <span class="ot">&lt;-</span> <span class="fu">apply</span>(plans, <span class="dv">1</span>, <span class="cf">function</span>(p) {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  a <span class="ot">&lt;-</span> <span class="dv">2</span>; s <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (g <span class="cf">in</span> p) { <span class="cf">if</span> (g <span class="sc">==</span> <span class="st">"changer"</span>) { s <span class="ot">&lt;-</span> s <span class="sc">+</span> <span class="dv">60</span>; a <span class="ot">&lt;-</span> <span class="dv">0</span> }</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    s <span class="ot">&lt;-</span> s <span class="sc">+</span> panne[a <span class="sc">+</span> <span class="dv">1</span>]; a <span class="ot">&lt;-</span> a <span class="sc">+</span> <span class="dv">1</span> }</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  s })</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">min</span>(cout); plans[cout <span class="sc">==</span> <span class="fu">min</span>(cout), ]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     [,1] [,2] [,3] [,4]
+[1,]  160  190  220  220
+[2,]  120  150  170  180
+[3,]   70  110  130  130
+[4,]   30   60   90   90
+[5,]   10   20   40   70
+[1] 220
+      Var1    Var2    Var3    Var4   Var5
+6  changer  garder changer  garder garder
+10 changer  garder  garder changer garder
+11  garder changer  garder changer garder</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Da Arezki : quelle part semer ? 300 ans, toutes les parts de 1 à 99 %</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>plaisir <span class="ot">&lt;-</span> <span class="cf">function</span>(part) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="dv">4</span>; s <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">300</span>) {</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    recolte <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">*</span> <span class="fu">sqrt</span>(k)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    s <span class="ot">&lt;-</span> s <span class="sc">+</span> <span class="fl">0.9</span><span class="sc">^</span>t <span class="sc">*</span> <span class="fu">log</span>((<span class="dv">1</span> <span class="sc">-</span> part) <span class="sc">*</span> recolte); k <span class="ot">&lt;-</span> part <span class="sc">*</span> recolte }</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  s }</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>parts <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="fl">0.99</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>parts[<span class="fu">which.max</span>(<span class="fu">sapply</span>(parts, plaisir))]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.45</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">4.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="bu">int</span>(r[<span class="st">"annee"</span>]): r <span class="cf">for</span> r <span class="kw">in</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>     csv.DictReader(<span class="bu">open</span>(<span class="st">"../code/algerie_dollars_2013_2025.csv"</span>))}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> {t: <span class="bu">float</span>(A[t][<span class="st">"reserves"</span>]) <span class="cf">for</span> t <span class="kw">in</span> A}</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> {t: <span class="bu">float</span>(A[t][<span class="st">"exportations"</span>]) <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2014</span>, <span class="dv">2022</span>)}</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>fin <span class="op">=</span> R[<span class="dv">2021</span>]</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># la table : une ligne par an, une case tous les 100 millions de dollars</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>pas <span class="op">=</span> <span class="fl">0.1</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">250</span>, pas)                 <span class="co"># réserves au-dessus de « fin »</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> np.where(S <span class="op">&lt;</span> pas <span class="op">/</span> <span class="dv">2</span>, <span class="fl">0.0</span>, <span class="op">-</span><span class="fl">1e9</span>)       <span class="co"># après 2021 : exactement zéro</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>regle <span class="op">=</span> {}</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2021</span>, <span class="dv">2013</span>, <span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    W <span class="op">=</span> np.full(<span class="bu">len</span>(S), <span class="op">-</span><span class="fl">1e9</span>)<span class="op">;</span> G <span class="op">=</span> np.zeros(<span class="bu">len</span>(S))</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, s <span class="kw">in</span> <span class="bu">enumerate</span>(S):</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        c <span class="op">=</span> s <span class="op">+</span> X[t] <span class="op">-</span> S                   <span class="co"># ce que l'on dépense</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        ok <span class="op">=</span> c <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> np.log(c[ok]) <span class="op">+</span> V[ok]</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        W[i] <span class="op">=</span> v.<span class="bu">max</span>()<span class="op">;</span> G[i] <span class="op">=</span> c[ok][v.argmax()]</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> W<span class="op">;</span> regle[t] <span class="op">=</span> np.interp(R[t <span class="op">-</span> <span class="dv">1</span>] <span class="op">-</span> fin, S, G)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>vrai <span class="op">=</span> {t: X[t] <span class="op">+</span> R[t <span class="op">-</span> <span class="dv">1</span>] <span class="op">-</span> R[t] <span class="cf">for</span> t <span class="kw">in</span> X}</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> X: <span class="bu">print</span>(t, <span class="bu">round</span>(regle[t], <span class="dv">1</span>), <span class="bu">round</span>(vrai[t], <span class="dv">1</span>))</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="co"># le ministre qui ne sait rien</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>s, d <span class="op">=</span> R[<span class="dv">2013</span>], []</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> X:</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    d.append(X[t] <span class="op">+</span> (s <span class="op">-</span> fin) <span class="op">/</span> (<span class="dv">2022</span> <span class="op">-</span> t))<span class="op">;</span> s <span class="op">+=</span> X[t] <span class="op">-</span> d[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>egal <span class="op">=</span> <span class="kw">lambda</span> d: np.mean(np.array(d) <span class="op">**</span> <span class="op">-</span><span class="fl">4.0</span>) <span class="op">**</span> <span class="op">-</span><span class="fl">0.25</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="bu">round</span>(x, <span class="dv">1</span>) <span class="cf">for</span> x <span class="kw">in</span> d])</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"dépense constante :"</span>, <span class="bu">round</span>(egal(d), <span class="dv">1</span>), <span class="st">"contre"</span>,</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>      <span class="bu">round</span>(egal(<span class="bu">list</span>(vrai.values())), <span class="dv">1</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2014 56.5 78.0
+2015 53.4 69.6
+2016 50.6 60.3
+2017 48.8 51.5
+2018 48.1 59.2
+2019 44.3 52.8
+2020 40.1 38.2
+2021 42.1 42.1
+[81.5, 53.3, 48.6, 53.3, 60.4, 54.4, 42.4, 57.9]
+dépense constante : 52.7 contre 50.0</code></pre>
+</div>
+</div>
+<p><strong>Lecture.</strong> La table de R et les trente-deux plans donnent le même nombre, <span class="math inline">\(220\)</span>, avec trois plans à égalité. La part de semence sort seule : <span class="math inline">\(0{,}45\)</span>. Et la grande table de Python, qui ne connaît pas notre formule, redonne la règle de l’Algérie, à un dixième de milliard près.</p>
+</section>
+</section>
+<section id="sec-eb-synthese" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="sec-eb-synthese"><span class="header-section-number">4.8</span> Synthèse</h2>
+<div id="tbl-eb-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[27,28,27,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eb-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.3: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-eb-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 28%">
+<col style="width: 27%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Par où commencer ?</td>
+<td style="text-align: left;">par la fin, en reculant</td>
+<td style="text-align: left;">un nombre fini de dates</td>
+<td style="text-align: left;"><a href="#prp-eb-fin" class="quarto-xref">proposition&nbsp;<span>4.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Et sans fin ?</td>
+<td style="text-align: left;"><span class="math inline">\(V = \sup \{ F + \beta V \}\)</span></td>
+<td style="text-align: left;">un <span class="math inline">\(\beta\)</span> régulier, <span class="math inline">\(V\)</span> finie</td>
+<td style="text-align: left;"><a href="#thm-eb-principe" class="quarto-xref">théorème&nbsp;<span>4.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Une solution est-elle la bonne ?</td>
+<td style="text-align: left;">oui</td>
+<td style="text-align: left;"><span class="math inline">\(\beta^T v(x_T) \to 0\)</span></td>
+<td style="text-align: left;"><a href="#thm-eb-verifier" class="quarto-xref">théorème&nbsp;<span>4.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Combien semer ?</td>
+<td style="text-align: left;">la part <span class="math inline">\(\alpha\beta\)</span></td>
+<td style="text-align: left;">plaisir en <span class="math inline">\(\ln\)</span></td>
+<td style="text-align: left;"><a href="#prp-eb-semence" class="quarto-xref">proposition&nbsp;<span>4.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Où est le prix ?</td>
+<td style="text-align: left;"><span class="math inline">\(V'(x) = F_x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(V\)</span> concave</td>
+<td style="text-align: left;"><a href="#prp-eb-enveloppe" class="quarto-xref">proposition&nbsp;<span>4.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>On coupe le problème en deux : aujourd’hui, et tout le reste. Le reste tient dans une fonction, <span class="math inline">\(V\)</span>.</li>
+<li>On obtient une <strong>règle</strong>, et non un plan. Elle marche encore après une surprise.</li>
+<li>Avec une fin, on recule. Sans fin, la même fonction est des deux côtés de l’équation.</li>
+<li>La pente de <span class="math inline">\(V\)</span> est le prix des chapitres 2 et 3.</li>
+<li>La table grandit très vite avec le nombre d’états : c’est la malédiction de la dimension.</li>
+<li>De 2014 à 2019, l’Algérie a dépensé plus que la règle. Et chaque année, la règle a baissé.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Mourad a collé la table de Lila sur son tableau de bord.</p>
+<p>Le neveu se penche. « Alors ? Tu gardes, ou tu changes ? »</p>
+<p>« Cinq ans, deux ans : égalité. Je fais ce que je veux. »</p>
+<p>« Et l’an prochain ? »</p>
+<p>« Je ne sais pas. » Mourad tape sur le papier. « Mais <strong>elle</strong>, elle sait. »</p>
+<p>Lila, elle, pense à autre chose. Elle a écrit l’équation sans fin sur une page blanche. <span class="math inline">\(V\)</span> à gauche. <span class="math inline">\(V\)</span> à droite. Pour le camion, un ami a deviné. Pour le blé, on a eu de la chance avec un logarithme.</p>
+<p>« Et si personne ne devine ? »</p>
+<p>« Alors tu écris n’importe quoi, dit Walid. Et tu corriges. »</p>
+<p>« N’importe quoi ? »</p>
+<p>« N’importe quoi. »</p>
+<p><strong>Ce qui n’est pas établi.</strong> On n’a pas montré que l’équation sans fin a <strong>une</strong> solution, ni qu’elle n’en a <strong>qu’une</strong>. On n’a pas dit comment la trouver quand on ne devine pas. Ce sera le travail des chapitres 5 et 6. Et l’avenir est encore connu : la règle est prête pour les surprises, mais le calcul ne les compte pas. Ce sera le chapitre 7.</p>
+</section>
+<section id="sec-eb-questions" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="sec-eb-questions"><span class="header-section-number">4.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Pourquoi la dernière année est-elle la plus facile ?</li>
+<li>Quelle différence entre un plan et une règle ?</li>
+<li>Pourquoi l’histoire passée du camion ne compte-t-elle pas ?</li>
+<li>Que veut dire « la même fonction est des deux côtés » ?</li>
+<li>Pourquoi le principe échoue-t-il pour Da Arezki et ses poids <span class="math inline">\(1, \frac12, \frac12\)</span> ?</li>
+<li>Un ministre dit : « Nous avons déjà dépassé le plan, il est trop tard. » Que répond la règle ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Il n’y a pas de demain. On compare deux nombres.</li>
+<li>Un plan dit quoi faire à chaque date. Une règle dit quoi faire dans chaque situation.</li>
+<li>Ce qui reste à payer ne dépend que de l’âge du camion, et des années qui restent.</li>
+<li>Pour savoir ce que vaut aujourd’hui, il faut savoir ce que vaut demain, et c’est la même question.</li>
+<li>Il ne compte pas le temps de façon régulière. Dans un an, les poids ne seront plus dans le même rapport.</li>
+<li>Il n’est jamais trop tard : on repart de l’état réel. Mais il reste moins.</li>
+</ol>
+</section>
+<section id="sec-eb-exercices" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="sec-eb-exercices"><span class="header-section-number">4.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="4.10.1">
+<h3 data-number="4.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">4.10.1</span> Démontrer</h3>
+<div id="exr-eb-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.1 (Compter les cases)</strong></span> Un problème a <span class="math inline">\(S\)</span> états, <span class="math inline">\(N\)</span> dates, et <span class="math inline">\(m\)</span> gestes possibles à chaque fois. Combien de plans ? Combien de comparaisons avec la table ? Comparer pour <span class="math inline">\(S = 4\)</span>, <span class="math inline">\(m = 2\)</span> et <span class="math inline">\(N = 20\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(m^N\)</span> plans : <span class="math inline">\(2^{20}\)</span>, plus d’un million. La table demande <span class="math inline">\(m \times S \times N = 160\)</span> calculs. Elle grandit en ligne droite avec <span class="math inline">\(N\)</span>. Les plans grandissent en puissance.</p>
+<div id="exr-eb-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.2 (La règle des dollars)</strong></span> On a une richesse <span class="math inline">\(W\)</span>, à dépenser en <span class="math inline">\(n\)</span> années. Rien ne rapporte, on n’est pas pressé, et <span class="math inline">\(u = \ln c\)</span>. Montrer que <span class="math inline">\(V_n(W) = n \ln (W/n)\)</span>, et que l’on dépense <span class="math inline">\(W/n\)</span> la première année.</p>
+</div>
+<p><strong>Solution.</strong> Vrai pour <span class="math inline">\(n = 1\)</span>. Ensuite, <span class="math inline">\(V_n(W) = \max_c \{ \ln c + (n - 1) \ln \frac{W - c}{n - 1} \}\)</span>. La dérivée est nulle quand <span class="math inline">\(\frac1c = \frac{n - 1}{W - c}\)</span>, donc <span class="math inline">\(c = W/n\)</span>. Il reste <span class="math inline">\(\frac{W - c}{n - 1} = \frac{W}{n}\)</span>, et le total est <span class="math inline">\(n \ln (W/n)\)</span>. Avec des ventes connues, <span class="math inline">\(W\)</span> est la réserve disponible, plus les ventes à venir. (On peut dépenser une vente avant de l’avoir reçue tant que le coffre ne se vide pas, ce qui est le cas ici.)</p>
+<div id="exr-eb-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.3 (La même, avec de l’impatience)</strong></span> Même problème, avec <span class="math inline">\(\beta &lt; 1\)</span>. Montrer que l’on dépense <span class="math inline">\(\dfrac{W}{1 + \beta + \dots + \beta^{n-1}}\)</span>. Que devient cette règle quand <span class="math inline">\(n\)</span> est immense ?</p>
+</div>
+<p><strong>Solution.</strong> On essaie <span class="math inline">\(V_n(W) = s_n \ln W + b_n\)</span>, avec <span class="math inline">\(s_n = 1 + \beta s_{n-1}\)</span> et <span class="math inline">\(s_1 = 1\)</span>. La dérivée donne <span class="math inline">\(\frac1c = \frac{\beta s_{n-1}}{W - c}\)</span>, donc <span class="math inline">\(c = W/s_n\)</span>. Quand <span class="math inline">\(n\)</span> est immense, <span class="math inline">\(s_n\)</span> tend vers <span class="math inline">\(\frac{1}{1 - \beta}\)</span> : on dépense <span class="math inline">\((1 - \beta) W\)</span>.</p>
+<div id="exr-eb-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.4 (Plus, c’est mieux)</strong></span> On suppose que <span class="math inline">\(F(x, y)\)</span> croît avec <span class="math inline">\(x\)</span>, et que <span class="math inline">\(\Gamma(x)\)</span> s’agrandit quand <span class="math inline">\(x\)</span> croît. Montrer que <span class="math inline">\(V\)</span> est croissante.</p>
+</div>
+<p><strong>Solution.</strong> Soit <span class="math inline">\(x &lt; x'\)</span>. Tout premier pas permis depuis <span class="math inline">\(x\)</span> l’est depuis <span class="math inline">\(x'\)</span>, et il rapporte au moins autant. On peut donc copier n’importe quel plan. <span class="math inline">\(V(x') \geq V(x)\)</span>.</p>
+<div id="exr-eb-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.5 (Un bol donne un bol)</strong></span> On suppose <span class="math inline">\(F\)</span> concave en <span class="math inline">\((x, y)\)</span>, et que si <span class="math inline">\(y \in \Gamma(x)\)</span> et <span class="math inline">\(y' \in \Gamma(x')\)</span>, leur milieu est dans <span class="math inline">\(\Gamma\)</span> du milieu de <span class="math inline">\(x\)</span> et <span class="math inline">\(x'\)</span>. Montrer que <span class="math inline">\(V\)</span> est concave au milieu : <span class="math inline">\(V\bigl( \frac{x + x'}{2} \bigr) \geq \frac{V(x) + V(x')}{2}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> On prend un plan presque le meilleur depuis <span class="math inline">\(x\)</span>, un autre depuis <span class="math inline">\(x'\)</span>, et l’on suit leur milieu, pas à pas. Il est permis. À chaque date, il gagne au moins la moyenne des deux. On additionne.</p>
+<div id="exr-eb-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.6 (Très loin, chez Da Arezki)</strong></span> Dans la <a href="#prp-eb-semence" class="quarto-xref">proposition&nbsp;<span>4.2</span></a>, calculer <span class="math inline">\(\beta^t V'(k_t)\,k_t\)</span>. Vérifier la condition du chapitre 3.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(V'(k)\,k = a\)</span>. Donc <span class="math inline">\(\beta^t V'(k_t)\,k_t = a \beta^t\)</span>, qui tend vers zéro.</p>
+<div id="exr-eb-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.7 (Retrouver la semence avec Euler)</strong></span> Écrire l’équation d’Euler de Da Arezki. Montrer que la règle <span class="math inline">\(k' = \alpha\beta A k^\alpha\)</span> la vérifie.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{1}{c_t} = \beta\,\frac{\alpha A k_{t+1}^{\alpha - 1}}{c_{t+1}}\)</span>. Avec <span class="math inline">\(c_{t+1} = (1 - \alpha\beta) A k_{t+1}^\alpha\)</span>, la droite vaut <span class="math inline">\(\frac{\alpha\beta}{(1 - \alpha\beta)\,k_{t+1}}\)</span>. Et <span class="math inline">\(k_{t+1} = \alpha\beta A k_t^\alpha\)</span> donne <span class="math inline">\(\frac{1}{(1 - \alpha\beta) A k_t^\alpha} = \frac{1}{c_t}\)</span>.</p>
+<div id="exr-eb-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.8 (Un cycle de <span class="math inline">\(n\)</span> ans)</strong></span> Mourad change son camion tous les <span class="math inline">\(n\)</span> ans, pour toujours. Montrer que cela coûte, juste avant de changer, <span class="math inline">\(\dfrac{P + e_0 + \beta e_1 + \dots + \beta^{n-1} e_{n-1}}{1 - \beta^n}\)</span>, où <span class="math inline">\(P\)</span> est le prix du neuf et <span class="math inline">\(e_a\)</span> la panne à l’âge <span class="math inline">\(a\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Soit <span class="math inline">\(c\)</span> ce coût. Un cycle coûte le numérateur, puis on se retrouve dans la même situation, <span class="math inline">\(n\)</span> ans plus tard : <span class="math inline">\(c = \text{numérateur} + \beta^n c\)</span>.</p>
+<div id="exr-eb-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.9 (Une mauvaise solution)</strong></span> On prend <span class="math inline">\(F = 0\)</span>, <span class="math inline">\(\Gamma(x) = \{ x/\beta \}\)</span> et <span class="math inline">\(x &gt; 0\)</span>. Trouver <span class="math inline">\(V\)</span>. Montrer que <span class="math inline">\(v(x) = x\)</span> vérifie aussi l’équation de Bellman. Quelle hypothèse du <a href="#thm-eb-verifier" class="quarto-xref">théorème&nbsp;<span>4.2</span></a> manque-t-il ?</p>
+</div>
+<p><strong>Solution.</strong> On ne gagne jamais rien : <span class="math inline">\(V = 0\)</span>. Pourtant <span class="math inline">\(0 + \beta \times \frac{x}{\beta} = x\)</span> : la fonction <span class="math inline">\(v(x) = x\)</span> convient. Mais <span class="math inline">\(\beta^T v(x_T) = x_0\)</span>, qui ne tend pas vers zéro. C’est une bulle : elle ne vaut que parce qu’elle vaudra plus demain.</p>
+</section>
+<section id="calculer" class="level3" data-number="4.10.2">
+<h3 data-number="4.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">4.10.2</span> Calculer</h3>
+<div id="exr-eb-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.10 (Lire la table)</strong></span> Mourad travaille encore trois ans, et son camion a un an. Combien paiera-t-il ? Que fait-il cette année ?</p>
+</div>
+<p><strong>Solution.</strong> Dans le <a href="#tbl-eb-camion" class="quarto-xref">tableau&nbsp;<span>4.1</span></a> : <span class="math inline">\(110\)</span>, garder. Puis « 2 années, deux ans » : changer, et enfin garder. <span class="math inline">\(20 + 70 + 20 = 110\)</span>.</p>
+<div id="exr-eb-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.11 (Une ligne de plus)</strong></span> Calculer la case « 6 années, deux ans ».</p>
+</div>
+<p><strong>Solution.</strong> Garder : <span class="math inline">\(40 + 220 = 260\)</span>. Changer : <span class="math inline">\(70 + 190 = 260\)</span>. Encore égalité.</p>
+<div id="exr-eb-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.12 (Un trésor en trois ans)</strong></span> <span class="math inline">\(W = 70\)</span>, trois ans, <span class="math inline">\(\beta = 0{,}5\)</span>, <span class="math inline">\(u = \ln c\)</span>. Que dépenser chaque année ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1 + 0{,}5 + 0{,}25 = 1{,}75\)</span> : <span class="math inline">\(70/1{,}75 = 40\)</span>. Il reste <span class="math inline">\(30\)</span> pour deux ans : <span class="math inline">\(30/1{,}5 = 20\)</span>. Puis <span class="math inline">\(10\)</span>.</p>
+<div id="exr-eb-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.13 (Le même, sans fin)</strong></span> <span class="math inline">\(W = 100\)</span> et <span class="math inline">\(\beta = 0{,}9\)</span>. Que dépenser la première année ? La deuxième ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(0{,}1 \times 100 = 10\)</span>, puis <span class="math inline">\(0{,}1 \times 90 = 9\)</span>.</p>
+<div id="exr-eb-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.14 (Une terre plus pauvre)</strong></span> <span class="math inline">\(A = 6\)</span>, <span class="math inline">\(\alpha = 0{,}5\)</span>, <span class="math inline">\(\beta = 0{,}8\)</span>. La part semée ? Le champ, très loin ? Combien mange-t-on ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(0{,}4\)</span>. <span class="math inline">\(k = 2{,}4 \sqrt k\)</span>, donc <span class="math inline">\(k = 5{,}76\)</span>. Récolte : <span class="math inline">\(14{,}4\)</span>. On mange <span class="math inline">\(8{,}64\)</span>.</p>
+<div id="exr-eb-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.15 (Le prix d’un sac)</strong></span> Même terre. Que vaut un sac de plus, à <span class="math inline">\(k = 5{,}76\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(a = 0{,}5/0{,}6 = 0{,}833\)</span>. <span class="math inline">\(a/k = 0{,}145\)</span>.</p>
+<div id="exr-eb-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.16 (La règle en 2018)</strong></span> Au 1ᵉʳ janvier 2018, les réserves sont de <span class="math inline">\(97{,}6\)</span> milliards. De 2018 à 2021, les ventes font <span class="math inline">\(140{,}7\)</span>. Que dit la règle ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{97{,}6 - 46{,}1 + 140{,}7}{4} = 48{,}1\)</span> milliards. Le pays en a dépensé <span class="math inline">\(59{,}2\)</span>.</p>
+<div id="exr-eb-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.17 (Le ministre qui ne sait rien, en 2017)</strong></span> Il part des vraies réserves, <span class="math inline">\(114{,}39\)</span>, et garde <span class="math inline">\(46{,}05\)</span>. Les ventes de 2017 sont de <span class="math inline">\(34{,}76\)</span>. Que dépense-t-il ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(34{,}76 + \frac{68{,}34}{5} = 48{,}4\)</span> milliards. Le pays en a dépensé <span class="math inline">\(51{,}5\)</span> : cette année-là, il est presque raisonnable.</p>
+<div id="exr-eb-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.18 (La malédiction)</strong></span> Un État suit trois nombres : ses réserves, sa dette, et le prix du pétrole. Avec <span class="math inline">\(100\)</span> niveaux pour chacun, combien d’états ? Et s’il en suit six ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(100^3\)</span> : un million. <span class="math inline">\(100^6\)</span> : mille milliards.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="4.10.3">
+<h3 data-number="4.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">4.10.3</span> Sujets d’examen</h3>
+<div id="exr-eb-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.19 (Sujet A : la chaudière du hammam)</strong></span> Une chaudière coûte <span class="math inline">\(30\)</span>. L’entretien d’une année coûte <span class="math inline">\(5\)</span> si elle est neuve, <span class="math inline">\(15\)</span> si elle a un an, <span class="math inline">\(30\)</span> si elle a deux ans, <span class="math inline">\(60\)</span> si elle a trois ans. Le hammam ferme dans quatre ans. La chaudière a un an.</p>
+<ol type="1">
+<li>Écrire l’équation qui relie la valeur d’une année à celle de l’année suivante.</li>
+<li>Remplir la dernière ligne, puis l’avant-dernière.</li>
+<li>Remplir les deux premières lignes. Combien paiera-t-on ? Avec quel plan ?</li>
+<li>Le hammam ne ferme plus. <span class="math inline">\(\beta = 0{,}9\)</span>. Que coûte la règle « changer tous les deux ans » ? Et « tous les trois ans » ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) <span class="math inline">\(V_t(a) = \min \{ e_a + V_{t+1}(a + 1),\ 35 + V_{t+1}(1) \}\)</span>. (2) Dernière : <span class="math inline">\(5\)</span>, <span class="math inline">\(15\)</span>, <span class="math inline">\(30\)</span>, <span class="math inline">\(35\)</span>. Avant : <span class="math inline">\(20\)</span>, <span class="math inline">\(45\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(50\)</span>. (3) Deuxième année : <span class="math inline">\(50\)</span>, <span class="math inline">\(65\)</span>, <span class="math inline">\(80\)</span>, <span class="math inline">\(80\)</span>. Première année, à un an : garder, <span class="math inline">\(15 + 80 = 95\)</span>, ou changer, <span class="math inline">\(35 + 65 = 100\)</span>. On garde, puis il y a égalité : par exemple changer, garder, garder, soit <span class="math inline">\(15 + 35 + 15 + 30 = 95\)</span>. (4) <span class="math inline">\(\frac{35 + 13{,}5}{0{,}19} = 255\)</span>. <span class="math inline">\(\frac{35 + 13{,}5 + 24{,}3}{0{,}271} = 269\)</span>. On change tous les deux ans.</p>
+<div id="exr-eb-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 4.20 (Sujet B : commenter quatre phrases)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>« La programmation dynamique, c’est essayer tous les plans, mais vite. »</li>
+<li>« Bellman ne regarde pas l’avenir. »</li>
+<li>« Le pays avait un bon plan en 2014. Il l’a manqué, donc le plan était mauvais. »</li>
+<li>« Un programme qui gagne au go a compris l’économie. »</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) Non : elle ne regarde presque aucun plan. Elle compare des gestes. (2) Tout l’avenir est dans <span class="math inline">\(V\)</span>. (3) Un plan manqué n’est pas forcément mauvais, mais il ne sert plus. Une règle, elle, se refait à partir de l’état réel. (4) Il a appris une valeur et une règle, comme Zurcher. Il ne sait pas dire quels coûts la justifient.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-Bellman1957" class="csl-entry" role="listitem">
+Bellman, R. (1957). <em><span>Dynamic Programming</span></em>. Princeton University Press.
+</div>
+<div id="ref-BenvenisteScheinkman1979" class="csl-entry" role="listitem">
+Benveniste, L. M., et Scheinkman, J. A. (1979). <span>On the Differentiability of the Value Function in Dynamic Models of Economics</span>. <em>Econometrica</em>, <em>47</em>(3), 727‑732. <a href="https://doi.org/10.2307/1910417">https://doi.org/10.2307/1910417</a>
+</div>
+<div id="ref-Blackwell1965" class="csl-entry" role="listitem">
+Blackwell, D. (1965). <span>Discounted Dynamic Programming</span>. <em>Annals of Mathematical Statistics</em>, <em>36</em>(1), 226‑235. <a href="https://doi.org/10.1214/aoms/1177700285">https://doi.org/10.1214/aoms/1177700285</a>
+</div>
+<div id="ref-Dreyfus2002" class="csl-entry" role="listitem">
+Dreyfus, S. (2002). <span>Richard Bellman on the Birth of Dynamic Programming</span>. <em>Operations Research</em>, <em>50</em>(1), 48‑51. <a href="https://doi.org/10.1287/opre.50.1.48.17791">https://doi.org/10.1287/opre.50.1.48.17791</a>
+</div>
+<div id="ref-Igami2020" class="csl-entry" role="listitem">
+Igami, M. (2020). <span>Artificial Intelligence as Structural Estimation: Deep Blue, Bonanza, and AlphaGo</span>. <em>The Econometrics Journal</em>, <em>23</em>(3), S1‑S24. <a href="https://doi.org/10.1093/ectj/utaa005">https://doi.org/10.1093/ectj/utaa005</a>
+</div>
+<div id="ref-MacTutorBellman" class="csl-entry" role="listitem">
+MacTutor. (2026). <em><span>Richard Ernest Bellman</span></em>. Université de St Andrews ; consulté en décembre 2026. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Bellman/">https://mathshistory.st-andrews.ac.uk/Biographies/Bellman/</a>
+</div>
+<div id="ref-MaghrebBerkouk2026" class="csl-entry" role="listitem">
+Maghreb Émergent. (2026). <em><span>Dette publique en Algérie : quand l’inflation fait payer les épargnants et les banques</span></em>. 28 novembre 2026 ; la part des banques est citée d’après l’économiste Abdelrahmi Bessaha. <a href="https://maghrebemergent.news/fr/algerie-inflation-dette-publique-epargnants-banques-berkouk/">https://maghrebemergent.news/fr/algerie-inflation-dette-publique-epargnants-banques-berkouk/</a>
+</div>
+<div id="ref-Masse1944" class="csl-entry" role="listitem">
+Massé, P. (1944). <span>Application des probabilités en chaîne à l’hydrologie statistique et au jeu des réservoirs</span>. <em>Journal de la Société de statistique de Paris</em>, <em>85</em>, 204‑219. <a href="https://www.numdam.org/item/JSFS_1944__85__204_0/">https://www.numdam.org/item/JSFS_1944__85__204_0/</a>
+</div>
+<div id="ref-BPME2017" class="csl-entry" role="listitem">
+Ministère chargé de la PME. (2017). <em><span>Bulletin d’information statistique de la PME n° 31, premier semestre 2017</span></em>. Alger.
+</div>
+<div id="ref-BPME2022" class="csl-entry" role="listitem">
+Ministère chargé de la PME. (2023). <em><span>Bulletin d’information statistique de la PME n° 42, données de 2022</span></em>. Alger, avril.
+</div>
+<div id="ref-Rust1987" class="csl-entry" role="listitem">
+Rust, J. (1987). <span>Optimal Replacement of GMC Bus Engines: An Empirical Model of Harold Zurcher</span>. <em>Econometrica</em>, <em>55</em>(5), 999‑1033. <a href="https://doi.org/10.2307/1911259">https://doi.org/10.2307/1911259</a>
+</div>
+<div id="ref-Strotz1955" class="csl-entry" role="listitem">
+Strotz, R. H. (1955). <span>Myopia and Inconsistency in Dynamic Utility Maximization</span>. <em>The Review of Economic Studies</em>, <em>23</em>(3), 165‑180. <a href="https://doi.org/10.2307/2295722">https://doi.org/10.2307/2295722</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

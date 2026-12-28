@@ -12,3 +12,5 @@
 - `algerie_epargne_ajustee_2005_2019.csv` : `epargne`, épargne nette ajustée, dégâts des poussières compris, en milliards de dollars (Banque mondiale, reprise par IndexMundi).
 
 `python3 verif_ch03.py` refait les nombres du chapitre 3 (demande numpy).
+
+`python3 verif_ch04.py` refait les nombres du chapitre 4 (demande numpy).

@@ -1,0 +1,882 @@
+# L'équation de Bellman {#sec-eb}
+
+::: {.epigraphe}
+« Pour bien choisir aujourd'hui, il suffit de savoir ce que vaudra demain. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : le camion de Mourad {#ouverture-eb .unnumbered}
+
+Mourad a un vieux camion. Il s'arrête dans cinq ans, et le camion s'arrêtera avec lui.
+
+« Change-le tout de suite, dit le neveu. Un neuf, chaque année. Pas de panne. » « Garde-le jusqu'au bout, dit Karim. Un camion neuf, c'est cher. »
+
+Lila compte. Chaque année, Mourad peut dire « je garde » ou « je change ». Cinq années, deux choix. « Ça fait trente-deux plans. Je peux les essayer tous. »
+
+« Et si je travaille encore vingt ans ? » demande Mourad.
+
+Lila recompte. Un million de plans. Elle pose son crayon.
+
+« Tu veux tout choisir d'un coup, dit Walid. Et si tu choisissais seulement **aujourd'hui** ? »
+
+« Mais aujourd'hui dépend de demain ! »
+
+« Alors commence par demain. »
+
+> **Peut-on choisir seulement aujourd'hui, et laisser demain choisir demain ?**
+
+La réponse courte : oui, si l'on sait ce que **vaut** demain. On part de la dernière année, qui est facile. On écrit combien elle coûte, pour chaque état du camion. Puis on recule d'un an, et l'on recommence. Un million de plans devient une petite table. C'est l'équation de Bellman. À la fin, on l'emploie pour demander, chaque année de 2014 à 2021, combien de dollars l'Algérie pouvait encore dépenser.
+
+::: {.enonce titre="Le fil rouge"}
+**Le camion.** Il a deux ans. Mourad travaille encore cinq ans. À la fin, il ne vaut plus rien.
+
+**Les pannes.** Rouler un an coûte $10$ avec un camion neuf, $20$ s'il a un an, $40$ s'il a deux ans, $80$ s'il a trois ans, puis $40$ de plus par an.
+
+**Le neuf.** Changer de camion coûte $60$, en début d'année.
+
+Tout est en milliers de dinars. Ces nombres sont **fictifs**. La @sec-eb-algerie emploie ceux de l'Algérie, de 2014 à 2021.
+:::
+
+**Ce que l'on sait déjà.** Les chapitres 1 à 3 choisissent **tout un chemin** à la fois. Ils demandent des courbes lisses. Ici, « garder ou changer » n'est pas lisse du tout.
+
+**Les moyens du chapitre.** Le plus petit et le plus grand de plusieurs nombres, une somme qui n'en finit pas, et la dérivée d'un logarithme.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-eb-carte donne le plan.
+
+::: {#fig-eb-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faTruck\\[2pt]
+        \textbf{\ref*{sec-eb-camion} Le camion}\\ partir\\ de la fin};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faSync\\[2pt]
+        \textbf{\ref*{sec-eb-principe} L'équation}\\ aujourd'hui,\\ puis demain};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-eb-verifier} La preuve}\\ deviner,\\ puis vérifier};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faSeedling\\[2pt]
+        \textbf{\ref*{sec-eb-semence} La semence}\\ une règle\\ très simple};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faTag\\[2pt]
+        \textbf{\ref*{sec-eb-prix} Le prix}\\ retrouver\\ Euler};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-eb-algerie} L'Algérie}\\ une règle\\ chaque année};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-eb-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-eb-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. Du camion de Mourad aux dollars de l'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1944" lieu="Paris"}
+Pierre Massé cherche quand lâcher l'eau d'un barrage. Il raisonne d'une date à la suivante, bien avant que l'idée ait un nom [@Masse1944].
+:::
+
+::: {.jalon an="1957" lieu="Santa Monica"}
+Richard Bellman publie le livre qui donne à l'idée son nom et son équation [@Bellman1957].
+:::
+
+::: {.jalon an="1965" lieu="Berkeley"}
+David Blackwell démontre pourquoi l'équation a une solution, et une seule. Ce sera le chapitre 5 [@Blackwell1965].
+:::
+
+::: {.jalon an="1987" lieu="Madison"}
+John Rust observe un chef de garage qui remplace des moteurs de bus. Il retrouve l'équation dans ses décisions [@Rust1987].
+:::
+
+::: {.jalon an="2016" lieu="Séoul"}
+Un programme bat l'un des plus forts joueurs de go. Au cœur du programme, il y a une valeur de demain, **apprise** [@Igami2020].
+:::
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Partir de la fin {#sec-eb-camion}
+
+### La dernière année
+
+Commençons par la cinquième année. Il n'y a pas de demain. Mourad compare deux nombres : la panne, ou un neuf à $60$, plus $10$ pour rouler.
+
+Camion neuf : $10$. Un an : $20$. Deux ans : $40$. Dans ces trois cas, il **garde**. Trois ans : $80$ contre $70$. Il **change**.
+
+Passons à la quatrième année, avec un camion de deux ans. S'il garde, il paie $40$, et l'an prochain le camion aura trois ans : $70$. En tout $110$. S'il change, il paie $70$, et l'an prochain le camion aura un an : $20$. En tout $90$. Il **change**.
+
+Remarquez ce que l'on n'a **pas** fait. On n'a pas regardé comment le camion est arrivé à deux ans. On n'a pas regardé tous les plans. On a seulement lu, dans la ligne d'après, ce que vaut demain.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-eb-fin}
+## Reculer pas à pas
+
+L'état passe de $x_t$ à $x_{t+1} = y$, choisi dans un ensemble $\Gamma_t(x_t)$. On gagne $F_t(x_t, y)$ à chaque date $t = 1, \dots, N$, et $\psi(x_{N+1})$ à la fin. On pose $V_{N+1} = \psi$, puis, en reculant,
+$$V_t(x) = \max_{y \in \Gamma_t(x)} \bigl\{ F_t(x, y) + V_{t+1}(y) \bigr\} .$$
+On suppose que ce maximum est atteint à chaque pas. Alors $V_t(x)$ est le plus grand gain possible à partir de $x$ à la date $t$, et le meilleur plan consiste à choisir, chaque fois, un $y$ qui atteint le maximum.
+:::
+
+::: {.proof}
+C'est vrai en $N + 1$ : il ne reste que $\psi$. Supposons-le vrai en $t + 1$. Un plan qui part de $x$ en $t$ choisit un $y$, puis continue. Il gagne $F_t(x, y)$, plus ce que donne la suite, qui est **au plus** $V_{t+1}(y)$. Donc il gagne au plus $V_t(x)$. Et l'on gagne exactement $V_t(x)$ en prenant le meilleur $y$, puis la meilleure suite.
+:::
+
+(Un coût est un gain négatif : le plus grand devient le plus petit.)
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-eb-camion}
+## La table de Mourad
+
+(Le fil rouge.) Remplir la table, de la cinquième année à la première. Combien paiera Mourad ? Que fera-t-il ? Comparer avec le neveu et avec Karim.
+:::
+
+**Résolution.** Chaque case est le plus petit de deux nombres : garder (la panne, plus la case suivante, un an plus vieux), ou changer ($70$, plus la case « un an » de la ligne suivante).
+
+| Il reste | Neuf | Un an | Deux ans | Trois ans |
+|:-------------|:-----------:|:-----------:|:-----------:|:-----------:|
+| 1 année | $10$, garder | $20$, garder | $40$, garder | $70$, changer |
+| 2 années | $30$, garder | $60$, garder | $90$, changer | $90$, changer |
+| 3 années | $70$, garder | $110$, garder | $130$, égalité | $130$, changer |
+| 4 années | $120$, garder | $150$, garder | $170$, garder | $180$, changer |
+| 5 années | $160$, garder | $190$, garder | $220$, égalité | $220$, changer |
+
+: Ce que coûte la suite, selon l'âge du camion {#tbl-eb-camion tbl-colwidths="[20,20,20,20,20]"}
+
+Mourad est dans la case « 5 années, deux ans » : $220$. Le neveu change tous les ans : $5 \times 70 = 350$. Karim garde toujours : $40 + 80 + 120 + 160 + 200 = 600$.
+
+**Résultat.** Il peut changer tout de suite, garder deux ans, changer, garder jusqu'au bout. Deux autres plans font aussi bien. Il a fallu vingt cases, et non trente-deux plans. Avec vingt ans, il en faudrait quatre-vingts, et non un million. Et la table dit plus qu'un plan. Si le camion brûle demain, Mourad n'a rien à recalculer : il lit une **autre case**.
+
+::: {.interpretation}
+**Un plan, ou une règle ?** Les chapitres 1 à 3 donnaient un **plan** : une liste de gestes, écrite le premier jour. Bellman donne une **règle** : pour chaque situation, le bon geste. Un plan est perdu à la première surprise. Une règle ne l'est jamais. C'est pour cela que la macroéconomie moderne écrit presque tout avec des règles.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## L'équation {#sec-eb-principe}
+
+### Quand il n'y a pas de fin
+
+Mourad change d'avis : il ne s'arrête plus. Il n'y a plus de dernière année, et l'on ne sait plus par où commencer. Mais on gagne autre chose. Avec cent ans devant soi ou quatre-vingt-dix-neuf, la situation est **la même**. La valeur ne dépend donc plus de la date. Elle ne dépend que de l'état.
+
+On compte un gain de l'an prochain pour $\beta$ (bêta), entre $0$ et $1$. L'état passe de $x$ à $y$, choisi dans $\Gamma(x)$, et l'on gagne $F(x, y)$. On note $V(x)$ le plus grand gain possible en partant de $x$ :
+$$V(x_0) = \sup \; \sum_{t=0}^{\infty} \beta^t F(x_t, x_{t+1}) , \qquad x_{t+1} \in \Gamma(x_t) .$$
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#thm-eb-principe}
+## Le principe de Bellman
+
+On suppose que toutes ces sommes ont une limite, et que $V(x)$ est fini pour chaque $x$. Alors
+$$V(x) = \sup_{y \in \Gamma(x)} \bigl\{ F(x, y) + \beta\,V(y) \bigr\} .$$
+De plus, si un plan $x_0, x_1, x_2, \dots$ est le meilleur en partant de $x_0$, alors sa suite $x_1, x_2, \dots$ est le meilleur plan en partant de $x_1$.
+:::
+
+::: {.proof}
+**Une coupe.** La somme d'un plan se coupe après le premier pas : $F(x_0, x_1) + \beta \times (\text{la somme du plan qui part de } x_1)$.
+
+**Pas plus.** Le second morceau est au plus $V(x_1)$. Tout plan gagne donc au plus $F(x_0, x_1) + \beta V(x_1)$, qui est au plus le membre de droite. Donc $V(x_0)$ aussi.
+
+**Pas moins.** Soit $y$ dans $\Gamma(x_0)$, et $\varepsilon > 0$. Il existe un plan qui part de $y$ et gagne au moins $V(y) - \varepsilon$. Aller en $y$, puis suivre ce plan, gagne au moins $F(x_0, y) + \beta V(y) - \beta \varepsilon$. Donc $V(x_0)$ aussi. C'est vrai pour tout $\varepsilon$ et tout $y$.
+
+**La suite.** Si la suite du meilleur plan n'était pas la meilleure en partant de $x_1$, on la remplacerait par une meilleure. Le premier pas ne change pas, et le total monterait. C'est impossible.
+:::
+
+Bellman disait la seconde partie avec des mots, à peu près ceux-ci : **quel que soit le premier geste, les gestes suivants doivent former un bon plan pour la situation où il nous met.**
+
+L'équation est étrange. La même fonction $V$ est des **deux** côtés. On ne la calcule pas : on la **cherche**, comme on cherche un nombre dans $x = 1 + x/2$.
+
+::: {.critique titre="Quand le principe est faux"}
+**Il faut une somme.** Au chapitre 1, avec Strotz [@Strotz1955], Da Arezki compte $1$ pour aujourd'hui, et $\frac12$ pour **chacune** des années suivantes. Avec $600$ pour trois ans, il prévoit $300$, $150$ et $150$. Un an plus tard, avec $300$, il refait son calcul : $200$, puis $100$.
+
+**La suite n'est plus la meilleure.** Le bon plan d'aujourd'hui, coupé après un an, n'est pas le bon plan de demain. Le principe de Bellman échoue.
+
+**Pourquoi.** Notre preuve coupe la somme en deux, et sort un $\beta$ **identique** à chaque pas. Avec les poids $1, \frac12, \frac12$, cela ne marche pas. Le principe n'est pas une loi de la raison. C'est une propriété des problèmes où l'on compte le temps **régulièrement**.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Deviner, puis vérifier {#sec-eb-verifier}
+
+### Une solution, est-ce la bonne ?
+
+Supposons qu'un ami nous donne une fonction $v$ qui vérifie l'équation. Est-ce bien $V$ ? Presque toujours. Mais il faut regarder très loin, comme au chapitre 3.
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#thm-eb-verifier}
+## Vérifier suffit
+
+Soit $v$ une fonction qui vérifie l'équation de Bellman, avec un maximum atteint en $y = g(x)$ pour chaque $x$. Soit $x_{t+1} = g(x_t)$ le plan qui suit cette règle. On suppose que
+
+1. pour ce plan, $\beta^T v(x_T)$ tend vers zéro ;
+2. pour tout autre plan de somme finie, $\limsup \beta^T v(x_T) \geq 0$.
+
+Alors $v(x_0) = V(x_0)$, et la règle $g$ donne le meilleur plan.
+:::
+
+::: {.proof}
+**Un plan quelconque.** L'équation dit $v(x_t) \geq F(x_t, x_{t+1}) + \beta\,v(x_{t+1})$. On remplace $v(x_1)$, puis $v(x_2)$, et ainsi de suite :
+$$v(x_0) \;\geq\; \sum_{t=0}^{T-1} \beta^t F(x_t, x_{t+1}) + \beta^T v(x_T) .$$
+Quand $T$ grandit, la somme tend vers le gain du plan. D'après la seconde hypothèse, ce gain est au plus $v(x_0)$. (Un plan dont la somme vaut $-\infty$ ne gêne personne.)
+
+**Le plan de la règle.** Cette fois, il y a égalité à chaque pas. Le dernier terme tend vers zéro. Le gain est donc **exactement** $v(x_0)$. Personne ne peut faire mieux.
+:::
+
+Si $v$ est **bornée**, les deux hypothèses sont vraies toutes seules, car $\beta^T$ tend vers zéro. C'est le cas d'un camion.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-eb-toujours}
+## Mourad ne s'arrête plus
+
+Une dépense de l'an prochain compte pour $\beta = 0{,}9$. Un ami propose : « Garde trois ans, puis change. » Calculer ce que coûte cette règle, pour chaque âge. Vérifier que c'est la meilleure.
+:::
+
+**Résolution.** Soit $c$ le coût juste avant de changer. Un cycle coûte $60 + 10 + 0{,}9 \times 20 + 0{,}81 \times 40 = 120{,}4$, puis tout recommence, trois ans plus tard : $c = 120{,}4 + 0{,}729\,c$. Donc $c = 444{,}3$. On recule : deux ans, $40 + 0{,}9 \times 444{,}3 = 439{,}9$. Un an, $20 + 0{,}9 \times 439{,}9 = 415{,}9$. Neuf, $384{,}3$.
+
+**Vérification.** Dans chaque case, on compare avec l'**autre** geste. Changer à deux ans : $444{,}3$, plus que $439{,}9$. Garder à trois ans : $80 + 0{,}9 \times (\text{au moins } 444{,}3) = 480$ au moins, plus que $444{,}3$. L'équation de Bellman est vérifiée partout, et $v$ est bornée. Le @thm-eb-verifier conclut.
+
+**Résultat.** Quatre nombres suffisent, pour un problème sans fin. Changer tous les deux ans coûterait $463$. Tous les ans, $700$. Et l'on n'a comparé **aucun** plan infini : seulement un geste, une fois, dans chaque case.
+
+::: {.portrait nom="Richard Bellman" dates="1920–1984" lieux="New York, Los Angeles" initiales="RB" image="images/portraits/bellman.jpg" index="Bellman, Richard"}
+**Brooklyn.** Son père est ruiné par la crise de 1929. Le fils étudie sur place, dans les écoles publiques de la ville.
+
+**La guerre.** Il enseigne l'électronique aux soldats. Puis on l'envoie à Los Alamos. Il passe ensuite sa thèse à Princeton.
+
+**Un nom pour se cacher.** À partir de 1949, il travaille à la RAND, en Californie. Il a raconté plus tard qu'un ministre détestait le mot « recherche ». Il a donc cherché un nom que personne ne pourrait critiquer. Il a choisi **programmation dynamique**. « Dynamique », disait-il, ne peut pas être une insulte.
+
+**Dix ans de plus.** En 1973, on lui trouve une tumeur au cerveau. L'opération réussit, mais le laisse très handicapé. Il écrit encore une centaine d'articles. En tout, il laisse plus de six cents articles et une quarantaine de livres.
+
+::: {.plusloin}
+Voir @MacTutorBellman, @Dreyfus2002 et @Bellman1957.
+:::
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Combien garder pour semer ? {#sec-eb-semence}
+
+### Le blé de Da Arezki
+
+Chaque automne, Da Arezki partage sa récolte. Une part va au moulin, et on la mange. L'autre va en terre. Avec $k$ sacs semés, il récolte $10 \sqrt{k}$ sacs l'année d'après. Il a $4$ sacs en terre. Combien garder, chaque année, sans fin ?
+
+Il faut chercher une **fonction** $V(k)$. On ne sait pas par où commencer. Alors on **devine**. Le plaisir de manger est un logarithme. La récolte est une puissance. Le logarithme d'une puissance est encore un logarithme. Essayons $v(k) = a \ln k + b$.
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#prp-eb-semence}
+## Une part fixe
+
+On récolte $A k^\alpha$, avec $A > 0$ et $0 < \alpha < 1$. On sème $k'$, on mange $c = A k^\alpha - k'$, et le plaisir est $\ln c$, compté avec $\beta < 1$. Alors
+$$V(k) = a \ln k + b , \qquad a = \frac{\alpha}{1 - \alpha \beta} ,$$
+et la meilleure règle est de semer une part **fixe** de la récolte :
+$$k' = \alpha \beta\;A k^\alpha .$$
+:::
+
+::: {.proof}
+**Le meilleur geste.** On cherche le plus grand de $\ln (A k^\alpha - y) + \beta a \ln y + \beta b$. C'est une fonction concave de $y$. Sa dérivée est nulle quand $\frac{1}{A k^\alpha - y} = \frac{\beta a}{y}$, donc $y = \frac{\beta a}{1 + \beta a}\,A k^\alpha$. Avec $a = \frac{\alpha}{1 - \alpha\beta}$, on a $1 + \beta a = \frac{1}{1 - \alpha\beta}$, et la part vaut $\alpha\beta$.
+
+**L'équation.** On remplace. Le terme en $\ln k$ vaut $\alpha\,(1 + \beta a) \ln k = a \ln k$ : c'est bien notre $a$. Le reste ne dépend pas de $k$, et il fixe $b$ : $(1 - \beta)\,b = \ln \bigl( (1 - \alpha\beta) A \bigr) + \beta a \ln (\alpha\beta A)$.
+
+**Très loin.** Avec cette règle, $k$ tend vers un nombre positif : $\beta^T v(k_T)$ tend vers zéro. Prenons un autre plan. Si $\limsup \beta^T \ln k_T < 0$, alors $\beta^T \ln c_T \leq \beta^T (\ln A + \alpha \ln k_T)$ reste sous un nombre négatif, et la somme vaut $-\infty$. Les deux hypothèses du @thm-eb-verifier sont donc vraies.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-eb-semence}
+## Quarante-cinq pour cent
+
+$A = 10$, $\alpha = 0{,}5$, $\beta = 0{,}9$, et $4$ sacs en terre. Combien Da Arezki sème-t-il les trois premières années ? Vers quoi va son champ ?
+:::
+
+**Résolution.** $\alpha\beta = 0{,}45$. Première récolte : $10 \sqrt{4} = 20$. Il sème $9$, et mange $11$. Deuxième : $10 \sqrt 9 = 30$. Il sème $13{,}5$, et mange $16{,}5$. Troisième : $36{,}7$. Il sème $16{,}5$, et mange $20{,}2$. Très loin, $k = 4{,}5 \sqrt{k}$, donc $k = 4{,}5^2 = 20{,}25$. La récolte est de $45$, et il mange $24{,}75$.
+
+**Résultat.** La règle tient en un mot : quarante-cinq pour cent. Année grasse ou année maigre, la part est la même. Et elle ne demande de connaître ni le mois prochain, ni la fin du monde. Tout l'avenir est déjà dans le nombre $a$.
+
+**Et sans impatience ?** Le champ qui nourrit le mieux, pour toujours, est celui qui rend $10 \sqrt k - k$ le plus grand : $k = 25$, et l'on mange $25$. Avec $\beta = 0{,}9$, il s'arrête à $20{,}25$, et mange $24{,}75$. Son impatience lui coûte un quart de sac par an.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Le prix, encore {#sec-eb-prix}
+
+### Un air de famille
+
+Les chapitres 1 à 3 avaient une équation d'Euler et un prix $p$. Bellman a une fonction $V$. Est-ce la même histoire ? Oui. Le prix est la **pente** de $V$. Benveniste et Scheinkman l'ont démontré dans un cadre large [@BenvenisteScheinkman1979].
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#prp-eb-enveloppe}
+## La pente de la valeur
+
+On suppose que $V$ est concave, que $F$ est dérivable en $x$, et que le meilleur choix $g(x_0)$ reste permis pour tout $x$ proche de $x_0$. Alors $V$ est dérivable en $x_0$, et
+$$V'(x_0) = \frac{\partial F}{\partial x} \bigl( x_0, g(x_0) \bigr) .$$
+Si, de plus, $F$ est dérivable en $y$ et si les choix sont à l'intérieur de $\Gamma$, le meilleur plan vérifie, à chaque date,
+$$\frac{\partial F}{\partial y}(x_t, x_{t+1}) + \beta\,\frac{\partial F}{\partial x}(x_{t+1}, x_{t+2}) = 0 .$$
+:::
+
+::: {.proof}
+**Ne changer que l'état.** On garde le choix $y = g(x_0)$, et l'on bouge un peu $x$. On gagne $W(x) = F(x, y) + \beta V(y)$. Ce n'est peut-être pas le meilleur choix en $x$, donc $W(x) \leq V(x)$, avec égalité en $x_0$.
+
+**Une tangente pour deux.** $V$ est concave : en $x_0$, une droite de pente $q$ passe au-dessus. Elle passe aussi au-dessus de $W$, et touche $W$ en $x_0$. Comme $W$ est dérivable, $q = W'(x_0) = F_x(x_0, y)$. Une seule pente est possible : $V$ est dérivable, et c'est sa dérivée.
+
+**Euler.** Le meilleur $y$ annule la dérivée de $F(x, y) + \beta V(y)$ : $F_y(x_t, x_{t+1}) + \beta V'(x_{t+1}) = 0$. On remplace $V'(x_{t+1})$ par la formule, une date plus loin.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-eb-prix}
+## Un sac de plus
+
+(Da Arezki.) Que vaut un sac de plus en terre, avec $k = 4$ ? Vérifier avec $V'(k) = a/k$. Puis vérifier Euler entre les deux premières années.
+:::
+
+**Résolution.** $F(k, y) = \ln (10 \sqrt k - y)$. Sa dérivée en $k$ est $\frac{5/\sqrt k}{c} = \frac{2{,}5}{11} = 0{,}227$. Et $a = \frac{0{,}5}{0{,}55} = 0{,}909$, donc $a/4 = 0{,}227$. Euler : $\frac{1}{c_1} = \beta\,\frac{5/\sqrt{k_2}}{c_2}$, soit $\frac{1}{11} = 0{,}9 \times \frac{5/3}{16{,}5}$. Les deux font $0{,}0909$.
+
+**Résultat.** Un sac de plus vaut $0{,}227$, en plaisir. C'est le $p(0)$ du chapitre 2. À la date $t$, vu d'aujourd'hui, le prix est $p_t = \beta^t V'(x_t)$. Et la condition du chapitre 3, « le reste ne vaut plus rien », devient la première hypothèse du @thm-eb-verifier, ou presque. Trois chapitres, un seul nombre.
+
+::: {.critique titre="La malédiction de la dimension"}
+**Le doute.** Une table suffit pour l'âge d'un camion. Mais si l'état a **plusieurs** nombres ?
+
+**Un calcul.** Karim vend dix produits. De chacun, il peut avoir de $0$ à $99$ boîtes. Le nombre d'états est $100^{10}$ : un $1$, et vingt zéros. Avec un milliard de cases par seconde, il faut plus de trois mille ans, pour **une** ligne de la table.
+
+**Le nom.** Bellman lui-même a appelé cela la malédiction de la dimension. Sa méthode est générale, et elle s'étouffe très vite. Les chapitres 1 à 3, eux, ne remplissent aucune table.
+
+**Le remède.** Ne plus remplir toutes les cases. **Deviner** la forme de $V$, à partir de quelques-unes.
+:::
+
+::: {.vivante titre="Du garage au jeu de go"}
+**Le chef de garage.** Harold Zurcher s'occupe des bus de Madison. Quand changer un moteur ? John Rust **regarde** : dix ans de données, mois par mois, sur cent quatre bus. Puis il cherche les coûts qui rendraient ces décisions bonnes, au sens de Bellman. Il en trouve [@Rust1987].
+
+**Le go.** Un jeu de go a bien trop de positions pour une table. AlphaGo apprend donc deux choses, à partir de millions de parties : quel coup jouer, et **ce que vaut** une position. C'est $g$, et c'est $V$.
+
+**Le même geste.** Mitsuru Igami montre que ces programmes refont, sans le dire, ce que les économistes faisaient avec les bus de Madison : estimer une valeur de demain à partir de décisions [@Igami2020]. Pour l'un des jeux qu'il étudie, le shogi, il reconnaît la méthode de Rust elle-même.
+
+**La différence.** Rust voulait **comprendre** : combien coûte une panne, aux yeux de Zurcher ? Un programme de go veut **gagner**. Il ne sait pas dire pourquoi un coup est bon.
+
+::: {.plusloin}
+Voir @Igami2020.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Il faut comparer tous les plans. »** Non. Il faut comparer les gestes d'aujourd'hui, une fois que l'on sait ce que vaut demain.
+
+**« Choisir seulement aujourd'hui, c'est ne pas penser à demain. »** C'est le contraire : tout l'avenir est dans $V$.
+
+**« Le passé compte. »** Seul l'**état** compte. Peu importe comment le camion a vieilli.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : une règle pour les dollars {#sec-eb-algerie}
+
+### Chaque année, tout recommence
+
+Au chapitre 1, nous avons calculé un plan pour l'Algérie : dépenser $56{,}5$ milliards de dollars par an, de 2014 à 2021. Le pays ne l'a pas suivi. Un plan manqué ne sert plus à rien. Une **règle**, si.
+
+L'état est le nombre de dollars en réserve, $R$. On veut finir 2021 avec $46{,}1$ milliards, comme dans la réalité. Chaque dépense donne un plaisir $\ln c$, et l'on n'est pas pressé. Bellman donne alors une règle très simple (exercice 4.2) :
+$$\text{dépense de l'année} = \frac{(R - 46{,}1) + \text{ventes qui restent à venir}}{\text{nombre d'années qui restent}} .$$
+On l'applique, chaque année, au **vrai** niveau des réserves.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-eb-2016}
+## L'année 2016
+
+À la fin de 2015, les réserves sont de $144{,}7$ milliards. De 2016 à 2021, le pays vendra pour $205{,}5$ milliards. Que dit la règle ? Combien le pays a-t-il dépensé ?
+:::
+
+**Résolution.** $\dfrac{144{,}7 - 46{,}1 + 205{,}5}{6} = \dfrac{304{,}1}{6} = 50{,}7$ milliards. Le pays en a dépensé $60{,}3$.
+
+**Résultat.** En 2014, la règle disait $56{,}5$. En 2016, elle dit $50{,}7$. Les prix n'y sont pour rien : elle les connaissait déjà. Ce sont les **deux premières années** qui ont coûté. Un milliard dépensé en trop en 2014 retire un septième de milliard à **chacune** des sept années suivantes.
+
+| Milliards de dollars | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 |
+|:---------------------------|----:|----:|----:|----:|----:|----:|----:|----:|
+| Réserves, en janvier | $194{,}7$ | $179{,}6$ | $144{,}7$ | $114{,}4$ | $97{,}6$ | $80{,}2$ | $63{,}3$ | $48{,}9$ |
+| La règle dit | $56{,}5$ | $53{,}4$ | $50{,}7$ | $48{,}8$ | $48{,}1$ | $44{,}4$ | $40{,}2$ | $42{,}1$ |
+| Le pays a dépensé | $78{,}0$ | $69{,}6$ | $60{,}3$ | $51{,}5$ | $59{,}2$ | $52{,}8$ | $38{,}2$ | $42{,}1$ |
+
+: La règle, appliquée chaque année au vrai niveau des réserves. Réserves : @WDI2026. Ventes : @BPME2017 et @BPME2022. Calculs de l'auteur {#tbl-eb-algerie tbl-colwidths="[28,9,9,9,9,9,9,9,9]"}
+
+Six années de suite, le pays dépense plus que ne le dit la règle. Et six années de suite, la règle baisse. En 2020, le pays passe enfin **dessous**. C'est l'année où il n'a plus le choix.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-eb-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=1.35cm, y=0.055cm, font=\small]
+  \draw[axe] (0,0) -- (8.7,0); \draw[axe] (0,0) -- (0,96) node[right, xshift=1mm] {milliards de dollars par an}; \foreach \y in {20,40,60,80} {\draw[grisA!30] (0,\y) -- (8.4,\y); \node[left] at (0,\y) {$\y$};}
+  \foreach \k/\a/\d in {0/2014/78.0,1/2015/69.6,2/2016/60.3,3/2017/51.5,4/2018/59.2,5/2019/52.8,6/2020/38.2,7/2021/42.1} {\fill[bleuA!40] ({\k+.25},0) rectangle ({\k+.85},\d); \node[below] at ({\k+.55},0) {\a};}
+  \draw[vertA, line width=1.9pt] plot coordinates {(.55,56.5) (1.55,53.4) (2.55,50.7) (3.55,48.8) (4.55,48.1) (5.55,44.4) (6.55,40.2) (7.55,42.1)}; \foreach \x/\y in {.55/56.5,1.55/53.4,2.55/50.7,3.55/48.8,4.55/48.1,5.55/44.4,6.55/40.2,7.55/42.1} \fill[vertA] (\x,\y) circle (2pt);
+  \draw[orangeA, dashed, line width=1.5pt] plot coordinates {(.55,81.5) (1.55,53.3) (2.55,48.6) (3.55,53.3) (4.55,60.4) (5.55,54.4) (6.55,42.4) (7.55,57.9)};
+  \node[orangeA!85!black, anchor=west] at (.75,84) {le ministre qui ne sait rien}; \node[vertA!70!black, anchor=south west] at (7.95,38) {la règle};
+\end{tikzpicture}
+```
+
+Ce que le pays a dépensé (barres), ce que dit la règle, et ce qu'aurait fait un ministre qui ne connaît pas l'avenir. Sources : celles du @tbl-eb-algerie.
+
+:::
+
+### Le ministre qui ne sait rien
+
+La règle triche : elle connaît les ventes de 2020 dès 2014. Prenons un ministre honnête. Il croit que les ventes de l'année dureront. Chaque 1ᵉʳ janvier, il refait son calcul :
+$$\text{dépense} = \text{ventes de l'année} + \frac{R - 46{,}1}{\text{nombre d'années qui restent}} .$$
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-eb-ministre}
+## Presque aussi bien, sans rien savoir
+
+Que dépense ce ministre en 2014 ? S'il suit sa règle jusqu'en 2021, ses dépenses sont $81{,}5$, $53{,}3$, $48{,}6$, $53{,}3$, $60{,}4$, $54{,}4$, $42{,}4$ et $57{,}9$. Comparer avec la réalité.
+:::
+
+**Résolution.** En 2014 : $62{,}9 + 148{,}7/8 = 81{,}5$. La réalité est $78{,}0$. Pour comparer deux chemins, on cherche la dépense constante qui ferait le même plaisir. Si les écarts font souffrir ($\theta = 5$), le chemin réel vaut $50{,}0$. Celui du ministre vaut $52{,}7$. Le chemin plat valait $56{,}5$.
+
+**Résultat.** En 2014, le ministre qui ne sait rien se trompe encore plus que le pays. La différence vient **après**. En 2015, il voit les ventes tomber, et il coupe d'un tiers. Le pays, lui, coupe d'un dixième. Il n'arrive au niveau du ministre de 2015 qu'en 2017.
+
+::: {.donnees titre="Ce que la règle mesure, et ce qu'elle oublie"}
+**Elle mesure un retard.** De 2015 à 2019, le pays dépense chaque année de $3$ à $16$ milliards de plus que la règle. C'est la somme de ces retards qui a vidé le coffre.
+
+**Elle oublie le prix d'une coupe.** Réduire les achats d'un tiers en un an, ce sont des chantiers arrêtés et des usines sans pièces. Le chapitre 1 a fait ce calcul.
+
+**Elle oublie les surprises.** En 2014, l'arrivée à $46{,}1$ milliards n'était l'objectif de personne. Nous l'avons lue dans l'avenir.
+
+**Ce qu'il faut garder.** Une règle se refait **chaque année**, à partir de l'état réel. Une loi de finances le peut, si elle regarde l'état.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-eb-2026}
+## La règle, à la fin de 2026
+
+Il reste $42{,}2$ milliards en juillet 2026 [@MaghrebBerkouk2026]. Un ministre veut en garder $20$ à la fin de 2031. Combien peut-il puiser en 2027, si rien ne bouge d'ici là ? Et s'il puise $10$ en 2027, que dira la règle en 2028 ?
+:::
+
+**Résolution.** En 2027, il reste cinq ans : $\frac{42{,}2 - 20}{5} = 4{,}4$ milliards. S'il puise $10$, il reste $12{,}2$ pour quatre ans : $3{,}05$.
+
+**Résultat.** La règle pardonne. Elle ne dit jamais « trop tard ». Elle dit : « voilà ce qui reste ». Mais elle baisse un peu plus chaque fois.
+
+**Prudence.** « Dépensé » veut dire ici : ventes de biens, plus baisse des réserves. Les services, les revenus et les transferts sont cachés dedans. La valeur des réserves bouge aussi avec l'euro. Les seuils de $46{,}1$ et de $20$ milliards sont des choix pour le calcul. Et le ministre qui croit que tout durera est une **caricature** : personne ne pense ainsi, mais il est plus facile à comparer qu'un vrai.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-eb-code}
+
+Le premier code remplit la table de Mourad, puis essaie les trente-deux plans pour la contrôler. Le deuxième cherche la part de semence de Da Arezki sans la formule. Le troisième donne la règle de l'Algérie, en remplissant une grande table.
+
+### En R
+
+```{r}
+#| label: eb-camion-r
+panne <- c(10, 20, 40, 80, 120, 160, 200, 240)   # âge 0, 1, 2...
+V <- matrix(0, 6, 8)                 # ligne 6 : après la fin
+for (t in 5:1) for (a in 1:7)
+  V[t, a] <- min(panne[a] + V[t + 1, a + 1], 60 + panne[1] + V[t + 1, 2])
+V[1:5, 1:4]
+# le contrôle : les 32 plans, un par un, avec un camion de deux ans
+plans <- expand.grid(rep(list(c("garder", "changer")), 5))
+cout <- apply(plans, 1, function(p) {
+  a <- 2; s <- 0
+  for (g in p) { if (g == "changer") { s <- s + 60; a <- 0 }
+    s <- s + panne[a + 1]; a <- a + 1 }
+  s })
+min(cout); plans[cout == min(cout), ]
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: eb-semence-r
+# Da Arezki : quelle part semer ? 300 ans, toutes les parts de 1 à 99 %
+plaisir <- function(part) {
+  k <- 4; s <- 0
+  for (t in 0:300) {
+    recolte <- 10 * sqrt(k)
+    s <- s + 0.9^t * log((1 - part) * recolte); k <- part * recolte }
+  s }
+parts <- seq(0.01, 0.99, by = 0.01)
+parts[which.max(sapply(parts, plaisir))]
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: eb-algerie-python
+import csv
+import numpy as np
+A = {int(r["annee"]): r for r in
+     csv.DictReader(open("../code/algerie_dollars_2013_2025.csv"))}
+R = {t: float(A[t]["reserves"]) for t in A}
+X = {t: float(A[t]["exportations"]) for t in range(2014, 2022)}
+fin = R[2021]
+
+# la table : une ligne par an, une case tous les 100 millions de dollars
+pas = 0.1
+S = np.arange(0, 250, pas)                 # réserves au-dessus de « fin »
+V = np.where(S < pas / 2, 0.0, -1e9)       # après 2021 : exactement zéro
+regle = {}
+for t in range(2021, 2013, -1):
+    W = np.full(len(S), -1e9); G = np.zeros(len(S))
+    for i, s in enumerate(S):
+        c = s + X[t] - S                   # ce que l'on dépense
+        ok = c > 0
+        v = np.log(c[ok]) + V[ok]
+        W[i] = v.max(); G[i] = c[ok][v.argmax()]
+    V = W; regle[t] = np.interp(R[t - 1] - fin, S, G)
+vrai = {t: X[t] + R[t - 1] - R[t] for t in X}
+for t in X: print(t, round(regle[t], 1), round(vrai[t], 1))
+
+# le ministre qui ne sait rien
+s, d = R[2013], []
+for t in X:
+    d.append(X[t] + (s - fin) / (2022 - t)); s += X[t] - d[-1]
+egal = lambda d: np.mean(np.array(d) ** -4.0) ** -0.25
+print([round(x, 1) for x in d])
+print("dépense constante :", round(egal(d), 1), "contre",
+      round(egal(list(vrai.values())), 1))
+```
+
+**Lecture.** La table de R et les trente-deux plans donnent le même nombre, $220$, avec trois plans à égalité. La part de semence sort seule : $0{,}45$. Et la grande table de Python, qui ne connaît pas notre formule, redonne la règle de l'Algérie, à un dixième de milliard près.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-eb-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:-------------------------|:-----------------------------|:--------------------|:---------------|
+| Par où commencer ? | par la fin, en reculant | un nombre fini de dates | @prp-eb-fin |
+| Et sans fin ? | $V = \sup \{ F + \beta V \}$ | un $\beta$ régulier, $V$ finie | @thm-eb-principe |
+| Une solution est-elle la bonne ? | oui | $\beta^T v(x_T) \to 0$ | @thm-eb-verifier |
+| Combien semer ? | la part $\alpha\beta$ | plaisir en $\ln$ | @prp-eb-semence |
+| Où est le prix ? | $V'(x) = F_x$ | $V$ concave | @prp-eb-enveloppe |
+
+: Les résultats du chapitre et leurs conditions {#tbl-eb-synthese tbl-colwidths="[27,28,27,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- On coupe le problème en deux : aujourd'hui, et tout le reste. Le reste tient dans une fonction, $V$.
+- On obtient une **règle**, et non un plan. Elle marche encore après une surprise.
+- Avec une fin, on recule. Sans fin, la même fonction est des deux côtés de l'équation.
+- La pente de $V$ est le prix des chapitres 2 et 3.
+- La table grandit très vite avec le nombre d'états : c'est la malédiction de la dimension.
+- De 2014 à 2019, l'Algérie a dépensé plus que la règle. Et chaque année, la règle a baissé.
+:::
+
+**Retour au problème.** Mourad a collé la table de Lila sur son tableau de bord.
+
+Le neveu se penche. « Alors ? Tu gardes, ou tu changes ? »
+
+« Cinq ans, deux ans : égalité. Je fais ce que je veux. »
+
+« Et l'an prochain ? »
+
+« Je ne sais pas. » Mourad tape sur le papier. « Mais **elle**, elle sait. »
+
+Lila, elle, pense à autre chose. Elle a écrit l'équation sans fin sur une page blanche. $V$ à gauche. $V$ à droite. Pour le camion, un ami a deviné. Pour le blé, on a eu de la chance avec un logarithme.
+
+« Et si personne ne devine ? »
+
+« Alors tu écris n'importe quoi, dit Walid. Et tu corriges. »
+
+« N'importe quoi ? »
+
+« N'importe quoi. »
+
+**Ce qui n'est pas établi.** On n'a pas montré que l'équation sans fin a **une** solution, ni qu'elle n'en a **qu'une**. On n'a pas dit comment la trouver quand on ne devine pas. Ce sera le travail des chapitres 5 et 6. Et l'avenir est encore connu : la règle est prête pour les surprises, mais le calcul ne les compte pas. Ce sera le chapitre 7.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-eb-questions}
+
+1. Pourquoi la dernière année est-elle la plus facile ?
+2. Quelle différence entre un plan et une règle ?
+3. Pourquoi l'histoire passée du camion ne compte-t-elle pas ?
+4. Que veut dire « la même fonction est des deux côtés » ?
+5. Pourquoi le principe échoue-t-il pour Da Arezki et ses poids $1, \frac12, \frac12$ ?
+6. Un ministre dit : « Nous avons déjà dépassé le plan, il est trop tard. » Que répond la règle ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Il n'y a pas de demain. On compare deux nombres.
+2. Un plan dit quoi faire à chaque date. Une règle dit quoi faire dans chaque situation.
+3. Ce qui reste à payer ne dépend que de l'âge du camion, et des années qui restent.
+4. Pour savoir ce que vaut aujourd'hui, il faut savoir ce que vaut demain, et c'est la même question.
+5. Il ne compte pas le temps de façon régulière. Dans un an, les poids ne seront plus dans le même rapport.
+6. Il n'est jamais trop tard : on repart de l'état réel. Mais il reste moins.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-eb-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-eb-t1}
+## Compter les cases
+
+Un problème a $S$ états, $N$ dates, et $m$ gestes possibles à chaque fois. Combien de plans ? Combien de comparaisons avec la table ? Comparer pour $S = 4$, $m = 2$ et $N = 20$.
+:::
+
+**Solution.** $m^N$ plans : $2^{20}$, plus d'un million. La table demande $m \times S \times N = 160$ calculs. Elle grandit en ligne droite avec $N$. Les plans grandissent en puissance.
+
+::: {#exr-eb-t2}
+## La règle des dollars
+
+On a une richesse $W$, à dépenser en $n$ années. Rien ne rapporte, on n'est pas pressé, et $u = \ln c$. Montrer que $V_n(W) = n \ln (W/n)$, et que l'on dépense $W/n$ la première année.
+:::
+
+**Solution.** Vrai pour $n = 1$. Ensuite, $V_n(W) = \max_c \{ \ln c + (n - 1) \ln \frac{W - c}{n - 1} \}$. La dérivée est nulle quand $\frac1c = \frac{n - 1}{W - c}$, donc $c = W/n$. Il reste $\frac{W - c}{n - 1} = \frac{W}{n}$, et le total est $n \ln (W/n)$. Avec des ventes connues, $W$ est la réserve disponible, plus les ventes à venir. (On peut dépenser une vente avant de l'avoir reçue tant que le coffre ne se vide pas, ce qui est le cas ici.)
+
+::: {#exr-eb-t3}
+## La même, avec de l'impatience
+
+Même problème, avec $\beta < 1$. Montrer que l'on dépense $\dfrac{W}{1 + \beta + \dots + \beta^{n-1}}$. Que devient cette règle quand $n$ est immense ?
+:::
+
+**Solution.** On essaie $V_n(W) = s_n \ln W + b_n$, avec $s_n = 1 + \beta s_{n-1}$ et $s_1 = 1$. La dérivée donne $\frac1c = \frac{\beta s_{n-1}}{W - c}$, donc $c = W/s_n$. Quand $n$ est immense, $s_n$ tend vers $\frac{1}{1 - \beta}$ : on dépense $(1 - \beta) W$.
+
+::: {#exr-eb-t4}
+## Plus, c'est mieux
+
+On suppose que $F(x, y)$ croît avec $x$, et que $\Gamma(x)$ s'agrandit quand $x$ croît. Montrer que $V$ est croissante.
+:::
+
+**Solution.** Soit $x < x'$. Tout premier pas permis depuis $x$ l'est depuis $x'$, et il rapporte au moins autant. On peut donc copier n'importe quel plan. $V(x') \geq V(x)$.
+
+::: {#exr-eb-t5}
+## Un bol donne un bol
+
+On suppose $F$ concave en $(x, y)$, et que si $y \in \Gamma(x)$ et $y' \in \Gamma(x')$, leur milieu est dans $\Gamma$ du milieu de $x$ et $x'$. Montrer que $V$ est concave au milieu : $V\bigl( \frac{x + x'}{2} \bigr) \geq \frac{V(x) + V(x')}{2}$.
+:::
+
+**Solution.** On prend un plan presque le meilleur depuis $x$, un autre depuis $x'$, et l'on suit leur milieu, pas à pas. Il est permis. À chaque date, il gagne au moins la moyenne des deux. On additionne.
+
+::: {#exr-eb-t6}
+## Très loin, chez Da Arezki
+
+Dans la @prp-eb-semence, calculer $\beta^t V'(k_t)\,k_t$. Vérifier la condition du chapitre 3.
+:::
+
+**Solution.** $V'(k)\,k = a$. Donc $\beta^t V'(k_t)\,k_t = a \beta^t$, qui tend vers zéro.
+
+::: {#exr-eb-t7}
+## Retrouver la semence avec Euler
+
+Écrire l'équation d'Euler de Da Arezki. Montrer que la règle $k' = \alpha\beta A k^\alpha$ la vérifie.
+:::
+
+**Solution.** $\frac{1}{c_t} = \beta\,\frac{\alpha A k_{t+1}^{\alpha - 1}}{c_{t+1}}$. Avec $c_{t+1} = (1 - \alpha\beta) A k_{t+1}^\alpha$, la droite vaut $\frac{\alpha\beta}{(1 - \alpha\beta)\,k_{t+1}}$. Et $k_{t+1} = \alpha\beta A k_t^\alpha$ donne $\frac{1}{(1 - \alpha\beta) A k_t^\alpha} = \frac{1}{c_t}$.
+
+::: {#exr-eb-t8}
+## Un cycle de $n$ ans
+
+Mourad change son camion tous les $n$ ans, pour toujours. Montrer que cela coûte, juste avant de changer, $\dfrac{P + e_0 + \beta e_1 + \dots + \beta^{n-1} e_{n-1}}{1 - \beta^n}$, où $P$ est le prix du neuf et $e_a$ la panne à l'âge $a$.
+:::
+
+**Solution.** Soit $c$ ce coût. Un cycle coûte le numérateur, puis on se retrouve dans la même situation, $n$ ans plus tard : $c = \text{numérateur} + \beta^n c$.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-eb-t9}
+## Une mauvaise solution
+
+On prend $F = 0$, $\Gamma(x) = \{ x/\beta \}$ et $x > 0$. Trouver $V$. Montrer que $v(x) = x$ vérifie aussi l'équation de Bellman. Quelle hypothèse du @thm-eb-verifier manque-t-il ?
+:::
+
+**Solution.** On ne gagne jamais rien : $V = 0$. Pourtant $0 + \beta \times \frac{x}{\beta} = x$ : la fonction $v(x) = x$ convient. Mais $\beta^T v(x_T) = x_0$, qui ne tend pas vers zéro. C'est une bulle : elle ne vaut que parce qu'elle vaudra plus demain.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-eb-n1}
+## Lire la table
+
+Mourad travaille encore trois ans, et son camion a un an. Combien paiera-t-il ? Que fait-il cette année ?
+:::
+
+**Solution.** Dans le @tbl-eb-camion : $110$, garder. Puis « 2 années, deux ans » : changer, et enfin garder. $20 + 70 + 20 = 110$.
+
+::: {#exr-eb-n2}
+## Une ligne de plus
+
+Calculer la case « 6 années, deux ans ».
+:::
+
+**Solution.** Garder : $40 + 220 = 260$. Changer : $70 + 190 = 260$. Encore égalité.
+
+::: {#exr-eb-n3}
+## Un trésor en trois ans
+
+$W = 70$, trois ans, $\beta = 0{,}5$, $u = \ln c$. Que dépenser chaque année ?
+:::
+
+**Solution.** $1 + 0{,}5 + 0{,}25 = 1{,}75$ : $70/1{,}75 = 40$. Il reste $30$ pour deux ans : $30/1{,}5 = 20$. Puis $10$.
+
+::: {#exr-eb-n4}
+## Le même, sans fin
+
+$W = 100$ et $\beta = 0{,}9$. Que dépenser la première année ? La deuxième ?
+:::
+
+**Solution.** $0{,}1 \times 100 = 10$, puis $0{,}1 \times 90 = 9$.
+
+::: {#exr-eb-n5}
+## Une terre plus pauvre
+
+$A = 6$, $\alpha = 0{,}5$, $\beta = 0{,}8$. La part semée ? Le champ, très loin ? Combien mange-t-on ?
+:::
+
+**Solution.** $0{,}4$. $k = 2{,}4 \sqrt k$, donc $k = 5{,}76$. Récolte : $14{,}4$. On mange $8{,}64$.
+
+::: {#exr-eb-n6}
+## Le prix d'un sac
+
+Même terre. Que vaut un sac de plus, à $k = 5{,}76$ ?
+:::
+
+**Solution.** $a = 0{,}5/0{,}6 = 0{,}833$. $a/k = 0{,}145$.
+
+::: {#exr-eb-n7}
+## La règle en 2018
+
+Au 1ᵉʳ janvier 2018, les réserves sont de $97{,}6$ milliards. De 2018 à 2021, les ventes font $140{,}7$. Que dit la règle ?
+:::
+
+**Solution.** $\frac{97{,}6 - 46{,}1 + 140{,}7}{4} = 48{,}1$ milliards. Le pays en a dépensé $59{,}2$.
+
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-eb-n8}
+## Le ministre qui ne sait rien, en 2017
+
+Il part des vraies réserves, $114{,}39$, et garde $46{,}05$. Les ventes de 2017 sont de $34{,}76$. Que dépense-t-il ?
+:::
+
+**Solution.** $34{,}76 + \frac{68{,}34}{5} = 48{,}4$ milliards. Le pays en a dépensé $51{,}5$ : cette année-là, il est presque raisonnable.
+
+::: {#exr-eb-n9}
+## La malédiction
+
+Un État suit trois nombres : ses réserves, sa dette, et le prix du pétrole. Avec $100$ niveaux pour chacun, combien d'états ? Et s'il en suit six ?
+:::
+
+**Solution.** $100^3$ : un million. $100^6$ : mille milliards.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-eb-s1}
+## Sujet A : la chaudière du hammam
+
+Une chaudière coûte $30$. L'entretien d'une année coûte $5$ si elle est neuve, $15$ si elle a un an, $30$ si elle a deux ans, $60$ si elle a trois ans. Le hammam ferme dans quatre ans. La chaudière a un an.
+
+1. Écrire l'équation qui relie la valeur d'une année à celle de l'année suivante.
+2. Remplir la dernière ligne, puis l'avant-dernière.
+3. Remplir les deux premières lignes. Combien paiera-t-on ? Avec quel plan ?
+4. Le hammam ne ferme plus. $\beta = 0{,}9$. Que coûte la règle « changer tous les deux ans » ? Et « tous les trois ans » ?
+:::
+
+**Solution.** (1) $V_t(a) = \min \{ e_a + V_{t+1}(a + 1),\ 35 + V_{t+1}(1) \}$. (2) Dernière : $5$, $15$, $30$, $35$. Avant : $20$, $45$, $50$, $50$. (3) Deuxième année : $50$, $65$, $80$, $80$. Première année, à un an : garder, $15 + 80 = 95$, ou changer, $35 + 65 = 100$. On garde, puis il y a égalité : par exemple changer, garder, garder, soit $15 + 35 + 15 + 30 = 95$. (4) $\frac{35 + 13{,}5}{0{,}19} = 255$. $\frac{35 + 13{,}5 + 24{,}3}{0{,}271} = 269$. On change tous les deux ans.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#exr-eb-s2}
+## Sujet B : commenter quatre phrases
+
+1. « La programmation dynamique, c'est essayer tous les plans, mais vite. »
+2. « Bellman ne regarde pas l'avenir. »
+3. « Le pays avait un bon plan en 2014. Il l'a manqué, donc le plan était mauvais. »
+4. « Un programme qui gagne au go a compris l'économie. »
+:::
+
+**Solution.** (1) Non : elle ne regarde presque aucun plan. Elle compare des gestes. (2) Tout l'avenir est dans $V$. (3) Un plan manqué n'est pas forcément mauvais, mais il ne sert plus. Une règle, elle, se refait à partir de l'état réel. (4) Il a appris une valeur et une règle, comme Zurcher. Il ne sait pas dire quels coûts la justifient.
