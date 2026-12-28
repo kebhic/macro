@@ -1,0 +1,335 @@
+## {.plain}
+
+```{=latex}
+\couverture{.45}{Contractions et point fixe, exposé 1 sur 3}
+```
+
+## Combien vaut l’épicerie ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Samia travaille à la banque. « Karim, combien vaut ton magasin ? »
+
+
+\onslide<2->
+
+« \cle{Rien} », dit Karim.
+
+
+\onslide<3->
+
+« \cle{Cinq cents} ! » crie le neveu.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<4->
+
+Le magasin rapporte 10 par an, pour toujours.
+
+
+\onslide<5->
+
+Un dinar de l'an prochain compte pour 0,9.
+
+
+```{=latex}
+\resultat{Qui a \textbf{raison} ?}
+```
+
+:::
+::::
+
+## Un cercle
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Lila écrit : « Il vaut dix, plus ce qu'il vaudra l'an prochain. »
+
+
+```{=latex}
+\formule{v = 10 + 0{,}9\,v}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+« Mais ce qu'il vaudra l'an prochain, c'est ce que je \cle{cherche} ! »
+
+
+\onslide<3->
+
+Walid répond : « Alors écris n'importe quoi. »
+
+
+```{=latex}
+\resultat{« Et \textbf{corrige}. »}
+```
+
+:::
+::::
+
+## Corriger
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+On met la devinette \cle{à droite}. On lit la correction \cle{à gauche}.
+
+
+\onslide<2->
+
+Karim part de 0 :
+
+
+```{=latex}
+\formule{10 + 0{,}9 \times 0 = \dep{10}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Il recommence :
+
+
+```{=latex}
+\formule{10 + 0{,}9 \times 10 = \dep{19}}
+```
+
+
+
+\onslide<4->
+
+Le neveu part de 500 :
+
+
+```{=latex}
+\formule{10 + 0{,}9 \times 500 = \dep{460}}
+```
+
+
+
+```{=latex}
+\resultat{L'un monte. L'autre \textbf{descend}.}
+```
+
+:::
+::::
+
+## Cinq corrections
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{18}\selectfont\begin{tabular}{@{}lcccccc@{}}\toprule
+\textbf{Correction} & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5}\\ \midrule
+Karim & 0 & 10 & 19 & 27,1 & 34,4 & 41,0\\
+Le neveu & 500 & 460 & 424 & 391,6 & 362,4 & 336,2\\
+Entre les deux & 500 & 450 & 405 & 364,5 & 328,0 & 295,2\\ \bottomrule
+\end{tabular}\par}
+```
+
+
+
+\onslide<2->
+
+La dernière ligne perd un \cle{dixième} à chaque fois.
+
+
+\onslide<3->
+
+
+```{=latex}
+\resultat{Personne ne connaît la réponse. Et pourtant, ils y vont \textbf{tous les deux}.}
+```
+
+
+## Deux chemins, une arrivée
+
+```{=latex}
+\centering\vspace{0mm}
+\begin{tikzpicture}[x=1.75mm,y=.085mm]
+  \draw[encre] (0,0)--(46,0); \foreach \x in {0,10,20,30,40} \node[et,below] at (\x,0) {\x}; \foreach \y in {100,300,500} {\node[et,left] at (0,\y) {\y}; \draw[encre,opacity=.15] (0,\y)--(45,\y);}
+  \draw[encre,dashed,line width=1.8pt,domain=0:45,samples=50] plot (\x,{100+400*exp(-.10536*\x)}); \node[etg,right] at (8,320) {le neveu};
+  \draw[encre,line width=1.8pt,domain=0:45,samples=50] plot (\x,{100-100*exp(-.10536*\x)}); \node[etg,right] at (6,28) {Karim};
+  \onslide<2->{\draw[eau,line width=1.6pt] (0,100)--(45,100); \node[etg,eau,right] at (45.4,100) {100};}
+\end{tikzpicture}\\[1mm]
+\legende{La valeur devinée, selon le nombre de corrections. Nombres fictifs.}
+```
+
+## L’erreur s’efface
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} On corrige avec $T(v) = a + b v$, et $-1 < b < 1$. On pose $v^* = \frac{a}{1 - b}$. Alors, pour n'importe quel départ : \[\dep{v_n - v^* = b^n\,(v_0 - v^*)}\]}
+```
+
+
+:::
+::: {.column width="48%"}
+
+\cle{La preuve.} On vérifie que $v^* = a + b v^*$.
+
+
+\onslide<2->
+
+On retire cette ligne de $v_{n+1} = a + b v_n$. Il reste :
+
+
+```{=latex}
+\formule{v_{n+1} - v^* = b\,(v_n - v^*)}
+```
+
+
+
+\onslide<3->
+
+Chaque pas multiplie l'erreur par $b$. Et $b^n$ tend vers \cle{zéro}. $\blacksquare$
+
+
+\onslide<4->
+
+On corrige, et $v^*$ ne bouge pas : c'est un \cle{point fixe}.
+:::
+::::
+
+## Pourquoi cela marche
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Karim se trompe sur l'an prochain.
+
+
+\onslide<2->
+
+Mais l'an prochain ne compte que pour \cle{neuf dixièmes}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Son erreur entre donc dans la réponse, un peu plus petite.
+
+
+\onslide<4->
+
+À la correction suivante, elle rentre encore. Encore plus petite.
+
+
+```{=latex}
+\resultat{C'est l'\textbf{impatience} qui sauve le calcul.}
+```
+
+:::
+::::
+
+## Combien de fois ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+L'erreur de départ est 100. Après dix corrections :
+
+
+```{=latex}
+\formule{100 \times 0{,}9^{10} = \dep{34{,}9}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+Moins de 10 : à la \cle{vingt-deuxième}.
+
+
+\onslide<3->
+
+Moins de 1 : à la \cle{quarante-quatrième}.
+
+
+```{=latex}
+\resultat{Un chiffre juste de plus coûte \textbf{vingt-deux} corrections.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+```{=latex}
+\vspace*{-3.5mm}
+```
+
+R corrige les deux devinettes. Python compte les corrections.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+karim <- 0; neveu <- 500
+for (n in 1:44) {
+  karim <- 10 + .9 * karim
+  neveu <- 10 + .9 * neveu
+  if (n %in% c(1, 5, 10, 22, 44))
+    print(round(c(n, karim, neveu), 1))
+}
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+def combien(v, erreur, b=.9):
+    n, but = 0, 10 / (1 - b)
+    while abs(v - but) >= erreur:
+        v = 10 + b * v; n += 1
+    return n
+for e in (10, 1, .1):
+    print(e, combien(0, e),
+             combien(500, e))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{Karim : \textbf{22}, \textbf{44} et \textbf{66} corrections. Le neveu part plus loin : \textbf{36}, \textbf{57} et \textbf{79}.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- On peut partir de n'importe où.
+- Chaque correction enlève la même part de l'erreur.
+- Le point fixe est l'endroit où l'on ne bouge plus.
+
+Et si l'on cherche une table entière ? C'est le deuxième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Un kiosque rapporte 15 par an. $\beta = 0{,}8$. Combien vaut-il ? Corrigez trois fois la devinette 0.
+\onslide<2->{\par\ruban{Réponse}
+$\frac{15}{0{,}2} = \textbf{75}$. Les corrections : 15, 27, puis \textbf{36,6}.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Commande optimale et programmation dynamique}, chapitre 5.}}
+```
+:::
+::::
