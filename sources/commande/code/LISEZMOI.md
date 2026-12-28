@@ -18,3 +18,7 @@
 - `algerie_prix_1970_2025.csv` : `prix`, hausse moyenne des prix à la consommation en Algérie, en % par an, 1970 à 2025 (Banque mondiale, FP.CPI.TOTL.ZG, reprise par agentdatahub.de).
 
 `python3 verif_ch05.py` refait les nombres du chapitre 5 (demande numpy).
+
+- `algerie_pib_investissement_1974_2019.csv` : `pib` et `investissement` en milliards de dollars constants de 2015, 1974 à 2019 (Banque mondiale, NY.GDP.MKTP.KD et NE.GDI.FTOT.KD).
+
+`python3 verif_ch06.py` refait les nombres du chapitre 6 (demande numpy).

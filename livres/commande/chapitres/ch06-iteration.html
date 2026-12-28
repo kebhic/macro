@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,52 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-iv" id="toc-ouverture-iv" class="nav-link active" data-scroll-target="#ouverture-iv">Le problème : quelqu’un qui ne se fatigue pas</a></li>
+  <li><a href="#sec-iv-cases" id="toc-sec-iv-cases" class="nav-link" data-scroll-target="#sec-iv-cases"><span class="header-section-number">6.1</span> Une table à corriger</a>
+  <ul class="collapse">
+  <li><a href="#quatre-cases" id="toc-quatre-cases" class="nav-link" data-scroll-target="#quatre-cases"><span class="header-section-number">6.1.1</span> Quatre cases</a></li>
+  </ul></li>
+  <li><a href="#sec-iv-regle" id="toc-sec-iv-regle" class="nav-link" data-scroll-target="#sec-iv-regle"><span class="header-section-number">6.2</span> La règle arrive la première</a>
+  <ul class="collapse">
+  <li><a href="#un-nombre-fini-de-tours" id="toc-un-nombre-fini-de-tours" class="nav-link" data-scroll-target="#un-nombre-fini-de-tours"><span class="header-section-number">6.2.1</span> Un nombre fini de tours</a></li>
+  </ul></li>
+  <li><a href="#sec-iv-perte" id="toc-sec-iv-perte" class="nav-link" data-scroll-target="#sec-iv-perte"><span class="header-section-number">6.3</span> Que perd-on à s’arrêter ?</a>
+  <ul class="collapse">
+  <li><a href="#suivre-une-règle-un-peu-fausse" id="toc-suivre-une-règle-un-peu-fausse" class="nav-link" data-scroll-target="#suivre-une-règle-un-peu-fausse"><span class="header-section-number">6.3.1</span> Suivre une règle un peu fausse</a></li>
+  </ul></li>
+  <li><a href="#sec-iv-howard" id="toc-sec-iv-howard" class="nav-link" data-scroll-target="#sec-iv-howard"><span class="header-section-number">6.4</span> Juger, puis améliorer</a>
+  <ul class="collapse">
+  <li><a href="#lidée-de-howard" id="toc-lidée-de-howard" class="nav-link" data-scroll-target="#lidée-de-howard"><span class="header-section-number">6.4.1</span> L’idée de Howard</a></li>
+  </ul></li>
+  <li><a href="#sec-iv-grille" id="toc-sec-iv-grille" class="nav-link" data-scroll-target="#sec-iv-grille"><span class="header-section-number">6.5</span> Entre les cases</a>
+  <ul class="collapse">
+  <li><a href="#noter-lordinateur" id="toc-noter-lordinateur" class="nav-link" data-scroll-target="#noter-lordinateur"><span class="header-section-number">6.5.1</span> Noter l’ordinateur</a></li>
+  </ul></li>
+  <li><a href="#sec-iv-algerie" id="toc-sec-iv-algerie" class="nav-link" data-scroll-target="#sec-iv-algerie"><span class="header-section-number">6.6</span> Application : combien investir ?</a>
+  <ul class="collapse">
+  <li><a href="#un-pays-comme-un-champ" id="toc-un-pays-comme-un-champ" class="nav-link" data-scroll-target="#un-pays-comme-un-champ"><span class="header-section-number">6.6.1</span> Un pays comme un champ</a></li>
+  <li><a href="#et-si-lon-change-les-nombres" id="toc-et-si-lon-change-les-nombres" class="nav-link" data-scroll-target="#et-si-lon-change-les-nombres"><span class="header-section-number">6.6.2</span> Et si l’on change les nombres ?</a></li>
+  </ul></li>
+  <li><a href="#sec-iv-code" id="toc-sec-iv-code" class="nav-link" data-scroll-target="#sec-iv-code"><span class="header-section-number">6.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">6.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">6.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-iv-synthese" id="toc-sec-iv-synthese" class="nav-link" data-scroll-target="#sec-iv-synthese"><span class="header-section-number">6.8</span> Synthèse</a></li>
+  <li><a href="#sec-iv-questions" id="toc-sec-iv-questions" class="nav-link" data-scroll-target="#sec-iv-questions"><span class="header-section-number">6.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-iv-exercices" id="toc-sec-iv-exercices" class="nav-link" data-scroll-target="#sec-iv-exercices"><span class="header-section-number">6.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">6.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">6.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">6.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +311,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Itération sur la valeur</span></h1>
+<h1 class="title"><span id="sec-iv" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Itération sur la valeur</span></span></h1>
 </div>
 
 
@@ -200,10 +328,1034 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Comment un ordinateur trouve-t-il une bonne règle ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Une machine ne comprend pas. Mais elle recommence, et elle ne se lasse pas. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-iv" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-iv">Le problème : quelqu’un qui ne se fatigue pas</h2>
+<p>Lila pose son crayon. Amine ouvre son ordinateur. « Dis-moi ce que tu cherches. »</p>
+<p>« Combien de blé Da Arezki doit garder pour semer. »</p>
+<p>« Combien de sacs a-t-il ? » « Quatre. Ou neuf. Ou douze et demi. »</p>
+<p>« Alors il me faut toute une <strong>courbe</strong>, dit Amine. Il y a trop de points. »</p>
+<p>« Combien peux-tu en prendre ? » « Commençons par quatre. »</p>
+<p>Il tape. Une seconde. L’écran donne une règle.</p>
+<p>« C’est la bonne ? » demande Lila. « Les nombres bougent encore », dit Amine. « Mais la règle, elle, ne bouge plus. »</p>
+<blockquote class="blockquote">
+<p><strong>Comment un ordinateur trouve-t-il une bonne règle ?</strong></p>
+</blockquote>
+<p>La réponse courte : il écrit n’importe quoi dans un petit nombre de cases, et il corrige. La règle devient juste <strong>bien avant</strong> les nombres. On peut même aller plus vite : juger une règle, puis l’améliorer, et recommencer. Il reste une question honnête : que perd-on à ne regarder que quelques cases ? À la fin, on demande à l’ordinateur combien l’Algérie devait investir, chaque année, de 2000 à 2019.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le blé.</strong> Avec <span class="math inline">\(k\)</span> sacs semés, Da Arezki récolte <span class="math inline">\(10 \sqrt k\)</span> sacs. Il en sème <span class="math inline">\(k'\)</span>, et mange le reste. Le plaisir est <span class="math inline">\(\ln c\)</span>, et <span class="math inline">\(\beta = 0{,}9\)</span>.</p>
+<p><strong>Quatre cases.</strong> On ne sème que <span class="math inline">\(4\)</span>, <span class="math inline">\(9\)</span>, <span class="math inline">\(16\)</span> ou <span class="math inline">\(25\)</span> sacs. Les récoltes sont <span class="math inline">\(20\)</span>, <span class="math inline">\(30\)</span>, <span class="math inline">\(40\)</span> et <span class="math inline">\(50\)</span>.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-iv-algerie" class="quarto-xref"><span>section 6.6</span></a> emploie ceux de l’Algérie.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> Le chapitre 4 a trouvé la réponse exacte, avec un logarithme : semer <span class="math inline">\(45\,\%\)</span> de la récolte. On pourra donc <strong>noter</strong> l’ordinateur.</p>
+<p><strong>Les moyens du chapitre.</strong> Le théorème de Banach (chapitre 5), et des additions.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-iv-carte" class="quarto-xref">figure&nbsp;<span>6.1</span></a> donne le plan.</p>
+<div id="fig-iv-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-iv-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/4d80142fc9.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-iv-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: Carte du chapitre. De quatre sacs de blé aux machines de l’Algérie.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1957</span> <span class="lieu">Santa Monica</span>
+</div>
+<p>Bellman propose de corriger une devinette jusqu’à ce qu’elle ne bouge plus <span class="citation" data-cites="Bellman1957">(<a href="../references.html#ref-Bellman1957" role="doc-biblioref">Bellman, 1957</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1960</span> <span class="lieu">Cambridge</span>
+</div>
+<p>Ronald Howard corrige la <strong>règle</strong>, et non les nombres. Il lui faut très peu de tours <span class="citation" data-cites="Howard1960">(<a href="../references.html#ref-Howard1960" role="doc-biblioref">Howard, 1960</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1978</span> <span class="lieu">Vancouver</span>
+</div>
+<p>Martin Puterman et Moon Shin mélangent les deux méthodes. C’est ce que font encore beaucoup de programmes <span class="citation" data-cites="PutermanShin1978">(<a href="../references.html#ref-PutermanShin1978" role="doc-biblioref">Puterman et Shin, 1978</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1995</span> <span class="lieu">New York</span>
+</div>
+<p>Gerald Tesauro raconte comment un programme a appris le backgammon, en jouant contre lui-même <span class="citation" data-cites="Tesauro1995">(<a href="../references.html#ref-Tesauro1995" role="doc-biblioref">Tesauro, 1995</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2025</span> <span class="lieu">New York</span>
+</div>
+<p>Andrew Barto et Richard Sutton reçoivent le prix Turing. Leurs machines apprennent une règle à partir de récompenses <span class="citation" data-cites="ACM2025">(<a href="../references.html#ref-ACM2025" role="doc-biblioref">ACM, 2025</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-iv-cases" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-iv-cases"><span class="header-section-number">6.1</span> Une table à corriger</h2>
+<section id="quatre-cases" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="quatre-cases"><span class="header-section-number">6.1.1</span> Quatre cases</h3>
+<p>Une courbe a une infinité de points. Un ordinateur a des cases. On choisit donc quelques valeurs de l’état : une <strong>grille</strong>. Ici, <span class="math inline">\(4\)</span>, <span class="math inline">\(9\)</span>, <span class="math inline">\(16\)</span> et <span class="math inline">\(25\)</span> sacs.</p>
+<p>D’abord, le plaisir de chaque geste. Avec <span class="math inline">\(4\)</span> sacs en terre, Da Arezki récolte <span class="math inline">\(20\)</span>. S’il sème <span class="math inline">\(9\)</span>, il mange <span class="math inline">\(11\)</span> : plaisir <span class="math inline">\(\ln 11 = 2{,}40\)</span>. S’il veut semer <span class="math inline">\(25\)</span>, c’est impossible.</p>
+<div id="tbl-iv-plaisir" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[21,15,16,16,16,16]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-iv-plaisir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.1: Le plaisir de l’année, pour chaque geste possible
+</figcaption>
+<div aria-describedby="tbl-iv-plaisir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 15%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sacs en terre</th>
+<th style="text-align: center;">Récolte</th>
+<th style="text-align: center;">Semer <span class="math inline">\(4\)</span></th>
+<th style="text-align: center;">Semer <span class="math inline">\(9\)</span></th>
+<th style="text-align: center;">Semer <span class="math inline">\(16\)</span></th>
+<th style="text-align: center;">Semer <span class="math inline">\(25\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2{,}77\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2{,}40\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1{,}39\)</span></td>
+<td style="text-align: center;">impossible</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}26\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}04\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2{,}64\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1{,}61\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}58\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}43\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}18\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2{,}71\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(25\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}83\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}71\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}53\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}22\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Puis on corrige, comme au chapitre 5. On part de <span class="math inline">\(0\)</span> partout. À chaque tour, dans chaque ligne, on ajoute <span class="math inline">\(0{,}9\)</span> fois la valeur de la case d’arrivée, et l’on garde le plus grand. Cela s’appelle l’<strong>itération sur la valeur</strong>.</p>
+<div id="exm-iv-table" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.1 (Deux corrections à la main)</strong></span> (Le fil rouge.) Corriger deux fois la devinette <span class="math inline">\((0, 0, 0, 0)\)</span>. Écrire à chaque fois la règle : combien semer ?</p>
+</div>
+<p><strong>Résolution.</strong> Premier tour : demain ne vaut rien, on sème le moins possible. On trouve <span class="math inline">\((2{,}77 ;\ 3{,}26 ;\ 3{,}58 ;\ 3{,}83)\)</span>, et la règle « semer <span class="math inline">\(4\)</span> », partout.</p>
+<p>Deuxième tour, avec <span class="math inline">\(25\)</span> sacs en terre. Semer <span class="math inline">\(4\)</span> : <span class="math inline">\(3{,}83 + 0{,}9 \times 2{,}77 = 6{,}32\)</span>. Semer <span class="math inline">\(9\)</span> : <span class="math inline">\(3{,}71 + 0{,}9 \times 3{,}26 = 6{,}65\)</span>. Semer <span class="math inline">\(16\)</span> : <span class="math inline">\(3{,}53 + 0{,}9 \times 3{,}58 = 6{,}75\)</span>. Semer <span class="math inline">\(25\)</span> : <span class="math inline">\(3{,}22 + 0{,}9 \times 3{,}83 = 6{,}67\)</span>. On sème <span class="math inline">\(16\)</span>.</p>
+<p>L’ordinateur continue seul.</p>
+<div id="tbl-iv-tours" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[15,17,17,17,17,17]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-iv-tours-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.2: Les nombres et la règle, tour après tour
+</figcaption>
+<div aria-describedby="tbl-iv-tours-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Correction</th>
+<th style="text-align: center;">Valeur de <span class="math inline">\(4\)</span> sacs</th>
+<th style="text-align: center;"><span class="math inline">\(4\)</span> sacs : semer</th>
+<th style="text-align: center;"><span class="math inline">\(9\)</span> sacs : semer</th>
+<th style="text-align: center;"><span class="math inline">\(16\)</span> sacs : semer</th>
+<th style="text-align: center;"><span class="math inline">\(25\)</span> sacs : semer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2{,}8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5{,}3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(7{,}8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10{,}0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(26{,}7\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30{,}4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">à la fin</td>
+<td style="text-align: center;"><span class="math inline">\(30{,}5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> La règle ne bouge plus après la <strong>quatrième</strong> correction. La valeur, elle, n’est alors qu’au tiers du chemin.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Pourquoi la règle va plus vite.</strong> Pour choisir, on <strong>compare</strong> des cases. Si tous les nombres sont trop petits de la même somme, la comparaison ne change pas (exercice 6.1). L’erreur qui reste après quelques tours est presque la même partout. Elle gêne le comptable. Elle ne gêne pas celui qui décide.</p>
+</div>
+</section>
+</section>
+<section id="sec-iv-regle" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-iv-regle"><span class="header-section-number">6.2</span> La règle arrive la première</h2>
+<section id="un-nombre-fini-de-tours" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="un-nombre-fini-de-tours"><span class="header-section-number">6.2.1</span> Un nombre fini de tours</h3>
+<p>Pour une devinette <span class="math inline">\(v\)</span>, la règle <strong>tirée de</strong> <span class="math inline">\(v\)</span> choisit, dans chaque case <span class="math inline">\(x\)</span>, un geste <span class="math inline">\(y\)</span> qui rend <span class="math inline">\(F(x, y) + \beta v(y)\)</span> le plus grand.</p>
+<p>Avec un nombre fini de cases, il existe un plus petit écart <span class="math inline">\(\delta\)</span> entre le meilleur geste et le premier qui ne l’est pas, si l’on compte avec la <strong>vraie</strong> valeur <span class="math inline">\(V\)</span>. Tant que les nombres se trompent de moins que cet écart, on ne confond pas.</p>
+<div id="prp-iv-finie" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.1 (La règle est juste avant la fin)</strong></span> On a un nombre fini d’états et de gestes. Soit <span class="math inline">\(\delta &gt; 0\)</span> le plus petit écart, dans une case, entre le meilleur geste et un geste moins bon. (Si tous les gestes se valent partout, il n’y a rien à prouver.) Si <span class="math inline">\(2 \beta\,d(v, V) &lt; \delta\)</span>, la règle tirée de <span class="math inline">\(v\)</span> ne choisit que de meilleurs gestes. C’est donc vrai après un nombre <strong>fini</strong> de corrections.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Une case.</strong> Soit <span class="math inline">\(y^*\)</span> un meilleur geste en <span class="math inline">\(x\)</span>, et <span class="math inline">\(y\)</span> un moins bon. On note <span class="math inline">\(e = d(v, V)\)</span>. Avec <span class="math inline">\(v\)</span> au lieu de <span class="math inline">\(V\)</span>, le geste <span class="math inline">\(y\)</span> gagne au plus <span class="math inline">\(\beta e\)</span>, et <span class="math inline">\(y^*\)</span> perd au plus <span class="math inline">\(\beta e\)</span>. Avec <span class="math inline">\(V\)</span>, l’avance de <span class="math inline">\(y^*\)</span> est au moins <span class="math inline">\(\delta\)</span>. Avec <span class="math inline">\(v\)</span>, elle est donc au moins <span class="math inline">\(\delta - 2 \beta e\)</span>, qui est positif. On ne choisit pas <span class="math inline">\(y\)</span>.</p>
+<p><strong>Le temps.</strong> D’après le théorème de Banach, <span class="math inline">\(d(v_n, V) \leq \beta^n d(v_0, V)\)</span> : cette distance finit par passer sous <span class="math inline">\(\frac{\delta}{2\beta}\)</span>, et y reste.</p>
+</div>
+<div id="exm-iv-delta" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.2 (Un théorème prudent)</strong></span> Pour le blé, le plus petit écart est <span class="math inline">\(\delta = 0{,}060\)</span>, avec <span class="math inline">\(25\)</span> sacs : semer <span class="math inline">\(25\)</span> vaut <span class="math inline">\(32{,}19\)</span>, et semer <span class="math inline">\(16\)</span> vaut <span class="math inline">\(32{,}13\)</span>. À partir de quelle correction le théorème est-il sûr de la règle ?</p>
+</div>
+<p><strong>Résolution.</strong> Il faut <span class="math inline">\(d(v_n, V) &lt; \frac{0{,}060}{1{,}8} = 0{,}033\)</span>. On part de <span class="math inline">\(0\)</span>, donc d’une distance de <span class="math inline">\(32{,}19\)</span>. <span class="math inline">\(0{,}9^n \times 32{,}19 &lt; 0{,}033\)</span> demande <span class="math inline">\(n = 66\)</span>.</p>
+<p><strong>Résultat.</strong> Le théorème promet la bonne règle à la <span class="math inline">\(66\)</span>ᵉ correction. Elle était là à la <strong>quatrième</strong>. Une preuve protège contre le pire cas. Le pire cas arrive rarement. Mais sans la preuve, on ne saurait pas que l’on peut s’arrêter.</p>
+</section>
+</section>
+<section id="sec-iv-perte" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-iv-perte"><span class="header-section-number">6.3</span> Que perd-on à s’arrêter ?</h2>
+<section id="suivre-une-règle-un-peu-fausse" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="suivre-une-règle-un-peu-fausse"><span class="header-section-number">6.3.1</span> Suivre une règle un peu fausse</h3>
+<p>Souvent, les états sont si nombreux que l’on s’arrête avant d’être sûr. On suit alors, pour toujours, une règle tirée de nombres un peu faux. Combien cela coûte-t-il ?</p>
+<p>On note <span class="math inline">\(V_g\)</span> ce que rapporte la règle <span class="math inline">\(g\)</span> si on la suit <strong>sans jamais en changer</strong>.</p>
+<div id="thm-iv-perte" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.1 (Le prix d’une erreur)</strong></span> Soit <span class="math inline">\(v\)</span> une devinette à distance <span class="math inline">\(\varepsilon\)</span> de la vraie valeur <span class="math inline">\(V\)</span>, et <span class="math inline">\(g\)</span> la règle tirée de <span class="math inline">\(v\)</span>. Alors, partout, <span class="math display">\[0 \leq V - V_g \leq \frac{2 \beta \varepsilon}{1 - \beta} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>La règle a sa propre correction.</strong> On note <span class="math inline">\(T_g\)</span> la correction où l’on suit <span class="math inline">\(g\)</span> au lieu de chercher le plus grand : <span class="math inline">\((T_g w)(x) = F(x, g(x)) + \beta\,w(g(x))\)</span>. C’est une contraction, et son point fixe est <span class="math inline">\(V_g\)</span>. Comme <span class="math inline">\(g\)</span> est tirée de <span class="math inline">\(v\)</span>, on a <span class="math inline">\(T_g v = Tv\)</span>.</p>
+<p><strong>Un détour.</strong> <span class="math inline">\(d(V, V_g) \leq d(TV, Tv) + d(T_g v, T_g V_g) \leq \beta \varepsilon + \beta\,d(v, V_g)\)</span>. Et <span class="math inline">\(d(v, V_g) \leq \varepsilon + d(V, V_g)\)</span>. Donc <span class="math inline">\((1 - \beta)\,d(V, V_g) \leq 2 \beta \varepsilon\)</span>.</p>
+<p><strong>Le signe.</strong> Aucune règle ne fait mieux que <span class="math inline">\(V\)</span>.</p>
+</div>
+<div id="exm-iv-perte" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.3 (Cent corrections, et l’on s’arrête)</strong></span> L’ordinateur s’arrête à la centième correction du blé. Que peut perdre Da Arezki, au pire, en suivant la règle trouvée ?</p>
+</div>
+<p><strong>Résolution.</strong> L’erreur est au plus <span class="math inline">\(0{,}9^{100} \times 32{,}19 = 0{,}00086\)</span>. La perte est au plus <span class="math inline">\(\frac{1{,}8}{0{,}1} \times 0{,}00086 = 0{,}015\)</span>. Une perte <span class="math inline">\(L\)</span> en plaisir total équivaut à <span class="math inline">\((1 - \beta) L = 0{,}0015\)</span> en plaisir par an, donc à <span class="math inline">\(0{,}15\,\%\)</span> de chaque repas.</p>
+<p><strong>Résultat.</strong> Au pire, un grain et demi sur mille. En vrai, il ne perd rien : la règle est exacte. Remarquez le <span class="math inline">\(1 - \beta\)</span> au dénominateur. Plus on est patient, plus une petite erreur coûte cher, parce qu’on la répète plus longtemps.</p>
+</section>
+</section>
+<section id="sec-iv-howard" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-iv-howard"><span class="header-section-number">6.4</span> Juger, puis améliorer</h2>
+<section id="lidée-de-howard" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="lidée-de-howard"><span class="header-section-number">6.4.1</span> L’idée de Howard</h3>
+<p>L’itération sur la valeur corrige des nombres. Mais nous cherchons une <strong>règle</strong>. Howard propose de corriger la règle.</p>
+<ol type="1">
+<li>On prend une règle, même mauvaise.</li>
+<li>On la <strong>juge</strong> : que rapporte-t-elle, si on la suit pour toujours ?</li>
+<li>On l’<strong>améliore</strong> : dans chaque case, on cherche le meilleur geste d’aujourd’hui, en comptant demain avec cette valeur.</li>
+<li>On recommence. Si rien ne s’améliore, on a fini.</li>
+</ol>
+<div id="prp-iv-juger" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.2 (Juger une règle)</strong></span> On a un nombre fini d’états. La valeur <span class="math inline">\(V_g\)</span> d’une règle <span class="math inline">\(g\)</span> est la seule solution des équations <span class="math display">\[V_g(x) = F\bigl( x, g(x) \bigr) + \beta\,V_g\bigl( g(x) \bigr) ,\]</span> une par état. Il n’y a plus rien à maximiser.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Suivre <span class="math inline">\(g\)</span> depuis <span class="math inline">\(x\)</span>, c’est gagner <span class="math inline">\(F(x, g(x))\)</span>, puis suivre <span class="math inline">\(g\)</span> depuis <span class="math inline">\(g(x)\)</span> : <span class="math inline">\(V_g\)</span> vérifie les équations. Et <span class="math inline">\(T_g\)</span> est une contraction, car deux devinettes à distance <span class="math inline">\(d\)</span> donnent des corrections à distance au plus <span class="math inline">\(\beta d\)</span>. Le point fixe est donc seul.</p>
+</div>
+<div id="thm-iv-howard" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 6.2 (La méthode de Howard)</strong></span> On a un nombre fini d’états et de gestes. Soit <span class="math inline">\(g\)</span> une règle, et <span class="math inline">\(h\)</span> la règle tirée de <span class="math inline">\(V_g\)</span>. Alors <span class="math inline">\(V_h \geq V_g\)</span> partout. Si <span class="math inline">\(V_h = V_g\)</span>, la règle <span class="math inline">\(g\)</span> est la meilleure. La méthode s’arrête donc après un nombre fini de tours, sur une meilleure règle.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>On ne perd jamais.</strong> Chercher le plus grand fait au moins aussi bien que suivre <span class="math inline">\(g\)</span> : <span class="math inline">\(T_h V_g = T V_g \geq T_g V_g = V_g\)</span>. On applique <span class="math inline">\(T_h\)</span> encore et encore. Il garde l’ordre, donc chaque tour monte : <span class="math inline">\(V_g \leq T_h V_g \leq T_h^2 V_g \leq \cdots\)</span>. Cette suite tend vers <span class="math inline">\(V_h\)</span>. Donc <span class="math inline">\(V_h \geq V_g\)</span>.</p>
+<p><strong>Si rien ne bouge, c’est fini.</strong> Si <span class="math inline">\(V_h = V_g\)</span>, alors <span class="math inline">\(T V_g = T_h V_g = T_h V_h = V_h = V_g\)</span>. La valeur <span class="math inline">\(V_g\)</span> est un point fixe de <span class="math inline">\(T\)</span>. Il n’y en a qu’un : <span class="math inline">\(V_g = V\)</span>.</p>
+<p><strong>On s’arrête.</strong> Tant que l’on n’a pas fini, la valeur monte strictement quelque part. On ne retombe donc jamais sur une ancienne règle. Or il n’y a qu’un nombre fini de règles.</p>
+</div>
+<div id="exm-iv-howard" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.4 (Trois tours)</strong></span> (Le fil rouge.) Partir de la pire habitude : « semer <span class="math inline">\(4\)</span>, toujours ». La juger. L’améliorer.</p>
+</div>
+<p><strong>Résolution.</strong> <strong>Juger.</strong> Avec <span class="math inline">\(4\)</span> sacs, il mange <span class="math inline">\(16\)</span> chaque année, pour toujours : <span class="math inline">\(V_g(4) = \frac{\ln 16}{0{,}1} = 27{,}73\)</span>. Avec <span class="math inline">\(25\)</span> sacs, il mange <span class="math inline">\(46\)</span> une fois, puis il en a <span class="math inline">\(4\)</span> : <span class="math inline">\(3{,}83 + 0{,}9 \times 27{,}73 = 28{,}78\)</span>.</p>
+<p><strong>Améliorer.</strong> Avec <span class="math inline">\(25\)</span> sacs : semer <span class="math inline">\(16\)</span> vaut <span class="math inline">\(3{,}53 + 0{,}9 \times 28{,}54 = 29{,}21\)</span>, plus que les autres gestes. On recommence.</p>
+<div id="tbl-iv-howard" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[10,26,16,16,16,16]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-iv-howard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.3: Howard, sur le blé de Da Arezki
+</figcaption>
+<div aria-describedby="tbl-iv-howard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 26%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tour</th>
+<th style="text-align: left;">Règle</th>
+<th style="text-align: center;">Valeur de <span class="math inline">\(4\)</span></th>
+<th style="text-align: center;">Valeur de <span class="math inline">\(9\)</span></th>
+<th style="text-align: center;">Valeur de <span class="math inline">\(16\)</span></th>
+<th style="text-align: center;">Valeur de <span class="math inline">\(25\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(27{,}73\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(28{,}21\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(28{,}54\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(28{,}78\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(9\)</span>, <span class="math inline">\(9\)</span>, <span class="math inline">\(16\)</span>, <span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(29{,}80\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30{,}45\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(31{,}78\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(32{,}13\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(16\)</span>, <span class="math inline">\(16\)</span>, <span class="math inline">\(16\)</span>, <span class="math inline">\(25\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(29{,}99\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(31{,}24\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(31{,}78\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(32{,}19\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(9\)</span>, <span class="math inline">\(16\)</span>, <span class="math inline">\(16\)</span>, <span class="math inline">\(25\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30{,}52\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(31{,}24\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(31{,}78\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(32{,}19\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Trois améliorations, et un dernier tour pour voir que rien ne bouge. Les nombres sont alors <strong>exacts</strong>, et non approchés. L’itération sur la valeur aurait demandé une centaine de corrections pour avoir seulement trois décimales. Regardez aussi le tour <span class="math inline">\(2\)</span> : avec <span class="math inline">\(4\)</span> sacs, la règle est allée trop loin, à <span class="math inline">\(16\)</span>. Elle est revenue à <span class="math inline">\(9\)</span> ensuite. La règle peut hésiter. La valeur, elle, monte toujours.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+RH
+</div>
+<div class="p-nom">
+Ronald Howard
+</div>
+<div class="p-dates">
+1934–2024
+</div>
+<div class="p-lieux">
+Brooklyn, Cambridge, Stanford
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Le même quartier.</strong> Il naît à Brooklyn, comme Bellman, quatorze ans plus tard. Ses parents viennent d’Irlande du Nord. Enfant, il emprunte jusqu’à six livres par semaine à la bibliothèque.</p>
+<p><strong>Des devoirs trop faciles.</strong> Au MIT, il trouve les exercices de probabilités trop simples. Il propose au professeur d’en écrire lui-même. Le professeur accepte.</p>
+<p><strong>Une thèse, une méthode.</strong> En 1958, sa thèse contient l’idée de ce chapitre : juger une règle, puis l’améliorer. Bellman dira que, de toutes ces méthodes, la sienne est la plus importante.</p>
+<p><strong>Décider bien.</strong> À Stanford, à partir de 1965, il fonde l’analyse de la décision. Il enseigne aussi l’éthique aux ingénieurs.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Howard1960">Howard (<a href="../references.html#ref-Howard1960" role="doc-biblioref">1960</a>)</span>, <span class="citation" data-cites="ORMS2026Howard">OR/MS Today (<a href="../references.html#ref-ORMS2026Howard" role="doc-biblioref">2026</a>)</span> et <span class="citation" data-cites="StanfordHoward2024">Stanford Engineering (<a href="../references.html#ref-StanfordHoward2024" role="doc-biblioref">2024</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-iv-grille" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-iv-grille"><span class="header-section-number">6.5</span> Entre les cases</h2>
+<section id="noter-lordinateur" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="noter-lordinateur"><span class="header-section-number">6.5.1</span> Noter l’ordinateur</h3>
+<p>Quatre cases, c’est peu. La vraie règle, celle du chapitre 4, dit de semer <span class="math inline">\(9\)</span>, <span class="math inline">\(13{,}5\)</span>, <span class="math inline">\(18\)</span> et <span class="math inline">\(22{,}5\)</span> sacs. L’ordinateur a répondu <span class="math inline">\(9\)</span>, <span class="math inline">\(16\)</span>, <span class="math inline">\(16\)</span> et <span class="math inline">\(25\)</span> : les cases les plus proches, à peu près. Que perd-on ?</p>
+<div id="prp-iv-grille" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 6.3 (Le prix d’une grille)</strong></span> On impose que l’état de demain soit toujours une case de la grille <span class="math inline">\(G\)</span>. Soit <span class="math inline">\(V\)</span> la vraie valeur, et <span class="math inline">\(V_G\)</span> celle que trouve l’ordinateur. On suppose que se limiter à la grille, <strong>une seule fois</strong>, coûte au plus <span class="math inline">\(\varepsilon\)</span> : pour chaque case <span class="math inline">\(x\)</span>, il existe une case <span class="math inline">\(y\)</span> telle que <span class="math inline">\(F(x, y) + \beta V(y) \geq V(x) - \varepsilon\)</span>. Alors, sur la grille, <span class="math display">\[0 \leq V - V_G \leq \frac{\varepsilon}{1 - \beta} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>L’ordinateur ne fait pas mieux.</strong> Tous ses plans étaient déjà permis. Donc <span class="math inline">\(V_G \leq V\)</span>.</p>
+<p><strong>Il ne perd pas beaucoup.</strong> Soit <span class="math inline">\(e\)</span> le plus grand des <span class="math inline">\(V - V_G\)</span>, sur la grille. Avec le <span class="math inline">\(y\)</span> de l’hypothèse, <span class="math inline">\(V(x) - \varepsilon \leq F(x, y) + \beta V(y) \leq F(x, y) + \beta V_G(y) + \beta e \leq V_G(x) + \beta e\)</span>. Donc <span class="math inline">\(e \leq \varepsilon + \beta e\)</span>.</p>
+</div>
+<div id="exm-iv-grille" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.5 (Deux fois plus de cases)</strong></span> On met de plus en plus de cases, de <span class="math inline">\(4\)</span> à <span class="math inline">\(25\)</span> sacs. On note la <strong>pire</strong> erreur, par rapport à la réponse exacte. Que gagne-t-on ?</p>
+</div>
+<p><strong>Résolution.</strong> L’ordinateur donne ceci.</p>
+<div id="tbl-iv-grille" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[34,11,11,11,11,11,11]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-iv-grille-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.4: Le prix de la précision
+</figcaption>
+<div aria-describedby="tbl-iv-grille-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nombre de cases</th>
+<th style="text-align: right;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(9\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(17\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(33\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(65\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(129\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Erreur sur la règle, en sacs</td>
+<td style="text-align: right;"><span class="math inline">\(2{,}75\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}54\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}90\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}41\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}18\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}09\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Erreur sur la valeur</td>
+<td style="text-align: right;"><span class="math inline">\(0{,}0190\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}0062\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}0035\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}0012\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}0003\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}0001\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Comparaisons par tour</td>
+<td style="text-align: right;"><span class="math inline">\(25\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(81\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(289\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\,089\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,225\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16\,641\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Quand on double les cases, l’erreur sur la règle est divisée par deux, environ. L’erreur sur la <strong>valeur</strong> baisse bien plus vite : par quatre, en moyenne. C’est une bonne nouvelle. Près du sommet, une colline est plate. Se tromper un peu de geste coûte très peu. Mais le travail, lui, est multiplié par quatre à chaque fois.</p>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Les repos que la grille invente
+</div>
+<p><strong>Un piège.</strong> Dans nos cases, on reste à <span class="math inline">\(25\)</span> sacs, ou à <span class="math inline">\(16\)</span>. Le vrai champ va vers <span class="math inline">\(20{,}25\)</span>.</p>
+<p><strong>Ce qui se passe.</strong> Pour descendre de <span class="math inline">\(25\)</span> vers <span class="math inline">\(20\)</span>, il faut un petit pas. La grille n’en a pas. L’ordinateur préfère ne pas bouger. Il voit deux repos au lieu d’un.</p>
+<p><strong>Pourquoi c’est grave.</strong> On pourrait en tirer une théorie : « Il y a des pays pauvres pour toujours. » Elle parlerait de la grille, et non du monde.</p>
+<p><strong>Que faire ?</strong> Recommencer avec deux fois plus de cases.</p>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+La machine que l’on récompense
+</div>
+<p><strong>Sans mode d’emploi.</strong> Howard connaît tout : ce que rapporte chaque geste, et où il mène. Un robot, un joueur ou un programme ne le savent pas. Ils <strong>essaient</strong>, et reçoivent une récompense.</p>
+<p><strong>La même danse.</strong> Barto et Sutton ont montré, à partir des années 1980, que l’on peut garder l’idée. Une partie du programme juge la règle actuelle, à partir de ce qu’elle rapporte. Une autre l’améliore. Puis on recommence <span class="citation" data-cites="SuttonBarto2018">(<a href="../references.html#ref-SuttonBarto2018" role="doc-biblioref">Sutton et Barto, 2018</a>)</span>.</p>
+<p><strong>Loin du blé.</strong> Cela a servi pour le backgammon, puis pour le go. Aujourd’hui, on s’en sert pour régler les grands modèles de langage. En mars 2025, le prix Turing récompense les deux chercheurs <span class="citation" data-cites="ACM2025">(<a href="../references.html#ref-ACM2025" role="doc-biblioref">ACM, 2025</a>)</span>.</p>
+<p><strong>Ce qui manque.</strong> Le <a href="#thm-iv-howard" class="quarto-xref">théorème&nbsp;<span>6.2</span></a> demande un nombre fini de cases, et un jugement exact. Un réseau de neurones juge <strong>à peu près</strong>. La valeur peut alors baisser d’un tour à l’autre. Trouver quand la danse arrive au bout est encore une question ouverte.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="SuttonBarto2018">Sutton et Barto (<a href="../references.html#ref-SuttonBarto2018" role="doc-biblioref">2018</a>)</span> et <span class="citation" data-cites="ACM2025">ACM (<a href="../references.html#ref-ACM2025" role="doc-biblioref">2025</a>)</span>.</p>
+</div>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Trois erreurs à éviter
+</div>
+<p><strong>« Il faut attendre que les nombres ne bougent plus. »</strong> Si l’on veut une règle, non. Elle est prête bien avant.</p>
+<p><strong>« Plus de cases, c’est toujours mieux. »</strong> Le travail grandit comme le carré, avec un seul état. Avec deux états, comme la puissance quatre.</p>
+<p><strong>« L’ordinateur l’a trouvé, donc c’est vrai. »</strong> Il a résolu la grille. Pas le problème.</p>
+</div>
+</section>
+</section>
+<section id="sec-iv-algerie" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-iv-algerie"><span class="header-section-number">6.6</span> Application : combien investir ?</h2>
+<section id="un-pays-comme-un-champ" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="un-pays-comme-un-champ"><span class="header-section-number">6.6.1</span> Un pays comme un champ</h3>
+<p>Un pays ressemble au champ de Da Arezki. Il produit avec ses machines, ses routes et ses usines : son <strong>capital</strong> <span class="math inline">\(K\)</span>. Il mange une partie de sa production. Il investit le reste. La seule différence : une route ne disparaît pas en un an. Elle s’use de <span class="math inline">\(5\,\%\)</span>.</p>
+<p>Personne ne publie le capital de l’Algérie. On le construit, comme dans <em>Macroéconomie 3</em> : on part de trois ans de production en 1974, on ajoute l’investissement chaque année, et l’on retire l’usure. On obtient, en années de production :</p>
+<div id="tbl-iv-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[45,11,11,11,11,11]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-iv-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.5: L’investissement de l’Algérie, et la règle calculée par l’ordinateur. PIB et investissement : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span>. Calculs de l’auteur
+</figcaption>
+<div aria-describedby="tbl-iv-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Au début de</th>
+<th style="text-align: right;">2000</th>
+<th style="text-align: right;">2005</th>
+<th style="text-align: right;">2010</th>
+<th style="text-align: right;">2015</th>
+<th style="text-align: right;">2019</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Capital, en années de production</td>
+<td style="text-align: right;"><span class="math inline">\(3{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}4\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Le pays investit, en % de la production</td>
+<td style="text-align: right;"><span class="math inline">\(23\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(36\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(43\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(42\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">La règle dit</td>
+<td style="text-align: right;"><span class="math inline">\(27\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(31\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(22\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La troisième ligne vient d’une équation de Bellman. L’état est le capital <span class="math inline">\(k\)</span>, mesuré par travailleur efficace. La production est <span class="math inline">\(k^\alpha\)</span>. Tout grandit de <span class="math inline">\(3{,}3\,\%\)</span> par an, comme la production du pays de 2000 à 2019. L’équation est <span class="math display">\[V(k) = \max_{k'} \bigl\{ \ln \bigl( k^\alpha + 0{,}95\,k - 1{,}033\,k' \bigr) + \beta\,V(k') \bigr\} ,\]</span> avec <span class="math inline">\(\alpha = 0{,}4\)</span> et <span class="math inline">\(\beta = 0{,}97\)</span>. L’ordinateur la résout avec <span class="math inline">\(1\,500\)</span> cases, et la méthode de Howard, en une vingtaine de tours.</p>
+<div id="exm-iv-repos" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.6 (Où la règle conduit-elle ?)</strong></span> À la longue, la règle garde le capital constant, en années de production. On admet qu’elle vérifie alors <span class="math inline">\(\frac{1{,}033}{0{,}97} = 0{,}95 + \frac{0{,}4}{x}\)</span>, où <span class="math inline">\(x\)</span> est le capital en années de production. (C’est l’équation d’Euler.) Trouver <span class="math inline">\(x\)</span>, puis la part à investir.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\frac{1{,}033}{0{,}97} - 0{,}95 = 0{,}115\)</span>. Donc <span class="math inline">\(x = \frac{0{,}4}{0{,}115} = 3{,}5\)</span> ans. Pour garder <span class="math inline">\(x\)</span> constant, il faut remplacer l’usure et suivre la croissance : <span class="math inline">\((0{,}05 + 0{,}033) \times 3{,}5 = 29\,\%\)</span> de la production.</p>
+<p><strong>Résultat.</strong> Au début des années 2000, le pays investit <strong>moins</strong> que ne le dit la règle, et son capital baisse, en années de production. À partir de 2008, c’est l’inverse. En 2019, il a plus de quatre ans de production en capital, et il investit encore <span class="math inline">\(42\,\%\)</span>. La règle dit <span class="math inline">\(22\)</span>.</p>
+<div id="fig-iv-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-iv-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/2d9df3f5e8.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-iv-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: Deux courbes qui se croisent vers 2008. Sources : celles du <a href="#tbl-iv-algerie" class="quarto-xref">tableau&nbsp;<span>6.5</span></a>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="et-si-lon-change-les-nombres" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="et-si-lon-change-les-nombres"><span class="header-section-number">6.6.2</span> Et si l’on change les nombres ?</h3>
+<p>Une seule règle ne prouve rien. On change la part du capital <span class="math inline">\(\alpha\)</span>, et la patience <span class="math inline">\(\beta\)</span>. On redemande la règle pour 2010, 2015 et 2019.</p>
+<div id="exm-iv-variantes" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 6.7 (Six ordinateurs)</strong></span> Voici six calculs. Le pays a investi <span class="math inline">\(36\,\%\)</span> en 2010, <span class="math inline">\(43\,\%\)</span> en 2015 et <span class="math inline">\(42\,\%\)</span> en 2019. Que peut-on dire de sûr ?</p>
+</div>
+<div id="tbl-iv-variantes" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[46,18,18,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-iv-variantes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.6: La part à investir, en % de la production, selon les hypothèses. Calculs de l’auteur
+</figcaption>
+<div aria-describedby="tbl-iv-variantes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part du capital, patience</th>
+<th style="text-align: center;">Règle en 2010</th>
+<th style="text-align: center;">Règle en 2015</th>
+<th style="text-align: center;">Règle en 2019</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\alpha = 1/3\)</span>, <span class="math inline">\(\beta = 0{,}95\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\alpha = 1/3\)</span>, <span class="math inline">\(\beta = 0{,}97\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(11\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\alpha = 0{,}4\)</span>, <span class="math inline">\(\beta = 0{,}95\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(19\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\alpha = 0{,}4\)</span>, <span class="math inline">\(\beta = 0{,}97\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(22\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\alpha = 0{,}5\)</span>, <span class="math inline">\(\beta = 0{,}95\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(32\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(29\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(23\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\alpha = 0{,}5\)</span>, <span class="math inline">\(\beta = 0{,}97\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(42\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(39\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(36\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résolution.</strong> Le niveau change beaucoup : de <span class="math inline">\(-2\)</span> à <span class="math inline">\(36\,\%\)</span> en 2019. (Un nombre négatif veut dire : vendre des machines.) Pour 2010, les six ne sont pas d’accord entre eux. Pour 2015 et 2019, <strong>toutes</strong> disent moins que ce que le pays a fait.</p>
+<p><strong>Résultat.</strong> Deux choses résistent. La règle baisse de 2010 à 2019, quand le capital monte. Et à partir de 2015, aucune des six ne demande autant d’investissement. Le chiffre exact, lui, ne résiste pas : il ne faut pas le citer.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Trop de machines, ou trop peu d’effet ?
+</div>
+<p><strong>Ce que l’on voit.</strong> De 2010 à 2019, le pays investit autour de <span class="math inline">\(40\,\%\)</span> de sa production. Celle-ci grandit de <span class="math inline">\(2{,}5\,\%\)</span> par an. Le capital grandit deux fois plus vite.</p>
+<p><strong>Une première lecture.</strong> Le pays a trop investi. Il aurait pu manger davantage, ou garder ses dollars.</p>
+<p><strong>Une seconde lecture.</strong> Il a <strong>mal compté</strong>. Une route payée deux fois son prix entre deux fois dans notre capital. Le FMI jugeait en 2018 l’efficacité de l’investissement public plutôt faible <span class="citation" data-cites="FMI2018Algerie">(<a href="../references.html#ref-FMI2018Algerie" role="doc-biblioref">Fonds monétaire international, 2018</a>)</span>. Le vrai capital serait alors plus petit, et la règle dirait d’investir plus, mais mieux.</p>
+<p><strong>Le modèle ne sait pas choisir.</strong> Il lit un nombre, le capital. Il ne voit pas ce qu’il y a dedans.</p>
+</div>
+<p><strong>Prudence.</strong> Le modèle suppose un pays fermé, sans pétrole. Or une partie de l’investissement était payée par les ventes de gaz et de pétrole. Transformer un trésor du sous-sol en routes peut être une bonne idée (chapitre 3), même quand cette règle dit « moins ». Le capital de départ et l’usure sont des hypothèses. Les séries s’arrêtent en 2019.</p>
+</section>
+</section>
+<section id="sec-iv-code" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="sec-iv-code"><span class="header-section-number">6.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code corrige la table de quatre cases, puis fait les tours de Howard. Le deuxième double les cases et note l’erreur. Le troisième calcule la règle pour l’Algérie.</p>
+<section id="en-r" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">6.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">16</span>, <span class="dv">25</span>); b <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>gain <span class="ot">&lt;-</span> <span class="fu">outer</span>(<span class="dv">10</span> <span class="sc">*</span> <span class="fu">sqrt</span>(k), k, <span class="cf">function</span>(r, s) <span class="fu">log</span>(<span class="fu">pmax</span>(r <span class="sc">-</span> s, <span class="fl">1e-300</span>)))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>regle <span class="ot">&lt;-</span> <span class="cf">function</span>(v) <span class="fu">max.col</span>(gain <span class="sc">+</span> b <span class="sc">*</span> <span class="fu">rep</span>(v, <span class="at">each =</span> <span class="dv">4</span>), <span class="st">"first"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">4</span>)                              <span class="co"># l'itération sur la valeur</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>) {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">regle</span>(v); v <span class="ot">&lt;-</span> <span class="fu">apply</span>(gain <span class="sc">+</span> b <span class="sc">*</span> <span class="fu">rep</span>(v, <span class="at">each =</span> <span class="dv">4</span>), <span class="dv">1</span>, max)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (n <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">50</span>)) <span class="fu">cat</span>(n, <span class="st">":"</span>, k[g], <span class="st">"| valeur"</span>, <span class="fu">round</span>(v, <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>) }</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">4</span>)                              <span class="co"># Howard : juger, améliorer</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">repeat</span> {</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  V <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">diag</span>(<span class="dv">4</span>) <span class="sc">-</span> b <span class="sc">*</span> <span class="fu">diag</span>(<span class="dv">4</span>)[g, ], gain[<span class="fu">cbind</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, g)])</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"règle"</span>, k[g], <span class="st">"| valeur"</span>, <span class="fu">round</span>(V, <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  h <span class="ot">&lt;-</span> <span class="fu">regle</span>(V); <span class="cf">if</span> (<span class="fu">all</span>(h <span class="sc">==</span> g)) <span class="cf">break</span>; g <span class="ot">&lt;-</span> h }</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1 : 4 4 4 4 | valeur 2.8 3.3 3.6 3.8 
+2 : 9 9 16 16 | valeur 5.3 6 6.4 6.8 
+3 : 9 9 16 25 | valeur 7.8 8.4 8.9 9.3 
+4 : 9 16 16 25 | valeur 10 10.7 11.2 11.6 
+50 : 9 16 16 25 | valeur 30.4 31.1 31.6 32 
+règle 4 4 4 4 | valeur 27.73 28.21 28.54 28.78 
+règle 9 9 16 16 | valeur 29.8 30.45 31.78 32.13 
+règle 16 16 16 25 | valeur 29.99 31.24 31.78 32.19 
+règle 9 16 16 25 | valeur 30.52 31.24 31.78 32.19 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.55</span>; B <span class="ot">&lt;-</span> (<span class="fu">log</span>(<span class="fl">5.5</span>) <span class="sc">+</span> <span class="fl">0.9</span> <span class="sc">*</span> a <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">4.5</span>)) <span class="sc">/</span> <span class="fl">0.1</span>   <span class="co"># chapitre 4</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (S <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">17</span>, <span class="dv">33</span>, <span class="dv">65</span>, <span class="dv">129</span>)) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">4</span>, <span class="dv">25</span>, <span class="at">length.out =</span> S)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  G <span class="ot">&lt;-</span> <span class="fu">outer</span>(<span class="dv">10</span> <span class="sc">*</span> <span class="fu">sqrt</span>(x), x, <span class="cf">function</span>(r, s) <span class="fu">log</span>(<span class="fu">pmax</span>(r <span class="sc">-</span> s, <span class="fl">1e-300</span>)))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, S)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">300</span>) { Q <span class="ot">&lt;-</span> G <span class="sc">+</span> <span class="fl">0.9</span> <span class="sc">*</span> <span class="fu">rep</span>(v, <span class="at">each =</span> S); v <span class="ot">&lt;-</span> <span class="fu">apply</span>(Q, <span class="dv">1</span>, max) }</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  erreur_regle <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">abs</span>(x[<span class="fu">max.col</span>(Q, <span class="st">"first"</span>)] <span class="sc">-</span> <span class="fl">4.5</span> <span class="sc">*</span> <span class="fu">sqrt</span>(x)))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(S, <span class="st">"règle"</span>, <span class="fu">round</span>(erreur_regle, <span class="dv">2</span>),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">" valeur"</span>, <span class="fu">round</span>(<span class="fu">max</span>(<span class="fu">abs</span>(v <span class="sc">-</span> a <span class="sc">*</span> <span class="fu">log</span>(x) <span class="sc">-</span> B)), <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>) }</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>5 règle 2.75  valeur 0.019 
+9 règle 1.54  valeur 0.0062 
+17 règle 0.9  valeur 0.0035 
+33 règle 0.41  valeur 0.0012 
+65 règle 0.18  valeur 3e-04 
+129 règle 0.09  valeur 1e-04 </code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="6.7.2">
+<h3 data-number="6.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">6.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> {<span class="bu">int</span>(r[<span class="st">"annee"</span>]): (<span class="bu">float</span>(r[<span class="st">"pib"</span>]), <span class="bu">float</span>(r[<span class="st">"investissement"</span>])) <span class="cf">for</span> r <span class="kw">in</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>     csv.DictReader(<span class="bu">open</span>(<span class="st">"../code/algerie_pib_investissement_1974_2019.csv"</span>))}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>K, X <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> A[<span class="dv">1974</span>][<span class="dv">0</span>], {}       <span class="co"># X : le capital, en années de production</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1974</span>, <span class="dv">2020</span>):</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    X[t] <span class="op">=</span> K <span class="op">/</span> A[t][<span class="dv">0</span>]<span class="op">;</span> K <span class="op">=</span> <span class="fl">0.95</span> <span class="op">*</span> K <span class="op">+</span> A[t][<span class="dv">1</span>]</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> regle(alpha, beta, cases<span class="op">=</span><span class="dv">1500</span>):</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> np.linspace(<span class="fl">1.5</span> <span class="op">**</span> (<span class="dv">1</span><span class="op">/</span>(<span class="dv">1</span><span class="op">-</span>alpha)), <span class="fl">6.5</span> <span class="op">**</span> (<span class="dv">1</span><span class="op">/</span>(<span class="dv">1</span><span class="op">-</span>alpha)), cases)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> k <span class="op">**</span> alpha</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> (y <span class="op">+</span> <span class="fl">0.95</span> <span class="op">*</span> k)[:, <span class="va">None</span>] <span class="op">-</span> <span class="fl">1.033</span> <span class="op">*</span> k</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    gain <span class="op">=</span> np.where(c <span class="op">&gt;</span> <span class="dv">0</span>, np.log(np.maximum(c, <span class="fl">1e-12</span>)), <span class="op">-</span><span class="fl">1e10</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    v, g, tours <span class="op">=</span> np.zeros(cases), <span class="va">None</span>, <span class="dv">0</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        h <span class="op">=</span> (gain <span class="op">+</span> beta <span class="op">*</span> v).argmax(axis<span class="op">=</span><span class="dv">1</span>)<span class="op">;</span> tours <span class="op">+=</span> <span class="dv">1</span>    <span class="co"># améliorer</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> g <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> (h <span class="op">==</span> g).<span class="bu">all</span>(): <span class="cf">break</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        g <span class="op">=</span> h</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>):                                <span class="co"># juger</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>            v <span class="op">=</span> gain[np.arange(cases), g] <span class="op">+</span> beta <span class="op">*</span> v[g]</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> k <span class="op">/</span> y, <span class="dv">100</span> <span class="op">*</span> (<span class="fl">1.033</span> <span class="op">*</span> k[g] <span class="op">-</span> <span class="fl">0.95</span> <span class="op">*</span> k) <span class="op">/</span> y, tours</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> alpha, beta <span class="kw">in</span> ((<span class="fl">.4</span>, <span class="fl">.97</span>), (<span class="dv">1</span><span class="op">/</span><span class="dv">3</span>, <span class="fl">.95</span>), (<span class="fl">.5</span>, <span class="fl">.97</span>)):</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    x, part, tours <span class="op">=</span> regle(alpha, beta)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">round</span>(alpha, <span class="dv">2</span>), beta, <span class="st">"tours :"</span>, tours)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> (<span class="dv">2000</span>, <span class="dv">2005</span>, <span class="dv">2010</span>, <span class="dv">2015</span>, <span class="dv">2019</span>):</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">" "</span>, t, <span class="st">"capital"</span>, <span class="bu">round</span>(X[t], <span class="dv">1</span>), <span class="st">"| investi"</span>,</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>              <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> A[t][<span class="dv">1</span>] <span class="op">/</span> A[t][<span class="dv">0</span>]), <span class="st">"| règle"</span>,</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>              <span class="bu">round</span>(np.interp(X[t], x, part)))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.4 0.97 tours : 22
+  2000 capital 3.8 | investi 23 | règle 27
+  2005 capital 3.2 | investi 26 | règle 31
+  2010 capital 3.4 | investi 36 | règle 30
+  2015 capital 3.9 | investi 43 | règle 26
+  2019 capital 4.4 | investi 42 | règle 22
+0.33 0.95 tours : 23
+  2000 capital 3.8 | investi 23 | règle 5
+  2005 capital 3.2 | investi 26 | règle 11
+  2010 capital 3.4 | investi 36 | règle 9
+  2015 capital 3.9 | investi 43 | règle 4
+  2019 capital 4.4 | investi 42 | règle -2
+0.5 0.97 tours : 25
+  2000 capital 3.8 | investi 23 | règle 40
+  2005 capital 3.2 | investi 26 | règle 43
+  2010 capital 3.4 | investi 36 | règle 42
+  2015 capital 3.9 | investi 43 | règle 39
+  2019 capital 4.4 | investi 42 | règle 36</code></pre>
+</div>
+</div>
+<p><strong>Lecture.</strong> Le premier code montre la règle figée dès le quatrième tour, et les trois améliorations de Howard. Le deuxième redonne le <a href="#tbl-iv-grille" class="quarto-xref">tableau&nbsp;<span>6.4</span></a>. Le troisième juge une règle en la suivant cinq cents fois, au lieu de résoudre les équations : c’est l’idée de Puterman et Shin.</p>
+</section>
+</section>
+<section id="sec-iv-synthese" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="sec-iv-synthese"><span class="header-section-number">6.8</span> Synthèse</h2>
+<div id="tbl-iv-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[27,30,25,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-iv-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.7: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-iv-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 30%">
+<col style="width: 25%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Quand la règle est-elle juste ?</td>
+<td style="text-align: left;">après un nombre fini de tours</td>
+<td style="text-align: left;">états en nombre fini</td>
+<td style="text-align: left;"><a href="#prp-iv-finie" class="quarto-xref">proposition&nbsp;<span>6.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Et si l’on s’arrête avant ?</td>
+<td style="text-align: left;">on perd au plus <span class="math inline">\(\frac{2\beta\varepsilon}{1 - \beta}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\varepsilon\)</span> connu</td>
+<td style="text-align: left;"><a href="#thm-iv-perte" class="quarto-xref">théorème&nbsp;<span>6.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Que vaut une règle ?</td>
+<td style="text-align: left;">des équations ordinaires</td>
+<td style="text-align: left;">états en nombre fini</td>
+<td style="text-align: left;"><a href="#prp-iv-juger" class="quarto-xref">proposition&nbsp;<span>6.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Comment l’améliorer ?</td>
+<td style="text-align: left;">sans jamais baisser</td>
+<td style="text-align: left;">un jugement exact</td>
+<td style="text-align: left;"><a href="#thm-iv-howard" class="quarto-xref">théorème&nbsp;<span>6.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Et entre les cases ?</td>
+<td style="text-align: left;">on perd au plus <span class="math inline">\(\frac{\varepsilon}{1 - \beta}\)</span></td>
+<td style="text-align: left;">demain sur la grille</td>
+<td style="text-align: left;"><a href="#prp-iv-grille" class="quarto-xref">proposition&nbsp;<span>6.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>L’ordinateur remplace une courbe par des cases. Puis il corrige.</li>
+<li>La règle devient juste bien avant les nombres.</li>
+<li>Howard juge une règle, l’améliore, et recommence. Très peu de tours suffisent.</li>
+<li>Une grille grossière invente des points de repos. On double les cases pour vérifier.</li>
+<li>Se tromper un peu de geste coûte très peu. Se tromper pour toujours coûte plus.</li>
+<li>En Algérie, les six calculs disent d’investir moins qu’on ne l’a fait, à partir de 2015. Aucun ne dit combien.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Da Arezki regarde l’écran. « Il dit quoi, ton appareil ? »</p>
+<p>« Quarante-cinq pour cent », dit Amine.</p>
+<p>« Mon grand-père disait : la moitié, moins un sac. »</p>
+<p>Lila compte sur ses doigts. Vingt sacs. La moitié, moins un : neuf. Elle ne dit rien.</p>
+<p>« Mais ton appareil, demande Da Arezki, il a mis la pluie ? »</p>
+<p>Silence. Amine regarde Lila. Lila regarde Walid.</p>
+<p>« Avec quatre sacs, reprend le vieux, je récolte vingt. Oui. S’il <strong>pleut</strong>. »</p>
+<p>Walid sourit. Il sort une pièce de sa poche, et la fait tourner sur la table.</p>
+<p><strong>Ce qui n’est pas établi.</strong> Tout, ici, est connu d’avance : la récolte, les prix, la croissance. On n’a pas dit que la méthode de Howard est toujours rapide : on sait seulement qu’elle finit. Et avec plusieurs états, la malédiction du chapitre 4 est toujours là. La pluie sera le chapitre 7, le dernier.</p>
+</section>
+<section id="sec-iv-questions" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="sec-iv-questions"><span class="header-section-number">6.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Pourquoi un ordinateur a-t-il besoin d’une grille ?</li>
+<li>Pourquoi la règle est-elle juste avant les nombres ?</li>
+<li>Que veut dire « juger une règle » ?</li>
+<li>Dans la méthode de Howard, qu’est-ce qui ne baisse jamais ?</li>
+<li>Pourquoi l’erreur sur la valeur est-elle plus petite que l’erreur sur la règle ?</li>
+<li>L’ordinateur trouve deux points de repos. Que faire avant de le croire ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Il ne peut garder qu’un nombre fini de nombres.</li>
+<li>Pour choisir, on compare. Une erreur égale partout ne change pas la comparaison.</li>
+<li>Calculer ce qu’elle rapporte, si on la suit pour toujours.</li>
+<li>La valeur, dans chaque case.</li>
+<li>Près du meilleur geste, la colline est plate.</li>
+<li>Recommencer avec deux fois plus de cases.</li>
+</ol>
+</section>
+<section id="sec-iv-exercices" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="sec-iv-exercices"><span class="header-section-number">6.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="6.10.1">
+<h3 data-number="6.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">6.10.1</span> Démontrer</h3>
+<div id="exr-iv-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.1 (La même somme partout)</strong></span> Montrer que <span class="math inline">\(v\)</span> et <span class="math inline">\(v + c\)</span> donnent la même règle, pour tout nombre <span class="math inline">\(c\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(F(x, y) + \beta (v(y) + c) = F(x, y) + \beta v(y) + \beta c\)</span>. Chaque geste reçoit le même cadeau <span class="math inline">\(\beta c\)</span>. Leur ordre ne change pas.</p>
+<div id="exr-iv-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.2 (Ne pas bouger)</strong></span> Une règle dit de rester en <span class="math inline">\(x\)</span> : <span class="math inline">\(g(x) = x\)</span>. Montrer que <span class="math inline">\(V_g(x) = \frac{F(x, x)}{1 - \beta}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(V_g(x) = F(x, x) + \beta V_g(x)\)</span>. On regroupe.</p>
+<div id="exr-iv-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.3 (Compter le travail)</strong></span> La grille a <span class="math inline">\(S\)</span> cases. Combien de comparaisons pour une correction ? Et si l’état a deux dimensions, avec <span class="math inline">\(S\)</span> cases pour chacune ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(S\)</span> états, et <span class="math inline">\(S\)</span> gestes pour chacun : <span class="math inline">\(S^2\)</span>. Avec deux dimensions, il y a <span class="math inline">\(S^2\)</span> états et <span class="math inline">\(S^2\)</span> gestes : <span class="math inline">\(S^4\)</span>.</p>
+<div id="exr-iv-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.4 (Howard bat une correction)</strong></span> Soit <span class="math inline">\(h\)</span> la règle tirée de <span class="math inline">\(V_g\)</span>. Montrer que <span class="math inline">\(V_h \geq T V_g\)</span>. Pourquoi cela veut-il dire que Howard va au moins aussi vite ?</p>
+</div>
+<p><strong>Solution.</strong> Dans la preuve du <a href="#thm-iv-howard" class="quarto-xref">théorème&nbsp;<span>6.2</span></a>, la suite <span class="math inline">\(T_h^n V_g\)</span> monte vers <span class="math inline">\(V_h\)</span>, et son premier terme est <span class="math inline">\(T_h V_g = T V_g\)</span>. Un tour de Howard rapproche donc au moins autant qu’une correction.</p>
+<div id="exr-iv-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.5 (Une suite qui monte)</strong></span> On corrige à partir de <span class="math inline">\(v_0 = V_g\)</span>, la valeur d’une règle. Montrer que les corrections montent toutes vers <span class="math inline">\(V\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(T V_g \geq T_g V_g = V_g\)</span>. <span class="math inline">\(T\)</span> garde l’ordre : <span class="math inline">\(T^2 V_g \geq T V_g\)</span>, et ainsi de suite. La limite est <span class="math inline">\(V\)</span>.</p>
+<div id="exr-iv-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.6 (Plus de blé, plus de semence)</strong></span> (Da Arezki.) Montrer qu’avec plus de sacs en terre, la meilleure règle ne sème jamais moins.</p>
+</div>
+<p><strong>Solution.</strong> Soit <span class="math inline">\(x &lt; x'\)</span>, avec les récoltes <span class="math inline">\(r &lt; r'\)</span>. Supposons <span class="math inline">\(g(x) = y &gt; y' = g(x')\)</span>. Chacun préfère son geste. On additionne les deux préférences, et les valeurs de demain disparaissent : <span class="math inline">\(\ln \frac{r - y'}{r - y} \leq \ln \frac{r' - y'}{r' - y}\)</span>. Mais semer <span class="math inline">\(y\)</span> au lieu de <span class="math inline">\(y'\)</span> prive davantage le plus pauvre : <span class="math inline">\(\frac{r - y'}{r - y} = 1 + \frac{y - y'}{r - y}\)</span> <strong>baisse</strong> quand <span class="math inline">\(r\)</span> monte. C’est une contradiction.</p>
+<div id="exr-iv-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.7 (Aller deux fois plus vite)</strong></span> Comment l’exercice 6.6 permet-il d’éviter beaucoup de comparaisons ?</p>
+</div>
+<p><strong>Solution.</strong> On traite les cases dans l’ordre. Pour la case suivante, il est inutile d’essayer de semer moins que pour la précédente. On commence à chercher là où l’on s’était arrêté.</p>
+<div id="exr-iv-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.8 (Une grille plus fine)</strong></span> La grille <span class="math inline">\(H\)</span> contient toutes les cases de <span class="math inline">\(G\)</span>, et d’autres. Montrer que <span class="math inline">\(V_G \leq V_H \leq V\)</span> sur <span class="math inline">\(G\)</span>. Est-ce vrai si <span class="math inline">\(H\)</span> a plus de cases, mais ne contient pas <span class="math inline">\(G\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> Tout plan permis sur <span class="math inline">\(G\)</span> l’est sur <span class="math inline">\(H\)</span>, et tout plan sur <span class="math inline">\(H\)</span> est permis en vrai. Si <span class="math inline">\(H\)</span> ne contient pas <span class="math inline">\(G\)</span>, on ne peut plus copier les plans : l’erreur peut monter.</p>
+<div id="exr-iv-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.9 (La borne est-elle utile ?)</strong></span> Dans le <a href="#thm-iv-perte" class="quarto-xref">théorème&nbsp;<span>6.1</span></a>, on ne connaît pas <span class="math inline">\(\varepsilon = d(v_n, V)\)</span>. Le remplacer par le dernier pas, <span class="math inline">\(\eta = d(v_n, v_{n-1})\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Le chapitre 5 donne <span class="math inline">\(\varepsilon \leq \frac{\beta \eta}{1 - \beta}\)</span>. Donc la perte est au plus <span class="math inline">\(\frac{2 \beta^2 \eta}{(1 - \beta)^2}\)</span>. L’ordinateur connaît <span class="math inline">\(\eta\)</span> : il peut décider seul de s’arrêter.</p>
+</section>
+<section id="calculer" class="level3" data-number="6.10.2">
+<h3 data-number="6.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">6.10.2</span> Calculer</h3>
+<div id="exr-iv-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.10 (Rester)</strong></span> Que vaut, pour toujours, la règle « rester à <span class="math inline">\(9\)</span> sacs » ? Et « rester à <span class="math inline">\(16\)</span> » ?</p>
+</div>
+<p><strong>Solution.</strong> Il mange <span class="math inline">\(21\)</span> : <span class="math inline">\(\frac{\ln 21}{0{,}1} = 30{,}45\)</span>. Il mange <span class="math inline">\(24\)</span> : <span class="math inline">\(\frac{\ln 24}{0{,}1} = 31{,}78\)</span>.</p>
+<div id="exr-iv-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.11 (Un pas, puis rester)</strong></span> Avec <span class="math inline">\(9\)</span> sacs, on sème <span class="math inline">\(16\)</span>, puis on y reste. Que vaut cette règle ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\ln 14 + 0{,}9 \times 31{,}78 = 2{,}64 + 28{,}60 = 31{,}24\)</span>. C’est plus que rester à <span class="math inline">\(9\)</span>.</p>
+<div id="exr-iv-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.12 (Une petite erreur, longtemps)</strong></span> <span class="math inline">\(\varepsilon = 0{,}1\)</span>. Que peut-on perdre au plus, avec <span class="math inline">\(\beta = 0{,}9\)</span> ? Et avec <span class="math inline">\(\beta = 0{,}99\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{2 \times 0{,}9 \times 0{,}1}{0{,}1} = 1{,}8\)</span>. <span class="math inline">\(\frac{2 \times 0{,}99 \times 0{,}1}{0{,}01} = 19{,}8\)</span>.</p>
+<div id="exr-iv-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.13 (Le temps de l’ordinateur)</strong></span> Une grille de <span class="math inline">\(1\,000\)</span> cases, et <span class="math inline">\(230\)</span> corrections. Combien de comparaisons ? Et avec deux états de <span class="math inline">\(1\,000\)</span> cases chacun ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1\,000^2 \times 230 = 230\)</span> millions : moins d’une seconde. <span class="math inline">\(1\,000^4 \times 230 = 2{,}3 \times 10^{14}\)</span> : un million de fois plus, plusieurs jours.</p>
+<div id="exr-iv-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.14 (Howard et le camion)</strong></span> Mourad (chapitre 4, sans fin) change son camion chaque année. Juger cette règle, avec <span class="math inline">\(\beta = 0{,}9\)</span>. L’améliorer une fois.</p>
+</div>
+<p><strong>Solution.</strong> Juste avant de changer, elle coûte <span class="math inline">\(\frac{70}{0{,}1} = 700\)</span>, à un, deux ou trois ans. Garder coûterait <span class="math inline">\(20 + 630 = 650\)</span> à un an, <span class="math inline">\(40 + 630 = 670\)</span> à deux ans, <span class="math inline">\(80 + 630 = 710\)</span> à trois ans. Nouvelle règle : garder, garder, changer. C’est déjà la meilleure.</p>
+<div id="exr-iv-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.15 (Le capital qui résiste)</strong></span> Un pays investit <span class="math inline">\(42\,\%\)</span> de sa production, pour toujours. L’usure est de <span class="math inline">\(5\,\%\)</span>, la croissance de <span class="math inline">\(3{,}3\,\%\)</span>. Vers combien d’années de production va son capital ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{0{,}42}{0{,}083} = 5{,}1\)</span> ans.</p>
+<div id="exr-iv-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.16 (Un pays plus impatient)</strong></span> Dans l’exemple 6.6, prendre <span class="math inline">\(\beta = 0{,}95\)</span>. Que deviennent <span class="math inline">\(x\)</span> et la part à investir ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{1{,}033}{0{,}95} - 0{,}95 = 0{,}137\)</span>. <span class="math inline">\(x = 2{,}9\)</span> ans. La part : <span class="math inline">\(24\,\%\)</span>.</p>
+<div id="exr-iv-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.17 (La case la plus proche)</strong></span> On met <span class="math inline">\(17\)</span> cases, régulières, de <span class="math inline">\(4\)</span> à <span class="math inline">\(25\)</span> sacs. De combien une case est-elle, au plus, loin d’un nombre donné ? Comparer avec le <a href="#tbl-iv-grille" class="quarto-xref">tableau&nbsp;<span>6.4</span></a>.</p>
+</div>
+<p><strong>Solution.</strong> Le pas est <span class="math inline">\(\frac{21}{16} = 1{,}31\)</span>. On est à <span class="math inline">\(0{,}66\)</span> au plus de la case la plus proche. L’erreur sur la règle, <span class="math inline">\(0{,}90\)</span>, est un peu plus grande : l’ordinateur ne prend pas toujours la case la plus proche.</p>
+<div id="exr-iv-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.18 (Combien de règles ?)</strong></span> Quatre cases, et quatre gestes au plus pour chacune. Combien de règles, sachant qu’un geste est impossible ? Combien Howard en a-t-il jugé ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(3 \times 4 \times 4 \times 4 = 192\)</span>. Il en a jugé quatre.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="6.10.3">
+<h3 data-number="6.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">6.10.3</span> Sujets d’examen</h3>
+<div id="exr-iv-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.19 (Sujet A : le four de Yamina, suite)</strong></span> Le four du chapitre 5 est bon ou usé. Bon, il rapporte <span class="math inline">\(10\)</span>, et sera usé. Usé, on peut continuer (<span class="math inline">\(4\)</span>, et il reste usé), ou réparer (<span class="math inline">\(0\)</span>, et il sera bon). <span class="math inline">\(\beta = 0{,}9\)</span>.</p>
+<ol type="1">
+<li>Juger la règle « toujours continuer ».</li>
+<li>L’améliorer. Que fait la nouvelle règle ?</li>
+<li>Juger la nouvelle règle.</li>
+<li>Vérifier qu’elle est la meilleure.</li>
+<li>L’itération sur la valeur part de <span class="math inline">\((0, 0)\)</span>. Quelle est la règle après deux corrections ? Est-ce la bonne ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) <span class="math inline">\(u = 4 + 0{,}9 u = 40\)</span>, et <span class="math inline">\(b = 10 + 36 = 46\)</span>. (2) Réparer : <span class="math inline">\(0{,}9 \times 46 = 41{,}4\)</span>, plus que <span class="math inline">\(40\)</span>. Elle répare. (3) <span class="math inline">\(b = 10 + 0{,}81\,b = 52{,}6\)</span>, et <span class="math inline">\(u = 47{,}4\)</span>. (4) Continuer un an : <span class="math inline">\(4 + 42{,}6 = 46{,}6\)</span>, moins que <span class="math inline">\(47{,}4\)</span>. (5) Première correction : <span class="math inline">\((10, 4)\)</span>, continuer. Deuxième : continuer donne <span class="math inline">\(4 + 3{,}6 = 7{,}6\)</span>, réparer donne <span class="math inline">\(9\)</span>. Elle répare : c’est déjà la bonne règle, avec des nombres encore cinq fois trop petits.</p>
+<div id="exr-iv-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 6.20 (Sujet B : commenter quatre phrases)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>« Le programme tourne encore, donc la règle n’est pas prête. »</li>
+<li>« Avec mille cases, le résultat est exact. »</li>
+<li>« Le modèle dit <span class="math inline">\(22\,\%\)</span>. Le pays devait donc investir <span class="math inline">\(22\,\%\)</span>. »</li>
+<li>« La machine a trouvé la même règle que mon grand-père. Elle ne sert à rien. »</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) Les nombres bougent encore. La règle est peut-être fixée depuis longtemps. (2) Il est exact pour la grille. Il faut comparer avec deux mille. (3) Six calculs donnent de <span class="math inline">\(-2\)</span> à <span class="math inline">\(36\,\%\)</span>. Seul le sens résiste, à partir de 2015. (4) Elle dit <strong>pourquoi</strong> la règle est bonne, et quand elle ne l’est plus : si la patience change, ou s’il ne pleut pas.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-ACM2025" class="csl-entry" role="listitem">
+ACM. (2025). <em><span>ACM A.M. Turing Award Honors Two Researchers Who Led the Development of Cornerstone AI Technology</span></em>. Communiqué du 5 mars 2025, New York. <a href="https://www.acm.org/media-center/2025/march/turing-award-2024">https://www.acm.org/media-center/2025/march/turing-award-2024</a>
+</div>
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-Bellman1957" class="csl-entry" role="listitem">
+Bellman, R. (1957). <em><span>Dynamic Programming</span></em>. Princeton University Press.
+</div>
+<div id="ref-FMI2018Algerie" class="csl-entry" role="listitem">
+Fonds monétaire international. (2018). <em><span>Algeria: Selected Issues</span></em>. Rapport n° 18/169, Washington, juin 2018. <a href="https://www.imf.org/-/media/files/publications/cr/2018/cr18169.pdf">https://www.imf.org/-/media/files/publications/cr/2018/cr18169.pdf</a>
+</div>
+<div id="ref-Howard1960" class="csl-entry" role="listitem">
+Howard, R. A. (1960). <em><span>Dynamic Programming and Markov Processes</span></em>. MIT Press.
+</div>
+<div id="ref-ORMS2026Howard" class="csl-entry" role="listitem">
+OR/MS Today. (2026). <em><span>Engineering Good Decisions: Reflections on the Life and Work of Ronald A. Howard</span></em>. INFORMS, 6 mars 2026. <a href="https://doi.org/10.1287/orms.2026.01.02">https://doi.org/10.1287/orms.2026.01.02</a>
+</div>
+<div id="ref-PutermanShin1978" class="csl-entry" role="listitem">
+Puterman, M. L., et Shin, M. C. (1978). <span>Modified Policy Iteration Algorithms for Discounted Markov Decision Problems</span>. <em>Management Science</em>, <em>24</em>(11), 1127‑1137. <a href="https://doi.org/10.1287/mnsc.24.11.1127">https://doi.org/10.1287/mnsc.24.11.1127</a>
+</div>
+<div id="ref-StanfordHoward2024" class="csl-entry" role="listitem">
+Stanford Engineering. (2024). <em><span>Ronald Howard, seminal figure in the field of decision analysis, has died</span></em>. Université Stanford. <a href="https://engineering.stanford.edu/news/ronald-howard-seminal-figure-field-decision-analysis-and-its-ethical-application-and-mentor">https://engineering.stanford.edu/news/ronald-howard-seminal-figure-field-decision-analysis-and-its-ethical-application-and-mentor</a>
+</div>
+<div id="ref-SuttonBarto2018" class="csl-entry" role="listitem">
+Sutton, R. S., et Barto, A. G. (2018). <em><span>Reinforcement Learning: An Introduction</span></em> (2ᵉ éd.). MIT Press.
+</div>
+<div id="ref-Tesauro1995" class="csl-entry" role="listitem">
+Tesauro, G. (1995). <span>Temporal Difference Learning and TD-Gammon</span>. <em>Communications of the ACM</em>, <em>38</em>(3), 58‑68. <a href="https://doi.org/10.1145/203330.203343">https://doi.org/10.1145/203330.203343</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

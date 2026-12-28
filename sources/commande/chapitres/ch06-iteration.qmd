@@ -1,0 +1,879 @@
+# Itération sur la valeur {#sec-iv}
+
+::: {.epigraphe}
+« Une machine ne comprend pas. Mais elle recommence, et elle ne se lasse pas. »
+
+Formulation de l'auteur
+:::
+
+## Le problème : quelqu'un qui ne se fatigue pas {#ouverture-iv .unnumbered}
+
+Lila pose son crayon. Amine ouvre son ordinateur. « Dis-moi ce que tu cherches. »
+
+« Combien de blé Da Arezki doit garder pour semer. »
+
+« Combien de sacs a-t-il ? » « Quatre. Ou neuf. Ou douze et demi. »
+
+« Alors il me faut toute une **courbe**, dit Amine. Il y a trop de points. »
+
+« Combien peux-tu en prendre ? » « Commençons par quatre. »
+
+Il tape. Une seconde. L'écran donne une règle.
+
+« C'est la bonne ? » demande Lila. « Les nombres bougent encore », dit Amine. « Mais la règle, elle, ne bouge plus. »
+
+> **Comment un ordinateur trouve-t-il une bonne règle ?**
+
+La réponse courte : il écrit n'importe quoi dans un petit nombre de cases, et il corrige. La règle devient juste **bien avant** les nombres. On peut même aller plus vite : juger une règle, puis l'améliorer, et recommencer. Il reste une question honnête : que perd-on à ne regarder que quelques cases ? À la fin, on demande à l'ordinateur combien l'Algérie devait investir, chaque année, de 2000 à 2019.
+
+::: {.enonce titre="Le fil rouge"}
+**Le blé.** Avec $k$ sacs semés, Da Arezki récolte $10 \sqrt k$ sacs. Il en sème $k'$, et mange le reste. Le plaisir est $\ln c$, et $\beta = 0{,}9$.
+
+**Quatre cases.** On ne sème que $4$, $9$, $16$ ou $25$ sacs. Les récoltes sont $20$, $30$, $40$ et $50$.
+
+Ces nombres sont **fictifs**. La @sec-iv-algerie emploie ceux de l'Algérie.
+:::
+
+**Ce que l'on sait déjà.** Le chapitre 4 a trouvé la réponse exacte, avec un logarithme : semer $45\,\%$ de la récolte. On pourra donc **noter** l'ordinateur.
+
+**Les moyens du chapitre.** Le théorème de Banach (chapitre 5), et des additions.
+
+**Statut des résultats.** Deux théorèmes et trois propositions, tous démontrés.
+
+La @fig-iv-carte donne le plan.
+
+::: {#fig-iv-carte}
+
+```{=latex}
+\begin{tikzpicture}[node distance=7mm and 5mm, font=\small]
+  \node[boite=bleuA, text width=24mm] (a) {\faTable\\[2pt]
+        \textbf{\ref*{sec-iv-cases} Les cases}\\ corriger\\ une table};
+  \node[boite=orangeA, text width=24mm, right=of a] (b) {\faFlagCheckered\\[2pt]
+        \textbf{\ref*{sec-iv-regle} La règle}\\ elle arrive\\ la première};
+  \node[boite=rougeA, text width=24mm, right=of b] (c) {\faBalanceScale\\[2pt]
+        \textbf{\ref*{sec-iv-perte} La perte}\\ s'arrêter\\ trop tôt};
+  \node[boite=vertA, text width=24mm, right=of c] (d) {\faSync\\[2pt]
+        \textbf{\ref*{sec-iv-howard} Howard}\\ juger,\\ améliorer};
+  \node[boite=violetA, text width=24mm, below=of d] (e) {\faTh\\[2pt]
+        \textbf{\ref*{sec-iv-grille} La grille}\\ entre\\ les cases};
+  \node[boite=orA, text width=24mm, below=of c] (f) {\faChartLine\\[2pt]
+        \textbf{\ref*{sec-iv-algerie} L'Algérie}\\ combien\\ investir};
+  \node[boite=grisA, text width=24mm, below=of b] (g) {\faLaptopCode\\[2pt]
+        \textbf{\ref*{sec-iv-code} Vérifier}\\ R, puis Python};
+  \node[boite=tealA, text width=24mm, below=of a] (h) {\faPen\\[2pt]
+        \textbf{\ref*{sec-iv-exercices} Exercices}\\ vingt, corrigés};
+  \draw[fleche] (a) -- (b); \draw[fleche] (b) -- (c); \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e); \draw[fleche] (e) -- (f); \draw[fleche] (f) -- (g);
+  \draw[fleche] (g) -- (h);
+\end{tikzpicture}
+```
+
+Carte du chapitre. De quatre sacs de blé aux machines de l'Algérie.
+
+:::
+
+::: {.reperes}
+
+::: {.jalon an="1957" lieu="Santa Monica"}
+Bellman propose de corriger une devinette jusqu'à ce qu'elle ne bouge plus [@Bellman1957].
+:::
+
+::: {.jalon an="1960" lieu="Cambridge"}
+Ronald Howard corrige la **règle**, et non les nombres. Il lui faut très peu de tours [@Howard1960].
+:::
+
+::: {.jalon an="1978" lieu="Vancouver"}
+Martin Puterman et Moon Shin mélangent les deux méthodes. C'est ce que font encore beaucoup de programmes [@PutermanShin1978].
+:::
+
+::: {.jalon an="1995" lieu="New York"}
+Gerald Tesauro raconte comment un programme a appris le backgammon, en jouant contre lui-même [@Tesauro1995].
+:::
+
+::: {.jalon an="2025" lieu="New York"}
+Andrew Barto et Richard Sutton reçoivent le prix Turing. Leurs machines apprennent une règle à partir de récompenses [@ACM2025].
+:::
+
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Une table à corriger {#sec-iv-cases}
+
+### Quatre cases
+
+Une courbe a une infinité de points. Un ordinateur a des cases. On choisit donc quelques valeurs de l'état : une **grille**. Ici, $4$, $9$, $16$ et $25$ sacs.
+
+D'abord, le plaisir de chaque geste. Avec $4$ sacs en terre, Da Arezki récolte $20$. S'il sème $9$, il mange $11$ : plaisir $\ln 11 = 2{,}40$. S'il veut semer $25$, c'est impossible.
+
+| Sacs en terre | Récolte | Semer $4$ | Semer $9$ | Semer $16$ | Semer $25$ |
+|:----------------|:-------:|:-------:|:-------:|:-------:|:-------:|
+| $4$ | $20$ | $2{,}77$ | $2{,}40$ | $1{,}39$ | impossible |
+| $9$ | $30$ | $3{,}26$ | $3{,}04$ | $2{,}64$ | $1{,}61$ |
+| $16$ | $40$ | $3{,}58$ | $3{,}43$ | $3{,}18$ | $2{,}71$ |
+| $25$ | $50$ | $3{,}83$ | $3{,}71$ | $3{,}53$ | $3{,}22$ |
+
+: Le plaisir de l'année, pour chaque geste possible {#tbl-iv-plaisir tbl-colwidths="[21,15,16,16,16,16]"}
+
+Puis on corrige, comme au chapitre 5. On part de $0$ partout. À chaque tour, dans chaque ligne, on ajoute $0{,}9$ fois la valeur de la case d'arrivée, et l'on garde le plus grand. Cela s'appelle l'**itération sur la valeur**.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-iv-table}
+## Deux corrections à la main
+
+(Le fil rouge.) Corriger deux fois la devinette $(0, 0, 0, 0)$. Écrire à chaque fois la règle : combien semer ?
+:::
+
+**Résolution.** Premier tour : demain ne vaut rien, on sème le moins possible. On trouve $(2{,}77 ;\ 3{,}26 ;\ 3{,}58 ;\ 3{,}83)$, et la règle « semer $4$ », partout.
+
+Deuxième tour, avec $25$ sacs en terre. Semer $4$ : $3{,}83 + 0{,}9 \times 2{,}77 = 6{,}32$. Semer $9$ : $3{,}71 + 0{,}9 \times 3{,}26 = 6{,}65$. Semer $16$ : $3{,}53 + 0{,}9 \times 3{,}58 = 6{,}75$. Semer $25$ : $3{,}22 + 0{,}9 \times 3{,}83 = 6{,}67$. On sème $16$.
+
+L'ordinateur continue seul.
+
+| Correction | Valeur de $4$ sacs | $4$ sacs : semer | $9$ sacs : semer | $16$ sacs : semer | $25$ sacs : semer |
+|:-------------|:--------:|:--------:|:--------:|:--------:|:--------:|
+| $1$ | $2{,}8$ | $4$ | $4$ | $4$ | $4$ |
+| $2$ | $5{,}3$ | $9$ | $9$ | $16$ | $16$ |
+| $3$ | $7{,}8$ | $9$ | $9$ | $16$ | $25$ |
+| $4$ | $10{,}0$ | $9$ | $16$ | $16$ | $25$ |
+| $20$ | $26{,}7$ | $9$ | $16$ | $16$ | $25$ |
+| $50$ | $30{,}4$ | $9$ | $16$ | $16$ | $25$ |
+| à la fin | $30{,}5$ | $9$ | $16$ | $16$ | $25$ |
+
+: Les nombres et la règle, tour après tour {#tbl-iv-tours tbl-colwidths="[15,17,17,17,17,17]"}
+
+**Résultat.** La règle ne bouge plus après la **quatrième** correction. La valeur, elle, n'est alors qu'au tiers du chemin.
+
+::: {.interpretation}
+**Pourquoi la règle va plus vite.** Pour choisir, on **compare** des cases. Si tous les nombres sont trop petits de la même somme, la comparaison ne change pas (exercice 6.1). L'erreur qui reste après quelques tours est presque la même partout. Elle gêne le comptable. Elle ne gêne pas celui qui décide.
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## La règle arrive la première {#sec-iv-regle}
+
+### Un nombre fini de tours
+
+Pour une devinette $v$, la règle **tirée de** $v$ choisit, dans chaque case $x$, un geste $y$ qui rend $F(x, y) + \beta v(y)$ le plus grand.
+
+Avec un nombre fini de cases, il existe un plus petit écart $\delta$ entre le meilleur geste et le premier qui ne l'est pas, si l'on compte avec la **vraie** valeur $V$. Tant que les nombres se trompent de moins que cet écart, on ne confond pas.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-iv-finie}
+## La règle est juste avant la fin
+
+On a un nombre fini d'états et de gestes. Soit $\delta > 0$ le plus petit écart, dans une case, entre le meilleur geste et un geste moins bon. (Si tous les gestes se valent partout, il n'y a rien à prouver.) Si $2 \beta\,d(v, V) < \delta$, la règle tirée de $v$ ne choisit que de meilleurs gestes. C'est donc vrai après un nombre **fini** de corrections.
+:::
+
+::: {.proof}
+**Une case.** Soit $y^*$ un meilleur geste en $x$, et $y$ un moins bon. On note $e = d(v, V)$. Avec $v$ au lieu de $V$, le geste $y$ gagne au plus $\beta e$, et $y^*$ perd au plus $\beta e$. Avec $V$, l'avance de $y^*$ est au moins $\delta$. Avec $v$, elle est donc au moins $\delta - 2 \beta e$, qui est positif. On ne choisit pas $y$.
+
+**Le temps.** D'après le théorème de Banach, $d(v_n, V) \leq \beta^n d(v_0, V)$ : cette distance finit par passer sous $\frac{\delta}{2\beta}$, et y reste.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-iv-delta}
+## Un théorème prudent
+
+Pour le blé, le plus petit écart est $\delta = 0{,}060$, avec $25$ sacs : semer $25$ vaut $32{,}19$, et semer $16$ vaut $32{,}13$. À partir de quelle correction le théorème est-il sûr de la règle ?
+:::
+
+**Résolution.** Il faut $d(v_n, V) < \frac{0{,}060}{1{,}8} = 0{,}033$. On part de $0$, donc d'une distance de $32{,}19$. $0{,}9^n \times 32{,}19 < 0{,}033$ demande $n = 66$.
+
+**Résultat.** Le théorème promet la bonne règle à la $66$ᵉ correction. Elle était là à la **quatrième**. Une preuve protège contre le pire cas. Le pire cas arrive rarement. Mais sans la preuve, on ne saurait pas que l'on peut s'arrêter.
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Que perd-on à s'arrêter ? {#sec-iv-perte}
+
+### Suivre une règle un peu fausse
+
+Souvent, les états sont si nombreux que l'on s'arrête avant d'être sûr. On suit alors, pour toujours, une règle tirée de nombres un peu faux. Combien cela coûte-t-il ?
+
+On note $V_g$ ce que rapporte la règle $g$ si on la suit **sans jamais en changer**.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#thm-iv-perte}
+## Le prix d'une erreur
+
+Soit $v$ une devinette à distance $\varepsilon$ de la vraie valeur $V$, et $g$ la règle tirée de $v$. Alors, partout,
+$$0 \leq V - V_g \leq \frac{2 \beta \varepsilon}{1 - \beta} .$$
+:::
+
+::: {.proof}
+**La règle a sa propre correction.** On note $T_g$ la correction où l'on suit $g$ au lieu de chercher le plus grand : $(T_g w)(x) = F(x, g(x)) + \beta\,w(g(x))$. C'est une contraction, et son point fixe est $V_g$. Comme $g$ est tirée de $v$, on a $T_g v = Tv$.
+
+**Un détour.** $d(V, V_g) \leq d(TV, Tv) + d(T_g v, T_g V_g) \leq \beta \varepsilon + \beta\,d(v, V_g)$. Et $d(v, V_g) \leq \varepsilon + d(V, V_g)$. Donc $(1 - \beta)\,d(V, V_g) \leq 2 \beta \varepsilon$.
+
+**Le signe.** Aucune règle ne fait mieux que $V$.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-iv-perte}
+## Cent corrections, et l'on s'arrête
+
+L'ordinateur s'arrête à la centième correction du blé. Que peut perdre Da Arezki, au pire, en suivant la règle trouvée ?
+:::
+
+**Résolution.** L'erreur est au plus $0{,}9^{100} \times 32{,}19 = 0{,}00086$. La perte est au plus $\frac{1{,}8}{0{,}1} \times 0{,}00086 = 0{,}015$. Une perte $L$ en plaisir total équivaut à $(1 - \beta) L = 0{,}0015$ en plaisir par an, donc à $0{,}15\,\%$ de chaque repas.
+
+**Résultat.** Au pire, un grain et demi sur mille. En vrai, il ne perd rien : la règle est exacte. Remarquez le $1 - \beta$ au dénominateur. Plus on est patient, plus une petite erreur coûte cher, parce qu'on la répète plus longtemps.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Juger, puis améliorer {#sec-iv-howard}
+
+### L'idée de Howard
+
+L'itération sur la valeur corrige des nombres. Mais nous cherchons une **règle**. Howard propose de corriger la règle.
+
+1. On prend une règle, même mauvaise.
+2. On la **juge** : que rapporte-t-elle, si on la suit pour toujours ?
+3. On l'**améliore** : dans chaque case, on cherche le meilleur geste d'aujourd'hui, en comptant demain avec cette valeur.
+4. On recommence. Si rien ne s'améliore, on a fini.
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#prp-iv-juger}
+## Juger une règle
+
+On a un nombre fini d'états. La valeur $V_g$ d'une règle $g$ est la seule solution des équations
+$$V_g(x) = F\bigl( x, g(x) \bigr) + \beta\,V_g\bigl( g(x) \bigr) ,$$
+une par état. Il n'y a plus rien à maximiser.
+:::
+
+::: {.proof}
+Suivre $g$ depuis $x$, c'est gagner $F(x, g(x))$, puis suivre $g$ depuis $g(x)$ : $V_g$ vérifie les équations. Et $T_g$ est une contraction, car deux devinettes à distance $d$ donnent des corrections à distance au plus $\beta d$. Le point fixe est donc seul.
+:::
+
+
+```{=latex}
+\needspace{13\baselineskip}
+```
+
+::: {#thm-iv-howard}
+## La méthode de Howard
+
+On a un nombre fini d'états et de gestes. Soit $g$ une règle, et $h$ la règle tirée de $V_g$. Alors $V_h \geq V_g$ partout. Si $V_h = V_g$, la règle $g$ est la meilleure. La méthode s'arrête donc après un nombre fini de tours, sur une meilleure règle.
+:::
+
+::: {.proof}
+**On ne perd jamais.** Chercher le plus grand fait au moins aussi bien que suivre $g$ : $T_h V_g = T V_g \geq T_g V_g = V_g$. On applique $T_h$ encore et encore. Il garde l'ordre, donc chaque tour monte : $V_g \leq T_h V_g \leq T_h^2 V_g \leq \cdots$. Cette suite tend vers $V_h$. Donc $V_h \geq V_g$.
+
+**Si rien ne bouge, c'est fini.** Si $V_h = V_g$, alors $T V_g = T_h V_g = T_h V_h = V_h = V_g$. La valeur $V_g$ est un point fixe de $T$. Il n'y en a qu'un : $V_g = V$.
+
+**On s'arrête.** Tant que l'on n'a pas fini, la valeur monte strictement quelque part. On ne retombe donc jamais sur une ancienne règle. Or il n'y a qu'un nombre fini de règles.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-iv-howard}
+## Trois tours
+
+(Le fil rouge.) Partir de la pire habitude : « semer $4$, toujours ». La juger. L'améliorer.
+:::
+
+**Résolution.** **Juger.** Avec $4$ sacs, il mange $16$ chaque année, pour toujours : $V_g(4) = \frac{\ln 16}{0{,}1} = 27{,}73$. Avec $25$ sacs, il mange $46$ une fois, puis il en a $4$ : $3{,}83 + 0{,}9 \times 27{,}73 = 28{,}78$.
+
+**Améliorer.** Avec $25$ sacs : semer $16$ vaut $3{,}53 + 0{,}9 \times 28{,}54 = 29{,}21$, plus que les autres gestes. On recommence.
+
+| Tour | Règle | Valeur de $4$ | Valeur de $9$ | Valeur de $16$ | Valeur de $25$ |
+|:------|:------------------|:------:|:------:|:------:|:------:|
+| $0$ | $4$, $4$, $4$, $4$ | $27{,}73$ | $28{,}21$ | $28{,}54$ | $28{,}78$ |
+| $1$ | $9$, $9$, $16$, $16$ | $29{,}80$ | $30{,}45$ | $31{,}78$ | $32{,}13$ |
+| $2$ | $16$, $16$, $16$, $25$ | $29{,}99$ | $31{,}24$ | $31{,}78$ | $32{,}19$ |
+| $3$ | $9$, $16$, $16$, $25$ | $30{,}52$ | $31{,}24$ | $31{,}78$ | $32{,}19$ |
+
+: Howard, sur le blé de Da Arezki {#tbl-iv-howard tbl-colwidths="[10,26,16,16,16,16]"}
+
+**Résultat.** Trois améliorations, et un dernier tour pour voir que rien ne bouge. Les nombres sont alors **exacts**, et non approchés. L'itération sur la valeur aurait demandé une centaine de corrections pour avoir seulement trois décimales. Regardez aussi le tour $2$ : avec $4$ sacs, la règle est allée trop loin, à $16$. Elle est revenue à $9$ ensuite. La règle peut hésiter. La valeur, elle, monte toujours.
+
+::: {.portrait nom="Ronald Howard" dates="1934–2024" lieux="Brooklyn, Cambridge, Stanford" initiales="RH" image="images/portraits/howard.jpg" index="Howard, Ronald"}
+**Le même quartier.** Il naît à Brooklyn, comme Bellman, quatorze ans plus tard. Ses parents viennent d'Irlande du Nord. Enfant, il emprunte jusqu'à six livres par semaine à la bibliothèque.
+
+**Des devoirs trop faciles.** Au MIT, il trouve les exercices de probabilités trop simples. Il propose au professeur d'en écrire lui-même. Le professeur accepte.
+
+**Une thèse, une méthode.** En 1958, sa thèse contient l'idée de ce chapitre : juger une règle, puis l'améliorer. Bellman dira que, de toutes ces méthodes, la sienne est la plus importante.
+
+**Décider bien.** À Stanford, à partir de 1965, il fonde l'analyse de la décision. Il enseigne aussi l'éthique aux ingénieurs.
+
+::: {.plusloin}
+Voir @Howard1960, @ORMS2026Howard et @StanfordHoward2024.
+:::
+:::
+
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Entre les cases {#sec-iv-grille}
+
+### Noter l'ordinateur
+
+Quatre cases, c'est peu. La vraie règle, celle du chapitre 4, dit de semer $9$, $13{,}5$, $18$ et $22{,}5$ sacs. L'ordinateur a répondu $9$, $16$, $16$ et $25$ : les cases les plus proches, à peu près. Que perd-on ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#prp-iv-grille}
+## Le prix d'une grille
+
+On impose que l'état de demain soit toujours une case de la grille $G$. Soit $V$ la vraie valeur, et $V_G$ celle que trouve l'ordinateur. On suppose que se limiter à la grille, **une seule fois**, coûte au plus $\varepsilon$ : pour chaque case $x$, il existe une case $y$ telle que $F(x, y) + \beta V(y) \geq V(x) - \varepsilon$. Alors, sur la grille,
+$$0 \leq V - V_G \leq \frac{\varepsilon}{1 - \beta} .$$
+:::
+
+::: {.proof}
+**L'ordinateur ne fait pas mieux.** Tous ses plans étaient déjà permis. Donc $V_G \leq V$.
+
+**Il ne perd pas beaucoup.** Soit $e$ le plus grand des $V - V_G$, sur la grille. Avec le $y$ de l'hypothèse, $V(x) - \varepsilon \leq F(x, y) + \beta V(y) \leq F(x, y) + \beta V_G(y) + \beta e \leq V_G(x) + \beta e$. Donc $e \leq \varepsilon + \beta e$.
+:::
+
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-iv-grille}
+## Deux fois plus de cases
+
+On met de plus en plus de cases, de $4$ à $25$ sacs. On note la **pire** erreur, par rapport à la réponse exacte. Que gagne-t-on ?
+:::
+
+**Résolution.** L'ordinateur donne ceci.
+
+| Nombre de cases | $5$ | $9$ | $17$ | $33$ | $65$ | $129$ |
+|:------------------------------|-----:|-----:|-----:|-----:|-----:|-----:|
+| Erreur sur la règle, en sacs | $2{,}75$ | $1{,}54$ | $0{,}90$ | $0{,}41$ | $0{,}18$ | $0{,}09$ |
+| Erreur sur la valeur | $0{,}0190$ | $0{,}0062$ | $0{,}0035$ | $0{,}0012$ | $0{,}0003$ | $0{,}0001$ |
+| Comparaisons par tour | $25$ | $81$ | $289$ | $1\,089$ | $4\,225$ | $16\,641$ |
+
+: Le prix de la précision {#tbl-iv-grille tbl-colwidths="[34,11,11,11,11,11,11]"}
+
+**Résultat.** Quand on double les cases, l'erreur sur la règle est divisée par deux, environ. L'erreur sur la **valeur** baisse bien plus vite : par quatre, en moyenne. C'est une bonne nouvelle. Près du sommet, une colline est plate. Se tromper un peu de geste coûte très peu. Mais le travail, lui, est multiplié par quatre à chaque fois.
+
+::: {.critique titre="Les repos que la grille invente"}
+**Un piège.** Dans nos cases, on reste à $25$ sacs, ou à $16$. Le vrai champ va vers $20{,}25$.
+
+**Ce qui se passe.** Pour descendre de $25$ vers $20$, il faut un petit pas. La grille n'en a pas. L'ordinateur préfère ne pas bouger. Il voit deux repos au lieu d'un.
+
+**Pourquoi c'est grave.** On pourrait en tirer une théorie : « Il y a des pays pauvres pour toujours. » Elle parlerait de la grille, et non du monde.
+
+**Que faire ?** Recommencer avec deux fois plus de cases.
+:::
+
+::: {.vivante titre="La machine que l'on récompense"}
+**Sans mode d'emploi.** Howard connaît tout : ce que rapporte chaque geste, et où il mène. Un robot, un joueur ou un programme ne le savent pas. Ils **essaient**, et reçoivent une récompense.
+
+**La même danse.** Barto et Sutton ont montré, à partir des années 1980, que l'on peut garder l'idée. Une partie du programme juge la règle actuelle, à partir de ce qu'elle rapporte. Une autre l'améliore. Puis on recommence [@SuttonBarto2018].
+
+**Loin du blé.** Cela a servi pour le backgammon, puis pour le go. Aujourd'hui, on s'en sert pour régler les grands modèles de langage. En mars 2025, le prix Turing récompense les deux chercheurs [@ACM2025].
+
+**Ce qui manque.** Le @thm-iv-howard demande un nombre fini de cases, et un jugement exact. Un réseau de neurones juge **à peu près**. La valeur peut alors baisser d'un tour à l'autre. Trouver quand la danse arrive au bout est encore une question ouverte.
+
+::: {.plusloin}
+Voir @SuttonBarto2018 et @ACM2025.
+:::
+:::
+
+::: {.attention titre="Trois erreurs à éviter"}
+**« Il faut attendre que les nombres ne bougent plus. »** Si l'on veut une règle, non. Elle est prête bien avant.
+
+**« Plus de cases, c'est toujours mieux. »** Le travail grandit comme le carré, avec un seul état. Avec deux états, comme la puissance quatre.
+
+**« L'ordinateur l'a trouvé, donc c'est vrai. »** Il a résolu la grille. Pas le problème.
+:::
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Application : combien investir ? {#sec-iv-algerie}
+
+### Un pays comme un champ
+
+Un pays ressemble au champ de Da Arezki. Il produit avec ses machines, ses routes et ses usines : son **capital** $K$. Il mange une partie de sa production. Il investit le reste. La seule différence : une route ne disparaît pas en un an. Elle s'use de $5\,\%$.
+
+Personne ne publie le capital de l'Algérie. On le construit, comme dans *Macroéconomie 3* : on part de trois ans de production en 1974, on ajoute l'investissement chaque année, et l'on retire l'usure. On obtient, en années de production :
+
+| Au début de | 2000 | 2005 | 2010 | 2015 | 2019 |
+|:------------------------------------|----:|----:|----:|----:|----:|
+| Capital, en années de production | $3{,}8$ | $3{,}2$ | $3{,}4$ | $3{,}9$ | $4{,}4$ |
+| Le pays investit, en % de la production | $23$ | $26$ | $36$ | $43$ | $42$ |
+| La règle dit | $27$ | $31$ | $30$ | $26$ | $22$ |
+
+: L'investissement de l'Algérie, et la règle calculée par l'ordinateur. PIB et investissement : @WDI2026. Calculs de l'auteur {#tbl-iv-algerie tbl-colwidths="[45,11,11,11,11,11]"}
+
+La troisième ligne vient d'une équation de Bellman. L'état est le capital $k$, mesuré par travailleur efficace. La production est $k^\alpha$. Tout grandit de $3{,}3\,\%$ par an, comme la production du pays de 2000 à 2019. L'équation est
+$$V(k) = \max_{k'} \bigl\{ \ln \bigl( k^\alpha + 0{,}95\,k - 1{,}033\,k' \bigr) + \beta\,V(k') \bigr\} ,$$
+avec $\alpha = 0{,}4$ et $\beta = 0{,}97$. L'ordinateur la résout avec $1\,500$ cases, et la méthode de Howard, en une vingtaine de tours.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-iv-repos}
+## Où la règle conduit-elle ?
+
+À la longue, la règle garde le capital constant, en années de production. On admet qu'elle vérifie alors $\frac{1{,}033}{0{,}97} = 0{,}95 + \frac{0{,}4}{x}$, où $x$ est le capital en années de production. (C'est l'équation d'Euler.) Trouver $x$, puis la part à investir.
+:::
+
+**Résolution.** $\frac{1{,}033}{0{,}97} - 0{,}95 = 0{,}115$. Donc $x = \frac{0{,}4}{0{,}115} = 3{,}5$ ans. Pour garder $x$ constant, il faut remplacer l'usure et suivre la croissance : $(0{,}05 + 0{,}033) \times 3{,}5 = 29\,\%$ de la production.
+
+**Résultat.** Au début des années 2000, le pays investit **moins** que ne le dit la règle, et son capital baisse, en années de production. À partir de 2008, c'est l'inverse. En 2019, il a plus de quatre ans de production en capital, et il investit encore $42\,\%$. La règle dit $22$.
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {#fig-iv-algerie fig-pos="H"}
+
+```{=latex}
+\begin{tikzpicture}[x=0.56cm, y=0.105cm, font=\small]
+  \draw[axe] (0,0) -- (20.6,0); \draw[axe] (0,0) -- (0,52) node[right, xshift=1mm] {part de la production investie, en \%}; \foreach \y in {10,20,30,40} {\draw[grisA!30] (0,\y) -- (20,\y); \node[left] at (0,\y) {$\y$};} \foreach \x/\a in {0/2000,5/2005,10/2010,15/2015,19/2019} {\draw (\x+.5,0) -- (\x+.5,-1); \node[below] at (\x+.5,-1) {\a};}
+  \draw[orangeA, line width=1.9pt] plot coordinates {(.5,23.2) (1.5,24.0) (2.5,24.7) (3.5,24.3) (4.5,25.3) (5.5,25.9) (6.5,26.9) (7.5,28.7) (8.5,31.4) (9.5,35.0) (10.5,36.1) (11.5,35.7) (12.5,38.0) (13.5,40.3) (14.5,42.0) (15.5,42.8) (16.5,42.4) (17.5,42.4) (18.5,42.7) (19.5,42.1)};
+  \draw[bleuA, line width=1.9pt] plot coordinates {(.5,26.6) (1.5,27.1) (2.5,28.3) (3.5,29.6) (4.5,30.2) (5.5,30.8) (6.5,30.8) (7.5,30.9) (8.5,30.5) (9.5,29.5) (10.5,29.6) (11.5,28.5) (12.5,28.0) (13.5,27.2) (14.5,26.5) (15.5,25.8) (16.5,25.4) (17.5,24.2) (18.5,22.9) (19.5,21.7)};
+  \node[orangeA!85!black, anchor=east] at (13.2,42.5) {ce que le pays investit}; \node[bleuA, anchor=west] at (12.2,20.5) {ce que dit la règle};
+\end{tikzpicture}
+```
+
+Deux courbes qui se croisent vers 2008. Sources : celles du @tbl-iv-algerie.
+
+:::
+
+### Et si l'on change les nombres ?
+
+Une seule règle ne prouve rien. On change la part du capital $\alpha$, et la patience $\beta$. On redemande la règle pour 2010, 2015 et 2019.
+
+```{=latex}
+\needspace{12\baselineskip}
+```
+
+::: {#exm-iv-variantes}
+## Six ordinateurs
+
+Voici six calculs. Le pays a investi $36\,\%$ en 2010, $43\,\%$ en 2015 et $42\,\%$ en 2019. Que peut-on dire de sûr ?
+:::
+
+| Part du capital, patience | Règle en 2010 | Règle en 2015 | Règle en 2019 |
+|:----------------------------------------|:-------:|:-------:|:-------:|
+| $\alpha = 1/3$, $\beta = 0{,}95$ | $9$ | $4$ | $-2$ |
+| $\alpha = 1/3$, $\beta = 0{,}97$ | $20$ | $16$ | $11$ |
+| $\alpha = 0{,}4$, $\beta = 0{,}95$ | $19$ | $15$ | $10$ |
+| $\alpha = 0{,}4$, $\beta = 0{,}97$ | $30$ | $26$ | $22$ |
+| $\alpha = 0{,}5$, $\beta = 0{,}95$ | $32$ | $29$ | $23$ |
+| $\alpha = 0{,}5$, $\beta = 0{,}97$ | $42$ | $39$ | $36$ |
+
+: La part à investir, en % de la production, selon les hypothèses. Calculs de l'auteur {#tbl-iv-variantes tbl-colwidths="[46,18,18,18]"}
+
+**Résolution.** Le niveau change beaucoup : de $-2$ à $36\,\%$ en 2019. (Un nombre négatif veut dire : vendre des machines.) Pour 2010, les six ne sont pas d'accord entre eux. Pour 2015 et 2019, **toutes** disent moins que ce que le pays a fait.
+
+**Résultat.** Deux choses résistent. La règle baisse de 2010 à 2019, quand le capital monte. Et à partir de 2015, aucune des six ne demande autant d'investissement. Le chiffre exact, lui, ne résiste pas : il ne faut pas le citer.
+
+::: {.donnees titre="Trop de machines, ou trop peu d'effet ?"}
+**Ce que l'on voit.** De 2010 à 2019, le pays investit autour de $40\,\%$ de sa production. Celle-ci grandit de $2{,}5\,\%$ par an. Le capital grandit deux fois plus vite.
+
+**Une première lecture.** Le pays a trop investi. Il aurait pu manger davantage, ou garder ses dollars.
+
+**Une seconde lecture.** Il a **mal compté**. Une route payée deux fois son prix entre deux fois dans notre capital. Le FMI jugeait en 2018 l'efficacité de l'investissement public plutôt faible [@FMI2018Algerie]. Le vrai capital serait alors plus petit, et la règle dirait d'investir plus, mais mieux.
+
+**Le modèle ne sait pas choisir.** Il lit un nombre, le capital. Il ne voit pas ce qu'il y a dedans.
+:::
+
+**Prudence.** Le modèle suppose un pays fermé, sans pétrole. Or une partie de l'investissement était payée par les ventes de gaz et de pétrole. Transformer un trésor du sous-sol en routes peut être une bonne idée (chapitre 3), même quand cette règle dit « moins ». Le capital de départ et l'usure sont des hypothèses. Les séries s'arrêtent en 2019.
+
+```{=latex}
+\needspace{22\baselineskip}
+```
+
+## Vérifier en R, puis en Python {#sec-iv-code}
+
+Le premier code corrige la table de quatre cases, puis fait les tours de Howard. Le deuxième double les cases et note l'erreur. Le troisième calcule la règle pour l'Algérie.
+
+### En R
+
+```{r}
+#| label: iv-howard-r
+k <- c(4, 9, 16, 25); b <- 0.9
+gain <- outer(10 * sqrt(k), k, function(r, s) log(pmax(r - s, 1e-300)))
+regle <- function(v) max.col(gain + b * rep(v, each = 4), "first")
+v <- rep(0, 4)                              # l'itération sur la valeur
+for (n in 1:50) {
+  g <- regle(v); v <- apply(gain + b * rep(v, each = 4), 1, max)
+  if (n %in% c(1:4, 50)) cat(n, ":", k[g], "| valeur", round(v, 1), "\n") }
+g <- rep(1, 4)                              # Howard : juger, améliorer
+repeat {
+  V <- solve(diag(4) - b * diag(4)[g, ], gain[cbind(1:4, g)])
+  cat("règle", k[g], "| valeur", round(V, 2), "\n")
+  h <- regle(V); if (all(h == g)) break; g <- h }
+```
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+```{r}
+#| label: iv-grille-r
+a <- 0.5 / 0.55; B <- (log(5.5) + 0.9 * a * log(4.5)) / 0.1   # chapitre 4
+for (S in c(5, 9, 17, 33, 65, 129)) {
+  x <- seq(4, 25, length.out = S)
+  G <- outer(10 * sqrt(x), x, function(r, s) log(pmax(r - s, 1e-300)))
+  v <- rep(0, S)
+  for (n in 1:300) { Q <- G + 0.9 * rep(v, each = S); v <- apply(Q, 1, max) }
+  erreur_regle <- max(abs(x[max.col(Q, "first")] - 4.5 * sqrt(x)))
+  cat(S, "règle", round(erreur_regle, 2),
+      " valeur", round(max(abs(v - a * log(x) - B)), 4), "\n") }
+```
+
+```{=latex}
+\needspace{24\baselineskip}
+```
+
+### En Python
+
+```{python}
+#| label: iv-algerie-python
+import csv
+import numpy as np
+A = {int(r["annee"]): (float(r["pib"]), float(r["investissement"])) for r in
+     csv.DictReader(open("../code/algerie_pib_investissement_1974_2019.csv"))}
+K, X = 3 * A[1974][0], {}       # X : le capital, en années de production
+for t in range(1974, 2020):
+    X[t] = K / A[t][0]; K = 0.95 * K + A[t][1]
+
+def regle(alpha, beta, cases=1500):
+    k = np.linspace(1.5 ** (1/(1-alpha)), 6.5 ** (1/(1-alpha)), cases)
+    y = k ** alpha
+    c = (y + 0.95 * k)[:, None] - 1.033 * k
+    gain = np.where(c > 0, np.log(np.maximum(c, 1e-12)), -1e10)
+    v, g, tours = np.zeros(cases), None, 0
+    while True:
+        h = (gain + beta * v).argmax(axis=1); tours += 1    # améliorer
+        if g is not None and (h == g).all(): break
+        g = h
+        for _ in range(500):                                # juger
+            v = gain[np.arange(cases), g] + beta * v[g]
+    return k / y, 100 * (1.033 * k[g] - 0.95 * k) / y, tours
+
+for alpha, beta in ((.4, .97), (1/3, .95), (.5, .97)):
+    x, part, tours = regle(alpha, beta)
+    print(round(alpha, 2), beta, "tours :", tours)
+    for t in (2000, 2005, 2010, 2015, 2019):
+        print(" ", t, "capital", round(X[t], 1), "| investi",
+              round(100 * A[t][1] / A[t][0]), "| règle",
+              round(np.interp(X[t], x, part)))
+```
+
+**Lecture.** Le premier code montre la règle figée dès le quatrième tour, et les trois améliorations de Howard. Le deuxième redonne le @tbl-iv-grille. Le troisième juge une règle en la suivant cinq cents fois, au lieu de résoudre les équations : c'est l'idée de Puterman et Shin.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+## Synthèse {#sec-iv-synthese}
+
+| Question | Résultat | Condition | Référence |
+|:-------------------------|:-----------------------------|:--------------------|:---------------|
+| Quand la règle est-elle juste ? | après un nombre fini de tours | états en nombre fini | @prp-iv-finie |
+| Et si l'on s'arrête avant ? | on perd au plus $\frac{2\beta\varepsilon}{1 - \beta}$ | $\varepsilon$ connu | @thm-iv-perte |
+| Que vaut une règle ? | des équations ordinaires | états en nombre fini | @prp-iv-juger |
+| Comment l'améliorer ? | sans jamais baisser | un jugement exact | @thm-iv-howard |
+| Et entre les cases ? | on perd au plus $\frac{\varepsilon}{1 - \beta}$ | demain sur la grille | @prp-iv-grille |
+
+: Les résultats du chapitre et leurs conditions {#tbl-iv-synthese tbl-colwidths="[27,30,25,18]"}
+
+```{=latex}
+\needspace{15\baselineskip}
+```
+
+::: {.retenir titre="À retenir du chapitre"}
+- L'ordinateur remplace une courbe par des cases. Puis il corrige.
+- La règle devient juste bien avant les nombres.
+- Howard juge une règle, l'améliore, et recommence. Très peu de tours suffisent.
+- Une grille grossière invente des points de repos. On double les cases pour vérifier.
+- Se tromper un peu de geste coûte très peu. Se tromper pour toujours coûte plus.
+- En Algérie, les six calculs disent d'investir moins qu'on ne l'a fait, à partir de 2015. Aucun ne dit combien.
+:::
+
+**Retour au problème.** Da Arezki regarde l'écran. « Il dit quoi, ton appareil ? »
+
+« Quarante-cinq pour cent », dit Amine.
+
+« Mon grand-père disait : la moitié, moins un sac. »
+
+Lila compte sur ses doigts. Vingt sacs. La moitié, moins un : neuf. Elle ne dit rien.
+
+« Mais ton appareil, demande Da Arezki, il a mis la pluie ? »
+
+Silence. Amine regarde Lila. Lila regarde Walid.
+
+« Avec quatre sacs, reprend le vieux, je récolte vingt. Oui. S'il **pleut**. »
+
+Walid sourit. Il sort une pièce de sa poche, et la fait tourner sur la table.
+
+**Ce qui n'est pas établi.** Tout, ici, est connu d'avance : la récolte, les prix, la croissance. On n'a pas dit que la méthode de Howard est toujours rapide : on sait seulement qu'elle finit. Et avec plusieurs états, la malédiction du chapitre 4 est toujours là. La pluie sera le chapitre 7, le dernier.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Questions de compréhension {#sec-iv-questions}
+
+1. Pourquoi un ordinateur a-t-il besoin d'une grille ?
+2. Pourquoi la règle est-elle juste avant les nombres ?
+3. Que veut dire « juger une règle » ?
+4. Dans la méthode de Howard, qu'est-ce qui ne baisse jamais ?
+5. Pourquoi l'erreur sur la valeur est-elle plus petite que l'erreur sur la règle ?
+6. L'ordinateur trouve deux points de repos. Que faire avant de le croire ?
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+**Réponses.**
+
+1. Il ne peut garder qu'un nombre fini de nombres.
+2. Pour choisir, on compare. Une erreur égale partout ne change pas la comparaison.
+3. Calculer ce qu'elle rapporte, si on la suit pour toujours.
+4. La valeur, dans chaque case.
+5. Près du meilleur geste, la colline est plate.
+6. Recommencer avec deux fois plus de cases.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+## Exercices corrigés {#sec-iv-exercices}
+
+Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d'examen terminent le chapitre.
+
+### Démontrer
+
+::: {#exr-iv-t1}
+## La même somme partout
+
+Montrer que $v$ et $v + c$ donnent la même règle, pour tout nombre $c$.
+:::
+
+**Solution.** $F(x, y) + \beta (v(y) + c) = F(x, y) + \beta v(y) + \beta c$. Chaque geste reçoit le même cadeau $\beta c$. Leur ordre ne change pas.
+
+::: {#exr-iv-t2}
+## Ne pas bouger
+
+Une règle dit de rester en $x$ : $g(x) = x$. Montrer que $V_g(x) = \frac{F(x, x)}{1 - \beta}$.
+:::
+
+**Solution.** $V_g(x) = F(x, x) + \beta V_g(x)$. On regroupe.
+
+::: {#exr-iv-t3}
+## Compter le travail
+
+La grille a $S$ cases. Combien de comparaisons pour une correction ? Et si l'état a deux dimensions, avec $S$ cases pour chacune ?
+:::
+
+**Solution.** $S$ états, et $S$ gestes pour chacun : $S^2$. Avec deux dimensions, il y a $S^2$ états et $S^2$ gestes : $S^4$.
+
+::: {#exr-iv-t4}
+## Howard bat une correction
+
+Soit $h$ la règle tirée de $V_g$. Montrer que $V_h \geq T V_g$. Pourquoi cela veut-il dire que Howard va au moins aussi vite ?
+:::
+
+**Solution.** Dans la preuve du @thm-iv-howard, la suite $T_h^n V_g$ monte vers $V_h$, et son premier terme est $T_h V_g = T V_g$. Un tour de Howard rapproche donc au moins autant qu'une correction.
+
+::: {#exr-iv-t5}
+## Une suite qui monte
+
+On corrige à partir de $v_0 = V_g$, la valeur d'une règle. Montrer que les corrections montent toutes vers $V$.
+:::
+
+**Solution.** $T V_g \geq T_g V_g = V_g$. $T$ garde l'ordre : $T^2 V_g \geq T V_g$, et ainsi de suite. La limite est $V$.
+
+::: {#exr-iv-t6}
+## Plus de blé, plus de semence
+
+(Da Arezki.) Montrer qu'avec plus de sacs en terre, la meilleure règle ne sème jamais moins.
+:::
+
+**Solution.** Soit $x < x'$, avec les récoltes $r < r'$. Supposons $g(x) = y > y' = g(x')$. Chacun préfère son geste. On additionne les deux préférences, et les valeurs de demain disparaissent : $\ln \frac{r - y'}{r - y} \leq \ln \frac{r' - y'}{r' - y}$. Mais semer $y$ au lieu de $y'$ prive davantage le plus pauvre : $\frac{r - y'}{r - y} = 1 + \frac{y - y'}{r - y}$ **baisse** quand $r$ monte. C'est une contradiction.
+
+::: {#exr-iv-t7}
+## Aller deux fois plus vite
+
+Comment l'exercice 6.6 permet-il d'éviter beaucoup de comparaisons ?
+:::
+
+**Solution.** On traite les cases dans l'ordre. Pour la case suivante, il est inutile d'essayer de semer moins que pour la précédente. On commence à chercher là où l'on s'était arrêté.
+
+::: {#exr-iv-t8}
+## Une grille plus fine
+
+La grille $H$ contient toutes les cases de $G$, et d'autres. Montrer que $V_G \leq V_H \leq V$ sur $G$. Est-ce vrai si $H$ a plus de cases, mais ne contient pas $G$ ?
+:::
+
+**Solution.** Tout plan permis sur $G$ l'est sur $H$, et tout plan sur $H$ est permis en vrai. Si $H$ ne contient pas $G$, on ne peut plus copier les plans : l'erreur peut monter.
+
+
+```{=latex}
+\needspace{11\baselineskip}
+```
+
+::: {#exr-iv-t9}
+## La borne est-elle utile ?
+
+Dans le @thm-iv-perte, on ne connaît pas $\varepsilon = d(v_n, V)$. Le remplacer par le dernier pas, $\eta = d(v_n, v_{n-1})$.
+:::
+
+**Solution.** Le chapitre 5 donne $\varepsilon \leq \frac{\beta \eta}{1 - \beta}$. Donc la perte est au plus $\frac{2 \beta^2 \eta}{(1 - \beta)^2}$. L'ordinateur connaît $\eta$ : il peut décider seul de s'arrêter.
+
+```{=latex}
+\needspace{7\baselineskip}
+```
+
+### Calculer
+
+::: {#exr-iv-n1}
+## Rester
+
+Que vaut, pour toujours, la règle « rester à $9$ sacs » ? Et « rester à $16$ » ?
+:::
+
+**Solution.** Il mange $21$ : $\frac{\ln 21}{0{,}1} = 30{,}45$. Il mange $24$ : $\frac{\ln 24}{0{,}1} = 31{,}78$.
+
+::: {#exr-iv-n2}
+## Un pas, puis rester
+
+Avec $9$ sacs, on sème $16$, puis on y reste. Que vaut cette règle ?
+:::
+
+**Solution.** $\ln 14 + 0{,}9 \times 31{,}78 = 2{,}64 + 28{,}60 = 31{,}24$. C'est plus que rester à $9$.
+
+::: {#exr-iv-n3}
+## Une petite erreur, longtemps
+
+$\varepsilon = 0{,}1$. Que peut-on perdre au plus, avec $\beta = 0{,}9$ ? Et avec $\beta = 0{,}99$ ?
+:::
+
+**Solution.** $\frac{2 \times 0{,}9 \times 0{,}1}{0{,}1} = 1{,}8$. $\frac{2 \times 0{,}99 \times 0{,}1}{0{,}01} = 19{,}8$.
+
+::: {#exr-iv-n4}
+## Le temps de l'ordinateur
+
+Une grille de $1\,000$ cases, et $230$ corrections. Combien de comparaisons ? Et avec deux états de $1\,000$ cases chacun ?
+:::
+
+**Solution.** $1\,000^2 \times 230 = 230$ millions : moins d'une seconde. $1\,000^4 \times 230 = 2{,}3 \times 10^{14}$ : un million de fois plus, plusieurs jours.
+
+::: {#exr-iv-n5}
+## Howard et le camion
+
+Mourad (chapitre 4, sans fin) change son camion chaque année. Juger cette règle, avec $\beta = 0{,}9$. L'améliorer une fois.
+:::
+
+**Solution.** Juste avant de changer, elle coûte $\frac{70}{0{,}1} = 700$, à un, deux ou trois ans. Garder coûterait $20 + 630 = 650$ à un an, $40 + 630 = 670$ à deux ans, $80 + 630 = 710$ à trois ans. Nouvelle règle : garder, garder, changer. C'est déjà la meilleure.
+
+::: {#exr-iv-n6}
+## Le capital qui résiste
+
+Un pays investit $42\,\%$ de sa production, pour toujours. L'usure est de $5\,\%$, la croissance de $3{,}3\,\%$. Vers combien d'années de production va son capital ?
+:::
+
+**Solution.** $\frac{0{,}42}{0{,}083} = 5{,}1$ ans.
+
+::: {#exr-iv-n7}
+## Un pays plus impatient
+
+Dans l'exemple 6.6, prendre $\beta = 0{,}95$. Que deviennent $x$ et la part à investir ?
+:::
+
+**Solution.** $\frac{1{,}033}{0{,}95} - 0{,}95 = 0{,}137$. $x = 2{,}9$ ans. La part : $24\,\%$.
+
+
+```{=latex}
+\needspace{8\baselineskip}
+```
+
+::: {#exr-iv-n8}
+## La case la plus proche
+
+On met $17$ cases, régulières, de $4$ à $25$ sacs. De combien une case est-elle, au plus, loin d'un nombre donné ? Comparer avec le @tbl-iv-grille.
+:::
+
+**Solution.** Le pas est $\frac{21}{16} = 1{,}31$. On est à $0{,}66$ au plus de la case la plus proche. L'erreur sur la règle, $0{,}90$, est un peu plus grande : l'ordinateur ne prend pas toujours la case la plus proche.
+
+::: {#exr-iv-n9}
+## Combien de règles ?
+
+Quatre cases, et quatre gestes au plus pour chacune. Combien de règles, sachant qu'un geste est impossible ? Combien Howard en a-t-il jugé ?
+:::
+
+**Solution.** $3 \times 4 \times 4 \times 4 = 192$. Il en a jugé quatre.
+
+```{=latex}
+\needspace{18\baselineskip}
+```
+
+### Sujets d'examen
+
+::: {#exr-iv-s1}
+## Sujet A : le four de Yamina, suite
+
+Le four du chapitre 5 est bon ou usé. Bon, il rapporte $10$, et sera usé. Usé, on peut continuer ($4$, et il reste usé), ou réparer ($0$, et il sera bon). $\beta = 0{,}9$.
+
+1. Juger la règle « toujours continuer ».
+2. L'améliorer. Que fait la nouvelle règle ?
+3. Juger la nouvelle règle.
+4. Vérifier qu'elle est la meilleure.
+5. L'itération sur la valeur part de $(0, 0)$. Quelle est la règle après deux corrections ? Est-ce la bonne ?
+:::
+
+**Solution.** (1) $u = 4 + 0{,}9 u = 40$, et $b = 10 + 36 = 46$. (2) Réparer : $0{,}9 \times 46 = 41{,}4$, plus que $40$. Elle répare. (3) $b = 10 + 0{,}81\,b = 52{,}6$, et $u = 47{,}4$. (4) Continuer un an : $4 + 42{,}6 = 46{,}6$, moins que $47{,}4$. (5) Première correction : $(10, 4)$, continuer. Deuxième : continuer donne $4 + 3{,}6 = 7{,}6$, réparer donne $9$. Elle répare : c'est déjà la bonne règle, avec des nombres encore cinq fois trop petits.
+
+```{=latex}
+\needspace{14\baselineskip}
+```
+
+::: {#exr-iv-s2}
+## Sujet B : commenter quatre phrases
+
+1. « Le programme tourne encore, donc la règle n'est pas prête. »
+2. « Avec mille cases, le résultat est exact. »
+3. « Le modèle dit $22\,\%$. Le pays devait donc investir $22\,\%$. »
+4. « La machine a trouvé la même règle que mon grand-père. Elle ne sert à rien. »
+:::
+
+**Solution.** (1) Les nombres bougent encore. La règle est peut-être fixée depuis longtemps. (2) Il est exact pour la grille. Il faut comparer avec deux mille. (3) Six calculs donnent de $-2$ à $36\,\%$. Seul le sens résiste, à partir de 2015. (4) Elle dit **pourquoi** la règle est bonne, et quand elle ne l'est plus : si la patience change, ou s'il ne pleut pas.
