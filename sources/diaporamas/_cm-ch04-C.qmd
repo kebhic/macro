@@ -1,0 +1,345 @@
+## {.plain}
+
+```{=latex}
+\couverture{.8}{L'équation de Bellman, exposé 3 sur 3}
+```
+
+## Le prix est une pente
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} $V$ est concave, et $F$ est dérivable. Le meilleur geste $y$ reste permis quand $x$ bouge un peu. Alors \[\dep{V'(x) = \frac{\partial F}{\partial x}(x, y)}\]}
+```
+
+
+:::
+::: {.column width="48%"}
+
+\cle{La preuve.} On garde le geste $y$, et l'on bouge $x$. On gagne $W(x) = F(x, y) + \beta V(y)$.
+
+
+\onslide<2->
+
+$W$ est \cle{sous} $V$, et le touche en un point.
+
+
+\onslide<3->
+
+En ce point, $V$ a une tangente au-dessus d'elle. Elle est aussi au-dessus de $W$.
+
+
+\onslide<4->
+
+Or $W$ n'a qu'une seule tangente. C'est donc la pente des \cle{deux}. $\blacksquare$
+:::
+::::
+
+## Un sac de plus
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Da Arezki a 4 sacs en terre. Il récolte 20, et mange 11.
+
+
+\onslide<2->
+
+Un sac de plus donne 2,5 sacs de récolte :
+
+
+```{=latex}
+\formule{V'(4) = \frac{2{,}5}{11} = \dep{0{,}227}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+C'est le \cle{prix} du chapitre 2.
+
+
+\onslide<4->
+
+Et si l'on dérive aussi par rapport au geste, on retrouve l'équation d'\cle{Euler}, du chapitre 1.
+
+
+```{=latex}
+\resultat{Trois chapitres, un seul \textbf{nombre}.}
+```
+
+:::
+::::
+
+## Quand la table explose
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Karim vend dix produits. De chacun, il a entre 0 et 99 boîtes.
+
+
+\onslide<2->
+
+Combien d'états ?
+
+
+```{=latex}
+\formule{100^{10} = 10^{20}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Un milliard de cases par seconde : plus de \cle{trois mille ans}, pour une seule ligne.
+
+
+\onslide<4->
+
+Bellman appelait cela la \cle{malédiction de la dimension}.
+
+
+```{=latex}
+\resultat{Il faut alors \textbf{deviner} la valeur, au lieu de la calculer.}
+```
+
+:::
+::::
+
+## Du garage au jeu de go
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+\cle{Madison, 1987.} Harold Zurcher change les moteurs des bus. John Rust le regarde : dix ans, 104 bus.
+
+
+\onslide<2->
+
+Quels coûts rendraient ses décisions bonnes ? Rust les cherche avec l'équation de Bellman.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+\cle{Séoul, 2016.} Un programme gagne au go. Il a appris ce que \cle{vaut} une position.
+
+
+\onslide<4->
+
+Mitsuru Igami montre que c'est le même geste.
+
+```{=latex}
+\onslide<4->{\legende{Rust, 1987 ; Igami, 2020.}}
+```
+
+
+```{=latex}
+\resultat{Rust voulait comprendre. Le programme veut \textbf{gagner}.}
+```
+
+:::
+::::
+
+## Une règle pour les dollars
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le plan du chapitre 1 disait : 56,5 milliards par an, de 2014 à 2021. L'Algérie ne l'a pas suivi.
+
+
+\onslide<2->
+
+Un plan manqué ne sert plus. Une \cle{règle}, si.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+$R$ : les réserves. On veut en garder 46,1 à la fin de 2021.
+
+
+```{=latex}
+\formule{\dep{\frac{(R - 46{,}1) + \text{ventes à venir}}{\text{années qui restent}}}}
+```
+
+
+
+\onslide<4->
+
+En 2016 : $\frac{144{,}7 - 46{,}1 + 205{,}5}{6} =$ \cle{50,7}.
+
+
+```{=latex}
+\resultat{Le pays en a dépensé \textbf{60,3}.}
+```
+
+:::
+::::
+
+## Six années au-dessus
+
+```{=latex}
+\centering\vspace{0mm}
+\begin{tikzpicture}[x=11mm,y=.5mm]
+  \foreach \y in {20,40,60,80} {\draw[encre,opacity=.15] (0,\y)--(8.2,\y); \node[et,left] at (0,\y) {\y};} \draw[encre] (0,0)--(8.2,0);
+  \foreach \k/\a/\d in {0/2014/78.0,1/2015/69.6,2/2016/60.3,3/2017/51.5,4/2018/59.2,5/2019/52.8,6/2020/38.2,7/2021/42.1} {\fill[encre,opacity=.28] ({\k+.25},0) rectangle ({\k+.85},\d); \node[et,below] at ({\k+.55},0) {\a};}
+  \node[etg,right] at (.95,75) {ce que le pays a dépensé};
+  \onslide<2->{\draw[eau,line width=2.8pt] plot coordinates {(.55,56.5) (1.55,53.4) (2.55,50.7) (3.55,48.8) (4.55,48.1) (5.55,44.4) (6.55,40.2) (7.55,42.1)}; \node[etg,eau,right] at (7.9,47) {la règle};}
+\end{tikzpicture}\\[1mm]
+\legende{Milliards de dollars par an. Banque mondiale, 2026 ; bulletins de la PME ; calculs de l'auteur.}
+```
+
+## Le ministre qui ne sait rien
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+La règle triche : elle connaît l'avenir.
+
+
+\onslide<2->
+
+Un ministre honnête croit que les ventes de l'année dureront. En 2014 :
+
+
+```{=latex}
+\formule{62{,}9 + \frac{148{,}7}{8} = \dep{81{,}5}}
+```
+
+
+
+\onslide<3->
+
+C'est encore plus que le pays : 78.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<4->
+
+En 2015, il voit les ventes tomber. Il coupe d'un \cle{tiers}. Le pays, d'un \cle{dixième}.
+
+
+\onslide<5->
+
+Si les écarts font souffrir, son chemin vaut 52,7 milliards par an. Le vrai : 50.
+
+
+```{=latex}
+\resultat{Il ne savait rien. Mais il \textbf{regardait}.}
+```
+
+:::
+::::
+
+## Ce que la règle oublie
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Couper d'un tiers en un an, ce sont des chantiers arrêtés et des usines sans pièces.
+
+
+\onslide<2->
+
+Et « garder 46,1 » n'était l'objectif de personne. Nous l'avons lu dans l'avenir.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+« Dépensé » veut dire ici : ventes de biens, plus baisse des réserves.
+
+
+\onslide<4->
+
+Reste une idée : refaire le calcul \cle{chaque année}, à partir de l'état réel.
+
+
+```{=latex}
+\resultat{La règle ne dit jamais « trop tard ». Elle dit : « voilà ce qui \textbf{reste} ».}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+```{=latex}
+\vspace*{-3.5mm}
+```
+
+R donne la règle, puis la réalité. Python suit le ministre.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+A <- read.csv(
+  "algerie_dollars_2013_2025.csv")
+R <- A$reserves; X <- A$exportations
+for (i in 2:9) { n <- 10 - i
+  r <- (R[i-1] - R[9] + sum(X[i:9]))/n
+  d <- X[i] + R[i-1] - R[i]
+  cat(2012 + i, round(c(r, d), 1),
+      "\n") }
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+from numpy import genfromtxt
+_, X, R = genfromtxt(
+  "algerie_dollars_2013_2025.csv",
+  delimiter=",", skip_header=1)[:9].T
+s = R[0]
+for i in range(1, 9):
+    d = X[i] + (s - R[8]) / (9 - i)
+    s += X[i] - d
+    print(2013 + i, round(d, 1))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{En 2015 : \textbf{53,4} pour la règle, \textbf{53,3} pour le ministre, et \textbf{69,6} pour le pays.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- La pente de la valeur est le prix des chapitres 2 et 3.
+- La table grandit très vite avec le nombre d'états.
+- Une règle se refait chaque année, à partir de l'état réel.
+
+« Et si personne ne devine ? » dit Lila. « Écris n'importe quoi, dit Walid. Et \textbf{corrige}. » C'est le chapitre 5.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Il reste 42,2 milliards. On veut en garder 20 dans cinq ans. Combien puiser par an ? Et si l'on puise 10 la première année ?
+\onslide<2->{\par\ruban{Réponse}
+$\frac{22{,}2}{5} = \textbf{4,4}$ milliards. Puis $\frac{12{,}2}{4} = \textbf{3,05}$ par an.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Commande optimale et programmation dynamique}, chapitre 4.}}
+```
+:::
+::::

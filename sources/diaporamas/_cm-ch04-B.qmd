@@ -1,0 +1,358 @@
+## {.plain}
+
+```{=latex}
+\couverture{.6}{L'équation de Bellman, exposé 2 sur 3}
+```
+
+## Mourad ne s’arrête plus
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Il n'y a plus de dernière année. Par où commencer ?
+
+
+\onslide<2->
+
+Mais on gagne autre chose. Avec cent ans devant soi, ou quatre-vingt-dix-neuf, la situation est \cle{la même}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+La valeur ne dépend plus de la date. Elle ne dépend que de l'\cle{état}.
+
+
+\onslide<4->
+
+Un gain de l'an prochain compte pour $\beta$, entre 0 et 1.
+
+
+```{=latex}
+\resultat{On cherche une seule fonction : \textbf{$V(x)$}.}
+```
+
+:::
+::::
+
+## L’équation de Bellman
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} $V(x)$ est le plus grand gain possible en partant de $x$. S'il est fini, et si toutes les sommes ont une limite : \[\dep{V(x) = \sup_y \left\{ F(x, y) + \beta\,V(y) \right\}}\]}
+```
+
+
+:::
+::: {.column width="48%"}
+
+\cle{La preuve.} On coupe la somme après le premier pas.
+
+
+\onslide<2->
+
+\cle{Pas plus.} La suite vaut au plus $V(y)$. Aucun plan ne dépasse donc la droite.
+
+
+\onslide<3->
+
+\cle{Pas moins.} On va en $y$, puis on suit un plan qui donne $V(y)$, à un rien près. On gagne la droite, à un rien près. $\blacksquare$
+
+
+\onslide<4->
+
+La même fonction est des \cle{deux} côtés.
+:::
+::::
+
+## Un bon plan reste bon
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Un plan est le meilleur, en partant de $x_0$. Il passe par $x_1$.
+
+
+\onslide<2->
+
+Alors sa suite est la meilleure, en partant de $x_1$.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+\cle{Pourquoi ?} Sinon, on changerait la suite. Le premier pas ne bouge pas, et le total monte. C'est impossible.
+
+
+```{=latex}
+\resultat{Quel que soit le premier geste, les suivants forment un \textbf{bon plan} pour la situation où il nous met.}
+```
+
+:::
+::::
+
+## Quand c’est faux
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Da Arezki a 600, pour trois ans. Il compte 1 pour aujourd'hui, et $\frac{1}{2}$ pour \cle{chacune} des années suivantes.
+
+
+\onslide<2->
+
+Il prévoit :
+
+
+```{=latex}
+\formule{300 \quad 150 \quad 150}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Un an plus tard, il lui reste 300. Il refait son calcul :
+
+
+```{=latex}
+\formule{\dep{200} \quad \dep{100}}
+```
+
+
+
+\onslide<4->
+
+Il ne suit plus son plan.
+
+
+```{=latex}
+\resultat{Le principe demande de compter le temps \textbf{régulièrement}.}
+```
+
+:::
+::::
+
+## Deviner, puis vérifier
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} Une fonction $v$ vérifie l'équation, avec la règle $g$. Le long de cette règle, $\beta^T v(x_T) \to 0$. Pour les autres plans de somme finie, $\limsup \beta^T v(x_T) \geq 0$. Alors \[\dep{v = V}\] et la règle $g$ est la meilleure.}
+```
+
+
+:::
+::: {.column width="48%"}
+
+\cle{La preuve.} Pour tout plan, on remplace $v$ pas à pas :
+
+
+```{=latex}
+\formule{v(x_0) \geq \sum_{t<T} \beta^t F_t + \beta^T v(x_T)}
+```
+
+
+
+\onslide<2->
+
+Très loin, la somme est le gain du plan. Il est donc \cle{au plus} $v(x_0)$.
+
+
+\onslide<3->
+
+Avec la règle $g$, c'est une \cle{égalité}. Personne ne fait mieux. $\blacksquare$
+:::
+::::
+
+## Le camion sans fin
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Un ami devine : « garde trois ans, puis change ». Avec $\beta = 0{,}9$ :
+
+
+```{=latex}
+\formule{c = 120{,}4 + 0{,}729\,c = \dep{444{,}3}}
+```
+
+
+
+\onslide<2->
+
+Trois ans : 444,3. Deux ans : 439,9. Un an : 415,9. Neuf : 384,3.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+On teste l'\cle{autre} geste.
+
+
+\onslide<4->
+
+Changer à deux ans : 444,3, plus que 439,9.
+
+
+\onslide<5->
+
+Garder à trois ans : 480 au moins, plus que 444,3.
+
+
+```{=latex}
+\resultat{L'ami avait \textbf{raison}. Quatre nombres ont suffi.}
+```
+
+:::
+::::
+
+## Le blé de Da Arezki
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Avec $k$ sacs semés, il récolte $10 \sqrt{k}$ sacs. Il a \cle{quatre} sacs en terre.
+
+
+\onslide<2->
+
+Une part se mange. L'autre retourne en terre.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Il cherche une fonction. Il devine :
+
+
+```{=latex}
+\formule{v(k) = a \ln k + b}
+```
+
+
+
+\onslide<4->
+
+Le plaisir est un logarithme. La récolte est une puissance. Cela a des chances de marcher.
+
+
+```{=latex}
+\resultat{Combien garder pour \textbf{semer} ?}
+```
+
+:::
+::::
+
+## Une part fixe
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} On récolte $A k^\alpha$, et le plaisir est $\ln c$. Alors $V = a \ln k + b$, avec $a = \frac{\alpha}{1 - \alpha\beta}$, et l'on sème \[\dep{k' = \alpha\beta \; A k^\alpha}\]}
+```
+
+
+
+\onslide<2->
+
+Ici : $0{,}5 \times 0{,}9 =$ \cle{45 \%}. Il récolte 20, il sème 9, il mange 11.
+
+:::
+::: {.column width="48%"}
+
+\cle{La preuve.} On cherche le plus grand de $\ln(A k^\alpha - y) + \beta a \ln y$.
+
+
+\onslide<3->
+
+La dérivée est nulle quand $y = \frac{\beta a}{1 + \beta a}\,A k^\alpha$. C'est la part $\alpha\beta$.
+
+
+\onslide<4->
+
+On remplace : le terme en $\ln k$ vaut $\alpha\,(1 + \beta a) = a$.
+
+
+\onslide<5->
+
+Très loin, le champ se stabilise : $\beta^T v(k_T) \to 0$. Un plan qui laisse le champ mourir trop vite a une somme de $-\infty$. $\blacksquare$
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+```{=latex}
+\vspace*{-3.5mm}
+```
+
+On vérifie l'équation du camion, puis on cherche la part à semer.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+e <- c(10, 20, 40, 80)
+v <- c(384.3, 415.9, 439.9, 444.3)
+garder  <- e + .9 * c(v[-1], 444.3)
+changer <- 70 + .9 * v[2]
+round(pmin(garder, changer), 1)
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+from math import log, sqrt
+def plaisir(part, k=4, s=0):
+    for t in range(300):
+        r = 10 * sqrt(k)
+        s += .9**t * log((1-part) * r)
+        k = part * r
+    return s
+P = [i / 100 for i in range(1, 100)]
+print(max(P, key=plaisir))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{R redonne les quatre nombres. Python trouve \textbf{0,45}, sans connaître la formule.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- On coupe le problème en deux : aujourd'hui, et tout le reste.
+- La même fonction est des deux côtés.
+- Si l'on devine bien, vérifier suffit.
+
+Et si l'état est un nombre de dollars ? C'est le dernier exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Une terre plus pauvre : $6\sqrt{k}$ sacs, et $\beta = 0{,}8$. Quelle part semer ? Vers quoi va le champ ?
+\onslide<2->{\par\ruban{Réponse}
+$0{,}5 \times 0{,}8 = \textbf{40}\,\%$. Et $k = 2{,}4\sqrt{k}$ donne $k = 2{,}4^2 = \textbf{5,76}$ sacs.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Commande optimale et programmation dynamique}, chapitre 4.}}
+```
+:::
+::::

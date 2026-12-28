@@ -1,0 +1,384 @@
+## {.plain}
+
+```{=latex}
+\couverture{.45}{L'équation de Bellman, exposé 1 sur 3}
+```
+
+## Garder, ou changer ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Mourad a un vieux camion. Il s'arrête dans \cle{cinq ans}.
+
+
+\onslide<2->
+
+« Change-le chaque année », dit le neveu.
+
+
+\onslide<3->
+
+« Garde-le jusqu'au bout », dit Karim.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<4->
+
+Un camion neuf coûte 60. Une année de route coûte :
+
+
+```{=latex}
+\formule{\text{neuf : } 10 \quad \text{1 an : } 20 \quad \text{2 ans : } 40}
+```
+
+
+
+\onslide<5->
+
+Trois ans : 80. Puis 40 de plus chaque année.
+
+
+```{=latex}
+\resultat{Son camion a \textbf{deux ans}. Que faire ?}
+```
+
+:::
+::::
+
+## Trop de plans
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Chaque année, deux choix : je garde, ou je change.
+
+
+\onslide<2->
+
+Cinq années :
+
+
+```{=latex}
+\formule{2^5 = \dep{32} \text{ plans}}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Vingt années :
+
+
+```{=latex}
+\formule{2^{20} = \dep{1\,048\,576} \text{ plans}}
+```
+
+
+
+\onslide<4->
+
+Lila pose son crayon.
+
+
+```{=latex}
+\resultat{« Et si tu choisissais seulement \textbf{aujourd'hui} ? » dit Walid.}
+```
+
+:::
+::::
+
+## La dernière année
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Commençons par la \cle{fin}. Après la cinquième année, il n'y a plus rien.
+
+
+\onslide<2->
+
+Garder coûte la panne. Changer coûte $60 + 10 = 70$.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Neuf, un an, deux ans : 10, 20, 40. Il \cle{garde}.
+
+
+\onslide<4->
+
+Trois ans : 80 contre 70. Il \cle{change}.
+
+
+```{=latex}
+\resultat{C'est l'année la plus \textbf{facile}.}
+```
+
+:::
+::::
+
+## L’année d’avant
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Quatrième année. Le camion a deux ans.
+
+
+\onslide<2->
+
+\cle{Garder} : 40 cette année. L'an prochain, il aura trois ans : 70.
+
+
+```{=latex}
+\formule{40 + 70 = 110}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+\cle{Changer} : 70 cette année. L'an prochain, il aura un an : 20.
+
+
+```{=latex}
+\formule{70 + 20 = \dep{90}}
+```
+
+
+
+\onslide<4->
+
+Il change.
+
+
+```{=latex}
+\resultat{On a seulement lu ce que vaut \textbf{demain}.}
+```
+
+:::
+::::
+
+## Reculer pas à pas
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} On gagne $F_t(x, y)$ en passant de $x$ à $y$. À la fin, on gagne $V_{N+1}$. On pose, en reculant : \[\dep{V_t(x) = \max_y \left\{ F_t(x, y) + V_{t+1}(y) \right\}}\] Alors $V_t(x)$ est le plus grand gain possible, en partant de $x$ à la date $t$.}
+```
+
+
+:::
+::: {.column width="48%"}
+
+\cle{La preuve.} C'est vrai à la fin. Supposons-le vrai demain.
+
+
+\onslide<2->
+
+Un plan va en $y$, puis continue. La suite donne au plus $V_{t+1}(y)$.
+
+
+\onslide<3->
+
+Donc il gagne \cle{au plus} $V_t(x)$.
+
+
+\onslide<4->
+
+Et l'on gagne \cle{exactement} $V_t(x)$, avec le meilleur $y$, puis la meilleure suite. $\blacksquare$
+
+
+\onslide<5->
+
+Un coût est un gain négatif.
+:::
+::::
+
+## La table de Mourad
+
+```{=latex}
+\vspace*{-3.5mm}
+```
+
+Ce que coûte la suite. En gras : il change. Une étoile : égalité.
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{18}\selectfont\begin{tabular}{@{}lcccc@{}}\toprule
+\textbf{Il reste} & \textbf{Neuf} & \textbf{Un an} & \textbf{Deux ans} & \textbf{Trois ans}\\ \midrule
+1 année & 10 & 20 & 40 & \textbf{70}\\
+2 années & 30 & 60 & \textbf{90} & \textbf{90}\\
+3 années & 70 & 110 & 130\,* & \textbf{130}\\
+4 années & 120 & 150 & 170 & \textbf{180}\\
+5 années & 160 & 190 & \dep{220}\,* & \textbf{220}\\ \bottomrule
+\end{tabular}\par}
+```
+
+
+
+\onslide<2->
+
+
+```{=latex}
+\resultat{Mourad paiera \textbf{220}. Vingt cases ont suffi, au lieu de 32 plans.}
+```
+
+
+## Trois façons de rouler
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le neveu change chaque année :
+
+
+```{=latex}
+\formule{5 \times 70 = 350}
+```
+
+
+
+\onslide<2->
+
+Karim garde toujours :
+
+
+```{=latex}
+\formule{40 + 80 + 120 + 160 + 200 = 600}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Mourad change, garde deux ans, change, et garde jusqu'au bout :
+
+
+```{=latex}
+\formule{70 + 20 + 40 + 70 + 20 = \dep{220}}
+```
+
+
+
+\onslide<4->
+
+Deux autres plans font aussi bien.
+
+
+```{=latex}
+\resultat{La table les donne \textbf{tous}.}
+```
+
+:::
+::::
+
+## Un plan, ou une règle ?
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Un \cle{plan} est une liste : garder, changer, garder...
+
+
+\onslide<2->
+
+À la première surprise, il est perdu.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Une \cle{règle} dit quoi faire dans chaque situation.
+
+
+\onslide<4->
+
+Le camion brûle demain ? Mourad lit une autre case.
+
+
+```{=latex}
+\resultat{Le passé ne compte pas. Seul l'\textbf{état} compte.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+```{=latex}
+\vspace*{-3.5mm}
+```
+
+R remplit la table. Python essaie les 32 plans.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+e <- c(10, 20, 40, 80, 120, 160, 200)
+V <- rep(0, 8)
+for (t in 5:1) {
+  V <- c(pmin(e + V[-1], 70 + V[2]),
+         1e9)
+  print(V[1:4]) }
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+from itertools import product
+e = [10, 20, 40, 80, 120, 160, 200]
+def cout(p, a=2, s=0):
+    for change in p:
+        if change: s += 60; a = 0
+        s += e[a]; a += 1
+    return s
+P = product((0, 1), repeat=5)
+print(sorted(map(cout, P))[:4])
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{La table donne \textbf{220}. Les 32 plans aussi, avec trois plans à égalité. Le suivant coûte 240.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- On commence par la dernière année. Puis on recule.
+- Chaque case lit la ligne d'après.
+- On obtient une règle, et non un plan.
+
+Et s'il n'y a pas de dernière année ? C'est le deuxième exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Il reste trois ans, et le camion a un an. Combien Mourad paiera-t-il ? Que fait-il ?
+\onslide<2->{\par\ruban{Réponse}
+\textbf{110}. Il garde, il change, puis il garde : $20 + 70 + 20$.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Commande optimale et programmation dynamique}, chapitre 4.}}
+```
+:::
+::::
