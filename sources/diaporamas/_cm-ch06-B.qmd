@@ -1,0 +1,347 @@
+## {.plain}
+
+```{=latex}
+\couverture{.6}{Itération sur la valeur, exposé 2 sur 3}
+```
+
+## Corriger la règle
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Nous cherchons une \cle{règle}. Pourquoi corriger des nombres ?
+
+
+\onslide<2->
+
+En 1960, Ronald Howard propose autre chose.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+On prend une règle, même mauvaise.
+
+
+\onslide<4->
+
+On la \cle{juge}. Puis on l'\cle{améliore}.
+
+
+\onslide<5->
+
+On recommence.
+
+
+```{=latex}
+\resultat{Si rien ne s'améliore, on a \textbf{fini}.}
+```
+
+:::
+::::
+
+## Juger une règle
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Que rapporte la règle $g$, si on la suit pour toujours ?
+
+
+```{=latex}
+\formule{V_g(x) = F(x, g(x)) + \beta\,V_g(g(x))}
+```
+
+
+
+\onslide<2->
+
+Il n'y a plus rien à maximiser. Une équation par case.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+\cle{Un exemple.} « Semer 4 sacs, toujours. »
+
+
+\onslide<4->
+
+Avec 4 sacs, il mange 16 chaque année :
+
+
+```{=latex}
+\formule{V_g(4) = \frac{\ln 16}{0{,}1} = \dep{27{,}73}}
+```
+
+
+
+```{=latex}
+\resultat{C'est un jugement \textbf{exact}.}
+```
+
+:::
+::::
+
+## Howard ne recule jamais
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Théorème.} Les états et les gestes sont en nombre fini. $h$ est la règle tirée de $V_g$. Alors \[\dep{V_h \geq V_g}\] S'il y a égalité partout, $g$ est la meilleure. On finit toujours.}
+```
+
+
+:::
+::: {.column width="48%"}
+
+\cle{La preuve.} Chercher le plus grand fait au moins aussi bien que suivre $g$ : $T_h V_g \geq V_g$.
+
+
+\onslide<2->
+
+On applique $T_h$ encore et encore. Chaque tour monte, vers $V_h$. Donc $V_h \geq V_g$.
+
+
+\onslide<3->
+
+Si rien ne bouge, $V_g$ vérifie l'équation de Bellman. C'est $V$.
+
+
+\onslide<4->
+
+Sinon, on monte. On ne revoit jamais une ancienne règle. Et il y en a un nombre \cle{fini}. $\blacksquare$
+:::
+::::
+
+## Trois améliorations
+
+```{=latex}
+\vspace*{-3.5mm}
+```
+
+On part de la pire habitude.
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{18}\selectfont\begin{tabular}{@{}llcccc@{}}\toprule
+\textbf{Tour} & \textbf{Règle} & \textbf{Valeur de 4} & \textbf{Valeur de 9} & \textbf{Valeur de 16} & \textbf{Valeur de 25}\\ \midrule
+0 & 4, 4, 4, 4 & 27,73 & 28,21 & 28,54 & 28,78\\
+1 & 9, 9, 16, 16 & 29,80 & 30,45 & 31,78 & 32,13\\
+2 & 16, 16, 16, 25 & 29,99 & 31,24 & 31,78 & 32,19\\
+3 & \dep{9, 16, 16, 25} & 30,52 & 31,24 & 31,78 & 32,19\\ \bottomrule
+\end{tabular}\par}
+```
+
+
+
+\onslide<2->
+
+
+```{=latex}
+\resultat{La règle hésite. La valeur, elle, monte \textbf{toujours}.}
+```
+
+
+## Noter l’ordinateur
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Le chapitre 4 connaît la vraie réponse : semer 45 \% de la récolte.
+
+
+```{=latex}
+\formule{9 \quad 13{,}5 \quad 18 \quad 22{,}5}
+```
+
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<2->
+
+L'ordinateur a dit :
+
+
+```{=latex}
+\formule{9 \quad 16 \quad 16 \quad 25}
+```
+
+
+
+\onslide<3->
+
+Il a pris des cases voisines. Il ne pouvait pas faire mieux.
+
+
+```{=latex}
+\resultat{Que perd-on \textbf{entre} les cases ?}
+```
+
+:::
+::::
+
+## Le prix d’une grille
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+
+```{=latex}
+\enonce{\cle{Proposition.} Se limiter à la grille, une seule fois, coûte au plus $\varepsilon$. Alors s'y limiter pour toujours coûte au plus \[\dep{\frac{\varepsilon}{1 - \beta}}\]}
+```
+
+
+:::
+::: {.column width="48%"}
+
+\cle{La preuve.} $e$ est la plus grande perte, sur la grille.
+
+
+\onslide<2->
+
+Aujourd'hui, on perd $\varepsilon$, au plus. Demain, on perd $e$, au plus, et demain compte pour $\beta$ :
+
+
+```{=latex}
+\formule{e \leq \varepsilon + \beta\,e}
+```
+
+
+
+\onslide<3->
+
+On regroupe. $\blacksquare$
+:::
+::::
+
+## Deux fois plus de cases
+
+```{=latex}
+\vspace{1mm}{\fontsize{9.5}{18}\selectfont\begin{tabular}{@{}lcccccc@{}}\toprule
+\textbf{Nombre de cases} & \textbf{5} & \textbf{9} & \textbf{17} & \textbf{33} & \textbf{65} & \textbf{129}\\ \midrule
+Pire erreur sur la règle & 2,75 & 1,54 & 0,90 & 0,41 & 0,18 & 0,09\\
+Pire erreur sur la valeur & 0,0190 & 0,0062 & 0,0035 & 0,0012 & 0,0003 & 0,0001\\
+Comparaisons par tour & 25 & 81 & 289 & 1\,089 & 4\,225 & 16\,641\\ \bottomrule
+\end{tabular}\par}
+```
+
+
+
+\onslide<2->
+
+L'erreur sur la règle est divisée par \cle{deux}, environ. L'erreur sur la valeur baisse bien plus vite.
+
+
+\onslide<3->
+
+
+```{=latex}
+\resultat{Mais le travail est multiplié par \textbf{quatre}.}
+```
+
+
+## Les repos inventés
+
+:::: {.columns .onlytextwidth}
+::: {.column width="50%"}
+Dans nos quatre cases, qui a 25 sacs reste à 25. Qui en a 16 reste à 16.
+
+
+\onslide<2->
+
+Le vrai champ va toujours vers \cle{20,25}.
+
+:::
+::: {.column width="46%"}
+
+
+\onslide<3->
+
+Pour aller de 25 à 20, il faut un petit pas. La grille n'en a pas. Alors l'ordinateur ne bouge plus.
+
+
+\onslide<4->
+
+Un lecteur pressé en ferait une théorie : « Il y a des pays pauvres pour toujours. »
+
+
+```{=latex}
+\resultat{On double les cases, et l'on \textbf{regarde}.}
+```
+
+:::
+::::
+
+## Le calcul est fait : l'ordinateur vérifie
+
+```{=latex}
+\vspace*{-3.5mm}
+```
+
+R fait les tours de Howard. Python double les cases.
+
+:::: {.columns .onlytextwidth}
+::: {.column width="48%"}
+```{=latex}
+\ruban{En R}
+```
+```r
+k <- c(4, 9, 16, 25); I <- diag(4)
+u <- outer(10 * sqrt(k), k, "-")
+u <- log(pmax(u, 1e-300))
+g <- rep(1, 4)
+for (tour in 0:3) {
+  w <- u[cbind(1:4, g)]
+  V <- solve(I - .9 * I[g, ], w)
+  print(c(k[g], round(V, 2)))
+  g <- max.col(u + .9*rep(V, each=4)) }
+```
+:::
+::: {.column width="48%"}
+```{=latex}
+\ruban{En Python}
+```
+```python
+import numpy as np
+for S in (5, 9, 17, 33, 65, 129):
+    x = np.linspace(4, 25, S); v = 0*x
+    c = 10*np.sqrt(x)[:, None] - x
+    u = np.log(np.maximum(c, 1e-300))
+    for n in range(300):
+        q = u + .9*v; v = q.max(1)
+    e = x[q.argmax(1)] - 4.5*x**.5
+    print(S, abs(e).max().round(2))
+```
+:::
+::::
+
+\onslide<2->
+
+```{=latex}
+\resultat{R redonne les quatre lignes du tableau. Python : l'erreur passe de \textbf{2,75} à \textbf{0,09} sac.}
+```
+
+## Ce qu'il faut retenir
+
+:::: {.columns .onlytextwidth}
+::: {.column width="52%"}
+- Juger une règle, l'améliorer, recommencer.
+- La valeur ne baisse jamais. On finit toujours.
+- L'ordinateur résout la grille, et non le problème.
+
+Et pour un pays entier ? C'est le dernier exposé.
+
+:::
+::: {.column width="44%"}
+```{=latex}
+\enonce{\ruban{À vous}
+Mourad change de camion chaque année. Cela coûte 700, juste avant de changer. À un an, garder coûte $20 + 0{,}9 \times 700$. Que faire ?
+\onslide<2->{\par\ruban{Réponse}
+$20 + 630 = \textbf{650}$, moins que 700. Il \textbf{garde}. La règle vient de s'améliorer.}}
+\onslide<2->{\vspace{2mm}\legende{Les preuves complètes et les exercices : \emph{Commande optimale et programmation dynamique}, chapitre 6.}}
+```
+:::
+::::
