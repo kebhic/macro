@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,52 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-ie" id="toc-ouverture-ie" class="nav-link active" data-scroll-target="#ouverture-ie">Le problème : deux papiers</a></li>
+  <li><a href="#sec-ie-prix" id="toc-sec-ie-prix" class="nav-link" data-scroll-target="#sec-ie-prix"><span class="header-section-number">2.1</span> Le prix d’une promesse</a>
+  <ul class="collapse">
+  <li><a href="#un-petit-bout-de-papier" id="toc-un-petit-bout-de-papier" class="nav-link" data-scroll-target="#un-petit-bout-de-papier"><span class="header-section-number">2.1.1</span> Un petit bout de papier</a></li>
+  </ul></li>
+  <li><a href="#sec-ie-prime" id="toc-sec-ie-prime" class="nav-link" data-scroll-target="#sec-ie-prime"><span class="header-section-number">2.2</span> Le bon et le mauvais jour</a>
+  <ul class="collapse">
+  <li><a href="#ce-nest-pas-le-hasard-qui-paie" id="toc-ce-nest-pas-le-hasard-qui-paie" class="nav-link" data-scroll-target="#ce-nest-pas-le-hasard-qui-paie"><span class="header-section-number">2.2.1</span> Ce n’est pas le hasard qui paie</a></li>
+  </ul></li>
+  <li><a href="#sec-ie-arbre" id="toc-sec-ie-arbre" class="nav-link" data-scroll-target="#sec-ie-arbre"><span class="header-section-number">2.3</span> L’arbre de Lucas</a>
+  <ul class="collapse">
+  <li><a href="#et-si-lon-vendait-tout-le-pays" id="toc-et-si-lon-vendait-tout-le-pays" class="nav-link" data-scroll-target="#et-si-lon-vendait-tout-le-pays"><span class="header-section-number">2.3.1</span> Et si l’on vendait tout le pays ?</a></li>
+  </ul></li>
+  <li><a href="#sec-ie-borne" id="toc-sec-ie-borne" class="nav-link" data-scroll-target="#sec-ie-borne"><span class="header-section-number">2.4</span> Combien le hasard peut-il payer ?</a>
+  <ul class="collapse">
+  <li><a href="#sans-choisir-les-goûts" id="toc-sans-choisir-les-goûts" class="nav-link" data-scroll-target="#sans-choisir-les-goûts"><span class="header-section-number">2.4.1</span> Sans choisir les goûts</a></li>
+  </ul></li>
+  <li><a href="#sec-ie-enigme" id="toc-sec-ie-enigme" class="nav-link" data-scroll-target="#sec-ie-enigme"><span class="header-section-number">2.5</span> L’énigme</a>
+  <ul class="collapse">
+  <li><a href="#six-points-observés-un-quart-de-point-expliqué" id="toc-six-points-observés-un-quart-de-point-expliqué" class="nav-link" data-scroll-target="#six-points-observés-un-quart-de-point-expliqué"><span class="header-section-number">2.5.1</span> Six points observés, un quart de point expliqué</a></li>
+  </ul></li>
+  <li><a href="#sec-ie-algerie" id="toc-sec-ie-algerie" class="nav-link" data-scroll-target="#sec-ie-algerie"><span class="header-section-number">2.6</span> Application : l’or, l’euro et le livret</a>
+  <ul class="collapse">
+  <li><a href="#trois-façons-de-garder-un-dinar" id="toc-trois-façons-de-garder-un-dinar" class="nav-link" data-scroll-target="#trois-façons-de-garder-un-dinar"><span class="header-section-number">2.6.1</span> Trois façons de garder un dinar</a></li>
+  <li><a href="#une-citerne-qui-rapporte" id="toc-une-citerne-qui-rapporte" class="nav-link" data-scroll-target="#une-citerne-qui-rapporte"><span class="header-section-number">2.6.2</span> Une citerne qui rapporte</a></li>
+  </ul></li>
+  <li><a href="#sec-ie-code" id="toc-sec-ie-code" class="nav-link" data-scroll-target="#sec-ie-code"><span class="header-section-number">2.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">2.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">2.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-ie-synthese" id="toc-sec-ie-synthese" class="nav-link" data-scroll-target="#sec-ie-synthese"><span class="header-section-number">2.8</span> Synthèse</a></li>
+  <li><a href="#sec-ie-questions" id="toc-sec-ie-questions" class="nav-link" data-scroll-target="#sec-ie-questions"><span class="header-section-number">2.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-ie-exercices" id="toc-sec-ie-exercices" class="nav-link" data-scroll-target="#sec-ie-exercices"><span class="header-section-number">2.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">2.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">2.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">2.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +311,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Incertitude et équation d’Euler</span></h1>
+<h1 class="title"><span id="sec-ie" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Incertitude et équation d’Euler</span></span></h1>
 </div>
 
 
@@ -200,10 +328,754 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Que vaut un dinar promis, quand on ne sait pas s’il pleuvra ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Un dinar n’a pas le même goût les jours de pluie. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-ie" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-ie">Le problème : deux papiers</h2>
+<p>Da Arezki pose deux feuilles sur la table de Karim. Il a besoin d’argent, tout de suite. Il vend des promesses.</p>
+<p>Sur la première : « S’il pleut l’an prochain, le <strong>moulin</strong> tournera. Je paierai dix. S’il ne pleut pas, rien. »</p>
+<p>Sur la seconde : « S’il ne pleut pas, ma <strong>citerne</strong> vaudra cher. Je paierai dix. S’il pleut, rien. »</p>
+<p>« C’est pareil, dit Amine. Dix, une fois sur deux. Cinq en moyenne. Je donne quatre pour chaque. »</p>
+<p>« Alors je t’achète la citerne, dit Lila très vite. À cinq. À cinq et demi. »</p>
+<p>« Pourquoi la citerne ? »</p>
+<p>« Parce qu’elle paie le jour où je n’ai rien. »</p>
+<blockquote class="blockquote">
+<p><strong>Que vaut un dinar promis, quand on ne sait pas s’il pleuvra ?</strong></p>
+</blockquote>
+<p>La réponse courte : cela dépend <strong>du jour</strong> où il arrive. Un dinar qui vient quand tout va mal vaut cher. Un dinar qui vient quand tout va bien vaut peu. Cette phrase devient une équation, et cette équation donne le prix de presque tout : une assurance, un champ, une action, un prêt. Elle dit aussi combien un placement risqué <strong>devrait</strong> rapporter. Et là, elle se trompe beaucoup. À la fin, on lui demande ce que devraient rapporter l’or et le livret en Algérie, et l’on compare.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le village.</strong> Cette année, chacun mange <span class="math inline">\(100\)</span>. L’an prochain, il pleut une fois sur deux. S’il pleut, chacun mange <span class="math inline">\(125\)</span>. Sinon, <span class="math inline">\(80\)</span>.</p>
+<p><strong>Les goûts.</strong> Le plaisir est <span class="math inline">\(\ln c\)</span>, et demain compte <span class="math inline">\(\beta = 0{,}96\)</span> fois aujourd’hui.</p>
+<p><strong>Les papiers.</strong> Le <strong>moulin</strong> paie <span class="math inline">\(10\)</span> s’il pleut. La <strong>citerne</strong> paie <span class="math inline">\(10\)</span> s’il ne pleut pas. Le papier <strong>sûr</strong> paie <span class="math inline">\(5\)</span> dans tous les cas.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-ie-algerie" class="quarto-xref"><span>section 2.6</span></a> emploie ceux de l’Algérie, de 2006 à 2024.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> Au chapitre 1, tout était connu d’avance. <em>Commande optimale</em>, au chapitre 7, a mis le hasard dans l’équation d’Euler.</p>
+<p><strong>Les moyens du chapitre.</strong> Une moyenne, notée <span class="math inline">\(\mathbb{E}\)</span>, et la <strong>covariance</strong> : elle est positive quand deux choses montent ensemble, négative quand l’une monte pendant que l’autre descend.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-ie-carte" class="quarto-xref">figure&nbsp;<span>2.1</span></a> donne le plan.</p>
+<div id="fig-ie-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ie-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/7f7492dc41.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ie-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: Carte du chapitre. De deux papiers au prix de l’or.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1953</span> <span class="lieu">Paris</span>
+</div>
+<p>Kenneth Arrow publie en français un article sur le partage des risques. Une promesse y paie dans un seul état du monde <span class="citation" data-cites="Arrow1953">(<a href="../references.html#ref-Arrow1953" role="doc-biblioref">Arrow, 1953</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1978</span> <span class="lieu">Chicago</span>
+</div>
+<p>Robert Lucas imagine un pays dont la seule richesse est un arbre. Il en déduit le prix de l’arbre <span class="citation" data-cites="Lucas1978">(<a href="../references.html#ref-Lucas1978" role="doc-biblioref">Lucas, 1978</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1985</span> <span class="lieu">New York, Minneapolis</span>
+</div>
+<p>Rajnish Mehra et Edward Prescott comparent ce prix à un siècle de Bourse. Rien ne va <span class="citation" data-cites="MehraPrescott1985">(<a href="../references.html#ref-MehraPrescott1985" role="doc-biblioref">Mehra et Prescott, 1985</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1988</span> <span class="lieu">Iowa City</span>
+</div>
+<p>Thomas Rietz répond : et si les gens craignaient une catastrophe <span class="citation" data-cites="Rietz1988">(<a href="../references.html#ref-Rietz1988" role="doc-biblioref">Rietz, 1988</a>)</span> ?</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1991</span> <span class="lieu">Chicago</span>
+</div>
+<p>Lars Peter Hansen et Ravi Jagannathan trouvent une borne qui ne dépend pas des goûts <span class="citation" data-cites="HansenJagannathan1991">(<a href="../references.html#ref-HansenJagannathan1991" role="doc-biblioref">Hansen et Jagannathan, 1991</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-ie-prix" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-ie-prix"><span class="header-section-number">2.1</span> Le prix d’une promesse</h2>
+<section id="un-petit-bout-de-papier" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="un-petit-bout-de-papier"><span class="header-section-number">2.1.1</span> Un petit bout de papier</h3>
+<p>Une promesse paie <span class="math inline">\(x\)</span> demain. <span class="math inline">\(x\)</span> dépend du dé. Combien donner aujourd’hui ?</p>
+<p>Lila achète un tout petit bout, <span class="math inline">\(h\)</span>. Elle mange <span class="math inline">\(h p\)</span> de moins aujourd’hui. Demain, elle mange <span class="math inline">\(h x\)</span> de plus, <strong>selon le temps qu’il fait</strong>. Elle compte en plaisir, et le plaisir d’un dinar de plus s’écrit <span class="math inline">\(u'(c)\)</span>.</p>
+<div id="thm-ie-prix" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 2.1 (Le prix d’une promesse)</strong></span> On suit le meilleur plan, et l’on peut acheter ou vendre un peu de chaque promesse. On note <span class="math inline">\(c\)</span> la consommation d’aujourd’hui, et <span class="math inline">\(c'\)</span> celle de demain. Alors le prix d’une promesse qui paie <span class="math inline">\(x\)</span> est <span class="math display">\[p = \mathbb{E}\,[\,m\,x\,] , \qquad m = \beta\,\frac{u'(c')}{u'(c)} .\]</span> Le même <span class="math inline">\(m\)</span> sert pour <strong>toutes</strong> les promesses.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On achète <span class="math inline">\(h\)</span> papiers de plus. Le plaisir change de <span class="math inline">\(h \bigl( -p\,u'(c) + \beta\,\mathbb{E}\,[\,u'(c')\,x\,] \bigr)\)</span>, plus un reste bien plus petit que <span class="math inline">\(h\)</span>. Si la parenthèse était positive, il faudrait acheter. Si elle était négative, vendre. Au meilleur plan, elle est nulle. On divise par <span class="math inline">\(u'(c)\)</span>.</p>
+</div>
+<p>Le nombre <span class="math inline">\(m\)</span> change avec le temps qu’il fait. Il est <strong>grand</strong> les mauvais jours, quand <span class="math inline">\(c'\)</span> est petit. C’est le goût du dinar ce jour-là. Pour un papier qui paie toujours <span class="math inline">\(1\)</span>, le prix est <span class="math inline">\(\mathbb{E}\,m\)</span>, et le rendement sûr est <span class="math inline">\(R_s = \frac{1}{\mathbb{E}\,m}\)</span>.</p>
+<div id="exm-ie-papiers" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.1 (Le moulin et la citerne)</strong></span> Calculer <span class="math inline">\(m\)</span> s’il pleut, puis s’il ne pleut pas. Trouver le prix du moulin, de la citerne, du papier sûr. Que rapporte chacun, en moyenne ?</p>
+</div>
+<p><strong>Résolution.</strong> Avec <span class="math inline">\(\ln c\)</span>, <span class="math inline">\(m = 0{,}96 \times \frac{100}{c'}\)</span>. S’il pleut : <span class="math inline">\(0{,}96 \times 0{,}8 = 0{,}768\)</span>. Sinon : <span class="math inline">\(0{,}96 \times 1{,}25 = 1{,}2\)</span>.</p>
+<p>Moulin : <span class="math inline">\(\frac12 \times 0{,}768 \times 10 = 3{,}84\)</span>. Citerne : <span class="math inline">\(\frac12 \times 1{,}2 \times 10 = 6{,}00\)</span>. Sûr : <span class="math inline">\(\frac{0{,}768 + 1{,}2}{2} \times 5 = 4{,}92\)</span>.</p>
+<div id="tbl-ie-papiers" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[52,24,24]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ie-papiers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.1: Trois promesses de même moyenne
+</figcaption>
+<div aria-describedby="tbl-ie-papiers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 52%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pour cinq dinars en moyenne</th>
+<th style="text-align: center;">Prix aujourd’hui</th>
+<th style="text-align: center;">Rendement moyen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Le moulin, qui paie s’il pleut</td>
+<td style="text-align: center;"><span class="math inline">\(3{,}84\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+30{,}2\,\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Le papier sûr</td>
+<td style="text-align: center;"><span class="math inline">\(4{,}92\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(+1{,}6\,\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">La citerne, qui paie s’il ne pleut pas</td>
+<td style="text-align: center;"><span class="math inline">\(6{,}00\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-16{,}7\,\%\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Lila avait raison d’aller jusqu’à <span class="math inline">\(5{,}5\)</span>. Elle aurait dû aller jusqu’à <span class="math inline">\(6\)</span>. Elle <strong>perd</strong> de l’argent en moyenne, et elle le sait. C’est ce que fait toute personne qui s’assure.</p>
+</section>
+</section>
+<section id="sec-ie-prime" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-ie-prime"><span class="header-section-number">2.2</span> Le bon et le mauvais jour</h2>
+<section id="ce-nest-pas-le-hasard-qui-paie" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="ce-nest-pas-le-hasard-qui-paie"><span class="header-section-number">2.2.1</span> Ce n’est pas le hasard qui paie</h3>
+<p>On dit souvent : « plus c’est risqué, plus cela rapporte. » Regardons le <a href="#tbl-ie-papiers" class="quarto-xref">tableau&nbsp;<span>2.1</span></a>. Le moulin et la citerne sont <strong>aussi</strong> risqués l’un que l’autre : dix ou rien, une fois sur deux. L’un rapporte beaucoup, l’autre fait perdre.</p>
+<div id="prp-ie-prime" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.1 (La prime)</strong></span> Soit <span class="math inline">\(R = x / p\)</span> le rendement d’une promesse, et <span class="math inline">\(R_s\)</span> le rendement sûr. Alors <span class="math display">\[\mathbb{E}\,R - R_s = - R_s\;\mathrm{cov}(m, R) .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Le <a href="#thm-ie-prix" class="quarto-xref">théorème&nbsp;<span>2.1</span></a>, divisé par <span class="math inline">\(p\)</span>, donne <span class="math inline">\(\mathbb{E}\,[m R] = 1\)</span>. Or <span class="math inline">\(\mathbb{E}\,[m R] = \mathbb{E}\,m\;\mathbb{E}\,R + \mathrm{cov}(m, R)\)</span>, et <span class="math inline">\(\mathbb{E}\,m = 1 / R_s\)</span>. On multiplie par <span class="math inline">\(R_s\)</span>.</p>
+</div>
+<p>Lisons. Un papier qui paie les <strong>bons</strong> jours a un <span class="math inline">\(R\)</span> haut quand <span class="math inline">\(m\)</span> est bas. La covariance est négative, et la prime est positive. Un papier qui paie les <strong>mauvais</strong> jours fait l’inverse : on accepte qu’il rapporte moins que le papier sûr.</p>
+<p>Et un papier dont le hasard n’a <strong>aucun</strong> lien avec la récolte ? Sa covariance est nulle. Il rapporte <span class="math inline">\(R_s\)</span>, comme le papier sûr, même s’il saute dans tous les sens.</p>
+<div id="exm-ie-prime" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.2 (Vérifier la prime du moulin)</strong></span> Calculer la covariance de <span class="math inline">\(m\)</span> avec le rendement du moulin, puis sa prime.</p>
+</div>
+<p><strong>Résolution.</strong> S’il pleut, <span class="math inline">\(R = \frac{10}{3{,}84} = 2{,}604\)</span>. Sinon, <span class="math inline">\(0\)</span>. En moyenne, <span class="math inline">\(1{,}302\)</span>. <span class="math inline">\(\mathbb{E}\,[m R] = 1\)</span>, et <span class="math inline">\(\mathbb{E}\,m\;\mathbb{E}\,R = 0{,}984 \times 1{,}302 = 1{,}281\)</span>. La covariance est <span class="math inline">\(-0{,}281\)</span>. La prime : <span class="math inline">\(\frac{0{,}281}{0{,}984} = 0{,}286\)</span>.</p>
+<p><strong>Résultat.</strong> <span class="math inline">\(30{,}2 - 1{,}6 = 28{,}6\)</span> points. C’est le bon compte.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Demandez quel jour, pas combien de hasard.</strong> Un parapluie est un mauvais placement : on le paie, et il ne sert presque jamais. Personne ne le regrette le jour où il pleut. Un dinar vaut par le jour où il arrive.</p>
+</div>
+</section>
+</section>
+<section id="sec-ie-arbre" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-ie-arbre"><span class="header-section-number">2.3</span> L’arbre de Lucas</h2>
+<section id="et-si-lon-vendait-tout-le-pays" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="et-si-lon-vendait-tout-le-pays"><span class="header-section-number">2.3.1</span> Et si l’on vendait tout le pays ?</h3>
+<p>D’où vient la consommation <span class="math inline">\(c'\)</span> ? Jusqu’ici, on l’a donnée. Lucas ferme la boucle.</p>
+<p>Le pays possède un arbre. Chaque année <span class="math inline">\(t\)</span>, l’arbre donne <span class="math inline">\(d_t\)</span> fruits. On ne peut ni les garder, ni en planter. Toutes les familles sont pareilles, et chacune a une part de l’arbre. On peut vendre sa part. Mais à qui ? Tout le monde est pareil. À la fin, chacun garde la sienne, et mange <span class="math inline">\(c_t = d_t\)</span>.</p>
+<p>Le prix <span class="math inline">\(P_t\)</span> de l’arbre doit donc être <strong>juste celui</strong> qui n’arrange ni les vendeurs, ni les acheteurs.</p>
+<div id="thm-ie-lucas" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 2.2 (Le prix de l’arbre)</strong></span> On suppose que l’on ne paie pas l’arbre seulement pour le revendre plus cher, toujours : <span class="math inline">\(\beta^T\,\mathbb{E}_t\,[u'(d_{t+T})\,P_{t+T}] \to 0\)</span>. Alors <span class="math display">\[P_t = \mathbb{E}_t \sum_{s = 1}^{\infty} \beta^s\,\frac{u'(d_{t+s})}{u'(d_t)}\,d_{t+s} .\]</span> Si <span class="math inline">\(u = \ln c\)</span>, alors <span class="math inline">\(P_t = \dfrac{\beta}{1 - \beta}\,d_t\)</span>, <strong>quel que soit le hasard</strong>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Un an.</strong> L’arbre acheté <span class="math inline">\(P_t\)</span> paie demain <span class="math inline">\(P_{t+1} + d_{t+1}\)</span>. Le <a href="#thm-ie-prix" class="quarto-xref">théorème&nbsp;<span>2.1</span></a>, avec <span class="math inline">\(c = d\)</span>, donne <span class="math display">\[u'(d_t)\,P_t = \beta\,\mathbb{E}_t\,\bigl[ u'(d_{t+1})\,(P_{t+1} + d_{t+1}) \bigr] .\]</span></p>
+<p><strong>Puis tous les ans.</strong> On remplace <span class="math inline">\(u'(d_{t+1})\,P_{t+1}\)</span> par la même formule, un an plus tard. Une moyenne de moyennes est une moyenne. Après <span class="math inline">\(T\)</span> remplacements, il y a <span class="math inline">\(T\)</span> termes de la somme, plus un reste <span class="math inline">\(\beta^T\,\mathbb{E}_t\,[u'(d_{t+T})\,P_{t+T}]\)</span>, qui tend vers zéro.</p>
+<p><strong>Le logarithme.</strong> <span class="math inline">\(u'(d)\,d = 1\)</span>. La somme devient <span class="math inline">\(\frac{1}{u'(d_t)} (\beta + \beta^2 + \cdots) = \frac{\beta}{1 - \beta}\,d_t\)</span>. Le hasard a disparu.</p>
+</div>
+<div id="exm-ie-arbre" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.3 (Vendre le village)</strong></span> L’arbre donne <span class="math inline">\(100\)</span> cette année. Combien vaut-il ? Et l’an prochain, s’il pleut ? S’il ne pleut pas ? Que rapporte-t-il, en moyenne, de plus que le papier sûr ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\frac{0{,}96}{0{,}04} = 24\)</span>. L’arbre vaut <span class="math inline">\(2\,400\)</span>. S’il pleut, il donne <span class="math inline">\(125\)</span> et vaut <span class="math inline">\(3\,000\)</span> : rendement <span class="math inline">\(\frac{3\,125}{2\,400} = 1{,}302\)</span>. Sinon, il donne <span class="math inline">\(80\)</span> et vaut <span class="math inline">\(1\,920\)</span> : <span class="math inline">\(\frac{2\,000}{2\,400} = 0{,}833\)</span>. En moyenne : <span class="math inline">\(1{,}068\)</span>.</p>
+<p><strong>Résultat.</strong> L’arbre rapporte <span class="math inline">\(6{,}8\,\%\)</span>, et le papier sûr <span class="math inline">\(1{,}6\,\%\)</span>. La prime est de <span class="math inline">\(5{,}1\)</span> points. L’arbre, c’est le pays entier. Il va mal exactement quand tout le monde va mal : il est <strong>de mauvaise compagnie</strong>, et il doit payer pour cela.</p>
+<p>Pourquoi le prix ne dépend-il pas du hasard, avec <span class="math inline">\(\ln c\)</span> ? Une bonne récolte à venir a deux effets. L’arbre donnera plus de fruits : il vaut plus. Mais ces fruits arriveront un jour où l’on a déjà bien mangé : chacun vaut moins. Avec le logarithme, les deux s’annulent, comme au chapitre 7 de <em>Commande optimale</em>.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+KA
+</div>
+<div class="p-nom">
+Kenneth Arrow
+</div>
+<div class="p-dates">
+1921–2017
+</div>
+<div class="p-lieux">
+New York, Palo Alto
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Tout perdre.</strong> Son père perd tout dans la crise de 1929. La famille est pauvre pendant dix ans. Il étudie au City College de New York, parce que c’est gratuit.</p>
+<p><strong>La météo.</strong> Pendant la guerre, il est officier météo dans l’armée de l’air. Son premier article cherche les meilleurs vents pour un avion.</p>
+<p><strong>Un papier par état du monde.</strong> En 1953, il imagine des promesses qui paient dans un seul cas : s’il pleut, par exemple. Avec assez de ces papiers, on peut fabriquer toutes les autres promesses. Le moulin et la citerne viennent de lui.</p>
+<p><strong>Le prix.</strong> Il reçoit le prix Nobel en 1972, avec John Hicks. Il a cinquante et un ans.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="ArrowNobel">Arrow (<a href="../references.html#ref-ArrowNobel" role="doc-biblioref">1972</a>)</span> et <span class="citation" data-cites="StarrArrow">Starr (<a href="../references.html#ref-StarrArrow" role="doc-biblioref">2008</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ie-borne" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-ie-borne"><span class="header-section-number">2.4</span> Combien le hasard peut-il payer ?</h2>
+<section id="sans-choisir-les-goûts" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="sans-choisir-les-goûts"><span class="header-section-number">2.4.1</span> Sans choisir les goûts</h3>
+<p>Jusqu’ici, on a choisi <span class="math inline">\(\ln c\)</span>. Et si les gens ont d’autres goûts ? Hansen et Jagannathan ont une réponse qui vaut pour <strong>tous</strong>.</p>
+<p>On note <span class="math inline">\(\sigma(z)\)</span> l’écart type de <span class="math inline">\(z\)</span> : de combien <span class="math inline">\(z\)</span> s’écarte de sa moyenne, d’habitude.</p>
+<div id="prp-ie-borne" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.2 (La borne de Hansen et Jagannathan)</strong></span> Pour toute promesse de rendement <span class="math inline">\(R\)</span>, et quels que soient les goûts qui donnent <span class="math inline">\(m &gt; 0\)</span>, <span class="math display">\[\frac{| \mathbb{E}\,R - R_s |}{\sigma(R)} \leq \frac{\sigma(m)}{\mathbb{E}\,m} .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>Une covariance n’est jamais plus grande que le produit des écarts types : <span class="math inline">\(|\mathrm{cov}(m, R)| \leq \sigma(m)\,\sigma(R)\)</span>. (C’est l’inégalité de Cauchy et Schwarz.) On la met dans la <a href="#prp-ie-prime" class="quarto-xref">proposition&nbsp;<span>2.1</span></a>, avec <span class="math inline">\(R_s = 1 / \mathbb{E}\,m\)</span>.</p>
+</div>
+<p>À gauche, des nombres que l’on <strong>voit</strong> : ce que paie un placement, par unité de hasard. À droite, une chose que l’on ne voit pas : de combien le goût du dinar change d’un jour à l’autre. Si la gauche est grande, la droite doit l’être aussi. Les gens doivent beaucoup souffrir les mauvais jours.</p>
+<div id="exm-ie-borne" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.4 (Que dit la Bourse américaine ?)</strong></span> De 1889 à 1978, les actions américaines rapportent <span class="math inline">\(6{,}18\)</span> points de plus que le papier presque sûr. L’écart type de cette différence est <span class="math inline">\(16{,}67\)</span>. La croissance de la consommation a un écart type de <span class="math inline">\(3{,}57\,\%\)</span> <span class="citation" data-cites="MehraPrescott1985">(<a href="../references.html#ref-MehraPrescott1985" role="doc-biblioref">Mehra et Prescott, 1985</a>)</span>. Avec <span class="math inline">\(u'(c) = c^{-\theta}\)</span>, <span class="math inline">\(\sigma(m) / \mathbb{E}\,m\)</span> vaut à peu près <span class="math inline">\(\theta\)</span> fois cet écart type. Que faut-il pour <span class="math inline">\(\theta\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\frac{6{,}18}{16{,}67} = 0{,}37\)</span>. Il faut <span class="math inline">\(\theta \times 0{,}0357 \geq 0{,}37\)</span>, donc <span class="math inline">\(\theta \geq 10\)</span>.</p>
+<p><strong>Résultat.</strong> C’est beaucoup. Avec <span class="math inline">\(\theta = 10\)</span>, quelqu’un qui risque de gagner ou de perdre un cinquième de son revenu, à pile ou face, donnerait près de <span class="math inline">\(14\,\%\)</span> de son revenu, pour toujours, afin de ne pas jouer. Et ce n’est qu’un <strong>minimum</strong>.</p>
+</section>
+</section>
+<section id="sec-ie-enigme" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-ie-enigme"><span class="header-section-number">2.5</span> L’énigme</h2>
+<section id="six-points-observés-un-quart-de-point-expliqué" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="six-points-observés-un-quart-de-point-expliqué"><span class="header-section-number">2.5.1</span> Six points observés, un quart de point expliqué</h3>
+<p>Allons plus loin. Prenons l’arbre de Lucas pour toute la Bourse, et donnons-lui la vraie consommation américaine.</p>
+<div id="prp-ie-enigme" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2.3 (La prime de l’arbre)</strong></span> La consommation est multipliée chaque année par <span class="math inline">\(g\)</span>, tiré au hasard, sans mémoire. Son logarithme suit une loi normale, de moyenne <span class="math inline">\(\mu\)</span> et d’écart type <span class="math inline">\(\sigma\)</span>. Avec <span class="math inline">\(u'(c) = c^{-\theta}\)</span>, et un arbre de prix fini, <span class="math display">\[\ln R_s = - \ln \beta + \theta \mu - \tfrac12 \theta^2 \sigma^2 , \qquad \ln \mathbb{E}\,R - \ln R_s = \theta\,\sigma^2 .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On rappelle que <span class="math inline">\(\mathbb{E}\,g^a = e^{a \mu + a^2 \sigma^2 / 2}\)</span>. <strong>Le papier sûr.</strong> <span class="math inline">\(m = \beta g^{-\theta}\)</span>, donc <span class="math inline">\(\frac{1}{R_s} = \beta\,e^{- \theta \mu + \theta^2 \sigma^2 / 2}\)</span>.</p>
+<p><strong>L’arbre.</strong> Le dé n’a pas de mémoire : le prix est toujours le même nombre <span class="math inline">\(A\)</span> de récoltes, <span class="math inline">\(P = A d\)</span>. Son rendement est <span class="math inline">\(R = \frac{1 + A}{A}\,g\)</span>. Comme <span class="math inline">\(\mathbb{E}\,[m R] = 1\)</span>, on a <span class="math inline">\(\frac{1 + A}{A} = \frac{1}{\beta\,\mathbb{E}\,g^{1 - \theta}}\)</span>. Donc <span class="math display">\[\frac{\mathbb{E}\,R}{R_s} = \frac{\mathbb{E}\,g\;\;\mathbb{E}\,g^{-\theta}}{\mathbb{E}\,g^{1 - \theta}} = e^{\frac{\sigma^2}{2} \left( 1 + \theta^2 - (1 - \theta)^2 \right)} = e^{\theta \sigma^2} .\]</span> Les termes en <span class="math inline">\(\mu\)</span> se sont annulés.</p>
+</div>
+<div id="exm-ie-enigme" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.5 (Le modèle et le siècle)</strong></span> Aux États-Unis, <span class="math inline">\(\sigma^2 = 0{,}00123\)</span> et <span class="math inline">\(\mu = 0{,}0175\)</span>. On prend <span class="math inline">\(\beta = 0{,}99\)</span>. Calculer la prime et le taux sûr pour <span class="math inline">\(\theta = 2\)</span> et <span class="math inline">\(\theta = 10\)</span>. Quel <span class="math inline">\(\theta\)</span> donne la vraie prime ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\theta = 2\)</span> : prime <span class="math inline">\(2 \times 0{,}00123 = 0{,}25\,\%\)</span> ; taux sûr <span class="math inline">\(0{,}0101 + 0{,}0350 - 0{,}0025 = 0{,}0426\)</span>, soit <span class="math inline">\(4{,}4\,\%\)</span>. <span class="math inline">\(\theta = 10\)</span> : prime <span class="math inline">\(1{,}24\,\%\)</span> ; taux sûr <span class="math inline">\(13\,\%\)</span>. Pour la vraie prime : <span class="math inline">\(\frac{\ln 1{,}0698 - \ln 1{,}008}{0{,}00123} = 48\)</span>.</p>
+<div id="tbl-ie-enigme" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,13,13,13,13,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ie-enigme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.2: Le modèle, et un siècle de Bourse. Dernière colonne : <span class="citation" data-cites="MehraPrescott1985">Mehra et Prescott (<a href="../references.html#ref-MehraPrescott1985" role="doc-biblioref">1985</a>)</span>. Calculs de l’auteur
+</figcaption>
+<div aria-describedby="tbl-ie-enigme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;"><span class="math inline">\(\theta = 1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\theta = 2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\theta = 5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\theta = 10\)</span></th>
+<th style="text-align: right;">Vrai, 1889–1978</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Prime, en points</td>
+<td style="text-align: right;"><span class="math inline">\(0{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6{,}2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Taux sûr, en %</td>
+<td style="text-align: right;"><span class="math inline">\(2{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(8{,}6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}8\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Résultat.</strong> Si l’on augmente <span class="math inline">\(\theta\)</span>, la prime monte un peu, et le taux sûr s’envole. On ne peut pas gagner des deux côtés. C’est l’<strong>énigme</strong>.</p>
+<p>Pourquoi si peu ? Parce que la consommation d’un pays riche bouge très peu : <span class="math inline">\(3{,}6\,\%\)</span> en un an, à peine. Dans le village, elle bougeait de <span class="math inline">\(22\,\%\)</span>. Le mauvais jour des États-Unis n’est pas bien mauvais. Alors, pourquoi payer si cher pour l’éviter ?</p>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Et si l’on avait peur d’autre chose ?
+</div>
+<p><strong>La catastrophe.</strong> Rietz, en 1988, puis Robert Barro, en 2006, regardent ailleurs. Une année sur cinquante, disons, ce n’est pas une petite baisse. C’est une guerre, ou un effondrement. Barro compte ces désastres dans beaucoup de pays, au vingtième siècle <span class="citation" data-cites="Rietz1988 Barro2006">(<a href="../references.html#ref-Barro2006" role="doc-biblioref">Barro, 2006</a>; <a href="../references.html#ref-Rietz1988" role="doc-biblioref">Rietz, 1988</a>)</span>.</p>
+<p><strong>Un petit calcul.</strong> La consommation monte de <span class="math inline">\(2{,}5\,\%\)</span> par an. Mais une fois sur cinquante, elle perd <span class="math inline">\(35\,\%\)</span>. Avec <span class="math inline">\(\theta = 4\)</span> et <span class="math inline">\(\beta = 0{,}97\)</span>, le taux sûr tombe à <span class="math inline">\(3{,}1\,\%\)</span>, et l’arbre rapporte <span class="math inline">\(6{,}7\,\%\)</span>. Sans la catastrophe, les deux rapporteraient <span class="math inline">\(13{,}8\,\%\)</span>. (Nombres fictifs ; exercice 2.17.)</p>
+<p><strong>La leçon.</strong> Un siècle sans désastre ne prouve pas qu’il n’y en avait pas dans le dé. Les gens ont pu en avoir peur, et avoir de la chance.</p>
+<p><strong>En 2026,</strong> on se dispute encore. Christopher Polk et Tuomo Vuolteenaho proposent de changer le point de départ : le papier « sûr » que l’on emploie ne serait pas le bon <span class="citation" data-cites="PolkVuolteenaho2026">(<a href="../references.html#ref-PolkVuolteenaho2026" role="doc-biblioref">Polk et Vuolteenaho, 2026</a>)</span>.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Barro2006">Barro (<a href="../references.html#ref-Barro2006" role="doc-biblioref">2006</a>)</span> et <span class="citation" data-cites="MehraPrescott2003">Mehra et Prescott (<a href="../references.html#ref-MehraPrescott2003" role="doc-biblioref">2003</a>)</span>.</p>
+</div>
+</div>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Tous les papiers existent-ils ?
+</div>
+<p><strong>Ce que le théorème suppose.</strong> On peut acheter et vendre un peu de chaque promesse. Dans la vraie vie, Da Arezki ne trouve personne pour lui vendre une citerne. Celui qui n’a pas d’épargne ne peut rien acheter. Alors l’équation du <a href="#thm-ie-prix" class="quarto-xref">théorème&nbsp;<span>2.1</span></a> ne vaut pas pour lui.</p>
+<p><strong>Une seule famille, encore.</strong> Dans l’arbre de Lucas, tout le monde perd le même jour. En vrai, un ouvrier perd son travail pendant que son voisin garde le sien. La consommation <strong>moyenne</strong> bouge peu. La sienne bouge beaucoup. Le chapitre 7 reprendra ce fil.</p>
+<p><strong>Ce qui reste.</strong> La phrase : un dinar vaut par le jour où il arrive. Elle ne dépend ni de l’arbre, ni du logarithme.</p>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Trois erreurs à éviter
+</div>
+<p><strong>« Plus c’est risqué, plus cela rapporte. »</strong> Seulement si cela tombe le mauvais jour.</p>
+<p><strong>« Cette assurance fait perdre de l’argent, donc elle est inutile. »</strong> Elle en fait gagner le jour où il compte.</p>
+<p><strong>« Ce placement a rapporté <span class="math inline">\(8\,\%\)</span> par an, donc il rapportera <span class="math inline">\(8\,\%\)</span>. »</strong> On a vu <strong>un</strong> passé. Le dé en contenait d’autres.</p>
+</div>
+</section>
+</section>
+<section id="sec-ie-algerie" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-ie-algerie"><span class="header-section-number">2.6</span> Application : l’or, l’euro et le livret</h2>
+<section id="trois-façons-de-garder-un-dinar" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="trois-façons-de-garder-un-dinar"><span class="header-section-number">2.6.1</span> Trois façons de garder un dinar</h3>
+<p>Une famille de Béjaïa a un peu d’argent. Elle peut le laisser à la banque. Elle peut acheter de l’or, un bijou souvent. Elle peut acheter des euros au marché parallèle. Que lui dit la théorie ?</p>
+<p><strong>Le bon et le mauvais jour.</strong> On regarde la consommation par habitant. De 2006 à 2024, elle monte de <span class="math inline">\(2{,}0\,\%\)</span> par an en moyenne. La pire année est 2020 : <span class="math inline">\(-6{,}4\,\%\)</span>.</p>
+<p><strong>Le livret.</strong> Comme au chapitre 1 : le taux moyen des dépôts, moins la hausse des prix.</p>
+<p><strong>L’or.</strong> On prend le prix mondial de l’once en dollars, moyenne de l’année, et le dollar officiel. On retire la hausse des prix.</p>
+<div id="exm-ie-or" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.6 (L’or en 2020)</strong></span> L’once passe de <span class="math inline">\(1\,392\)</span> à <span class="math inline">\(1\,770\)</span> dollars, le dollar de <span class="math inline">\(119{,}4\)</span> à <span class="math inline">\(126{,}8\)</span> dinars, et les prix montent de <span class="math inline">\(2{,}4\,\%\)</span>. Combien rapporte l’or cette année-là ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\frac{1\,770}{1\,392} \times \frac{126{,}8}{119{,}4} \times \frac{1}{1{,}024} = 1{,}2716 \times 1{,}062 \times 0{,}9764 = 1{,}319\)</span>.</p>
+<p><strong>Résultat.</strong> <span class="math inline">\(+32\,\%\)</span>, la pire année pour la consommation. C’est la citerne de Da Arezki : elle a payé le jour où il ne pleuvait pas.</p>
+<div id="tbl-ie-or" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[56,22,22]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ie-or-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.3: Deux façons de garder un dinar. Or : Banque mondiale <span class="citation" data-cites="GainesvilleOr2026">(<a href="../references.html#ref-GainesvilleOr2026" role="doc-biblioref">Gainesville Coins, 2026</a>)</span>. Dollar, prix, dépôts, consommation : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span>. Calculs de l’auteur
+</figcaption>
+<div aria-describedby="tbl-ie-or-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 56%">
+<col style="width: 22%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">De 2006 à 2024, hausse des prix retirée</th>
+<th style="text-align: right;">Le livret</th>
+<th style="text-align: right;">L’or</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rendement moyen, % par an</td>
+<td style="text-align: right;"><span class="math inline">\(-3{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+8{,}2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Écart type, en points</td>
+<td style="text-align: right;"><span class="math inline">\(2{,}1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(13{,}5\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Corrélation avec la consommation</td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}22\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}28\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">En 2020</td>
+<td style="text-align: right;"><span class="math inline">\(-0{,}7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+31{,}9\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cent dinars de 2005 deviennent</td>
+<td style="text-align: right;"><span class="math inline">\(55\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(389\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="une-citerne-qui-rapporte" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="une-citerne-qui-rapporte"><span class="header-section-number">2.6.2</span> Une citerne qui rapporte</h3>
+<div id="exm-ie-theorie" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 2.7 (Ce que la théorie attendait)</strong></span> La covariance de l’or avec la croissance de la consommation est de <span class="math inline">\(-9{,}9\)</span> (en points de pourcentage, multipliés). Celle du livret est de <span class="math inline">\(-1{,}2\)</span>. À peu près, l’écart de rendement attendu est <span class="math inline">\(\theta\)</span> fois l’écart des covariances. Le calculer pour <span class="math inline">\(\theta = 2\)</span>. Comparer.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(\frac{-9{,}9 + 1{,}2}{100} = -0{,}087\)</span> point par unité de <span class="math inline">\(\theta\)</span>. Pour <span class="math inline">\(\theta = 2\)</span> : <span class="math inline">\(-0{,}2\)</span> point. Le vrai écart : <span class="math inline">\(8{,}2 - (-3{,}1) = +11{,}3\)</span> points.</p>
+<p><strong>Résultat.</strong> La théorie attendait que l’or rapporte <strong>un peu moins</strong> que le livret, comme toute assurance. Il a rapporté <strong>beaucoup plus</strong>. C’est une énigme de l’autre côté : une citerne vendue au prix d’un moulin.</p>
+<div id="fig-ie-or" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ie-or-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/f831a26263.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ie-or-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.2: Dix-neuf années. Sans le point rouge, on ne verrait aucune pente. Sources : celles du <a href="#tbl-ie-or" class="quarto-xref">tableau&nbsp;<span>2.3</span></a>.
+</figcaption>
+</figure>
+</div>
+<p><strong>Et l’euro ?</strong> On connaît son prix moyen au marché parallèle de 2017 à 2024 <span class="citation" data-cites="SquareAlgerie2026">(<a href="../references.html#ref-SquareAlgerie2026" role="doc-biblioref">Square Algérie, 2026</a>)</span>. Il monte de <span class="math inline">\(203\)</span> à <span class="math inline">\(262\)</span> dinars. Mais les prix montent plus vite. De 2018 à 2024, celui qui garde des euros <strong>perd</strong> <span class="math inline">\(1{,}5\,\%\)</span> par an, en moyenne. Le livret perd <span class="math inline">\(3{,}5\,\%\)</span>. En 2020, l’euro perd aussi : <span class="math inline">\(-1{,}9\,\%\)</span>. Sur ces années, l’euro du square a mieux gardé son dinar que la banque. Il n’a protégé personne en 2020.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Ce qui tient, et ce qui ne tient pas
+</div>
+<p><strong>Tout tient à 2020.</strong> Enlevons cette seule année. La corrélation de l’or avec la consommation passe de <span class="math inline">\(-0{,}28\)</span> à <span class="math inline">\(+0{,}10\)</span>. L’or n’est une assurance que parce qu’il a payé <strong>une fois</strong>. Avec un seul mauvais jour, on ne prouve rien.</p>
+<p><strong>Le rendement de l’or dépend des dates.</strong> De 2006 à 2012 : <span class="math inline">\(+16{,}5\,\%\)</span> par an. De 2013 à 2019 : zéro. De 2020 à 2024 : <span class="math inline">\(+8{,}0\,\%\)</span>.</p>
+<p><strong>Trois explications possibles.</strong> La chance : on a vu un beau tirage. La peur : les gens craignent un très mauvais jour, qui n’est pas arrivé. Les barrières : une famille ne peut pas emprunter à la banque, à <span class="math inline">\(1{,}75\,\%\)</span>, pour acheter de l’or. L’équation demandait que l’on puisse tout acheter et tout vendre.</p>
+<p><strong>Ce que l’on oublie.</strong> Le bijoutier prend sa part à l’achat et à la vente. L’or se vole. Et le dollar officiel n’est pas celui de tout le monde : au prix de la rue, le niveau change, et peut-être aussi quelques années.</p>
+</div>
+<p><strong>Prudence.</strong> Ce chapitre n’est pas un conseil de placement. Il montre comment <strong>poser</strong> la question. Pas : « combien cela a-t-il rapporté ? » Mais : « quel jour cela paie-t-il, et combien de fois l’a-t-on vu ? »</p>
+</section>
+</section>
+<section id="sec-ie-code" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="sec-ie-code"><span class="header-section-number">2.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code calcule les prix du village. Il retrouve aussi l’arbre sans la formule, en corrigeant un nombre jusqu’à ce qu’il ne bouge plus. Le deuxième refait l’énigme. Le troisième refait l’or et le livret.</p>
+<section id="en-r" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">2.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.25</span>, <span class="fl">0.80</span>); p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>); beta <span class="ot">&lt;-</span> <span class="fl">0.96</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> beta <span class="sc">/</span> g                                  <span class="co"># le goût du dinar, en ln</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>prix <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sum</span>(p <span class="sc">*</span> m <span class="sc">*</span> x)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">moulin =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">0</span>), <span class="at">sur =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">5</span>), <span class="at">citerne =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">10</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">apply</span>(x, <span class="dv">2</span>, prix)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">prix =</span> v, <span class="at">rendement =</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="dv">5</span> <span class="sc">/</span> v <span class="sc">-</span> <span class="dv">1</span>)), <span class="dv">2</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="dv">1</span>                                         <span class="co"># prix de l'arbre / récolte</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2000</span>) A <span class="ot">&lt;-</span> <span class="fu">sum</span>(p <span class="sc">*</span> m <span class="sc">*</span> g <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> A))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>R <span class="ot">&lt;-</span> g <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> A) <span class="sc">/</span> A</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">arbre =</span> A, <span class="at">R =</span> R, <span class="at">moyenne =</span> <span class="fu">sum</span>(p <span class="sc">*</span> R), <span class="at">sur =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">sum</span>(p <span class="sc">*</span> m)), <span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          moulin  sur citerne
+prix        3.84 4.92    6.00
+rendement  30.21 1.63  -16.67
+  arbre      R1      R2 moyenne     sur 
+ 24.000   1.302   0.833   1.068   1.016 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>s2 <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">+</span> (<span class="fl">0.0357</span> <span class="sc">/</span> <span class="fl">1.0183</span>)<span class="sc">^</span><span class="dv">2</span>); mu <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="fl">1.0183</span>) <span class="sc">-</span> s2 <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">prime =</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">exp</span>(theta <span class="sc">*</span> s2) <span class="sc">-</span> <span class="dv">1</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sur =</span> <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">exp</span>(<span class="sc">-</span><span class="fu">log</span>(<span class="fl">0.99</span>) <span class="sc">+</span> theta <span class="sc">*</span> mu <span class="sc">-</span> theta<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> s2 <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">-</span> <span class="dv">1</span>)), <span class="dv">2</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>((<span class="fu">log</span>(<span class="fl">1.0698</span>) <span class="sc">-</span> <span class="fu">log</span>(<span class="fl">1.008</span>)) <span class="sc">/</span> s2)         <span class="co"># le theta qu'il faudrait</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      [,1] [,2] [,3]  [,4]
+prime 0.12 0.25 0.62  1.24
+sur   2.73 4.36 8.58 13.18
+[1] 48</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="2.7.2">
+<h3 data-number="2.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">2.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> {<span class="bu">int</span>(r[<span class="st">"annee"</span>]): {k: <span class="bu">float</span>(v) <span class="cf">for</span> k, v <span class="kw">in</span> r.items() <span class="cf">if</span> v} <span class="cf">for</span> r <span class="kw">in</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>     csv.DictReader(<span class="bu">open</span>(<span class="st">"../code/algerie_or_livret_2000_2025.csv"</span>))}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2006</span>, <span class="dv">2025</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>prix <span class="op">=</span> <span class="kw">lambda</span> t: <span class="dv">1</span> <span class="op">+</span> D[t][<span class="st">"prix"</span>] <span class="op">/</span> <span class="dv">100</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>hausse <span class="op">=</span> <span class="kw">lambda</span> f: np.array([<span class="dv">100</span> <span class="op">*</span> (f(t) <span class="op">/</span> f(t <span class="op">-</span> <span class="dv">1</span>) <span class="op">-</span> <span class="dv">1</span>) <span class="cf">for</span> t <span class="kw">in</span> T])</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>reel <span class="op">=</span> <span class="kw">lambda</span> f: np.array([<span class="dv">100</span> <span class="op">*</span> (f(t) <span class="op">/</span> f(t <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> prix(t) <span class="op">-</span> <span class="dv">1</span>) <span class="cf">for</span> t <span class="kw">in</span> T])</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>conso <span class="op">=</span> hausse(<span class="kw">lambda</span> t: D[t][<span class="st">"consommation"</span>] <span class="op">/</span> D[t][<span class="st">"population"</span>])</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>once <span class="op">=</span> reel(<span class="kw">lambda</span> t: D[t][<span class="st">"or_dollars"</span>] <span class="op">*</span> D[t][<span class="st">"dollar"</span>])</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>livret <span class="op">=</span> np.array([<span class="dv">100</span> <span class="op">*</span> ((<span class="dv">1</span> <span class="op">+</span> D[t][<span class="st">"depot"</span>] <span class="op">/</span> <span class="dv">100</span>) <span class="op">/</span> prix(t) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>                   <span class="cf">for</span> t <span class="kw">in</span> T])</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>sans <span class="op">=</span> np.array([t <span class="op">!=</span> <span class="dv">2020</span> <span class="cf">for</span> t <span class="kw">in</span> T])</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nom, y <span class="kw">in</span> ((<span class="st">"livret"</span>, livret), (<span class="st">"or"</span>, once)):</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nom, <span class="bu">round</span>(y.mean(), <span class="dv">1</span>), <span class="st">"| écart :"</span>,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>          <span class="bu">round</span>(y.std(ddof<span class="op">=</span><span class="dv">1</span>), <span class="dv">1</span>), <span class="st">"| corr. :"</span>,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>          <span class="bu">round</span>(np.corrcoef(y, conso)[<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">2</span>), <span class="st">"| sans 2020 :"</span>,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>          <span class="bu">round</span>(np.corrcoef(y[sans], conso[sans])[<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">2</span>),</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>          <span class="st">"| cent :"</span>, <span class="bu">round</span>(<span class="dv">100</span> <span class="op">*</span> np.prod(<span class="dv">1</span> <span class="op">+</span> y <span class="op">/</span> <span class="dv">100</span>)))</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> <span class="kw">lambda</span> y: np.cov(y, conso)[<span class="dv">0</span>, <span class="dv">1</span>]</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"écart vrai"</span>, <span class="bu">round</span>((once <span class="op">-</span> livret).mean(), <span class="dv">1</span>), <span class="st">"| attendu, theta = 2"</span>,</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>      <span class="bu">round</span>(<span class="dv">2</span> <span class="op">*</span> (cov(once) <span class="op">-</span> cov(livret)) <span class="op">/</span> <span class="dv">100</span>, <span class="dv">1</span>))</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>euro <span class="op">=</span> [<span class="dv">100</span> <span class="op">*</span> (D[t][<span class="st">"euro_rue"</span>] <span class="op">/</span> D[t <span class="op">-</span> <span class="dv">1</span>][<span class="st">"euro_rue"</span>] <span class="op">/</span> prix(t) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2018</span>, <span class="dv">2025</span>)]</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"euro, 2018-2024 :"</span>, <span class="bu">round</span>(np.mean(euro), <span class="dv">1</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>livret -3.1 | écart : 2.1 | corr. : -0.22 | sans 2020 : 0.0 | cent : 55
+or 8.2 | écart : 13.5 | corr. : -0.28 | sans 2020 : 0.1 | cent : 389
+écart vrai 11.3 | attendu, theta = 2 -0.2
+euro, 2018-2024 : -1.5</code></pre>
+</div>
+</div>
+<p><strong>Lecture.</strong> Le moulin vaut <span class="math inline">\(3{,}84\)</span> et la citerne <span class="math inline">\(6\)</span>. L’arbre vaut <span class="math inline">\(24\)</span> récoltes, et personne n’a donné la formule. L’énigme sort telle quelle. Pour l’Algérie, l’or gagne <span class="math inline">\(11{,}3\)</span> points de plus que le livret, quand la théorie en attend <span class="math inline">\(0{,}2\)</span> de moins. Et sans 2020, la corrélation change de signe.</p>
+</section>
+</section>
+<section id="sec-ie-synthese" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="sec-ie-synthese"><span class="header-section-number">2.8</span> Synthèse</h2>
+<div id="tbl-ie-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[27,31,25,17]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ie-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.4: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-ie-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 31%">
+<col style="width: 25%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Que vaut une promesse ?</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb{E}\,[m x]\)</span></td>
+<td style="text-align: left;">on peut acheter et vendre un peu</td>
+<td style="text-align: left;"><a href="#thm-ie-prix" class="quarto-xref">théorème&nbsp;<span>2.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qu’est-ce qui rapporte ?</td>
+<td style="text-align: left;">ce qui tombe le mauvais jour</td>
+<td style="text-align: left;">la même</td>
+<td style="text-align: left;"><a href="#prp-ie-prime" class="quarto-xref">proposition&nbsp;<span>2.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Que vaut tout un pays ?</td>
+<td style="text-align: left;"><span class="math inline">\(\frac{\beta}{1 - \beta}\)</span> récoltes</td>
+<td style="text-align: left;"><span class="math inline">\(\ln c\)</span>, pas de bulle</td>
+<td style="text-align: left;"><a href="#thm-ie-lucas" class="quarto-xref">théorème&nbsp;<span>2.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jusqu’où le hasard peut-il payer ?</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma(m) / \mathbb{E}\,m\)</span></td>
+<td style="text-align: left;">aucune sur les goûts</td>
+<td style="text-align: left;"><a href="#prp-ie-borne" class="quarto-xref">proposition&nbsp;<span>2.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Et la Bourse ?</td>
+<td style="text-align: left;"><span class="math inline">\(\theta \sigma^2\)</span> : bien trop peu</td>
+<td style="text-align: left;">dé sans mémoire, loi normale</td>
+<td style="text-align: left;"><a href="#prp-ie-enigme" class="quarto-xref">proposition&nbsp;<span>2.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>Un dinar vaut par le jour où il arrive.</li>
+<li>Un placement rapporte plus s’il tombe quand tout le monde tombe. Le hasard seul ne paie pas.</li>
+<li>Une assurance fait perdre de l’argent en moyenne. C’est normal.</li>
+<li>Le modèle explique le <strong>signe</strong> de la prime, pas sa taille. Il lui manque six points.</li>
+<li>En Algérie, l’or a payé en 2020, et il a beaucoup rapporté. Mais un seul mauvais jour ne prouve pas une assurance.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Il ne pleut pas.</p>
+<p>Da Arezki sort de sa poche un billet de dix, et le pose devant Lila. Amine regarde son papier du moulin. Il ne vaut plus rien.</p>
+<p>« Tu as eu de la chance », dit-il.</p>
+<p>« Non, dit Lila. J’ai payé cher pour ne pas en avoir besoin. »</p>
+<p>Yamina entre, les mains vides. « Le blé manque. Je ferme le four trois jours. Je vais dormir, et réparer le toit. »</p>
+<p>« Tu ne travailles pas ? demande Amine. Mais c’est maintenant qu’il faut travailler ! »</p>
+<p>« Pour faire du pain avec quoi ? »</p>
+<p>Walid note quelque chose. « Voilà, dit-il. Une mauvaise année, et quelqu’un qui <strong>choisit</strong> de s’arrêter. »</p>
+<p><strong>Ce qui n’est pas établi.</strong> On a donné la récolte : personne ne la choisit, personne ne travaille. On n’a pas résolu l’énigme. On a supposé que tous les papiers existent, et que tout le monde est pareil. Le chapitre 3 rend le travail et les machines au village, et garde le dé.</p>
+</section>
+<section id="sec-ie-questions" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="sec-ie-questions"><span class="header-section-number">2.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Pourquoi la citerne coûte-t-elle plus cher que le moulin ?</li>
+<li>Un placement saute beaucoup, sans lien avec la récolte. Que rapporte-t-il ?</li>
+<li>Pourquoi, avec le logarithme, le prix de l’arbre ne dépend-il pas du hasard ?</li>
+<li>À quoi sert une borne qui ne dépend pas des goûts ?</li>
+<li>Pourquoi ne pas prendre simplement un <span class="math inline">\(\theta\)</span> de <span class="math inline">\(48\)</span> ?</li>
+<li>Pourquoi l’or n’est-il pas, à coup sûr, une assurance en Algérie ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Elle paie le jour où l’on a peu, et où un dinar compte plus.</li>
+<li>En moyenne, comme le papier sûr.</li>
+<li>Une grosse récolte donne plus de fruits, et chacun vaut moins. Les deux s’annulent.</li>
+<li>À dire qu’un modèle est faux sans attendre que l’on se mette d’accord sur les goûts.</li>
+<li>Personne n’a aussi peur, et le taux sûr serait absurde.</li>
+<li>On ne l’a vu payer qu’une seule mauvaise année.</li>
+</ol>
+</section>
+<section id="sec-ie-exercices" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="sec-ie-exercices"><span class="header-section-number">2.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="2.10.1">
+<h3 data-number="2.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">2.10.1</span> Démontrer</h3>
+<div id="exr-ie-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.1 (Deux papiers suffisent)</strong></span> Dans le village, une promesse paie <span class="math inline">\(a\)</span> s’il pleut, et <span class="math inline">\(b\)</span> sinon. Montrer que son prix se déduit de ceux du moulin et de la citerne.</p>
+</div>
+<p><strong>Solution.</strong> Elle paie comme <span class="math inline">\(\frac{a}{10}\)</span> moulins et <span class="math inline">\(\frac{b}{10}\)</span> citernes. La moyenne <span class="math inline">\(\mathbb{E}\,[m x]\)</span> s’additionne : <span class="math inline">\(p = \frac{a}{10} \times 3{,}84 + \frac{b}{10} \times 6\)</span>. C’est l’idée d’Arrow : un papier par état du monde, et l’on fabrique tout.</p>
+<div id="exr-ie-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.2 (Le hasard seul)</strong></span> <span class="math inline">\(x\)</span> et <span class="math inline">\(m\)</span> sont indépendants. Montrer que <span class="math inline">\(p = \mathbb{E}\,x / R_s\)</span>, quel que soit l’écart type de <span class="math inline">\(x\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\mathbb{E}\,[m x] = \mathbb{E}\,m\;\mathbb{E}\,x\)</span>, et <span class="math inline">\(\mathbb{E}\,m = 1 / R_s\)</span>.</p>
+<div id="exr-ie-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.3 (Le rendement de l’arbre)</strong></span> Avec <span class="math inline">\(u = \ln c\)</span>, montrer que <span class="math inline">\(R_{t+1} = \frac{1}{\beta}\,\frac{d_{t+1}}{d_t}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{P_{t+1} + d_{t+1}}{P_t} = \frac{d_{t+1} \left( \frac{\beta}{1 - \beta} + 1 \right)}{\frac{\beta}{1 - \beta}\,d_t} = \frac{d_{t+1}}{\beta\,d_t}\)</span>. Donc <span class="math inline">\(m R = 1\)</span>, tous les jours : l’arbre paie exactement ce qui compense le goût du dinar.</p>
+<div id="exr-ie-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.4 (Une assurance rapporte moins)</strong></span> Une promesse paie d’autant plus que la consommation est basse : <span class="math inline">\(x = h(c')\)</span>, où <span class="math inline">\(h\)</span> descend. Montrer que son rendement moyen ne dépasse pas <span class="math inline">\(R_s\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Prenons deux tirages indépendants, <span class="math inline">\(c_1\)</span> et <span class="math inline">\(c_2\)</span>. Comme <span class="math inline">\(u'\)</span> et <span class="math inline">\(h\)</span> descendent toutes les deux, <span class="math inline">\(\bigl( u'(c_1) - u'(c_2) \bigr) \bigl( h(c_1) - h(c_2) \bigr) \geq 0\)</span>. La moyenne de ce produit est <span class="math inline">\(2\,\mathrm{cov}(u'(c'), x)\)</span>. Donc <span class="math inline">\(\mathrm{cov}(m, R) \geq 0\)</span>, et la <a href="#prp-ie-prime" class="quarto-xref">proposition&nbsp;<span>2.1</span></a> conclut.</p>
+<div id="exr-ie-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.5 (L’arbre, avec d’autres goûts)</strong></span> La récolte est multipliée par <span class="math inline">\(g\)</span> chaque année, sans mémoire, et <span class="math inline">\(u'(c) = c^{-\theta}\)</span>. On suppose <span class="math inline">\(q = \beta\,\mathbb{E}\,g^{1 - \theta} &lt; 1\)</span>. Montrer que l’arbre vaut <span class="math inline">\(\frac{q}{1 - q}\)</span> récoltes.</p>
+</div>
+<p><strong>Solution.</strong> Le terme <span class="math inline">\(s\)</span> de la somme est <span class="math inline">\(\beta^s\,\mathbb{E}\,(g_1 \cdots g_s)^{1 - \theta}\,d_t = q^s d_t\)</span>. La somme <span class="math inline">\(q + q^2 + \cdots\)</span> vaut <span class="math inline">\(\frac{q}{1 - q}\)</span>. Pour <span class="math inline">\(\theta = 1\)</span>, <span class="math inline">\(q = \beta\)</span>.</p>
+<div id="exr-ie-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.6 (Une bulle)</strong></span> On ajoute <span class="math inline">\(b_t\)</span> au prix de l’arbre, avec <span class="math inline">\(u'(d_t)\,b_t = \beta\,\mathbb{E}_t\,[u'(d_{t+1})\,b_{t+1}]\)</span>. Montrer que l’équation d’un an reste vraie. Qu’est-ce qui l’exclut ?</p>
+</div>
+<p><strong>Solution.</strong> On ajoute la même quantité des deux côtés. L’équation d’un an ne voit donc pas les bulles. Mais <span class="math inline">\(\beta^T\,\mathbb{E}_t\,[u'(d_{t+T})\,b_{t+T}] = u'(d_t)\,b_t\)</span> ne tend pas vers zéro : la condition du <a href="#thm-ie-lucas" class="quarto-xref">théorème&nbsp;<span>2.2</span></a> est violée. Celui qui vendrait un peu d’arbre, sans jamais le racheter, y gagnerait.</p>
+<div id="exr-ie-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.7 (Quand le goût est une droite)</strong></span> <span class="math inline">\(u'(c) = a - e c\)</span>, avec <span class="math inline">\(e &gt; 0\)</span>. Montrer que la prime d’un placement est proportionnelle à sa covariance avec la consommation.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(m = \frac{\beta (a - e c')}{u'(c)}\)</span>, donc <span class="math inline">\(\mathrm{cov}(m, R) = - \frac{\beta e}{u'(c)}\,\mathrm{cov}(c', R)\)</span>. La prime est <span class="math inline">\(\frac{R_s \beta e}{u'(c)}\,\mathrm{cov}(c', R)\)</span>. On se sert de cette idée, à peu près, pour l’Algérie.</p>
+<div id="exr-ie-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.8 (Quand la borne est-elle atteinte ?)</strong></span> Montrer que la borne de la <a href="#prp-ie-borne" class="quarto-xref">proposition&nbsp;<span>2.2</span></a> est atteinte par un placement dont le rendement est <span class="math inline">\(R = a - e m\)</span>, avec <span class="math inline">\(e &gt; 0\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\mathrm{cov}(m, R) = -e\,\sigma(m)^2\)</span>, et <span class="math inline">\(\sigma(R) = e\,\sigma(m)\)</span>. Donc <span class="math inline">\(|\mathrm{cov}(m, R)| = \sigma(m)\,\sigma(R)\)</span>. C’est le placement le plus « moulin » possible.</p>
+<div id="exr-ie-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.9 (Le taux sûr et la peur)</strong></span> Dans la <a href="#prp-ie-enigme" class="quarto-xref">proposition&nbsp;<span>2.3</span></a>, montrer que le taux sûr monte avec <span class="math inline">\(\theta\)</span>, puis redescend. À partir de quel <span class="math inline">\(\theta\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> La dérivée de <span class="math inline">\(\theta \mu - \frac12 \theta^2 \sigma^2\)</span> est <span class="math inline">\(\mu - \theta \sigma^2\)</span>. Elle est nulle pour <span class="math inline">\(\theta = \mu / \sigma^2 = 0{,}0175 / 0{,}00123 = 14\)</span>. Avant, on se sent riche demain, et l’on veut emprunter : le taux doit monter. Après, la peur l’emporte, et l’on veut tellement épargner que le taux tombe.</p>
+</section>
+<section id="calculer" class="level3" data-number="2.10.2">
+<h3 data-number="2.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">2.10.2</span> Calculer</h3>
+<div id="exr-ie-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.10 (Un papier mélangé)</strong></span> Dans le village, un papier paie <span class="math inline">\(20\)</span> s’il pleut et <span class="math inline">\(5\)</span> sinon. Quel est son prix ? Son rendement moyen ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(2 \times 3{,}84 + 0{,}5 \times 6 = 10{,}68\)</span>. En moyenne il paie <span class="math inline">\(12{,}5\)</span> : <span class="math inline">\(+17\,\%\)</span>. C’est plutôt un moulin.</p>
+<div id="exr-ie-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.11 (Un risque plus petit)</strong></span> S’il pleut, on mange <span class="math inline">\(110\)</span> ; sinon, <span class="math inline">\(100/1{,}1 = 90{,}9\)</span>. Trouver <span class="math inline">\(m\)</span>, puis le taux sûr et la prime de l’arbre.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(m = 0{,}873\)</span> ou <span class="math inline">\(1{,}056\)</span>. Moyenne : <span class="math inline">\(0{,}964\)</span>, taux sûr <span class="math inline">\(3{,}7\,\%\)</span>. L’arbre : <span class="math inline">\(\frac{1{,}1}{0{,}96} = 1{,}146\)</span> ou <span class="math inline">\(\frac{0{,}909}{0{,}96} = 0{,}947\)</span>, en moyenne <span class="math inline">\(4{,}6\,\%\)</span>. Prime : <span class="math inline">\(0{,}9\)</span> point. Un risque un peu plus de deux fois plus petit donne une prime cinq fois plus petite.</p>
+<div id="exr-ie-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.12 (Plus de peur)</strong></span> Dans le village, <span class="math inline">\(u'(c) = c^{-2}\)</span>. Nouveaux prix du moulin, de la citerne, du papier sûr ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(m = 0{,}96 \times 0{,}64 = 0{,}614\)</span> ou <span class="math inline">\(0{,}96 \times 1{,}5625 = 1{,}5\)</span>. Moulin : <span class="math inline">\(3{,}07\)</span>. Citerne : <span class="math inline">\(7{,}50\)</span>. Sûr : <span class="math inline">\(5{,}29\)</span>, plus que les <span class="math inline">\(5\)</span> qu’il paie. On accepte de perdre, seulement pour garder.</p>
+<div id="exr-ie-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.13 (Un village moins patient)</strong></span> <span class="math inline">\(\beta = 0{,}95\)</span> et <span class="math inline">\(u = \ln c\)</span>. La récolte est de <span class="math inline">\(100\)</span>. Que vaut l’arbre ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{0{,}95}{0{,}05} = 19\)</span> récoltes : <span class="math inline">\(1\,900\)</span>. Un point de patience en moins, et le pays perd un cinquième de son prix.</p>
+<div id="exr-ie-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.14 (Une borne pour un autre pays)</strong></span> Les actions d’un pays rapportent <span class="math inline">\(5\)</span> points de plus que le papier sûr, avec un écart type de <span class="math inline">\(20\)</span>. La consommation a un écart type de <span class="math inline">\(2\,\%\)</span>. Quel <span class="math inline">\(\theta\)</span> faut-il au moins, à peu près ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{5}{20} = 0{,}25\)</span>, et <span class="math inline">\(\theta \geq \frac{0{,}25}{0{,}02} = 12{,}5\)</span>.</p>
+<div id="exr-ie-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.15 (L’or en 2024)</strong></span> L’once passe de <span class="math inline">\(1\,943\)</span> à <span class="math inline">\(2\,388\)</span> dollars, le dollar de <span class="math inline">\(135{,}8\)</span> à <span class="math inline">\(134{,}1\)</span> dinars, et les prix montent de <span class="math inline">\(4{,}05\,\%\)</span>. Que rapporte l’or ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1{,}229 \times 0{,}987 / 1{,}0405 = 1{,}166\)</span> : <span class="math inline">\(+17\,\%\)</span> environ.</p>
+<div id="exr-ie-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.16 (L’euro du square)</strong></span> L’euro passe de <span class="math inline">\(228\)</span> à <span class="math inline">\(262\)</span> dinars entre 2023 et 2024, et les prix montent de <span class="math inline">\(4{,}05\,\%\)</span>. Que rapporte-t-il ? Et l’année d’avant, de <span class="math inline">\(218\)</span> à <span class="math inline">\(228\)</span>, quand les prix montaient de <span class="math inline">\(9{,}32\,\%\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{262}{228} / 1{,}0405 = 1{,}104\)</span> : <span class="math inline">\(+10\,\%\)</span>. Et <span class="math inline">\(\frac{228}{218} / 1{,}0932 = 0{,}957\)</span> : <span class="math inline">\(-4\,\%\)</span>. Un prix qui monte peut quand même faire perdre.</p>
+<div id="exr-ie-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.17 (La catastrophe)</strong></span> La consommation est multipliée par <span class="math inline">\(1{,}025\)</span>, avec <span class="math inline">\(98\)</span> chances sur <span class="math inline">\(100\)</span>, et par <span class="math inline">\(0{,}65\)</span> sinon. <span class="math inline">\(\theta = 4\)</span>, <span class="math inline">\(\beta = 0{,}97\)</span>. Calculer le taux sûr, avec et sans la catastrophe.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(1{,}025^{-4} = 0{,}906\)</span> et <span class="math inline">\(0{,}65^{-4} = 5{,}60\)</span>. Avec : <span class="math inline">\(\mathbb{E}\,m = 0{,}97 \times (0{,}98 \times 0{,}906 + 0{,}02 \times 5{,}60) = 0{,}970\)</span>, donc <span class="math inline">\(3{,}1\,\%\)</span>. Sans : <span class="math inline">\(0{,}97 \times 0{,}906 = 0{,}879\)</span>, donc <span class="math inline">\(13{,}8\,\%\)</span>. Deux chances sur cent suffisent à faire tomber le taux de plus de dix points.</p>
+<div id="exr-ie-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.18 (Deux périodes, un même or)</strong></span> L’or rapporte <span class="math inline">\(16{,}5\,\%\)</span> par an pendant sept ans, zéro pendant sept ans, puis <span class="math inline">\(8\,\%\)</span> pendant cinq ans (moyennes simples). Retrouver la moyenne des dix-neuf ans. Que penser de celui qui n’a regardé que les sept premières ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{7 \times 16{,}5 + 0 + 5 \times 8}{19} = 8{,}2\,\%\)</span>. Il a cru que l’or doublait en cinq ans. Il a ensuite attendu sept ans pour rien.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="2.10.3">
+<h3 data-number="2.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">2.10.3</span> Sujets d’examen</h3>
+<div id="exr-ie-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.19 (Sujet A : l’île)</strong></span> Sur une île, chacun mange <span class="math inline">\(100\)</span> poissons. L’an prochain, la mer sera bonne, et chacun mangera <span class="math inline">\(160\)</span>, ou mauvaise, et chacun mangera <span class="math inline">\(80\)</span>. Une chance sur deux. <span class="math inline">\(u = \ln c\)</span>, <span class="math inline">\(\beta = 0{,}96\)</span>.</p>
+<ol type="1">
+<li>Calculer <span class="math inline">\(m\)</span> dans chaque cas.</li>
+<li>Un papier paie <span class="math inline">\(10\)</span> si la mer est bonne, un autre <span class="math inline">\(10\)</span> si elle est mauvaise. Leurs prix ?</li>
+<li>Trouver le taux sûr. Pourquoi est-il si haut ?</li>
+<li>Que vaut l’île entière ? Que rapporte-t-elle, en moyenne ?</li>
+<li>Un voisin dit : « Le hasard est grand, donc l’île ne vaut rien. » Répondre.</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) <span class="math inline">\(0{,}96 \times \frac{100}{160} = 0{,}6\)</span> et <span class="math inline">\(0{,}96 \times \frac{100}{80} = 1{,}2\)</span>. (2) <span class="math inline">\(3\)</span> et <span class="math inline">\(6\)</span>. (3) <span class="math inline">\(\frac{1}{0{,}9} = 1{,}111\)</span> : <span class="math inline">\(11{,}1\,\%\)</span>. On attend en moyenne <span class="math inline">\(120\)</span> : chacun veut emprunter, et le taux monte jusqu’à ce qu’il y renonce. (4) <span class="math inline">\(24 \times 100 = 2\,400\)</span>. Rendement : <span class="math inline">\(\frac{1{,}6}{0{,}96} = 1{,}667\)</span> ou <span class="math inline">\(\frac{0{,}8}{0{,}96} = 0{,}833\)</span>, en moyenne <span class="math inline">\(+25\,\%\)</span>. (5) Avec <span class="math inline">\(\ln c\)</span>, le hasard ne change pas le prix. Il change ce que l’île rapporte de plus que le papier sûr.</p>
+<div id="exr-ie-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 2.20 (Sujet B : commenter quatre phrases)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>« Ce placement est très risqué, donc il doit rapporter beaucoup. »</li>
+<li>« Mon assurance ne m’a rien rapporté en dix ans. Je l’arrête. »</li>
+<li>« La Bourse américaine a gagné sept pour cent par an pendant un siècle. C’est normal : c’est la prime du risque. »</li>
+<li>« En Algérie, l’or protège des mauvaises années. »</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) Pas s’il saute sans lien avec le reste, et encore moins s’il monte les mauvais jours. (2) C’est ainsi qu’elle doit être. La question est : que se passerait-il un mauvais jour ? (3) Le signe est normal. La taille ne l’est pas : le modèle en explique un quart de point avec <span class="math inline">\(\theta = 2\)</span>. (4) On l’a vu une fois, en 2020. Sans cette année, il n’y a aucun lien visible. Il faut dire « peut-être ».</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-Arrow1953" class="csl-entry" role="listitem">
+Arrow, K. J. (1953). <span>Le rôle des valeurs boursières pour la répartition la meilleure des risques</span>. Dans <em><span>Économétrie, Colloques internationaux du CNRS, vol. 11</span></em> (p. 41‑47). CNRS, Paris.
+</div>
+<div id="ref-ArrowNobel" class="csl-entry" role="listitem">
+Arrow, K. J. (1972). <em><span>Biographical</span></em>. Fondation Nobel, consulté en décembre 2026. <a href="https://www.nobelprize.org/prizes/economic-sciences/1972/arrow/biographical">https://www.nobelprize.org/prizes/economic-sciences/1972/arrow/biographical</a>
+</div>
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-Barro2006" class="csl-entry" role="listitem">
+Barro, R. J. (2006). <span>Rare Disasters and Asset Markets in the Twentieth Century</span>. <em>The Quarterly Journal of Economics</em>, <em>121</em>(3), 823‑866. <a href="https://doi.org/10.1162/qjec.121.3.823">https://doi.org/10.1162/qjec.121.3.823</a>
+</div>
+<div id="ref-GainesvilleOr2026" class="csl-entry" role="listitem">
+Gainesville Coins. (2026). <em><span>Gold Price History: Annual Averages from 1970 to 2025, d’après la Banque mondiale</span></em>. Consulté en décembre 2026. <a href="https://www.gainesvillecoins.com/pages/gold-price-history">https://www.gainesvillecoins.com/pages/gold-price-history</a>
+</div>
+<div id="ref-HansenJagannathan1991" class="csl-entry" role="listitem">
+Hansen, L. P., et Jagannathan, R. (1991). <span>Implications of Security Market Data for Models of Dynamic Economies</span>. <em>Journal of Political Economy</em>, <em>99</em>(2), 225‑262. <a href="https://doi.org/10.1086/261749">https://doi.org/10.1086/261749</a>
+</div>
+<div id="ref-Lucas1978" class="csl-entry" role="listitem">
+Lucas, R. E. (1978). <span>Asset Prices in an Exchange Economy</span>. <em>Econometrica</em>, <em>46</em>(6), 1429‑1445. <a href="https://www.jstor.org/stable/1913837">https://www.jstor.org/stable/1913837</a>
+</div>
+<div id="ref-MehraPrescott1985" class="csl-entry" role="listitem">
+Mehra, R., et Prescott, E. C. (1985). <span>The Equity Premium: A Puzzle</span>. <em>Journal of Monetary Economics</em>, <em>15</em>(2), 145‑161.
+</div>
+<div id="ref-MehraPrescott2003" class="csl-entry" role="listitem">
+Mehra, R., et Prescott, E. C. (2003). <em><span>The Equity Premium in Retrospect</span></em>. NBER Working Paper 9525. <a href="https://www.nber.org/papers/w9525">https://www.nber.org/papers/w9525</a>
+</div>
+<div id="ref-PolkVuolteenaho2026" class="csl-entry" role="listitem">
+Polk, C., et Vuolteenaho, T. (2026). <em><span>Purifying the Equity Premium</span></em>. London School of Economics, document de travail. <a href="https://personal.lse.ac.uk/polk/research/PTEP20260607.pdf">https://personal.lse.ac.uk/polk/research/PTEP20260607.pdf</a>
+</div>
+<div id="ref-Rietz1988" class="csl-entry" role="listitem">
+Rietz, T. A. (1988). <span>The Equity Risk Premium: A Solution</span>. <em>Journal of Monetary Economics</em>, <em>22</em>(1), 117‑131.
+</div>
+<div id="ref-SquareAlgerie2026" class="csl-entry" role="listitem">
+Square Algérie. (2026). <em><span>Historique du taux de change au marché parallèle</span></em>. Site consulté en décembre 2026. <a href="https://squarealgerie.com/historique">https://squarealgerie.com/historique</a>
+</div>
+<div id="ref-StarrArrow" class="csl-entry" role="listitem">
+Starr, R. M. (2008). <em><span>Arrow, Kenneth Joseph (born 1921)</span></em>. The New Palgrave Dictionary of Economics, version de l’auteur. <a href="https://econweb.ucsd.edu/~rstarr/ARTICLEwnotes.pdf">https://econweb.ucsd.edu/~rstarr/ARTICLEwnotes.pdf</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

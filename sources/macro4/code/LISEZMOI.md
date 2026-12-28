@@ -4,3 +4,7 @@
 - `algerie_consommation_2000_2025.csv` : consommation des ménages en milliards de dollars constants de 2015 (NE.CON.PRVT.KD), sa part dans le PIB en % (NE.CON.PRVT.ZS), population en millions (SP.POP.TOTL), hausse des prix à la consommation en % (FP.CPI.TOTL.ZG), taux des dépôts en % (FR.INR.DPST). Banque mondiale.
 
 `python3 verif_ch01.py` refait les nombres du chapitre 1 (demande numpy).
+
+- `algerie_or_livret_2000_2025.csv` : `or_dollars`, prix moyen annuel de l'once d'or (Banque mondiale, Pink Sheet, repris par gainesvillecoins.com) ; `dollar`, prix officiel du dollar en dinars (PA.NUS.FCRF, Banque mondiale, vide en 2025) ; `prix`, hausse des prix à la consommation en % ; `depot`, taux des dépôts en % ; `consommation` des ménages (milliards de dollars de 2015) ; `population` (millions) ; `euro_rue`, prix moyen de l'euro au marché parallèle, 2017 à 2024 (squarealgerie.com).
+
+`python3 verif_ch02.py` refait les nombres du chapitre 2 (demande numpy).
