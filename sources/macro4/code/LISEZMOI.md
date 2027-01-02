@@ -17,3 +17,8 @@
 - `algerie_ipc_mensuel_2015_2024.csv` : indices nationaux par mois, huit groupes et l'ensemble, base 100 en 2001. Même source.
 
 `python3 verif_ch04.py` refait les nombres du chapitre 4 (demande numpy).
+
+- `algerie_taux_dates.csv` : date d'effet et `taux` officiel en %. Jusqu'en avril 2020, le taux de réescompte (Banque d'Algérie, bulletin n° 56, tableau 6.2) ; ensuite le taux directeur (décisions du 28 août 2025 et du 7 janvier 2026, Algérie Éco).
+- `algerie_taux_2000_2025.csv` : `prix`, hausse des prix à la consommation en % (FP.CPI.TOTL.ZG, Banque mondiale) ; `taux`, moyenne du taux officiel sur les jours de l'année.
+
+`python3 verif_ch05.py` refait les nombres du chapitre 5 (demande numpy).

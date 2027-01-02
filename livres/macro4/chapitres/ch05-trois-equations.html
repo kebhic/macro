@@ -20,7 +20,62 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -74,6 +129,35 @@ ul.task-list li input[type="checkbox"] {
 <link rel="icon" href="../../../assets/icone.svg" type="image/svg+xml">
 <script src="../../../assets/livre.js" defer=""></script>
 
+  
+  <script src="../../../assets/mathjax/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -170,8 +254,54 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Dans ce chapitre</h2>
+   
+  <ul>
+  <li><a href="#ouverture-te" id="toc-ouverture-te" class="nav-link active" data-scroll-target="#ouverture-te">Le problème : le bouton de Mourad</a></li>
+  <li><a href="#sec-te-trois" id="toc-sec-te-trois" class="nav-link" data-scroll-target="#sec-te-trois"><span class="header-section-number">5.1</span> Trois phrases, trois lignes</a>
+  <ul class="collapse">
+  <li><a href="#on-achète-en-regardant-le-taux" id="toc-on-achète-en-regardant-le-taux" class="nav-link" data-scroll-target="#on-achète-en-regardant-le-taux"><span class="header-section-number">5.1.1</span> On achète en regardant le taux</a></li>
+  </ul></li>
+  <li><a href="#sec-te-taylor" id="toc-sec-te-taylor" class="nav-link" data-scroll-target="#sec-te-taylor"><span class="header-section-number">5.2</span> Tourner assez fort</a>
+  <ul class="collapse">
+  <li><a href="#la-rumeur" id="toc-la-rumeur" class="nav-link" data-scroll-target="#la-rumeur"><span class="header-section-number">5.2.1</span> La rumeur</a></li>
+  </ul></li>
+  <li><a href="#sec-te-coup" id="toc-sec-te-coup" class="nav-link" data-scroll-target="#sec-te-coup"><span class="header-section-number">5.3</span> Un coup, à la main</a>
+  <ul class="collapse">
+  <li><a href="#la-peur" id="toc-la-peur" class="nav-link" data-scroll-target="#la-peur"><span class="header-section-number">5.3.1</span> La peur</a></li>
+  <li><a href="#et-si-la-banque-se-trompait" id="toc-et-si-la-banque-se-trompait" class="nav-link" data-scroll-target="#et-si-la-banque-se-trompait"><span class="header-section-number">5.3.2</span> Et si la banque se trompait ?</a></li>
+  </ul></li>
+  <li><a href="#sec-te-limites" id="toc-sec-te-limites" class="nav-link" data-scroll-target="#sec-te-limites"><span class="header-section-number">5.4</span> Un bouton, et ses limites</a>
+  <ul class="collapse">
+  <li><a href="#le-froid-de-dehors-et-la-chaudière-cassée" id="toc-le-froid-de-dehors-et-la-chaudière-cassée" class="nav-link" data-scroll-target="#le-froid-de-dehors-et-la-chaudière-cassée"><span class="header-section-number">5.4.1</span> Le froid de dehors, et la chaudière cassée</a></li>
+  <li><a href="#le-bouton-est-au-bout" id="toc-le-bouton-est-au-bout" class="nav-link" data-scroll-target="#le-bouton-est-au-bout"><span class="header-section-number">5.4.2</span> Le bouton est au bout</a></li>
+  </ul></li>
+  <li><a href="#sec-te-faits" id="toc-sec-te-faits" class="nav-link" data-scroll-target="#sec-te-faits"><span class="header-section-number">5.5</span> Ce que disent les faits</a>
+  <ul class="collapse">
+  <li><a href="#une-ligne-pour-une-banque" id="toc-une-ligne-pour-une-banque" class="nav-link" data-scroll-target="#une-ligne-pour-une-banque"><span class="header-section-number">5.5.1</span> Une ligne pour une banque</a></li>
+  </ul></li>
+  <li><a href="#sec-te-algerie" id="toc-sec-te-algerie" class="nav-link" data-scroll-target="#sec-te-algerie"><span class="header-section-number">5.6</span> Application : un bouton presque immobile</a>
+  <ul class="collapse">
+  <li><a href="#vingt-deux-ans" id="toc-vingt-deux-ans" class="nav-link" data-scroll-target="#vingt-deux-ans"><span class="header-section-number">5.6.1</span> Vingt-deux ans</a></li>
+  <li><a href="#et-pourtant-les-prix-sont-revenus" id="toc-et-pourtant-les-prix-sont-revenus" class="nav-link" data-scroll-target="#et-pourtant-les-prix-sont-revenus"><span class="header-section-number">5.6.2</span> Et pourtant, les prix sont revenus</a></li>
+  </ul></li>
+  <li><a href="#sec-te-code" id="toc-sec-te-code" class="nav-link" data-scroll-target="#sec-te-code"><span class="header-section-number">5.7</span> Vérifier en R, puis en Python</a>
+  <ul class="collapse">
+  <li><a href="#en-r" id="toc-en-r" class="nav-link" data-scroll-target="#en-r"><span class="header-section-number">5.7.1</span> En R</a></li>
+  <li><a href="#en-python" id="toc-en-python" class="nav-link" data-scroll-target="#en-python"><span class="header-section-number">5.7.2</span> En Python</a></li>
+  </ul></li>
+  <li><a href="#sec-te-synthese" id="toc-sec-te-synthese" class="nav-link" data-scroll-target="#sec-te-synthese"><span class="header-section-number">5.8</span> Synthèse</a></li>
+  <li><a href="#sec-te-questions" id="toc-sec-te-questions" class="nav-link" data-scroll-target="#sec-te-questions"><span class="header-section-number">5.9</span> Questions de compréhension</a></li>
+  <li><a href="#sec-te-exercices" id="toc-sec-te-exercices" class="nav-link" data-scroll-target="#sec-te-exercices"><span class="header-section-number">5.10</span> Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#démontrer" id="toc-démontrer" class="nav-link" data-scroll-target="#démontrer"><span class="header-section-number">5.10.1</span> Démontrer</a></li>
+  <li><a href="#calculer" id="toc-calculer" class="nav-link" data-scroll-target="#calculer"><span class="header-section-number">5.10.2</span> Calculer</a></li>
+  <li><a href="#sujets-dexamen" id="toc-sujets-dexamen" class="nav-link" data-scroll-target="#sujets-dexamen"><span class="header-section-number">5.10.3</span> Sujets d’examen</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -183,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Le modèle à trois équations</span></h1>
+<h1 class="title"><span id="sec-te" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Le modèle à trois équations</span></span></h1>
 </div>
 
 
@@ -200,10 +330,769 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><em>Peut-on tenir un pays avec un seul taux ?</em></p>
-<p>Ce chapitre est au programme. Il n’est pas encore écrit.</p>
+<div class="epigraphe">
+<p>« Un seul bouton, et tout l’immeuble. Tournez-le trop peu, et il ne sert à rien. »</p>
+<p>Formulation de l’auteur</p>
+</div>
+<section id="ouverture-te" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ouverture-te">Le problème : le bouton de Mourad</h2>
+<p>Mourad a retrouvé du travail. Il garde un immeuble de quarante logements. Au sous-sol, il y a une vieille chaudière. Sur la chaudière, un seul bouton.</p>
+<p>« Il fait froid au quatrième », dit une voisine.</p>
+<p>Mourad tourne un peu. Le lendemain, il fait encore plus froid.</p>
+<p>« Dehors, on a perdu deux degrés, dit Walid. Toi, tu en as ajouté un. Tu as tourné dans le bon sens, et l’immeuble s’est refroidi. »</p>
+<p>« Alors il faut tourner <strong>plus</strong> que le froid », dit Mourad.</p>
+<p>Lila pense à l’ardoise de Yamina, et au journal. « La banque centrale aussi n’a qu’un bouton. Un taux. Et au bout, il y a toutes les ardoises du pays. »</p>
+<p>« Et le boulanger du quatrième ? demande Hocine. Il a trop chaud, lui. »</p>
+<p>« Le même bouton pour tout le monde », dit Mourad.</p>
+<blockquote class="blockquote">
+<p><strong>Peut-on tenir un pays avec un seul taux ?</strong></p>
+</blockquote>
+<p>La réponse courte : <strong>oui, si on le tourne assez, et si le froid vient de dehors</strong>. Quand les prix montent d’un point, le taux doit monter de <strong>plus</strong> d’un point. Sinon, une simple rumeur suffit à faire monter les prix. Quand c’est la chaudière qui casse, un seul bouton ne suffit plus : il faut choisir entre le chaud et la facture. Et quand le bouton est déjà au bout, il ne reste qu’une promesse. À la fin, on regarde l’Algérie : vingt-deux ans de taux qui ne suivent pas les prix, et pourtant des prix qui reviennent.</p>
+<div class="enc enc-enonce">
+<div class="enc-titre">
+Le fil rouge
+</div>
+<p><strong>Le pays.</strong> On compte par trimestre, en écarts, en pour cent. <span class="math inline">\(\beta = 0{,}99\)</span>. Si le taux réel monte d’un point, on reporte <span class="math inline">\(1\,\%\)</span> de ses achats : <span class="math inline">\(\sigma = 1\)</span>. Si l’on produit <span class="math inline">\(1\,\%\)</span> de trop, les prix montent de <span class="math inline">\(0{,}1\,\%\)</span> de plus : <span class="math inline">\(\kappa = 0{,}1\)</span>.</p>
+<p><strong>Le bouton.</strong> Quand les prix montent d’un point, la banque monte son taux de <span class="math inline">\(1{,}5\)</span>.</p>
+<p>Ces nombres sont <strong>fictifs</strong>. La <a href="#sec-te-algerie" class="quarto-xref"><span>section 5.6</span></a> emploie ceux de l’Algérie, de 2000 à 2025.</p>
+</div>
+<p><strong>Ce que l’on sait déjà.</strong> L’équation d’Euler (chapitre 2) dit quand on dépense. La courbe de Phillips (<a href="ch04-rigidites.html#thm-rn-phillips" class="quarto-xref">théorème&nbsp;<span>4.1</span></a>) dit quand les prix montent. <em>Macroéconomie 1</em> a montré le couloir des taux, et <em>Monnaie et banque centrale</em> la machine qui le tient.</p>
+<p><strong>Les moyens du chapitre.</strong> Un polynôme du second degré, et deux inconnues.</p>
+<p><strong>Statut des résultats.</strong> Deux théorèmes et trois propositions, tous démontrés.</p>
+<p>La <a href="#fig-te-carte" class="quarto-xref">figure&nbsp;<span>5.1</span></a> donne le plan.</p>
+<div id="fig-te-carte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-te-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/92843dcd48.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-te-carte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Carte du chapitre. D’une chaudière à une banque centrale.
+</figcaption>
+</figure>
+</div>
+<div class="enc enc-reperes">
+<div class="enc-titre">
+Repères historiques
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1898</span> <span class="lieu">Uppsala</span>
+</div>
+<p>Knut Wicksell imagine un taux « naturel ». Si la banque prête moins cher, les prix montent sans fin <span class="citation" data-cites="Wicksell1898">(<a href="../references.html#ref-Wicksell1898" role="doc-biblioref">Wicksell, 1898</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">1993</span> <span class="lieu">Stanford</span>
+</div>
+<p>John Taylor écrit sur une ligne ce que fait la banque centrale américaine <span class="citation" data-cites="Taylor1993">(<a href="../references.html#ref-Taylor1993" role="doc-biblioref">Taylor, 1993</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2000</span> <span class="lieu">New York, Barcelone</span>
+</div>
+<p>Richard Clarida, Jordi Galí et Mark Gertler comparent deux époques. Avant 1979, le bouton tournait trop peu <span class="citation" data-cites="ClaridaEtAl2000">(<a href="../references.html#ref-ClaridaEtAl2000" role="doc-biblioref">Clarida et al., 2000</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2003</span> <span class="lieu">Princeton</span>
+</div>
+<p>Michael Woodford réunit tout dans un livre, <em>Interest and Prices</em> <span class="citation" data-cites="Woodford2003">(<a href="../references.html#ref-Woodford2003" role="doc-biblioref">Woodford, 2003</a>)</span>.</p>
+</div>
+<div class="jalon">
+<div class="jalon-tete">
+<span class="an">2026</span> <span class="lieu">Stockholm</span>
+</div>
+<p>Robert Hall et Michael Woodford reçoivent le prix Nobel d’économie <span class="citation" data-cites="Nobel2026">(<a href="../references.html#ref-Nobel2026" role="doc-biblioref">Fondation Nobel, 2026</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="sec-te-trois" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-te-trois"><span class="header-section-number">5.1</span> Trois phrases, trois lignes</h2>
+<section id="on-achète-en-regardant-le-taux" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="on-achète-en-regardant-le-taux"><span class="header-section-number">5.1.1</span> On achète en regardant le taux</h3>
+<p>Au chapitre 2, une famille compare un dinar d’aujourd’hui et un dinar de demain. Ici, le taux <span class="math inline">\(i\)</span> est celui de la banque, et les prix montent de <span class="math inline">\(\pi\)</span>. Ce qui compte pour elle est le <strong>taux réel</strong> : ce que rapporte l’épargne, moins ce que les prix mangent.</p>
+<p>Il n’y a ni machines ni État : on mange tout ce que l’on produit. Soit <span class="math inline">\(x\)</span> l’<strong>écart d’activité</strong> : de combien on produit plus que si tous les prix étaient libres. Soit <span class="math inline">\(r^{*}\)</span> le <strong>taux naturel</strong> : le taux réel qui donnerait <span class="math inline">\(x = 0\)</span>.</p>
+<div id="prp-te-demande" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.1 (Dépenser, aujourd’hui ou plus tard)</strong></span> La famille aime <span class="math inline">\(c\)</span> avec <span class="math inline">\(u'(c) = c^{-1/\sigma}\)</span>. Près du repos, l’équation d’Euler devient <span class="math display">\[x_t = \mathbb{E}_t\,x_{t+1} - \sigma\,\big(i_t - \mathbb{E}_t\,\pi_{t+1} - r^{*}_t\big) .\]</span> Si l’on attend <span class="math inline">\(x = 0\)</span> dans très longtemps, alors <span class="math inline">\(x_t = - \sigma \displaystyle\sum_{k \geq 0} \mathbb{E}_t \big( i_{t+k} - \pi_{t+k+1} - r^{*}_{t+k} \big)\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Une droite.</strong> L’équation d’Euler est <span class="math inline">\(1 = \beta\,\mathbb{E}_t \Big[ \frac{1 + i_t}{1 + \pi_{t+1}} \big( \frac{c_{t+1}}{c_t} \big)^{-1/\sigma} \Big]\)</span>. Près du repos, on remplace par les logarithmes : <span class="math inline">\(\ln c_t = \mathbb{E}_t \ln c_{t+1} - \sigma\,(i_t - \mathbb{E}_t \pi_{t+1} + \ln \beta)\)</span>. Et <span class="math inline">\(c = y\)</span>.</p>
+<p><strong>Le même pays, avec des prix libres.</strong> La même ligne vaut pour sa production, avec le taux <span class="math inline">\(r^{*}_t\)</span> à la place du taux réel. On soustrait. La constante s’en va.</p>
+<p><strong>La somme.</strong> On remplace <span class="math inline">\(x_{t+1}\)</span> par sa propre ligne, puis <span class="math inline">\(x_{t+2}\)</span>, et ainsi de suite.</p>
+</div>
+<p>La deuxième phrase est celle du chapitre 4. Produire plus coûte plus cher : le coût réel monte avec <span class="math inline">\(x\)</span>. On range tout dans un seul nombre <span class="math inline">\(\kappa\)</span>. La troisième est une décision.</p>
+<div id="tbl-te-trois" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[42,58]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-te-trois-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.1: Les trois équations. Tout est compté en écarts au repos, <span class="math inline">\(r^{*}\)</span> aussi
+</figcaption>
+<div aria-describedby="tbl-te-trois-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">On dit</th>
+<th style="text-align: left;">On écrit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Le taux réel est haut : j’achète plus tard</td>
+<td style="text-align: left;"><span class="math inline">\(x_t = \mathbb{E}_t x_{t+1} - \sigma (i_t - \mathbb{E}_t \pi_{t+1} - r^{*}_t)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Je produis trop : mes prix montent</td>
+<td style="text-align: left;"><span class="math inline">\(\pi_t = \beta\,\mathbb{E}_t \pi_{t+1} + \kappa\,x_t\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Les prix montent : je tourne le bouton</td>
+<td style="text-align: left;"><span class="math inline">\(i_t = \varphi_\pi\,\pi_t + \varphi_x\,x_t\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="exm-te-annonce" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.1 (Un an de taux plus haut)</strong></span> Les gens n’attendent aucune hausse des prix. Le taux monte d’un point <strong>par an</strong>, pendant un an. Que devient l’activité, avec <span class="math inline">\(\sigma = 1\)</span> ? Et si l’on annonce cette hausse pour <strong>dans deux ans</strong> ?</p>
+</div>
+<p><strong>Résolution.</strong> Un point par an, c’est <span class="math inline">\(0{,}25\)</span> par trimestre. La somme des quatre trimestres fait <span class="math inline">\(1\)</span>. Donc <span class="math inline">\(x = -1\,\%\)</span>. Dans la somme, aucune date ne compte moins qu’une autre : une hausse dans deux ans donne aussi <span class="math inline">\(x = -1\,\%\)</span>, et <strong>dès aujourd’hui</strong>.</p>
+<p><strong>Résultat.</strong> Le bouton d’aujourd’hui ne compte pas seul. Tous les boutons de demain comptent. Une banque centrale agit surtout par ce que l’on <strong>croit</strong> qu’elle fera. C’est beau, et un peu trop fort : on y reviendra.</p>
+</section>
+</section>
+<section id="sec-te-taylor" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-te-taylor"><span class="header-section-number">5.2</span> Tourner assez fort</h2>
+<section id="la-rumeur" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="la-rumeur"><span class="header-section-number">5.2.1</span> La rumeur</h3>
+<p>Un matin, sans raison, tout le monde croit que les prix vont monter. Si la banque tourne un peu, le taux monte moins que les prix. Le taux <strong>réel</strong> baisse. On achète plus vite, on produit trop, et les prix montent. La rumeur avait raison.</p>
+<p>Si la banque tourne beaucoup, le taux réel monte. On achète moins, et les prix ne montent pas. La rumeur meurt.</p>
+<p>On appelle <strong>solution calme</strong> une suite de <span class="math inline">\(x\)</span> et de <span class="math inline">\(\pi\)</span> qui ne s’envole pas.</p>
+<div id="thm-te-taylor" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.1 (Plus d’un point pour un point)</strong></span> <span class="math inline">\(0 &lt; \beta &lt; 1\)</span>, <span class="math inline">\(\kappa &gt; 0\)</span>, <span class="math inline">\(\sigma &gt; 0\)</span>, <span class="math inline">\(\varphi_\pi \geq 0\)</span>, <span class="math inline">\(\varphi_x \geq 0\)</span>, et aucun coup : <span class="math inline">\(r^{*} = 0\)</span>. Soit <span class="math inline">\(S = \kappa\,(\varphi_\pi - 1) + (1 - \beta)\,\varphi_x\)</span>.</p>
+<ol type="1">
+<li>Si <span class="math inline">\(S &gt; 0\)</span>, la seule solution calme est <span class="math inline">\(x = \pi = 0\)</span>.</li>
+<li>Si <span class="math inline">\(S &lt; 0\)</span>, il y en a une infinité. Une rumeur peut devenir vraie.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>Une matrice.</strong> La deuxième ligne donne <span class="math inline">\(\mathbb{E}\pi' = \frac{\pi - \kappa x}{\beta}\)</span>. On la met dans la première, avec la règle : <span class="math display">\[\mathbb{E} \begin{pmatrix} \pi' \\ x' \end{pmatrix} = A \begin{pmatrix} \pi \\ x \end{pmatrix} , \qquad
+A = \begin{pmatrix} \frac1\beta &amp; - \frac\kappa\beta \\[3pt] \sigma \big( \varphi_\pi - \frac1\beta \big) &amp; 1 + \sigma\varphi_x + \frac{\sigma\kappa}{\beta} \end{pmatrix} .\]</span></p>
+<p><strong>Ses deux nombres.</strong> Ses valeurs propres sont les racines de <span class="math inline">\(p(\mu) = \mu^2 - T\mu + \Delta\)</span>, avec <span class="math inline">\(T = 1 + \frac1\beta + \sigma\varphi_x + \frac{\sigma\kappa}{\beta}\)</span> et <span class="math inline">\(\Delta = \frac{1 + \sigma\varphi_x + \sigma\kappa\varphi_\pi}{\beta}\)</span>. On calcule <span class="math inline">\(p(1) = 1 - T + \Delta = \frac{\sigma S}{\beta}\)</span>.</p>
+<p><strong>Si <span class="math inline">\(S &gt; 0\)</span>.</strong> Le produit des racines, <span class="math inline">\(\Delta\)</span>, dépasse <span class="math inline">\(1\)</span>. Si elles ne sont pas réelles, leur taille commune est <span class="math inline">\(\sqrt\Delta &gt; 1\)</span>. Si elles sont réelles, elles sont positives, car <span class="math inline">\(T &gt; 0\)</span>. Comme <span class="math inline">\(p(1) &gt; 0\)</span>, elles sont du même côté de <span class="math inline">\(1\)</span>, et leur produit dit lequel : au-dessus. Alors <span class="math inline">\(A^k\)</span> agrandit tout vecteur non nul. Comme <span class="math inline">\(\mathbb{E}_t z_{t+k} = A^k z_t\)</span>, une solution calme ne peut être que <span class="math inline">\(z_t = 0\)</span>.</p>
+<p><strong>Si <span class="math inline">\(S &lt; 0\)</span>.</strong> <span class="math inline">\(p(1) &lt; 0\)</span> et <span class="math inline">\(p(0) &gt; 0\)</span> : une racine <span class="math inline">\(\mu\)</span> est entre <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span>. Soit <span class="math inline">\(v\)</span> son vecteur propre. Pour <strong>tout</strong> nombre <span class="math inline">\(a\)</span>, la suite <span class="math inline">\(a\,\mu^t\,v\)</span> est une solution, et elle est calme.</p>
+</div>
+<p>On appelle <span class="math inline">\(\varphi_\pi &gt; 1\)</span> le <strong>principe de Taylor</strong>. Le mot important est « plus ». La banque ne suit pas les prix. Elle les dépasse.</p>
+<div id="exm-te-deux" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.2 (Deux boutons)</strong></span> <span class="math inline">\(\beta = 0{,}99\)</span>, <span class="math inline">\(\kappa = 0{,}1\)</span>, <span class="math inline">\(\sigma = 1\)</span>, <span class="math inline">\(\varphi_x = 0\)</span>. Trouver les racines pour <span class="math inline">\(\varphi_\pi = 0{,}5\)</span>, puis pour <span class="math inline">\(\varphi_\pi = 1{,}5\)</span>. Dans le premier cas, une rumeur met les prix à <span class="math inline">\(+1\,\%\)</span>. Quelle activité la rend vraie ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(T = 1 + \frac{1{,}1}{0{,}99} = 2{,}111\)</span> dans les deux cas.</p>
+<p><em>Bouton faible.</em> <span class="math inline">\(\Delta = \frac{1{,}05}{0{,}99} = 1{,}061\)</span>. Racines : <span class="math inline">\(\frac{2{,}111 \pm \sqrt{4{,}457 - 4{,}242}}{2}\)</span>, soit <span class="math inline">\(0{,}824\)</span> et <span class="math inline">\(1{,}287\)</span>.</p>
+<p><em>Bouton fort.</em> <span class="math inline">\(\Delta = \frac{1{,}15}{0{,}99} = 1{,}162\)</span>, et <span class="math inline">\(4{,}457 - 4{,}646 &lt; 0\)</span>. Les racines ne sont pas réelles. Leur taille est <span class="math inline">\(\sqrt{1{,}162} = 1{,}08\)</span>.</p>
+<p><em>La rumeur.</em> Si <span class="math inline">\(\pi_0 = 1\)</span> et <span class="math inline">\(\pi_1 = 0{,}824\)</span>, alors <span class="math inline">\(x_0 = \frac{1 - 0{,}99 \times 0{,}824}{0{,}1} = 1{,}84\)</span>.</p>
+<p><strong>Résultat.</strong> Avec le bouton faible, la rumeur tient debout : on produit <span class="math inline">\(1{,}8\,\%\)</span> de trop, les prix montent, et tout le monde avait raison. Il faut plus de trois trimestres pour que la moitié s’en aille. Avec le bouton fort, aucune rumeur ne tient.</p>
+<div class="enc enc-interpretation">
+<div class="enc-titre">
+Interprétation
+</div>
+<p><strong>Ce que le théorème ne dit pas.</strong> Un bouton trop faible ne fait pas <strong>exploser</strong> les prix. Il les laisse <strong>libres</strong> : ils peuvent monter, baisser, ou ne rien faire, selon ce que les gens croient. Personne ne tient la chaudière.</p>
+</div>
+</section>
+</section>
+<section id="sec-te-coup" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-te-coup"><span class="header-section-number">5.3</span> Un coup, à la main</h2>
+<section id="la-peur" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="la-peur"><span class="header-section-number">5.3.1</span> La peur</h3>
+<p>Les gens ont peur de l’hiver. Ils gardent leur argent. Dans le modèle, le taux naturel baisse : <span class="math inline">\(r^{*}_t = u_t\)</span>, avec <span class="math inline">\(u_t &lt; 0\)</span>. La peur s’en va peu à peu : <span class="math inline">\(u_{t+1} = \rho\,u_t\)</span>, plus un hasard que personne ne prévoit.</p>
+<div id="thm-te-coup" class="theorem">
+<p><span class="theorem-title"><strong>Théorème 5.2 (Tout le pays en deux fractions)</strong></span> <span class="math inline">\(\varphi_\pi &gt; 1\)</span>, <span class="math inline">\(\varphi_x \geq 0\)</span> et <span class="math inline">\(0 \leq \rho &lt; 1\)</span>. La seule solution calme est <span class="math display">\[x_t = \frac{\sigma\,(1 - \beta\rho)}{D}\,u_t , \qquad \pi_t = \frac{\sigma\,\kappa}{D}\,u_t , \qquad D = (1 - \beta\rho)(1 - \rho + \sigma\varphi_x) + \sigma\kappa\,(\varphi_\pi - \rho) .\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>On devine.</strong> Le seul moteur est <span class="math inline">\(u\)</span>. On essaie <span class="math inline">\(x = a u\)</span> et <span class="math inline">\(\pi = b u\)</span>. Alors <span class="math inline">\(\mathbb{E} x' = \rho x\)</span> et <span class="math inline">\(\mathbb{E} \pi' = \rho \pi\)</span>.</p>
+<p><strong>On vérifie.</strong> La courbe de Phillips donne <span class="math inline">\((1 - \beta\rho)\,b = \kappa\,a\)</span>. La demande donne <span class="math inline">\((1 - \rho + \sigma\varphi_x)\,a + \sigma (\varphi_\pi - \rho)\,b = \sigma\)</span>. On remplace <span class="math inline">\(a\)</span> : on trouve <span class="math inline">\(b = \frac{\sigma\kappa}{D}\)</span>. Comme <span class="math inline">\(\varphi_\pi &gt; 1 &gt; \rho\)</span>, <span class="math inline">\(D &gt; 0\)</span>.</p>
+<p><strong>C’est la seule.</strong> La différence de deux solutions calmes n’a plus de coup. Par le <a href="#thm-te-taylor" class="quarto-xref">théorème&nbsp;<span>5.1</span></a>, elle est nulle.</p>
+</div>
+<div id="exm-te-peur" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.3 (Un hiver de peur)</strong></span> <span class="math inline">\(u = -1\)</span> et <span class="math inline">\(\rho = 0{,}5\)</span>. Calculer l’activité, les prix et le taux avec <span class="math inline">\(\varphi_\pi = 1{,}5\)</span>, puis avec <span class="math inline">\(\varphi_\pi = 3\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(1 - \beta\rho = 0{,}505\)</span>. Avec <span class="math inline">\(1{,}5\)</span> : <span class="math inline">\(D = 0{,}505 \times 0{,}5 + 0{,}1 \times 1 = 0{,}3525\)</span>. Donc <span class="math inline">\(x = -\frac{0{,}505}{0{,}3525} = -1{,}43\)</span>, <span class="math inline">\(\pi = -\frac{0{,}1}{0{,}3525} = -0{,}28\)</span>, et <span class="math inline">\(i = 1{,}5 \times (-0{,}284) = -0{,}43\)</span>. Avec <span class="math inline">\(3\)</span> : <span class="math inline">\(D = 0{,}5025\)</span>, <span class="math inline">\(x = -1{,}00\)</span>, <span class="math inline">\(\pi = -0{,}20\)</span>, <span class="math inline">\(i = -0{,}60\)</span>.</p>
+<p><strong>Résultat.</strong> Un bouton plus fort rend l’hiver plus doux. Chaque trimestre, tout diminue de moitié, comme la peur.</p>
+</section>
+<section id="et-si-la-banque-se-trompait" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="et-si-la-banque-se-trompait"><span class="header-section-number">5.3.2</span> Et si la banque se trompait ?</h3>
+<p>Le même calcul sert deux fois. Si la banque pousse son taux de <span class="math inline">\(e\)</span> sans raison, la demande voit <span class="math inline">\(u - e\)</span>. Un taux trop haut de <span class="math inline">\(1\)</span> est <strong>la même chose</strong> qu’une peur de <span class="math inline">\(-1\)</span>.</p>
+<div id="exm-te-surprise" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.4 (Une main trop lourde)</strong></span> La banque pousse son taux de <span class="math inline">\(1\)</span> point, par surprise. L’erreur s’éteint comme la peur, <span class="math inline">\(\rho = 0{,}5\)</span>, et <span class="math inline">\(\varphi_\pi = 1{,}5\)</span>. Que font l’activité et les prix ? De combien le taux monte-t-il vraiment ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(x = -1{,}43\)</span> et <span class="math inline">\(\pi = -0{,}28\)</span>. Le taux est <span class="math inline">\(1 + 1{,}5 \times (-0{,}284) = 0{,}57\)</span>.</p>
+<p><strong>Résultat.</strong> La banque a poussé d’un point, et l’on ne voit que <span class="math inline">\(0{,}57\)</span> : les prix baissent, et sa propre règle la retient. Qui regarde seulement le taux croit que la banque a peu agi.</p>
+</section>
+</section>
+<section id="sec-te-limites" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-te-limites"><span class="header-section-number">5.4</span> Un bouton, et ses limites</h2>
+<section id="le-froid-de-dehors-et-la-chaudière-cassée" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="le-froid-de-dehors-et-la-chaudière-cassée"><span class="header-section-number">5.4.1</span> Le froid de dehors, et la chaudière cassée</h3>
+<p>Il y a deux sortes de coups. La <strong>peur</strong> change ce que l’on veut acheter. Le <strong>coût</strong> change ce que l’on peut vendre au même prix : le blé, le gaz, le dinar. On l’ajoute à la deuxième ligne : <span class="math inline">\(\pi_t = \beta\,\mathbb{E}_t \pi_{t+1} + \kappa x_t + \nu_t\)</span>.</p>
+<div id="prp-te-coincidence" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.2 (Ce qu’un seul taux peut faire)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>Sans coup de coût, la règle <span class="math inline">\(i_t = r^{*}_t + \varphi_\pi\,\pi_t\)</span>, avec <span class="math inline">\(\varphi_\pi &gt; 1\)</span>, donne <span class="math inline">\(x = \pi = 0\)</span> pour toujours. Un seul taux suffit.</li>
+<li>Si <span class="math inline">\(\nu_t \neq 0\)</span>, <strong>aucun</strong> taux ne donne <span class="math inline">\(x = \pi = 0\)</span> à toutes les dates.</li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span><strong>1.</strong> On met cette règle dans la demande : <span class="math inline">\(r^{*}\)</span> s’en va. Il ne reste aucun coup. On applique le <a href="#thm-te-taylor" class="quarto-xref">théorème&nbsp;<span>5.1</span></a>.</p>
+<p><strong>2.</strong> Si <span class="math inline">\(x\)</span> et <span class="math inline">\(\pi\)</span> étaient toujours nuls, la deuxième ligne donnerait <span class="math inline">\(0 = \nu_t\)</span>.</p>
+</div>
+<p>Contre la peur, on peut tout réparer à la fois. Olivier Blanchard et Jordi Galí appellent cela la « divine coïncidence » <span class="citation" data-cites="BlanchardGali2007">(<a href="../references.html#ref-BlanchardGali2007" role="doc-biblioref">Blanchard et Galí, 2007</a>)</span>. Elle demande pourtant de <strong>voir</strong> <span class="math inline">\(r^{*}\)</span>, et personne ne le voit.</p>
+<div id="exm-te-cout" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.5 (La chaudière casse)</strong></span> Le coût monte d’un point, un seul trimestre : <span class="math inline">\(\nu = 1\)</span> et <span class="math inline">\(\rho = 0\)</span>. Calculer les prix et l’activité avec <span class="math inline">\(\varphi_\pi = 1{,}5\)</span>, puis <span class="math inline">\(\varphi_\pi = 5\)</span>.</p>
+</div>
+<p><strong>Résolution.</strong> Demain, tout est calme. Donc <span class="math inline">\(x = - \varphi_\pi\,\pi\)</span> et <span class="math inline">\(\pi = 0{,}1\,x + 1\)</span> : <span class="math inline">\(\pi = \frac{1}{1 + 0{,}1\,\varphi_\pi}\)</span>. Avec <span class="math inline">\(1{,}5\)</span> : <span class="math inline">\(\pi = 0{,}87\)</span> et <span class="math inline">\(x = -1{,}30\)</span>. Avec <span class="math inline">\(5\)</span> : <span class="math inline">\(\pi = 0{,}67\)</span> et <span class="math inline">\(x = -3{,}33\)</span>.</p>
+<p><strong>Résultat.</strong> Pour gagner <span class="math inline">\(0{,}2\)</span> point de prix, on perd <span class="math inline">\(2\)</span> points d’activité. Le bouton ne répare rien. Il <strong>déplace</strong> la douleur. Qui doit choisir ? C’est le chapitre 6.</p>
+</section>
+<section id="le-bouton-est-au-bout" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="le-bouton-est-au-bout"><span class="header-section-number">5.4.2</span> Le bouton est au bout</h3>
+<p>Un taux ne descend guère sous zéro : on garderait des billets. Supposons que la peur soit si forte que le taux reste <strong>trop haut</strong> de <span class="math inline">\(d\)</span> pendant <span class="math inline">\(n\)</span> trimestres, même à zéro.</p>
+<div id="prp-te-plancher" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 5.3 (Le trou se creuse)</strong></span> Pendant encore <span class="math inline">\(n\)</span> trimestres, <span class="math inline">\(i - r^{*} = d &gt; 0\)</span>. Ensuite, <span class="math inline">\(x = \pi = 0\)</span>. Alors, aujourd’hui, <span class="math inline">\(\pi_n &lt; 0\)</span>, et <span class="math inline">\(x_n \leq - n\,\sigma\,d\)</span>, avec une perte <strong>strictement</strong> plus grande dès que <span class="math inline">\(n \geq 2\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Démonstration</em>. </span>On remonte depuis la fin. Avec <span class="math inline">\(n\)</span> trimestres devant soi, <span class="math inline">\(x_n = x_{n-1} + \sigma \pi_{n-1} - \sigma d\)</span> et <span class="math inline">\(\pi_n = \beta \pi_{n-1} + \kappa x_n\)</span>, avec <span class="math inline">\(x_0 = \pi_0 = 0\)</span>.</p>
+<p>Pour <span class="math inline">\(n = 1\)</span> : <span class="math inline">\(x_1 = -\sigma d\)</span> et <span class="math inline">\(\pi_1 = -\kappa\sigma d &lt; 0\)</span>. Si c’est vrai pour <span class="math inline">\(n - 1\)</span>, alors <span class="math inline">\(x_n \leq - (n-1) \sigma d + \sigma\pi_{n-1} - \sigma d &lt; - n \sigma d\)</span>, et <span class="math inline">\(\pi_n &lt; 0\)</span>.</p>
+</div>
+<p>Les prix baissent. Donc le taux réel monte. Donc on achète encore moins. Le froid nourrit le froid.</p>
+<div id="exm-te-hiver" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.6 (Quatre trimestres de gel)</strong></span> <span class="math inline">\(d = 1\)</span> et <span class="math inline">\(n = 4\)</span>. Calculer <span class="math inline">\(x\)</span> et <span class="math inline">\(\pi\)</span>. Puis la banque <strong>promet</strong> : quand le froid sera fini, elle laissera le taux trop bas de <span class="math inline">\(1\)</span> pendant un trimestre de plus. Refaire le calcul.</p>
+</div>
+<p><strong>Résolution.</strong> Sans promesse, en remontant le temps : <span class="math inline">\(x\)</span> vaut <span class="math inline">\(-1\)</span>, puis <span class="math inline">\(-2{,}10\)</span>, <span class="math inline">\(-3{,}41\)</span> et <span class="math inline">\(-5{,}06\)</span> ; <span class="math inline">\(\pi\)</span> vaut <span class="math inline">\(-0{,}10\)</span>, <span class="math inline">\(-0{,}31\)</span>, <span class="math inline">\(-0{,}65\)</span> et <span class="math inline">\(-1{,}15\)</span>. Avec la promesse, on part de <span class="math inline">\(x = 1\)</span> et <span class="math inline">\(\pi = 0{,}1\)</span> : <span class="math inline">\(x\)</span> vaut <span class="math inline">\(0{,}10\)</span>, puis <span class="math inline">\(-0{,}79\)</span>, <span class="math inline">\(-1{,}76\)</span> et <span class="math inline">\(-2{,}91\)</span>.</p>
+<p><strong>Résultat.</strong> Quatre trimestres de gel coûtent plus de <span class="math inline">\(5\,\%\)</span> au début, pas <span class="math inline">\(4\)</span>. Une promesse d’un seul trimestre en enlève presque <strong>la moitié</strong>. Encore faut-il y croire : le jour venu, la banque aura envie de ne pas la tenir.</p>
+<div id="fig-te-hiver" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-te-hiver-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/4f4266de6c.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-te-hiver-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: Le même gel, avec et sans promesse. Calculs de l’auteur.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-te-faits" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-te-faits"><span class="header-section-number">5.5</span> Ce que disent les faits</h2>
+<section id="une-ligne-pour-une-banque" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="une-ligne-pour-une-banque"><span class="header-section-number">5.5.1</span> Une ligne pour une banque</h3>
+<p>En 1993, John Taylor propose une règle que tout le monde peut calculer sur un coin de table : <span class="math display">\[i = 2 + \pi + 0{,}5\,(\pi - 2) + 0{,}5\,x ,\]</span> où tout est compté <strong>par an</strong>, en pour cent. Le premier <span class="math inline">\(2\)</span> est le taux réel du repos, le second la hausse des prix que l’on vise. Elle suit de près le taux américain de la fin des années 1980 <span class="citation" data-cites="Taylor1993">(<a href="../references.html#ref-Taylor1993" role="doc-biblioref">Taylor, 1993</a>)</span>.</p>
+<div id="exm-te-regle" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.7 (Sur un coin de table)</strong></span> Les prix montent de <span class="math inline">\(3\,\%\)</span>, et l’on produit <span class="math inline">\(1\,\%\)</span> de trop. Que dit la règle ? Et si les prix montent de <span class="math inline">\(9\,\%\)</span>, avec <span class="math inline">\(x = 0\)</span> ? De combien le taux bouge-t-il quand les prix montent d’un point ?</p>
+</div>
+<p><strong>Résolution.</strong> <span class="math inline">\(2 + 3 + 0{,}5 + 0{,}5 = 6\)</span>. Puis <span class="math inline">\(2 + 9 + 3{,}5 = 14{,}5\)</span>. Un point de prix : <span class="math inline">\(1 + 0{,}5 = 1{,}5\)</span> point de taux.</p>
+<p><strong>Résultat.</strong> <span class="math inline">\(\varphi_\pi = 1{,}5\)</span> : le principe de Taylor est dans la règle.</p>
+<p><strong>Avant et après.</strong> Clarida, Galí et Gertler mesurent le bouton américain depuis 1960. Avant 1979, quand on attendait plus d’inflation, le taux <strong>réel</strong> baissait : le bouton tournait moins que le froid. Dans leur modèle, des rumeurs pouvaient alors devenir vraies. Après 1979, avec Paul Volcker puis Alan Greenspan, le bouton tourne bien plus fort, et le modèle devient stable <span class="citation" data-cites="ClaridaEtAl2000">(<a href="../references.html#ref-ClaridaEtAl2000" role="doc-biblioref">Clarida et al., 2000</a>)</span>.</p>
+<div class="portrait">
+<div class="p-fiche">
+<div class="medaillon">
+MW
+</div>
+<div class="p-nom">
+Michael Woodford
+</div>
+<div class="p-dates">
+né en 1955
+</div>
+<div class="p-lieux">
+Chicopee, Yale, New York
+</div>
+</div>
+<div class="p-texte">
+<p><strong>Un juriste.</strong> Il entre à la faculté de droit de Yale en 1977. Il n’a jamais suivi un cours d’économie, et le sujet ne l’attire pas. Mais presque chaque cours de droit en parle.</p>
+<p><strong>Un autre chemin.</strong> Un professeur, Henry Hansmann, lui montre que les économistes posent leurs questions d’une façon intéressante. Il finit son droit, puis part au MIT. À vingt-six ans, encore étudiant, il reçoit une bourse MacArthur.</p>
+<p><strong>Un livre.</strong> <em>Interest and Prices</em> paraît en 2003. Son titre salue Wicksell, qu’il admire.</p>
+<p><strong>Le téléphone.</strong> Le 12 octobre 2026, vers quatre heures et demie du matin, Stockholm appelle. Ce jour-là, ses étudiants ont un examen. Ils espèrent sans doute qu’il va l’annuler, dit-il.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="Yale2026">Yale News (<a href="../references.html#ref-Yale2026" role="doc-biblioref">2026</a>)</span>, <span class="citation" data-cites="NobelWoodford2026">Fondation Nobel, entretien avec Michael Woodford (<a href="../references.html#ref-NobelWoodford2026" role="doc-biblioref">2026</a>)</span> et <span class="citation" data-cites="Woodford2003">Woodford (<a href="../references.html#ref-Woodford2003" role="doc-biblioref">2003</a>)</span>.</p>
+</div>
+</div>
+</div>
+<div class="enc enc-critique">
+<div class="enc-titre">
+Un beau modèle, trois doutes
+</div>
+<p><strong>Une solution choisie.</strong> Le <a href="#thm-te-taylor" class="quarto-xref">théorème&nbsp;<span>5.1</span></a> dit : les autres chemins s’envolent, donc on les retire. John Cochrane demande : et pourquoi des prix ne s’envoleraient-ils pas ? Rien, dans les trois lignes, ne l’interdit <span class="citation" data-cites="Cochrane2011">(<a href="../references.html#ref-Cochrane2011" role="doc-biblioref">Cochrane, 2011</a>)</span>.</p>
+<p><strong>Des promesses trop fortes.</strong> Une hausse dans deux ans agit autant qu’une hausse aujourd’hui. Personne ne vit ainsi. Si les familles ont peur de manquer, et ne peuvent pas toujours emprunter, les promesses lointaines agissent beaucoup moins <span class="citation" data-cites="McKayEtAl2016">(<a href="../references.html#ref-McKayEtAl2016" role="doc-biblioref">McKay et al., 2016</a>)</span>.</p>
+<p><strong>Pas de banques.</strong> Le taux du modèle est celui de toutes les familles. Dans la vie, entre le bouton et l’appartement, il y a des tuyaux.</p>
+</div>
+<div class="enc enc-vivante">
+<div class="enc-titre">
+Un modèle pour l’Algérie
+</div>
+<p><strong>Trois lignes, et beaucoup d’autres.</strong> En 2026, le Fonds monétaire international publie le modèle qui sert aux prévisions de la Banque d’Algérie. On y retrouve l’écart d’activité, la courbe de Phillips et une règle <span class="citation" data-cites="AMPM2026">(<a href="../references.html#ref-AMPM2026" role="doc-biblioref">Abderrahim et al., 2026</a>)</span>.</p>
+<p><strong>Ce qui change.</strong> Le bouton principal n’est pas le taux. C’est la <strong>quantité de monnaie</strong>. Les auteurs expliquent pourquoi : plus de <span class="math inline">\(85\,\%\)</span> des banques sont publiques, des prêts sont aidés, et l’argent dort souvent en excès. Le taux agit peu.</p>
+<p><strong>Ce que l’on y lit.</strong> Le modèle vise <span class="math inline">\(4\,\%\)</span> d’inflation. Il pose un taux réel de repos de <span class="math inline">\(-1{,}5\,\%\)</span>. Et face à l’inflation, la monnaie réagit de <span class="math inline">\(1{,}2\)</span> pour <span class="math inline">\(1\)</span>. Ces nombres sont <strong>choisis</strong>, pas estimés : les séries sont trop courtes.</p>
+<div class="plusloin">
+<em>Pour aller plus loin</em>
+<p>Voir <span class="citation" data-cites="AMPM2026">Abderrahim et al. (<a href="../references.html#ref-AMPM2026" role="doc-biblioref">2026</a>)</span> et <span class="citation" data-cites="PlebaniGbohoui2025">Plebani et Gbohoui (<a href="../references.html#ref-PlebaniGbohoui2025" role="doc-biblioref">2025</a>)</span>.</p>
+</div>
+</div>
+<div class="enc enc-attention">
+<div class="enc-titre">
+Trois erreurs à éviter
+</div>
+<p><strong>« Le taux monte, donc la banque lutte contre les prix. »</strong> Pas si les prix montent plus. Il faut regarder le taux <strong>réel</strong>.</p>
+<p><strong>« Un bouton trop faible fait exploser les prix. »</strong> Il les laisse libres. Ce n’est pas la même chose.</p>
+<p><strong>« Un taux bas est toujours un cadeau. »</strong> Au plancher, un taux de zéro peut être encore trop haut.</p>
+</div>
+</section>
+</section>
+<section id="sec-te-algerie" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-te-algerie"><span class="header-section-number">5.6</span> Application : un bouton presque immobile</h2>
+<section id="vingt-deux-ans" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="vingt-deux-ans"><span class="header-section-number">5.6.1</span> Vingt-deux ans</h3>
+<p>Le taux officiel de la Banque d’Algérie passe de <span class="math inline">\(4{,}5\)</span> à <span class="math inline">\(4\,\%\)</span> en mars 2004. Il ne bouge plus pendant <strong>douze ans</strong>. Il descend à <span class="math inline">\(3{,}5\,\%\)</span> en octobre 2016, à <span class="math inline">\(3\,\%\)</span> au printemps 2020, à <span class="math inline">\(2{,}75\,\%\)</span> fin août 2025, puis à <span class="math inline">\(2{,}5\,\%\)</span> en janvier 2026 <span class="citation" data-cites="BABulletin56 AlgerieEco2026taux">(<a href="../references.html#ref-AlgerieEco2026taux" role="doc-biblioref">Algérie Éco, 2026</a>; <a href="../references.html#ref-BABulletin56" role="doc-biblioref">Banque d’Algérie, 2021</a>)</span>. Pendant ce temps, la hausse des prix va de <span class="math inline">\(1{,}4\)</span> à <span class="math inline">\(9{,}3\,\%\)</span> par an.</p>
+<div id="exm-te-reel" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.8 (Le taux réel de 2023)</strong></span> En 2023, le taux est de <span class="math inline">\(3\,\%\)</span>, et les prix montent de <span class="math inline">\(9{,}3\,\%\)</span>. Calculer le taux réel. Que dirait une règle de Taylor qui vise <span class="math inline">\(4\,\%\)</span>, avec un taux réel de repos de <span class="math inline">\(-1{,}5\,\%\)</span> ?</p>
+</div>
+<p><strong>Résolution.</strong> Le taux réel : <span class="math inline">\(\frac{1{,}03}{1{,}0932} - 1 = -5{,}8\,\%\)</span>. La règle : <span class="math inline">\(i = -1{,}5 + \pi + 0{,}5\,(\pi - 4)\)</span>, soit <span class="math inline">\(2{,}5 + 1{,}5\,(\pi - 4) = 2{,}5 + 1{,}5 \times 5{,}32 = 10{,}5\,\%\)</span>.</p>
+<p><strong>Résultat.</strong> La règle demande <span class="math inline">\(10{,}5\)</span>. Le bouton est à <span class="math inline">\(3\)</span>. Une banque qui emprunte à la Banque d’Algérie rend bien moins de pain qu’elle n’en a reçu.</p>
+<div id="tbl-te-dz" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[14,21,20,18,27]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-te-dz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.2: En pour cent, moyennes de l’année. Quand la règle donne moins que zéro, on écrit <span class="math inline">\(0\)</span>. Sources : <span class="citation" data-cites="WDI2026">Banque mondiale (<a href="../references.html#ref-WDI2026" role="doc-biblioref">2026</a>)</span>, <span class="citation" data-cites="BABulletin56">Banque d’Algérie (<a href="../references.html#ref-BABulletin56" role="doc-biblioref">2021</a>)</span>, <span class="citation" data-cites="AlgerieEco2026taux">Algérie Éco (<a href="../references.html#ref-AlgerieEco2026taux" role="doc-biblioref">2026</a>)</span>. Calculs de l’auteur
+</figcaption>
+<div aria-describedby="tbl-te-dz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 21%">
+<col style="width: 20%">
+<col style="width: 18%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Année</th>
+<th style="text-align: right;">Hausse des prix</th>
+<th style="text-align: right;">Taux officiel</th>
+<th style="text-align: right;">Taux réel</th>
+<th style="text-align: right;">Ce que dirait la règle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2012</td>
+<td style="text-align: right;"><span class="math inline">\(8{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-4{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(9{,}8\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2016</td>
+<td style="text-align: right;"><span class="math inline">\(6{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6{,}1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2019</td>
+<td style="text-align: right;"><span class="math inline">\(2{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2021</td>
+<td style="text-align: right;"><span class="math inline">\(7{,}2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-3{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7{,}3\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: right;"><span class="math inline">\(9{,}3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3{,}0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-5{,}8\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10{,}5\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: right;"><span class="math inline">\(1{,}4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2{,}9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-te-algerie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-te-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/7925813b25.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-te-algerie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: Les prix bougent, la règle aussi, le taux presque pas. Algérie, de 2004 à 2025. Sources : voir le <a href="#tbl-te-dz" class="quarto-xref">tableau&nbsp;<span>5.2</span></a>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="et-pourtant-les-prix-sont-revenus" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="et-pourtant-les-prix-sont-revenus"><span class="header-section-number">5.6.2</span> Et pourtant, les prix sont revenus</h3>
+<div id="exm-te-pente" class="theorem example">
+<p><span class="theorem-title"><strong>Exemple 5.9 (La réponse du bouton)</strong></span> De 2004 à 2025, on trace la droite qui passe au mieux entre la hausse des prix et le taux. Quand les prix montent d’un point, le taux bouge de <span class="math inline">\(-0{,}04\)</span> point. Que dit le <a href="#thm-te-taylor" class="quarto-xref">théorème&nbsp;<span>5.1</span></a> ? Que s’est-il passé de 2023 à 2025 ?</p>
+</div>
+<p><strong>Résolution.</strong> Lisons cette pente comme un bouton : <span class="math inline">\(\varphi_\pi = -0{,}04\)</span>, loin sous <span class="math inline">\(1\)</span>. Le théorème dit : les prix ne sont tenus par rien. Or ils passent de <span class="math inline">\(9{,}3\)</span> à <span class="math inline">\(1{,}4\,\%\)</span> en deux ans, et le taux n’a presque pas bougé.</p>
+<p><strong>Résultat.</strong> Un bouton immobile n’a pas empêché les prix de monter. Il ne les a pas fait redescendre non plus. <strong>Autre chose</strong> les tient. Au chapitre 4, les produits frais sautent de <span class="math inline">\(22\,\%\)</span> en 2023, puis de <span class="math inline">\(4{,}5\,\%\)</span> seulement en 2024. Et le dollar officiel, de <span class="math inline">\(142\)</span> dinars en 2022, n’en vaut plus que <span class="math inline">\(134\)</span> en 2024.</p>
+<p>Le Fonds monétaire international a cherché un effet du taux algérien sur les prix et la production. Il n’en trouve pas de net <span class="citation" data-cites="PlebaniGbohoui2025">(<a href="../references.html#ref-PlebaniGbohoui2025" role="doc-biblioref">Plebani et Gbohoui, 2025</a>)</span>. Dans l’immeuble, le bouton n’est presque pas relié aux radiateurs.</p>
+<div class="enc enc-donnees">
+<div class="enc-titre">
+Ce qui tient, et ce qui ne tient pas
+</div>
+<p><strong>Ce qui tient.</strong> Le taux réel est négatif <span class="math inline">\(12\)</span> années sur <span class="math inline">\(22\)</span>. Le taux ne suit pas les prix, quelle que soit la cible que l’on prend.</p>
+<p><strong>Ce qui tient moins.</strong> Le chiffre de la règle. Avec les nombres de Taylor (<span class="math inline">\(2\)</span> et <span class="math inline">\(2\)</span>), elle demanderait encore plus : <span class="math inline">\(15\,\%\)</span> en 2023. Et le taux officiel n’est pas un seul taux : jusqu’en 2020, nous prenons le <strong>réescompte</strong>, presque jamais utilisé. Un autre tableau de la Banque d’Algérie donne <span class="math inline">\(3{,}75\,\%\)</span> à partir de 2017, au lieu de <span class="math inline">\(3{,}5\)</span>.</p>
+<p><strong>Ce que l’on ne sait pas.</strong> Ce qu’aurait fait un taux à <span class="math inline">\(10\,\%\)</span>. Il aurait peut-être coûté des emplois, sans changer le prix des tomates.</p>
+</div>
+<p><strong>Prudence.</strong> La droite de l’exemple n’est pas la règle de la banque. Elle montre seulement que les deux ne bougent pas ensemble. Et le modèle suppose que toutes les familles empruntent et placent au taux officiel. En Algérie, ce n’est pas le cas.</p>
+</section>
+</section>
+<section id="sec-te-code" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-te-code"><span class="header-section-number">5.7</span> Vérifier en R, puis en Python</h2>
+<p>Le premier code calcule les deux racines pour quatre boutons. Le deuxième suit un hiver de peur sans la formule, pas à pas. Le troisième remonte le gel. Le quatrième lit les taux algériens.</p>
+<section id="en-r" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="en-r"><span class="header-section-number">5.7.1</span> En R</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> .<span class="dv">99</span>; k <span class="ot">&lt;-</span> .<span class="dv">1</span>; s <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (f <span class="cf">in</span> <span class="fu">c</span>(.<span class="dv">5</span>, .<span class="dv">9</span>, <span class="fl">1.5</span>, <span class="dv">3</span>)) {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  A <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="sc">/</span>b, s <span class="sc">*</span> (f <span class="sc">-</span> <span class="dv">1</span><span class="sc">/</span>b), <span class="sc">-</span>k<span class="sc">/</span>b, <span class="dv">1</span> <span class="sc">+</span> s <span class="sc">*</span> k<span class="sc">/</span>b), <span class="dv">2</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"phi ="</span>, f, <span class="st">": tailles"</span>, <span class="fu">round</span>(<span class="fu">sort</span>(<span class="fu">Mod</span>(<span class="fu">eigen</span>(A)<span class="sc">$</span>values)), <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>) }</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>phi = 0.5 : tailles 0.824 1.287 
+phi = 0.9 : tailles 0.941 1.17 
+phi = 1.5 : tailles 1.078 1.078 
+phi = 3 : tailles 1.146 1.146 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>peur <span class="ot">&lt;-</span> <span class="cf">function</span>(f, <span class="at">r =</span> .<span class="dv">5</span>, <span class="at">n =</span> <span class="dv">200</span>) {         <span class="co"># en partant de la fin</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="dv">0</span>; p <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (t <span class="cf">in</span> n<span class="sc">:</span><span class="dv">1</span>) {                             <span class="co"># la peur vaut -r^(t-1)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    u <span class="ot">&lt;-</span> <span class="sc">-</span>r<span class="sc">^</span>(t <span class="sc">-</span> <span class="dv">1</span>)                            <span class="co"># x = x' - s(f p - p' - u)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    x0 <span class="ot">&lt;-</span> (x <span class="sc">-</span> s <span class="sc">*</span> (f <span class="sc">*</span> b <span class="sc">*</span> p <span class="sc">-</span> p <span class="sc">-</span> u)) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> s <span class="sc">*</span> f <span class="sc">*</span> k)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    p <span class="ot">&lt;-</span> b <span class="sc">*</span> p <span class="sc">+</span> k <span class="sc">*</span> x0; x <span class="ot">&lt;-</span> x0 }</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">x =</span> x, <span class="at">prix =</span> p, <span class="at">taux =</span> f <span class="sc">*</span> p) }</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="st">"1,5"</span> <span class="ot">=</span> <span class="fu">peur</span>(<span class="fl">1.5</span>), <span class="st">"3"</span> <span class="ot">=</span> <span class="fu">peur</span>(<span class="dv">3</span>)), <span class="dv">2</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        x  prix  taux
+1,5 -1.43 -0.28 -0.43
+3   -1.00 -0.20 -0.60</code></pre>
+</div>
+</div>
+</section>
+<section id="en-python" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="en-python"><span class="header-section-number">5.7.2</span> En Python</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gel(x, p, n<span class="op">=</span><span class="dv">4</span>, b<span class="op">=</span><span class="fl">.99</span>, k<span class="op">=</span><span class="fl">.1</span>, d<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    suite <span class="op">=</span> []</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> x <span class="op">+</span> p <span class="op">-</span> d</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> b <span class="op">*</span> p <span class="op">+</span> k <span class="op">*</span> x</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        suite.append(<span class="bu">round</span>(x, <span class="dv">2</span>))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> suite</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sans promesse"</span>, gel(<span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"avec promesse"</span>, gel(<span class="dv">1</span>, <span class="fl">.1</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sans promesse [-1, -2.1, -3.41, -5.06]
+avec promesse [0.1, -0.79, -1.76, -2.91]</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="bu">list</span>(csv.DictReader(<span class="bu">open</span>(<span class="st">"../code/algerie_taux_2000_2025.csv"</span>)))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>an, prix, taux <span class="op">=</span> (np.array([<span class="bu">float</span>(r[c]) <span class="cf">for</span> r <span class="kw">in</span> L])</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>                  <span class="cf">for</span> c <span class="kw">in</span> (<span class="st">"annee"</span>, <span class="st">"prix"</span>, <span class="st">"taux"</span>))</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>reel <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> ((<span class="dv">1</span> <span class="op">+</span> taux <span class="op">/</span> <span class="dv">100</span>) <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> prix <span class="op">/</span> <span class="dv">100</span>) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>regle <span class="op">=</span> np.maximum(<span class="dv">0</span>, <span class="fl">2.5</span> <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> (prix <span class="op">-</span> <span class="dv">4</span>))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> a <span class="kw">in</span> (<span class="dv">2012</span>, <span class="dv">2016</span>, <span class="dv">2019</span>, <span class="dv">2021</span>, <span class="dv">2023</span>, <span class="dv">2025</span>):</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> <span class="bu">int</span>(a <span class="op">-</span> <span class="dv">2000</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(a, <span class="op">*</span>[<span class="bu">round</span>(<span class="bu">float</span>(v[i]) <span class="op">+</span> <span class="fl">1e-9</span>, <span class="dv">1</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>               <span class="cf">for</span> v <span class="kw">in</span> (prix, taux, reel, regle)])</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> an <span class="op">&gt;=</span> <span class="dv">2004</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pente"</span>, <span class="bu">round</span>(<span class="bu">float</span>(np.polyfit(prix[m], taux[m], <span class="dv">1</span>)[<span class="dv">0</span>]), <span class="dv">2</span>),</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"; taux réel négatif :"</span>, <span class="bu">int</span>((reel[m] <span class="op">&lt;</span> <span class="dv">0</span>).<span class="bu">sum</span>()), <span class="st">"ans sur 22"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2012 8.9 4.0 -4.5 9.8
+2016 6.4 3.9 -2.4 6.1
+2019 2.0 3.5 1.5 0.0
+2021 7.2 3.0 -3.9 7.3
+2023 9.3 3.0 -5.8 10.5
+2025 1.4 2.9 1.5 0.0
+pente -0.04 ; taux réel négatif : 12 ans sur 22</code></pre>
+</div>
+</div>
+<p><strong>Lecture.</strong> Avec <span class="math inline">\(0{,}5\)</span> ou <span class="math inline">\(0{,}9\)</span>, une racine est sous <span class="math inline">\(1\)</span> ; avec <span class="math inline">\(1{,}5\)</span> ou <span class="math inline">\(3\)</span>, aucune. L’hiver pas à pas redonne <span class="math inline">\(-1{,}43\)</span>, <span class="math inline">\(-0{,}28\)</span> et <span class="math inline">\(-0{,}43\)</span>. Le gel donne <span class="math inline">\(-5{,}06\)</span> sans promesse, <span class="math inline">\(-2{,}91\)</span> avec. Les nombres de l’Algérie sont ceux du <a href="#tbl-te-dz" class="quarto-xref">tableau&nbsp;<span>5.2</span></a>.</p>
+</section>
+</section>
+<section id="sec-te-synthese" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-te-synthese"><span class="header-section-number">5.8</span> Synthèse</h2>
+<div id="tbl-te-synthese" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,31,24,17]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-te-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.3: Les résultats du chapitre et leurs conditions
+</figcaption>
+<div aria-describedby="tbl-te-synthese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 31%">
+<col style="width: 24%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Résultat</th>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Référence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Qu’est-ce qui fait acheter ?</td>
+<td style="text-align: left;">tous les taux réels à venir</td>
+<td style="text-align: left;">près du repos</td>
+<td style="text-align: left;"><a href="#prp-te-demande" class="quarto-xref">proposition&nbsp;<span>5.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Combien tourner ?</td>
+<td style="text-align: left;">plus d’un point pour un point</td>
+<td style="text-align: left;">pas de coup</td>
+<td style="text-align: left;"><a href="#thm-te-taylor" class="quarto-xref">théorème&nbsp;<span>5.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Que fait une peur ?</td>
+<td style="text-align: left;">deux fractions</td>
+<td style="text-align: left;"><span class="math inline">\(\varphi_\pi &gt; 1\)</span></td>
+<td style="text-align: left;"><a href="#thm-te-coup" class="quarto-xref">théorème&nbsp;<span>5.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Un seul taux suffit-il ?</td>
+<td style="text-align: left;">contre la peur, oui ; contre un coût, non</td>
+<td style="text-align: left;">on voit <span class="math inline">\(r^{*}\)</span></td>
+<td style="text-align: left;"><a href="#prp-te-coincidence" class="quarto-xref">proposition&nbsp;<span>5.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Et quand il est au bout ?</td>
+<td style="text-align: left;">le trou se creuse</td>
+<td style="text-align: left;">taux à zéro</td>
+<td style="text-align: left;"><a href="#prp-te-plancher" class="quarto-xref">proposition&nbsp;<span>5.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="enc enc-retenir">
+<div class="enc-titre">
+À retenir du chapitre
+</div>
+<ul>
+<li>On achète en regardant le taux réel d’aujourd’hui, et ceux de demain.</li>
+<li>Le taux doit monter plus que les prix. Sinon, une rumeur peut devenir vraie.</li>
+<li>Un seul taux répare la peur. Il ne répare pas une hausse des coûts.</li>
+<li>Au plancher, une promesse vaut mieux qu’un bouton.</li>
+<li>En Algérie, le taux suit peu les prix, et les prix suivent peu le taux.</li>
+</ul>
+</div>
+<p><strong>Retour au problème.</strong> Mourad a compris. Quand il fait deux degrés de moins, il tourne de trois. L’immeuble est tiède, même en janvier.</p>
+<p>Puis, un soir, le tuyau de gaz fuit. Le gaz coûte deux fois plus cher.</p>
+<p>« Je monte ? » demande-t-il. « Il fera chaud, et personne ne pourra payer. Je baisse ? La facture tient, et les enfants ont froid. »</p>
+<p>La voisine du quatrième veut du chaud. Hocine veut une petite facture. Le boulanger s’en moque : il a son four.</p>
+<p>Mourad regarde le bouton. Il sait comment le tourner. Il ne sait plus <strong>où</strong>.</p>
+<p>« Le bouton ne te le dira pas, dit Lila. Il faut d’abord savoir ce que l’on veut. »</p>
+<p><strong>Ce qui n’est pas établi.</strong> On n’a pas dit d’où vient la règle, ni ce que la banque devrait vouloir. On a retiré les chemins qui s’envolent sans dire pourquoi. Toutes les familles sont pareilles. Et l’on n’a pas montré ce qui tient les prix en Algérie. Le chapitre 6 demande ce que doit <strong>vouloir</strong> une banque centrale.</p>
+</section>
+<section id="sec-te-questions" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="sec-te-questions"><span class="header-section-number">5.9</span> Questions de compréhension</h2>
+<ol type="1">
+<li>Le taux monte d’un demi-point, et les prix d’un point. Que fait le taux réel ? Que font les acheteurs ?</li>
+<li>Pourquoi une rumeur sans raison peut-elle devenir vraie ?</li>
+<li>La banque pousse son taux d’un point, et l’on ne voit que <span class="math inline">\(0{,}57\)</span>. Pourquoi ?</li>
+<li>Pourquoi un seul taux répare-t-il la peur, et pas le prix du gaz ?</li>
+<li>Pourquoi une promesse aide-t-elle quand le taux est à zéro ?</li>
+<li>Le taux algérien n’a presque pas bougé, et les prix sont revenus. Le modèle est-il faux ?</li>
+</ol>
+<p><strong>Réponses.</strong></p>
+<ol type="1">
+<li>Il baisse. Ils achètent plus tôt, et les prix montent encore.</li>
+<li>Si l’on croit à la hausse, le taux réel baisse, on achète, et les prix montent vraiment. Rien ne l’arrête si le bouton est faible.</li>
+<li>Les prix baissent, et sa règle fait alors baisser le taux. Les deux se mélangent.</li>
+<li>Contre la peur, prix et activité demandent le même geste. Contre le gaz, ils demandent deux gestes contraires.</li>
+<li>On achète aussi en pensant à demain. Un demain plus chaud réchauffe aujourd’hui.</li>
+<li>Il dit que les prix sont libres, pas qu’ils montent. Et il suppose un bouton relié à toutes les familles, ce qui n’est pas le cas ici.</li>
+</ol>
+</section>
+<section id="sec-te-exercices" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="sec-te-exercices"><span class="header-section-number">5.10</span> Exercices corrigés</h2>
+<p>Les neuf premiers demandent une démonstration, les neuf suivants un calcul. Deux sujets d’examen terminent le chapitre.</p>
+<section id="démontrer" class="level3" data-number="5.10.1">
+<h3 data-number="5.10.1" class="anchored" data-anchor-id="démontrer"><span class="header-section-number">5.10.1</span> Démontrer</h3>
+<div id="exr-te-t1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.1 (D’où vient la condition)</strong></span> L’inflation monte de <span class="math inline">\(1\)</span> pour toujours. Montrer que l’activité monte de <span class="math inline">\(\frac{1 - \beta}{\kappa}\)</span>. De combien le taux monte-t-il ? Retrouver <span class="math inline">\(S &gt; 0\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\pi = \beta\pi + \kappa x\)</span> donne <span class="math inline">\(x = \frac{1 - \beta}{\kappa}\)</span>. Le taux monte de <span class="math inline">\(\varphi_\pi + \varphi_x\,\frac{1 - \beta}{\kappa}\)</span>. Il monte de plus que <span class="math inline">\(1\)</span> si, et seulement si, <span class="math inline">\(\kappa (\varphi_\pi - 1) + (1 - \beta) \varphi_x &gt; 0\)</span>.</p>
+<div id="exr-te-t2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.2 (Des prix de pierre)</strong></span> Les prix ne bougent jamais. Le taux réel est trop haut de <span class="math inline">\(e\)</span>, et cet écart est multiplié par <span class="math inline">\(\rho &lt; 1\)</span> chaque trimestre. Montrer que <span class="math inline">\(x = - \frac{\sigma e}{1 - \rho}\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> C’est la somme de la <a href="#prp-te-demande" class="quarto-xref">proposition&nbsp;<span>5.1</span></a> : <span class="math inline">\(-\sigma e\,(1 + \rho + \rho^2 + \cdots)\)</span>.</p>
+<div id="exr-te-t3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.3 (Le déterminant)</strong></span> Refaire le calcul de <span class="math inline">\(\Delta\)</span>, le déterminant de <span class="math inline">\(A\)</span>, et montrer que <span class="math inline">\(\Delta &gt; 1\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac1\beta \big( 1 + \sigma\varphi_x + \frac{\sigma\kappa}{\beta} \big) + \frac{\sigma\kappa}{\beta} \big( \varphi_\pi - \frac1\beta \big) = \frac{1 + \sigma\varphi_x + \sigma\kappa\varphi_\pi}{\beta}\)</span>. Le haut vaut au moins <span class="math inline">\(1\)</span>, et <span class="math inline">\(\beta &lt; 1\)</span>.</p>
+<div id="exr-te-t4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.4 (La rumeur qui dure)</strong></span> Avec <span class="math inline">\(\varphi_x = 0\)</span> et <span class="math inline">\(\varphi_\pi &lt; 1\)</span>, montrer que la racine <span class="math inline">\(\mu &lt; 1\)</span> monte quand <span class="math inline">\(\varphi_\pi\)</span> monte, et qu’elle tend vers <span class="math inline">\(1\)</span> quand <span class="math inline">\(\varphi_\pi\)</span> tend vers <span class="math inline">\(1\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> Quand <span class="math inline">\(\varphi_\pi\)</span> monte, <span class="math inline">\(\Delta\)</span> monte et <span class="math inline">\(T\)</span> ne change pas : le polynôme monte partout. À gauche de <span class="math inline">\(1\)</span>, il descend jusqu’à <span class="math inline">\(\mu\)</span> : il touche zéro plus loin. À <span class="math inline">\(\varphi_\pi = 1\)</span>, <span class="math inline">\(p(1) = 0\)</span>. Un bouton presque assez fort ne tue pas la rumeur : il la fait <strong>durer</strong>.</p>
+<div id="exr-te-t5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.5 (Un bouton de fer)</strong></span> Dans le <a href="#thm-te-coup" class="quarto-xref">théorème&nbsp;<span>5.2</span></a>, montrer que <span class="math inline">\(x\)</span> et <span class="math inline">\(\pi\)</span> tendent vers <span class="math inline">\(0\)</span> quand <span class="math inline">\(\varphi_\pi\)</span> tend vers l’infini. Et le taux ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(D\)</span> tend vers l’infini, donc les deux fractions tendent vers <span class="math inline">\(0\)</span>. Le taux est <span class="math inline">\(\varphi_\pi \pi = \frac{\sigma\kappa\varphi_\pi}{D}\,u\)</span>, qui tend vers <span class="math inline">\(u\)</span> : il suit le taux naturel, comme dans la <a href="#prp-te-coincidence" class="quarto-xref">proposition&nbsp;<span>5.2</span></a>.</p>
+<div id="exr-te-t6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.6 (Un coût qui dure)</strong></span> On suppose <span class="math inline">\(u = 0\)</span>, <span class="math inline">\(\varphi_x = 0\)</span>, et un coût <span class="math inline">\(\nu\)</span> qui est multiplié par <span class="math inline">\(\rho\)</span> chaque trimestre. Montrer que <span class="math inline">\(\pi = \frac{1 - \rho}{D}\,\nu\)</span> et <span class="math inline">\(x = - \frac{\sigma (\varphi_\pi - \rho)}{D}\,\nu\)</span>, avec le <span class="math inline">\(D\)</span> du <a href="#thm-te-coup" class="quarto-xref">théorème&nbsp;<span>5.2</span></a>.</p>
+</div>
+<p><strong>Solution.</strong> La demande : <span class="math inline">\((1 - \rho)\,x = - \sigma (\varphi_\pi - \rho)\,\pi\)</span>. Les prix : <span class="math inline">\((1 - \beta\rho)\,\pi = \kappa x + \nu\)</span>. On multiplie la seconde par <span class="math inline">\(1 - \rho\)</span> et l’on remplace : <span class="math inline">\(D\,\pi = (1 - \rho)\,\nu\)</span>.</p>
+<div id="exr-te-t7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.7 (Le prix d’un point)</strong></span> Dans l’exercice précédent, avec <span class="math inline">\(\rho = 0\)</span> et <span class="math inline">\(\sigma = 1\)</span>, montrer que <span class="math inline">\(\frac{x}{\pi} = - \varphi_\pi\)</span>. Que choisit donc la banque en choisissant <span class="math inline">\(\varphi_\pi\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> On divise les deux formules. La banque choisit combien d’activité elle donne pour chaque point de prix qui reste. Ce n’est pas un problème de technique.</p>
+<div id="exr-te-t8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.8 (Un gel sans baisse des prix)</strong></span> Dans la <a href="#prp-te-plancher" class="quarto-xref">proposition&nbsp;<span>5.3</span></a>, que vaut <span class="math inline">\(x_n\)</span> si <span class="math inline">\(\kappa = 0\)</span> ? Quel est donc le rôle des prix ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\pi = 0\)</span> toujours, et <span class="math inline">\(x_n = - n \sigma d\)</span>. Tout le reste de la perte vient de la baisse des prix, qui fait monter le taux réel.</p>
+<div id="exr-te-t9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.9 (Regarder aussi l’activité)</strong></span> Peut-on avoir une seule solution calme avec <span class="math inline">\(\varphi_\pi &lt; 1\)</span> ? À quelle condition sur <span class="math inline">\(\varphi_x\)</span> ?</p>
+</div>
+<p><strong>Solution.</strong> Oui, si <span class="math inline">\(\varphi_x &gt; \frac{\kappa (1 - \varphi_\pi)}{1 - \beta}\)</span>. Comme <span class="math inline">\(1 - \beta\)</span> est petit, il faut un <span class="math inline">\(\varphi_x\)</span> grand. L’activité peut aider, mais elle remplace mal les prix.</p>
+</section>
+<section id="calculer" class="level3" data-number="5.10.2">
+<h3 data-number="5.10.2" class="anchored" data-anchor-id="calculer"><span class="header-section-number">5.10.2</span> Calculer</h3>
+<div id="exr-te-n1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.10 (Une règle, deux pays)</strong></span> Avec la règle de Taylor de 1993, calculer le taux si les prix montent de <span class="math inline">\(5\,\%\)</span> et si l’on produit <span class="math inline">\(2\,\%\)</span> de <strong>moins</strong> que le repos.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(2 + 5 + 0{,}5 \times 3 - 0{,}5 \times 2 = 7{,}5\,\%\)</span>.</p>
+<div id="exr-te-n2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.11 (Presque assez)</strong></span> <span class="math inline">\(\beta = 0{,}99\)</span>, <span class="math inline">\(\kappa = 0{,}1\)</span>, <span class="math inline">\(\varphi_\pi = 0{,}9\)</span>. La règle suffit-elle avec <span class="math inline">\(\varphi_x = 0{,}5\)</span> ? Quel <span class="math inline">\(\varphi_x\)</span> faut-il ?</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(S = 0{,}1 \times (-0{,}1) + 0{,}01 \times 0{,}5 = -0{,}005\)</span> : non. Il faut <span class="math inline">\(\varphi_x &gt; 1\)</span>.</p>
+<div id="exr-te-n3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.12 (Une rumeur tenace)</strong></span> Avec <span class="math inline">\(\varphi_\pi = 0{,}9\)</span> et <span class="math inline">\(\varphi_x = 0\)</span>, les racines sont <span class="math inline">\(0{,}941\)</span> et <span class="math inline">\(1{,}170\)</span>. En combien de temps la moitié de la rumeur s’en va-t-elle ? Comparer avec <span class="math inline">\(\varphi_\pi = 0{,}5\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{\ln 0{,}5}{\ln 0{,}941} = 11{,}4\)</span> trimestres, contre <span class="math inline">\(\frac{\ln 0{,}5}{\ln 0{,}824} = 3{,}6\)</span>. Le bouton presque assez fort laisse la rumeur vivre trois fois plus longtemps.</p>
+<div id="exr-te-n4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.13 (Un autre bouton)</strong></span> Refaire l’hiver de peur, <span class="math inline">\(u = -1\)</span> et <span class="math inline">\(\rho = 0{,}5\)</span>, avec <span class="math inline">\(\varphi_\pi = 2\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(D = 0{,}2525 + 0{,}15 = 0{,}4025\)</span>. <span class="math inline">\(x = -1{,}25\)</span>, <span class="math inline">\(\pi = -0{,}25\)</span>, <span class="math inline">\(i = -0{,}50\)</span>.</p>
+<div id="exr-te-n5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.14 (Une peur courte)</strong></span> Même chose avec <span class="math inline">\(\varphi_\pi = 1{,}5\)</span> et <span class="math inline">\(\rho = 0\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(D = 1 + 0{,}15 = 1{,}15\)</span>. <span class="math inline">\(x = -0{,}87\)</span>, <span class="math inline">\(\pi = -0{,}09\)</span>, <span class="math inline">\(i = -0{,}13\)</span>. Une peur qui ne dure pas fait bien moins mal.</p>
+<div id="exr-te-n6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.15 (Le prix du gaz)</strong></span> <span class="math inline">\(\nu = 1\)</span>, <span class="math inline">\(\rho = 0\)</span>, <span class="math inline">\(\varphi_\pi = 2\)</span>. Calculer les prix et l’activité.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\pi = \frac{1}{1{,}2} = 0{,}83\)</span> et <span class="math inline">\(x = -1{,}67\)</span>.</p>
+<div id="exr-te-n7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.16 (Des prix plus vifs)</strong></span> Refaire le gel de trois trimestres, sans promesse, avec <span class="math inline">\(\kappa = 0{,}2\)</span>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(x = -1\)</span> et <span class="math inline">\(\pi = -0{,}2\)</span> ; puis <span class="math inline">\(x = -2{,}2\)</span> et <span class="math inline">\(\pi = -0{,}64\)</span> ; puis <span class="math inline">\(x = -3{,}84\)</span>. Avec <span class="math inline">\(\kappa = 0{,}1\)</span>, c’était <span class="math inline">\(-3{,}41\)</span>. Au plancher, des prix qui bougent plus vite font <strong>plus</strong> mal.</p>
+<div id="exr-te-n8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.17 (L’Algérie de 2022)</strong></span> Les prix montent de <span class="math inline">\(9{,}27\,\%\)</span>, et le taux est de <span class="math inline">\(3\,\%\)</span>. Calculer le taux réel, et le taux de la règle du <a href="#tbl-te-dz" class="quarto-xref">tableau&nbsp;<span>5.2</span></a>.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{1{,}03}{1{,}0927} - 1 = -5{,}7\,\%\)</span>. Et <span class="math inline">\(2{,}5 + 1{,}5 \times 5{,}27 = 10{,}4\,\%\)</span>.</p>
+<div id="exr-te-n9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.18 (L’Algérie d’octobre 2026)</strong></span> En octobre 2026, les prix ont monté de <span class="math inline">\(5{,}8\,\%\)</span> en moyenne sur un an <span class="citation" data-cites="ONS371">(<a href="../references.html#ref-ONS371" role="doc-biblioref">Office national des statistiques, 2026</a>)</span>. Le taux est de <span class="math inline">\(2{,}5\,\%\)</span>. Mêmes questions.</p>
+</div>
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{1{,}025}{1{,}058} - 1 = -3{,}1\,\%\)</span>. Et <span class="math inline">\(2{,}5 + 1{,}5 \times 1{,}8 = 5{,}2\,\%\)</span>. Le taux a baissé en janvier, et les prix sont repartis.</p>
+</section>
+<section id="sujets-dexamen" class="level3" data-number="5.10.3">
+<h3 data-number="5.10.3" class="anchored" data-anchor-id="sujets-dexamen"><span class="header-section-number">5.10.3</span> Sujets d’examen</h3>
+<div id="exr-te-s1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.19 (Sujet A : une jeune banque centrale)</strong></span> Un pays a <span class="math inline">\(\beta = 0{,}99\)</span>, <span class="math inline">\(\sigma = 1\)</span> et <span class="math inline">\(\kappa = 0{,}2\)</span>. Sa banque ne regarde que les prix.</p>
+<ol type="1">
+<li>Elle choisit <span class="math inline">\(\varphi_\pi = 0{,}8\)</span>. Les prix sont-ils tenus ?</li>
+<li>Calculer les deux racines. Combien de trimestres pour que la moitié d’une rumeur s’en aille ?</li>
+<li>Elle passe à <span class="math inline">\(\varphi_\pi = 2\)</span>. Une peur arrive, <span class="math inline">\(u = -1\)</span> et <span class="math inline">\(\rho = 0{,}5\)</span>. Calculer l’activité, les prix et le taux.</li>
+<li>Le taux ne peut baisser que de <span class="math inline">\(0{,}5\)</span> point. Le calcul de la question 3 est-il encore juste ? Que peut faire la banque ?</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) <span class="math inline">\(S = 0{,}2 \times (-0{,}2) &lt; 0\)</span> : non. (2) <span class="math inline">\(T = 1 + \frac{1{,}2}{0{,}99} = 2{,}212\)</span> et <span class="math inline">\(\Delta = \frac{1{,}16}{0{,}99} = 1{,}172\)</span>. Les racines sont <span class="math inline">\(0{,}879\)</span> et <span class="math inline">\(1{,}333\)</span>. La moitié : <span class="math inline">\(\frac{\ln 0{,}5}{\ln 0{,}879} = 5{,}4\)</span> trimestres. (3) <span class="math inline">\(D = 0{,}505 \times 0{,}5 + 0{,}2 \times 1{,}5 = 0{,}5525\)</span>. <span class="math inline">\(x = -0{,}91\)</span>, <span class="math inline">\(\pi = -0{,}36\)</span>, <span class="math inline">\(i = -0{,}72\)</span>. (4) Non : il faudrait <span class="math inline">\(-0{,}72\)</span>, et l’on ne peut aller qu’à <span class="math inline">\(-0{,}5\)</span>. La récession sera plus forte. Elle peut promettre de garder un taux bas après la peur, si on la croit.</p>
+<div id="exr-te-s2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercice 5.20 (Sujet B : commenter quatre phrases)</strong></span> &nbsp;</p>
+<ol type="1">
+<li>« Les prix montent de <span class="math inline">\(8\,\%\)</span>. La banque a monté son taux de <span class="math inline">\(4\)</span> points. Elle lutte donc contre l’inflation. »</li>
+<li>« Avec un bon taux, une banque centrale peut toujours avoir des prix calmes et un pays au travail. »</li>
+<li>« Le taux est à zéro. La banque ne peut plus rien. »</li>
+<li>« En Algérie, le taux n’a pas suivi les prix, et l’inflation est revenue à <span class="math inline">\(1{,}4\,\%\)</span> en 2025. La règle de Taylor est donc fausse. »</li>
+</ol>
+</div>
+<p><strong>Solution.</strong> (1) Si les prix sont partis de zéro, le taux réel a baissé de <span class="math inline">\(4\)</span> points. Elle a tourné dans le bon sens, et pas assez. (2) Contre la peur, oui, si elle voit le taux naturel. Contre un coût, non : il faut choisir. (3) Elle peut encore parler de demain. Dans notre exemple, une promesse d’un trimestre enlève presque la moitié de la perte. (4) Le théorème ne dit pas que les prix explosent. Il dit qu’ils ne sont pas tenus par le taux. D’autres causes les ont tenus. Et en Algérie, le taux est mal relié aux familles : le modèle n’y est pas vraiment à sa place.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-AMPM2026" class="csl-entry" role="listitem">
+Abderrahim, M., Mansouri, R., Ouaïl, F. Z., Abadi, S., Elkrim, K., Zidane, M.-F., Karam, P., Molnar, G., Musil, K., et Nalban, V. (2026). <em><span>Algeria Macroeconomic Projection Model (AMPM)</span></em> (N° 2026/025). Fonds monétaire international, document de travail. <a href="https://doi.org/10.5089/9798229038379.001">https://doi.org/10.5089/9798229038379.001</a>
+</div>
+<div id="ref-AlgerieEco2026taux" class="csl-entry" role="listitem">
+Algérie Éco. (2026). <em><span>La Banque d’Algérie abaisse le taux des réserves obligatoires et le taux d’intérêt directeur</span></em>. 8 janvier. <a href="https://algerie-eco.com/2026/01/08/la-banque-dalgerie-abaisse-les-reserves-obligatoires-et-le-taux-directeur/">https://algerie-eco.com/2026/01/08/la-banque-dalgerie-abaisse-les-reserves-obligatoires-et-le-taux-directeur/</a>
+</div>
+<div id="ref-BABulletin56" class="csl-entry" role="listitem">
+Banque d’Algérie. (2021). <em><span>Bulletin statistique trimestriel n° 56</span></em>. Banque d’Algérie. <a href="https://www.bank-of-algeria.dz/wp-content/uploads/2022/05/Bulletin_56_Dec_2021.pdf">https://www.bank-of-algeria.dz/wp-content/uploads/2022/05/Bulletin_56_Dec_2021.pdf</a>
+</div>
+<div id="ref-WDI2026" class="csl-entry" role="listitem">
+Banque mondiale. (2026). <em><span>Indicateurs du développement dans le monde</span></em>. Base de données consultée en décembre 2026. <a href="https://databank.worldbank.org/source/world-development-indicators">https://databank.worldbank.org/source/world-development-indicators</a>
+</div>
+<div id="ref-BlanchardGali2007" class="csl-entry" role="listitem">
+Blanchard, O., et Galí, J. (2007). <span>Real Wage Rigidities and the New Keynesian Model</span>. <em>Journal of Money, Credit and Banking</em>, <em>39</em>(s1), 35‑65. <a href="https://doi.org/10.1111/j.1538-4616.2007.00015.x">https://doi.org/10.1111/j.1538-4616.2007.00015.x</a>
+</div>
+<div id="ref-ClaridaEtAl2000" class="csl-entry" role="listitem">
+Clarida, R., Galí, J., et Gertler, M. (2000). <span>Monetary Policy Rules and Macroeconomic Stability: Evidence and Some Theory</span>. <em>The Quarterly Journal of Economics</em>, <em>115</em>(1), 147‑180. <a href="https://doi.org/10.1162/003355300554692">https://doi.org/10.1162/003355300554692</a>
+</div>
+<div id="ref-Cochrane2011" class="csl-entry" role="listitem">
+Cochrane, J. H. (2011). <span>Determinacy and Identification with Taylor Rules</span>. <em>Journal of Political Economy</em>, <em>119</em>(3), 565‑615. <a href="https://doi.org/10.1086/660817">https://doi.org/10.1086/660817</a>
+</div>
+<div id="ref-Nobel2026" class="csl-entry" role="listitem">
+Fondation Nobel. (2026). <em><span>Prize in Economic Sciences 2026: Press Release</span></em>. 12 octobre. <a href="https://www.nobelprize.org/prizes/economic-sciences/2026/press-release/">https://www.nobelprize.org/prizes/economic-sciences/2026/press-release/</a>
+</div>
+<div id="ref-NobelWoodford2026" class="csl-entry" role="listitem">
+Fondation Nobel, entretien avec Michael Woodford. (2026). <em><span>First Reactions: Telephone Interview</span></em>. Octobre. <a href="https://www.nobelprize.org/prizes/economic-sciences/2026/woodford/interview/">https://www.nobelprize.org/prizes/economic-sciences/2026/woodford/interview/</a>
+</div>
+<div id="ref-McKayEtAl2016" class="csl-entry" role="listitem">
+McKay, A., Nakamura, E., et Steinsson, J. (2016). <span>The Power of Forward Guidance Revisited</span>. <em>American Economic Review</em>, <em>106</em>(10), 3133‑3158. <a href="https://doi.org/10.1257/aer.20150063">https://doi.org/10.1257/aer.20150063</a>
+</div>
+<div id="ref-ONS371" class="csl-entry" role="listitem">
+Office national des statistiques. (2026). <em><span>Indice des prix à la consommation, mois d’octobre 2026</span></em> (N° 371). ONS, Alger.
+</div>
+<div id="ref-PlebaniGbohoui2025" class="csl-entry" role="listitem">
+Plebani, G., et Gbohoui, W. (2025). <em><span>Améliorer la transmission de la politique monétaire en Algérie</span></em> (N° 2025/131). Fonds monétaire international, Questions générales. <a href="https://www.imf.org/-/media/files/publications/selected-issues-papers/2025/french/sipfa2025131.pdf">https://www.imf.org/-/media/files/publications/selected-issues-papers/2025/french/sipfa2025131.pdf</a>
+</div>
+<div id="ref-Taylor1993" class="csl-entry" role="listitem">
+Taylor, J. B. (1993). <span>Discretion versus Policy Rules in Practice</span>. <em>Carnegie-Rochester Conference Series on Public Policy</em>, <em>39</em>, 195‑214. <a href="https://doi.org/10.1016/0167-2231(93)90009-L">https://doi.org/10.1016/0167-2231(93)90009-L</a>
+</div>
+<div id="ref-Wicksell1898" class="csl-entry" role="listitem">
+Wicksell, K. (1898). <em><span>Geldzins und Güterpreise</span></em>. Gustav Fischer.
+</div>
+<div id="ref-Woodford2003" class="csl-entry" role="listitem">
+Woodford, M. (2003). <em><span>Interest and Prices: Foundations of a Theory of Monetary Policy</span></em>. Princeton University Press.
+</div>
+<div id="ref-Yale2026" class="csl-entry" role="listitem">
+Yale News. (2026). <em><span>From Yale Law School to a Nobel in Economics</span></em>. 23 octobre. <a href="https://news.yale.edu/2026/10/23/yale-law-school-nobel-economics">https://news.yale.edu/2026/10/23/yale-law-school-nobel-economics</a>
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
